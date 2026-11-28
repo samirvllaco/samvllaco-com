@@ -254,7 +254,12 @@ export default function CaseStudy({ params }) {
                 <div className="case-shots">
                   {w.moreScreens.map((s, i) => (
                     <figure className={shotCls(i, w.moreScreens.length)} key={s.src}>
-                      <HoverVideo src={s.video} poster={s.src} width={s.w} height={s.h} label={s.alt} />
+                      {s.video ? (
+                        <HoverVideo src={s.video} poster={s.src} width={s.w} height={s.h} label={s.alt} />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
+                      )}
                       <figcaption>{s.cap}</figcaption>
                     </figure>
                   ))}
