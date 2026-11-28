@@ -43,19 +43,6 @@ function shotCls(i, n) {
   return ["", "case-shot is-wl", "case-shot is-nr is-low", "case-shot is-nl is-low", "case-shot is-wr"][k];
 }
 
-function Shot({ image, light }) {
-  return (
-    <div className={`case-fig${light ? " case-fig-light" : ""}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {image.video ? (
-        <HoverVideo src={image.video} poster={image.src} width={image.w} height={image.h} label={image.alt} />
-      ) : (
-        <img src={image.src} width={image.w} height={image.h} alt={image.alt} loading="lazy" />
-      )}
-    </div>
-  );
-}
-
 function MoreWork({ others }) {
   return (
     <section className="case-section case-more" id="more" aria-labelledby="more-work">
@@ -96,6 +83,7 @@ export default function CaseStudy({ params }) {
   const toc = st
     ? [
         { id: "intro", label: "Intro" },
+        ...(w.moreScreens && w.moreScreens.length ? [{ id: "case-study", label: "The case study" }] : []),
         { id: "about", label: "About the project" },
         { id: "problem", label: "The problem" },
         { id: "approach", label: "Approach" },
@@ -135,7 +123,7 @@ export default function CaseStudy({ params }) {
           {st ? (
             <div className="btn-row case-cta-row">
               <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
-              <a className="hero2-btn hero2-btn-light" href={`#${st.chapters[0].id}`}>See the screens</a>
+              <a className="hero2-btn hero2-btn-light" href={w.moreScreens && w.moreScreens.length ? "#case-study" : `#${st.chapters[0].id}`}>See the screens</a>
             </div>
           ) : null}
           {st ? (
@@ -157,6 +145,25 @@ export default function CaseStudy({ params }) {
 
         {st ? (
           <>
+            {w.moreScreens && w.moreScreens.length ? (
+              <section className="case-section" id="case-study">
+                <h2>The case study</h2>
+                <div className="case-shots">
+                  {w.moreScreens.map((s, i) => (
+                    <figure className={shotCls(i, w.moreScreens.length)} key={s.src}>
+                      {s.video ? (
+                        <HoverVideo src={s.video} poster={s.src} width={s.w} height={s.h} label={s.alt} />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
+                      )}
+                      <figcaption>{s.cap}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
             <section className="case-section case-split" id="about">
               <h2>About the project</h2>
               <div className="case-copy">
@@ -207,15 +214,11 @@ export default function CaseStudy({ params }) {
                   <h2>{c.title}</h2>
                   <p>{c.text}</p>
                 </div>
-                <Shot image={c.image} />
-                {c.parts.length ? <div className="case-parts">
+                {c.parts.length ? <div className="case-cards">
                   {c.parts.map((pt) => (
-                    <article className={`case-part${pt.image.h > pt.image.w ? " is-tall" : ""}`} key={pt.title}>
-                      <div className="case-part-text">
-                        <h3>{pt.title}</h3>
-                        <p>{pt.text}</p>
-                      </div>
-                      <Shot image={pt.image} light />
+                    <article key={pt.title}>
+                      <h3>{pt.title}</h3>
+                      <p>{pt.text}</p>
                     </article>
                   ))}
                 </div> : null}
@@ -237,7 +240,6 @@ export default function CaseStudy({ params }) {
                 <h2>Visual system</h2>
                 <p>{st.system.text}</p>
               </div>
-              <Shot image={st.system.image} />
               <div className="case-cards case-cards-4">
                 {st.system.points.map((x) => (
                   <article key={x.title}>
@@ -248,24 +250,7 @@ export default function CaseStudy({ params }) {
               </div>
             </section>
 
-            {w.moreScreens && w.moreScreens.length ? (
-              <section className="case-section" id="more-screens">
-                <h2>More screens</h2>
-                <div className="case-shots">
-                  {w.moreScreens.map((s, i) => (
-                    <figure className={shotCls(i, w.moreScreens.length)} key={s.src}>
-                      {s.video ? (
-                        <HoverVideo src={s.video} poster={s.src} width={s.w} height={s.h} label={s.alt} />
-                      ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
-                      )}
-                      <figcaption>{s.cap}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </section>
-            ) : null}
+
 
             <EndMark kind="case study" live={w.live} />
 
