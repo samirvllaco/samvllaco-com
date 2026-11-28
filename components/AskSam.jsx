@@ -10,15 +10,17 @@ import { onLive } from "../lib/motion";
 // own facts (slopscore/src/ask.js). Shows after the first scroll and only once the API is switched on.
 // Quick links (owner, 25 Nov 2026: "add more quick links"): always shown above the input in one swipeable row.
 // [label, question to send] or [label, null, page to open].
+// The fourth field marks the four chips kept on phones (owner, 28 Nov 2026: "make it more breathable, remove or simplify
+// AI features so it's more usable"): the rest hide there, and all chips step aside once the chat has started.
 const CHIPS = [
   ["Start a project", null, "/book/"],
-  ["Pricing", "What does it cost to work with you?"],
-  ["UX audit", "What do I get from a UX audit?"],
+  ["Pricing", "What does it cost to work with you?", null, 1],
+  ["UX audit", "What do I get from a UX audit?", null, 1],
   ["UI/UX sprint", "What does a weekly sprint include?"],
   ["Redesign my app", "Can you redesign our existing app without changing its features?"],
   ["From zero", "Can you design a new product from scratch?"],
-  ["AI-built app", "Can you fix my AI-built app?"],
-  ["How fast can you start?", "How fast can you start?"],
+  ["AI-built app", "Can you fix my AI-built app?", null, 1],
+  ["How fast can you start?", "How fast can you start?", null, 1],
   ["Case studies", null, "/work/"],
 ];
 // The empty input suggests what to ask, one idea at a time.
@@ -283,7 +285,7 @@ export default function AskSam() {
         <span className="ask-sheen" aria-hidden="true" />
       </button>
       {open ? (
-        <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}`} role="dialog" aria-modal="false" aria-labelledby="ask-h" data-lenis-prevent="">
+        <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}${msgs.length ? " has-msgs" : ""}`} role="dialog" aria-modal="false" aria-labelledby="ask-h" data-lenis-prevent="">
           <header className="ask-head" onPointerDown={grab} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop}>
             <i className="ask-handle" aria-hidden="true" />
             <span className="ask-badge" aria-hidden="true">
@@ -295,7 +297,7 @@ export default function AskSam() {
               <p id="ask-h" className="ask-title">Ask Sam's AI</p>
               <p><i className="ask-live" aria-hidden="true" />Answers from this site</p>
             </div>
-            <button type="button" className="ask-clear" onClick={clear} disabled={!msgs.length || busy}>Clear</button>
+            {msgs.length ? <button type="button" className="ask-clear" onClick={clear} disabled={busy}>Clear</button> : null}
             <button type="button" className="ask-x" onClick={() => shut(true)} aria-label="Close the chat">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
@@ -313,8 +315,8 @@ export default function AskSam() {
             ))}
           </div>
           <ul className="ask-chips" aria-label="Quick questions" onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }}>
-            {CHIPS.map(([label, q, href], k) => (
-              <li key={label} style={{ "--i": k }}>{href ? <a href={href}>{label}</a> : <button type="button" disabled={busy} onClick={() => send(q)}>{label}</button>}</li>
+            {CHIPS.map(([label, q, href, m], k) => (
+              <li key={label} className={m ? "is-m" : undefined} style={{ "--i": k }}>{href ? <a href={href}>{label}</a> : <button type="button" disabled={busy} onClick={() => send(q)}>{label}</button>}</li>
             ))}
           </ul>
           <form className="ask-form" onSubmit={(e) => { e.preventDefault(); send(text); }}>
