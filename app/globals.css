@@ -8562,3 +8562,24 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    buttons; follows the hero's alignment (centred, or left in the split hero). */
 .hero3 .hero-next { margin: 16px auto 0; max-width: 34em; font-size: .9375rem; line-height: 1.5; text-align: center; color: var(--muted); }
 @media (min-width: 1100px) { :root:root:root .hero-split .hero-next { max-width: 44em; margin-inline: 0; text-align: left; } }
+
+/* Phone overflow fix (owner, 28 Nov 2026: "TL;DR is cropped"): an article's long breadcrumb title set the article's
+   grid track to its own width (478px on a 393px phone), so every block in the article ran off the right edge. The track
+   never grows past the page now, and the current crumb shortens with an ellipsis. */
+.case { grid-template-columns: minmax(0, 1fr); }
+.crumbs { min-width: 0; }
+.crumb { min-width: 0; max-width: 100%; }
+.crumbs [aria-current] { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 32px; }
+/* The end card's sign-up form could push past a 375px phone (its grid sized to the input's own width). */
+.end-txt { grid-template-columns: minmax(0, 1fr); }
+.end-sub, .end-sub-row { min-width: 0; }
+/* Footer on phones (owner, 28 Nov 2026: "looks cluttered and too close to lines on mobile footer", "can't scroll to
+   footer here"): the Ask AI label sits above its tiles and the tiles wrap, the contact line gets its own room, the
+   bottom line stacks with space from its divider, and on case studies the footer ends above the floating bar. */
+@media (max-width: 760px) {
+  :root:root .site-footer .ask-ai-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  :root:root .site-footer .ask-ai-row ul { flex-wrap: wrap; }
+  :root:root .fo-ai-row { flex-direction: column; align-items: stretch; gap: 40px; padding-top: 32px; }
+  :root:root .fo-bottom { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding-block: 24px; }
+}
+:root:root body:has(.case-fab) .site-footer { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }

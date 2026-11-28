@@ -6,7 +6,20 @@ import DesignDev from "./DesignDev";
 import CountUp from "./CountUp";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
+import fs from "node:fs";
+import path from "node:path";
 import { ORBIT_CHIPS, orbitAt, orbitTf } from "../lib/orbit";
+
+// Work deck cut-outs live in public/work/cut/ under the screen's base name. When the work list moves to new shots
+// ("-cs-800"), use the cut-out with the base name if there is one, otherwise the shot itself, so a deck card never shows
+// a broken image (owner, 28 Nov 2026: "screens don't load here").
+const CUT_DIR = path.join(process.cwd(), "public", "work", "cut");
+function cutOf(small) {
+  const file = small.split("?")[0].split("/").pop();
+  const base = file.replace(/-cs(?=-\d+\.webp$)/, "").replace(/-\d+\.webp$/, "");
+  for (const f of [file, `${base}-800.webp`, `${base}-700.webp`]) if (fs.existsSync(path.join(CUT_DIR, f))) return `/work/cut/${f}?v=6`;
+  return small;
+}
 
 // Home: a short bento about Sam. Glossy widget cards with words and numbers only (owner, 27 Nov 2026:
 // "hide all bento illustrations keep only boxes"). Each fact shows once: the stats row, then work and the
@@ -122,7 +135,7 @@ export default function Bento() {
         </div>
         <div className="bx2-c bx2-w bx-work bx-deck" data-reveal>
           <h3 className="bx-t">Work</h3>
-          <SwipeDeck items={WORK.map((w) => ({ slug: w.slug, title: w.title, small: w.small, cut: `/work/cut/${w.small.split("?")[0].split("/").pop()}?v=6`, round: w.platform === "desktop", alt: w.alt, platform: w.platform, tags: w.tags }))} />
+          <SwipeDeck items={WORK.map((w) => ({ slug: w.slug, title: w.title, small: w.small, cut: cutOf(w.small), round: w.platform === "desktop", alt: w.alt, platform: w.platform, tags: w.tags }))} />
         </div>
         <DesignDev />
         <Toolbox />

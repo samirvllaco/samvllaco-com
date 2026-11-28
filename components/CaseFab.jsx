@@ -13,12 +13,19 @@ export default function CaseFab({ prev, next, more = [] }) {
   const [on, setOn] = useState(false);
   const [read, setRead] = useState(0);
   useEffect(() => {
-    const onScroll = () => {
+    // The Top ring fills to the end of the case study, not the page: it is full once the end card reaches the bottom of
+    // the screen and stays full below it (owner, 28 Nov 2026: "should be full since we finished the project, we don't
+    // include other sections"). Same end point as the reading line (ReadLine.jsx).
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
       setOn(window.scrollY > 700);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setRead(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      const end = document.querySelector(".end-mark");
+      const max = end ? end.getBoundingClientRect().bottom + window.scrollY - window.innerHeight : document.documentElement.scrollHeight - window.innerHeight;
+      setRead(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1);
     };
-    onScroll();
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
@@ -26,7 +33,7 @@ export default function CaseFab({ prev, next, more = [] }) {
       if (e.key === "ArrowRight" && next) window.location.href = next.href;
     };
     window.addEventListener("keydown", onKey);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
   }, [prev, next]);
   function top() {
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
