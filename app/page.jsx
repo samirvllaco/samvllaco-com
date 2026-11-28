@@ -106,11 +106,13 @@ export default function Home() {
           </h1>
           {/* Runs before the first paint: the headline first reads as plain text, then the icons open their space. */}
           <script dangerouslySetInnerHTML={{ __html: H1_FLIP }} />
-          <p className="hero2-sub">UX audits, UI/UX sprints and redesigns for SaaS, fintech, healthcare and e-commerce products. I find the gaps in your app and fix them, or design it from zero.</p>
+          <p className="hero2-sub">I find the gaps in your web app or site and fix them, or design it from zero. UX audits, UI/UX sprints and redesigns for SaaS, fintech, healthcare and e-commerce teams.</p>
           <div className="hero2-cta btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
           </div>
+          {/* What happens after the button (owner, 28 Nov 2026, buyer objections "do 4": "I don't know what happens after I click Start a project"). */}
+          <p className="hero-next">A 30-min call with me, then a fixed price and timeline in writing. Work starts in one to two weeks.</p>
           <div className="hero-proof">
             <p className="hero-award"><i className="lr lr-l" aria-hidden="true" /><i className="lr lr-r" aria-hidden="true" /><span>Award-winning</span><span>UI/UX designer</span></p>
             <i className="hp-div" aria-hidden="true" />

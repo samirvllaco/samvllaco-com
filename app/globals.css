@@ -8557,3 +8557,8 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   .dd-live figcaption { justify-self: end; }
   .dd-link { display: none; }
 }
+
+/* Hero next step (owner, 28 Nov 2026, buyer objections: what happens after "Start a project"). One quiet line under the
+   buttons; follows the hero's alignment (centred, or left in the split hero). */
+.hero3 .hero-next { margin: 16px auto 0; max-width: 34em; font-size: .9375rem; line-height: 1.5; text-align: center; color: var(--muted); }
+@media (min-width: 1100px) { :root:root:root .hero-split .hero-next { max-width: 44em; margin-inline: 0; text-align: left; } }
