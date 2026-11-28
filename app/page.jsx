@@ -100,19 +100,20 @@ export default function Home() {
           <HeroShow items={HERO_SHOW} />
           {/* The "Available for" badge is off (owner, 27 Nov 2026: "remove it looks weird"); HeroRole.jsx stays for later. */}
           <h1 className="h3-flip">
-            <W t="I design UI/UX" /> <Ico id="a" gap="r" tiles={[["figma", 12], ["photoshop", 5], ["chatgpt", 2.5], ["illustrator", 5], ["pen", 5], ["claude", 2.5], ["systems", 5], ["wand", 4]]} /><W t="for products" />{" "}<br />
-            <W t="people" /> <span className="h3-nw"><W t="love" /><Ico id="b" gap="l" tiles={[["love", 9], "star", "smile", "like", "chat"]} delay={2} at={1} /><W t="," /></span> <W t="and" />{" "}<br />
-            <span className="t2"><W t="experiences that convert" /></span> <Ico id="c" tiles={["growth", "money", "target", "bolt", "rocket", "click"]} delay={4} at={2} />
+            {/* Shorter headline (owner, 28 Nov 2026: "make title and paragraph shorter text"). */}
+            <W t="I design UI/UX" /> <Ico id="a" tiles={[["figma", 12], ["photoshop", 5], ["chatgpt", 2.5], ["illustrator", 5], ["pen", 5], ["claude", 2.5], ["systems", 5], ["wand", 4]]} />{" "}<br />
+            <span className="h3-nw"><W t="people love" /><Ico id="b" gap="l" tiles={[["love", 9], "star", "smile", "like", "chat"]} delay={2} at={1} /><W t="," /></span>{" "}<br />
+            <span className="t2"><W t="built to convert" /></span> <Ico id="c" tiles={["growth", "money", "target", "bolt", "rocket", "click"]} delay={4} at={2} />
           </h1>
           {/* Runs before the first paint: the headline first reads as plain text, then the icons open their space. */}
           <script dangerouslySetInnerHTML={{ __html: H1_FLIP }} />
-          <p className="hero2-sub">I find the gaps in your web app or site and fix them, or design it from zero. UX audits, UI/UX sprints and redesigns for SaaS, fintech, healthcare and e-commerce teams.</p>
+          <p className="hero2-sub">I find the gaps in your app and fix them, or design it from zero.</p>
           <div className="hero2-cta btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
           </div>
           {/* What happens after the button (owner, 28 Nov 2026, buyer objections "do 4": "I don't know what happens after I click Start a project"). */}
-          <p className="hero-next">A 30-min call with me, then a fixed price and timeline in writing. Work starts in one to two weeks.</p>
+          <p className="hero-next">30-min call, fixed price in writing, start in 1 to 2 weeks.</p>
           <div className="hero-proof">
             <p className="hero-award"><i className="lr lr-l" aria-hidden="true" /><i className="lr lr-r" aria-hidden="true" /><span>Award-winning</span><span>UI/UX designer</span></p>
             <i className="hp-div" aria-hidden="true" />

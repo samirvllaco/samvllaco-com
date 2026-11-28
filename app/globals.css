@@ -8560,7 +8560,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 
 /* Hero next step (owner, 28 Nov 2026, buyer objections: what happens after "Start a project"). One quiet line under the
    buttons; follows the hero's alignment (centred, or left in the split hero). */
-.hero3 .hero-next { margin: 16px auto 0; max-width: 34em; font-size: .9375rem; line-height: 1.5; text-align: center; color: var(--muted); }
+.hero3 .hero-next { margin: 16px auto 0; max-width: 34em; font-size: .9375rem; line-height: 1.5; text-align: center; text-wrap: balance; color: var(--muted); }
 @media (min-width: 1100px) { :root:root:root .hero-split .hero-next { max-width: 44em; margin-inline: 0; text-align: left; } }
 
 /* Phone overflow fix (owner, 28 Nov 2026: "TL;DR is cropped"): an article's long breadcrumb title set the article's
@@ -8583,3 +8583,13 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   :root:root .fo-bottom { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding-block: 24px; }
 }
 :root:root body:has(.case-fab) .site-footer { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+/* Phone menu (owner, 28 Nov 2026: "make X and menu square hover, not circle", "why are all chevrons different and
+   Resources is the other way"): the close and menu buttons are square like every other button; every row has the same
+   inset, the same 18px chevron pointing right in the same place, and a group's chevron turns down when it opens. */
+@media (max-width: 1260px) {
+  :root:root .mm-x, :root:root .mm-btn { border-radius: var(--r-sm); }
+  :root:root .mm-sheet nav .mm-row > a { margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-inner); }
+  :root:root .mm-sheet nav :is(.mm-arr, .mm-chev) { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--muted); }
+  :root:root .mm-sheet nav .mm-name[aria-expanded="true"] .mm-chev { rotate: 90deg; color: var(--text); }
+  :root:root .mm-sheet nav .mm-tog[aria-expanded="true"] .mm-chev { rotate: 90deg; }
+}
