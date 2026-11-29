@@ -18,7 +18,7 @@ If one of these is below the fold on a small phone, move something decorative ou
 
 - **Show options as buttons, not a dropdown.** Sizes, colors and pack sizes are easier to compare when they are all visible.
 - **Mark what is out of stock** on the option itself, before the tap.
-- **Subscribe or buy once, side by side.** If you sell subscriptions, show both with their real prices. In [a supplements store I designed](/work/supplements-store/), the two options sit next to each other, so the saving is clear and nobody feels tricked into a plan.
+- **Subscribe or buy once, side by side.** If you sell subscriptions, show both with their real prices. In a supplements store I designed, the two options sit next to each other, so the saving is clear and nobody feels tricked into a plan.
 - **Change the photo with the option.** Picking blue should show blue.
 
 ## No surprises on price
@@ -77,4 +77,4 @@ Yes, below the reviews and questions. Placed higher, they take attention away fr
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013. See [the supplements store case study](/work/supplements-store/), read how I work [for e-commerce brands](/for/ecommerce/), or run the [UX audit checklist](/writing/ux-audit-checklist/) on your own store.
+I've designed more than 10,000 screens since 2013. See [my case studies](/work/), read how I work [for e-commerce brands](/for/ecommerce/), or run the [UX audit checklist](/writing/ux-audit-checklist/) on your own store.

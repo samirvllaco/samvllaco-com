@@ -73,7 +73,7 @@ function W({ t }) {
 // layout, so nothing shifts in layout (no CLS). Reduced motion shows the final headline at once.
 // Hero work window: four projects that match the people I design for (SaaS, fintech, health, e-commerce), each with a short tab name.
 // Only the fields the window needs. Client work under NDA that shows a real brand stays out of the hero.
-const HERO_TABS = [["marketing-dashboard", "Dashboard"], ["mobile-banking", "Banking"], ["eye-care-web-app", "Eye care"], ["supplements-store", "Store"]];
+const HERO_TABS = [["marketing-dashboard", "Dashboard"], ["mobile-banking", "Banking"], ["freelance-marketplace", "Marketplace"], ["law-firm-website", "Law firm"]];
 const HERO_SHOW = HERO_TABS
   .map(([s, tab]) => { const w = WORK.find((x) => x.slug === s); return w && { tab, slug: w.slug, title: w.title, tags: w.tags, small: w.small, smallW: w.smallW, w: w.w, h: w.h, video: w.video }; })
   .filter(Boolean);

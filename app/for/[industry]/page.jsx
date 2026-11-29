@@ -10,7 +10,7 @@ import { SERVICES, svcHref } from "../../../lib/services";
 import { PROCESS } from "../../../lib/service-details";
 import { GET_ICONS, PAIN_ICONS, SVC_FAQ } from "../../../lib/service-pages";
 import { INDUSTRIES, INDUSTRY_READS, industry } from "../../../lib/industries";
-import { WORK } from "../../../lib/work";
+import { WORK, workFor } from "../../../lib/work";
 import { SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
 
@@ -37,7 +37,7 @@ export default async function IndustryPage({ params }) {
   const x = industry(id);
   if (!x) notFound();
   const help = x.help.map((sid) => ITEMS.find((it) => it.id === sid)).filter(Boolean);
-  const work = x.work.map((slug) => WORK.find((w) => w.slug === slug)).filter(Boolean);
+  const work = workFor(x.work);
   const hero = work[0];
   const schema = { "@context": "https://schema.org", "@type": "Service", name: `UI/UX design ${x.tail}`, description: x.lede, serviceType: "UI/UX design", audience: { "@type": "Audience", audienceType: x.name }, provider: { "@id": PERSON_ID }, url: `${SITE.url}/for/${id}/` };
 

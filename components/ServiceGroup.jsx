@@ -8,7 +8,7 @@ import SkyPhoto from "./SkyPhoto";
 import { SERVICES, GROUP_PAGES, svcHref } from "../lib/services";
 import { DETAILS, PROCESS } from "../lib/service-details";
 import { PAGES, GET_ICONS, PAIN_ICONS, SVC_FAQ } from "../lib/service-pages";
-import { WORK } from "../lib/work";
+import { WORK, workFor } from "../lib/work";
 import { TESTIMONIALS } from "../lib/testimonials";
 import { SITE } from "../lib/site";
 import { PERSON_ID } from "../lib/seo";
@@ -22,7 +22,7 @@ const Ico = ({ d, cls = "tg-ico" }) => <i className={cls} aria-hidden="true"><sv
 export default function ServiceGroup({ id }) {
   const g = GROUP_PAGES[id];
   const members = g.members.map((m) => ALL.find((x) => x.id === m)).filter(Boolean);
-  const work = g.work.map((slug) => WORK.find((w) => w.slug === slug)).filter(Boolean);
+  const work = workFor(g.work);
   const hero = work[0];
   const quote = TESTIMONIALS[Object.keys(GROUP_PAGES).indexOf(id) % TESTIMONIALS.length];
   const lower = g.name === "SEO" ? "SEO" : g.name.toLowerCase();

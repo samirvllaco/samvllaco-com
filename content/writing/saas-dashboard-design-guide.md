@@ -74,8 +74,6 @@ More dashboards now ship with an assistant. Done well, it answers "why did this 
 
 [Kestrel, a marketing dashboard](/work/marketing-dashboard/). A concept for tracking marketing and lead performance, with an AI assistant built into the workflow. It shows the approach above on one screen: the key number first, the change next to it, the detail below.
 
-[Eye care web app](/work/eye-care-web-app/). A product where people check their numbers every day and need to see what changed.
-
 ## Redesign without a rebuild
 
 You usually do not need to start over. Most of the gain comes from hierarchy, grouping and table design, and those fit the components you already have. I work inside your existing library where I can, and flag the few places where a new component is worth the build time.

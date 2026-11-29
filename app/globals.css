@@ -8617,3 +8617,17 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 .head-cta.is-nudge { animation: cta-nudge .9s var(--ease-out) both; }
 .head-cta.is-nudge svg { animation: cta-nudge-arrow .9s var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) { .head-cta.is-nudge, .head-cta.is-nudge svg { animation: none; } }
+/* Short footer: the same space under the bottom line as above the top line (owner, 29 Nov 2026: "make equal space
+   bottom and top"). Case studies keep their extra room for the floating bar. */
+:root:root .site-footer:not(:has(.wall)) { padding-bottom: 52px; }
+@media (max-width: 760px) { :root:root .site-footer:not(:has(.wall)) { padding-bottom: 20px; } }
+/* Copy buttons on prompt and code blocks (CopyBlock.jsx, `.fp-copy`): the old free-prompts page painted them gold.
+   Gold is not part of the site any more (owner, 29 Nov 2026: "don't use yellow, where does it come from"); they use the
+   site's dark secondary button, and the copied state fills with the button blue. */
+:root:root .fp-copy, :root:root .fp-copy:hover { color: #f5f5f7; background: #2a2a2e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+@media (hover: hover) { :root:root .fp-copy:hover { background: #333338; } }
+:root:root .fp-copy .fp-c-lbl, :root:root .fp-copy .fp-c-lbl svg { color: #f5f5f7 !important; }
+:root:root .fp-c-fill { background: #2f6bff; box-shadow: none; }
+:root:root .fp-c-done { color: #fff; }
+:root:root .fp-c-spin { background: conic-gradient(from 0deg, transparent 0 10%, #f5f5f7 85%, transparent 85%); }
+:root:root .fp-copy.is-done, :root:root .fp-copy.is-done:hover { color: #fff; background: #2f6bff; box-shadow: none; }

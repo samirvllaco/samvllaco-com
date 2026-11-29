@@ -61,7 +61,7 @@ export default function ScreenWall({ cta = null }) {
         <div className="wall-lines" ref={lines} aria-hidden="true" />
         <div className="wall-grid" ref={grid} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {WALL.map((src, i) => <div className="wall-cell" key={src}>{cta ? null : <img className="wl" src={src} width="960" height="540" alt="" loading="lazy" decoding="async" />}<img className="wd" src={src.replace("/wall/", "/wall/dark/").split("?")[0] + "?v=9"} width="960" height="540" alt="" loading={!cta && Math.abs(i - 45) < 9 ? "eager" : "lazy"} decoding="async" /></div>)}
+          {WALL.map((src, i) => <div className="wall-cell" key={i}>{cta ? null : <img className="wl" src={src} width="960" height="540" alt="" loading="lazy" decoding="async" />}<img className="wd" src={src.replace("/wall/", "/wall/dark/").split("?")[0] + "?v=9"} width="960" height="540" alt="" loading={!cta && Math.abs(i - 45) < 9 ? "eager" : "lazy"} decoding="async" /></div>)}
         </div>
       </div>
     </section>

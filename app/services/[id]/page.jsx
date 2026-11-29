@@ -10,7 +10,7 @@ import { SERVICES, GROUP_PAGES, groupOf, svcHref } from "../../../lib/services";
 import ServiceGroup from "../../../components/ServiceGroup";
 import { DETAILS, PROCESS } from "../../../lib/service-details";
 import { PAGES, GET_ICONS, PAIN_ICONS, SVC_FAQ, SEO } from "../../../lib/service-pages";
-import { WORK } from "../../../lib/work";
+import { WORK, workFor } from "../../../lib/work";
 import { TESTIMONIALS } from "../../../lib/testimonials";
 import { SITE } from "../../../lib/site";
 import { POSTS } from "../../../lib/articles";
@@ -62,7 +62,7 @@ export default async function ServicePage({ params }) {
   if (!s) notFound();
   const d = DETAILS[id] || { for: "", get: [] };
   const p = PAGES[id] || { tail: "for SaaS and AI teams", pains: [], work: [] };
-  const work = p.work.map((slug) => WORK.find((w) => w.slug === slug)).filter(Boolean);
+  const work = workFor(p.work);
   const hero = work[0];
   const idx = ALL.findIndex((x) => x.id === id);
   const quote = TESTIMONIALS[idx % TESTIMONIALS.length];
