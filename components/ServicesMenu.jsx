@@ -24,7 +24,7 @@ export const FEATURED = [
 export default function ServicesMenu() {
   const path = (usePathname() || "/").replace(/\/?$/, "/");
   return (
-    <MegaShell id="mega-services" label="Services">
+    <MegaShell id="mega-services" label="Services" href="/services/">
       {(close) => (
         <div className="wrap mx-in">
           {/* Columns like grafit.agency (owner, 27 Nov 2026): what I do in three groups, then who I do it for. */}

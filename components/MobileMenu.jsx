@@ -16,6 +16,7 @@ const ALL_SERVICES = SERVICES.flatMap((g) => g.items);
 const SUB = {
   "/services/": {
     items: [
+      { href: "/services/", label: "All services", icon: "M4 7h16v12H4zM9 7V4h6v3M4 12h16" },
       ...FEATURED.map(([id, d]) => ({ href: svcHref(id), label: ALL_SERVICES.find((x) => x.id === id)?.name || id, icon: d })),
       { head: "Who I work with" },
       ...INDUSTRIES.map((x) => ({ href: `/for/${x.id}/`, label: x.name, icon: x.icon })),
