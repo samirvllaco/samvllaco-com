@@ -100,3 +100,7 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 18. **Postel's law.** Be liberal in what inputs accept (spaces, case, pasted links), strict in what is shown.
 19. **Jakob's law.** Use patterns people know: logo left, primary action right, underlined links.
 20. **Frequency of use.** The more often a control is used, the quieter and faster it is (nav 150ms). Rare moments (book offer, reveals) can be richer.
+
+## Interaction (learn-taste, 29 Nov 2026)
+- **Never scale anything up on hover; hover is a layer wiping in from the left plus a 3px icon nudge.** Why: a zoom reads as a different product and makes rows jump. Checked by `scripts/ds-css.cjs` (hover-zoom). <!-- 2026-11-29: "dont zoom buttons on hover use our hover effects" -->
+- **Green is only for live and available dots and success ticks; chips and badges use the neutral chip.** Why: green means "live" here, so a green chip reads as a status that isn't there. Checked by `scripts/ds-css.cjs` (green). <!-- 2026-11-29: "green is not our pattern" -->

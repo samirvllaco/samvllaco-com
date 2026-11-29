@@ -10,12 +10,20 @@ const CSS = fs.readFileSync(path.join(__dirname, "..", "app", "globals.css"), "u
 const lines = CSS.split("\n").filter((l) => !/^\s*--[\w-]+\s*:/.test(l) && !/^\s*:root[^{]*\{\s*--/.test(l));
 const raw = lines.join("\n").match(/#[0-9a-fA-F]{3,8}\b|rgba?\(\s*\d/g)?.length || 0;
 const radii = (lines.join("\n").match(/border-radius:\s*(\d+(?:\.\d+)?)px/g) || []).map((m) => Number(m.match(/[\d.]+/)[0])).filter((v) => ![0, 1, 2, 3, 4, 6, 8, 10].includes(v)).length;
+// hover-zoom: a hover rule that scales something up (owner, 29 Nov 2026: "don't zoom buttons on hover, use our hover
+// effects"). Why: the site's hover is a wipe from the left and a 3px icon nudge; a zoom reads as a different product.
+const hoverZoom = (CSS.match(/:hover[^{]*\{[^}]*(scale\(1\.\d|scale:\s*1\.\d)/g) || []).length;
+// green: green paint outside live/available dots and success ticks (owner, 29 Nov 2026: "green is not our pattern").
+// Why: green means "live" here; on a chip or badge it reads as a status that isn't there. Use the neutral chip.
+const green = lines.filter((l) => /#(34c759|30d158|3ecf7a)\b|rgba\((52, 199, 89|48, 209, 88)/i.test(l) && !/live|dot|-on\b|vid-on|\bok\b|tick|done|shield|got|\.b0|is-work|world|nav-dot|online|avail|ping/i.test(l)).length;
 const BASE = path.join(__dirname, "ds-baseline.json");
 const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, "utf8")) : {};
 const bad = [];
 if (base.rawColors != null && raw > base.rawColors) bad.push(`raw-color: ${raw - base.rawColors} new raw colours. A raw hex has no meaning; use a semantic token (--content-primary, --content-tertiary, --surface-card, --border-subtle, --action-primary).`);
 if (base.offRadii != null && radii > base.offRadii) bad.push(`radius: ${radii - base.offRadii} new corners off the scale. Use --r-sm 4, --r-inner 6, --r-card 8 or --r-bento 10.`);
-const next = { rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), note: "Counts in app/globals.css outside token definitions. They may only go down (scripts/ds-css.cjs, run before every build)." };
+if (base.hoverZoom != null && hoverZoom > base.hoverZoom) bad.push(`hover-zoom: ${hoverZoom - base.hoverZoom} new hover rules that scale up. Our hover is a layer wiping in from the left and a 3px icon nudge; never a zoom.`);
+if (base.green != null && green > base.green) bad.push(`green: ${green - base.green} new green paints outside live dots and ticks. Green means live here; chips and badges use the neutral chip.`);
+const next = { rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions. They may only go down (scripts/ds-css.cjs, run before every build)." };
 fs.writeFileSync(BASE, JSON.stringify(next, null, 2) + "\n");
 if (bad.length) { console.error("✖ Design system check failed\n  " + bad.join("\n  ")); process.exit(1); }
-console.log(`✓ design system: ${raw} raw colours (baseline ${next.rawColors}), ${radii} off-scale radii (baseline ${next.offRadii})`);
+console.log(`✓ design system: ${raw} raw colours, ${radii} off-scale radii, ${hoverZoom} hover zooms, ${green} green outside status (none above baseline)`);
