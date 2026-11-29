@@ -69,3 +69,4 @@ Every new section, component or page must keep this. Check it before calling a c
 **Caching**
 - `public/_headers` sets long caching for `/_next/static`, `/fonts`, `/hero`, `/work/*` image folders. New image folders get a rule there too. Never long-cache HTML.
 - The booking calendar loads only when its frame is about a screen away (`CalFrame.jsx`, IntersectionObserver 800px), never with the page: on throttled 3G it held the About page's load for 15 s (QA, 29 Nov 2026; now 1.9 s). The frame keeps its height before it loads.
+- Dead CSS goes (owner, 29 Nov 2026: "faster home page on slow phones"): `node scripts/css-unused.cjs` (after a build) lists rules in `app/globals.css` that can never match (classes found nowhere in the built HTML, JS or source; the old light theme); `--write` removes them. First run removed 1,473 rules (CSS 700 KB to 554 KB, 129 KB to 104 KB gzipped). Checked against every class actually present in the DOM of all pages at 1440 and 390.

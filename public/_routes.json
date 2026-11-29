@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/*", "/building", "/building/*", "/slop-score/r/*", "/index.txt", "/*index.txt"],
+  "exclude": []
+}
