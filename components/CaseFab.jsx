@@ -19,7 +19,11 @@ export default function CaseFab({ prev, next, more = [] }) {
     let raf = 0;
     const measure = () => {
       raf = 0;
-      setOn(window.scrollY > 700);
+      // The bar steps aside once the booking calendar comes up from the bottom of the screen, and comes back when you
+      // scroll above it again (owner, 29 Nov 2026: "hide when it goes to the calendar").
+      const band = document.querySelector(".book-band");
+      const atCal = band ? band.getBoundingClientRect().top < window.innerHeight - 96 : false;
+      setOn(window.scrollY > 700 && !atCal);
       const end = document.querySelector(".end-mark");
       const max = end ? end.getBoundingClientRect().bottom + window.scrollY - window.innerHeight : document.documentElement.scrollHeight - window.innerHeight;
       setRead(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1);

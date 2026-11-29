@@ -8585,7 +8585,6 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   :root:root .fo-ai-row { flex-direction: column; align-items: stretch; gap: 40px; padding-top: 32px; }
   :root:root .fo-bottom { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding-block: 24px; }
 }
-:root:root body:has(.case-fab) .site-footer { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
 /* Phone menu (owner, 28 Nov 2026: "make X and menu square hover, not circle", "why are all chevrons different and
    Resources is the other way"): the close and menu buttons are square like every other button; every row has the same
    inset, the same 18px chevron pointing right in the same place, and a group's chevron turns down when it opens. */
@@ -8650,3 +8649,9 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 :root:root .wd-h .wd-chip svg { width: .62em; height: .62em; }
 :root:root .wd-chip-ads svg { color: #ff7a9a; }
 :root:root .wd-head:has(.wd-h) { max-width: none; }
+
+/* More work on a case study: the three projects sit in one row on wide screens (owner, 29 Nov 2026), two on tablets,
+   one on phones. */
+:root:root .case-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+@media (max-width: 1024px) { :root:root .case-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { :root:root .case-more-grid { grid-template-columns: minmax(0, 1fr); } }

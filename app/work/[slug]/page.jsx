@@ -2,6 +2,8 @@ import HoverVideo from "../../../components/HoverVideo";
 import EndMark from "../../../components/EndMark";
 import CaseMotion from "../../../components/CaseMotion";
 import Link from "next/link";
+import FollowTag from "../../../components/FollowTag";
+import WorkBadge from "../../../components/WorkBadge";
 import { preload } from "react-dom";
 import CallIcon from "../../../components/CallIcon";
 import { notFound } from "next/navigation";
@@ -48,7 +50,7 @@ function MoreWork({ others }) {
     <section className="case-section case-more" id="more" aria-labelledby="more-work">
       <div className="case-more-head">
         <h2 id="more-work">More work</h2>
-        <Link prefetch={false} href="/#work">All work</Link>
+        <Link prefetch={false} href="/work/">All work</Link>
       </div>
       <div className="case-more-grid">
         {others.map((o) => (
@@ -56,6 +58,9 @@ function MoreWork({ others }) {
             <span className="work-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={o.small} width={o.smallW} height={Math.round((o.smallW * o.h) / o.w)} alt={o.alt} loading="lazy" />
+              {/* Same as the work grid (owner, 29 Nov 2026: "add the following thumbnail button here as well for consistency"). */}
+              <WorkBadge slug={o.slug} />
+              <FollowTag />
             </span>
             <span className="work-meta">
               <span className="work-title">{o.title}</span>
