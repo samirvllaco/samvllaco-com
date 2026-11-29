@@ -1,6 +1,6 @@
 {
   "rawColors": 931,
-  "offRadii": 10,
+  "offRadii": 9,
   "hoverZoom": 0,
   "green": 0,
   "note": "Counts in app/globals.css outside token definitions. They may only go down (scripts/ds-css.cjs, run before every build)."
