@@ -103,8 +103,9 @@ export default function WhatIDo() {
   return (
     <section className={`wd${seen ? " is-in" : ""}${gs ? " gs" : ""}`} ref={root} aria-labelledby="wd-h" data-bg="#0e0e10" data-live={live ? "" : undefined} data-paused={inView ? undefined : ""}>
       <header className="wd-head">
-        <h2 id="wd-h">Three ways I help <span className="t2">your product</span></h2>
-        <p>I <Chip i="design">design</Chip> websites and web apps, make <Chip i="ads">ads</Chip> that bring people in and <Chip i="audit">audit</Chip> what slows them down.</p>
+        {/* The verb chips live in the title and the lede is gone (owner, 29 Nov 2026: "these effects should be in the
+            title, this section doesn't need a paragraph"). data-no-reveal: SplitText would cut the chips apart. */}
+        <h2 id="wd-h" className="wd-h" data-no-reveal="">I <Chip i="design">design</Chip> sites, make <Chip i="ads">ads</Chip> <span className="t2">and <Chip i="audit">audit</Chip> UX</span></h2>
       </header>
       <ul className="wd-grid">
         {CARDS.map((c) => (
