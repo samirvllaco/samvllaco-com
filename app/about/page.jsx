@@ -9,7 +9,6 @@ import PageHead from "../../components/PageHead";
 import { SITE } from "../../lib/site";
 import { share, PERSON_ID } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
-import PainStory from "../../components/PainStory";
 import CallIcon from "../../components/CallIcon";
 
 export const metadata = {
@@ -73,7 +72,7 @@ export default function About() {
 
       {/* Moved here from the home page (owner, 27 Nov 2026) */}
       {/* A white band on every page (owner, 28 Nov 2026) */}
-      <PainStory light />
+      {/* "Sound familiar?" (PainStory) is off the About page (owner, 29 Nov 2026: "remove sound familiar from about"). */}
 
       {/* "How I work" and "Working with me" are hidden (owner, 27 Nov 2026: "hide those") */}
       {/* "Pick your designer" is removed (owner, 28 Nov 2026: "hide, remove this completely") */}
