@@ -1,13 +1,17 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { loadPlugins, reduced, watch } from "../lib/motion";
 
 // The footer rises in parallax (owner, 28 Nov 2026, like digitalmakers.nl/about-us): while it enters the screen its
 // content trails the scroll, starting 30% of a screen higher and settling at rest by the time the footer reaches the
 // top, as if it sat behind the page. The footer clips its top edge so the content slides out from under it. ScrollTrigger
 // scrubs the value over that stretch (owner, 28 Nov 2026: "do all"); it loads when the footer is two screens away.
-// Only footers with the wall of screens, and never with reduced motion.
+// Only footers with the wall of screens, and never with reduced motion. The footer stays mounted across pages, so this
+// runs again on every page change (owner, 29 Nov 2026: "fix overlap"): coming from a page with the wall to one without
+// (About, the short footers), the old tween kept lifting the footer's content into the booking band above it.
 export default function FootParallax() {
+  const path = usePathname();
   useEffect(() => {
     const f = document.querySelector(".site-footer");
     if (!f || !f.querySelector(".wall") || reduced()) return;
@@ -29,6 +33,6 @@ export default function FootParallax() {
       f.classList.remove("fp-on");
       f.style.removeProperty("--fp");
     };
-  }, []);
+  }, [path]);
   return null;
 }

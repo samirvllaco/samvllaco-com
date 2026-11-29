@@ -7576,7 +7576,7 @@ html.js .bx-world[data-reveal].is-shown .wf-facts > div > dd { transition-durati
 /* Footer parallax (owner, 28 Nov 2026, like digitalmakers.nl/about-us). FootParallax.jsx sets --fp while the footer
    enters; its content trails the scroll and slides out from under the footer's clipped top edge. */
 .site-footer:has(.wall) { clip-path: inset(0 -100vmax -100vmax); }
-html.js .site-footer.fp-on > * { translate: 0 var(--fp, 0px); }
+html.js .site-footer.fp-on:has(.wall) > * { translate: 0 var(--fp, 0px); } /* only under the clip: never lifts a footer without the wall into the band above (owner, 29 Nov 2026: "fix overlap") */
 
 /* "Message me on X" and the email chip wipe in from the left on hover like the buttons (owner, 28 Nov 2026), and their
    icon tiles stay still (no tilt). */
