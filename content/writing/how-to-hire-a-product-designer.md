@@ -137,6 +137,8 @@ I am a product designer in Tirana, working with SaaS and AI teams in the United 
 
 It starts with a 30-minute call. You leave with a scope, a timeline and one next step, whether or not we work together.
 
+If you would rather hire a team than one person, see my shortlist of [5 best UI/UX design agencies and studios](/writing/best-ui-ux-design-agencies/).
+
 ## Questions people ask
 
 ### How long does it take to hire a product designer?

@@ -80,6 +80,8 @@ Still not sure which side you're on? [Book a 30 minute call](/book/). Show me th
 
 Or [look at everything I do](/services/) first.
 
+If you are leaning towards a studio, my shortlist is in [5 best UI/UX design agencies and studios](/writing/best-ui-ux-design-agencies/), with who each one suits. When a project needs design and front end from one team, I take it through my own studio, [Spinaton](https://spinaton.com).
+
 ## Questions people ask
 
 ### Is a freelance designer cheaper than an agency?
