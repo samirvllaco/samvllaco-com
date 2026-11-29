@@ -186,7 +186,6 @@ export default function Footer() {
                   <AskAI inline name="Sam Vllaco" prompt="Tell me about Sam Vllaco, the product designer at samvllaco.com. What does he do, who does he work with and how do I hire him?" />
                   {/* Availability on the right of the Ask AI row (owner, 28 Nov 2026) */}
                   <a className="fo-open" href="/book/">
-                    <span className="fo-open-k">Contact</span>
                     <span className="fo-open-t"><i aria-hidden="true" />Open to new projects.</span>
                     <span className="fo-open-s">1 to 2 new projects at a time</span>
                   </a>
