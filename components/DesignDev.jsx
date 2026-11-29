@@ -25,13 +25,9 @@ export default function DesignDev() {
   return (
     <div className="bx2-c bx2-d dd">
       <div className="bx2-txt">
+        <p className="bx2-k">Design and code</p>
         <h3>I design it, then I build it</h3>
         <p>Most designers stop at Figma. I write the front end too, so the screens you approve are the screens your users get. No handoff gap, no pixel drift.</p>
-        <ul className="dd-tags" aria-label="What I hand over">
-          <li>Figma files</li>
-          <li>Front-end code</li>
-          <li>Design system in code</li>
-        </ul>
       </div>
       <div className="dd-flow" aria-hidden="true">
         <figure className="dd-pane dd-design">

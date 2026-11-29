@@ -8103,7 +8103,7 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
    Big cell: the dithered sphere with the parts of the work orbiting it (components/BentoRun.jsx). Stat cells: label on
    top, a picture of the number in the middle (gauge, one dot per client, a rising line, a timeline), the number and
    its line at the foot. Then the work deck, the worldwide facts and the toolbox with its tilted tiles. */
-.bx2-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "a a b c" "a a w e" "d d d d" "t t t t"; gap: 1px; background: rgba(255, 255, 255, .12); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+.bx2-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "a a b c" "a a e e" "d d d d" "t t t t"; gap: 1px; background: rgba(255, 255, 255, .12); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
 .bx2-grid::after { content: ""; position: absolute; inset: -6px; z-index: 3; pointer-events: none;
   --x: rgba(255, 255, 255, .5);
   background:
@@ -8175,12 +8175,12 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
 .bt-fan li > span:first-child { display: grid; width: 36px; height: 36px; }
 .bt-fan svg { width: 100%; height: 100%; }
 @media (max-width: 1023px) {
-  .bx2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "w e" "d d" "t t"; }
+  .bx2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "e e" "d d" "t t"; }
   :root:root .bx2 .bx2-t { grid-template-columns: minmax(0, 1fr); }
   .bs-stage { flex: none; height: 340px; }
 }
 @media (max-width: 639px) {
-  .bx2-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "w" "e" "d" "t"; }
+  .bx2-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "e" "d" "t"; }
   :root:root .bx2 :is(.bx2-a, .bx2-t) { padding: 24px; }
   :root:root .bx2 .bx2-s { min-height: 0; }
   .bs-stage { height: 300px; min-height: 0; }
@@ -8818,3 +8818,9 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    ease-out now, and the plain ease-in exits use it), the big menus open in 250ms, a short press (scale .97) on buttons,
    and reduced motion keeps the fades but drops the travel. Hovers that change looks already run only with a mouse. */
 :is(.mm-btn, .mm-x, .case-fab button, .case-fab a):active { scale: .97; transition: scale .1s var(--ease-out); }
+
+/* Bento, fewer and alike (owner, 29 Nov 2026: "some bentos can be combined, we have too many; make them all the same style
+   like these"): every cell opens with the same small label (Experience, Clients, Turnaround, Design and code, Toolbox),
+   then its picture, then its lead; the work deck is gone and Turnaround runs across two columns, its line in the middle. */
+:root:root .bx2 :is(.dd, .tb, .bx2-a) .bx2-k { margin: 0 0 12px; }
+:root:root .bx2 .bx2-e .bt-time { width: min(100%, 560px); margin-inline: auto; }

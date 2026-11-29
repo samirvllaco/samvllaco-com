@@ -1,6 +1,5 @@
 import { LAST_YEAR, FIRST_YEAR, factOf } from "../lib/years";
 import Link from "next/link";
-import SwipeDeck from "./SwipeDeck";
 import Toolbox from "./Toolbox";
 import DesignDev from "./DesignDev";
 import CountUp from "./CountUp";
@@ -83,6 +82,7 @@ export default function Bento() {
             </ul>
           </div>
           <div className="bx2-txt">
+            <p className="bx2-k">End to end</p>
             <h3>From first call to handover</h3>
             <p>One senior designer the whole way. You talk to the person who does the work.</p>
           </div>
@@ -133,10 +133,8 @@ export default function Bento() {
           </div>
           <p className="bx2-n"><CountUp to={48} suffix="h" ms={1000} /><span>Most requests come back in about two days</span></p>
         </div>
-        <div className="bx2-c bx2-w bx-work bx-deck" data-reveal>
-          <h3 className="bx-t">Work</h3>
-          <SwipeDeck items={WORK.map((w) => ({ slug: w.slug, title: w.title, small: w.small, cut: cutOf(w.small), round: w.platform === "desktop", alt: w.alt, platform: w.platform, tags: w.tags }))} />
-        </div>
+        {/* The work deck cell is gone (owner, 29 Nov 2026: "some bentos can be combined, we have too many"): the work has
+            its own carousel and page; Turnaround takes its place across both columns. */}
         <DesignDev />
         <Toolbox />
       </div>

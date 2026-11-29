@@ -26,6 +26,7 @@ export default function Toolbox() {
   return (
     <div className="bx2-c bx2-t tb">
       <div className="bx2-txt">
+        <p className="bx2-k">Toolbox</p>
         <h3>Everyday toolbox</h3>
         <p>The tools I use on every project, from the first sketch to the handoff.</p>
         <ToolAll count={SHOWN.length}>

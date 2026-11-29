@@ -51,3 +51,4 @@ Selected text is white on the button blue #2f6bff everywhere (`::selection` at t
 - Never animate from scale(0) on UI that appears; hovers that change looks run only with a mouse (`(hover: hover) and (pointer: fine)`).
 - Reduced motion keeps fades and colour changes but drops movement and keyframe animations.
 - The scroll reveal and the owner's chosen scroll animations keep their own timing.
+- Bento, fewer and alike (owner, 29 Nov 2026: "some bentos can be combined, we have too many; make them all the same style"): the work deck cell is gone (the work has its own carousel and page) and Turnaround runs across two columns ("a a b c" / "a a e e"); every cell opens with the same small muted label (End to end, Experience, Clients, Turnaround, Design and code, Toolbox), then its picture, then its lead. Design and code no longer lists hand-over tags.
