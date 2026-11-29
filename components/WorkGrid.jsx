@@ -190,11 +190,13 @@ export default function WorkGrid({ cap = false }) {
         </div>
       </div>
       ) : null}
-      <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${TABS.findIndex((t) => t.id === tab)}`} className="work-panel" key={device === "mobile" && items.length && items.every((w) => PHONE_APPS[w.slug]) ? "phones" : "grid"}>
+      <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${TABS.findIndex((t) => t.id === tab)}`} className="work-panel" key={device === "mobile" && items.length && items.every((w) => PHONE_APPS[w.slug]) ? "phones" : device === "desktop" && items.length ? "desks" : "grid"}>
         {items.length === 0 ? (
           <p className="work-empty">More projects are coming soon.</p>
         ) : device === "mobile" && items.every((w) => PHONE_APPS[w.slug]) ? (
           <PhoneApps items={items} />
+        ) : device === "desktop" ? (
+          <PhoneApps items={items} desk />
         ) : (
           <div ref={grid} className={`work-grid${items.length === 1 ? " is-single" : ""}${capped ? " is-capped" : ""}`}>
             {items.map((w, i) => (

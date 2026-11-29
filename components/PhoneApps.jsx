@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { loadGsap } from "../lib/gsapLoad";
 import { reduced, watch } from "../lib/motion";
 import { PHONE_APPS } from "../lib/phones";
@@ -20,8 +20,7 @@ function slide(t, left, opts = {}) {
 }
 
 // One mobile app per card: its screens in a phone you can swipe or step through, then the app icon, name and one line.
-function PhoneApp({ slug, title }) {
-  const a = PHONE_APPS[slug];
+function PhoneApp({ slug, title, a, desk }) {
   const track = useRef(null);
   const [i, setI] = useState(0);
   const n = a.screens.length;
@@ -34,6 +33,40 @@ function PhoneApp({ slug, title }) {
       if (t) setI(Math.round(t.scrollLeft / Math.max(1, t.clientWidth)));
     });
   };
+  // Autoplay (owner, 29 Nov 2026: "do autoplay swap"): while at least half the card is on screen, the screens glide to
+  // the next one every 3.5s and wrap at the end; the active dot fills as a timer. Hover, focus or a finger on the card
+  // holds it; leaving resumes. Hidden tabs and reduced motion never autoplay.
+  const stage = useRef(null);
+  const [auto, setAuto] = useState(false);
+  useEffect(() => {
+    const el = stage.current, t = track.current;
+    if (!el || !t || n < 2 || reduced()) return undefined;
+    let vis = false, hold = false, timer = 0, alive = true;
+    const run = () => {
+      clearTimeout(timer);
+      const on = vis && !hold && !document.hidden;
+      setAuto(on);
+      if (!on) return;
+      timer = setTimeout(() => {
+        const cur = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+        slide(t, ((cur + 1) % n) * t.clientWidth, { duration: 0.7 }).then(() => { if (alive) run(); });
+      }, 3500);
+    };
+    const holdOn = () => { hold = true; run(); };
+    const holdOff = () => { hold = false; run(); };
+    const off = watch(el, (v) => { vis = v; run(); }, { threshold: 0.5 });
+    el.addEventListener("pointerenter", holdOn); el.addEventListener("pointerleave", holdOff);
+    el.addEventListener("focusin", holdOn); el.addEventListener("focusout", holdOff);
+    el.addEventListener("touchstart", holdOn, { passive: true }); el.addEventListener("touchend", holdOff);
+    document.addEventListener("visibilitychange", run);
+    return () => {
+      alive = false; clearTimeout(timer); off();
+      el.removeEventListener("pointerenter", holdOn); el.removeEventListener("pointerleave", holdOff);
+      el.removeEventListener("focusin", holdOn); el.removeEventListener("focusout", holdOff);
+      el.removeEventListener("touchstart", holdOn); el.removeEventListener("touchend", holdOff);
+      document.removeEventListener("visibilitychange", run);
+    };
+  }, [n]);
   const go = (d) => {
     const t = track.current;
     if (!t) return;
@@ -42,15 +75,18 @@ function PhoneApp({ slug, title }) {
   };
   return (
     <li className="pa">
-      <div className="pa-stage" role="group" aria-roledescription="carousel" aria-label={`${a.name} screens`}>
+      <div ref={stage} className={`pa-stage${auto ? " is-auto" : ""}`} role="group" aria-roledescription="carousel" aria-label={`${a.name} screens`}>
         <span className="pa-tag">{a.tag}</span>
-        <span className="pa-dots" aria-hidden="true">{a.screens.map((s, k) => <i key={s.src} className={k === i ? "is-on" : undefined} />)}</span>
+        <span className="pa-dots" aria-hidden="true">{a.screens.map((s, k) => <i key={k === i ? `${s.src}-on` : s.src} className={k === i ? "is-on" : undefined} />)}</span>
         <div className="pa-track" ref={track} onScroll={onScroll} tabIndex={0} aria-label={`${a.name}, screen ${i + 1} of ${n}`}
           onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } }}>
           {a.screens.map((s, k) => (
             <div className="pa-slide" key={s.src}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.src} width={s.w} height={s.h} alt={`${a.name} screen ${k + 1}`} loading="lazy" decoding="async" />
+              {desk
+                // Desktop screens zoom on click (ShotZoom); the case study opens only from the row under the card.
+                ? <img src={s.src} width={s.w} height={s.h} alt={s.alt || `${a.name} screen ${k + 1}`} loading={k ? "lazy" : undefined} decoding="async" data-zoom="1" role="button" tabIndex={0} aria-label={`Zoom in: ${s.alt || `${a.name} screen ${k + 1}`}`} />
+                : <img src={s.src} width={s.w} height={s.h} alt={`${a.name} screen ${k + 1}`} loading="lazy" decoding="async" />}
             </div>
           ))}
         </div>
@@ -90,14 +126,6 @@ function useRise(ref) {
       clearTimeout(t); t = setTimeout(() => { batch = []; }, 60);
       g.to(ph, { opacity: 1, y: 0, scale: 1, duration: 0.9, delay: d, ease: "power3.out", clearProps: "transform,opacity" });
       if (meta) g.to(meta, { opacity: 1, y: 0, duration: 0.6, delay: d + 0.25, ease: "power2.out", clearProps: "transform,opacity" });
-      // Once the phone has landed, it swipes to the next screen and back, so people see the screens move and can swipe.
-      const tr = ph;
-      if (tr && tr.scrollWidth > tr.clientWidth + 4) {
-        g.delayedCall(d + 1.1, () => {
-          if (tr.scrollLeft > 4 || tr.matches(":hover")) return;
-          slide(tr, tr.clientWidth * 0.32, { duration: 0.55, ease: "power2.inOut" }).then(() => slide(tr, 0, { duration: 0.7, ease: "power3.out" }));
-        });
-      }
     };
     const offs = [];
     loadGsap().then((x) => {
@@ -110,9 +138,19 @@ function useRise(ref) {
   }, [ref]);
 }
 
-export default function PhoneApps({ items }) {
-  const list = items.filter((w) => PHONE_APPS[w.slug]);
+// Desktop projects as the same swipe card (owner, 29 Nov 2026: "make desktop portfolio also swipable like mobile", only
+// under the Desktop filter so the All grid keeps its hover animation). Screens are the case study's own 4:3 slides; the
+// logo slide and long full-page shots are left out.
+function deskApp(w) {
+  const rest = (w.moreScreens || w.screens || []).filter((s) => s.h * 4 === s.w * 3);
+  const first = { src: w.big, w: w.w, h: w.h, alt: w.alt };
+  const b = BRANDS[w.slug];
+  return { name: (b && b.name) || w.title, line: w.sub, tag: w.tags[0], icon: { bg: "var(--gray-750)", fg: "var(--gray-50)", t: ((b && b.name) || w.title)[0] }, screens: [first, ...rest].filter((s, k, all) => all.findIndex((x) => x.src.split("?")[0] === s.src.split("?")[0]) === k) };
+}
+
+export default function PhoneApps({ items, desk = false }) {
+  const list = desk ? items : items.filter((w) => PHONE_APPS[w.slug]);
   const ul = useRef(null);
   useRise(ul);
-  return <ul className="pa-grid" ref={ul}>{list.map((w) => <PhoneApp key={w.slug} slug={w.slug} title={w.title} />)}</ul>;
+  return <ul className={`pa-grid${desk ? " is-desk" : ""}`} ref={ul}>{list.map((w) => <PhoneApp key={w.slug} slug={w.slug} title={w.title} desk={desk} a={desk ? deskApp(w) : PHONE_APPS[w.slug]} />)}</ul>;
 }
