@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { loadGsap } from "../lib/gsapLoad";
+import { reduced, watch } from "../lib/motion";
 import { PHONE_APPS } from "../lib/phones";
 import { BRANDS } from "../lib/brands";
 
@@ -56,7 +58,40 @@ function PhoneApp({ slug, title }) {
   );
 }
 
+// Phones rise in as they reach the screen (owner, 29 Nov 2026: "make phones appear with gsap animation smoothly"): the phone
+// lifts 40px and settles from 96% while it fades in, then the app row follows. Each card plays once; cards that come into
+// view together step 90ms apart. Reduced motion shows everything at once. Hidden before first paint so nothing flashes.
+function useRise(ref) {
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!root || reduced()) return undefined;
+    const cards = [...root.querySelectorAll(".pa")];
+    const parts = (c) => [c.querySelector(".pa-track"), c.querySelector(".pa-meta")].filter(Boolean);
+    cards.forEach((c) => parts(c).forEach((el, k) => { el.style.opacity = "0"; el.style.transform = k ? "translateY(12px)" : "translateY(40px) scale(.96)"; }));
+    let g = null, alive = true, batch = [], t = 0;
+    const show = (c) => {
+      const [ph, meta] = parts(c);
+      if (!g) { [ph, meta].forEach((el) => { if (el) { el.style.opacity = ""; el.style.transform = ""; } }); return; }
+      const d = batch.length * 0.09;
+      batch.push(c);
+      clearTimeout(t); t = setTimeout(() => { batch = []; }, 60);
+      g.to(ph, { opacity: 1, y: 0, scale: 1, duration: 0.9, delay: d, ease: "power3.out", clearProps: "transform,opacity" });
+      if (meta) g.to(meta, { opacity: 1, y: 0, duration: 0.6, delay: d + 0.25, ease: "power2.out", clearProps: "transform,opacity" });
+    };
+    const offs = [];
+    loadGsap().then((x) => {
+      if (!alive) return;
+      g = x;
+      if (g) cards.forEach((c) => g.set(parts(c)[0], { y: 40, scale: 0.96 }));
+      cards.forEach((c) => { const off = watch(c, (on) => { if (on) { off(); show(c); } }, { threshold: 0.2 }); offs.push(off); });
+    });
+    return () => { alive = false; clearTimeout(t); offs.forEach((f) => f()); };
+  }, [ref]);
+}
+
 export default function PhoneApps({ items }) {
   const list = items.filter((w) => PHONE_APPS[w.slug]);
-  return <ul className="pa-grid">{list.map((w) => <PhoneApp key={w.slug} slug={w.slug} title={w.title} />)}</ul>;
+  const ul = useRef(null);
+  useRise(ul);
+  return <ul className="pa-grid" ref={ul}>{list.map((w) => <PhoneApp key={w.slug} slug={w.slug} title={w.title} />)}</ul>;
 }
