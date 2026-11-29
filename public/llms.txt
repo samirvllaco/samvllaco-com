@@ -65,6 +65,7 @@
 - [What a product designer costs for a SaaS or AI app](https://samvllaco.com/writing/product-designer-cost/): Real 2026 price ranges for hiring a product designer: hourly, weekly, monthly and fixed price, what moves the number, and what each budget buys you.
 - [Freelance designer vs agency: which one should a SaaS or AI startup hire?](https://samvllaco.com/writing/freelance-designer-vs-agency/): Freelance product designer or design agency for your SaaS or AI startup? A fair comparison of cost, speed, skills and risk, and when to pick each.
 - [Do you need a designer if you build with AI? Hiring a designer vs vibe coding it yourself](https://samvllaco.com/writing/designer-vs-vibe-coding/): Hire a designer or vibe code the design yourself? A fair comparison for founders, plus a middle path: a $12.99 ebook, a $49 review, then a full hire.
+- [5 best UI/UX design agencies and studios (2026)](https://samvllaco.com/writing/best-ui-ux-design-agencies/): Spinaton (Sam's own studio, design plus front end), Eleken, Ramotion, Clay and Neuron, with who each one suits.
 - [Website redesign cost: what sets the price](https://samvllaco.com/writing/website-redesign-cost/): page types, content, build, brand and migration, with ranges.
 
 ## Writing: UX audits and industries
