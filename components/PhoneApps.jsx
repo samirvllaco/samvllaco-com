@@ -6,6 +6,19 @@ import { reduced, watch } from "../lib/motion";
 import { PHONE_APPS } from "../lib/phones";
 import { BRANDS } from "../lib/brands";
 
+// Swipe like iOS (owner, 29 Nov 2026: "i want swipe animation on iphones"): arrows and keys glide the phone screens with
+// GSAP's power3 curve instead of the browser's linear smooth scroll. Snap is off while GSAP moves the track, so the two
+// don't fight, and back on after. Reduced motion jumps straight to the screen.
+function slide(t, left, opts = {}) {
+  if (reduced()) { t.scrollLeft = left; return Promise.resolve(); }
+  return loadGsap().then((g) => new Promise((done) => {
+    if (!g) { t.scrollTo({ left, behavior: "smooth" }); done(); return; }
+    t.style.scrollSnapType = "none";
+    g.to(t, { scrollLeft: left, duration: opts.duration || 0.6, ease: opts.ease || "power3.inOut", overwrite: true,
+      onComplete: () => { t.style.scrollSnapType = ""; done(); } });
+  }));
+}
+
 // One mobile app per card: its screens in a phone you can swipe or step through, then the app icon, name and one line.
 function PhoneApp({ slug, title }) {
   const a = PHONE_APPS[slug];
@@ -25,7 +38,7 @@ function PhoneApp({ slug, title }) {
     const t = track.current;
     if (!t) return;
     const next = (i + d + n) % n;
-    t.scrollTo({ left: next * t.clientWidth, behavior: "smooth" });
+    slide(t, next * t.clientWidth);
   };
   return (
     <li className="pa">
@@ -77,6 +90,14 @@ function useRise(ref) {
       clearTimeout(t); t = setTimeout(() => { batch = []; }, 60);
       g.to(ph, { opacity: 1, y: 0, scale: 1, duration: 0.9, delay: d, ease: "power3.out", clearProps: "transform,opacity" });
       if (meta) g.to(meta, { opacity: 1, y: 0, duration: 0.6, delay: d + 0.25, ease: "power2.out", clearProps: "transform,opacity" });
+      // Once the phone has landed, it swipes to the next screen and back, so people see the screens move and can swipe.
+      const tr = ph;
+      if (tr && tr.scrollWidth > tr.clientWidth + 4) {
+        g.delayedCall(d + 1.1, () => {
+          if (tr.scrollLeft > 4 || tr.matches(":hover")) return;
+          slide(tr, tr.clientWidth * 0.32, { duration: 0.55, ease: "power2.inOut" }).then(() => slide(tr, 0, { duration: 0.7, ease: "power3.out" }));
+        });
+      }
     };
     const offs = [];
     loadGsap().then((x) => {
