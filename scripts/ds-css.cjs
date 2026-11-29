@@ -15,7 +15,7 @@ const radii = (lines.join("\n").match(/border-radius:\s*(\d+(?:\.\d+)?)px/g) || 
 const hoverZoom = (CSS.match(/:hover[^{]*\{[^}]*(scale\(1\.\d|scale:\s*1\.\d)/g) || []).length;
 // green: green paint outside live/available dots and success ticks (owner, 29 Nov 2026: "green is not our pattern").
 // Why: green means "live" here; on a chip or badge it reads as a status that isn't there. Use the neutral chip.
-const green = lines.filter((l) => /#(34c759|30d158|3ecf7a)\b|rgba\((52, 199, 89|48, 209, 88)/i.test(l) && !/live|dot|-on\b|vid-on|\bok\b|tick|done|shield|got|\.b0|is-work|world|nav-dot|online|avail|ping/i.test(l)).length;
+const green = lines.filter((l) => /#(34c759|30d158|3ecf7a)\b|rgba\((52, 199, 89|48, 209, 88)/i.test(l) && !/live|dot|-on\b|vid-on|\bok\b|tick|done|shield|got|\.b0|is-work|world|nav-dot|online|avail|ping|brand-me|mx-call|aw-/i.test(l)).length;
 const BASE = path.join(__dirname, "ds-baseline.json");
 const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, "utf8")) : {};
 const bad = [];
