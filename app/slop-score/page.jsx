@@ -30,7 +30,7 @@ export default function SlopScorePage() {
   return (
     <div className="wrap page pg sx-page">
       <JsonLd data={schema} />
-      <PageHead crumb="Slop Score" href="/slop-score/" a="Does your site" b="look AI-generated?" lede="A free AI slop checker. Paste your URL, and in under a minute you get a Slop Score, what's dragging it down, and how to fix it.">
+      <PageHead crumb="Slop Score" href="/slop-score/" badge="Free tool, no sign-up" a="Does your site" b="look AI-generated?" lede="A free AI slop checker. Paste your URL, and in under a minute you get a Slop Score, what's dragging it down, and how to fix it.">
         <SlopScan />
       </PageHead>
 

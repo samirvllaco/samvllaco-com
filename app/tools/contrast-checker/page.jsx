@@ -26,7 +26,7 @@ export default function Page() {
   return (
     <div className="wrap page pg tl-page">
       <JsonLd data={SCHEMA} />
-      <PageHead crumb="Free tools" href="/tools/" a="Color contrast" b="checker." lede="Check if your text is readable for everyone, and get a passing color in one click." />
+      <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Color contrast" b="checker." lede="Check if your text is readable for everyone, and get a passing color in one click." />
       <ContrastChecker />
       <section className="tl-how" aria-labelledby="tl-how-h">
         <h2 id="tl-how-h">How it works</h2>
