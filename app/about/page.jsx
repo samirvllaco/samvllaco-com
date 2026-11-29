@@ -32,7 +32,8 @@ export default function About() {
   return (
     <div className="wrap page pg">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", "@id": `${SITE.url}/about/#page`, url: `${SITE.url}/about/`, name: "About Sam Vllaco", mainEntity: { "@id": PERSON_ID } }} />
-      <PageHead crumb="About" href="/about/" a="I design apps." b="I also ship my own." />
+      {/* Design and build (owner, 29 Nov 2026: "should say I design and develop your app and make it production ready"). */}
+      <PageHead crumb="About" href="/about/" a="I design your app." b="Then I build it, production ready." />
       <div className="ab-wrap">
       <div className="ab-photo">
         <AboutPortrait />
