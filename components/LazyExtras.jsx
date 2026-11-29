@@ -12,7 +12,8 @@ const AskSam = dynamic(() => import("./AskSam"), { ssr: false });
 const WidgetLoops = dynamic(() => import("./WidgetLoops"), { ssr: false });
 const HeadReveal = dynamic(() => import("./HeadReveal"), { ssr: false });
 const CtaNudge = dynamic(() => import("./CtaNudge"), { ssr: false });
+const GradHover = dynamic(() => import("./GradHover"), { ssr: false });
 
 export default function LazyExtras() {
-  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><HeroDots /><AskSam /><WidgetLoops /><HeadReveal /><CtaNudge /></>);
+  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><HeroDots /><AskSam /><WidgetLoops /><HeadReveal /><CtaNudge /><GradHover /></>);
 }
