@@ -23,12 +23,16 @@ const EYE_Y = 39.5, PUP_L = 42.3, PUP_R = 59.4;
 // The lens can run past the photo onto the page: the canvas is PAD px bigger on every side, and outside the photo the
 // lens shows the page colour with the same grid and guide lines, so it joins the background (owner, 27 Nov 2026).
 const PAD = 140;
+// Only the wireframe mask stays on the photo (owner, 29 Nov 2026: "hide all animations here, just keep the last
+// animation"): the hover lens, the layer boxes, the plan, design, build panel and the hint are off. Set ALL to true to
+// bring them back; their code is kept.
+const ALL = false;
 
 export default function AboutPortrait() {
   const box = useRef(null), cv = useRef(null), img = useRef(null);
   useEffect(() => {
     const el = box.current, c = cv.current, im = img.current;
-    if (!el || !c || !im) return;
+    if (!ALL || !el || !c || !im) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0, H = 0, dpr = 1, ascii = null, spec = null, lens = null, raf = 0;
     let mx = -9999, my = -9999, r = 0, want = 0, scan = -1, scanT = 0, cx = -1, cy = -1, moving = false;
@@ -158,7 +162,7 @@ export default function AboutPortrait() {
       <span className="ap-pic">
       <img ref={img} src="/me/sam-front-840.webp?v=1" srcSet="/me/sam-front-480.webp?v=1 480w, /me/sam-front-840.webp?v=1 840w, /me/sam-front-1254.webp?v=1 1254w" sizes="(max-width: 860px) 100vw, 440px" width="1254" height="1254" alt="Sam Vllaco, front facing, in a black t-shirt" fetchPriority="high" decoding="async" />
       </span>
-      <span className="ap-layers" aria-hidden="true">
+      {ALL ? <span className="ap-layers" aria-hidden="true">
         {LAYERS.filter((L) => DRAW.includes(L[0])).map((L, i) => {
           const n = DRAW.indexOf(L[0]);
           return (
@@ -167,11 +171,11 @@ export default function AboutPortrait() {
             </span>
           );
         })}
-      </span>
+      </span> : null}
       <AboutMesh />
-      <canvas ref={cv} className="ap-cv" aria-hidden="true" />
-      <AboutWork />
-      <figcaption className="ap-hint" aria-hidden="true"><span className="ap-fine">Hover to look inside</span><span className="ap-touch">Tap to scan</span></figcaption>
+      {ALL ? <canvas ref={cv} className="ap-cv" aria-hidden="true" /> : null}
+      {ALL ? <AboutWork /> : null}
+      {ALL ? <figcaption className="ap-hint" aria-hidden="true"><span className="ap-fine">Hover to look inside</span><span className="ap-touch">Tap to scan</span></figcaption> : null}
     </figure>
   );
 }
