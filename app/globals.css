@@ -7180,8 +7180,8 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   :root:root .mm-x, :root:root .mm-btn { border-radius: var(--r-sm); }
   :root:root .mm-sheet nav .mm-row > a { margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-inner); }
   :root:root .mm-sheet nav :is(.mm-arr, .mm-chev) { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--muted); }
-  :root:root .mm-sheet nav .mm-name[aria-expanded="true"] .mm-chev { rotate: 90deg; color: var(--text); }
-  :root:root .mm-sheet nav .mm-tog[aria-expanded="true"] .mm-chev { rotate: 90deg; }
+  :root:root .mm-sheet nav .mm-name[aria-expanded="true"] .mm-chev { rotate: 180deg; color: var(--text); }
+  :root:root .mm-sheet nav .mm-tog[aria-expanded="true"] .mm-chev { rotate: 180deg; }
 }
 
 /* Ask Sam's AI on phones (owner, 28 Nov 2026: "make it more breathable, remove or simplify AI features so it's more

@@ -100,7 +100,7 @@ export default function MobileMenu() {
                       <div className="mm-row">
                         <button type="button" className="mm-name" aria-expanded={sub === l.href} aria-controls={`mm-sub-${l.label}`} onClick={() => setSub(sub === l.href ? null : l.href)}>
                           {l.label}
-                          <svg className="mm-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                          <svg className="mm-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </button>
                       </div>
                     ) : (
@@ -109,12 +109,12 @@ export default function MobileMenu() {
                         {l.dot ? <i className="nav-dot" aria-hidden="true" /> : null}
                         {l.label}
                         {l.tag ? <span className="top-badge">{l.tag}</span> : null}
-                        {SUB[l.href] ? null : <svg className="mm-arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                        {/* Single pages carry no icon; only items that open a sub-list show a chevron (owner, 29 Nov 2026: "no dropdown no arrow"). */}
                       </Link>
                       {SUB[l.href] ? (
                         <button type="button" className="mm-tog" aria-expanded={sub === l.href} aria-controls={`mm-sub-${l.label}`} onClick={() => setSub(sub === l.href ? null : l.href)}>
                           <span className="sr-only">{sub === l.href ? "Hide" : "Show"} {l.label} pages</span>
-                          <svg className="mm-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                          <svg className="mm-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </button>
                       ) : null}
                     </div>
