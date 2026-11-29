@@ -17,36 +17,44 @@ export default function GradHover() {
     const still = reduced();
     let g = null;
     const ready = loadGsap().then((x) => { g = x; return x; });
-    const hit = (e) => {
-      const card = e.target.closest && e.target.closest(SEL);
-      return card && !(e.relatedTarget && card.contains(e.relatedTarget)) ? card : null;
+    // Each lit card is tracked, and fades on its own pointerleave (reliable, unlike a delegated pointerout), when the
+    // page scrolls it out from under a still pointer, or when the window loses the pointer (owner, 29 Nov 2026: "the
+    // blue hover sometimes stays when the mouse leaves").
+    const lit = new Set();
+    const off = (card) => {
+      if (!lit.delete(card)) return;
+      if (g) { g.killTweensOf(card); g.to(card, { "--gh-o": 0, duration: 0.35, ease: "power2.out" }); }
+      else card.style.setProperty("--gh-o", "0");
     };
     const over = (e) => {
-      const card = hit(e);
-      if (!card) return;
+      const card = e.target.closest && e.target.closest(SEL);
+      if (!card || lit.has(card)) return;
+      lit.add(card);
+      card.addEventListener("pointerleave", () => off(card), { once: true });
       ready.then((x) => {
-        if (!x) return;
-        x.to(card, { "--gh-o": 1, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-        if (!still) x.fromTo(card, { "--gh-s": 1.16, "--gh-r": -6 }, { "--gh-s": 1, "--gh-r": 0, duration: 0.9, ease: "power3.out", overwrite: "auto" });
+        if (!x || !lit.has(card)) return; // left before GSAP was ready: never light it late
+        x.to(card, { "--gh-o": 1, duration: 0.5, ease: "power2.out", overwrite: "auto" });
+        if (!still) x.fromTo(card, { "--gh-s": 1.16, "--gh-r": -6 }, { "--gh-s": 1, "--gh-r": 0, duration: 0.8, ease: "power3.out", overwrite: "auto" });
       });
     };
-    const out = (e) => {
-      const card = hit(e);
-      if (card && g) g.to(card, { "--gh-o": 0, duration: 0.45, ease: "power2.out", overwrite: "auto" });
-    };
+    const sweep = () => { lit.forEach((card) => { if (!card.matches(":hover")) off(card); }); };
     const move = (e) => {
+      sweep();
       if (!g || still) return;
       const card = e.target.closest && e.target.closest(SEL);
-      if (!card) return;
+      if (!card || !lit.has(card)) return;
       const r = card.getBoundingClientRect();
       g.to(card, { "--gh-x": ((e.clientX - r.left) / r.width - 0.5) * 12, "--gh-y": ((e.clientY - r.top) / r.height - 0.5) * 10, duration: 0.8, ease: "power3.out", overwrite: "auto" });
     };
+    const all = () => lit.forEach(off);
+    addEventListener("scroll", sweep, { passive: true });
+    document.documentElement.addEventListener("pointerleave", all);
+    addEventListener("blur", all);
     document.addEventListener("pointerover", over);
-    document.addEventListener("pointerout", out);
     document.addEventListener("pointermove", move, { passive: true });
     return () => {
       document.removeEventListener("pointerover", over);
-      document.removeEventListener("pointerout", out);
+      removeEventListener("scroll", sweep); document.documentElement.removeEventListener("pointerleave", all); removeEventListener("blur", all);
       document.removeEventListener("pointermove", move);
     };
   }, []);

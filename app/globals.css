@@ -1618,7 +1618,13 @@ html.tone-fade, html.tone-fade body, html.tone-fade *, html.tone-fade *::before,
 .sd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sd-hint { margin: 0; font-size: .8125rem; color: var(--muted); text-align: center; }
 .sd-btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--card-2, #1a1a1d); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: transform .25s var(--ease-out), background-color .25s; }
-@media (hover: hover) and (pointer: fine) { .sd-btn:hover { transform: scale(1.08); } } .sd-btn:active { transform: scale(.94); }
+/* Arrow buttons use the site's hover, no zoom (owner, 29 Nov 2026: "don't zoom buttons on hover, use our hover effects"):
+   a layer wipes in from the left and the arrow nudges 3px its own way; a press sinks to .97. */
+.sd-btn { position: relative; isolation: isolate; overflow: hidden; }
+.sd-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .1); transform: scaleX(0); transform-origin: left center; transition: transform .35s var(--ease-out); }
+.sd-btn svg { transition: translate .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .sd-btn:not(:disabled):hover::before { transform: scaleX(1); } .sd-btn:not(:disabled):hover svg { translate: 3px 0; } .sd-btn:not(:disabled)[aria-label^="Previous"]:hover svg { translate: -3px 0; } }
+.sd-btn:active { transform: scale(.97); }
 .sd-btn:focus-visible, .sd-topcard:focus-visible { outline: 3px solid rgba(98, 193, 253, .6); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .sd-card, .sd-topcard { transition: none; animation: none; } }
 
@@ -2811,8 +2817,8 @@ a, button, summary, [role="button"], label { -webkit-tap-highlight-color: transp
   }
   /* 11 Buttons no longer rise on hover (owner, 27 Nov 2026); call buttons wipe instead, see "Button hover wipe" */
   @media (hover: hover) {
-    :is(.btn, .sd-btn, .to-top):hover { translate: 0 -2px; }
-    :is(.btn, .sd-btn, .to-top):hover:active { translate: 0 1px; }
+    :is(.btn, .to-top):hover { translate: 0 -2px; }
+    :is(.btn, .to-top):hover:active { translate: 0 1px; }
   }
 
   /* 2 Anticipation: icons pull back first, then swing through (wind-up easing) */
