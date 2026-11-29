@@ -40,6 +40,28 @@ export const ERRORS = {
 
 // The wait, made worth watching: the visitor's own site in a browser frame as soon as it renders, a scan line over it,
 // real steps from the server, an honest progress bar and one rule from my book at a time.
+// The steps as a track (owner, 29 Nov 2026: "show steps with icons, the current step and the final step, for UX"):
+// your site, your email, your score. Done steps show a check, the current one is lit blue, the result waits at the end.
+const TRACK = [
+  ["Step 1", "Your site", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c-2.5 2.6-3.6 5.6-3.6 9s1.1 6.4 3.6 9M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9"],
+  ["Step 2", "Your email", "M4 6h16v12H4zM4.5 6.5l7.5 6 7.5-6"],
+  ["Result", "Your score", "M4.5 16.5a7.5 7.5 0 1 1 15 0M12 16.5l3.5-4.5M8 16.5h8"],
+];
+function Track({ at }) {
+  return (
+    <ol className="sx-track" aria-label="Progress">
+      {TRACK.map(([k, t, d], i) => (
+        <li key={t} className={i < at ? "is-done" : i === at ? "is-on" : undefined} aria-current={i === at ? "step" : undefined}>
+          <span className="sx-track-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d={i < at ? "M5 12.5l4.5 4.5L19 7.5" : d} /></svg>
+          </span>
+          <span className="sx-track-t"><em>{k}</em>{t}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function Live({ url, shot, step, secs }) {
   const domain = url.replace(/^https?:\/\//, "").replace(/\/.*$/, "") || "your site";
   // The review is the long step; after 18 seconds in it, show the last step so the list keeps moving.
@@ -198,7 +220,8 @@ export default function SlopScan() {
   const showNotify = ["rate_hour", "rate_day", "cap"].includes(code);
 
   return (
-    <div className="sx-tool">
+    <div className="sx-tool" data-stage={busy ? "scan" : stage}>
+      {status && !status.ready ? null : <Track at={busy ? 2 : stage === "mail" ? 1 : 0} />}
       {busy ? (
         <Live url={url} shot={shot} step={step} secs={secs} />
       ) : status && !status.ready ? (
@@ -217,8 +240,7 @@ export default function SlopScan() {
         <div className="sx-steps-box" ref={box}>
           {stage === "site" ? (
             <form className="sx-form sx-step" onSubmit={toMail} noValidate>
-              <p className="sx-dots sx-anim" aria-hidden="true"><i className="is-on" /><i /><i /></p>
-              <label className="sx-label sx-anim" htmlFor="sx-url">Step 1 of 2: your website</label>
+              <label className="sx-label sx-anim" htmlFor="sx-url">Your website</label>
               <div className="sx-row sx-anim">
                 <input id="sx-url" className="sx-input" type="text" inputMode="url" autoComplete="url" placeholder="yoursite.com" value={url} onChange={(e) => setUrl(e.target.value)} aria-describedby="sx-err sx-hint" aria-invalid={code === "invalid" ? true : undefined} />
                 <button className="hero2-btn hero2-btn-primary" type="submit" disabled={!status}>Next<CallIcon /></button>
@@ -228,10 +250,9 @@ export default function SlopScan() {
               {owner ? <p className="sx-note" role="status">Owner mode: no captcha, no daily limit. Turn off with #owner-off.</p> : null}
             </form>
           ) : (
-            <form className="sx-form sx-step" onSubmit={scan} noValidate>
-              <p className="sx-dots sx-anim" aria-hidden="true"><i className="is-on" /><i className="is-on" /><i /></p>
+            <form className="sx-form sx-step sx-step-mail" onSubmit={scan} noValidate>
               <div className="sx-for sx-anim"><span>Checking</span><b>{url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</b><button type="button" className="sx-back" onClick={() => goStage("site")}>Change</button></div>
-              <label className="sx-label sx-anim" htmlFor="sx-mail">Step 2 of 2: where should I send your score?</label>
+              <label className="sx-label sx-anim" htmlFor="sx-mail">Where should I send your score?</label>
               <input id="sx-mail" className="sx-input sx-anim" type="email" autoComplete="email" placeholder="you@company.com (optional)" value={mail.email} onChange={(e) => setMail((m) => ({ ...m, email: e.target.value }))} aria-describedby="sx-err" aria-invalid={code === "email" ? true : undefined} />
               <label className="sx-check sx-anim"><input type="checkbox" checked={mail.consent} onChange={(e) => setMail((m) => ({ ...m, consent: e.target.checked }))} /> Also send me 3 short emails with fixes for sites like mine. One click to stop.</label>
               <div className="sx-get sx-anim">
