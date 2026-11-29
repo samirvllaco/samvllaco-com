@@ -109,7 +109,7 @@ export default function MobileMenu() {
                         {l.dot ? <i className="nav-dot" aria-hidden="true" /> : null}
                         {l.label}
                         {l.tag ? <span className="top-badge">{l.tag}</span> : null}
-                        {SUB[l.href] ? null : <svg className="mm-arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                        {SUB[l.href] ? null : <svg className="mm-arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                       </Link>
                       {SUB[l.href] ? (
                         <button type="button" className="mm-tog" aria-expanded={sub === l.href} aria-controls={`mm-sub-${l.label}`} onClick={() => setSub(sub === l.href ? null : l.href)}>

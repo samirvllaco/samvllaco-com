@@ -8606,7 +8606,8 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   :root:root .ask-panel { gap: 20px; padding-inline: 24px; }
   :root:root .ask-hat { display: none; }
   :root:root .ask-head { gap: 12px; padding-bottom: 16px; }
-  :root:root .ask-chips { flex-wrap: wrap; gap: 8px; overflow: visible; mask-image: none; -webkit-mask-image: none; margin-inline: 0; padding: 0; }
+  /* One row that scrolls sideways and fades at the edges (owner, 29 Nov 2026: "same line, not break, fade and scrollable so we earn space"). */
+  :root:root .ask-chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 48px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 48px), transparent 100%); }
   :root:root .ask-chips li:not(.is-m) { display: none; }
   :root:root .ask-panel.has-msgs .ask-chips { display: none; }
   :root:root .ask-chips :is(button, a) { min-height: 44px; }
@@ -8795,3 +8796,6 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 .tp-prompt > p { max-width: var(--prose); color: var(--muted); }
 .tp-prompt .art-code, .tp-prompt pre { max-width: var(--prose); }
 .tp-list b a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+/* Phones: while the case study bar is up, the AI key steps aside so it never peeks out beside the bar as a second face
+   (owner, 29 Nov 2026: "this appears twice, it's a duplicate"); it comes back when the bar goes. */
+@media (max-width: 760px) { body:has(.case-fab.is-on) .ask-pill { opacity: 0; pointer-events: none; translate: 0 12px; transition: opacity .25s var(--ease-out), translate .25s var(--ease-out); } }
