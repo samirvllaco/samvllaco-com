@@ -3,13 +3,13 @@ import { useEffect } from "react";
 import { loadGsap } from "../lib/gsapLoad";
 import { finePointer, reduced } from "../lib/motion";
 
-// Gradient hover (owner, 29 Nov 2026: "use gradient on some hovers, faded, with a GSAP smooth appear", after a blurred
-// cream, ember and graphite streak). On the tool cards (home, /tools/ and the Resources menu) a faded streak of that
-// gradient (the card's ::before, see globals.css) fades in behind the card's content, settles from a slight zoom and
+// Gradient hover (owner, 29 Nov 2026: "use gradient on some hovers, faded, with a GSAP smooth appear"; then "make it
+// rich blue gradient with my branding, add it to more places"). On the tool cards (home, /tools/, the Resources menu),
+// the What I do cards, the service cards and the resources page cards a blurred streak of the brand blues (the card's ::before, see globals.css) fades in behind the card's content, settles from a slight zoom and
 // tilt and leans toward the pointer; it fades out on leave. GSAP eases the card's --gh-* values; nothing is added to
 // the card's markup. The bright part sits behind the thumbnail, so every word keeps 4.5:1. Mouse only; reduced motion
 // gets the fade without the movement.
-const SEL = ".hres-card, .tl-list a, .mx-tools-row a";
+const SEL = ".hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a";
 
 export default function GradHover() {
   useEffect(() => {
