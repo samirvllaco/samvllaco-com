@@ -46,7 +46,7 @@ export function BookAlt() {
       const f = flight(g);
       d.classList.remove("is-in");
       g.timeline({ onComplete: () => { g.set([f.card, f.to, ...f.rest], { clearProps: "all" }); done(); } })
-        .to(f.rest, { opacity: 0, y: 6, duration: .2, ease: "power2.in" }, 0)
+        .to(f.rest, { opacity: 0, y: 6, duration: .2, ease: "power2.out" }, 0)
         .to(f.to, { x: f.dx, y: f.dy, scale: f.s, duration: .55, ease: "expo.inOut" }, .05)
         .to(f.card, { opacity: 0, clipPath: "inset(22% 22% 40% 22% round 8px)", duration: .45, ease: "expo.inOut" }, .08);
     });

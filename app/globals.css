@@ -153,7 +153,7 @@ ul.clean li::before { content: ""; position: absolute; left: 0; top: 0.7em; widt
 .product .plate-text { display: grid; gap: 8px; }
 .product .plate-text p { color: var(--muted); }
 .plate .plate-tag { position: relative; z-index: 2; align-self: flex-start; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #36485c; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .plate::before, .badge::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: opacity, color, background-color, border-color, box-shadow !important; animation: none !important; } .plate::before, .badge::after { display: none; } }
 
 /* header badge */
 .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-body); font-weight: 600; letter-spacing: -0.01em; min-height: 44px; }
@@ -333,8 +333,8 @@ body { background-image: url(/stars-b.svg), url(/stars-a.svg); background-size: 
 :root {
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
-  --ease-out: cubic-bezier(.22, 1, .36, 1);        /* things entering */
-  --ease-in: cubic-bezier(.64, 0, .78, 0);         /* things leaving */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);        /* things entering (owner, 29 Nov 2026: Emil Kowalski's strong ease-out) */
+  --ease-in: cubic-bezier(.23, 1, .32, 1);          /* things leaving: ease-out too, never a slow start (owner, 29 Nov 2026, Emil Kowalski's rules) */
   --ease-sheet: cubic-bezier(.32, .72, 0, 1);      /* iOS sheet and panel curve */
   --spring: cubic-bezier(.34, 1.45, .64, 1);       /* soft overshoot, follow-through */
   --hl: rgba(140, 180, 230, .16);                  /* highlight fill */
@@ -3864,9 +3864,9 @@ a.mega-btn { text-decoration: none; }
   .site-header .mega { animation: none; transform-origin: 50% 0; opacity: 0; translate: 0 -10px; scale: .97 .94; clip-path: inset(0 0 60% 0 round var(--r-card)); pointer-events: none;
     transition: opacity .25s var(--ease-in), translate .25s var(--ease-in), scale .25s var(--ease-in), clip-path .25s var(--ease-in); }
   .site-header .mega.is-on { opacity: 1; translate: 0 0; scale: 1; clip-path: inset(0 0 0 0 round var(--r-card)); pointer-events: auto;
-    transition-duration: .35s; transition-timing-function: var(--ease-sheet); }
+    transition-duration: .25s; transition-timing-function: var(--ease-out); }
   .site-header .mega :is(.mx-k, .mx-grid > li, .mx-all, .mx-more, .mx-posts, .mx-side) { opacity: 0; translate: 0 8px; transition: opacity .15s var(--ease-in), translate .15s var(--ease-in); }
-  .site-header .mega.is-on :is(.mx-k, .mx-grid > li, .mx-all, .mx-more, .mx-posts, .mx-side) { opacity: 1; translate: 0 0; transition: opacity .35s var(--ease-out) .15s, translate .35s var(--ease-out) .15s; }
+  .site-header .mega.is-on :is(.mx-k, .mx-grid > li, .mx-all, .mx-more, .mx-posts, .mx-side) { opacity: 1; translate: 0 0; transition: opacity .2s var(--ease-out) .08s, translate .2s var(--ease-out) .08s; }
   .site-header .mega.is-on .mx-grid > li:nth-child(2) { transition-delay: 110ms; }
   .site-header .mega.is-on .mx-grid > li:nth-child(3) { transition-delay: 130ms; }
   .site-header .mega.is-on .mx-grid > li:nth-child(4) { transition-delay: 150ms; }
@@ -4123,7 +4123,7 @@ html:not(.eb-bar-on) .bk { bottom: calc(max(16px, env(safe-area-inset-bottom, 0p
 @media (max-width: 1100px) { .mx-up-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1261px) and (prefers-reduced-motion: no-preference) {
   .site-header .mega .mx-up { opacity: 0; translate: 0 8px; transition: opacity .15s var(--ease-in), translate .15s var(--ease-in); }
-  .site-header .mega.is-on .mx-up { opacity: 1; translate: 0 0; transition: opacity .35s var(--ease-out) .15s, translate .35s var(--ease-out) .15s; }
+  .site-header .mega.is-on .mx-up { opacity: 1; translate: 0 0; transition: opacity .2s var(--ease-out) .08s, translate .2s var(--ease-out) .08s; }
 }
 
 /* Ebook review card: role badge next to the name (owner, 14 Nov 2026) */
@@ -5918,11 +5918,11 @@ html { --float-lift: 0px !important; --float-b: max(16px, env(safe-area-inset-bo
 html:not(.eb-bar-on) :is(.bw, .vid), .ask-pill { bottom: var(--float-b); }
 .ask-pill { min-height: 44px; }
 :is(.bw, .vid, .ask-pill) { transition: opacity .25s var(--ease-out), visibility 0s; }
-html.is-end :is(.bw:not(.is-open), .vid:not(.is-open), .ask-pill:not(.is-open)) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease-in, visibility 0s .25s; }
+html.is-end :is(.bw:not(.is-open), .vid:not(.is-open), .ask-pill:not(.is-open)) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s var(--ease-out), visibility 0s .25s; }
 /* One floating card at a time (owner, 25 Nov 2026): the open book card would sit over the Ask pill on phones, and the
    open chat over the book tab, so whichever opens hides the other until it closes. */
-html:has(.bw.is-open) .ask-pill:not(.is-open), html:has(.ask-pill.is-open) .bw:not(.is-open) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease-in, visibility 0s .25s; }
-html .to-top, html.is-scrolled .to-top, html.is-end .to-top { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s ease-in, transform .25s ease-in; }
+html:has(.bw.is-open) .ask-pill:not(.is-open), html:has(.ask-pill.is-open) .bw:not(.is-open) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s var(--ease-out), visibility 0s .25s; }
+html .to-top, html.is-scrolled .to-top, html.is-end .to-top { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
 html .to-top.is-on { opacity: 1; pointer-events: auto; transform: none; transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
 
 /* Ask Sam's AI pill (owner, 25 Nov 2026): a slow gradient ring with a soft glow. Still until the first interaction, off for reduced motion. */
@@ -8813,3 +8813,8 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   :root:root:root .hw-stage a { height: auto; }
   :root:root:root .hw-cap .hw-td { text-wrap: pretty; }
 }
+
+/* Emil Kowalski's rules (owner, 29 Nov 2026: "do all"): ease-out for entering and leaving (the --ease-in token is an
+   ease-out now, and the plain ease-in exits use it), the big menus open in 250ms, a short press (scale .97) on buttons,
+   and reduced motion keeps the fades but drops the travel. Hovers that change looks already run only with a mouse. */
+:is(.mm-btn, .mm-x, .case-fab button, .case-fab a):active { scale: .97; transition: scale .1s var(--ease-out); }

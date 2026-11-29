@@ -44,3 +44,10 @@ One value per job, kept in the last block of `app/globals.css` ("Feel consistenc
 
 ## Selection (owner, 28 Nov 2026: "do custom selection colour to match our branding")
 Selected text is white on the button blue #2f6bff everywhere (`::selection` at the end of globals.css).
+
+## Motion rules after Emil Kowalski (owner, 29 Nov 2026: "do all")
+- Ease-out for things entering and leaving; never a slow start. `--ease-out` is cubic-bezier(.23, 1, .32, 1) and `--ease-in` is the same curve now (exits too); ease-in-out only for things already on screen that move or loop.
+- Standard UI stays under 300ms: the big menus open in 250ms, their content follows in 200ms. Buttons press in at scale .97 for 100ms.
+- Never animate from scale(0) on UI that appears; hovers that change looks run only with a mouse (`(hover: hover) and (pointer: fine)`).
+- Reduced motion keeps fades and colour changes but drops movement and keyframe animations.
+- The scroll reveal and the owner's chosen scroll animations keep their own timing.
