@@ -96,4 +96,4 @@ Yes, for the mechanical checks. It is hard to see your own product as a new user
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013, and this is the first pass of every audit I run. The [25 UI design mistakes](/writing/ui-design-mistakes/) go deeper on the visual side. If you want it done for you, see [how my UX audit works](/services/ux-audit/), or [ask for a free audit](/free-audit/) and I will send a Loom of what I would change first.
+I've designed more than 10,000 screens since 2013, and this is the first pass of every audit I run. The [25 UI design mistakes](/writing/ui-design-mistakes/) go deeper on the visual side. If you want it done for you, see [how my UX audit works](/services/ux-audit/), or [ask for a free audit](/free-audit/) and I will send a Loom of what I would change first. Terms such as [empty state](/glossary/empty-state/), [touch target](/glossary/touch-target/) and [contrast ratio](/glossary/contrast-ratio/) are explained in the [UI/UX glossary](/glossary/).

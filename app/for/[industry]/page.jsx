@@ -10,6 +10,7 @@ import { SERVICES, svcHref } from "../../../lib/services";
 import { PROCESS } from "../../../lib/service-details";
 import { GET_ICONS, PAIN_ICONS, SVC_FAQ } from "../../../lib/service-pages";
 import { INDUSTRIES, INDUSTRY_READS, industry } from "../../../lib/industries";
+import { COMBOS } from "../../../lib/combos";
 import { WORK, workFor } from "../../../lib/work";
 import { SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
@@ -79,7 +80,7 @@ export default async function IndustryPage({ params }) {
           {help.map((s, i) => (
             <li key={s.id}>
               <Ico d={GET_ICONS[i % GET_ICONS.length]} cls="tg-ico sv-ico" /><span className="sv-n">{String(i + 1).padStart(2, "0")}</span>
-              <b><Link prefetch={false} href={svcHref(s.id)}>{s.name}</Link></b>
+              <b><Link prefetch={false} href={COMBOS[`${id}/${s.id}`] ? `/for/${id}/${s.id}/` : svcHref(s.id)}>{s.name}</Link></b>
               <p>{s.text}</p>
             </li>
           ))}

@@ -173,6 +173,8 @@ Would you rather hand it to a designer? That's [this service](/services/ai-app-d
 
 To check the result, run your live app through the free [AI slop checker](/ai-slop-checker/). It scores how generated it looks from 0 to 100 and names the top three fixes. To write the rules file in a minute, answer five questions in the free [DESIGN.md generator](/tools/design-md-generator/).
 
+Rather hand it over? Here is what it means to [hire a Claude Code designer](/hire/claude-code-designer/) and what it costs.
+
 ## Questions people ask
 
 ### Why does Claude Code UI look generic?

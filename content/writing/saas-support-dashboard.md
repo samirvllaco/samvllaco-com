@@ -82,4 +82,4 @@ A report looks back over a month for a review meeting. A dashboard is opened dur
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013, many of them dashboards people keep open all day. The [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) covers hierarchy and charts, and [how to design a data table](/writing/data-table-design/) covers the queue. If you want yours designed with you, see [dashboard design](/services/dashboard-design/).
+I've designed more than 10,000 screens since 2013, many of them dashboards people keep open all day. The [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) covers hierarchy and charts, and [how to design a data table](/writing/data-table-design/) covers the queue. If you want yours designed with you, see [dashboard design](/services/dashboard-design/). For the accounts behind the tickets, see the [customer success dashboard](/dashboards/customer-success-dashboard/). All types are in [dashboard design by type](/dashboards/).

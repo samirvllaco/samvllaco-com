@@ -172,4 +172,4 @@ Not to get consistency. A DESIGN.md gets you an app that looks decided. A design
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013, and a rules file like this is the first thing I set up on every AI-built app I fix. [The 25 UI fixes for AI-built apps](/writing/ai-slop-ui-fixes/) go further than the template, and [27 copy-paste prompts](/fix-ai-slop-ui/) are in the book. If you would rather hand it over, [I fix AI-built apps without a rebuild](/services/ai-app-design-fix/).
+I've designed more than 10,000 screens since 2013, and a rules file like this is the first thing I set up on every AI-built app I fix. [The 25 UI fixes for AI-built apps](/writing/ai-slop-ui-fixes/) go further than the template, and [27 copy-paste prompts](/fix-ai-slop-ui/) are in the book. If you would rather hand it over, [I fix AI-built apps without a rebuild](/services/ai-app-design-fix/). Each rule in the file has a page in the [UI/UX glossary](/glossary/), starting with [design tokens](/glossary/design-tokens/).

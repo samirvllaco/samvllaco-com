@@ -8789,3 +8789,9 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 
 /* Free tool badge above the title (owner, 29 Nov 2026), centred over the centred title; 12px to the title like an eyebrow. */
 :root:root .ph > .ph-badge { justify-self: center; margin: 0 auto calc(var(--gap-intro, 12px) - 12px); }
+
+/* Data-driven guide pages (29 Nov 2026): three points across, prompt block width */
+@media (min-width: 900px) { .sv-get.cb-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tp-prompt > p { max-width: var(--prose); color: var(--muted); }
+.tp-prompt .art-code, .tp-prompt pre { max-width: var(--prose); }
+.tp-list b a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }

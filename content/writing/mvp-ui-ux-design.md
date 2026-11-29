@@ -80,4 +80,4 @@ No. It needs tokens and about seven components. A full design system pays off wh
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013, many of them first versions. If you are hiring, [how to hire a product designer](/writing/how-to-hire-a-product-designer/) covers what to ask. If you want it designed with you, [see SaaS product design](/services/saas-product-design/) or [ask for a free audit](/free-audit/) of what you have built so far.
+I've designed more than 10,000 screens since 2013, many of them first versions. If you are hiring, [how to hire a product designer](/writing/how-to-hire-a-product-designer/) covers what to ask. If you want it designed with you, [see SaaS product design](/services/saas-product-design/) or [ask for a free audit](/free-audit/) of what you have built so far. New to the words? The [UI/UX glossary](/glossary/) covers [wireframe](/glossary/wireframe/), [prototype](/glossary/prototype/) and [user flow](/glossary/user-flow/).

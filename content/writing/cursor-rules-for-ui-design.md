@@ -187,6 +187,8 @@ Rather have a designer set the rules with you? That's the [AI-built app design f
 
 To check the result, run your live app through the free [AI slop checker](/ai-slop-checker/). It scores how generated it looks from 0 to 100 and names the top three fixes. To write the rules file in a minute, answer five questions in the free [DESIGN.md generator](/tools/design-md-generator/).
 
+Rather hand it over? Here is what it means to [hire a Cursor designer](/hire/cursor-designer/) and what it costs.
+
 ## Questions people ask
 
 ### Where do Cursor rules for UI design go?

@@ -63,4 +63,4 @@ By channel on the first screen, with campaigns one click down. Budget is moved b
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013, and a marketing dashboard is one of [the case studies on this site](/work/marketing-dashboard/). The [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) covers hierarchy and charts, and [how to design a data table](/writing/data-table-design/) covers the channel table. If you want it designed with you, see [dashboard design](/services/dashboard-design/).
+I've designed more than 10,000 screens since 2013, and a marketing dashboard is one of [the case studies on this site](/work/marketing-dashboard/). The [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) covers hierarchy and charts, and [how to design a data table](/writing/data-table-design/) covers the channel table. If you want it designed with you, see [dashboard design](/services/dashboard-design/). For the campaign view, see the [marketing dashboard](/dashboards/marketing-dashboard/), and for what happens after the sale, the [sales dashboard](/dashboards/sales-dashboard/).

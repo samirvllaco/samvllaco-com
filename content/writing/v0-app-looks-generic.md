@@ -100,6 +100,8 @@ And if you would rather hand it over, [I fix the design of AI-built apps](/servi
 
 To check the result, run your live v0 app through the free [AI slop checker](/ai-slop-checker/). It scores how generated it looks from 0 to 100 and names the top three fixes. To write the rules file in a minute, answer five questions in the free [DESIGN.md generator](/tools/design-md-generator/).
 
+Rather hand it over? Here is what it means to [hire a v0 designer](/hire/v0-designer/) and what it costs.
+
 ## Questions people ask
 
 ### Why does my v0 app look like every other v0 app?

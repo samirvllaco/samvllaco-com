@@ -61,6 +61,7 @@ export default function Resources() {
             </li>
           ))}
         </ul>
+        <p className="ax-also">Reference pages: the <Link prefetch={false} href="/glossary/">UI/UX design glossary</Link> and <Link prefetch={false} href="/dashboards/">dashboard design by type</Link>.</p>
       </section>
 
       <section className="sv-sec band-light" aria-labelledby="rs-posts-h">
