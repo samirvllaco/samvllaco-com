@@ -36,7 +36,7 @@ export default function CalFrame({ src }) {
     // The frame starts at the height Cal.com settles at (CSS), and before the visitor touches it, it only ever grows
     // (CLS fix, 28 Nov 2026): while loading, Cal.com reports a short height first and then the real one, which made the
     // page jump twice. Once the pointer or focus is in the calendar, every new height applies (steps, the form).
-    let sent = 0, touched = false;
+    let sent = 0, touched = false, settle = 0;
     const touch = () => { touched = true; };
     const fr = ref.current;
     if (fr) { fr.addEventListener("pointerenter", touch); fr.addEventListener("focus", touch); }
@@ -50,10 +50,15 @@ export default function CalFrame({ src }) {
       if (d.type === "__dimensionChanged" && d.data && d.data.iframeHeight > 200) {
         const h = Math.ceil(d.data.iframeHeight);
         if (touched || h > f.offsetHeight) f.style.height = `${h}px`;
+        // Cal.com first reports a tall loading height, then the real one (2172px, then 1188px on a phone with 8 slots).
+        // Grow-only kept the tall one and left a big empty gap (owner, 29 Nov 2026: "fix empty space here"), so once the
+        // reports stop for 700ms the frame takes the last height, smaller or not.
+        clearTimeout(settle);
+        settle = setTimeout(() => { if (ref.current) ref.current.style.height = `${h}px`; }, 700);
       }
     };
     window.addEventListener("message", onMsg);
-    return () => { window.removeEventListener("message", onMsg); if (fr) { fr.removeEventListener("pointerenter", touch); fr.removeEventListener("focus", touch); } };
+    return () => { clearTimeout(settle); window.removeEventListener("message", onMsg); if (fr) { fr.removeEventListener("pointerenter", touch); fr.removeEventListener("focus", touch); } };
   }, []);
   // The Cal.com footer mark under the booker is clipped off: the frame sits in a clipping box and pulls
   // its last 80px (the branding strip) below the box edge (owner, 27 Nov 2026).

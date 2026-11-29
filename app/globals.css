@@ -1764,7 +1764,7 @@ html.is-end .to-top { bottom: 212px; }
 
 /* Calendar frame: natural height, grows when Cal.com reports a taller step */
 .book-cal iframe, :root .book-cal iframe { height: 620px; transition: height .25s var(--ease-out); }
-@media (max-width: 760px) { .book-cal iframe, :root .book-cal iframe { height: 1000px; } }
+@media (max-width: 760px) { .book-cal iframe, :root .book-cal iframe { height: 1190px; } }
 /* Bento: one padding, one title row and one gap for every card */
 .bx-soft { --bp: 32px; --bg: 24px; }
 .bx-soft .bx-t { margin: 0; height: 40px; line-height: 40px; font-size: 1.375rem; }
