@@ -8799,3 +8799,5 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 /* Phones: while the case study bar is up, the AI key steps aside so it never peeks out beside the bar as a second face
    (owner, 29 Nov 2026: "this appears twice, it's a duplicate"); it comes back when the bar goes. */
 @media (max-width: 760px) { body:has(.case-fab.is-on) .ask-pill { opacity: 0; pointer-events: none; translate: 0 12px; transition: opacity .25s var(--ease-out), translate .25s var(--ease-out); } }
+/* What I do title centred on phones (owner, 29 Nov 2026: "center align these"). */
+@media (max-width: 760px) { :root:root .wd-h { text-align: center; justify-content: center; margin-inline: auto; } }
