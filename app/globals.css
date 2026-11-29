@@ -8824,3 +8824,14 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    then its picture, then its lead; the work deck is gone and Turnaround runs across two columns, its line in the middle. */
 :root:root .bx2 :is(.dd, .tb, .bx2-a) .bx2-k { margin: 0 0 12px; }
 :root:root .bx2 .bx2-e .bt-time { width: min(100%, 560px); margin-inline: auto; }
+/* Hero foot, polish (owner, 29 Nov 2026: "improve hierarchy here and white space"): on tall screens the hero stops
+   growing at 800px, so the trust row no longer floats under a big empty band; the quote is a quiet aside (smaller, softer,
+   with a thin rule) so the buttons and proof stay the lead; the trust line reads as a small eyebrow over the logos. */
+@media (min-width: 1100px) {
+  :root:root:root .hero-split { min-height: min(calc(100svh - 109px - 16px - 88px), 800px); }
+  :root:root:root .hero-split .hero-quote { min-height: 0; padding-left: 16px; box-shadow: inset 2px 0 0 rgba(255, 255, 255, .14); }
+}
+:root:root .hero-quote p { font-size: .9375rem; line-height: 1.5; color: #c7c7cc; letter-spacing: -.011em; }
+:root:root .hero-quote figcaption { margin-top: 4px; font-size: .8125rem; color: #8e8e93; }
+:root:root .trust > p { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8e8e93; }
+:root:root .trust { gap: 20px; padding-block: 48px 40px; }
