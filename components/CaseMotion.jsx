@@ -3,12 +3,12 @@ import { useEffect } from "react";
 import { loadPlugins, reduced } from "../lib/motion";
 
 // Case study motion (owner, 28 Nov 2026: "use GSAP animation on single work as well to reveal work and show them in
-// creative layouts"). The screens sit in an editorial rhythm (CSS: one wide, then a pair with the second set lower, then
-// a pair the other way round). Each screen opens from a soft inset clip and settles from a slight zoom as it scrolls in,
-// its caption rises a few pixels (transform only, the words keep their contrast), and the lower screen of each pair
-// drifts a little slower than the page. Only screens below the first screen start hidden, so the first frame never
+// creative layouts"). The screens sit in even rows (one full, then two pairs of equal height; owner, 29 Nov 2026: "no
+// empty spaces or uneven cards"). Each screen opens from a soft inset clip and settles from a slight zoom as it scrolls in,
+// its caption rises a few pixels (transform only, the words keep their contrast), and a long page scrolls through its
+// frame. Only screens below the first screen start hidden, so the first frame never
 // changes; reduced motion and no JS show everything still. ScrollTrigger runs it (owner, 28 Nov 2026: "do all"): one
-// batch opens the screens that arrive together one after the other, and the drift is scrubbed on wide screens only.
+// batch opens the screens that arrive together one after the other (a pair opens left then right).
 export default function CaseMotion() {
   useEffect(() => {
     if (reduced()) return;
@@ -34,12 +34,16 @@ export default function CaseMotion() {
           if (caps.length) g.to(caps, { y: 0, duration: 0.9, stagger: 0.12, delay: 0.15, ease: "power3.out" });
         },
       });
-      // Drift: the lower screen of each pair moves a little slower than the page (wide screens only).
+      // A long page scrolls through its 16:9 frame as the frame passes the middle of the screen (owner, 29 Nov 2026).
       mm = g.matchMedia();
-      mm.add("(min-width: 900px)", () => {
-        document.querySelectorAll(".case-shots > .case-shot.is-low").forEach((d) => {
-          g.fromTo(d, { y: 40 }, { y: -40, ease: "none", scrollTrigger: { trigger: d, start: "top bottom", end: "bottom top", scrub: 0.8 } });
+      mm.add("(min-width: 0px)", () => {
+        const frames = [...document.querySelectorAll(".case-tall")].filter((f) => f.querySelector("img"));
+        frames.forEach((f) => {
+          const img = f.querySelector("img");
+          f.classList.add("is-gs");
+          g.fromTo(img, { y: 0 }, { y: () => -Math.max(0, img.offsetHeight - f.clientHeight), ease: "none", scrollTrigger: { trigger: f, start: "top 70%", end: "bottom 30%", scrub: 0.6, invalidateOnRefresh: true } });
         });
+        return () => frames.forEach((f) => f.classList.remove("is-gs"));
       });
     });
     return () => { gone = true; batch.forEach((t) => t.kill()); if (mm) mm.revert(); };

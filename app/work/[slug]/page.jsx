@@ -39,11 +39,31 @@ export function generateMetadata({ params }) {
 // Screens in an editorial rhythm (owner, 28 Nov 2026: "show them in creative layouts"): one wide, then a pair (wide left,
 // narrow right set lower), then a pair the other way round, and again. A pair that would be left with one screen gives
 // it the full width. Phones show one column.
-function shotCls(i, n) {
-  const k = i % 5, last = i === n - 1;
-  if (k === 0 || ((k === 1 || k === 3) && last)) return "case-shot is-full";
-  return ["", "case-shot is-wl", "case-shot is-nr is-low", "case-shot is-nl is-low", "case-shot is-wr"][k];
+// Case study screens in even rows (owner, 29 Nov 2026: "show them perfectly, all the same height or creative layouts,
+// but no empty spaces or uneven cards"): one full-width screen, then two pairs, and again. Two 4:3 screens share a row
+// at the same width, so both are the same height; a screen of any other shape (a logo strip, a long page) takes a full
+// row, and a pair left with one screen gives it the full row. A long page shows in a 16:9 frame that scrolls through it.
+const STD = (s) => Math.abs(s.w / s.h - 4 / 3) < 0.05;
+const TALL = (s) => s.w / s.h < 0.6;
+function shotLayout(shots) {
+  const out = [];
+  for (let i = 0, row = 0; i < shots.length; row++) {
+    const s = shots[i], n = shots[i + 1];
+    if (row % 3 !== 0 && STD(s) && n && STD(n)) { out.push("case-shot is-half", "case-shot is-half"); i += 2; continue; }
+    out.push(`case-shot is-full${TALL(s) ? " is-tall" : ""}`);
+    i++;
+  }
+  return out;
 }
+const Shot = ({ s }) => (s.video ? (
+  <HoverVideo src={s.video} poster={s.src} width={s.w} height={s.h} label={s.alt} />
+) : TALL(s) ? (
+  // eslint-disable-next-line @next/next/no-img-element
+  <span className="case-tall" tabIndex={0} aria-label={`${s.alt}, a long page you can scroll`}><img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" /></span>
+) : (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
+));
 
 function MoreWork({ others }) {
   return (
@@ -154,17 +174,12 @@ export default function CaseStudy({ params }) {
               <section className="case-section" id="case-study">
                 <h2>The case study</h2>
                 <div className="case-shots">
-                  {w.moreScreens.map((s, i) => (
-                    <figure className={shotCls(i, w.moreScreens.length)} key={s.src}>
-                      {s.video ? (
-                        <HoverVideo src={s.video} poster={s.src} width={s.w} height={s.h} label={s.alt} />
-                      ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
-                      )}
+                  {(() => { const lay = shotLayout(w.moreScreens); return w.moreScreens.map((s, i) => (
+                    <figure className={lay[i]} key={s.src}>
+                      <Shot s={s} />
                       <figcaption>{s.cap}</figcaption>
                     </figure>
-                  ))}
+                  )); })()}
                 </div>
               </section>
             ) : null}
@@ -292,17 +307,12 @@ export default function CaseStudy({ params }) {
               <section className="case-section" id="screens">
                 <h2>Screens</h2>
                 <div className="case-shots">
-                  {w.screens.map((s, i) => (
-                    <figure className={shotCls(i, w.screens.length)} key={s.src}>
-                      {s.video ? (
-                        <HoverVideo src={s.video} poster={s.src} width={s.w} height={s.h} label={s.alt} />
-                      ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
-                      )}
+                  {(() => { const lay = shotLayout(w.screens); return w.screens.map((s, i) => (
+                    <figure className={lay[i]} key={s.src}>
+                      <Shot s={s} />
                       {s.cap ? <figcaption>{s.cap}</figcaption> : null}
                     </figure>
-                  ))}
+                  )); })()}
                 </div>
               </section>
             ) : null}
