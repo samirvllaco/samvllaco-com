@@ -7342,7 +7342,7 @@ html.on-light .edge-blur { opacity: 0; }
 .fa { display: grid; gap: var(--gap-content, 40px); max-width: 760px; }
 .fa-head { display: grid; gap: var(--gap-intro, 12px); justify-items: start; }
 .fa-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 6px 12px; border-radius: var(--r-sm); font-size: .875rem; color: var(--text-2, #d4d4d8); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
-.fa-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok, #3ecf7a); }
+.fa-badge i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-highlight); } /* blue, not green: green is only the live and available dot (owner, 29 Nov 2026) */
 .fa-head h1 { margin: 0; font-size: var(--fs-section, 2.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
 .fa-lede { margin: 0; font-size: 1.125rem; line-height: 1.55; letter-spacing: -.015em; color: var(--muted); }
 .fa-form { display: grid; gap: 20px; }
@@ -8307,8 +8307,9 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
 .hres-thumb { display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--r-inner); background: #1a1a1d; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
 .hres-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hres-body { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; padding: 0 12px; }
-.hres-t { display: flex; align-items: center; gap: 8px; font-size: var(--fs-card); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
-.hres-free { padding: 2px 8px; border-radius: var(--r-sm); font-size: .75rem; line-height: 1.5; font-weight: 600; letter-spacing: 0; color: #0b0b0c; background: #34c759; }
+.hres-t { display: flex; align-items: center; gap: 12px; font-size: var(--fs-card); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+/* Neutral chip, not green (owner, 29 Nov 2026: "green is not our pattern"), centred on the title. */
+.hres-free { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--r-sm); font-size: .75rem; line-height: 1; font-weight: 600; letter-spacing: 0; color: var(--content-primary); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--border-subtle); }
 .hres-p { font-size: .9375rem; line-height: 1.6; color: var(--muted); }
 .hres-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .9375rem; font-weight: 600; color: var(--text); }
 .hres-go svg { transition: translate .35s cubic-bezier(.22, .61, .36, 1); }
@@ -8795,7 +8796,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 @media (prefers-reduced-motion: reduce) { .sx-track li::after, .sx-track-ico, .sx-track-ico svg { transition: none; } }
 
 /* Free tool badge above the title (owner, 29 Nov 2026), centred over the centred title; 12px to the title like an eyebrow. */
-:root:root .ph > .ph-badge { justify-self: center; margin: 0 auto calc(var(--gap-intro, 12px) - 12px); }
+:root:root .ph > .ph-badge { justify-self: center; margin: 0 auto 16px; }
 
 /* Data-driven guide pages (29 Nov 2026): three points across, prompt block width */
 @media (min-width: 900px) { .sv-get.cb-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
