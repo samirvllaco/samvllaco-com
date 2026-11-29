@@ -92,6 +92,12 @@
 ## Writing: accessibility
 - [European Accessibility Act checklist for websites and apps](https://samvllaco.com/writing/european-accessibility-act-checklist/): who the act covers, the standard to meet, a WCAG 2.2 AA checklist, deadlines and what to publish.
 
+## Reference pages
+- [UI/UX design glossary](https://samvllaco.com/glossary/): 45 design terms in plain words, each with an example and a rule.
+- [Dashboard design by type](https://samvllaco.com/dashboards/): metrics, layout and a build prompt for sales, marketing, product analytics, customer success, finance, retention, ecommerce, HR, operations, project management, inventory and admin dashboards.
+- Service by industry pages under https://samvllaco.com/for/ (for example [dashboard design for fintech](https://samvllaco.com/for/fintech/dashboard-design/)): what each service means in SaaS, AI startups, fintech, healthcare, law firms, e-commerce and funded startups.
+- Hire pages for AI-built apps: [Cursor designer](https://samvllaco.com/hire/cursor-designer/), [v0 designer](https://samvllaco.com/hire/v0-designer/), [Bolt designer](https://samvllaco.com/hire/bolt-designer/), [Replit designer](https://samvllaco.com/hire/replit-designer/), [Claude Code designer](https://samvllaco.com/hire/claude-code-designer/).
+
 ## Seasonal
 - [Black Friday Deals for Designers and Vibe Coders 2026, Checked One by One](https://samvllaco.com/writing/black-friday-deals-for-designers-2026/): design tool and course deals checked on each seller's own page, with codes and end dates. No affiliate links.
 
