@@ -8658,3 +8658,62 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 :root:root .case-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
 @media (max-width: 1024px) { :root:root .case-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { :root:root .case-more-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* About: plan, design, build (owner, 29 Nov 2026; AboutWork.jsx). A three-sided prism floats in front of the portrait's
+   shirt and turns one face per third of the story. Real CSS 3D: the faces sit 120 degrees apart on a prism whose depth
+   comes from the stage width (container units), GSAP turns --r. Dark faces keep their words at 4.5:1. */
+.aw { position: absolute; left: 50%; bottom: 5%; z-index: 3; width: 68%; translate: -50% 0; display: grid; justify-items: center; gap: 10px; pointer-events: none; }
+.aw-steps { display: flex; gap: 6px; margin: 0; padding: 4px; list-style: none; border-radius: var(--r-sm); background: rgba(14, 14, 16, .82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.aw-step { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 6px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 500; color: #a1a1a6; transition: color .35s var(--ease-out), background-color .35s var(--ease-out); }
+.aw-step b { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font-size: .6875rem; background: rgba(255, 255, 255, .08); color: #d1d1d6; }
+.aw-step.is-on { color: #f5f5f7; background: rgba(255, 255, 255, .1); }
+.aw-step.is-on b { background: #2f6bff; color: #fff; }
+.aw-stage { width: 100%; container-type: inline-size; perspective: 1400px; perspective-origin: 50% 40%; }
+.aw-prism { --r: 0; position: relative; width: 100%; aspect-ratio: 16 / 10; transform-style: preserve-3d; transform: translateZ(-28.87cqw) rotateY(calc(var(--r) * 1deg)); }
+.aw-face { position: absolute; inset: 0; display: grid; align-content: start; gap: 4cqw; padding: 5cqw; border-radius: 10px; background: #141416; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .9); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(calc(var(--k) * 120deg)) translateZ(28.87cqw); font-size: 3.6cqw; color: #e5e5ea; overflow: hidden; }
+.aw-k { display: flex; align-items: center; gap: 1.6cqw; margin: 0; font-size: 3.4cqw; font-weight: 600; color: #f5f5f7; }
+.aw-k i { width: 2cqw; height: 2cqw; border-radius: 50%; background: #b4a2ff; box-shadow: 0 0 2cqw rgba(180, 162, 255, .7); }
+.aw-design .aw-k i { background: #62c1fd; box-shadow: 0 0 2cqw rgba(98, 193, 253, .7); }
+.aw-build .aw-k i { background: #30d158; box-shadow: 0 0 2cqw rgba(48, 209, 88, .7); }
+.aw-flow { display: flex; align-items: center; gap: 1.6cqw; }
+.aw-flow span { padding: 1.4cqw 2.4cqw; border-radius: 1.2cqw; font-size: 3cqw; white-space: nowrap; background: #232326; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.aw-flow span.is-hot { background: rgba(180, 162, 255, .16); box-shadow: inset 0 0 0 1px rgba(180, 162, 255, .5); color: #f5f5f7; }
+.aw-flow em { flex: 1; height: 1px; min-width: 2cqw; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .45) 0 4px, transparent 4px 7px); }
+.aw-list { display: grid; gap: 1.6cqw; margin: 0; padding: 0; list-style: none; font-size: 3.2cqw; color: #d1d1d6; }
+.aw-list li { display: flex; align-items: center; gap: 2cqw; }
+.aw-list i { width: 3.2cqw; height: 3.2cqw; border-radius: .8cqw; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.aw-list i.is-done { background: #2f6bff; box-shadow: none; }
+.aw-canvas { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3cqw; padding: 3cqw; border-radius: 1.6cqw; background: #f2f2f4 radial-gradient(rgba(17, 17, 18, .12) 1px, transparent 1.4px) 0 0 / 10px 10px; }
+.aw-card { display: grid; gap: .8cqw; justify-items: start; padding: 3cqw; border-radius: 1.4cqw; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 6px 16px -8px rgba(0, 0, 0, .25); }
+.aw-card b { font-size: 3.2cqw; color: #111112; }
+.aw-card > span { font-size: 2.6cqw; color: #55555c; }
+.aw-card em { position: relative; margin-top: 1cqw; padding: 1.2cqw 2.4cqw; border-radius: .8cqw; font-size: 2.6cqw; font-style: normal; font-weight: 600; color: #fff; background: #2b66fa; }
+.aw-sel { position: absolute; inset: -1cqw; outline: 1.5px solid #0d99ff; text-decoration: none; }
+.aw-sel i { position: absolute; width: 5px; height: 5px; margin: -2.5px; background: #fff; box-shadow: 0 0 0 1.5px #0d99ff; }
+.aw-sel i:nth-child(1) { left: 0; top: 0; } .aw-sel i:nth-child(2) { right: 0; top: 0; margin: -2.5px -2.5px 0 0; } .aw-sel i:nth-child(3) { left: 0; bottom: 0; margin: 0 0 -2.5px -2.5px; } .aw-sel i:nth-child(4) { right: 0; bottom: 0; margin: 0 -2.5px -2.5px 0; }
+.aw-sw { display: grid; gap: 1.4cqw; }
+.aw-sw i { width: 4cqw; height: 4cqw; border-radius: 1cqw; background: #2b66fa; }
+.aw-sw i:nth-child(2) { background: #111112; } .aw-sw i:nth-child(3) { background: #b4a2ff; } .aw-sw i:nth-child(4) { background: #e5e5ea; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.aw-code { display: grid; gap: .6cqw; margin: 0; padding: 3cqw; border-radius: 1.6cqw; background: #0b0b0c; font: 500 3cqw/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #f2f2f4; white-space: pre; overflow: hidden; }
+.aw-code u { text-decoration: none; color: #7cc8ff; }
+.aw-live { display: inline-flex; align-items: center; gap: 2cqw; justify-self: start; margin: 0; padding: 1.4cqw 3cqw; border-radius: 1.2cqw; font-size: 3cqw; font-weight: 600; color: #f5f5f7; background: rgba(48, 209, 88, .14); box-shadow: inset 0 0 0 1px rgba(48, 209, 88, .45); }
+.aw-live i { width: 2cqw; height: 2cqw; border-radius: 50%; background: #30d158; box-shadow: 0 0 2cqw rgba(48, 209, 88, .8); }
+.aw-tag { margin: 0; padding: 6px 12px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 500; color: #f5f5f7; background: rgba(14, 14, 16, .82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+/* The hover hint moves to the top so it never sits under the panel. */
+@media (max-width: 860px) { .aw { width: 86%; bottom: 4%; } }
+@media (prefers-reduced-motion: reduce) { .aw-prism { transition: none; } }
+
+/* About prism placement (owner, 29 Nov 2026): the face stays clear. The prism sits on the shoulder at the bottom right,
+   the three steps stack at the bottom left above the hover hint, and the line sits in the top right corner. */
+:root:root .aw { inset: 0; left: 0; bottom: auto; width: auto; height: 100%; translate: none; display: block; container-type: size; }
+:root:root .aw-stage { position: absolute; right: 4%; bottom: 4%; width: 50%; }
+:root:root .aw-steps { position: absolute; left: 4%; bottom: calc(4% + 48px); flex-direction: column; align-items: stretch; gap: 4px; }
+:root:root .aw-tag { position: absolute; top: 4cqh; right: 4cqw; font-size: .75rem; white-space: nowrap; }
+@media (max-width: 860px) { :root:root .aw-stage { width: 54%; } }
+
+/* Resources menu: four thumbnails, the ebook the fourth (owner, 29 Nov 2026). With the list gone the row heads the menu. */
+:root:root:root .mx-grid.mx-tools-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { :root:root:root .mx-grid.mx-tools-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+:root:root .mx-k-tools.is-first { margin-top: 0; padding-top: 0; border-top: 0; }
+:root:root:root .mx-grid.mx-tools-row b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 560px) { :root:root .aw-step { height: 24px; font-size: .75rem; padding: 0 8px 0 4px; } :root:root .aw-tag { font-size: .6875rem; padding: 4px 8px; } :root:root .aw-steps { bottom: calc(4% + 40px); } }
