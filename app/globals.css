@@ -8801,3 +8801,15 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 @media (max-width: 760px) { body:has(.case-fab.is-on) .ask-pill { opacity: 0; pointer-events: none; translate: 0 12px; transition: opacity .25s var(--ease-out), translate .25s var(--ease-out); } }
 /* What I do title centred on phones (owner, 29 Nov 2026: "center align these"). */
 @media (max-width: 760px) { :root:root .wd-h { text-align: center; justify-content: center; margin-inline: auto; } }
+/* How I work on phones (owner, 29 Nov 2026: "make responsive on phone and fix the images scroll text"): the button spans
+   the column, the line under it sits close and balanced, and the screens run edge to edge as a swipe row with the page
+   gutter as snap padding; each card hugs its own words (no empty foot) and the next card peeks at the screen edge. */
+@media (max-width: 760px) {
+  :root:root .hw-go { display: grid; gap: 12px; justify-items: stretch; text-align: center; }
+  :root:root .hw-go .hw-btnw, :root:root .hw-go .hero2-btn { width: 100%; }
+  :root:root .hw-go p { margin: 0; text-wrap: balance; }
+  :root:root:root .hw-stage { grid-auto-columns: 84%; gap: 12px; align-items: start; margin-inline: calc(var(--gutter, 16px) * -1); padding: 0 var(--gutter, 16px) 4px; scroll-padding-inline: var(--gutter, 16px); }
+  :root:root:root .hw-stage > li { align-self: start; }
+  :root:root:root .hw-stage a { height: auto; }
+  :root:root:root .hw-cap .hw-td { text-wrap: pretty; }
+}
