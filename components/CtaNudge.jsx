@@ -1,41 +1,30 @@
 "use client";
 import { useEffect } from "react";
-import { onLive, reduced } from "../lib/motion";
+import { reduced } from "../lib/motion";
 
-// Header button nudge (owner, 28 Nov 2026: "animate Start a project slightly when the user scrolls down and stops";
-// 29 Nov 2026: "don't zoom the button, just add an animated stroke running through, lighter, smooth, easy on the eye").
-// When a visitor scrolls down and then stops for a moment, a soft light runs once round the edge of the header's
-// Start a project button (`.cta-run`, a masked ring, see globals.css). Nothing scales or moves. At most once every 15
-// seconds and 4 times a page; never while the header is hidden or the menu is open; off for reduced motion.
+// Header button light (owner, 28 Nov 2026: "animate Start a project slightly when the user scrolls"; 29 Nov 2026:
+// "don't zoom the button, just an animated stroke running through, lighter, smooth"; later the same day: "it should
+// start when we scroll and stop"). A soft light runs round the edge of the header's Start a project button
+// (`.cta-run`, a masked ring, see globals.css) only while the page is scrolling: it starts with the scroll and fades
+// out 200ms after the scroll stops. Nothing scales or moves. Off for reduced motion and while the menu is open.
 export default function CtaNudge() {
   useEffect(() => {
-    if (reduced()) return;
-    let lastY = window.scrollY, down = false, timer = 0, last = -Infinity, count = 0, live = false;
+    if (reduced()) return undefined;
     const html = document.documentElement;
-    const nudge = () => {
-      const now = performance.now();
-      if (!live || count >= 4 || now - last < 15000 || window.scrollY < 400) return;
-      if (html.classList.contains("hw-hide") || html.classList.contains("mm-open")) return;
-      const btn = [...document.querySelectorAll(".site-header .head-cta")].find((b) => b.getClientRects().length && getComputedStyle(b).visibility !== "hidden");
-      if (!btn) return;
-      last = now; count++;
-      let run = btn.querySelector(":scope > .cta-run");
-      if (!run) { run = document.createElement("span"); run.className = "cta-run"; run.setAttribute("aria-hidden", "true"); btn.append(run); }
-      btn.classList.remove("is-nudge");
-      void run.offsetWidth;
-      btn.classList.add("is-nudge");
-      run.addEventListener("animationend", () => btn.classList.remove("is-nudge"), { once: true });
-    };
+    let timer = 0, btn = null;
+    const find = () => [...document.querySelectorAll(".site-header .head-cta")].find((b) => b.getClientRects().length && getComputedStyle(b).visibility !== "hidden");
+    const stop = () => { if (btn) btn.classList.remove("is-run"); btn = null; };
     const onScroll = () => {
-      const y = window.scrollY;
-      down = y > lastY + 2 ? true : y < lastY - 2 ? false : down;
-      lastY = y;
       clearTimeout(timer);
-      if (down) timer = setTimeout(nudge, 900);
+      timer = setTimeout(stop, 200);
+      if (btn || html.classList.contains("mm-open")) return;
+      btn = find();
+      if (!btn) return;
+      if (!btn.querySelector(":scope > .cta-run")) { const r = document.createElement("span"); r.className = "cta-run"; r.setAttribute("aria-hidden", "true"); btn.append(r); }
+      btn.classList.add("is-run");
     };
-    const off = onLive(() => { live = true; });
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { off(); clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+    return () => { clearTimeout(timer); stop(); window.removeEventListener("scroll", onScroll); };
   }, []);
   return null;
 }

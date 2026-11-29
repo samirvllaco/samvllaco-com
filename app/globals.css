@@ -7209,8 +7209,11 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 .cta-run { position: absolute; inset: -4px; z-index: 2; padding: 2px; border-radius: calc(var(--r-sm) + 4px) !important; pointer-events: none; opacity: 0;
   background: conic-gradient(from var(--cta-a), rgba(98, 193, 253, 0) 0deg, rgba(98, 193, 253, 0) 200deg, var(--alpha-blue-45) 290deg, rgba(200, 230, 255, .9) 335deg, var(--white) 354deg, rgba(255, 255, 255, 0) 360deg);
   -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
-@keyframes cta-run { 0% { --cta-a: -40deg; opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { --cta-a: 320deg; opacity: 0; } }
-.head-cta.is-nudge .cta-run { animation: cta-run 1.6s cubic-bezier(.45, .05, .25, 1) both; }
+/* 29 Nov 2026 (owner: "it should start when we scroll and stop"): the light circles only while the page scrolls. It
+   fades in as scrolling starts, keeps going round at an even pace, and fades out where it is when scrolling stops. */
+@keyframes cta-run { to { --cta-a: 360deg; } }
+.cta-run { animation: cta-run 1.8s linear infinite paused; transition: opacity .35s var(--ease-out); }
+.head-cta.is-run .cta-run { animation-play-state: running; opacity: 1; transition-duration: .2s; }
 @media (prefers-reduced-motion: reduce) { .cta-run { display: none; } }
 /* Short footer: the same space under the bottom line as above the top line (owner, 29 Nov 2026: "make equal space
    bottom and top"). Case studies keep their extra room for the floating bar. */
