@@ -8896,3 +8896,21 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 }
 .ask-panel { transform-origin: 50% 100%; }
 body:has(.ask-pill.is-side) .ask-panel { transform-origin: 24px 100%; }
+
+/* Animation opportunities (owner, 29 Nov 2026, find-animation-opportunities: "yes"). Only moments people see now and
+   then, each with a job; nothing on high-frequency or keyboard actions.
+   1. FAQ answers open and close by height instead of snapping (state change, 250ms ease-out). Browsers without
+      size interpolation snap as before.
+   2. Phone menu groups (Services, Resources) unfold by height the same way (spatial: the list grows out of its row).
+   3. Form success (free audit, message): the note rises out of a clip and the check draws itself (rare moment). Text
+      moves inside its clip, never faded, so it keeps 4.5:1. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list details { interpolate-size: allow-keywords; }
+  .faq-list details::details-content { block-size: 0; overflow: clip; transition: block-size .25s var(--ease-out), content-visibility .25s allow-discrete; }
+  .faq-list details[open]::details-content { block-size: auto; }
+  .mm-sub { interpolate-size: allow-keywords; overflow: clip; transition: block-size .25s var(--ease-out), display .25s allow-discrete; }
+  @starting-style { .mm-sub:not([hidden]) { block-size: 0; } }
+  .fa-done { animation: fa-done-in .3s var(--ease-out) both; }
+  .fa-done svg path { stroke-dasharray: 22; stroke-dashoffset: 22; animation: pf-draw .4s var(--ease-out) .15s forwards; }
+}
+@keyframes fa-done-in { from { clip-path: inset(0 0 100% 0); translate: 0 8px; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
