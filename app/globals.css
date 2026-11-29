@@ -6673,14 +6673,14 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
 .wd-vis .wd-ad-img { display: block; width: 100%; height: auto; aspect-ratio: 368 / 280; border-radius: 1cqw; object-fit: cover; }
 .wd-ad-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.6cqw; height: 7cqw; margin-top: 1.6cqw; font-size: 2.4cqw; color: #55555c; }
 .wd-ad-cta b { position: relative; display: grid; place-items: center; height: 5.6cqw; padding: 0 2.4cqw; border-radius: 1cqw; background: #2f5bea; color: var(--white); font-weight: 600; white-space: nowrap; }
-.wd-ad-cta b::after { content: ""; position: absolute; inset: -.6cqw; border-radius: 1.4cqw; box-shadow: 0 0 0 2px #2f5bea; opacity: 0; pointer-events: none; }
+.wd-ad-cta b::after { content: ""; position: absolute; inset: -.6cqw; border-radius: 1.6cqw; box-shadow: 0 0 0 2px #2f5bea; opacity: 0; pointer-events: none; }
 .wd-cur { position: absolute; left: 0; top: 0; z-index: 2; width: 22px; height: 22px; transform: translate(calc(41.2cqw - 4px), calc(61cqw - 3px)); filter: drop-shadow(0 2px 4px var(--alpha-black-25)); }
 .wd[data-live] .wd-cur { animation: wd-cur 5s var(--ease-out) infinite; }
 .wd[data-live] .wd-ad-cta b { animation: wd-press 5s infinite; }
 .wd[data-live] .wd-ad-cta b::after { animation: wd-ring 5s var(--ease-out) infinite; }
 .wd[data-paused] :is(.wd-cur, .wd-ad-cta b, .wd-ad-cta b::after) { animation-play-state: paused; }
 /* GSAP mode (WhatIDo.jsx adds .gs): the timeline drives --cx/--cy/--cs and the ring span; the CSS loop stands down. */
-.wd-ad-ring { position: absolute; inset: -.6cqw; border-radius: 1.4cqw; box-shadow: 0 0 0 2px #2f5bea; opacity: 0; pointer-events: none; }
+.wd-ad-ring { position: absolute; inset: -.6cqw; border-radius: 1.6cqw; box-shadow: 0 0 0 2px #2f5bea; opacity: 0; pointer-events: none; }
 .wd.gs :is(.wd-cur, .wd-ad-cta b, .wd-ad-cta b::after) { animation: none; }
 .wd.gs .wd-ad-cta b::after { content: none; }
 .wd.gs .wd-cur { transform: translate(calc(var(--cx, 41.2) * 1cqw - 4px), calc(var(--cy, 61) * 1cqw - 3px)) scale(var(--cs, 1)); transform-origin: 4px 3px; }
@@ -7133,7 +7133,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 .dd-bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3f; }
 .dd-bar span { margin-left: 8px; font-size: .6875rem; color: var(--gray-400); white-space: nowrap; }
 .dd-page { display: grid; place-items: center; }
-.dd-ring { position: absolute; inset: -4px; border-radius: 6px; box-shadow: 0 0 0 2px var(--blue-500); opacity: 0; pointer-events: none; }
+.dd-ring { position: absolute; inset: -4px; border-radius: 8px; box-shadow: 0 0 0 2px var(--blue-500); opacity: 0; pointer-events: none; }
 .dd-cur { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
 .dd-link { position: relative; height: 2px; margin: 18px 4px 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 4px, transparent 4px 8px); }
 .dd-link i { position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--blue-300); box-shadow: 0 0 10px var(--alpha-blue-90); opacity: 0; }

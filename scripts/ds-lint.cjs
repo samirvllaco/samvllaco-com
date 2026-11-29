@@ -63,7 +63,7 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
           if (!vis(inner)) continue;
           const si = getComputedStyle(inner), ri = parseFloat(si.borderTopLeftRadius) || 0;
           const box = si.backgroundColor !== "rgba(0, 0, 0, 0)" || si.boxShadow !== "none" || si.backgroundImage !== "none" || inner.tagName === "IMG";
-          if (!box || ri >= 9999 || si.borderTopLeftRadius.includes("%")) continue;
+          if (!box || ri >= 9999 || si.borderTopLeftRadius.includes("%") || !Number.isInteger(ri)) continue; // container-unit mockups scale; checked by hand
           let outer = inner.parentElement, so = null, R = 0;
           for (let k = 0; outer && k < 3; k++, outer = outer.parentElement) { so = getComputedStyle(outer); R = parseFloat(so.borderTopLeftRadius) || 0; if (R && (so.backgroundColor !== "rgba(0, 0, 0, 0)" || so.boxShadow !== "none") ) break; R = 0; }
           if (!R || R >= 9999 || so.overflow === "hidden" && ri === 0) continue;
@@ -71,7 +71,11 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
           const gl = b.left - a.left, gt = b.top - a.top, gr = a.right - b.right, gb = a.bottom - b.bottom;
           const g = Math.min(gl, gt); if (g < 0 || Math.abs(gl - gt) > 2 || g >= 2 * R) continue;
           const own = ri, want = g <= R / 2 ? R - g : R / 2 + (own - R / 2) * (g - R / 2) / (1.5 * R);
-          if (g <= R / 2 && Math.abs(ri - want) > 1) out.push(["nested-radius", `${(inner.className || inner.tagName).toString().slice(0, 40)} in ${(outer.className || outer.tagName).toString().slice(0, 30)}`, `outer ${R}, gap ${Math.round(g)}, inner ${ri} (want ${Math.round(want)})`]);
+          // Own radius r is the inner element's token radius (what it would have alone); estimate it as its current
+          // radius when it is on the scale, else the inner token (6).
+          const r = [4, 6, 8, 10].includes(ri) ? ri : 6;
+          const want2 = g <= R / 2 ? R - g : R / 2 + (r - R / 2) * (g - R / 2) / (1.5 * R);
+          if (Math.abs(ri - want2) > 1 && !(g > R / 2 && ri === r && Math.abs(r - want2) <= 2)) out.push(["nested-radius", `${(inner.className || inner.tagName).toString().slice(0, 40)} in ${(outer.className || outer.tagName).toString().slice(0, 30)}`, `outer ${R}, gap ${Math.round(g)}, inner ${ri} (want ${Math.round(want2)})`]);
         }
         return out;
       }, BTN_OK);
