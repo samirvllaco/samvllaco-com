@@ -126,7 +126,7 @@ export default function CaseStudy({ params }) {
   const hero = (
     <div className="case-hero">
       {w.fullVideo ? (
-        <video src={w.fullVideo} poster={w.big} muted loop playsInline autoPlay controls aria-label={`${w.title} animated preview`} />
+        <video src={w.fullVideo} poster={w.big} muted loop playsInline autoPlay preload="metadata" disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-label={`${w.title} animated preview`} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={w.big} width={w.w} height={w.h} alt={w.alt} />

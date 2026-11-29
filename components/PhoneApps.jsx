@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { PHONE_APPS } from "../lib/phones";
+import { BRANDS } from "../lib/brands";
 
 // One mobile app per card: its screens in a phone you can swipe or step through, then the app icon, name and one line.
 function PhoneApp({ slug, title }) {
@@ -43,7 +44,11 @@ function PhoneApp({ slug, title }) {
         <span className="pa-count" aria-hidden="true">{i + 1} of {n}</span>
       </div>
       <Link prefetch={false} href={`/work/${slug}/`} className="pa-meta">
-        <i className="pa-ico" aria-hidden="true" style={{ background: a.icon.bg, color: a.icon.fg }}>{a.icon.t}</i>
+        {BRANDS[slug] && BRANDS[slug].logo
+          // The product's own logo from its case study (owner, 29 Nov 2026: "don't use the old logo"); the letter tile only when there is none.
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img className="pa-ico pa-logo" src={BRANDS[slug].logo} width="48" height="48" alt="" loading="lazy" />
+          : <i className="pa-ico" aria-hidden="true" style={{ background: a.icon.bg, color: a.icon.fg }}>{a.icon.t}</i>}
         <span className="pa-txt"><b>{a.name}</b><span>{a.line}</span></span>
         <span className="pa-go">Case study<span aria-hidden="true"> →</span><span className="sr-only">: {title}</span></span>
       </Link>

@@ -7492,3 +7492,12 @@ body:has(.ask-pill.is-side) .ask-panel { transform-origin: 24px 100%; }
   .fa-done svg path { stroke-dasharray: 22; stroke-dashoffset: 22; animation: pf-draw .4s var(--ease-out) .15s forwards; }
 }
 @keyframes fa-done-in { from { clip-path: inset(0 0 100% 0); translate: 0 8px; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+/* Case study videos play like a moving picture (owner, 29 Nov 2026: "hide controls, autoplay without voice"): muted,
+   looping, no controls, no picture-in-picture button, no tap target. */
+.case video { pointer-events: none; }
+.case video::-webkit-media-controls, .case video::-webkit-media-controls-enclosure { display: none !important; }
+/* Phone cards (owner, 29 Nov 2026: "don't use old logo and old screens, don't show white crops around the mockup, crop it
+   perfectly"): the phones are cut from the current case study slides with a transparent edge that follows the frame, so
+   no rounding is added on top; the product's own logo replaces the letter tile. */
+:root:root .pa-slide img { border-radius: 0; }
+.pa-logo { display: block; object-fit: cover; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--border-subtle); }
