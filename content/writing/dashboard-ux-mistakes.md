@@ -97,4 +97,4 @@ Giving everything equal weight. When all cards are the same size, the reader has
 
 ### Should a dashboard use pie charts?
 
-Rarely. With more than three or four slices people cannot compare the sizes. Sorted bars or a simple list of percentages are easier to read.
+Rarely. With more than three or four slices people cannot compare the sizes. Sorted bars or a simple list of percentages are easier to read. To start from a good layout, pick yours in [dashboard design by type](/dashboards/).

@@ -146,4 +146,4 @@ Yes. People judge whether to trust an app before they read a word, and these 25 
 
 I've designed more than 10,000 screens since 2013, and these 25 are the ones I fix first on almost every app. If your app was built with an AI tool, [the 25 fixes for AI-built apps](/writing/ai-slop-ui-fixes/) go further, and [the full set of 27 copy-paste prompts](/fix-ai-slop-ui/) is in the book.
 
-And if you would rather hand it over, [I run a UX audit and fix it](/services/ux-audit/).
+And if you would rather hand it over, [I run a UX audit and fix it](/services/ux-audit/). If a term here is new, the [UI/UX glossary](/glossary/) explains each one with an example.

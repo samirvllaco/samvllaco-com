@@ -72,6 +72,8 @@ A good answer to the fourth question tells you more than a portfolio does. If th
 - No mention of empty, loading or error states
 - A plan to rebuild the app from scratch when it already works
 
+Built with another tool? I have the same page for a [Cursor designer](/hire/cursor-designer/), a [v0 designer](/hire/v0-designer/), a [Bolt designer](/hire/bolt-designer/), a [Replit designer](/hire/replit-designer/) and a [Claude Code designer](/hire/claude-code-designer/).
+
 ## Questions people ask
 
 ### Can a designer work inside my Lovable project?

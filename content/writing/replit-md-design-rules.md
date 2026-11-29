@@ -68,6 +68,8 @@ If you would rather hand it over, [I fix the design of AI-built apps](/services/
 
 To check the result, run your live Replit app through the free [AI slop checker](/ai-slop-checker/). It scores how generated it looks from 0 to 100 and names the top three fixes. If you want the same rules as a standalone file, the free [DESIGN.md generator](/tools/design-md-generator/) writes one from five questions.
 
+Rather hand it over? Here is what it means to [hire a Replit designer](/hire/replit-designer/) and what it costs.
+
 ## Questions people ask
 
 ### What is replit.md?

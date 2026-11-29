@@ -71,4 +71,4 @@ An executive dashboard is the company on one screen for the people who run it. A
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013, many of them dashboards. The [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) covers hierarchy and charts in more depth, and the [9 dashboard UX mistakes](/writing/dashboard-ux-mistakes/) are the ones I fix most. If you want yours designed with you, see [dashboard design](/services/dashboard-design/).
+I've designed more than 10,000 screens since 2013, many of them dashboards. The [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) covers hierarchy and charts in more depth, and the [9 dashboard UX mistakes](/writing/dashboard-ux-mistakes/) are the ones I fix most. If you want yours designed with you, see [dashboard design](/services/dashboard-design/). Other types, such as a [finance dashboard](/dashboards/finance-dashboard/) or a [churn and retention dashboard](/dashboards/retention-dashboard/), are in [dashboard design by type](/dashboards/).

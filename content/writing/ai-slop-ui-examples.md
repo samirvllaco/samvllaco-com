@@ -114,4 +114,4 @@ No. In my sample of 100 launches only 9 had a purple gradient, while 73 had spac
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013, and these are the first things I fix on AI-built products. [The 25 AI slop UI fixes](/writing/ai-slop-ui-fixes/) explain each one, the free [DESIGN.md generator](/tools/design-md-generator/) writes the rules file, and [27 copy-paste prompts](/fix-ai-slop-ui/) fix them screen by screen.
+I've designed more than 10,000 screens since 2013, and these are the first things I fix on AI-built products. [The 25 AI slop UI fixes](/writing/ai-slop-ui-fixes/) explain each one, the free [DESIGN.md generator](/tools/design-md-generator/) writes the rules file, and [27 copy-paste prompts](/fix-ai-slop-ui/) fix them screen by screen. The terms used here, such as [spacing scale](/glossary/spacing-scale/), [type scale](/glossary/type-scale/) and [corner radius](/glossary/corner-radius/), are in the [UI/UX glossary](/glossary/).
