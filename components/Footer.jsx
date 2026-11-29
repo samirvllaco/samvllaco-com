@@ -173,7 +173,7 @@ export default function Footer() {
               <img src="/sam-face-144.webp?v=1" width="32" height="32" alt="" loading="lazy" />
               <span><b>Sam Vllaco</b><span>UI/UX and product designer</span></span>
             </a>
-            <p className="fo-live"><i aria-hidden="true" />1 to 2 new projects at a time
+            <p className="fo-live"><span className="fo-live-t"><i aria-hidden="true" />1 to 2 new projects at a time</span>
               <RouteHide on={["/book/"]}><a href="/book/">Start a project</a></RouteHide>
               <RouteOnly on={["/book/"]}><a href="/work/">See my work</a></RouteOnly>
             </p>
@@ -188,6 +188,7 @@ export default function Footer() {
                   <a className="fo-open" href="/book/">
                     <span className="fo-open-k">Contact</span>
                     <span className="fo-open-t"><i aria-hidden="true" />Open to new projects.</span>
+                    <span className="fo-open-s">1 to 2 new projects at a time</span>
                   </a>
                 </div>
               </div>
