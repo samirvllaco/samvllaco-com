@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Booking calendar. Cal.com reports its own height, so the frame grows for the form step and never leaves a gap.
 // Once Cal.com talks to us, we send it the site's colours through its embed "ui" message: a transparent page and
@@ -22,6 +22,16 @@ const UI = {
 
 export default function CalFrame({ src }) {
   const ref = useRef(null);
+  // The calendar (about 5 MB from Cal.com) loads only when the frame is about a screen away, not with the page: on a slow
+  // phone connection it held the page's load for 15 s (QA on throttled 3G, 29 Nov 2026). The frame keeps its height.
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return undefined;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
   useEffect(() => {
     // The frame starts at the height Cal.com settles at (CSS), and before the visitor touches it, it only ever grows
     // (CLS fix, 28 Nov 2026): while loading, Cal.com reports a short height first and then the real one, which made the
@@ -47,5 +57,5 @@ export default function CalFrame({ src }) {
   }, []);
   // The Cal.com footer mark under the booker is clipped off: the frame sits in a clipping box and pulls
   // its last 80px (the branding strip) below the box edge (owner, 27 Nov 2026).
-  return <div className="cal-clip"><iframe ref={ref} src={src} title="Booking calendar" loading="lazy" /></div>;
+  return <div className="cal-clip"><iframe ref={ref} src={near ? src : undefined} title="Booking calendar" loading="lazy" /></div>;
 }
