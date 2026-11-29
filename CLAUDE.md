@@ -16,6 +16,7 @@ New owner rules go into the matching file in `.claude/rules/` (with the date), n
 - Every page stays at PageSpeed 95 to 100 (Performance 95+, Accessibility 100, Best Practices 100, SEO 100). How to check and the rules: `.claude/rules/speed.md`.
 - Sam speaks as I, me and my, never we, our or us.
 - Publish small updates as soon as each one is checked; do not batch.
+- Design system is enforced (owner, 29 Nov 2026): `docs/COMPONENTS.md` says when and how to use each component and token. Use semantic tokens (`--content-tertiary`, `--surface-card`, `--action-primary`...), never a raw colour. `npm run build` fails on new raw colours or off-scale corners (`scripts/ds-css.cjs`); run `npm run lint:ds` with the local server for the browser checks.
 - `scripts/tasks/` holds scripts for the scheduled tasks. They are not part of the site; a run that only uses them does not need the design rules.
 
 ## SEO (owner, 13 Nov 2026)

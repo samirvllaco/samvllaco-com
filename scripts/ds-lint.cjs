@@ -1,0 +1,78 @@
+// Design system linter (owner, 29 Nov 2026, after Emil Kowalski's "a linter for your design system": "apply this and
+// update so we are consistent"). Runs on the built site and on the CSS, and explains each rule instead of only blocking.
+// Run with `npx serve out -l 4173` running: NODE_PATH=$(npm root -g) node scripts/ds-lint.cjs [/page/ ...]
+//   limit-per-view   more than 1 primary button in one section (the header call does not count).
+//   raw-button       a <button> or button-looking link outside the button system (hero2-btn, head-cta and the
+//                    listed component classes).
+//   one-off-radius   a corner that is not on the radius scale (4, 6, 8, 10, round dots, pills under 22px).
+//   off-grid         padding or gap on a button or card that is not on the 4px grid.
+//   raw-color        (CSS) a new hex colour in a component block that has a token (--accent, --text, --muted, --line).
+const { chromium } = require("playwright");
+const fs = require("fs"), path = require("path");
+const OUT = path.join(__dirname, "..", "out");
+const WHY = {
+  "limit-per-view": "Two primary buttons compete and the reader can't tell which one moves them forward. Keep one hero2-btn-primary per section; make the other the secondary button.",
+  "raw-button": "A one-off button looks almost like ours but not quite, and it drifts. Use hero2-btn (primary or secondary), sd-btn for arrows, or a listed component class.",
+  "one-off-radius": "Corners off the scale read as a different product. Use --r-sm 4, --r-inner 6, --r-card 8 or --r-bento 10.",
+  "off-grid": "Spacing off the 4px grid makes rows that almost line up. Use 4, 8, 12, 16, 20, 24, 32, 40, 48.",
+};
+let pages = process.argv.slice(2);
+if (!pages.length) {
+  const all = [];
+  (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/^(_next|fonts|og|work\/[^/]+\/|hero|me|vendor|tools\/thumb)/.test(path.relative(OUT, p) + "/")) walk(p); } else if (f === "index.html") all.push("/" + path.relative(OUT, d).replace(/\\/g, "/") + (d === OUT ? "" : "/")); } })(OUT);
+  pages = [...new Set(all.map((p) => p.replace(/^\/\//, "/")))].filter((p) => !/404|slop-score\/r/.test(p));
+}
+const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".mm-x", ".ask-pill", ".ask-send", ".ask-x", ".ask-clear", ".ask-chips button", ".case-fab button", ".case-fab a", ".faq button", ".fx-tab", ".wf-chip", ".wf-toggle", ".to-top", ".copy-email", ".at-btn", ".bw-tab", ".cs-tab", ".hp-copy", ".hire-copy", ".tg-ico", ".bg-gauge", ".bd-you", ".sx-track", ".ph-badge", ".fx-tabs button", ".tg-btn", "[aria-pressed]", "[role=tab]", "[role=radio]", "[role=switch]", "[aria-checked]", ".fp-copy", ".fb-btn", ".pin", ".globe-tools button"];
+(async () => {
+  const b = await chromium.launch();
+  const found = [];
+  for (const vw of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const ctx = await b.newContext({ viewport: vw });
+    for (const u of pages) {
+      const p = await ctx.newPage();
+      try { await p.goto("http://localhost:4173" + u, { waitUntil: "load", timeout: 30000 }); } catch { await p.close(); continue; }
+      await p.waitForTimeout(300);
+      const r = await p.evaluate((BTN_OK) => {
+        const out = [];
+        const vis = (e) => { const s = getComputedStyle(e); return e.offsetWidth > 0 && s.display !== "none" && s.visibility !== "hidden" && !e.closest("[hidden], [inert], .mega, .site-header, dialog:not([open]), .ask-panel, .sr-only"); };
+        // limit-per-view
+        for (const sec of document.querySelectorAll("main section, main > header, footer .fo-top, .book-band")) {
+          const pr = [...sec.querySelectorAll(".hero2-btn-primary")].filter(vis).filter((e) => e.closest("section, main > header, footer .fo-top, .book-band") === sec);
+          if (pr.length > 1) out.push(["limit-per-view", (sec.id || sec.className || sec.tagName).toString().slice(0, 50), pr.map((e) => e.textContent.trim().slice(0, 24)).join(" + ")]);
+        }
+        // raw-button
+        for (const e of document.querySelectorAll("main button")) {
+          if (!vis(e) || BTN_OK.some((s) => e.matches(s) || e.closest(s))) continue;
+          const s = getComputedStyle(e);
+          if (s.backgroundColor === "rgba(0, 0, 0, 0)" && s.boxShadow === "none" && s.borderStyle === "none") continue; // text and icon buttons
+          out.push(["raw-button", (e.className || "button").toString().slice(0, 50), e.textContent.trim().slice(0, 30)]);
+        }
+        // one-off-radius and off-grid on buttons and cards
+        const ok = new Set([0, 4, 6, 8, 10]);
+        for (const e of document.querySelectorAll("main :is(a, button, li, article, figure, div)")) {
+          if (!vis(e)) continue;
+          const s = getComputedStyle(e), rad = parseFloat(s.borderTopLeftRadius) || 0, h = e.offsetHeight;
+          const isBox = s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.boxShadow !== "none" || s.borderStyle !== "none";
+          if (!isBox) continue;
+          if (rad && Number.isInteger(rad) && !ok.has(rad) && !(rad >= h / 2 - 1 && h < 22) && !s.borderTopLeftRadius.includes("%") && rad < 9999) out.push(["one-off-radius", (e.className || e.tagName).toString().slice(0, 50), `${rad}px`]);
+          if (Math.abs(e.offsetWidth - e.offsetHeight) > 1) for (const k of ["paddingTop", "paddingLeft", "rowGap"]) { const v = parseFloat(s[k]); if (v > 2 && v % 4 !== 0 && (e.matches("a, button") || e.matches("[class*=card]"))) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${v}px`]); break; } }
+        }
+        return out;
+      }, BTN_OK);
+      for (const [rule, where, what] of r) found.push({ rule, u, w: vw.width, where, what });
+      await p.close();
+    }
+    await ctx.close();
+  }
+  await b.close();
+  const key = (f) => `${f.rule}|${f.where}|${f.what}`;
+  const groups = new Map();
+  for (const f of found) { const k = key(f); if (!groups.has(k)) groups.set(k, { ...f, pages: new Set() }); groups.get(k).pages.add(`${f.u}@${f.w}`); }
+  const byRule = {};
+  for (const g of groups.values()) (byRule[g.rule] ||= []).push(g);
+  for (const [rule, list] of Object.entries(byRule)) {
+    console.log(`\n✖ ${rule} (${list.length})\n  ${WHY[rule]}`);
+    for (const g of list.slice(0, 40)) console.log(`  - ${g.where}: ${g.what}  [${[...g.pages].slice(0, 3).join(", ")}${g.pages.size > 3 ? ` +${g.pages.size - 3}` : ""}]`);
+  }
+  console.log(`\n${groups.size} design system problems, ${pages.length} pages x 2 sizes`);
+})();

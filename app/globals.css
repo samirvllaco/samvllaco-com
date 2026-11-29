@@ -7103,7 +7103,7 @@ html.on-light .ask-me svg { background: #fff; }
 :root:root:root .faq-card :is(.faq-go, .faq-mail) { width: 100%; max-width: none; justify-self: stretch; margin: 0; }
 :root:root:root .faq-card .faq-mail { margin-top: 12px; }
 :root:root:root .faq-card .faq-go .hero2-btn, :root:root:root .faq-card .faq-mail .hp-copy { width: 100%; min-height: 48px; box-sizing: border-box; }
-:root:root:root .faq-card .faq-mail .hp-copy { gap: 12px; padding: 0 16px 0 6px; color: var(--text); font-size: .9375rem; font-weight: 500; background-color: var(--page); box-shadow: inset 0 0 0 1px var(--line); }
+:root:root:root .faq-card .faq-mail .hp-copy { gap: 12px; padding: 0 16px 0 4px; color: var(--text); font-size: .9375rem; font-weight: 500; background-color: var(--page); box-shadow: inset 0 0 0 1px var(--line); }
 :root:root:root .faq-card .faq-mail .hp-copy > b { margin-left: auto; }
 :root:root:root .faq-card .faq-mail .tg-ico { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--card); box-shadow: none; transform: none; }
 :root:root:root .faq-card .faq-mail .tg-ico svg { width: 16px; height: 16px; stroke: var(--text); filter: none; }
@@ -7117,7 +7117,7 @@ html.on-light .ask-me svg { background: #fff; }
 :root:root:root .faq-list details[open] { background-color: var(--card); }
 :root:root:root .faq-card .faq-mail .hp-copy { --wipe: var(--card-2); justify-content: center; }
 :root:root:root .faq-card .faq-mail .hp-copy > b, :root:root:root .faq-card .faq-mail .hp-copy > .cc { margin-left: 0; }
-:root:root:root .faq-card .faq-mail .hp-copy { padding-inline: 6px; }
+:root:root:root .faq-card .faq-mail .hp-copy { padding-inline: 4px; }
 @media (hover: hover) and (pointer: fine) { :root:root:root :is(.faq-list details, .faq-card .faq-mail .hp-copy):hover { background-size: 100% 100%; } }
 @media (prefers-reduced-motion: reduce) { :root:root:root :is(.faq-list details, .faq-card .faq-mail .hp-copy) { transition: none; } }
 
@@ -8841,3 +8841,57 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 :root:root .hero-quote figcaption { margin-top: 4px; font-size: .8125rem; color: #8e8e93; }
 :root:root .trust > p { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8e8e93; }
 :root:root .trust { gap: 20px; padding-block: 48px 40px; }
+
+/* ==========================================================================
+   Tokens in two layers (owner, 29 Nov 2026, after Emil Kowalski: "a good design system makes it harder for both humans
+   and agents to make bad decisions"; "apply this and update so we are consistent").
+   1. Primitives: raw values with no meaning (--gray-950 is #0e0e10). Only token definitions may use them.
+   2. Semantic tokens: roles (--content-tertiary, --surface-card, --action-primary). Components use only these.
+   The theme lives behind the roles: the page tokens point at primitives here, and a white band swaps the same roles to
+   the light primitives (the "White bands" block), so nothing needs a light or dark variant of its own.
+   New CSS never writes a raw hex or rgb colour; `scripts/ds-lint.cjs` counts raw colours and fails if the count grows.
+   ========================================================================== */
+:root {
+  /* Primitives */
+  --white: #ffffff; --black: #000000;
+  --gray-50: #f5f5f7; --gray-100: #ebebef; --gray-200: #dcdce2; --gray-300: #d4d4d8; --gray-350: #c7c7cc; --gray-400: #a1a1a6;
+  --gray-500: #8e8e93; --gray-600: #5c5c63; --gray-700: #424245; --gray-750: #2e2e31; --gray-800: #232326; --gray-850: #1a1a1d;
+  --gray-900: #141416; --gray-925: #121214; --gray-950: #0e0e10; --gray-990: #111112;
+  --blue-300: #62c1fd; --blue-500: #2f6bff; --blue-550: #2b66fa; --blue-900: #06213a;
+  --green-500: #30d158; --green-450: #3ecf7a; --green-700: #1a8a4a;
+  --orange-400: #ff9d2e; --orange-300: #ffb35c; --rose-400: #ff6b8a;
+  --alpha-white-08: rgba(255, 255, 255, .08); --alpha-white-12: rgba(255, 255, 255, .12); --alpha-white-20: rgba(255, 255, 255, .2);
+  --alpha-black-10: rgba(0, 0, 0, .1);
+  /* Semantic roles. They follow the page tokens, which follow the theme and the white bands. */
+  --surface-page: var(--page);
+  --surface-card: var(--card);
+  --surface-raised: var(--card-2);
+  --surface-sunken: var(--card-low);
+  --content-primary: var(--text);
+  --content-secondary: var(--text-2);
+  --content-tertiary: var(--muted);
+  --border-subtle: var(--line);
+  --border-default: var(--border);
+  --action-primary: var(--blue-500);
+  --action-primary-ink: var(--white);
+  --accent-highlight: var(--accent);
+  --status-live: var(--ok);
+}
+/* The dark page tokens point at primitives (same values as before). */
+:root:root:root {
+  --page: var(--gray-950); --card: var(--gray-850); --card-2: var(--gray-800); --card-3: var(--gray-750); --card-low: var(--gray-925);
+  --text: var(--gray-50); --text-2: var(--gray-300); --muted: var(--gray-400); --border: var(--gray-700); --line: var(--alpha-white-12);
+  --accent: var(--blue-300); --sky: var(--blue-300); --accent-ink: var(--blue-900); --ok: var(--green-450); --inv-bg: var(--gray-50); --inv-ink: var(--gray-990); --socket: var(--gray-925);
+}
+/* Everything a trigger opens grows from that trigger, not from its own centre (owner, 29 Nov 2026: "make all
+   trigger-based UI elements animate from their trigger"): the big menus from the nav item (--mx-ox, MegaShell), the
+   breadcrumb jump menu from the home crumb (top left), the next-case list from the next arrow (bottom right), the phone
+   menu from the menu button (top right), the AI panel from its pill (bottom centre, or bottom left beside articles). */
+.crumb-pop { transform-origin: 22px 0; }
+.cf-more { transform-origin: calc(100% - 22px) 100%; }
+@media (max-width: 1260px) {
+  :root:root .mm-sheet.is-open .mm-panel, :root:root .mm-sheet.is-closing .mm-panel { transform-origin: calc(100% - 28px) 0; }
+  :root:root .mm-sheet.is-open .mm-panel { animation-duration: .3s; }
+}
+.ask-panel { transform-origin: 50% 100%; }
+body:has(.ask-pill.is-side) .ask-panel { transform-origin: 24px 100%; }

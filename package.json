@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "prebuild": "node scripts/llms-full.mjs"
+    "prebuild": "node scripts/llms-full.mjs && node scripts/ds-css.cjs",
+    "lint:ds": "node scripts/ds-css.cjs && node scripts/ds-lint.cjs"
   },
   "dependencies": {
     "locomotive-scroll": "^5.0.1",
