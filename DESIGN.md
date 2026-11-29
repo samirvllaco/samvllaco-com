@@ -49,6 +49,18 @@ Every margin, padding and gap is a multiple of 4: **4, 8, 12, 16, 20, 24, 28, 32
 - Inside `clamp()`, the px ends are on the grid; the `vw` middle can be fluid.
 - Full audit with every old and new value: `SPACING_AUDIT.md`.
 
+## Nested corners (owner, 29 Nov 2026, after Diego Haz on concentric radius)
+
+Anything rounded inside something rounded (a button in a card, a thumbnail in a tile, a chip in a pill) shares the outer corner's centre, so the gap is the same in the corner as on the sides.
+
+- **Inner radius = outer radius − border − padding.** Count every pixel between the two outer edges, border included. Card 12, border 1, padding 4: 12 − 1 − 4 = **7**. Never give the inner element the same radius as its parent (12 inside 12 leaves 4px on the sides and almost 6px in the corner, which reads as slop).
+- **Floor: never below half the outer radius.** With more padding, the subtraction goes to 4, 2, 0 and the corners stop reading as a pair. Stay concentric down to R ÷ 2 (card 12: 6), then hold.
+- **Far apart, use the inner element's own radius.** As the gap grows past R ÷ 2, ease back to the inner element's normal radius; it is fully back when the gap reaches 2 × R. At that distance the corners no longer relate.
+- In one formula, with R the outer radius, g = border + padding, r the inner element's own radius:
+  `g ≤ R/2 → R − g`; `R/2 < g < 2R → R/2 + (r − R/2) × (g − R/2) ÷ (1.5 × R)`; `g ≥ 2R → r`.
+- On this site (card 8, inner 6, small 4): a card with 24 or 32 padding is past 2 × 8, so its buttons and images keep their own radius. Tight insets are where it bites: a 4px inset in a 8px box → 4; a 4px inset in a 10px bento cell → 6; a 2px ring round a 4px button → its outer edge is 6.
+- Checked by `npm run lint:ds` (nested-radius), within 1px.
+
 ## Surfaces
 
 - No visible strokes on cards. Separate with a slightly lighter or darker gray.

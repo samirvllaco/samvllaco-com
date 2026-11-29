@@ -15,6 +15,7 @@ const WHY = {
   "raw-button": "A one-off button looks almost like ours but not quite, and it drifts. Use hero2-btn (primary or secondary), sd-btn for arrows, or a listed component class.",
   "one-off-radius": "Corners off the scale read as a different product. Use --r-sm 4, --r-inner 6, --r-card 8 or --r-bento 10.",
   "off-grid": "Spacing off the 4px grid makes rows that almost line up. Use 4, 8, 12, 16, 20, 24, 32, 40, 48.",
+  "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
 let pages = process.argv.slice(2);
 if (!pages.length) {
@@ -56,6 +57,21 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
           if (!isBox) continue;
           if (rad && Number.isInteger(rad) && !ok.has(rad) && !(rad >= h / 2 - 1 && h < 22) && !s.borderTopLeftRadius.includes("%") && rad < 9999) out.push(["one-off-radius", (e.className || e.tagName).toString().slice(0, 50), `${rad}px`]);
           if (Math.abs(e.offsetWidth - e.offsetHeight) > 1) for (const k of ["paddingTop", "paddingLeft", "rowGap"]) { const v = parseFloat(s[k]); if (v > 2 && v % 4 !== 0 && (e.matches("a, button") || e.matches("[class*=card]"))) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${v}px`]); break; } }
+        }
+        // nested-radius: a rounded box tightly inside a rounded box (gap under 2x the outer radius on all four sides).
+        for (const inner of document.querySelectorAll("main *")) {
+          if (!vis(inner)) continue;
+          const si = getComputedStyle(inner), ri = parseFloat(si.borderTopLeftRadius) || 0;
+          const box = si.backgroundColor !== "rgba(0, 0, 0, 0)" || si.boxShadow !== "none" || si.backgroundImage !== "none" || inner.tagName === "IMG";
+          if (!box || ri >= 9999 || si.borderTopLeftRadius.includes("%")) continue;
+          let outer = inner.parentElement, so = null, R = 0;
+          for (let k = 0; outer && k < 3; k++, outer = outer.parentElement) { so = getComputedStyle(outer); R = parseFloat(so.borderTopLeftRadius) || 0; if (R && (so.backgroundColor !== "rgba(0, 0, 0, 0)" || so.boxShadow !== "none") ) break; R = 0; }
+          if (!R || R >= 9999 || so.overflow === "hidden" && ri === 0) continue;
+          const a = outer.getBoundingClientRect(), b = inner.getBoundingClientRect();
+          const gl = b.left - a.left, gt = b.top - a.top, gr = a.right - b.right, gb = a.bottom - b.bottom;
+          const g = Math.min(gl, gt); if (g < 0 || Math.abs(gl - gt) > 2 || g >= 2 * R) continue;
+          const own = ri, want = g <= R / 2 ? R - g : R / 2 + (own - R / 2) * (g - R / 2) / (1.5 * R);
+          if (g <= R / 2 && Math.abs(ri - want) > 1) out.push(["nested-radius", `${(inner.className || inner.tagName).toString().slice(0, 40)} in ${(outer.className || outer.tagName).toString().slice(0, 30)}`, `outer ${R}, gap ${Math.round(g)}, inner ${ri} (want ${Math.round(want)})`]);
         }
         return out;
       }, BTN_OK);
