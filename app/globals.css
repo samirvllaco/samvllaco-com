@@ -522,7 +522,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .case-shot { margin: 0; display: grid; gap: 16px; }
 .case-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-inner); background: var(--card); }
 .case-shot figcaption { color: var(--muted); font-size: .9375rem; padding-inline: 4px; }
-.case-more { padding-top: 48px; border-top: 1px solid var(--line); margin-bottom: 24px; }
+.case-more { padding-top: 48px; border-top: 1px solid var(--line); padding-bottom: 48px; border-bottom: 1px solid var(--line); margin-bottom: 48px; } /* closing hairline after More work: owner, 30 Nov 2026 */
 .case-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .case-more-head a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
 .case-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
@@ -7557,3 +7557,23 @@ dialog.sz::backdrop { background: transparent; }
 .hire-msg a svg { color: var(--muted); }
 @media (hover: hover) and (pointer: fine) { .hire-msg a:hover { background: color-mix(in srgb, var(--text) 12%, transparent); } }
 .hire-msg a:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
+
+/* Verified badge next to Sam's name on the hire card (owner, 30 Nov 2026), the same blue seal as the review cards. */
+.hire-name { display: inline-flex; align-items: center; gap: 4px; }
+.hire-name svg { flex: none; }
+/* Left-to-right hover on the newer buttons (owner, 30 Nov 2026: "left to right hover effects are missing"): the same wipe
+   as .sd-btn: a light layer slides in from the left, the icon nudges 3px its own way, no zoom. Hire card X and Gmail, the
+   email copy row, the case-study bar and the phone and desktop card arrows. */
+:is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button, .pa-arrow) { position: relative; isolation: isolate; overflow: hidden; }
+:is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button, .pa-arrow)::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--alpha-white-10); transform: scaleX(0); transform-origin: left center; transition: transform .25s var(--ease-out); pointer-events: none; }
+:is(.hire-msg a, .case-fab a, .case-fab button, .pa-arrow) svg { transition: translate .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button, .pa-arrow):hover::after { transform: scaleX(1); }
+  :is(.case-fab-next, .pa-next):hover svg { translate: 3px 0; }
+  :is(.pa-prev, .case-fab a[aria-label^="Previous"]):hover svg { translate: -3px 0; }
+  .case-fab-top:hover svg { translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button, .pa-arrow)::after { transition: none; } }
+/* The More work section draws its rules with the shared border-image (top only); add the closing hairline at the bottom
+   too, same colour and the same 80px reach to the sides (owner, 30 Nov 2026: "add stroke after more work ends"). */
+:root:root:root:root:root:root .case-section.case-more.case-more { border-bottom: 1px solid transparent; border-image: linear-gradient(var(--rule), var(--rule)) 1 0 / 1px 0 / 0 var(--rule-out); }
