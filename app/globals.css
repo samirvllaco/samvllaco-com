@@ -8107,3 +8107,57 @@ dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
   :root:root:root .wd-h { line-height: 64px; }
 }
 :root:root .hs-tags span { padding: 0 8px; }
+/* ==========================================================================
+   /polish full pass (owner, 30 Nov 2026: "do all", audit https://claude.ai/artifact/Gnt9QZQtc6162rXLRJCVV6).
+   A. Fluid tokens land on the 4px grid: the gutter rounds to 4px, the section space to 8px (so its half stays on
+   the grid too). Browsers without round() keep the unrounded values.
+   ========================================================================== */
+@supports (width: round(1px, 4px)) {
+  :root:root {
+    --gutter: round(clamp(1rem, .789rem + .901vw, 2.5rem), 4px);
+    --space-section: round(clamp(4rem, 2.592rem + 6.009vw, 8rem), 8px);
+    --sec: var(--space-section);
+  }
+}
+/* A. Fixed spacing that was off the grid. */
+:root:root .faq-list details p .faq-hl { padding: 0 4px; margin: 0 -2px; }
+:root:root .head-end .snd, :root:root .sd-btn { padding: 0; }
+:root:root .pr-items { gap: 12px; }
+:root:root .pr-items li { padding-left: 28px; }
+:root:root .fo-open-t, :root:root .device-switch button, :root:root .ab-year-hint { gap: 8px; }
+:root:root .dd-ln { padding: 0 8px; border-radius: var(--r-sm); }
+:root:root .dd-sel s { padding: 2px 8px; border-radius: var(--r-sm); }
+:root:root .dd-stage > pre { padding: 16px 12px; }
+:root:root .art-body ul, :root:root .art-body ol { padding-left: 24px; }
+:root:root .eb-bonus { padding: 4px 12px; }
+:root:root .eb-rv-chrome { gap: 4px; padding: 8px 12px; }
+:root:root .eo-b3 { padding: 28px 16px 24px; }
+:root:root .footer-map li a, :root:root .fm-col li a, :root:root .site-footer nav li a { gap: 8px; }
+/* A. Fluid spacing rounded to the 4px grid where round() is supported. */
+@supports (width: round(1px, 4px)) {
+  :root:root .tw .tw-price { padding: 0 round(.2em, 4px); }
+  :root:root .eb-27 { padding: round(.06em, 2px) round(.24em, 4px) round(.1em, 2px); }
+  :root:root .hp-left { padding: round(clamp(28px, 4.5vw, 72px), 4px); }
+  :root:root .hp-right { padding: round(clamp(28px, 4vw, 56px), 4px); }
+  :root:root .fp-box, :root:root .eb-offer { padding: round(clamp(24px, 4vw, 48px), 4px); }
+  :root:root .eb-offer { gap: round(clamp(24px, 4vw, 56px), 4px); }
+  :root:root .eb-offer.eb-offer2 { gap: round(clamp(32px, 5vw, 72px), 4px); padding: round(clamp(28px, 4.5vw, 56px), 4px); }
+  :root:root .ef-one { gap: round(clamp(24px, 4vw, 48px), 4px); padding: round(clamp(24px, 3.4vw, 40px), 4px); }
+  :root:root .eb-vid-in { gap: round(clamp(24px, 4vw, 56px), 4px); }
+  :root:root .eb-hp .hp-cols { column-gap: round(clamp(32px, 8vw, 72px), 4px); }
+  :root:root .ba .eb-cov-h { gap: round(clamp(16px, 2vw, 28px), 4px); }
+  :root:root .trust-run li { padding-inline: round(clamp(20px, 3vw, 40px), 4px); }
+  :root:root .trust ul { column-gap: round(clamp(28px, 6vw, 84px), 4px); }
+  :root:root .hero-proof { gap: round(clamp(20px, 3vw, 36px), 4px); }
+  :root:root .faq { column-gap: round(clamp(32px, 5vw, 80px), 4px); }
+  :root:root .sv-hero { gap: round(clamp(32px, 5vw, 72px), 4px); padding-block: round(clamp(24px, 4vw, 48px), 4px) round(clamp(56px, 7vw, 96px), 4px); }
+  :root:root .ab-wrap { column-gap: round(clamp(28px, 5vw, 80px), 4px); }
+  :root:root .hero3 { padding-bottom: round(clamp(24px, 4vw, 48px), 4px); }
+  :root:root .hero2:has(.hero-split) .trust { padding-top: round(clamp(8px, 2vh, 28px), 4px); }
+}
+@supports (width: round(1px, 4px)) {
+  :root:root:root:root .eb-h1 .eb-27, :root:root:root:root .eb-27 { padding-inline: round(.24em, 4px); }
+  :root:root:root .hero3 { padding-top: round(clamp(16px, 3vw, 40px), 4px); }
+  :root:root:root .hero2:has(.hero-split) .trust { padding-top: round(clamp(8px, 2vh, 28px), 4px); }
+}
+:root:root .end-mark.end-case { padding-bottom: 0; } /* H1: sign-off to closing call on the section rhythm (96 desktop, 56 phone) */
