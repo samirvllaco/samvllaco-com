@@ -593,7 +593,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .hire-x { justify-self: center; min-height: 32px; display: inline-flex; align-items: center; font-size: .8125rem; color: var(--muted); }
 @media (min-width: 1100px) {
   .case-wrap { grid-template-columns: minmax(0, 1fr) 264px; gap: 56px; align-items: start; }
-  .case-aside { position: sticky; top: 32px; }
+  .case-aside { position: sticky; top: 32px; z-index: 65; } /* above the bottom edge blur (40) and the case fade (64), so the hire card and contents never fade (owner, 30 Nov 2026: "this shouldn't be hidden and faded"); the case bar (67) and AI pill (68) stay above it */
   .case-toc { display: block; }
   .case-overview { grid-template-columns: minmax(0, 1fr); }
 }
@@ -7533,7 +7533,8 @@ dialog.sz::backdrop { background: transparent; }
 
 /* 30 Nov 2026 (owner: "ai can stay on top"): the Ask Sam's AI pill no longer fades out at the end of the page; it stays
    visible and sits above the case-study bar and page shades (z 66). */
-:root:root .ask-pill { z-index: 66; }
+:root:root .ask-pill { z-index: 68; }
+:root:root .case-fab { z-index: 67; }
 /* 30 Nov 2026 (owner: "this can be slightly bigger"): on tablets and up the case-study bar is a step bigger: 52px
    buttons, 20px side padding, 16px labels, a 48 x 36 next-project thumbnail. Phones keep the compact bar. */
 @media (min-width: 641px) {
