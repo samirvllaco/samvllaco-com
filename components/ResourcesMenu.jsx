@@ -23,7 +23,7 @@ const CARDS = [
 export default function ResourcesMenu() {
   const path = (usePathname() || "/").replace(/\/?$/, "/");
   return (
-    <MegaShell id="mega-resources" label="Resources">
+    <MegaShell id="mega-resources" label="Resources" href="/resources/">
       {(close) => (
         <div className="wrap mx-in mx-res">
           <div className="mx-main">

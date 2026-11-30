@@ -23,7 +23,8 @@ const SUB = {
     ],
   },
   // Services (owner, 27 Nov 2026), Resources and Free tools only open their list here; they no longer link to a hub page (owner, 25 Nov 2026).
-  "/resources/": { items: RESOURCE_MENU.map((r) => ({ href: r.href, label: r.title, icon: r.icon, tag: r.tag })) },
+  // Resources has its own page again (owner, 30 Nov 2026: "where is resources single page, it should be clickable").
+  "/resources/": { items: [{ href: "/resources/", label: "All resources", icon: "M4 7h16v12H4zM9 7V4h6v3M4 12h16" }, ...RESOURCE_MENU.filter((r) => r.href !== "/resources/").map((r) => ({ href: r.href, label: r.title, icon: r.icon, tag: r.tag }))] },
   "/tools/": { items: TOOLS.map((t) => ({ href: t.href || `/tools/${t.slug}/`, label: t.name, icon: t.icon })) },
 };
 
