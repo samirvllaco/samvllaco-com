@@ -10,6 +10,7 @@ import ArticleBody from "../../../components/ArticleBody";
 import { POSTS } from "../../../lib/articles";
 import { TLDR } from "../../../lib/tldr";
 import ArticleTools from "../../../components/ArticleTools";
+import FollowTag from "../../../components/FollowTag";
 import EndMark from "../../../components/EndMark";
 import ReadLine from "../../../components/ReadLine";
 import { parseMd } from "../../../lib/md";
@@ -53,6 +54,10 @@ export default async function Article({ params }) {
     if (body[i].t === "h3") faq.push({ q: plain(body[i].text), a: "" });
     else if (faq.length && (body[i].t === "p" || body[i].t === "ul" || body[i].t === "ol")) faq[faq.length - 1].a = `${faq[faq.length - 1].a} ${plain(body[i].text || body[i].items.join(" "))}`.trim();
   }
+  // One note from Sam before the middle section (senior designer's Loom, 30 Nov 2026), never inside the questions.
+  const h2s = body.map((b, i) => (b.t === "h2" && !/^questions/i.test(b.text) ? i : -1)).filter((i) => i > 0);
+  const at = h2s.length > 2 ? h2s[Math.floor(h2s.length / 2)] : -1;
+  const shown = at > 0 ? [...body.slice(0, at), { t: "note" }, ...body.slice(at)] : body;
   const toc = [{ id: "intro", label: "Intro" }, ...body.filter((b) => b.t === "h2").map((b) => ({ id: b.id, label: b.text.replace(/\*\*/g, "") }))];
   // Related articles (owner, 28 Nov 2026: "add other related articles"): the same category first, then the newest.
   const others = ARTICLES.filter((a) => a.slug && a.slug !== slug);
@@ -100,11 +105,16 @@ export default async function Article({ params }) {
         </div>
 
         <div className="art-body">
-          <ArticleBody blocks={body} post={p} />
+          <ArticleBody blocks={shown} post={p} />
         </div>
         <EndMark kind="article" date={fmt(p.published)} minutes={p.minutes} />
 
-        {/* No call to action at the end of an article (owner, 28 Nov 2026): more articles instead, then the related pages. */}
+        {/* Related pages sit right under the article, above More articles (senior designer's Loom, 30 Nov 2026). */}
+        <nav className="sv-more art-related" aria-label="Related pages">
+          <p className="mx-k">Related</p>
+          <ul>{p.related.map(([href, name]) => <li key={href}><Link prefetch={false} href={href}>{name}</Link></li>)}</ul>
+        </nav>
+
         <section className="case-section art-more" id="more" aria-labelledby="more-h">
           <h2 id="more-h">More articles</h2>
           <div className="blog-grid art-more-grid">
@@ -115,6 +125,7 @@ export default async function Article({ params }) {
                   <span className="blog-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={a.cover} width="1400" height="788" alt="" loading="lazy" decoding="async" />
+                    <FollowTag label={l.label} />
                   </span>
                   <span className="blog-meta"><span>{a.category}</span></span>
                   <span className="blog-title">{a.short}</span>
@@ -124,10 +135,7 @@ export default async function Article({ params }) {
           </div>
         </section>
 
-        <nav className="sv-more art-related" aria-label="Related pages">
-          <p className="mx-k">Related</p>
-          <ul>{p.related.map(([href, name]) => <li key={href}><Link prefetch={false} href={href}>{name}</Link></li>)}</ul>
-        </nav>
+
       </article>
       <CaseAside items={toc} hire={false} />
     </div>

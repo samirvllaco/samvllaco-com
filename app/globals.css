@@ -8056,3 +8056,28 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
    the stage has one definite row, so the screen's max-height: 100% holds and a tall slide fits whole at 100%. */
 :root:root .sz-stage { grid-template-rows: minmax(0, 1fr); padding-block: 16px; }
 :root:root .sz-img { min-width: 0; min-height: 0; max-height: 100%; object-fit: contain; }
+/* A note from Sam inside articles (Loom review, 30 Nov 2026): photo, name with the seal, one line, two links. */
+.sam-note { display: flex; align-items: flex-start; gap: 16px; margin: 48px 0; padding: 24px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
+.sam-note img { flex: none; width: 56px; height: 56px; border-radius: var(--r-inner); object-fit: cover; }
+.sam-note > div { min-width: 0; }
+:root:root .art-body .sam-note p { margin: 0; }
+.sam-note-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .9375rem; }
+.sam-note-who b { font-weight: 600; color: var(--text); }
+.sam-note-who > span:last-child { color: var(--muted); }
+:root:root .art-body .sam-note-t { margin-top: 8px; color: var(--text); font-size: 1.0625rem; line-height: 1.5; }
+:root:root .art-body .sam-note-go { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; font-size: .9375rem; }
+.sam-note-go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+@media (max-width: 620px) { .sam-note { flex-direction: column; padding: 20px; } }
+:root:root .crumb-pop a.is-here { color: var(--text); background: var(--alpha-white-08); }
+:root:root .crumb-pop a.is-here .tg-ico svg { fill: var(--blue-300); }
+.crumb-here { margin-left: auto; padding-left: 12px; color: var(--blue-300); font-size: .75rem; font-weight: 500; white-space: nowrap; }
+/* Viewer end card (Loom review, 30 Nov 2026): after the last screen, the next case study and Start a project. */
+.sz-end { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; display: grid; justify-items: center; gap: 12px; width: min(560px, calc(100% - 32px)); padding: 40px 32px; border-radius: var(--r-bento); text-align: center; background: color-mix(in srgb, var(--white) 6%, var(--black)); box-shadow: inset 0 0 0 1px var(--alpha-white-10), 0 32px 80px -24px var(--alpha-black-70); }
+.sz-end[hidden] { display: none; }
+.sz-end-k { margin: 0; color: var(--gray-500); font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; }
+.sz-end-t { margin: 0; color: var(--white); font-size: 1.5rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+.sz-end-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.sz-end-go a[hidden] { display: none; }
+.sz-end-next span { margin-right: 4px; color: var(--gray-500); font-weight: 400; }
+dialog.sz.is-end .sz-stage .sz-img { opacity: .12; filter: blur(8px); transition: opacity .3s, filter .3s; }
+dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }

@@ -11,6 +11,9 @@ const QUICK = [
 ];
 export default function Crumbs({ items }) {
   const all = [{ name: "Home", href: "/" }, ...items];
+  // The section the page sits in is lit in Jump to (senior designer's Loom, 30 Nov 2026: "highlight Insights so it's
+  // clear where we are").
+  const here = (href) => href !== "/" && (items[0]?.href || "").startsWith(href);
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -36,8 +39,8 @@ export default function Crumbs({ items }) {
                   <span className="crumb-pop" role="group" aria-label="Go to">
                     <span className="crumb-pop-k">Jump to</span>
                     {QUICK.map(([href, t, d, tag], j) => (
-                      <Link prefetch={false} key={href} href={href} style={{ "--j": j }}>
-                        <i className="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i>{t}{tag ? <span className="mega-pdf mega-gold">{tag}</span> : null}
+                      <Link prefetch={false} key={href} href={href} style={{ "--j": j }} className={here(href) ? "is-here" : undefined} aria-current={here(href) ? "true" : undefined}>
+                        <i className="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i>{t}{tag ? <span className="mega-pdf mega-gold">{tag}</span> : null}{here(href) ? <span className="crumb-here">You are here</span> : null}
                       </Link>
                     ))}
                   </span>

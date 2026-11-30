@@ -1,3 +1,4 @@
+import SamNote from "./SamNote";
 import Link from "next/link";
 import CopyBlock from "./CopyBlock";
 import { parseInline } from "../lib/md";
@@ -17,6 +18,7 @@ const T = ({ text }) => <Inline nodes={parseInline(text)} />;
 // Renders the parsed article. The first image is the cover and is shown in the page header, so it is skipped here.
 export default function ArticleBody({ blocks, post }) {
   return blocks.map((b, i) => {
+    if (b.t === "note") return <SamNote key={i} cat={post?.category} />;
     if (b.t === "h2") return <h2 key={i} id={b.id}><T text={b.text} /></h2>;
     if (b.t === "h3") return <h3 key={i} id={b.id}><T text={b.text} /></h3>;
     if (b.t === "p") return <p key={i}><T text={b.text} /></p>;
