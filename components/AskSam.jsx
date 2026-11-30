@@ -97,6 +97,37 @@ function Typed({ t, live, onTick }) {
   return <Text t={s} />;
 }
 
+// After the first answer, one quiet line offers Sam's personal follow-up by email (owner, 30 Nov 2026: "get their
+// emails"). The address goes to /api/ask/email with the chat session, and Sam gets the chat's questions at once.
+function MailMe({ sid, page }) {
+  const [v, setV] = useState("");
+  const [st, setSt] = useState(() => { try { return sessionStorage.getItem("ask:mailed") ? "done" : ""; } catch { return ""; } });
+  if (!sid) return null;
+  if (st === "done") return <p className="ask-mail is-done" role="status">Thanks. Sam will email you personally.</p>;
+  const go = async (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim())) { setSt("bad"); return; }
+    setSt("busy");
+    try {
+      const r = await fetch("/api/ask/email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: v.trim(), sid, page }) });
+      if (!r.ok) throw new Error();
+      try { sessionStorage.setItem("ask:mailed", "1"); } catch { /* optional */ }
+      setSt("done");
+    } catch { setSt("err"); }
+  };
+  return (
+    <form className="ask-mail" onSubmit={go}>
+      <label htmlFor="ask-mail-in"><b>Want Sam to follow up?</b> Leave your email, he replies himself.</label>
+      <span className="ask-mail-row">
+        <input id="ask-mail-in" type="email" inputMode="email" autoComplete="email" placeholder="you@company.com" value={v} onChange={(e) => { setV(e.target.value); if (st === "bad" || st === "err") setSt(""); }} />
+        <button type="submit" disabled={st === "busy"}>Send</button>
+      </span>
+      {st === "bad" ? <span className="ask-mail-n" role="status">Check the email address.</span> : null}
+      {st === "err" ? <span className="ask-mail-n" role="status">That didn&apos;t go through. Try again.</span> : null}
+    </form>
+  );
+}
+
 export default function AskSam() {
   const path = usePathname() || "/";
   const [on, setOn] = useState(null); // { siteKey } once the API is ready
@@ -240,7 +271,7 @@ export default function AskSam() {
   // After the first full answer, the panel offers the call: the one next step that converts.
   const answered = !busy && msgs.some((m) => m.role === "assistant" && m.content);
 
-  const send = async (q) => {
+  const send = async (q, src = "typed") => {
     q = q.trim();
     if (!q || busy) return;
     if (!sid.current && !ts.token) { setNote(ERR.turnstile); return; }
@@ -249,7 +280,7 @@ export default function AskSam() {
     fresh.current = next.length;
     setMsgs([...next, { role: "assistant", content: "" }]);
     try {
-      const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next, sid: sid.current, token: ts.token, page: path }) });
+      const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next, sid: sid.current, token: ts.token, page: path, src }) });
       if (!r.ok) {
         const j = await r.json().catch(() => ({}));
         if (j.error === "turnstile") { sid.current = ""; ts.reset(); }
@@ -313,10 +344,11 @@ export default function AskSam() {
                 {m.role === "assistant" && m.content && !(busy && i === msgs.length - 1) ? <p className="ask-meta" aria-hidden="true">Sam&apos;s AI · Just now</p> : null}
               </div>
             ))}
+            {answered && msgs.length >= 2 ? <MailMe sid={sid.current} page={path} /> : null}
           </div>
           <ul className="ask-chips" aria-label="Quick questions" onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }}>
             {CHIPS.map(([label, q, href, m], k) => (
-              <li key={label} className={m ? "is-m" : undefined} style={{ "--i": k }}>{href ? <a href={href}>{label}</a> : <button type="button" disabled={busy} onClick={() => send(q)}>{label}</button>}</li>
+              <li key={label} className={m ? "is-m" : undefined} style={{ "--i": k }}>{href ? <a href={href}>{label}</a> : <button type="button" disabled={busy} onClick={() => send(q, "chip")}>{label}</button>}</li>
             ))}
           </ul>
           <form className="ask-form" onSubmit={(e) => { e.preventDefault(); send(text); }}>

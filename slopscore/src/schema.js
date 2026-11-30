@@ -26,4 +26,9 @@ export const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS searches (id TEXT PRIMARY KEY, place TEXT NOT NULL, q TEXT NOT NULL, page TEXT, created_at TEXT NOT NULL);",
   "CREATE INDEX IF NOT EXISTS searches_created ON searches (created_at);",
   "CREATE TABLE IF NOT EXISTS views (slug TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (slug, day));",
+  "CREATE TABLE IF NOT EXISTS ask_info (ask_id TEXT PRIMARY KEY, src TEXT NOT NULL, created_at TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS ask_leads (id TEXT PRIMARY KEY, session TEXT, email TEXT NOT NULL, page TEXT, how TEXT, created_at TEXT NOT NULL);",
+  "CREATE INDEX IF NOT EXISTS ask_leads_created ON ask_leads (created_at);",
+  "CREATE TABLE IF NOT EXISTS scan_tries (id TEXT PRIMARY KEY, input TEXT NOT NULL, ok INTEGER NOT NULL DEFAULT 0, email TEXT, created_at TEXT NOT NULL);",
+  "CREATE INDEX IF NOT EXISTS scan_tries_created ON scan_tries (created_at);",
 ].join("\n");

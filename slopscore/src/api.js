@@ -92,6 +92,9 @@ async function scan(ctx) {
   const owner = admin(request, env); // Sam testing with ADMIN_TOKEN: no captcha, no visitor limits (the $ guard still applies)
   if (!owner) { const bad = await turnstile(env, body.token, ip); if (bad) return tsFail(bad); }
   const u = checkUrl(body.url);
+  // Every address typed into the Slop Score is kept, valid or not, with the email if one was given (owner, 30 Nov
+  // 2026: "track each query someone writes on the AI slop free tool and get their emails").
+  try { await ensureSchema(env); await env.DB.prepare("INSERT INTO scan_tries (id, input, ok, email, created_at) VALUES (?, ?, ?, ?, ?)").bind(newId(), clip(body.url, 300), u.ok ? 1 : 0, EMAIL.test(String(body.email || "")) ? clip(body.email, 200).toLowerCase() : null, new Date().toISOString()).run(); } catch { /* never blocks the scan */ }
   if (!u.ok) return fail(u.reason);
   const hash = await sha(u.url);
   const cached = await env.CACHE.get(`u2:${hash}`);
@@ -387,12 +390,14 @@ async function ask(ctx) {
     body: JSON.stringify({ model: env.ASK_MODEL || ASK.model, max_tokens: ASK.maxTokens, stream: true, system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral", ttl: "1h" } }], messages: msgs }),
   });
   if (!res.ok || !res.body) { console.error(JSON.stringify({ ask: res.status })); await settle(env, EST.ask, ASK.model, {}); return fail("model", 422); }
-  const question = msgs[msgs.length - 1].content, page = String(b.page || "").slice(0, 200);
+  const question = msgs[msgs.length - 1].content, page = String(b.page || "").slice(0, 200), src = b.src === "chip" ? "chip" : "typed";
   const log = (answer, meta) => {
     const id = newId(), at = new Date().toISOString(), u = (meta && meta.usage) || {}, model = (meta && meta.model) || ASK.model;
     const p = Promise.all([
       env.DB.prepare("INSERT INTO asks (id, session, page, question, answer, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, sid, page, question, answer.slice(0, 2000), at).run(),
       // What each answer cost, so the daily report shows where the credit goes (senior designer's Loom, 30 Nov 2026).
+      env.DB.prepare("INSERT INTO ask_info (ask_id, src, created_at) VALUES (?, ?, ?)").bind(id, src, at).run(),
+      ...((question.match(/[^\s@<>()]{1,64}@[^\s@<>()]{1,255}\.[a-z]{2,24}/gi) || []).slice(0, 2).map((m) => env.DB.prepare("INSERT INTO ask_leads (id, session, email, page, how, created_at) VALUES (?, ?, ?, ?, 'in a question', ?)").bind(newId(), sid, m.toLowerCase(), page, at).run())),
       env.DB.prepare("INSERT INTO ask_usage (id, ask_id, model, input, output, cache_write, cache_read, usd, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(newId(), id, model, u.input_tokens || 0, u.output_tokens || 0, u.cache_creation_input_tokens || 0, u.cache_read_input_tokens || 0, costOf(model, u), at).run(),
       settle(env, EST.ask, (meta && meta.model) || ASK.model, meta && meta.usage),
     ]).catch(() => {});
@@ -405,6 +410,42 @@ async function asksCsv(env) {
   const { results } = await env.DB.prepare("SELECT created_at, page, question, answer FROM asks ORDER BY created_at DESC LIMIT 2000").all();
   const rows = ["created_at,page,question,answer", ...results.map((r) => [r.created_at, r.page, r.question, r.answer].map(csv).join(","))];
   return new Response(rows.join("\n"), { headers: { "content-type": "text/csv; charset=utf-8", "cache-control": "no-store" } });
+}
+
+// An email left in the chat ("Want Sam to follow up?"): kept with the chat session, and Sam gets the questions of that
+// chat by email at once. Needs a live chat session; at most 5 a visitor a day.
+async function askEmail(ctx) {
+  const { request, env } = ctx;
+  if (!env.DB || !env.CACHE) return fail("setup", 409);
+  const b = await request.json().catch(() => ({}));
+  const email = clip(b.email, 200).toLowerCase(), sid = /^[A-Za-z0-9]{16}$/.test(b.sid || "") ? b.sid : "";
+  if (!EMAIL.test(email)) return fail("email");
+  if (!sid || !(await env.CACHE.get(`ask:s:${sid}`))) return fail("session", 409);
+  const k = `ask:mail:${ipOf(request)}:${new Date().toISOString().slice(0, 10)}`;
+  if (Number((await env.CACHE.get(k)) || 0) >= 5) return fail("rate", 429);
+  await bump(env, k, 90000);
+  await ensureSchema(env);
+  const page = clip(b.page, 200), at = new Date().toISOString();
+  await env.DB.prepare("INSERT INTO ask_leads (id, session, email, page, how, created_at) VALUES (?, ?, ?, ?, 'chat form', ?)").bind(newId(), sid, email, page, at).run();
+  const { results } = await env.DB.prepare("SELECT question FROM asks WHERE session = ? ORDER BY created_at").bind(sid).all();
+  const send = sendToSam(env, `Ask AI lead: ${email}`, [`<b>${esc(email)}</b> left their email in Ask Sam's AI on ${esc(page || "/")}.`, `<b>What they asked:</b><br>${(results || []).map((r) => esc(r.question)).join("<br>") || "(nothing yet)"}`], email).catch(() => {});
+  if (ctx.waitUntil) ctx.waitUntil(send); else await send;
+  return json({ ok: true });
+}
+
+// Every email the site has collected, newest first: Ask AI, Slop Score, newsletter, free audit and contact form.
+async function emailsCsv(env) {
+  const [a, l, t, s, au, m] = await env.DB.batch([
+    env.DB.prepare("SELECT created_at, email, 'ask-ai' src, page detail FROM ask_leads"),
+    env.DB.prepare("SELECT created_at, email, 'slop-score' src, url detail FROM leads"),
+    env.DB.prepare("SELECT created_at, email, 'slop-score-try' src, input detail FROM scan_tries WHERE email IS NOT NULL"),
+    env.DB.prepare("SELECT created_at, email, 'newsletter' src, source detail FROM subscribers"),
+    env.DB.prepare("SELECT created_at, email, 'free-audit' src, url detail FROM audits"),
+    env.DB.prepare("SELECT created_at, email, 'contact' src, company detail FROM messages"),
+  ]);
+  const rows = [a, l, t, s, au, m].flatMap((x) => x.results || []).sort((x, y) => (x.created_at < y.created_at ? 1 : -1));
+  const out = ["created_at,email,source,detail", ...rows.map((r) => [r.created_at, r.email, r.src, r.detail].map(csv).join(","))];
+  return new Response(out.join("\n"), { headers: { "content-type": "text/csv; charset=utf-8", "cache-control": "no-store" } });
 }
 
 // Site searches (Insights and Resources), logged so the daily report shows what visitors look for. No IP is stored;
@@ -455,8 +496,8 @@ async function popular({ env }) {
 export async function dayReport(env, day) {
   const from = `${day}T00:00:00.000Z`, to = `${day}T23:59:59.999Z`;
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
-  const [asks, use, spend, srch, scans, leads, subs, reads] = await env.DB.batch([
-    q("SELECT a.created_at, a.page, a.question, a.session, u.usd FROM asks a LEFT JOIN ask_usage u ON u.ask_id = a.id WHERE a.created_at BETWEEN ? AND ? ORDER BY a.created_at", from, to),
+  const [asks, use, spend, srch, scans, leads, subs, reads, aleads, tries] = await env.DB.batch([
+    q("SELECT a.created_at, a.page, a.question, a.session, u.usd, i.src FROM asks a LEFT JOIN ask_usage u ON u.ask_id = a.id LEFT JOIN ask_info i ON i.ask_id = a.id WHERE a.created_at BETWEEN ? AND ? ORDER BY a.created_at", from, to),
     q("SELECT COUNT(*) n, COALESCE(SUM(usd),0) usd, COALESCE(SUM(input),0) i, COALESCE(SUM(output),0) o, COALESCE(SUM(cache_read),0) cr, COALESCE(SUM(cache_write),0) cw FROM ask_usage WHERE created_at BETWEEN ? AND ?", from, to),
     q("SELECT k, usd FROM spend WHERE k IN ('total', ?)", `day:${day}`),
     q("SELECT place, q, COUNT(*) n FROM searches WHERE created_at BETWEEN ? AND ? GROUP BY place, q ORDER BY n DESC LIMIT 40", from, to),
@@ -464,12 +505,15 @@ export async function dayReport(env, day) {
     q("SELECT COUNT(*) n FROM leads WHERE created_at BETWEEN ? AND ?", from, to),
     q("SELECT COUNT(*) n FROM subscribers WHERE created_at BETWEEN ? AND ?", from, to),
     q("SELECT slug, n FROM views WHERE day = ? ORDER BY n DESC LIMIT 15", day),
+    q("SELECT created_at, email, page, how FROM ask_leads WHERE created_at BETWEEN ? AND ? ORDER BY created_at", from, to),
+    q("SELECT t.created_at, t.input, t.ok, COALESCE(t.email, '') email FROM scan_tries t WHERE t.created_at BETWEEN ? AND ? ORDER BY t.created_at", from, to),
   ]);
   const sp = (k) => Number(((spend.results || []).find((r) => r.k === k) || {}).usd || 0);
   const a = asks.results || [], u = (use.results || [])[0] || {};
   return {
     day,
-    ask: { questions: a.length, chats: new Set(a.map((r) => r.session)).size, usd: Number(u.usd || 0), tokens: { input: u.i || 0, output: u.o || 0, cacheRead: u.cr || 0, cacheWrite: u.cw || 0 }, list: a.map((r) => ({ at: r.created_at, page: r.page, q: r.question, usd: r.usd })) },
+    ask: { questions: a.length, chats: new Set(a.map((r) => r.session)).size, usd: Number(u.usd || 0), tokens: { input: u.i || 0, output: u.o || 0, cacheRead: u.cr || 0, cacheWrite: u.cw || 0 }, list: a.map((r) => ({ at: r.created_at, page: r.page, q: r.question, usd: r.usd, src: r.src || "typed" })), emails: aleads.results || [] },
+    slop: { tries: tries.results || [] },
     spend: { day: sp(`day:${day}`), total: sp("total"), budget: Number(env.AI_BUDGET_USD) || BUDGET.total },
     searches: srch.results || [],
     reads: reads.results || [],
@@ -488,8 +532,10 @@ export function reportLines(r) {
   ];
   if (r.searches.length) lines.push(`<b>Searches:</b><br>${r.searches.map((s) => `${esc(s.q)} (${s.place}${s.n > 1 ? `, ${s.n}x` : ""})`).join("<br>")}`);
   else lines.push("<b>Searches:</b> none.");
+  if (r.ask.emails && r.ask.emails.length) lines.push(`<b>Emails from Ask AI:</b><br>${r.ask.emails.map((e) => `${esc(e.email)} (${esc(e.how)}, ${esc(e.page || "/")})`).join("<br>")}`);
+  if (r.slop && r.slop.tries.length) lines.push(`<b>Slop Score, every address typed:</b><br>${r.slop.tries.map((t) => `${esc(t.created_at.slice(11, 16))} ${esc(t.input)}${t.ok ? "" : " (not a valid address)"}${t.email ? ` · ${esc(t.email)}` : ""}`).join("<br>")}`);
   if (r.reads && r.reads.length) lines.push(`<b>Articles read:</b> ${r.reads.reduce((a, x) => a + x.n, 0)}<br>${r.reads.map((x) => `${esc(x.slug)} (${x.n})`).join("<br>")}`);
-  if (r.ask.list.length) lines.push(`<b>Every question:</b><br>${r.ask.list.map((x) => `${esc(x.at.slice(11, 16))} ${esc(x.page || "")}: ${esc(x.q)}${x.usd != null ? ` <span style="color:#8e8e93">${usdF(x.usd)}</span>` : ""}`).join("<br>")}`);
+  if (r.ask.list.length) lines.push(`<b>Every question:</b><br>${r.ask.list.map((x) => `${esc(x.at.slice(11, 16))} ${esc(x.page || "")}${x.src === "chip" ? " [tapped]" : ""}: ${esc(x.q)}${x.usd != null ? ` <span style="color:#8e8e93">${usdF(x.usd)}</span>` : ""}`).join("<br>")}`);
   return lines;
 }
 
@@ -509,6 +555,13 @@ export async function handleAsk(ctx) {
   try {
     if (path === "status" && request.method === "GET") { await maybeDrip(ctx).catch(() => {}); await maybeDaily(ctx).catch(() => {}); }
     if (path === "search" && request.method === "POST") return await search(ctx);
+    if (path === "email" && request.method === "POST") return await askEmail(ctx);
+    if (path === "admin/emails.csv") {
+      if (!admin(request, env)) return fail("unauthorized", 401);
+      if (!env.DB) return fail("setup", 409);
+      await ensureSchema(env);
+      return await emailsCsv(env);
+    }
     if (path === "view" && request.method === "POST") return await articleView(ctx);
     if (path === "popular" && request.method === "GET") return await popular(ctx);
     if (path === "admin/report") {

@@ -8161,3 +8161,13 @@ dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
   :root:root:root .hero2:has(.hero-split) .trust { padding-top: round(clamp(8px, 2vh, 28px), 4px); }
 }
 :root:root .end-mark.end-case { padding-bottom: 0; } /* H1: sign-off to closing call on the section rhythm (96 desktop, 56 phone) */
+/* Ask Sam's AI email line (owner, 30 Nov 2026: "get their emails"): after the first answer, one compact card in the
+   chat: a line, the field and Send on one row (44px), on the 20px rhythm of the panel. */
+.ask-mail { display: grid; gap: 12px; margin-top: 20px; padding: 16px; border-radius: var(--r-card); background: var(--alpha-white-05); box-shadow: inset 0 0 0 1px var(--alpha-white-08); font-size: .875rem; line-height: 1.45; color: var(--muted); }
+.ask-mail label b { color: var(--text); font-weight: 500; }
+.ask-mail-row { display: flex; gap: 8px; }
+.ask-mail-row input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--alpha-black-25); color: var(--text); font: inherit; font-size: 1rem; box-shadow: inset 0 0 0 1px var(--alpha-white-10); }
+.ask-mail-row input:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 0; }
+.ask-mail-row button { flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-sm); background: var(--blue-500); color: var(--white); font: inherit; font-weight: 500; cursor: pointer; }
+.ask-mail-n { color: var(--text); font-size: .8125rem; }
+.ask-mail.is-done { color: var(--text); }

@@ -15,3 +15,7 @@ const r = await handleAsk({ request: new Request("https://x/api/ask/search", { m
 console.log("search", r.status, await r.text());
 db.prepare("UPDATE searches SET created_at='2026-11-29T11:00:00Z'").run();
 const rep = await dayReport(env, d); console.log(JSON.stringify(rep).slice(0, 400)); console.log(reportLines(rep).join("\n"));
+kv.set("ask:s:ABCDEFGHJKLMNPQR", "1");
+db.prepare("INSERT INTO asks VALUES ('a2','ABCDEFGHJKLMNPQR','/','Pricing?','x','2026-11-29T12:00:00Z')").run();
+const em = await handleAsk({ request: new Request("https://x/api/ask/email", { method: "POST", body: JSON.stringify({ email: "Jo@Example.com", sid: "ABCDEFGHJKLMNPQR", page: "/" }) }), env });
+console.log("email", em.status, await em.text(), db.prepare("SELECT email, how FROM ask_leads").all());
