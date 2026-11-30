@@ -7849,4 +7849,6 @@ dialog.sz.is-one .sz-arrow, dialog.sz.is-one .sz-thumbs { display: none; }
 :root:root .fx-how { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 30ch; margin: 16px auto 0; font-size: .75rem; line-height: 1rem; color: var(--gray-500); }
 :root:root .fx-how > span { flex-basis: 100%; text-align: center; letter-spacing: .06em; text-transform: uppercase; }
 :root:root .fx-how i { padding: 4px 8px; border-radius: var(--r-sm); font-style: normal; color: var(--gray-200, var(--text)); background: var(--alpha-white-06); box-shadow: inset 0 0 0 1px var(--alpha-white-10); }
-:root:root .fx-stat b { font-weight: inherit; }
+:root:root .fx-stat { display: grid; justify-items: center; gap: 4px; }
+:root:root .fx-stat b { font-weight: inherit; font-variant-numeric: tabular-nums; }
+:root:root .fx-stat span { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -.02em; color: var(--text); -webkit-text-fill-color: currentColor; }

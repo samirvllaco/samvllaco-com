@@ -8,13 +8,13 @@ import { loadGsap } from "../lib/gsapLoad";
 // testimonial switcher). A framed panel: the problems as tabs on the left (the open one fills a line while it is shown),
 // Sam's fix in big type in the middle with a link to the service, and the outcome on the right over a rising line.
 // No invented numbers: the right side names the outcome in words, and shows a real result only when Sam gives one
-// (`stat`: { n: "+32%", l: "sign-ups" }); under it, how the change is measured (owner, 30 Nov 2026: "mention heatmaps, A/B testing"). Tabs advance only after the first interaction,
+// (`stat`; owner, 30 Nov 2026: +23% conversion, +200% retention and +47% activation, 12 months on one design system); under it, how the change is measured (owner, 30 Nov 2026: "mention heatmaps, A/B testing"). Tabs advance only after the first interaction,
 // pause off screen, and stop for good once someone picks a tab. With reduced motion they never advance.
 const FIXES = [
-  { t: "Low conversion", p: "Traffic comes in, but people don't sign up or buy, and you can't tell if it's the page, the offer or the price.", f: "I find where people drop off and redesign the path to yes: one clear message, one clear next step.", o: "More yes", oc: "From the same traffic you already pay for.", href: "/services/marketing-design/#conversion-optimization", how: ["Heatmaps", "A/B tests", "Funnel data"], link: "Conversion optimization" },
-  { t: "Confusing UX", p: "Your product does a lot, but new users get lost and leave before they see the value.", f: "I simplify the flows and the first session, so people reach the good part before they give up.", o: "Users stay", oc: "They reach the value before they give up.", href: "/services/ux-audit/", how: ["Heatmaps", "Usability tests", "Drop-off data"], link: "UX audit and redesign" },
+  { t: "Low conversion", p: "Traffic comes in, but people don't sign up or buy, and you can't tell if it's the page, the offer or the price.", f: "I find where people drop off and redesign the path to yes: one clear message, one clear next step.", o: "More yes", oc: "From the same traffic you already pay for.", href: "/services/marketing-design/#conversion-optimization", how: ["Heatmaps", "A/B tests", "Funnel data"], stat: { n: "+23%", l: "conversion" }, link: "Conversion optimization" },
+  { t: "Confusing UX", p: "Your product does a lot, but new users get lost and leave before they see the value.", f: "I simplify the flows and the first session, so people reach the good part before they give up.", o: "Users stay", oc: "And +47% activation: they reach the value before they give up.", stat: { n: "+200%", l: "retention" }, href: "/services/ux-audit/", how: ["Heatmaps", "Usability tests", "Drop-off data"], link: "UX audit and redesign" },
   { t: "Looks cheaper than you are", p: "Next to bigger competitors your site looks dated or generic, and buyers and investors notice.", f: "I give it a premium, consistent look that earns trust before anyone reads a word.", o: "Trusted", oc: "Before anyone reads a word.", href: "/services/website-design/", how: ["5-second tests", "A/B tests", "Heatmaps"], link: "Website design" },
-  { t: "Design that doesn't scale", p: "Every new screen looks a little different, and each release takes your team longer.", f: "I build a design system your developers and AI tools follow, so new features look right the first time.", o: "Faster releases", oc: "New screens look right the first time.", href: "/services/design-systems/", how: ["UI audit", "Component library", "Design tokens"], link: "Design systems" },
+  { t: "Design that doesn't scale", p: "Every new screen looks a little different, and each release takes your team longer.", f: "I build a design system your developers and AI tools follow, so new features look right the first time.", o: "Faster releases", oc: "New screens look right the first time.", href: "/services/design-systems/", how: ["UI audit", "Component library", "Design tokens"], stat: { n: "12", l: "months on one design system" }, link: "Design systems" },
 ];
 
 export default function Fixes() {
@@ -96,7 +96,7 @@ export default function Fixes() {
           </div>
         </div>
         <div className="fx-out" aria-live="off">
-          {x.stat ? <p className="fx-o fx-stat"><b>{x.stat.n}</b> {x.stat.l}</p> : <p className="fx-o">{x.o}</p>}
+          {x.stat ? <p className="fx-o fx-stat"><b>{x.stat.n}</b><span>{x.stat.l}</span></p> : <p className="fx-o">{x.o}</p>}
           <p className="fx-oc">{x.oc}</p>
           {x.how ? <p className="fx-how"><span>Measured with</span>{x.how.map((h) => <i key={h}>{h}</i>)}</p> : null}
           <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
