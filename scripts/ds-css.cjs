@@ -15,7 +15,7 @@ const radii = (lines.join("\n").match(/border-radius:\s*(\d+(?:\.\d+)?)px/g) || 
 const hoverZoom = (CSS.match(/:hover[^{]*\{[^}]*(scale\(1\.\d|scale:\s*1\.\d)/g) || []).length;
 // green: green paint outside live/available dots and success ticks (owner, 29 Nov 2026: "green is not our pattern").
 // Why: green means "live" here; on a chip or badge it reads as a status that isn't there. Use the neutral chip.
-const green = lines.filter((l) => /#(34c759|30d158|3ecf7a)\b|rgba\((52, 199, 89|48, 209, 88)/i.test(l) && !/live|dot|-on\b|vid-on|\bok\b|tick|done|shield|got|\.b0|is-work|world|nav-dot|online|avail|ping|brand-me|mx-call|aw-/i.test(l)).length;
+const green = lines.filter((l) => /#(34c759|30d158|3ecf7a)\b|rgba\((52, 199, 89|48, 209, 88)/i.test(l) && !/live|dot|-on\b|vid-on|\bok\b|tick|done|shield|got|\.b0|nav-dot|online|ping|brand-me|mx-call|aw-/i.test(l)).length;
 // jsx-color: raw hex colours written as strings in JSX (owner, 30 Nov 2026, learn-taste: the About highlight was "#8e8e93").
 // Why: the CSS check missed them. Pass a token instead, e.g. "var(--gray-500)" (in SVG use style={{ fill }}).
 const jsxFiles = [];
@@ -33,6 +33,12 @@ const warmIn = (text) => text.split("\n").filter((l) => !WARM_SKIP.test(l)).redu
   for (const m of l.matchAll(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g)) if (isWarm(+m[1], +m[2], +m[3])) n++;
   return n; }, 0);
 const warm = warmIn(CSS) + jsxFiles.filter((f) => !/PortraitGlow|Testimonials|Footer/.test(f)).reduce((n, f) => n + warmIn(fs.readFileSync(f, "utf8")), 0);
+// promise: a refund, money-back or pause line in .jsx or lib that does not read its terms from lib/plans.js (owner, 30 Nov
+// 2026; DESIGN.md › Content). The ebook page keeps its own money-back line; dashboards data talks about refunds as a metric.
+const PROMISE = /\d+% back|refund|pause anytime|pause or cancel/i;
+const promiseFiles = [...jsxFiles, ...fs.readdirSync(path.join(__dirname, "..", "lib")).filter((f) => f.endsWith(".js")).map((f) => path.join(__dirname, "..", "lib", f))]
+  .filter((f) => !/fix-ai-slop-ui|plans\.js|dashboards\.js/.test(f));
+const promise = promiseFiles.reduce((n, f) => n + fs.readFileSync(f, "utf8").split("\n").filter((l) => PROMISE.test(l) && !/^\s*(\/\/|\{\/\*|\*)/.test(l) && !/TRIAL_REFUND_PCT|MONTHLY_FROM/.test(l)).length, 0);
 const BASE = path.join(__dirname, "ds-baseline.json");
 const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, "utf8")) : {};
 const bad = [];
@@ -42,7 +48,8 @@ if (base.hoverZoom != null && hoverZoom > base.hoverZoom) bad.push(`hover-zoom: 
 if (base.green != null && green > base.green) bad.push(`green: ${green - base.green} new green paints outside live dots and ticks. Green means live here; chips and badges use the neutral chip.`);
 if (base.jsxColor != null && jsxColor > base.jsxColor) bad.push(`jsx-color: ${jsxColor - base.jsxColor} new raw hex colours in .jsx. Pass a token ("var(--gray-500)", "var(--accent)"); in SVG set it with style={{ fill }}.`);
 if (base.warm != null && warm > base.warm) bad.push(`warm: ${warm - base.warm} new orange, amber or gold colours. Use the brand blues (--blue-300 text and lines, --blue-500 fills); only stars and status bands stay warm.`);
-const next = { warm: Math.min(warm, base.warm ?? warm), jsxColor: Math.min(jsxColor, base.jsxColor ?? jsxColor), rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)." };
+if (base.promise != null && promise > base.promise) bad.push(`promise: ${promise - base.promise} new refund or pause lines that don't use lib/plans.js. Read TRIAL_REFUND_PCT or MONTHLY_FROM; only Sam sets these terms.`);
+const next = { promise: Math.min(promise, base.promise ?? promise), warm: Math.min(warm, base.warm ?? warm), jsxColor: Math.min(jsxColor, base.jsxColor ?? jsxColor), rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)." };
 fs.writeFileSync(BASE, JSON.stringify(next, null, 2) + "\n");
 if (bad.length) { console.error("✖ Design system check failed\n  " + bad.join("\n  ")); process.exit(1); }
-console.log(`✓ design system: ${raw} raw colours, ${radii} off-scale radii, ${hoverZoom} hover zooms, ${green} green outside status, ${jsxColor} hex in jsx, ${warm} warm (none above baseline)`);
+console.log(`✓ design system: ${raw} raw colours, ${radii} off-scale radii, ${hoverZoom} hover zooms, ${green} green outside status, ${jsxColor} hex in jsx, ${warm} warm, ${promise} promise lines (none above baseline)`);

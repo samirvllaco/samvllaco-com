@@ -11,6 +11,7 @@
 //   (off-grid also covers chips, pills, badges and tags since 30 Nov 2026, and runs at 1440, 1024 and 390.)
 //   drag-row         (1440 only) a row in main that scrolls sideways but can't be dragged with a mouse (30 Nov 2026).
 //   panel-gap        a panel (.ask-panel, [data-panel]) whose gap or edge padding is not 20px (30 Nov 2026).
+//   step-click       a list whose items light up as the current step (.is-cur) but can't be clicked (30 Nov 2026).
 //   card-padding     a card or panel whose space below its last text differs from the space above its first text (30 Nov 2026).
 //   raw-color        (CSS) a new hex colour in a component block that has a token (--accent, --text, --muted, --line).
 const { chromium } = require("playwright");
@@ -25,6 +26,7 @@ const WHY = {
   "nav-chevron": "Only menu items that open a dropdown carry a chevron; a single page has no icon, because an arrow promises a dropdown that isn't there (DESIGN.md, Interaction).",
   "drag-row": "Every row that scrolls sideways can also be dragged with a mouse; add data-drag (DragScroll) or use the swipe cards. Without it a mouse user sees a row they can't move (DESIGN.md, Interaction).",
   "panel-gap": "Panels use one gap, 20px, between every block and at the edges; empty boxes take no space (DESIGN.md, Spacing).",
+  "step-click": "A list that a scroll animation steps through is also clickable: each item is a button or link, and a click plays on from the current step (DESIGN.md, Interaction).",
   "card-padding": "Cards and panels have the same space on all four sides, measured to the text; when the last row has its own bottom padding, the list takes it back (DESIGN.md, Spacing).",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
@@ -116,6 +118,13 @@ const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", 
           if (!vis(e) || e.scrollWidth <= e.clientWidth + 4 || e.closest("table, pre, .pa-stage, [data-drag], [data-drag-own], .ask-chips")) continue;
           if (!/auto|scroll/.test(getComputedStyle(e).overflowX)) continue;
           out.push(["drag-row", (e.className || e.tagName).toString().slice(0, 40), `${e.scrollWidth}px wide in ${e.clientWidth}px`]);
+        }
+        // step-click: items that light up as the current step must be clickable.
+        for (const li of document.querySelectorAll("main .is-cur")) {
+          const list = li.parentElement; if (!list || list.dataset.stepChecked) continue; list.dataset.stepChecked = "1";
+          const items = [...list.children].filter((c) => c.tagName === "LI");
+          const dead = items.filter((c) => !c.matches("[role=button], a, button") && !c.querySelector("a, button"));
+          if (dead.length) out.push(["step-click", (list.className || list.tagName).toString().slice(0, 40), `${dead.length} of ${items.length} steps not clickable`]);
         }
         // card-padding: space above the first text vs below the last text inside a padded card (media at an edge skips it).
         for (const e of document.querySelectorAll("main :is([class*=card], [class*=grp], [class*=panel], [class*=box]):not(svg, svg *)")) {
