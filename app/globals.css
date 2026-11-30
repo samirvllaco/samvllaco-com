@@ -7893,3 +7893,8 @@ html.is-down .brand-tip { display: none; }
 @media (prefers-reduced-motion: reduce) { .cal-sk i { animation: none; } }
 /* break-ui 30 Nov 2026: linked titles in "What you get" lists were 21px tall on phones; a 44px hit area with no layout change. */
 .sv-get b a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+/* Intro selection, symmetric (owner, 30 Nov 2026: "make this symmetrical selection, right now the blue selection
+   offshifts"): the frame SVG was squeezed to the 96px mark by the global svg max-width, so it sat 8px left of the photo
+   with the right handles outside it. It keeps its own 113px now, 8.5px round the photo on every side, and the whole
+   mark (photo, frame and handles) flies to the header together while the selection fades. */
+:root:root .intro-frame { max-width: none; width: 113px; height: 113px; }
