@@ -29,7 +29,8 @@ export default function HeroShow({ items: LIST }) {
     if (!live) return;
     root.current?.querySelectorAll("video").forEach((v, k) => {
       if (k === i && seen) {
-        if (!v.getAttribute("src")) v.setAttribute("src", v.dataset.src);
+        if (!v.dataset.src) { setWait(false); return; } // a still project: no clip, no spinner
+        if (!v.getAttribute("src") && v.dataset.src) v.setAttribute("src", v.dataset.src); // a project with no video never asks for "/undefined" (break-ui, 30 Nov 2026)
         // Spinner until the clip actually plays; a cached clip starts at once and never shows it.
         if (v.readyState < 3) setWait(true);
         v.onplaying = () => setWait(false);
@@ -49,7 +50,7 @@ export default function HeroShow({ items: LIST }) {
             <span className={`hs-slide${k === i ? " is-on" : ""}`} key={x.slug}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={x.small} width={x.smallW} height={Math.round((x.smallW * x.h) / x.w)} alt="" loading={k ? "lazy" : "eager"} fetchPriority={k ? undefined : "high"} decoding="async" />
-              {live ? <video muted loop playsInline preload="none" poster={x.small} data-src={x.video} /> : null}
+              {live ? <video muted loop playsInline preload="none" poster={x.small} data-src={x.video || undefined} /> : null}
             </span>
           ))}
           <i className="hs-prog" aria-hidden="true" key={`p${i}`} onAnimationEnd={next} />

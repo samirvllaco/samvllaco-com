@@ -7878,3 +7878,18 @@ html.is-down .brand-tip { display: none; }
 .wd-nw { white-space: nowrap; } /* a chip keeps its comma on the same line */
 :root:root .wd-h .wd-nw .wd-chip { margin-right: 0; }
 .ig-all { grid-template-columns: minmax(0, 1fr); } /* break-ui 30 Nov 2026: the sideways chip row stretched the track 16px past a 320px screen */
+/* Booking calendar loading and fallback (break-ui, 30 Nov 2026; CalFrame.jsx): a quiet placeholder over the frame until
+   Cal.com answers; after 8s with no answer, a note with the direct link and the email. */
+.cal-clip { position: relative; }
+.cal-wait { position: absolute; inset: 0; z-index: 1; display: grid; align-content: start; justify-items: center; gap: 12px; padding: 48px 24px; text-align: center; color: var(--muted); font-size: .9375rem; background: var(--surface-page, var(--gray-990)); }
+.cal-sk { display: grid; grid-template-columns: repeat(4, 48px); gap: 8px; margin-bottom: 8px; }
+.cal-sk i { height: 48px; border-radius: var(--r-sm); background: var(--alpha-white-06); animation: cal-sk 1.4s var(--ease-out) infinite alternate; }
+.cal-sk i:nth-child(odd) { animation-delay: .2s; }
+@keyframes cal-sk { from { opacity: .45; } to { opacity: 1; } }
+.cal-wait.is-stuck b { color: var(--text); font-size: 1.125rem; font-weight: 500; }
+.cal-wait.is-stuck > span { max-width: 44ch; }
+.cal-wait-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-top: 8px; }
+.cal-wait-mail { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cal-sk i { animation: none; } }
+/* break-ui 30 Nov 2026: linked titles in "What you get" lists were 21px tall on phones; a 44px hit area with no layout change. */
+.sv-get b a { display: inline-block; padding-block: 12px; margin-block: -12px; }

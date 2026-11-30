@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { EMAIL } from "../lib/site";
 
 // Booking calendar. Cal.com reports its own height, so the frame grows for the form step and never leaves a gap.
 // Once Cal.com talks to us, we send it the site's colours through its embed "ui" message: a transparent page and
@@ -25,6 +26,16 @@ export default function CalFrame({ src }) {
   // The calendar (about 5 MB from Cal.com) loads only when the frame is about a screen away, not with the page: on a slow
   // phone connection it held the page's load for 15 s (QA on throttled 3G, 29 Nov 2026). The frame keeps its height.
   const [near, setNear] = useState(false);
+  // Loading and fallback (break-ui, 30 Nov 2026: an empty box while Cal.com loads, or forever when a blocker stops it,
+  // reads as a broken site): a quiet placeholder until Cal.com first talks to us, and if it hasn't after 8 seconds, a
+  // short note with the direct booking link and the email.
+  const [ready, setReady] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (!near || ready) return undefined;
+    const t = setTimeout(() => setStuck(true), 8000);
+    return () => clearTimeout(t);
+  }, [near, ready]);
   useEffect(() => {
     const el = ref.current;
     if (!el || near) return undefined;
@@ -46,6 +57,7 @@ export default function CalFrame({ src }) {
       if (!f || e.source !== f.contentWindow) return;
       const d = e.data;
       if (!d || d.originator !== "CAL") return;
+      setReady(true);
       if (sent < 3) send();
       if (d.type === "__dimensionChanged" && d.data && d.data.iframeHeight > 200) {
         const h = Math.ceil(d.data.iframeHeight);
@@ -62,5 +74,29 @@ export default function CalFrame({ src }) {
   }, []);
   // The Cal.com footer mark under the booker is clipped off: the frame sits in a clipping box and pulls
   // its last 80px (the branding strip) below the box edge (owner, 27 Nov 2026).
-  return <div className="cal-clip"><iframe ref={ref} src={near ? src : undefined} title="Booking calendar" loading="lazy" /></div>;
+  const direct = src ? src.split("?")[0] : "";
+  return (
+    <div className="cal-clip">
+      <iframe ref={ref} src={near ? src : undefined} title="Booking calendar" loading="lazy" />
+      {ready ? null : (
+        <div className={`cal-wait${stuck ? " is-stuck" : ""}`} role="status">
+          {stuck ? (
+            <>
+              <b>The calendar is taking a while.</b>
+              <span>Some networks and ad blockers stop it. You can book on Cal.com directly, or email me.</span>
+              <span className="cal-wait-go">
+                <a className="hero2-btn hero2-btn-light" href={direct} target="_blank" rel="noopener noreferrer">Open the calendar</a>
+                <a className="cal-wait-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="cal-sk" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></span>
+              <span>Loading the calendar…</span>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
