@@ -1,5 +1,6 @@
 import CallIcon from "./CallIcon";
 import HowIWorkMotion from "./HowIWorkMotion";
+import { Booking, Board, Figma } from "./HowMocks";
 
 // Home: what Sam does for product teams, said plainly (owner, 25 Nov 2026: audits, UI/UX sprints, fixing gaps,
 // improving the product, redesigning from zero or picking up an existing app; "design agency, me style").
@@ -21,49 +22,6 @@ const STEPS = [
   ["Send your requests", "Add them to the shared board: a Loom, a doc or a sketch is enough."],
   ["Get screens in 48h", "Most requests land in your own Figma within 48 hours, with a Loom."],
 ];
-
-function Booking() {
-  const days = [["Mon", 1], ["Tue", 2], ["Wed", 3], ["Thu", 4], ["Fri", 5]];
-  return (
-    <span className="hm hm-book" aria-hidden="true">
-      <span className="hm-bar"><b>Product strategy call</b><span>30 min · Google Meet</span></span>
-      <span className="hm-days">{days.map(([d, n]) => <span key={d} className={n === 2 ? "is-on" : undefined}><i>{d}</i><b>{n}</b></span>)}</span>
-      <span className="hm-slots"><span>3:00 PM</span><span className="is-on">4:00 PM</span><span>5:00 PM</span><span>6:00 PM</span></span>
-      <span className="hm-ok"><i /> Booked for Tue 4:00 PM. Fixed price in writing after the call.</span>
-    </span>
-  );
-}
-
-function Board() {
-  const cols = [["Up next", ["Pricing page", "Empty states"]], ["In progress", ["Onboarding flow"]], ["Delivered", ["Dashboard redesign", "Settings"]]];
-  return (
-    <span className="hm hm-board" aria-hidden="true">
-      <span className="hm-bar"><b>Requests</b><span>Shared board</span></span>
-      <span className="hm-cols">
-        {cols.map(([h, cards], k) => (
-          <span key={h} className="hm-col"><i>{h} <em>{cards.length}</em></i>{cards.map((c) => <span key={c} className={`hm-card${k === 1 ? " is-now" : ""}${k === 2 ? " is-done" : ""}`}>{c}</span>)}</span>
-        ))}
-      </span>
-      <span className="hm-loom"><span className="hm-face" /><span><b>Loom update</b><span>Onboarding, first pass · 2:14</span></span><span className="hm-play" /></span>
-    </span>
-  );
-}
-
-function Figma() {
-  return (
-    <span className="hm hm-figma" aria-hidden="true">
-      <span className="hm-bar"><b>Your Figma</b><span>Onboarding flow</span><span className="hm-chip">Delivered in 46h</span></span>
-      <span className="hm-frames">
-        {["sprint", "redesign", "doc"].map((k, i) => (
-          <span key={k} className="hm-frame"><i>Screen {i + 1}</i>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/work/hw/${k}-l.webp?v=3`} width="1120" height="700" alt="" loading="lazy" decoding="async" />
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
 
 const WORK = [
   { k: "book", t: "Book a call", d: "Pick a time that suits you", href: "/book/", Shot: Booking },

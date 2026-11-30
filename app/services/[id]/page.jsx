@@ -18,6 +18,11 @@ import { GUIDES } from "../../../lib/service-guides";
 import { share, PERSON_ID } from "../../../lib/seo";
 import { INDUSTRIES } from "../../../lib/industries";
 import { TRIAL_WEEK, PROJECT_FROM, usd } from "../../../lib/plans";
+import { Booking, Scope, Figma, Handover } from "../../../components/HowMocks";
+import PhoneApps from "../../../components/PhoneApps";
+
+// How it works, one small product screen per step (owner, 30 Nov 2026; DESIGN.md › Surfaces), in PROCESS order.
+const HOW_SHOTS = [Booking, Scope, Figma, Handover];
 
 const ALL = SERVICES.flatMap((g) => g.items.map((it) => ({ ...it, group: g }))).filter((it) => !groupOf(it.id));
 const STEP_ICONS = ["M4 5h16v11H9l-5 4z", "M6 3h9l4 4v14H6zM9 11h7M9 15h7", "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z", "M12 3v12M7 10l5 5 5-5M5 21h14"];
@@ -129,24 +134,16 @@ export default async function ServicePage({ params }) {
       <section className="sv-sec" aria-labelledby="sv-how-h">
         <h2 id="sv-how-h">How it <span className="t2">works</span></h2>
         <ol className="sv-how">
-          {PROCESS.map((st, i) => <li key={st.t}><Ico d={STEP_ICONS[i]} cls="tg-ico sv-ico" /><span className="sv-n">Step {i + 1}</span><b>{st.t}</b><p>{st.d}</p></li>)}
+          {PROCESS.map((st, i) => { const Shot = HOW_SHOTS[i]; return <li key={st.t}><span className="sv-how-shot">{Shot ? <Shot /> : <Ico d={STEP_ICONS[i]} cls="tg-ico sv-ico" />}</span><span className="sv-n">Step {i + 1}</span><b>{st.t}</b><p>{st.d}</p></li>; })}
         </ol>
       </section>
 
       {work.length ? (
         <section className="sv-sec" id="sv-work" aria-labelledby="sv-work-h">
           <h2 id="sv-work-h">Work <span className="t2">like this</span></h2>
-          <ul className="sv-work">
-            {work.map((w) => (
-              <li key={w.slug}>
-                <Link prefetch={false} href={`/work/${w.slug}/`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={w.small} width="800" height="600" alt="" loading="lazy" />
-                  <b>{w.title}</b><span>{w.sub}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* The work as the same swipe cards as /work/ (owner, 30 Nov 2026: "tied and productized"; DESIGN.md › Surfaces). */}
+          {work.some((w) => w.platform !== "mobile") ? <PhoneApps items={work.filter((w) => w.platform !== "mobile")} desk /> : null}
+          {work.some((w) => w.platform === "mobile") ? <PhoneApps items={work.filter((w) => w.platform === "mobile")} /> : null}
         </section>
       ) : null}
 

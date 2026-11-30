@@ -21,7 +21,7 @@ const altOf = (el) => (el.querySelector("img") || el).getAttribute("alt") || "";
 export default function ShotZoom() {
   const path = usePathname();
   useEffect(() => {
-    if (!document.querySelector(".case-shots, .work-panel, .ab-work")) return undefined;
+    if (!document.querySelector(".case-shots, .work-panel, .ab-work, .pa-grid")) return undefined;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targets = () => [...document.querySelectorAll(SEL)].filter((el) => !el.closest(".hv") || el.matches(".hv"));
     const mark = () => targets().forEach((el) => {
