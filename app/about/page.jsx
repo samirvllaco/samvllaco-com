@@ -10,6 +10,8 @@ import { SITE } from "../../lib/site";
 import { share, PERSON_ID } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
 import CallIcon from "../../components/CallIcon";
+import PhoneApps from "../../components/PhoneApps";
+import { WORK } from "../../lib/work";
 
 export const metadata = {
   title: { absolute: "About Sam Vllaco, Product Designer" },
@@ -71,6 +73,20 @@ export default function About() {
         </p>
       </div>
       </div>
+
+      {/* The work, screen by screen (owner, 30 Nov 2026: "show scrollable design screens on mobile and desktop on about as
+          well, I want to be tied and productized"): the same swipe cards as the Mobile and Desktop filters on /work/. */}
+      <section className="ab-work" aria-labelledby="ab-work-h">
+        <header className="ab-work-head">
+          <h2 id="ab-work-h">My work, <span className="t2">screen by screen</span></h2>
+          <p>Swipe through the screens I designed. Click a screen to see it full size, or open the case study under it.</p>
+        </header>
+        <h3 className="ab-work-k">Web apps and sites</h3>
+        <PhoneApps items={WORK.filter((w) => w.platform === "desktop").slice(0, 4)} desk />
+        <h3 className="ab-work-k">Mobile apps</h3>
+        <PhoneApps items={WORK.filter((w) => w.platform === "mobile")} />
+        <p className="ab-work-all"><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">See all work</Link></p>
+      </section>
 
       {/* Moved here from the home page (owner, 27 Nov 2026) */}
       {/* A white band on every page (owner, 28 Nov 2026) */}

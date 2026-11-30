@@ -6007,7 +6007,7 @@ html.on-light .edge-blur { opacity: 0; }
 .pa-track:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: -3px; border-radius: var(--r-card); }
 .pa-slide { flex: 0 0 100%; display: grid; place-items: center; padding: 56px 24px 40px; scroll-snap-align: center; }
 .pa-slide img { display: block; width: auto; height: min(56vh, 460px); max-width: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 13% / 6%; }
-.pa-tag { position: absolute; z-index: 2; left: 16px; top: 16px; padding: 4px 10px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 500; color: var(--gray-300); background: var(--alpha-white-08); }
+.pa-tag { position: absolute; z-index: 2; left: 16px; top: 16px; padding: 4px 12px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 500; color: var(--gray-300); background: var(--alpha-white-08); }
 .pa-dots { position: absolute; z-index: 2; right: 16px; top: 24px; display: flex; gap: 6px; }
 .pa-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .25); transition: background .25s, width .25s var(--ease-out); }
 .pa-dots i.is-on { width: 16px; border-radius: 3px; background: var(--gray-50); }
@@ -7714,3 +7714,15 @@ dialog.sz::backdrop { background: transparent; }
   .hw.hw-gs .hw-steps li[role="button"]::after { content: ""; position: absolute; inset: 0 0 0 -12px; z-index: 0; border-radius: var(--r-inner); pointer-events: none; background: color-mix(in srgb, var(--text) 4%, transparent); clip-path: inset(0 100% 0 0 round 6px); transition: clip-path .25s var(--ease-out); }
   .hw.hw-gs .hw-steps li[role="button"]:not(.is-cur):hover::after { clip-path: inset(0 0 0 0 round 6px); }
 }
+
+/* About: the work, screen by screen (owner, 30 Nov 2026: "show scrollable design screens on mobile and desktop on about
+   as well"). The same swipe cards as /work/; the two phones share one row so no lone column is left empty. */
+.ab-work { display: grid; margin-top: var(--space-section); }
+.ab-work-head { display: grid; gap: var(--gap-intro, 12px); margin-bottom: var(--gap-content, 40px); }
+:root:root .ab-work-head > h2, :root:root .ab-work-head > p { margin: 0 !important; }
+.ab-work-head p { max-width: var(--prose); color: var(--muted); font-size: var(--fs-lede, 1.125rem); }
+.ab-work-k { margin: 0 0 20px; font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -.02em; }
+.ab-work .pa-grid + .ab-work-k { margin-top: var(--gap-content, 40px); }
+.ab-work .pa-grid:not(.is-desk) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ab-work-all { display: flex; margin: var(--gap-content, 40px) 0 0; }
+@media (max-width: 640px) { .ab-work .pa-grid:not(.is-desk) { grid-template-columns: minmax(0, 1fr); } }

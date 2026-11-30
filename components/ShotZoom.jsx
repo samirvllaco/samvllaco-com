@@ -12,7 +12,7 @@ const EASE = "cubic-bezier(.23, 1, .32, 1)";
 export default function ShotZoom() {
   const path = usePathname();
   useEffect(() => {
-    if (!document.querySelector(".case-shots, .work-panel")) return undefined;
+    if (!document.querySelector(".case-shots, .work-panel, .ab-work")) return undefined;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targets = () => [...document.querySelectorAll(SEL)].filter((el) => !el.closest(".hv") || el.matches(".hv"));
     const mark = () => targets().forEach((el) => {
