@@ -7898,3 +7898,7 @@ html.is-down .brand-tip { display: none; }
    with the right handles outside it. It keeps its own 113px now, 8.5px round the photo on every side, and the whole
    mark (photo, frame and handles) flies to the header together while the selection fades. */
 :root:root .intro-frame { max-width: none; width: 113px; height: 113px; }
+/* Safari crash fix (break-ui, 30 Nov 2026): the scroll reveal animated a 12px blur on whole sections while GSAP moved
+   things inside them, and WebKit tabs crashed on scroll (reproduced on /, /writing/, /about/, case studies and more).
+   The reveal keeps its rise and fade; the blur is off everywhere. */
+html.js [data-reveal], html.js .is-shown { filter: none !important; }
