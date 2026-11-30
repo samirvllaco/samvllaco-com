@@ -44,6 +44,26 @@ export default function CaseAside({ items, hire = true }) {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, [items]);
 
+  // A contents link lands on its own heading and stays there (senior designer's Loom, 30 Nov 2026: "I click red flags
+  // and it passes red flags"): the browser's own jump and the smooth scroller could both move the page, so the click is
+  // taken over: one glide to the heading, 104px under the top (clear of the header), and one check when it settles in
+  // case pictures above loaded on the way and moved it.
+  const jump = (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = decodeURIComponent(a.getAttribute("href").slice(1)), el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    const y = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - 104);
+    const fix = () => { if (Math.abs(el.getBoundingClientRect().top - 104) > 4) { if (window.__smooth) window.__smooth.scrollTo(y(), { immediate: true, force: true }); else window.scrollTo(0, y()); } };
+    const smooth = window.__smooth;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (smooth && !still) smooth.scrollTo(y(), { duration: 0.9, force: true, onComplete: () => setTimeout(fix, 60) });
+    else { window.scrollTo({ top: y(), behavior: still ? "auto" : "smooth" }); setTimeout(fix, 900); }
+    history.replaceState(null, "", `#${id}`);
+    setActive(id);
+  };
+
   useEffect(() => {
     function onScroll() {
       let cur = items[0]?.id;
@@ -63,7 +83,7 @@ export default function CaseAside({ items, hire = true }) {
     <aside className="case-aside" ref={side}>
       <nav className="case-toc" aria-label="On this page">
         <p className="case-toc-label">On this page</p>
-        <ol ref={list}>
+        <ol ref={list} onClick={jump}>
           {items.map((it, i) => {
             const [n, t] = split(it.label);
             const at = items.findIndex((x) => x.id === active);

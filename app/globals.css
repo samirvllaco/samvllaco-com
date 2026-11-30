@@ -8052,3 +8052,7 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
   :root:root .ig-news { margin-top: 56px; gap: 20px; }
 }
 :root:root .dir-suggest h2 + p { margin-top: 12px !important; }
+/* Screen viewer never crops (owner, 30 Nov 2026: "when I click on portfolio it zooms in and crops the bottom part"):
+   the stage has one definite row, so the screen's max-height: 100% holds and a tall slide fits whole at 100%. */
+:root:root .sz-stage { grid-template-rows: minmax(0, 1fr); padding-block: 16px; }
+:root:root .sz-img { min-width: 0; min-height: 0; max-height: 100%; object-fit: contain; }
