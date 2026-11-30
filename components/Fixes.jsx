@@ -17,9 +17,13 @@ const FIXES = [
   { t: "Design that doesn't scale", p: "Every new screen looks a little different, and each release takes your team longer.", f: "I build a design system your developers and AI tools follow, so new features look right the first time.", o: "Faster releases", oc: "New screens look right the first time.", href: "/services/design-systems/", how: ["UI audit", "Component library", "Design tokens"], stat: { n: "12", l: "months on one design system" }, link: "Design systems" },
 ];
 
+const CURVE = "M0 138 C60 96 90 70 150 72 S230 70 300 8";
+const PT = [204, 68];
+
 export default function Fixes() {
   const [i, setI] = useState(0);
-  const [held, setHeld] = useState(false);
+  const held = false;
+  const [run, setRun] = useState(0);
   const root = useRef(null);
   const live = useLive();
   const [seen] = useInView(root, { threshold: 0.3 });
@@ -43,7 +47,7 @@ export default function Fixes() {
       play();
     });
     return () => { dead = true; if (tw.current) tw.current.kill(); tw.current = null; if (el) el.style.removeProperty("--fp"); };
-  }, [live, held, i]);
+  }, [live, held, i, run]);
   useEffect(() => { hold.current.seen = seen; play(); }, [seen]);
 
   useEffect(() => {
@@ -54,7 +58,7 @@ export default function Fixes() {
       const r = root.current;
       if (!g || !r) return;
       const words = r.querySelectorAll(".fx-said, .fx-big, .fx-o, .fx-oc");
-      const path = r.querySelector(".fx-curve path"), dot = r.querySelector(".fx-curve circle");
+      const path = r.querySelector(".fx-line"), dot = r.querySelector(".fx-pt");
       const len = path.getTotalLength();
       tl = g.timeline()
         .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.55, ease: "power3.out", stagger: 0.06, clearProps: "clipPath,transform" })
@@ -64,7 +68,20 @@ export default function Fixes() {
     return () => { if (tl) tl.kill(); };
   }, [i]);
 
-  const pick = (k) => { setHeld(true); setI(k); };
+  // A click opens that problem and starts its timer again from zero; the rotation carries on from there (senior
+  // designer's Loom, 30 Nov 2026; replaces "a click stops the rotation").
+  const pick = (k) => { setI(k); setRun((n) => n + 1); };
+  // The dot follows the pointer along the line (mouse only); it rests on its point when the pointer leaves.
+  const place = (el, x, y) => { el.style.setProperty("--px", `${(x / 300) * 100}%`); el.style.setProperty("--py", `${(y / 140) * 100}%`); };
+  const track = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const box = e.currentTarget, r = box.getBoundingClientRect(), path = box.querySelector(".fx-line");
+    const want = Math.min(300, Math.max(0, ((e.clientX - r.left) / r.width) * 300));
+    let lo = 0, hi = path.getTotalLength(), p = path.getPointAtLength(0);
+    for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; p = path.getPointAtLength(m); if (p.x < want) lo = m; else hi = m; }
+    box.classList.add("is-on"); place(box, p.x, p.y);
+  };
+  const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); place(box, PT[0], PT[1]); };
   const next = () => setI((v) => (v + 1) % FIXES.length);
   const x = FIXES[i];
   return (
@@ -73,7 +90,7 @@ export default function Fixes() {
         <h2 id="fx-h">Design stops being <span className="t2">the problem</span></h2>
         <p>Startups and enterprise teams bring me the same four problems. I fix the design side of each one, so when growth stalls you can rule design out and put your energy into product and marketing.</p>
       </header>
-      <div className="fx-frame" onPointerEnter={() => { hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
+      <div className="fx-frame" onPointerMove={(e) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--lx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--ly", `${e.clientY - r.top}px`); }} onPointerEnter={() => { hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
         <div className="fx-tabs" role="tablist" aria-label="Design problems">
           {FIXES.map((f, k) => (
             <button key={f.t} type="button" role="tab" id={`fx-tab-${k}`} aria-selected={k === i} aria-controls="fx-panel" className={k === i ? "is-on" : undefined} onClick={() => pick(k)}>
@@ -99,13 +116,21 @@ export default function Fixes() {
           {x.stat ? <p className="fx-o fx-stat"><b>{x.stat.n}</b><span>{x.stat.l}</span></p> : <p className="fx-o">{x.o}</p>}
           <p className="fx-oc">{x.oc}</p>
           {x.how ? <p className="fx-how"><span>Measured with</span>{x.how.map((h) => <i key={h}>{h}</i>)}</p> : null}
-          <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2f6bff" stopOpacity=".2" /><stop offset=".45" stopColor="#2f6bff" /><stop offset="1" stopColor="#62c1fd" /></linearGradient>
-            </defs>
-            <path d="M0 138 C60 96 90 70 150 72 S230 70 300 8" fill="none" stroke="url(#fx-g)" strokeWidth="2.5" />
-            <circle cx="204" cy="68" r="5" fill="#fff" />
-          </svg>
+          {/* Outcome chart (senior designer's Loom, 30 Nov 2026: "a fade under the line so it really reads as a graph, the
+              circle 1:1, and interactive"): the area under the line fades out, the point is an HTML dot so it stays
+              round while the chart stretches, and with a mouse it follows the pointer along the line with a guide. */}
+          <div className="fx-chart" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack}>
+            <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2f6bff" stopOpacity=".2" /><stop offset=".45" stopColor="#2f6bff" /><stop offset="1" stopColor="#62c1fd" /></linearGradient>
+                <linearGradient id="fx-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: .32 }} /><stop offset="1" style={{ stopColor: "var(--blue-500)", stopOpacity: 0 }} /></linearGradient>
+              </defs>
+              <path className="fx-area" d={`${CURVE} L300 140 L0 140 Z`} fill="url(#fx-a)" />
+              <path className="fx-line" d={CURVE} fill="none" stroke="url(#fx-g)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="fx-guide" />
+            <span className="fx-pt" />
+          </div>
         </div>
       </div>
       <div className="fx-go">

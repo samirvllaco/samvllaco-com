@@ -47,15 +47,23 @@ const hourIn = (tz) => { const p = new Intl.DateTimeFormat("en-US", { hour: "num
 const fmt = (tz) => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }).format(new Date());
 const CITIES = [["Tirana", "Europe/Tirane"], ["New York", "America/New_York"], ["San Francisco", "America/Los_Angeles"]];
 
-// Three small day bars: a dot shows where each city is in its day right now, and the lit part is working hours.
+// Small day bars: a dot shows where each city is in its day right now, and the lit part is working hours. A clock
+// leads each row so it reads as times at a glance, and the last row is the visitor's own time (senior designer's
+// Loom, 30 Nov 2026: "add the clock icons in front ... and say your time right now"; dots smaller and round).
+const Clock = () => <svg className="ts-ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M8 4.75V8l2.25 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 export function TimeStrip() {
   const [now, setNow] = useState(null);
-  useEffect(() => { const f = () => setNow(CITIES.map(([n, tz]) => ({ n, t: fmt(tz), h: hourIn(tz) }))); f(); const id = setInterval(f, 20000); return () => clearInterval(id); }, []);
+  useEffect(() => {
+    let mine = null; try { mine = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { mine = null; }
+    const list = mine ? [...CITIES, ["Your time", mine]] : CITIES;
+    const f = () => setNow(list.map(([n, tz]) => ({ n, t: fmt(tz), h: hourIn(tz), you: n === "Your time" })));
+    f(); const id = setInterval(f, 20000); return () => clearInterval(id);
+  }, []);
   return (
-    <span className="ts" aria-label="Current time in Tirana, New York and San Francisco">
+    <span className="ts" aria-label="Current time in Tirana, New York, San Francisco and where you are">
       {(now || CITIES.map(([n]) => ({ n, t: "", h: 12 }))).map((c) => (
-        <span className="ts-row" key={c.n}>
-          <span className="ts-n">{c.n}</span>
+        <span className={`ts-row${c.you ? " is-you" : ""}`} key={c.n}>
+          <span className="ts-n"><Clock />{c.n}</span>
           <span className="ts-bar"><i style={{ left: `${(c.h / 24) * 100}%` }} className={c.h >= 9 && c.h < 18 ? "is-work" : undefined} /></span>
           <span className="ts-t" suppressHydrationWarning>{c.t}</span>
         </span>
