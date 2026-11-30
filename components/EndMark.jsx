@@ -30,8 +30,26 @@ function CaseEnd({ live }) {
   );
 }
 
+// Articles end the same way as case studies (owner, 30 Nov 2026: "end of article should be like end of single work for
+// consistency"): the hairline with Sam's photo, his name, one line with the date and reading time, then the sign-up.
+function ArticleEnd({ date, minutes }) {
+  const facts = [date ? `Published ${date}` : "", minutes ? `${minutes} min read` : ""].filter(Boolean).join(" · ");
+  return (
+    <div className="end-mark end-case">
+      <div className="ec-rule">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/sam-face-144.webp?v=1" width="96" height="96" alt="" loading="lazy" decoding="async" />
+      </div>
+      <p className="ec-name">Sam Vllaco</p>
+      <p className="ec-line">Thanks for reading.{facts ? ` ${facts}.` : ""}</p>
+      <div className="ec-sub"><EndSubscribe /></div>
+    </div>
+  );
+}
+
 export default function EndMark({ kind = "article", date, minutes, live }) {
   if (kind === "case study") return <CaseEnd live={live} />;
+  if (kind === "article") return <ArticleEnd date={date} minutes={minutes} />;
   const host = live ? live.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
   const facts = [date ? `Published ${date}` : "", minutes ? `${minutes} min read` : ""].filter(Boolean).join(" · ");
   return (

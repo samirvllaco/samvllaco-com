@@ -8,6 +8,7 @@ const ActiveNav = dynamic(() => import("./ActiveNav"), { ssr: false });
 const Delight = dynamic(() => import("./Delight"), { ssr: false });
 const SmoothScroll = dynamic(() => import("./SmoothScroll"), { ssr: false });
 const HeroDots = dynamic(() => import("./HeroDots"), { ssr: false });
+const DragScroll = dynamic(() => import("./DragScroll"), { ssr: false });
 const AskSam = dynamic(() => import("./AskSam"), { ssr: false });
 const WidgetLoops = dynamic(() => import("./WidgetLoops"), { ssr: false });
 const HeadReveal = dynamic(() => import("./HeadReveal"), { ssr: false });
@@ -17,5 +18,5 @@ const FormFocus = dynamic(() => import("./FormFocus"), { ssr: false });
 const ShotZoom = dynamic(() => import("./ShotZoom"), { ssr: false });
 
 export default function LazyExtras() {
-  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><HeroDots /><AskSam /><WidgetLoops /><HeadReveal /><CtaNudge /><GradHover /><FormFocus /><ShotZoom /></>);
+  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><HeroDots /><AskSam /><DragScroll /><WidgetLoops /><HeadReveal /><CtaNudge /><GradHover /><FormFocus /><ShotZoom /></>);
 }

@@ -4554,7 +4554,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .ask-pill:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
 .ask-pill.is-open { opacity: 0; pointer-events: none; }
 @keyframes ask-in { from { opacity: 0; translate: -50% 16px; } }
-.ask-panel { position: fixed; z-index: 60; left: 50%; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + var(--kb, 0px)); translate: -50% 0; display: flex; flex-direction: column; gap: 16px; width: min(440px, calc(100vw - 32px)); max-height: min(640px, var(--ask-max, calc(100dvh - 96px))); padding: 20px; border-radius: var(--r-card); color: var(--text); background: var(--gray-850); box-shadow: 0 0 48px -12px rgba(98, 193, 253, .3), 0 0 32px -12px rgba(143, 125, 255, .3), 0 24px 64px -24px var(--alpha-black-70); transform-origin: 50% 100%; animation: ask-up .28s var(--ease-out) both; isolation: isolate; }
+.ask-panel { position: fixed; z-index: 60; left: 50%; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + var(--kb, 0px)); translate: -50% 0; display: flex; flex-direction: column; gap: 20px; width: min(440px, calc(100vw - 32px)); max-height: min(640px, var(--ask-max, calc(100dvh - 96px))); padding: 20px; border-radius: var(--r-card); color: var(--text); background: var(--gray-850); box-shadow: 0 0 48px -12px rgba(98, 193, 253, .3), 0 0 32px -12px rgba(143, 125, 255, .3), 0 24px 64px -24px var(--alpha-black-70); transform-origin: 50% 100%; animation: ask-up .28s var(--ease-out) both; isolation: isolate; }
 @keyframes ask-up { from { opacity: 0; translate: -50% 12px; scale: .97; } }
 @keyframes ask-msg { from { opacity: 0; translate: 0 6px; scale: .98; } }
 .ask-head { display: flex; align-items: center; gap: 12px; }
@@ -4572,7 +4572,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .ask-x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -8px -8px -8px 0; border: 0; border-radius: 50%; color: var(--gray-400); background: none; cursor: pointer; }
 .ask-x svg, .ask-send svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ask-x:hover { color: var(--gray-50); background: var(--alpha-white-08); }
-.ask-head { position: relative; padding-bottom: 16px; box-shadow: inset 0 -1px 0 var(--alpha-white-08); }
+.ask-head { position: relative; padding-bottom: 20px; box-shadow: inset 0 -1px 0 var(--alpha-white-08); }
 .ask-handle { display: none; }
 .ask-clear { flex: none; min-height: 32px; padding: 0 12px; transition: opacity .25s var(--ease-out), background-color .25s var(--ease-out); border: 0; border-radius: var(--r-sm); font: inherit; font-size: .8125rem; font-weight: 500; color: var(--gray-400); background: var(--alpha-white-06); cursor: pointer; }
 .ask-clear:hover:not(:disabled) { color: var(--gray-50); background: var(--alpha-white-12); }
@@ -4584,7 +4584,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .ask-clear:focus-visible, .ask-x:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
 .ask-panel > * { flex: none; }
 .ask-panel > .ask-list { flex: 1 1 auto; min-height: 48px; }
-.ask-list { display: grid; align-content: start; gap: 16px; margin: -8px -4px 0; padding: 8px 4px 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--black) 10px, var(--black) calc(100% - 20px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, var(--black) 10px, var(--black) calc(100% - 20px), transparent 100%); }
+.ask-list { display: grid; align-content: start; gap: 16px; margin: -8px -4px -16px; padding: 8px 4px 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--black) 10px, var(--black) calc(100% - 20px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, var(--black) 10px, var(--black) calc(100% - 20px), transparent 100%); }
 .ask-msg { max-width: 92%; margin: 0; padding: 12px 16px; border-radius: var(--r-card); font-size: 1rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; animation: ask-msg .24s var(--ease-out) both; }
 .ask-msg.is-ai { justify-self: start; color: #e5e5ea; background: var(--gray-800); border-bottom-left-radius: 4px; transform-origin: 0 100%; }
 .ask-msg.is-me { justify-self: end; color: #0b0b0c; background: var(--blue-300); border-bottom-right-radius: 4px; transform-origin: 100% 100%; }
@@ -4628,7 +4628,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 
 .ask-foot a { color: var(--gray-50); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) {
-  .ask-panel { z-index: 210; left: 0; right: 0; bottom: var(--kb, 0px); width: auto; translate: none; padding: 8px 20px max(16px, env(safe-area-inset-bottom, 0px)); gap: 16px; border-radius: 24px 24px 0 0; max-height: var(--ask-max, calc(100dvh - 88px)); }
+  .ask-panel { z-index: 210; left: 0; right: 0; bottom: var(--kb, 0px); width: auto; translate: none; padding: 8px 20px max(20px, env(safe-area-inset-bottom, 0px)); gap: 20px; border-radius: 24px 24px 0 0; max-height: var(--ask-max, calc(100dvh - 88px)); }
   .ask-head { padding-top: 12px; touch-action: none; }
   .ask-handle { display: block; position: absolute; left: 50%; top: 0; width: 36px; height: 4px; translate: -50% 0; border-radius: 2px; background: rgba(255, 255, 255, .24); }
   @keyframes ask-up { from { translate: 0 100%; } }
@@ -7192,9 +7192,9 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    usable"): no hat on the face, Clear only once there is something to clear, four short chips that wrap instead of a
    sideways strip, gone once the chat has started, and more room between the parts of the sheet. */
 @media (max-width: 640px) {
-  :root:root .ask-panel { gap: 20px; padding-inline: 24px; }
+  :root:root .ask-panel { gap: 20px; padding-inline: 24px; /* every gap and edge 20 to 24 (owner, 30 Nov 2026: "when it opens make equal spacing everywhere") */ }
   :root:root .ask-hat { display: none; }
-  :root:root .ask-head { gap: 12px; padding-bottom: 16px; }
+  :root:root .ask-head { gap: 12px; padding-bottom: 20px; }
   /* One row that scrolls sideways and fades at the edges (owner, 29 Nov 2026: "same line, not break, fade and scrollable so we earn space"). */
   :root:root .ask-chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; -webkit-mask-image: linear-gradient(to right, transparent 0, var(--black) 24px, var(--black) calc(100% - 48px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, var(--black) 24px, var(--black) calc(100% - 48px), transparent 100%); }
   :root:root .ask-chips li:not(.is-m) { display: none; }
@@ -7202,7 +7202,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   :root:root .ask-chips :is(button, a) { min-height: 44px; }
   :root:root .ask-form { box-shadow: inset 0 0 0 1px var(--alpha-white-12); }
   :root:root .ask-form input { font-size: 16px; }
-  :root:root .ask-foot { padding-top: 4px; }
+  :root:root .ask-foot { padding-top: 0; }
 }
 
 /* Header button nudge after the visitor scrolls down and stops (CtaNudge.jsx): one small spring and the arrow nudges
@@ -7637,3 +7637,11 @@ dialog.sz::backdrop { background: transparent; }
 :root:root .rs .sv-work img { aspect-ratio: 1400 / 788; }
 :root:root .dir-hero-c { min-height: 0; padding-bottom: 0; margin-bottom: 0; }
 :root:root .dir-sec { padding-top: 32px; }
+
+/* Article sign-off matches the case study one; the sign-up sits centred under it (owner, 30 Nov 2026). */
+.ec-sub { width: min(100%, 560px); margin-top: 24px; text-align: left; }
+/* More articles closes with the same hairline as More work (owner, 30 Nov 2026: "for consistency, additional stroke"). */
+:root:root:root:root:root:root .case-section.art-more.art-more { border-bottom: 1px solid transparent; border-image: linear-gradient(var(--rule), var(--rule)) 1 0 / 1px 0 / 0 var(--rule-out); padding-top: calc(var(--sec) / 2); margin-top: calc(var(--sec) / 2); padding-bottom: 48px; }
+/* Ask chips: draggable with a mouse, soft fade at the right edge so the row reads as swipable (owner, 30 Nov 2026). */
+.ask-chips { cursor: grab; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 40px), transparent); }
+.ask-chips.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
