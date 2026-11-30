@@ -2536,7 +2536,7 @@ html.js .hero3 h1 .h3-slot { animation-name: h3-pop3 !important; animation-durat
 .eb-sys-l span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: .875rem; font-weight: 500; color: var(--white); background: linear-gradient(180deg, #6f9bff, #2458e0); }
 .eb-sys-l b { font-size: 1.25rem; letter-spacing: -.02em; }
 .eb-sys-l p { margin: 0; color: var(--muted); font-size: .9375rem; }
-.eb-sys-l code { justify-self: start; margin-top: 4px; padding: 4px 8px; border-radius: var(--r-sm); font: 600 .75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--eo-ink, var(--eo)); background: color-mix(in srgb, var(--eo) 14%, transparent); }
+.eb-sys-l code { justify-self: start; margin-top: 4px; padding: 0 8px; height: 24px; display: inline-flex; align-items: center; border-radius: var(--r-sm); font: 500 .75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--eo-ink, var(--eo)); background: color-mix(in srgb, var(--eo) 14%, transparent); }
 .eb-sys-l li:not(:last-child)::after { content: ""; position: absolute; top: 40px; right: -13px; z-index: 1; width: 10px; height: 10px; border-top: 2px solid color-mix(in srgb, var(--eo) 60%, transparent); border-right: 2px solid color-mix(in srgb, var(--eo) 60%, transparent); rotate: 45deg; }
 .eb-sys-l li:last-child { background: linear-gradient(180deg, color-mix(in srgb, var(--eo) 12%, transparent), var(--ec)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo) 35%, transparent); }
 @media (max-width: 980px) { .eb-sys-l { grid-template-columns: 1fr 1fr; } .eb-sys-l li::after { display: none; } }
