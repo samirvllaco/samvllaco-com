@@ -4681,7 +4681,7 @@ html { --float-lift: 0px !important; --float-b: max(16px, env(safe-area-inset-bo
 html:not(.eb-bar-on) :is(.bw, .vid), .ask-pill { bottom: var(--float-b); }
 .ask-pill { min-height: 44px; }
 :is(.bw, .vid, .ask-pill) { transition: opacity .25s var(--ease-out), visibility 0s; }
-html.is-end :is(.bw:not(.is-open), .vid:not(.is-open), .ask-pill:not(.is-open)) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s var(--ease-out), visibility 0s .25s; }
+html.is-end :is(.bw:not(.is-open), .vid:not(.is-open)) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s var(--ease-out), visibility 0s .25s; }
 /* One floating card at a time (owner, 25 Nov 2026): the open book card would sit over the Ask pill on phones, and the
    open chat over the book tab, so whichever opens hides the other until it closes. */
 html:has(.bw.is-open) .ask-pill:not(.is-open), html:has(.ask-pill.is-open) .bw:not(.is-open) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s var(--ease-out), visibility 0s .25s; }
@@ -7526,3 +7526,23 @@ dialog.sz::backdrop { background: transparent; }
 .pa-stage.is-auto .pa-dots i.is-on { position: relative; overflow: hidden; background: var(--alpha-white-20); }
 .pa-stage.is-auto .pa-dots i.is-on::after { content: ""; position: absolute; inset: 0; background: var(--gray-50); transform-origin: left; animation: pa-fill 3.85s linear forwards; }
 @keyframes pa-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 30 Nov 2026 (owner: "ai can stay on top"): the Ask Sam's AI pill no longer fades out at the end of the page; it stays
+   visible and sits above the case-study bar and page shades (z 66). */
+:root:root .ask-pill { z-index: 66; }
+/* 30 Nov 2026 (owner: "this can be slightly bigger"): on tablets and up the case-study bar is a step bigger: 52px
+   buttons, 20px side padding, 16px labels, a 48 x 36 next-project thumbnail. Phones keep the compact bar. */
+@media (min-width: 641px) {
+  :root:root .case-fab a, :root:root .case-fab button { min-height: 52px; padding: 0 20px; font-size: 1rem; gap: 12px; }
+  :root:root .case-fab a[aria-label], :root:root .case-fab button[aria-label] { min-width: 52px; }
+  :root:root .case-fab-next small { font-size: .75rem; }
+  :root:root .cf-thumb { width: 48px; height: 36px; }
+}
+/* Case study sign-off (owner, 30 Nov 2026): a hairline with the photo in its middle, name, one line, buttons, centred. */
+.end-case { justify-items: center; gap: 0; text-align: center; padding-block: 32px 16px; }
+.ec-rule { position: relative; width: 100%; display: grid; place-items: center; }
+.ec-rule::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--border-default) 12%, var(--border-default) 88%, transparent); }
+.ec-rule img { position: relative; width: 96px; height: 96px; border-radius: var(--r-md, 16px); object-fit: cover; box-shadow: 0 0 0 8px var(--bg, var(--surface-page)), inset 0 0 0 1px var(--alpha-white-12); }
+.ec-name { margin: 24px 0 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
+.ec-line { margin: 8px 0 0; color: var(--muted); }
+.ec-btns { margin-top: 24px; justify-content: center; }
