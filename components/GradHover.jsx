@@ -9,7 +9,7 @@ import { finePointer, reduced } from "../lib/motion";
 // tilt and leans toward the pointer; it fades out on leave. GSAP eases the card's --gh-* values; nothing is added to
 // the card's markup. The bright part sits behind the thumbnail, so every word keeps 4.5:1. Mouse only; reduced motion
 // gets the fade without the movement.
-const SEL = ".hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .dir-card";
+const SEL = ".hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .dir-card, .ig-news";
 
 export default function GradHover() {
   useEffect(() => {
