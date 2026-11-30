@@ -534,7 +534,7 @@ export function MarkerText({
               </mask>
               <path
                 d={s.shape}
-                fill={s.color}
+                style={{ fill: s.color }}
                 fillOpacity={s.alpha}
                 mask={`url(#${id})`}
               />

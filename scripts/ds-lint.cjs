@@ -9,6 +9,8 @@
 //   bento-light      a light background (luminance over 0.6) on anything inside the dark bento .bx2 (30 Nov 2026).
 //   nav-chevron      a menu item that opens no dropdown but shows a chevron or arrow (30 Nov 2026).
 //   (off-grid also covers chips, pills, badges and tags since 30 Nov 2026, and runs at 1440, 1024 and 390.)
+//   drag-row         (1440 only) a row in main that scrolls sideways but can't be dragged with a mouse (30 Nov 2026).
+//   panel-gap        a panel (.ask-panel, [data-panel]) whose gap or edge padding is not 20px (30 Nov 2026).
 //   raw-color        (CSS) a new hex colour in a component block that has a token (--accent, --text, --muted, --line).
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
@@ -20,6 +22,8 @@ const WHY = {
   "off-grid": "Spacing off the 4px grid makes rows that almost line up. Use 4, 8, 12, 16, 20, 24, 32, 40, 48.",
   "bento-light": "Cells in one group never mix styles: the dark bento uses dot-grid stages, one blue and outline drawings, never a white or light pane (DESIGN.md, Surfaces).",
   "nav-chevron": "Only menu items that open a dropdown carry a chevron; a single page has no icon, because an arrow promises a dropdown that isn't there (DESIGN.md, Interaction).",
+  "drag-row": "Every row that scrolls sideways can also be dragged with a mouse; add data-drag (DragScroll) or use the swipe cards. Without it a mouse user sees a row they can't move (DESIGN.md, Interaction).",
+  "panel-gap": "Panels use one gap, 20px, between every block and at the edges; empty boxes take no space (DESIGN.md, Spacing).",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
 let pages = process.argv.slice(2);
@@ -104,6 +108,18 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
           const r = [4, 6, 8, 10].includes(ri) ? ri : 6;
           const want2 = g <= R / 2 ? R - g : R / 2 + (r - R / 2) * (g - R / 2) / (1.5 * R);
           if (Math.abs(ri - want2) > 1 && !(g > R / 2 && ri === r && Math.abs(r - want2) <= 2)) out.push(["nested-radius", `${(inner.className || inner.tagName).toString().slice(0, 40)} in ${(outer.className || outer.tagName).toString().slice(0, 30)}`, `outer ${R}, gap ${Math.round(g)}, inner ${ri} (want ${Math.round(want2)})`]);
+        }
+        // drag-row: sideways rows must be draggable with a mouse (checked at desktop width only).
+        if (innerWidth >= 1200) for (const e of document.querySelectorAll("main *:not(pre, code, table, svg, svg *)")) {
+          if (!vis(e) || e.scrollWidth <= e.clientWidth + 4 || e.closest("table, pre, .pa-stage, [data-drag], .ask-chips")) continue;
+          if (!/auto|scroll/.test(getComputedStyle(e).overflowX)) continue;
+          out.push(["drag-row", (e.className || e.tagName).toString().slice(0, 40), `${e.scrollWidth}px wide in ${e.clientWidth}px`]);
+        }
+        // panel-gap: computed even while the panel is closed.
+        for (const e of document.querySelectorAll(".ask-panel, [data-panel]")) {
+          const s = getComputedStyle(e);
+          const bad = ["rowGap", "paddingTop", "paddingLeft", "paddingRight", "paddingBottom"].filter((k) => parseFloat(s[k]) !== 20);
+          if (bad.length) out.push(["panel-gap", (e.className || e.tagName).toString().slice(0, 40), bad.map((k) => `${k} ${s[k]}`).join(", ")]);
         }
         return out;
       }, BTN_OK);

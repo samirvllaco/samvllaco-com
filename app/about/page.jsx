@@ -20,7 +20,7 @@ export const metadata = {
 
 const AB = "#62c1fd";
 // Highlights are plain grey (owner, 30 Nov 2026: "this highlight is off, use simple grayscale"); underlines keep the blue.
-const HL = "#8e8e93";
+const HL = "var(--gray-500)"; // grey highlight token (DESIGN.md › Color)
 const PARTS = [
   { id: "who", mark: { p: "people still don't get it", type: "highlight", color: HL }, a: "Who", b: "I am", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7", text: "I'm Samir Vllaco, Sam online. I've designed for clients for more than 10 years, and most founders call me at the same moment: the product works, but people still don't get it. I make it clear first, then I make it feel good to use. 573 clients and over 10,000 screens later, that is still the part of the job I like most.", note: "Glad you found me." },
   { id: "work", pic: ["ai3", "55% 30%"], mark: { p: "nothing gets lost in a handoff", type: "underline", color: AB }, a: "What", b: "I design", d: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z", text: "SaaS platforms, AI products, dashboards, mobile apps and the websites that sell them, for teams in fintech, health, legal, cybersecurity and e-commerce. I take your product from the first flow to the last screen, keep it in one design system your developers can follow, and I can build the front end too, so nothing gets lost in a handoff.", note: "One person, first call to last file." },

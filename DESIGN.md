@@ -40,6 +40,8 @@ One icon style everywhere: a line glyph (24 grid, 1.8 to 2 stroke, round caps) o
 - Script accent (Caveat, class `scr`): only for 2 to 5 words inside a paragraph to direct attention, at most one per paragraph and a few per page. Never in titles, buttons or navigation. Self-hosted in `public/fonts`.
 - Titles use the two-tone pattern: first part white, second part gray (`.t2`).
 
+- **Every text highlight is neutral grey from a token** (marker strokes and word boxes, site-wide; `var(--gray-500)` for markers, the flat grey box for FAQ highlights), never blue, yellow or another colour. Underlines keep the blue. Why: a coloured highlight competes with the one accent colour (inferred, confirmed). Checked by `scripts/ds-css.cjs` (jsx-color: no new hex strings in .jsx). <!-- 2026-11-30: "this highlight is off use simple grayscale" -->
+
 ## Spacing: the 4-point grid (owner, 15 Nov 2026, locked)
 
 Every margin, padding and gap is a multiple of 4: **4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 48, 56, 64** and up for section rhythm (72, 80, 88, 96, 128).
@@ -51,6 +53,8 @@ Every margin, padding and gap is a multiple of 4: **4, 8, 12, 16, 20, 24, 28, 32
 - Inside `clamp()`, the px ends are on the grid; the `vw` middle can be fluid.
 - Full audit with every old and new value: `SPACING_AUDIT.md`.
 - **STRICT, including fluid sizes.** Padding, gap, margin and icon size written in `em`, `%`, `vw` or `clamp()` are wrapped in `round(<value>, 4px)` so the computed px is always on the grid. Verify the computed px at 1440, 1024 and 390 wide, never by eye. Why: "it should strictly follow" (the headline chips came out at 5.3px and 13.2px). Checked by `scripts/ds-lint.cjs` (off-grid, now also on chips, pills, badges and tags). <!-- 2026-11-30: "it should strictly follow" -->
+
+- **Panels and popovers use one gap, 20px, between every block and at the edges; an empty or hidden box takes no space.** Why: "make equal spacing everywhere". Checked by `scripts/ds-lint.cjs` (panel-gap, `.ask-panel` and any `[data-panel]`). <!-- 2026-11-30: "when it opens make equal spacing everywhere" -->
 
 ## Nested corners (owner, 29 Nov 2026, after Diego Haz on concentric radius)
 
@@ -86,6 +90,10 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Phone and product screens come from the Figma masters exported at 2x**, never cut from 1600px case-study slides; corners are transparent so no white shows round a screen. Why: soft screens and white crops look cheap. <!-- 2026-11-29: "upload higher quality screens", "dont show white crops around mockup" -->
 - **Sticky columns and anything clickable that stays on screen sit above every decorative edge fade or blur.** Order, bottom to top: edge blur 40, case fade 64, case side column (contents and hire card) 65, case bar 67, Ask Sam's AI pill 68. Never put a new fade or shade above a clickable element. Why: a faded button looks switched off, and the pitch card has to stay readable (inferred, confirmed in learn-taste). <!-- 2026-11-30: "this shouldn't be hidden and faded" -->
 - **Cells in one group never mix styles.** Every cell of a bento or card group shares one visual language; on the dark bento that is dot-grid stages with a hairline, one blue (`--blue-300`) for dots and highlights, and wireframe or outline drawings. Never a white or light pane, and no purple or green dots inside it. Why: "design code live should be same way vector like other top"; a cell in another style reads as pasted in (inferred, confirmed). Checked by `scripts/ds-lint.cjs` (bento-light). <!-- 2026-11-30 -->
+
+- **Every new card list reuses the existing card pattern:** the same thumbnail, "Read the story" following the cursor, and only the category in the meta row. Never a new card style for a new list. Why: "learn the taste from all other". <!-- 2026-11-30: "it should follow the thumbnail read the story learn the taste from all other" -->
+- **Every long page ends with the same sign-off** (case studies and articles alike): a hairline with the 96px photo in the middle, the name with the seal, one line, then a line above and below the "More …" row. No "End of …" label. Components: `CaseEnd`, `ArticleEnd` in `components/EndMark.jsx`. Why: consistency between page types. <!-- 2026-11-30: "end of article should be like end of single work for consistency in terms of additional stroke" -->
+- **On lists that mix my resources with other people's, mine come first with a "By Sam" tag** (samvllaco.com only). Why: my own products should get the first clicks (inferred, confirmed in learn-taste). <!-- 2026-11-30: "on top resources you add mine" -->
 
 ## Client avatars
 
@@ -142,3 +150,5 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 - **Only menu items that open a dropdown carry a chevron** (down, turns up when open). Single pages carry no icon at all, in the desktop header and the phone menu alike. Why: an arrow promises a dropdown that isn't there. Checked by `scripts/ds-lint.cjs` (nav-chevron). <!-- 2026-11-29: "why work is chevron? but its single page"; 2026-11-30: "no dropdown no chevron", "no dropdown no arrow" -->
 - **Hover-video cards and swipe cards never mix on one card.** The All view keeps hover video and click to open; filtered views use swipe cards, where a click on a screen zooms it and the project opens only from the row under the card. Why: a drag would fight the hover video and make a click ambiguous (agreed in chat). <!-- 2026-11-29: "should we do it only when they click desktop because we are interfering with natural hover" -->
 - **Sam's verified seal sits after his name wherever his name shows next to his photo** (hire card, footer, Ask Sam's AI, About): the blue seal from the review cards, 20px, 4px gap. <!-- 2026-11-30: "add verified icon here on my name"; scope confirmed in learn-taste -->
+- **A menu item that opens a dropdown also links to its hub page** (Services → /services/, Resources → /resources/), and the phone sub-list starts with "All …". Why: people click the label and expect a page (inferred, confirmed). <!-- 2026-11-30: "where is resources single page it should be clickable" -->
+- **Every row that scrolls sideways can also be dragged with a mouse** (`data-drag`, handled by `components/DragScroll.jsx`); a drag over 5px cancels the click. Why: on a desktop without a trackpad a row you can't drag reads as broken (inferred, confirmed). Checked by `scripts/ds-lint.cjs` (drag-row). <!-- 2026-11-30: "make this swipable" -->

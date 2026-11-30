@@ -4,7 +4,8 @@ import { useEffect } from "react";
 // Mouse drag and wheel swipe for horizontal chip rows (owner, 30 Nov 2026: "make this swipable", the Ask Sam's AI
 // suggestion chips). Touch already swipes natively; with a mouse you can now drag the row (the row's own
 // onWheel already turns a vertical wheel sideways). A drag of more than 5px cancels the click so a chip isn't pressed by accident.
-const SEL = ".ask-chips";
+// Any other sideways row opts in with data-drag (DESIGN.md › Interaction; checked by ds-lint drag-row).
+const SEL = ".ask-chips, [data-drag]";
 
 export default function DragScroll() {
   useEffect(() => {
