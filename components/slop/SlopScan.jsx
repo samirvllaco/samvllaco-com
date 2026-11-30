@@ -34,7 +34,7 @@ export const ERRORS = {
   busy: "All checkers are busy right now. Try again in a minute.",
   turnstile: "Please finish the quick check above the button, then try again.",
   review: "The design review didn't finish. Try again in a minute.",
-  email: "That email doesn't look right. Check it, or leave it empty.",
+  email: "Add your email so I can send you the score and its top fixes.",
   server: "Something went wrong on my side. Try again in a minute.",
 };
 
@@ -113,7 +113,7 @@ export default function SlopScan() {
   const timers = useRef([]);
   // One step at a time (owner, 28 Nov 2026: "simple and user focused, steps with GSAP so it feels smooth, next by next:
   // collect their email, show what they get and the fixes they will get"): 1 your site, 2 your email and what you get,
-  // 3 the live scan. The email is optional; given, the score goes to it the moment it is ready.
+  // 3 the live scan. The email is required (30 Nov 2026); the score goes to it the moment it is ready.
   const [stage, setStage] = useState("site");
   const [mail, setMail] = useState({ email: "", consent: false });
   const box = useRef(null);
@@ -163,7 +163,8 @@ export default function SlopScan() {
     e.preventDefault();
     setErr("");
     if (!url.trim()) { setErr("invalid"); goStage("site"); return; }
-    if (mail.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.email.trim())) { setErr("email"); return; }
+    // The email is required now (owner, 30 Nov 2026: "get their emails", then "do all"): the score is sent to it too.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.email.trim())) { setErr("email"); return; }
     if (!ts.token && !owner) { setErr("turnstile"); return; }
     setBusy(true); setStep(0); setShot(""); setSecs(0);
     const t0 = Date.now();
@@ -253,7 +254,7 @@ export default function SlopScan() {
             <form className="sx-form sx-step sx-step-mail" onSubmit={scan} noValidate>
               <div className="sx-for sx-anim"><span>Checking</span><b>{url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</b><button type="button" className="sx-back" onClick={() => goStage("site")}>Change</button></div>
               <label className="sx-label sx-anim" htmlFor="sx-mail">Where should I send your score?</label>
-              <input id="sx-mail" className="sx-input sx-anim" type="email" autoComplete="email" placeholder="you@company.com (optional)" value={mail.email} onChange={(e) => setMail((m) => ({ ...m, email: e.target.value }))} aria-describedby="sx-err" aria-invalid={code === "email" ? true : undefined} />
+              <input id="sx-mail" className="sx-input sx-anim" type="email" autoComplete="email" placeholder="you@company.com" required value={mail.email} onChange={(e) => setMail((m) => ({ ...m, email: e.target.value }))} aria-describedby="sx-err" aria-invalid={code === "email" ? true : undefined} />
               <label className="sx-check sx-anim"><input type="checkbox" checked={mail.consent} onChange={(e) => setMail((m) => ({ ...m, consent: e.target.checked }))} /> Also send me 3 short emails with fixes for sites like mine. One click to stop.</label>
               <div className="sx-get sx-anim">
                 <p className="sx-get-h">What you get</p>

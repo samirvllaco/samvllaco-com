@@ -8228,3 +8228,7 @@ b, strong, th, dt, summary { font-weight: 500; }
    path that starts with "M0 0Z" so this one rule fills it whatever the container's outline styles say. Arrows,
    chevrons, checks, close and plus/minus keep their strokes. */
 svg path[d^="M0 0Z"] { fill: currentColor !important; stroke: none !important; fill-rule: evenodd; }
+/* Last off-grid heights (owner, 30 Nov 2026: "do all"): the ebook "works for" chips are 32 tall, code chips 24. */
+:root:root .eb-why-any ul > li { display: inline-flex; align-items: center; box-sizing: border-box; height: 32px; padding-block: 0; line-height: 1; }
+:root:root:root .eb-sys-l code { height: 24px; line-height: 1; }
+:root:root .dd-ln { line-height: 20px; }
