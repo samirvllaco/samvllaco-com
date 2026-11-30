@@ -7645,3 +7645,5 @@ dialog.sz::backdrop { background: transparent; }
 /* Ask chips: draggable with a mouse, soft fade at the right edge so the row reads as swipable (owner, 30 Nov 2026). */
 .ask-chips { cursor: grab; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 40px), transparent); }
 .ask-chips.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+/* The bot-check holder is empty almost always; it takes back its gap so the field and the footer sit 20px apart. */
+.ask-panel > .ask-ts { margin-top: -20px; }
