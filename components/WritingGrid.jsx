@@ -1,4 +1,5 @@
 import { SITE, ARTICLES, articleLink } from "../lib/site";
+import FollowTag from "./FollowTag";
 
 // Article cards that link to Medium. Used on the Writing page.
 export default function WritingGrid() {
@@ -16,9 +17,11 @@ export default function WritingGrid() {
               <span className="blog-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={a.cover} width="1400" height="788" alt={a.coverAlt} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} />
-                <span className="work-open" aria-hidden="true"><span className="work-open-t">{l.label}</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
+                <FollowTag label={l.label} />
               </span>
-              <span className="blog-meta"><span>{a.category}</span><span>{l.label}</span></span>
+              {/* Same as the work cards (owner, 30 Nov 2026: "it should follow the thumbnail, read the story, learn the taste from all
+                  other"): the label follows the cursor on the picture, so the meta row no longer repeats it. */}
+              <span className="blog-meta"><span>{a.category}</span></span>
               <span className="blog-title">{a.short}</span>{l.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
             </a>
             );
