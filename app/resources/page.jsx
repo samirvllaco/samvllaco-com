@@ -6,11 +6,14 @@ import JsonLd from "../../components/JsonLd";
 import { ARTICLES, SITE, articleLink } from "../../lib/site";
 import { RESOURCES } from "../../lib/resources";
 import { share, PERSON_ID } from "../../lib/seo";
+import DirGrid from "../../components/DirGrid";
+import DirSuggest from "../../components/DirSuggest";
+import { DIR, DIR_CATS } from "../../lib/directory";
 
-const description = "Free UI prompts, the AI slop UI ebook, design kits and stories on AI-built apps. Everything Sam Vllaco uses with clients, in one place.";
+const description = `${DIR.length} free design resources picked by a product designer: Figma plugins, tools, icons, illustrations, design systems and inspiration, plus my own prompts and ebook.`;
 
 export const metadata = {
-  title: "Resources: Prompts, Ebook and Insights for AI-Built Apps",
+  title: `Best Free UI/UX Design Resources (2026): ${DIR.length} Tools, Plugins and Kits`,
   description,
   alternates: { canonical: "/resources/" },
   ...share({ title: "Resources | Sam Vllaco", description, url: "/resources/" }),
@@ -23,7 +26,7 @@ const schema = {
   description,
   url: `${SITE.url}/resources/`,
   author: { "@id": PERSON_ID },
-  hasPart: RESOURCES.map((r) => ({ "@type": "WebPage", name: r.title, url: `${SITE.url}${r.href}` })),
+  hasPart: [...RESOURCES.map((r) => ({ "@type": "WebPage", name: r.title, url: `${SITE.url}${r.href}` })), ...DIR_CATS.map((c) => ({ "@type": "WebPage", name: c.title, url: `${SITE.url}/resources/${c.id}/` }))],
 };
 
 export default function Resources() {
@@ -47,6 +50,13 @@ export default function Resources() {
           <span className="sv-art-tag"><b>27 Copy-Paste Prompts</b><span>Ebook, 25% off</span></span>
         </Link>
       </header>
+
+      {/* Design resource directory (owner, 30 Nov 2026: "resources can be like this so that we earn from SEO"). */}
+      <section className="sv-sec" aria-labelledby="dir-h">
+        <h2 id="dir-h">{DIR.length} free design resources <span className="t2">I actually use</span></h2>
+        <DirGrid />
+        <DirSuggest />
+      </section>
 
       <section className="sv-sec" aria-labelledby="rs-all-h">
         <h2 id="rs-all-h">Everything <span className="t2">in one place</span></h2>

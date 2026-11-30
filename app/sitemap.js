@@ -1,4 +1,5 @@
 export const dynamic = "force-static";
+import { DIR_CATS } from "../lib/directory";
 
 import { INDUSTRIES } from "../lib/industries";
 import { WORK } from "../lib/work";
@@ -10,7 +11,7 @@ import { GLOSSARY } from "../lib/glossary";
 import { HIRE_TOOLS } from "../lib/hire-tools";
 
 const base = "https://samvllaco.com";
-const paths = ["/", "/work/", "/writing/", "/services/", "/book/", "/free-audit/", "/products/", "/tools/", "/slop-score/", "/tools/contrast-checker/", "/tools/design-cost-calculator/", "/tools/design-md-generator/", "/ai-slop-checker/", "/resources/", "/fix-ai-slop-ui/", "/about/", "/eaa-audit/", "/accessibility/", ...WORK.map((w) => `/work/${w.slug}/`), ...SERVICE_PATHS, ...INDUSTRIES.map((x) => `/for/${x.id}/`), ...INDUSTRIES.flatMap((x) => x.help.filter((h) => COMBOS[`${x.id}/${h}`]).map((h) => `/for/${x.id}/${h}/`)), ...Object.keys(POSTS).map((s) => `/writing/${s}/`), "/dashboards/", ...DASHBOARDS.map((d) => `/dashboards/${d.id}/`), "/glossary/", ...GLOSSARY.map((t) => `/glossary/${t.id}/`), ...HIRE_TOOLS.map((t) => `/hire/${t.id}/`)];
+const paths = ["/", "/work/", "/writing/", "/services/", "/book/", "/free-audit/", "/products/", "/tools/", "/slop-score/", "/tools/contrast-checker/", "/tools/design-cost-calculator/", "/tools/design-md-generator/", "/ai-slop-checker/", "/resources/", ...DIR_CATS.map((c) => `/resources/${c.id}/`), "/fix-ai-slop-ui/", "/about/", "/eaa-audit/", "/accessibility/", ...WORK.map((w) => `/work/${w.slug}/`), ...SERVICE_PATHS, ...INDUSTRIES.map((x) => `/for/${x.id}/`), ...INDUSTRIES.flatMap((x) => x.help.filter((h) => COMBOS[`${x.id}/${h}`]).map((h) => `/for/${x.id}/${h}/`)), ...Object.keys(POSTS).map((s) => `/writing/${s}/`), "/dashboards/", ...DASHBOARDS.map((d) => `/dashboards/${d.id}/`), "/glossary/", ...GLOSSARY.map((t) => `/glossary/${t.id}/`), ...HIRE_TOOLS.map((t) => `/hire/${t.id}/`)];
 
 export default function sitemap() {
   const lastModified = new Date();
