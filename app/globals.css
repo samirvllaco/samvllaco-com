@@ -7624,3 +7624,16 @@ dialog.sz::backdrop { background: transparent; }
 .eb-stats b { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1; color: var(--text); }
 .eb-stats li > span { color: var(--muted); font-size: .9375rem; }
 @media (max-width: 760px) { .eb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Resources hero: centred title and lede over the directory search (owner, 30 Nov 2026). */
+.dir-hero-c { justify-items: center; text-align: center; }
+.dir-hero-c .sv-hero-copy { margin-inline: auto; max-width: 720px; }
+.dir-hero-c h1 { text-wrap: balance; }
+:root:root .dir-sec { border-image: none; border-top: 0; padding-top: 0; margin-top: 0; }
+.dir-logo-mine { background: color-mix(in srgb, var(--blue-300) 14%, var(--card)); box-shadow: inset 0 0 0 1px var(--alpha-blue-45); color: var(--blue-300); }
+.dir-card.is-mine .dir-tag { color: var(--blue-300); background: color-mix(in srgb, var(--blue-300) 12%, transparent); }
+.dir-price { margin-left: 8px; padding: 0 8px; border-radius: var(--r-sm); background: var(--alpha-white-08); color: var(--muted); font-size: .75rem; font-weight: 500; line-height: 24px; vertical-align: 2px; }
+/* Resources hero centred as one column, and story covers keep their 16:9 so the title isn't cut (owner, 30 Nov 2026: "fix thumbnails"). */
+:root:root .dir-hero-c { display: grid; grid-template-columns: minmax(0, 1fr); }
+:root:root .rs .sv-work img { aspect-ratio: 1400 / 788; }
+:root:root .dir-hero-c { min-height: 0; padding-bottom: 0; margin-bottom: 0; }
+:root:root .dir-sec { padding-top: 32px; }

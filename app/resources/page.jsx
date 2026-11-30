@@ -1,4 +1,3 @@
-import Book3D from "../../components/Book3D";
 import Link from "next/link";
 import Crumbs from "../../components/Crumbs";
 import CallIcon from "../../components/CallIcon";
@@ -35,25 +34,18 @@ export default function Resources() {
       <Crumbs items={[{ name: "Resources", href: "/resources/" }]} />
       <JsonLd data={schema} />
 
-      <header className="sv-hero">
+      {/* Hero is the directory itself (owner, 30 Nov 2026: "resources should not have this", the book hero): a centred
+          title and the search right under it. The book stays in the list further down. */}
+      <header className="sv-hero dir-hero dir-hero-c">
         <div className="sv-hero-copy">
           <p className="case-eyebrow">Resources</p>
-          <h1>Learn and borrow <span className="t2">what I use with clients</span></h1>
-          <p className="sv-lede">The prompts, rules files and notes I use on real products, written down so you can fix your own app tonight. <em className="scr">Take what helps.</em></p>
-          <div className="sv-cta">
-            <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/fix-ai-slop-ui/">Get the book for $12.99</Link>
-            <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/fix-ai-slop-ui/#free">Try 2 free prompts</Link>
-          </div>
+          <h1>{DIR.length} free design resources <span className="t2">I actually use</span></h1>
+          <p className="sv-lede">Figma plugins, tools, icons, illustrations, design systems and inspiration. Picked by hand, grouped so you find the right one fast.</p>
         </div>
-        <Link prefetch={false} className="sv-hero-art rs-book" href="/fix-ai-slop-ui/">
-          <Book3D className="rs-b3" src="/ebook/cover.webp?v=2" srcSet="/ebook/cover-520.webp?v=2 520w, /ebook/cover.webp?v=2 936w" sizes="(max-width: 760px) 50vw, 260px" alt="Cover of 27 Copy-Paste Prompts to Fix AI Slop UI" />
-          <span className="sv-art-tag"><b>27 Copy-Paste Prompts</b><span>Ebook, 25% off</span></span>
-        </Link>
       </header>
 
       {/* Design resource directory (owner, 30 Nov 2026: "resources can be like this so that we earn from SEO"). */}
-      <section className="sv-sec" aria-labelledby="dir-h">
-        <h2 id="dir-h">{DIR.length} free design resources <span className="t2">I actually use</span></h2>
+      <section className="sv-sec dir-sec" aria-label="Design resources">
         <DirGrid />
         <DirSuggest />
       </section>

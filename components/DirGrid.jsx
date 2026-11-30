@@ -2,6 +2,11 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { DIR, DIR_CATS } from "../lib/directory";
+import { RESOURCE_MENU } from "../lib/resources";
+
+// Sam's own resources lead the list on /resources/ (owner, 30 Nov 2026: "on top resources you add mine"): the ebook,
+// the free audit, Slop Score and the free tools, as the same cards with a "By Sam" tag. They open on this site.
+const MINE = RESOURCE_MENU.map((r) => ({ name: r.title, text: r.text, href: r.href, icon: r.icon, tag: r.tag }));
 
 // Searchable design resource directory (owner, 30 Nov 2026, after uxpeak.com/pages/resources): a search field, one chip per
 // category with its count, and a card per resource (its own icon, name, one line, category). Every card opens the outside
@@ -25,7 +30,7 @@ export default function DirGrid({ cat = null, heading = true }) {
         </label>
         {cat ? null : (
           <div className="dir-chips" role="group" aria-label="Filter by category">
-            <button type="button" aria-pressed={pick === "all"} onClick={() => setPick("all")}>All <span>{DIR.length}</span></button>
+            <button type="button" aria-pressed={pick === "all"} onClick={() => setPick("all")}>All <span>{DIR.length + MINE.length}</span></button>
             {DIR_CATS.map((c) => (
               <button key={c.id} type="button" aria-pressed={pick === c.id} onClick={() => setPick(c.id)}>{c.name} <span>{DIR.filter((d) => d.cat === c.id).length}</span></button>
             ))}
@@ -36,6 +41,17 @@ export default function DirGrid({ cat = null, heading = true }) {
         <p className="dir-more">See the full list: <Link prefetch={false} href={`/resources/${pick}/`}>{DIR_CATS.find((c) => c.id === pick)?.title}</Link></p>
       ) : null}
       <ul className="dir-grid" aria-live="polite">
+        {cat || (pick !== "all") ? null : MINE.filter((m) => !q.trim() || `${m.name} ${m.text}`.toLowerCase().includes(q.trim().toLowerCase())).map((m) => (
+          <li key={m.href}>
+            <Link prefetch={false} className="dir-card is-mine" href={m.href}>
+              <span className="dir-logo dir-logo-mine"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={m.icon} /></svg></span>
+              <b>{m.name}{m.tag ? <span className="dir-price">{m.tag}</span> : null}</b>
+              <em>{m.text}</em>
+              <span className="dir-tag">By Sam</span>
+              <svg className="dir-go" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </Link>
+          </li>
+        ))}
         {list.map((d) => (
           <li key={d.url}>
             <a className="dir-card" href={d.url} target="_blank" rel="noopener">
