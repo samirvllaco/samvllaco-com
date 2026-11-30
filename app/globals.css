@@ -7532,11 +7532,39 @@ body:has(.ask-pill.is-side) .ask-panel { transform-origin: 24px 100%; }
 /* Zoom into case study screens (owner, 29 Nov 2026; ShotZoom.jsx). */
 .case-shots [data-zoom] { cursor: zoom-in; }
 .case-shots [data-zoom]:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 4px; }
-dialog.sz { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--alpha-black-80); cursor: zoom-out; overflow: hidden; }
+/* Screen viewer (ShotZoom.jsx; owner, 30 Nov 2026: "carousel style, thumbnails of what's next below, super good UX,
+   GSAP"): a dark veil (--sz-veil, eased by GSAP), a top bar with the counter, the caption and close, the screen in the
+   middle, round previous and next keys at the sides and a thumbnail strip at the foot. 4px grid, 44px targets. */
+dialog.sz { --sz-veil: 1; position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--white); background: color-mix(in srgb, var(--black) calc(var(--sz-veil) * 94%), transparent); -webkit-backdrop-filter: blur(calc(var(--sz-veil) * 12px)); backdrop-filter: blur(calc(var(--sz-veil) * 12px)); overflow: hidden; }
 dialog.sz::backdrop { background: transparent; }
-.sz-scroll { display: grid; place-items: center; width: 100%; height: 100%; padding: 56px max(16px, env(safe-area-inset-left, 0px)) 32px; overflow: auto; overscroll-behavior: contain; }
-.sz-scroll img { display: block; max-width: min(100%, 1600px); max-height: calc(100dvh - 88px); width: auto; height: auto; border-radius: var(--r-inner); transform-origin: 0 0; }
-.sz-x { position: fixed; top: 12px; right: max(12px, env(safe-area-inset-right, 0px)); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-sm); font-family: inherit; font-size: 1.75rem; line-height: 1; color: var(--gray-50); background: var(--alpha-white-12); cursor: pointer; }
+html.sz-open { overflow: hidden; }
+.sz-top { display: flex; align-items: center; gap: 16px; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(24px, env(safe-area-inset-left, 0px)); }
+.sz-n { flex: none; min-width: 56px; font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sz-cap { flex: 1; min-width: 0; overflow: hidden; font-size: .875rem; color: var(--gray-300); text-overflow: ellipsis; white-space: nowrap; }
+.sz-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-sm); color: var(--white); background: var(--alpha-white-10); cursor: pointer; transition: background .25s var(--ease-out); }
+.sz-x:hover { background: var(--alpha-white-20); }
+.sz-x svg, .sz-arrow svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sz-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 0; padding: 0 88px; overflow: hidden; touch-action: pan-y; }
+.sz-img { grid-area: 1 / 1; display: block; max-width: min(100%, 1600px); max-height: 100%; width: auto; height: auto; border-radius: var(--r-inner); box-shadow: 0 32px 80px -24px var(--alpha-black-70); user-select: none; -webkit-user-drag: none; }
+.sz-img.is-long { align-self: start; max-height: none; width: min(100%, 1200px); }
+.sz-stage:has(.sz-img.is-long) { overflow-y: auto; overscroll-behavior: contain; }
+.sz-arrow { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; border: 0; border-radius: 50%; color: var(--white); background: var(--alpha-white-10); box-shadow: inset 0 0 0 1px var(--alpha-white-12); cursor: pointer; transition: background .25s var(--ease-out), opacity .25s var(--ease-out); }
+.sz-prev { left: max(24px, env(safe-area-inset-left, 0px)); } .sz-next { right: max(24px, env(safe-area-inset-right, 0px)); }
+.sz-arrow:hover:not(:disabled) { background: var(--alpha-white-20); }
+.sz-arrow:disabled { opacity: .3; cursor: default; }
+.sz-thumbs { display: flex; gap: 8px; justify-content: safe center; padding: 16px max(24px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-bottom, 0px)); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.sz-thumbs::-webkit-scrollbar { display: none; }
+.sz-th { flex: none; width: 96px; height: 64px; padding: 0; border: 0; border-radius: var(--r-sm); overflow: hidden; background: var(--gray-850); opacity: .5; cursor: pointer; box-shadow: inset 0 0 0 1px var(--alpha-white-10); transition: opacity .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.sz-th img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; pointer-events: none; }
+.sz-th:hover { opacity: .8; }
+.sz-th.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--blue-500); }
+.sz-th:focus-visible, .sz-arrow:focus-visible, .sz-x:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 2px; }
+dialog.sz.is-one .sz-arrow, dialog.sz.is-one .sz-thumbs { display: none; }
+@media (max-width: 720px) {
+  .sz-stage { padding: 0 16px; }
+  .sz-arrow { display: none; }
+  .sz-th { width: 64px; height: 44px; }
+}
 /* Desktop projects as swipe cards (owner, 29 Nov 2026): two per row, each 4:3 screen fills the stage width, click zooms. */
 .pa-grid.is-desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pa-grid.is-desk .pa-slide { padding: 56px 16px 40px; }

@@ -32,7 +32,7 @@ export default function CaseFab({ prev, next, more = [] }) {
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     const onKey = (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || document.querySelector("dialog[open]")) return;
       if (e.key === "ArrowLeft" && prev) window.location.href = prev.href;
       if (e.key === "ArrowRight" && next) window.location.href = next.href;
     };
