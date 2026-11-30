@@ -36,7 +36,7 @@ export default function Resources() {
 
       {/* Hero is the directory itself (owner, 30 Nov 2026: "resources should not have this", the book hero): a centred
           title and the search right under it. The book stays in the list further down. */}
-      <header className="sv-hero dir-hero dir-hero-c">
+      <header className="sv-hero dir-hero dir-hero-l">
         <div className="sv-hero-copy">
           <p className="case-eyebrow">Resources</p>
           <h1>{DIR.length} free design resources <span className="t2">I actually use</span></h1>

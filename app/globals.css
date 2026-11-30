@@ -8081,3 +8081,10 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 .sz-end-next span { margin-right: 4px; color: var(--gray-500); font-weight: 400; }
 dialog.sz.is-end .sz-stage .sz-img { opacity: .12; filter: blur(8px); transition: opacity .3s, filter .3s; }
 dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
+/* Resources reads left to right like the other pages (owner, 30 Nov 2026: "this should be left to right like other
+   pages"): title, lede, search and chips start on the left edge. */
+:root:root .dir-hero-l { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 0; margin-bottom: 0; text-align: left; }
+.dir-hero-l .sv-hero-copy { max-width: 760px; }
+:root:root .rs .dir-tools { justify-items: start; align-items: flex-start; }
+:root:root .rs .dir-chips { justify-content: flex-start; }
+:root:root .rs .dir-search { margin-inline: 0; }
