@@ -7341,12 +7341,13 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 :is(.svc-card, .rs-grid a)::before { background: linear-gradient(160deg, rgba(47, 107, 255, .22) 0%, rgba(47, 107, 255, .1) 28%, rgba(14, 14, 16, 0) 52%, rgba(14, 14, 16, 0) 72%, rgba(47, 107, 255, .1) 100%); }
 /* Dot field on the gradient hover (owner, 30 Nov 2026: "this hover should also have dots like these"): a 12px grid of
    1.5px brand-blue dots fades in with the streak (same --gh-o) and shows only in a soft pool that follows the pointer
-   (--gh-x/--gh-y), brighter at its middle, gone at the card's far side. Under the content, like the streak. */
+   (--gh-x), only in the lit blue band at the top of the card, never behind the words (owner, 30 Nov 2026: "dots only on
+   top blue part, not inside card"). Under the content, like the streak. */
 :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--gh-o, 0) * .7);
   background: radial-gradient(circle, var(--blue-300) 0 .75px, transparent 1.25px) 0 0 / 12px 12px;
-  -webkit-mask: radial-gradient(60% 70% at calc(50% + var(--gh-x, 0) * 4%) calc(40% + var(--gh-y, 0) * 4%), black 0%, var(--alpha-black-35) 45%, transparent 75%);
-          mask: radial-gradient(60% 70% at calc(50% + var(--gh-x, 0) * 4%) calc(40% + var(--gh-y, 0) * 4%), black 0%, var(--alpha-black-35) 45%, transparent 75%); }
-:is(.svc-card, .rs-grid a)::after { opacity: calc(var(--gh-o, 0) * .45); } /* text cards: dots stay behind the words */
+  -webkit-mask: radial-gradient(70% 38% at calc(50% + var(--gh-x, 0) * 4%) 0%, black 0%, var(--alpha-black-35) 50%, transparent 100%);
+          mask: radial-gradient(70% 38% at calc(50% + var(--gh-x, 0) * 4%) 0%, black 0%, var(--alpha-black-35) 50%, transparent 100%); }
+:is(.svc-card, .rs-grid a)::after { opacity: calc(var(--gh-o, 0) * .6); } /* text cards: dots stay behind the words */
 @media (prefers-reduced-motion: reduce) { :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a)::after { opacity: calc(var(--gh-o, 0) * .5); } }
 
 /* Wireframe mask on the About portrait (owner, 29 Nov 2026; AboutMesh.jsx): a 3D shell of rings and meridians round the
