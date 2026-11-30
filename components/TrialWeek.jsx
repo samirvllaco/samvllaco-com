@@ -1,4 +1,4 @@
-import { TRIAL_WEEK, PROJECT_FROM, usd } from "../lib/plans";
+import { TRIAL_WEEK, PROJECT_FROM, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from "../lib/plans";
 import CallIcon from "./CallIcon";
 
 // Trial week (owner, 27 Nov 2026: "a good section to add on the home page before the FAQ", $2,500). A closing call, so
@@ -7,11 +7,25 @@ export default function TrialWeek() {
   return (
     <section className="tw" id="trial" aria-labelledby="tw-h" data-bg="#0e0e10">
       <h2 id="tw-h">Start with a trial week <span className="t2">for only</span> <mark className="tw-price">{usd(TRIAL_WEEK)}</mark></h2>
-      <p>One week on a real problem in your product, so you see how I think, how fast I move and what the files look like. If it fits, the full project starts from there, from {usd(PROJECT_FROM)}. If not, you keep everything I made that week.</p>
+      <p>One week on a real problem in your product, so you see how I think, how fast I move and what the files look like. If it fits, the full project starts from there, from {usd(PROJECT_FROM)}, or keep me on a monthly plan from {usd(MONTHLY_FROM)} a month. If not, you keep everything I made that week.</p>
       <div className="tw-go btn-row">
         <a className="hero2-btn hero2-btn-primary" href="/book/">Start a trial week<CallIcon /></a>
         <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
       </div>
+      {/* Two promises (owner, 30 Nov 2026, after designjoy.co's guarantee cards; terms set by Sam: 50% back after the
+          trial week, pause or cancel the monthly plan anytime). */}
+      <ul className="tw-promise">
+        <li>
+          <i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8.5 12.2l2.4 2.4 4.6-5" /></svg></i>
+          <b>Try it for a week</b>
+          <span>Not happy after the trial week? Get {TRIAL_REFUND_PCT}% back, no questions asked.</span>
+        </li>
+        <li>
+          <i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M10 9v6M14 9v6" /></svg></i>
+          <b>Pause anytime</b>
+          <span>On the monthly plan, pause or cancel whenever you need. Come back when you have the next thing to design.</span>
+        </li>
+      </ul>
     </section>
   );
 }
