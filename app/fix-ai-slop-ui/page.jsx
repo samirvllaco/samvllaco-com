@@ -95,21 +95,21 @@ const STEPS = [
 
 const FOR = [
   {
-    k: "f", ico: "M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 12l3 3M14.5 4.5c2-2 5-1.5 5-1.5s.5 3-1.5 5L12 14l-4-4zM9 10H5l3-3h4M14 15v4l3-3v-4", t: "The founder", who: "Built it with Lovable, Bolt or Cursor",
+    k: "f", ico: "M0 0ZM9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 0 1 .75.75c0 5.056-2.383 9.555-6.084 12.436A6.75 6.75 0 0 1 9.75 22.5a.75.75 0 0 1-.75-.75v-4.131A15.838 15.838 0 0 1 6.382 15H2.25a.75.75 0 0 1-.75-.75 6.75 6.75 0 0 1 7.815-6.666ZM15 6.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM5.26 17.242a.75.75 0 1 0-.897-1.203 5.243 5.243 0 0 0-2.05 5.022.75.75 0 0 0 .625.627 5.243 5.243 0 0 0 5.022-2.051.75.75 0 1 0-1.202-.897 3.744 3.744 0 0 1-3.008 1.51c0-1.23.592-2.323 1.51-3.008Z", t: "The founder", who: "Built it with Lovable, Bolt or Cursor",
     q: "I'll fix the design after launch.",
     hope: "People trust it enough to pay on the first visit.",
     fear: "Someone posts it next to Linear, and the replies say \"AI slop\".",
     fix: "A page that looks like a funded product, for less than one hour of a designer's time.",
   },
   {
-    k: "d", ico: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14", t: "The developer", who: "Ships fast, hates guessing",
+    k: "d", ico: "M0 0ZM14.447 3.026a.75.75 0 0 1 .527.921l-4.5 16.5a.75.75 0 0 1-1.448-.394l4.5-16.5a.75.75 0 0 1 .921-.527ZM16.72 6.22a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06L21.44 12l-4.72-4.72a.75.75 0 0 1 0-1.06Zm-9.44 0a.75.75 0 0 1 0 1.06L2.56 12l4.72 4.72a.75.75 0 0 1-1.06 1.06L.97 12.53a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 0 1 1.06 0Z", t: "The developer", who: "Ships fast, hates guessing",
     q: "It works. Why does it look wrong?",
     hope: "Design rules as clear as a spec, with real numbers.",
     fear: "Every \"make it nicer\" adds another gradient, and you can't say why.",
     fix: "DESIGN.md turns taste into numbers: one spacing scale, four text sizes, one accent.",
   },
   {
-    k: "s", ico: "M12 19l7-7 2 2-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6M11 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", t: "The designer", who: "Knows what good looks like",
+    k: "s", ico: "M0 0ZM20.599 1.5c-.376 0-.743.111-1.055.32l-5.08 3.385a18.747 18.747 0 0 0-3.471 2.987 10.04 10.04 0 0 1 4.815 4.815 18.748 18.748 0 0 0 2.987-3.472l3.386-5.079A1.902 1.902 0 0 0 20.599 1.5Zm-8.3 14.025a18.76 18.76 0 0 0 1.896-1.207 8.026 8.026 0 0 0-4.513-4.513A18.75 18.75 0 0 0 8.475 11.7l-.278.5a5.26 5.26 0 0 1 3.601 3.602l.502-.278ZM6.75 13.5A3.75 3.75 0 0 0 3 17.25a1.5 1.5 0 0 1-1.601 1.497.75.75 0 0 0-.7 1.123 5.25 5.25 0 0 0 9.8-2.62 3.75 3.75 0 0 0-3.75-3.75Z", t: "The designer", who: "Knows what good looks like",
     q: "I could fix it. Just not again, every time.",
     hope: "AI that keeps your standard, so you keep the speed.",
     fear: "Your name ends up on work that looks generated.",
@@ -179,7 +179,7 @@ export default function Ebook() {
             <a className="hero2-btn hero2-btn-light" href="#inside">Peek inside</a>
           </div>
           <HeroReviews className="hr-left" />
-          <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? Full refund, no questions.</span></p>
+          <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? Full refund, no questions.</span></p>
           <ul className="eb-ticks eb-ico">
             <li data-i="list">27 prompts, one per step</li>
             <li data-i="file">DESIGN.md rules file included</li>
@@ -212,10 +212,10 @@ export default function Ebook() {
         <p className="eb-eyebrow">The book in numbers</p>
         <h2 id="eb-stats-h">One book that changes <span className="t2">how your app looks</span></h2>
         <ul className="eb-stats">
-          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9h10v10H9zM5 15V5h10"/></svg></i><b><CountUp to={27} ms={1000} /></b><span>Copy-paste prompts</span></li>
-          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5zM12 6v13.5"/></svg></i><b><CountUp to={59} ms={1200} /></b><span>Pages</span></li>
-          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg></i><b><CountUp to={100} ms={1400} /></b><span>UX laws in plain words</span></li>
-          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></i><b><CountUp to={4} ms={700} /></b><span>Phases, in the order you use them</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM7.5 3.375c0-1.036.84-1.875 1.875-1.875h.375a3.75 3.75 0 0 1 3.75 3.75v1.875C13.5 8.161 14.34 9 15.375 9h1.875A3.75 3.75 0 0 1 21 12.75v3.375C21 17.16 20.16 18 19.125 18h-9.75A1.875 1.875 0 0 1 7.5 16.125V3.375ZM15 5.25a5.23 5.23 0 0 0-1.279-3.434 9.768 9.768 0 0 1 6.963 6.963A5.23 5.23 0 0 0 17.25 7.5h-1.875A.375.375 0 0 1 15 7.125V5.25ZM4.875 6H6v10.125A3.375 3.375 0 0 0 9.375 19.5H16.5v1.125c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V7.875C3 6.839 3.84 6 4.875 6Z"/></svg></i><b><CountUp to={27} ms={1000} /></b><span>Copy-paste prompts</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z"/></svg></i><b><CountUp to={59} ms={1200} /></b><span>Pages</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg></i><b><CountUp to={100} ms={1400} /></b><span>UX laws in plain words</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75H12a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"/></svg></i><b><CountUp to={4} ms={700} /></b><span>Phases, in the order you use them</span></li>
         </ul>
       </section>
       <EbookMotion />
@@ -412,7 +412,7 @@ export default function Ebook() {
         <ul className="eb-pains pain-seg">
           <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-1)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></g></svg></i><b>You hesitate before sharing the link.</b><em>You shipped it. You're proud of it. Something still feels off.</em></li>
           <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-2)"><path d="M4 20 15 9M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7zM19 14l.7 1.3L21 16l-1.3.7L19 18l-.7-1.3L17 16l1.3-.7z" /></g></svg></i><b>"Make it look better" added another gradient.</b><em>The AI tries. It just doesn't know what better means.</em></li>
-          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-3)"><path d="M8 8h11v11H8zM5 16V5h11" /></g></svg></i><b>It looks like every other AI-built site.</b><em>And you can't quite say why.</em></li>
+          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-3)"><path d="M0 0ZM7.5 3.375c0-1.036.84-1.875 1.875-1.875h.375a3.75 3.75 0 0 1 3.75 3.75v1.875C13.5 8.161 14.34 9 15.375 9h1.875A3.75 3.75 0 0 1 21 12.75v3.375C21 17.16 20.16 18 19.125 18h-9.75A1.875 1.875 0 0 1 7.5 16.125V3.375ZM15 5.25a5.23 5.23 0 0 0-1.279-3.434 9.768 9.768 0 0 1 6.963 6.963A5.23 5.23 0 0 0 17.25 7.5h-1.875A.375.375 0 0 1 15 7.125V5.25ZM4.875 6H6v10.125A3.375 3.375 0 0 0 9.375 19.5H16.5v1.125c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V7.875C3 6.839 3.84 6 4.875 6Z" /></g></svg></i><b>It looks like every other AI-built site.</b><em>And you can't quite say why.</em></li>
         </ul>
         <MarkerText className="eb-story">
           <p>It's 1 a.m. The app works. Then you open it next to Linear or Stripe, and <Mark color="var(--gray-500)">yours suddenly looks like a template.</Mark></p>
@@ -465,7 +465,7 @@ export default function Ebook() {
             </ul>
             <div className="ef-cta">
               <Buy label={<>Get the book <span className="eb-pill">{PRICE}</span></>} />
-              <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span><span><b>Money-back guarantee.</b> Not happy? Full refund.</span></p>
+              <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Not happy? Full refund.</span></p>
             </div>
           </div>
         </div>
@@ -511,7 +511,7 @@ export default function Ebook() {
           <p className="eb-was"><s aria-label={`was ${WAS}`}>{WAS}</s><b>Save 25%</b></p>
           <p className="eb-price">{PRICE}<span>one-time</span></p>
           <Buy label="Get your copy" />
-          <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span><span><b>Money-back guarantee.</b> Full refund, no questions.</span></p>
+          <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Full refund, no questions.</span></p>
           <p className="eb-note">PDF, four .md files and the video link open in your Whop library right after checkout.</p>
         </aside>
       </section>
@@ -585,7 +585,7 @@ export default function Ebook() {
       {/* Risk-free card (owner, 30 Nov 2026, after uxpeak's playbook): the money-back promise the page already makes, on its own. */}
       <section className="eb-sec eb-risk" aria-labelledby="eb-risk-h">
         <div className="eb-risk-card">
-          <span className="eb-risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span>
+          <span className="eb-risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span>
           <h2 id="eb-risk-h">Risk-free purchase</h2>
           <p>Not happy with the book after an honest try? Email me at <b>{EMAIL}</b> and I refund you in full. No questions.</p>
         </div>
@@ -643,7 +643,7 @@ export default function Ebook() {
           <li><b>Tomorrow</b><span>You share the link without a disclaimer.</span></li>
         </ol>
         <div className="btn-row"><Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} /></div>
-        <MarkerText as="p" className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? <Mark type="box" color="var(--blue-300)">Full refund</Mark>, no questions.</span></MarkerText>
+        <MarkerText as="p" className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? <Mark type="box" color="var(--blue-300)">Full refund</Mark>, no questions.</span></MarkerText>
       </section>
 
     </div>

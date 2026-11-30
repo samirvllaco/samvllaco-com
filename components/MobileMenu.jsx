@@ -16,7 +16,7 @@ const ALL_SERVICES = SERVICES.flatMap((g) => g.items);
 const SUB = {
   "/services/": {
     items: [
-      { href: "/services/", label: "All services", icon: "M4 7h16v12H4zM9 7V4h6v3M4 12h16" },
+      { href: "/services/", label: "All services", icon: "M0 0ZM3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z" },
       ...FEATURED.map(([id, d]) => ({ href: svcHref(id), label: ALL_SERVICES.find((x) => x.id === id)?.name || id, icon: d })),
       { head: "Who I work with" },
       ...INDUSTRIES.map((x) => ({ href: `/for/${x.id}/`, label: x.name, icon: x.icon })),
@@ -24,7 +24,7 @@ const SUB = {
   },
   // Services (owner, 27 Nov 2026), Resources and Free tools only open their list here; they no longer link to a hub page (owner, 25 Nov 2026).
   // Resources has its own page again (owner, 30 Nov 2026: "where is resources single page, it should be clickable").
-  "/resources/": { items: [{ href: "/resources/", label: "All resources", icon: "M4 7h16v12H4zM9 7V4h6v3M4 12h16" }, ...RESOURCE_MENU.filter((r) => r.href !== "/resources/").map((r) => ({ href: r.href, label: r.title, icon: r.icon, tag: r.tag }))] },
+  "/resources/": { items: [{ href: "/resources/", label: "All resources", icon: "M0 0ZM3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z" }, ...RESOURCE_MENU.filter((r) => r.href !== "/resources/").map((r) => ({ href: r.href, label: r.title, icon: r.icon, tag: r.tag }))] },
   "/tools/": { items: TOOLS.map((t) => ({ href: t.href || `/tools/${t.slug}/`, label: t.name, icon: t.icon })) },
 };
 

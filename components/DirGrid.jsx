@@ -26,7 +26,7 @@ export default function DirGrid({ cat = null, heading = true }) {
     <div className="dir">
       <div className="dir-tools">
         <label className="dir-search">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
           <span className="sr-only">Search resources</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={cat ? `Search ${name(cat).toLowerCase()}...` : "Search for a tool, plugin or resource..."} />
         </label>

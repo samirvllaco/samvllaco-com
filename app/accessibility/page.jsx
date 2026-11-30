@@ -24,7 +24,7 @@ const INCLUDED = [
   { t: "Weekly monitoring", d: "Automated scans of your key pages and flows, checked by hand so your team only sees real issues.", i: "M3 12h4l3-7 4 14 3-7h4" },
   { t: "Hands-on testing", d: "Keyboard and screen reader passes on your core journeys every quarter, with VoiceOver and NVDA.", i: "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10" },
   { t: "Fixes, designed", d: "I design every fix in Figma and in your design system tokens, then code it myself or hand your engineers dev-ready tickets.", i: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" },
-  { t: "Paperwork kept current", d: "Your accessibility statement and EAA documentation, updated as the product changes.", i: "M6 3h9l4 4v14H6zM9 11h7M9 15h7" },
+  { t: "Paperwork kept current", d: "Your accessibility statement and EAA documentation, updated as the product changes.", i: "M0 0ZM5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25ZM12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" },
   { t: "One-page monthly report", d: "What changed, what's open and what's next, written for product and legal.", i: "M4 20V10M10 20V4M16 20v-7M3 20h18" },
 ];
 

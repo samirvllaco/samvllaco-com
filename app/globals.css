@@ -8224,3 +8224,7 @@ dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
 /* F. Two weights only (owner, 30 Nov 2026, /polish "do all"): Regular 400 and Medium 500. Titles, names, buttons,
    labels and bold words in copy are Medium; nothing is heavier. */
 b, strong, th, dt, summary { font-weight: 500; }
+/* G. Filled icons (owner, 30 Nov 2026, /polish "do all"): interface icons are the Heroicons solid set, drawn as one
+   path that starts with "M0 0Z" so this one rule fills it whatever the container's outline styles say. Arrows,
+   chevrons, checks, close and plus/minus keep their strokes. */
+svg path[d^="M0 0Z"] { fill: currentColor !important; stroke: none !important; fill-rule: evenodd; }

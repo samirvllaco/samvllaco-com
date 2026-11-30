@@ -50,7 +50,7 @@ const CITIES = [["Tirana", "Europe/Tirane"], ["New York", "America/New_York"], [
 // Small day bars: a dot shows where each city is in its day right now, and the lit part is working hours. A clock
 // leads each row so it reads as times at a glance, and the last row is the visitor's own time (senior designer's
 // Loom, 30 Nov 2026: "add the clock icons in front ... and say your time right now"; dots smaller and round).
-const Clock = () => <svg className="ts-ico" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M8 4.75V8l2.25 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const Clock = () => <svg className="ts-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M0 0ZM12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" /></svg>;
 export function TimeStrip() {
   const [now, setNow] = useState(null);
   useEffect(() => {
