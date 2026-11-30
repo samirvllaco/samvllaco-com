@@ -27,6 +27,8 @@ export default function Header() {
         <Link prefetch={false} className="brand-me" href="/">
           <BrandFace />
           <span className="brand-word">Sam</span><span className="sr-only"> Vllaco, home</span>
+          {/* Tooltip (owner, 30 Nov 2026: "when people hover here also add a tooltip"): says where the logo goes. */}
+          <span className="brand-tip" aria-hidden="true">Home</span>
         </Link>
         <nav className="head-nav" aria-label="Main">
           <ServicesMenu />

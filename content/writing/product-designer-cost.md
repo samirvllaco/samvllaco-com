@@ -15,11 +15,11 @@ The ranges are wide because "design my app" is not one product. The rest of this
 
 **By the hour.** Good for small fixes and second opinions: a pricing page cleanup, a file review, a few screens before launch. Bad for anything large, because you carry all the risk of it running long. I do not sell hours; my smallest unit is a trial week.
 
-**By the week.** A design sprint: one focused week on one problem. Redesign the onboarding, or take a feature from flow to final screens. You know the cost before it starts and you can add weeks. My trial week is $2,500.
+**By the week.** A design sprint: one focused week on one problem. Redesign the onboarding, or take a feature from flow to final screens. You know the cost before it starts and you can add weeks. My trial week is $1,500.
 
 **By the month.** A retainer, for teams that ship every sprint and need a designer on call. I price a retainer on a call, once I know how much you ship each month.
 
-**Fixed price.** A whole website, app or brand, scoped on a call and priced in writing before work starts. My projects start at $5,000, or with a $2,500 trial week.
+**Fixed price.** A whole website, app or brand, scoped on a call and priced in writing before work starts. My projects start at $5,000, or with a $1,500 trial week.
 
 If you are comparing quotes, convert them all to the same thing: what do I get, by when, for how much in total. An hourly rate tells you almost nothing on its own.
 
@@ -77,7 +77,7 @@ If you are comparing studios, see [5 best UI/UX design agencies and studios](/wr
 
 ### How much does it cost to hire a product designer per hour?
 
-Upwork lists product designers at $20 to $50 an hour and Clutch reports most UX agencies at $25 to $49 an hour. Senior specialists charge more. I do not charge by the hour: a trial week is $2,500 and projects start at $5,000.
+Upwork lists product designers at $20 to $50 an hour and Clutch reports most UX agencies at $25 to $49 an hour. Senior specialists charge more. I do not charge by the hour: a trial week is $1,500 and projects start at $5,000.
 
 ### How much does it cost to design a SaaS app?
 

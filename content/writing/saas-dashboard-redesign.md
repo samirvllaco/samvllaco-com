@@ -38,7 +38,7 @@ A dashboard people use every day should not change overnight.
 
 ## What a dashboard redesign costs
 
-My projects start at $5,000 at one fixed price, agreed in writing before work starts. If you would rather test the fit first, a trial week on one screen is $2,500 and you keep what I make. [What dashboard design costs](/writing/dashboard-design-cost/) breaks the ranges down by size.
+My projects start at $5,000 at one fixed price, agreed in writing before work starts. If you would rather test the fit first, a trial week on one screen is $1,500 and you keep what I make. [What dashboard design costs](/writing/dashboard-design-cost/) breaks the ranges down by size.
 
 If you only want to know what is wrong, [ask for a free audit](/free-audit/) and I will send a Loom of what I would change first.
 

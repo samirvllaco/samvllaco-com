@@ -18,6 +18,9 @@ const ICONS = {
   audit: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></>,
   design: <><path d="m12 3.5-8.5 4.75L12 13l8.5-4.75L12 3.5Z" /><path d="m3.5 12.5 8.5 4.75 8.5-4.75" /></>,
   ads: <><path d="M4 10v4h3l6 4V6l-6 4H4Z" /><path d="M16.5 9a4 4 0 0 1 0 6" /></>,
+  research: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></>,
+  develop: <><path d="m8 8-4 4 4 4" /><path d="m16 8 4 4-4 4" /><path d="m13.5 5-3 14" /></>,
+  seo: <><path d="M4 17 9.5 11.5l3.5 3.5L20 8" /><path d="M14.5 8H20v5.5" /></>,
 };
 const Chip = ({ i, children }) => <span className={`wd-chip wd-chip-${i}`}><Ico d={ICONS[i]} />{children}</span>;
 
@@ -105,7 +108,7 @@ export default function WhatIDo() {
       <header className="wd-head">
         {/* The verb chips live in the title and the lede is gone (owner, 29 Nov 2026: "these effects should be in the
             title, this section doesn't need a paragraph"). data-no-reveal: SplitText would cut the chips apart. */}
-        <h2 id="wd-h" className="wd-h" data-no-reveal="">I <Chip i="design">design</Chip> sites, make <Chip i="ads">ads</Chip> <span className="t2">and <Chip i="audit">audit</Chip> UX</span></h2>
+        <h2 id="wd-h" className="wd-h" data-no-reveal="">I <span className="wd-nw"><Chip i="research">research</Chip>,</span> <span className="wd-nw"><Chip i="design">design</Chip>,</span> <Chip i="develop">develop</Chip> <span className="t2">and <Chip i="seo">SEO</Chip> your site</span></h2>
       </header>
       <ul className="wd-grid">
         {CARDS.map((c) => (

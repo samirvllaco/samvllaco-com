@@ -65,7 +65,7 @@ A homepage redesign takes one to two weeks of design. A full site with practice 
 
 ### How much does law firm website design cost?
 
-My projects start at $5,000 at one fixed price, agreed in writing before work starts. A trial week on the homepage alone is $2,500.
+My projects start at $5,000 at one fixed price, agreed in writing before work starts. A trial week on the homepage alone is $1,500.
 
 ## Where to go next
 

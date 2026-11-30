@@ -1,7 +1,7 @@
 import { TRIAL_WEEK, PROJECT_FROM, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from "../lib/plans";
 import CallIcon from "./CallIcon";
 
-// Trial week (owner, 27 Nov 2026: "a good section to add on the home page before the FAQ", $2,500). A closing call, so
+// Trial week (owner, 27 Nov 2026: "a good section to add on the home page before the FAQ"; $1,500 since 30 Nov 2026). A closing call, so
 // it sits centred like the footer call. No conversion stat: there is no real number for it yet.
 export default function TrialWeek() {
   return (

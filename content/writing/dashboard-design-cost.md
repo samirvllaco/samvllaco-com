@@ -6,7 +6,7 @@ That is why quotes for dashboard design are so far apart. The word covers everyt
 
 Using my own published prices as the example:
 
-- **One screen, redesigned:** about one trial week, $2,500.
+- **One screen, redesigned:** about one trial week, $1,500.
 - **A full dashboard product,** with many views, a component library and every state: fixed price, in the $5,000 to $25,000 range my larger product work runs in.
 
 For comparison, Clutch reports that most UX agencies charge $25 to $49 an hour and that UX projects there are typically more than $10,000. An agency quote for a full dashboard product will usually start above that.

@@ -14,7 +14,7 @@ Published prices for a website redesign run from a few hundred dollars to six fi
 
 Using my own pricing as the yardstick:
 
-- **One landing page:** a few days of design. It fits inside a $2,500 trial week with time left for the mobile version and the states.
+- **One landing page:** a few days of design. It fits inside a $1,500 trial week with time left for the mobile version and the states.
 - **A small marketing site, about five page types:** one to two weeks of design. This is where projects from $5,000 start.
 - **A larger site, ten or more page types with a CMS:** three to six weeks of design, plus the build.
 
@@ -45,7 +45,7 @@ A low quote is often a quote for the home page on a desktop screen. Ask whether 
 
 ### How much does a website redesign cost?
 
-It depends on the number of page types, the content and the build. With me, one landing page fits in a $2,500 week and a small marketing site starts at $5,000 at a fixed price.
+It depends on the number of page types, the content and the build. With me, one landing page fits in a $1,500 trial week and a small marketing site starts at $5,000 at a fixed price.
 
 ### How long does a website redesign take?
 

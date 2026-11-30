@@ -29,7 +29,7 @@ If you have done the cleanup and something is still off, the problem is usually 
 
 Hire a designer when the app has users and the design is costing you: people sign up and get stuck, the product handles money or personal data and has to look trustworthy, or you are about to show it to investors or bigger customers.
 
-With me that means every main screen redesigned on real rules in Figma, the states and the phone width included, and a rules file Lovable follows from then on. I can build the changes into your code on request. Projects start at $5,000 at one fixed price, and a trial week on one flow is $2,500. [When to hire a Lovable designer](/writing/hire-lovable-designer/) covers what to ask before you hire anyone.
+With me that means every main screen redesigned on real rules in Figma, the states and the phone width included, and a rules file Lovable follows from then on. I can build the changes into your code on request. Projects start at $5,000 at one fixed price, and a trial week on one flow is $1,500. [When to hire a Lovable designer](/writing/hire-lovable-designer/) covers what to ask before you hire anyone.
 
 ## What a redesign does not change
 
@@ -49,7 +49,7 @@ Doing it yourself with rules and the cleanup prompt takes an afternoon for a sma
 
 ### How much does it cost to redesign a Lovable app?
 
-Doing it yourself is free. A recorded review with me is $49 or $99. A full redesign starts at $5,000 at a fixed price, and a trial week is $2,500.
+Doing it yourself is free. A recorded review with me is $49 or $99. A full redesign starts at $5,000 at a fixed price, and a trial week is $1,500.
 
 ### Will Lovable keep the new design when I add screens?
 

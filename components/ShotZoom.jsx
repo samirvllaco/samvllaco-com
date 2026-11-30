@@ -36,13 +36,11 @@ export default function ShotZoom() {
     let dlg = null, set = [], cur = 0, from = null, busy = false;
     const $ = (s) => dlg.querySelector(s);
 
-    const fit = (img) => img.classList.toggle("is-long", img.naturalHeight > img.naturalWidth * 1.6);
 
     const paint = (dir) => {
       const el = set[cur], stage = $(".sz-stage"), old = $(".sz-img.is-on");
       const img = document.createElement("img");
       img.className = "sz-img is-on"; img.alt = altOf(el); img.decoding = "async"; img.src = srcOf(el);
-      if (img.complete) fit(img); else img.addEventListener("load", () => fit(img), { once: true });
       stage.append(img);
       $(".sz-n").textContent = `${cur + 1} / ${set.length}`;
       $(".sz-cap").textContent = altOf(el);
@@ -56,19 +54,52 @@ export default function ShotZoom() {
       if (old) {
         old.classList.remove("is-on");
         if (g && !still && dir) {
+          // A plain slide, like a track: the old screen leaves by a full stage width, the new one arrives from the other
+          // side, both fully opaque (owner, 30 Nov 2026: "it fades, hurts eyes, I want a smooth slide in").
           busy = true;
-          g.to(old, { x: -dir * 120, opacity: 0, scale: 0.96, duration: 0.45, ease: "power3.inOut", onComplete: () => old.remove() });
-          g.fromTo(img, { x: dir * 160, opacity: 0, scale: 0.96 }, { x: 0, opacity: 1, scale: 1, duration: 0.55, ease: "power3.out", delay: 0.05, onComplete: () => { busy = false; } });
+          const span = stage.clientWidth;
+          g.to(old, { x: -dir * span, duration: 0.6, ease: "power3.inOut", onComplete: () => old.remove() });
+          g.fromTo(img, { x: dir * span }, { x: 0, duration: 0.6, ease: "power3.inOut", onComplete: () => { busy = false; } });
         } else old.remove();
       }
       return img;
     };
 
+    // Zoom (owner, 30 Nov 2026: "add power tools like zoom in, zoom out"): 100% to 400% in steps, the buttons, + - 0
+    // keys, ctrl or pinch wheel, double-click to zoom on a point; drag to pan when zoomed. Resets on every new screen.
+    const Z = [1, 1.5, 2, 3, 4];
+    let z = 1, px = 0, py = 0;
+    const clampPan = (img) => {
+      const st = $(".sz-stage"), w = img.offsetWidth * z, h = img.offsetHeight * z;
+      const mx = Math.max(0, (w - st.clientWidth) / 2), my = Math.max(0, (h - st.clientHeight) / 2);
+      px = Math.min(mx, Math.max(-mx, px)); py = Math.min(my, Math.max(-my, py));
+    };
+    const applyZoom = (instant) => {
+      const img = $(".sz-img.is-on"); if (!img) return;
+      clampPan(img);
+      dlg.classList.toggle("is-zoomed", z > 1);
+      $(".sz-zv").textContent = `${Math.round(z * 100)}%`;
+      $(".sz-zo").disabled = z <= Z[0]; $(".sz-zi").disabled = z >= Z[Z.length - 1]; $(".sz-zr").disabled = z === 1;
+      if (g && !still && !instant) g.to(img, { x: px, y: py, scale: z, duration: 0.35, ease: "power3.out", overwrite: "auto" });
+      else img.style.transform = `translate(${px}px, ${py}px) scale(${z})`;
+    };
+    const zoomTo = (nz, cx, cy) => {
+      const img = $(".sz-img.is-on"); if (!img || busy) return;
+      nz = Math.min(Z[Z.length - 1], Math.max(Z[0], nz));
+      if (cx != null) { const r = img.getBoundingClientRect(), ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2); px -= ox * (nz / z - 1); py -= oy * (nz / z - 1); }
+      if (nz === 1) { px = 0; py = 0; }
+      z = nz; applyZoom();
+    };
+    const step = (d) => { const i = Z.findIndex((v) => v >= z - 0.001); zoomTo(Z[Math.min(Z.length - 1, Math.max(0, (d > 0 ? (Z[i] > z + 0.001 ? i : i + 1) : (i - 1))))]); };
+    const resetZoom = () => { z = 1; px = 0; py = 0; if (dlg) applyZoom(true); };
+
     const go = (k) => {
       if (!dlg || busy || k < 0 || k >= set.length || k === cur) return;
+      if (z !== 1) { const old = $(".sz-img.is-on"); if (old) { old.style.transform = ""; if (g) g.set(old, { clearProps: "transform" }); } z = 1; px = 0; py = 0; }
       const dir = k > cur ? 1 : -1;
       cur = k;
       paint(dir);
+      resetZoom();
     };
 
     const close = () => {
@@ -79,7 +110,7 @@ export default function ShotZoom() {
       if (!g || still) { done(); return; }
       const chrome = d.querySelectorAll(".sz-top, .sz-arrow, .sz-thumbs");
       g.to(chrome, { opacity: 0, duration: 0.2, ease: "power2.out" });
-      if (back && img && !img.classList.contains("is-long")) {
+      if (back && img && z === 1) {
         const a = back.getBoundingClientRect(), b = img.getBoundingClientRect();
         g.to(img, { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), scale: a.width / b.width, duration: 0.35, ease: "power3.inOut" });
       } else if (img) g.to(img, { opacity: 0, scale: 0.96, duration: 0.25, ease: "power2.out" });
@@ -97,7 +128,7 @@ export default function ShotZoom() {
       dlg.className = "sz";
       dlg.setAttribute("aria-label", "Screen viewer");
       dlg.innerHTML = `
-        <div class="sz-top"><span class="sz-n" aria-live="polite"></span><span class="sz-cap"></span><button type="button" class="sz-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="sz-top"><span class="sz-n" aria-live="polite"></span><span class="sz-cap"></span><span class="sz-zoom" role="group" aria-label="Zoom"><button type="button" class="sz-zb sz-zo" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="sz-zv" aria-live="polite">100%</span><button type="button" class="sz-zb sz-zi" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="sz-zb sz-zr" aria-label="Fit to screen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></span><button type="button" class="sz-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="sz-stage"></div>
         <button type="button" class="sz-arrow sz-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="sz-arrow sz-next" aria-label="Next screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -117,28 +148,48 @@ export default function ShotZoom() {
       dlg.showModal();
       const img = paint(0);
       dlg.querySelector(".sz-x").addEventListener("click", close);
+      dlg.querySelector(".sz-zi").addEventListener("click", (e) => { e.stopPropagation(); step(1); });
+      dlg.querySelector(".sz-zo").addEventListener("click", (e) => { e.stopPropagation(); step(-1); });
+      dlg.querySelector(".sz-zr").addEventListener("click", (e) => { e.stopPropagation(); zoomTo(1); });
+      resetZoom();
       dlg.querySelector(".sz-prev").addEventListener("click", (e) => { e.stopPropagation(); go(cur - 1); });
       dlg.querySelector(".sz-next").addEventListener("click", (e) => { e.stopPropagation(); go(cur + 1); });
       // A click on the veil closes; a click on the screen, the bar or the thumbnails does not.
-      dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.classList.contains("sz-stage")) close(); });
+      dlg.addEventListener("click", (e) => { if (z > 1 || stage.dataset.panned) return; if (e.target === dlg || e.target.classList.contains("sz-stage")) close(); });
       dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
-      dlg.addEventListener("keydown", (e) => {
+      // Keys are caught on the document while the viewer is open, wherever focus sits.
+      const onViewKey = (e) => {
+        if (!dlg) { document.removeEventListener("keydown", onViewKey, true); return; }
         // Keys stay inside the viewer: the case study's own arrow keys (next project) must not fire behind it.
         if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) e.stopPropagation();
         if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
         else if (e.key === "Home") { e.preventDefault(); go(0); }
         else if (e.key === "End") { e.preventDefault(); go(set.length - 1); }
-      });
-      // Swipe: a sideways drag of 48px or more moves one screen; a long page still scrolls up and down.
-      let sx = null, sy = 0;
+        else if (e.key === "+" || e.key === "=") { e.preventDefault(); step(1); }
+        else if (e.key === "-") { e.preventDefault(); step(-1); }
+        else if (e.key === "0") { e.preventDefault(); zoomTo(1); }
+      };
+      document.addEventListener("keydown", onViewKey, true);
+      // At 100% a sideways drag of 48px or more moves one screen; zoomed in, a drag pans the screen.
+      let sx = null, sy = 0, p0 = null, moved = false;
       const stage = dlg.querySelector(".sz-stage");
-      stage.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; });
+      stage.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; p0 = [px, py]; moved = false; if (z > 1) { stage.setPointerCapture(e.pointerId); stage.classList.add("is-pan"); } });
+      stage.addEventListener("pointermove", (e) => {
+        if (sx === null || z <= 1) return;
+        const img = $(".sz-img.is-on"); if (!img) return;
+        px = p0[0] + (e.clientX - sx); py = p0[1] + (e.clientY - sy); moved = moved || Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 4;
+        clampPan(img); img.style.transform = `translate(${px}px, ${py}px) scale(${z})`;
+        if (g) g.set(img, { x: px, y: py, scale: z });
+      });
       stage.addEventListener("pointerup", (e) => {
         if (sx === null) return;
-        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) { go(cur + (dx < 0 ? 1 : -1)); stage.dataset.swiped = "1"; setTimeout(() => delete stage.dataset.swiped, 0); }
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; stage.classList.remove("is-pan");
+        if (z > 1) { if (moved) stage.dataset.panned = "1", setTimeout(() => delete stage.dataset.panned, 0); return; }
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
       });
+      stage.addEventListener("dblclick", (e) => { e.stopPropagation(); if (e.target.classList.contains("sz-img")) zoomTo(z > 1 ? 1 : 2, e.clientX, e.clientY); });
+      stage.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoomTo(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
       if (still) return;
       const enter = () => {
         if (!g) { dlg.style.setProperty("--sz-veil", 1); return; }
@@ -146,7 +197,7 @@ export default function ShotZoom() {
         g.from(dlg.querySelectorAll(".sz-top, .sz-arrow"), { opacity: 0, duration: 0.3, delay: 0.15, ease: "power2.out", clearProps: "opacity" });
         g.from(dlg.querySelectorAll(".sz-th"), { y: 16, autoAlpha: 0, duration: 0.45, ease: "power3.out", stagger: 0.025, delay: 0.12, clearProps: "opacity,visibility,transform" });
         const a = el.getBoundingClientRect(), b = img.getBoundingClientRect();
-        if (!b.width || img.classList.contains("is-long")) { g.from(img, { opacity: 0, scale: 0.96, duration: 0.4, ease: "power3.out" }); return; }
+        if (!b.width) return;
         g.from(img, { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), scale: a.width / b.width, duration: 0.5, ease: "power3.out" });
       };
       if (img.complete) enter(); else img.addEventListener("load", enter, { once: true });
