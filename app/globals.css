@@ -8039,3 +8039,16 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
    and a list shows six stories until "Show all". */
 .ig-sep { flex: none; align-self: center; width: 1px; height: 24px; margin: 0 4px; background: var(--alpha-white-12); }
 .ig-more { display: flex; justify-content: center; margin-top: 32px; }
+/* /writing/ and /resources/ rhythm (layout check, 30 Nov 2026): title to lede 12, head to chips 40 (32 on phones),
+   grid to Show all 40 (32), sections 96 apart (56 on phones), card grids 20 apart. */
+:root:root .ig-news h2 + p, :root:root .dir-sec > h2 + p { margin-top: 12px !important; }
+:root:root .ig-chips { margin-top: 16px; }
+:root:root .ig-more { margin-top: 16px; }
+:root:root .ig-all { margin-top: 48px; padding-top: 48px; }
+:root:root .dir-grid { gap: 20px; }
+@media (max-width: 620px) {
+  :root:root .ig-chips, :root:root .ig-more { margin-top: 8px; }
+  :root:root .ig-all { margin-top: 24px; padding-top: 32px; }
+  :root:root .ig-news { margin-top: 56px; gap: 20px; }
+}
+:root:root .dir-suggest h2 + p { margin-top: 12px !important; }
