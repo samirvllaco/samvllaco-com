@@ -7902,3 +7902,31 @@ html.is-down .brand-tip { display: none; }
    things inside them, and WebKit tabs crashed on scroll (reproduced on /, /writing/, /about/, case studies and more).
    The reveal keeps its rise and fade; the blur is off everywhere. */
 html.js [data-reveal], html.js .is-shown { filter: none !important; }
+/* Top bar, Loom review (30 Nov 2026): darker than everything under it, one short line and a small low-opacity white key
+   (Apple style) that holds the action. 36px bar, 24px key, 4px grid. */
+:root:root .top-note { gap: 12px; min-height: 40px; padding: 4px 16px; background: var(--black); color: var(--gray-300); border-bottom: 1px solid var(--alpha-white-08); font-size: .8125rem; }
+:root:root .top-note::after { display: none; }
+.top-note .tn-t { white-space: nowrap; }
+.tn-btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 12px; border-radius: var(--r-sm); font-weight: 500; color: var(--white); background: var(--alpha-white-12); box-shadow: inset 0 0 0 .5px var(--alpha-white-20), inset 0 1px 0 var(--alpha-white-10); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.tn-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--alpha-white-10); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease-out); }
+.tn-btn svg { transition: transform .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .top-note:hover .tn-btn::after { transform: scaleX(1); } .top-note:hover .tn-btn svg { transform: translateX(3px); } }
+@media (max-width: 420px) { .top-note .tn-t { display: none; } }
+/* What I do chips, Loom review (30 Nov 2026: "the spacing between the badge and the text isn't consistent; the g sits
+   closer to the bottom than the top has space"): the chip's box is trimmed to the cap height at the top and the
+   descender at the bottom, so equal padding reads equal; icon side padding equals the vertical padding (pill rule);
+   the space round each chip is the normal word space only. */
+@supports (text-box: trim-both cap text) {
+  :root:root .wd-h .wd-chip { display: inline-flex; align-items: center; gap: round(.2em, 4px); padding: round(.2em, 4px) round(.32em, 4px) round(.2em, 4px) round(.2em, 4px); margin: 0; line-height: 1; vertical-align: baseline; text-box: trim-both cap text; }
+  :root:root .wd-h .wd-chip svg { margin: 0; vertical-align: 0; }
+}
+/* What I do pictures in the story-cover style (senior designer's Loom, 30 Nov 2026: "use the coloring, branding and
+   gradients we use on the blog"): each screen sits on the cover canvas (near-black, one brand-blue curve rising to the
+   right, a fine dot dither), inset 8% at the sides and 10% from the top, with a soft lift. Floating details still lift
+   out of the screen; positions are unchanged because the stage keeps the 4:3 shape and is the size container now. */
+:root:root .wd-vis { background: var(--black) url(/work/wd/cover-bg.svg) center / 100% 100% no-repeat; container-type: normal; }
+:root:root .wd-land::after { display: none; }
+.wd-stage { position: absolute; left: 8%; top: 10%; width: 84%; aspect-ratio: 4 / 3; container-type: size; border-radius: var(--r-inner); box-shadow: 0 0 0 1px var(--alpha-white-12), 0 24px 48px -16px var(--alpha-black-70); }
+.wd-stage > img.wd-base, .wd-ba .wd-stage { border-radius: var(--r-inner); }
+.wd-ba .wd-stage { overflow: hidden; }
+.wd-land .wd-stage::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-inner); background: var(--alpha-black-25); pointer-events: none; }
