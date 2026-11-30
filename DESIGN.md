@@ -61,6 +61,19 @@ Anything rounded inside something rounded (a button in a card, a thumbnail in a 
 - On this site (card 8, inner 6, small 4): a card with 24 or 32 padding is past 2 × 8, so its buttons and images keep their own radius. Tight insets are where it bites: a 4px inset in a 8px box → 4; a 4px inset in a 10px bento cell → 6; a 2px ring round a 4px button → its outer edge is 6.
 - Checked by `npm run lint:ds` (nested-radius), within 1px.
 
+## Pill buttons: icon and text padding (owner, 30 Nov 2026, strict, after Diego Haz on pill buttons)
+A round end eats space. Equal padding on both sides looks wrong in two ways: the icon sits off-centre in its half circle, and the text side looks tighter than it is (the curve cuts the corners, so a 16px inset reads as about 12). Fix both with these numbers, never by eye.
+
+- **Base.** `--py: 0.5em; --px: 1em;` `padding: var(--py) var(--px);` `--pill: calc(var(--py) + 0.5lh)` (half the button height). `--r` is the radius in use: `var(--pill)` for a full pill, smaller for a rounded button.
+- **Gap between icon and text.** `gap: max(var(--py), var(--px) - (1lh - 1cap) / 2)`. Never a fixed number picked by eye.
+- **Icon side (concentric).** The icon is `1lh` square and pulls into the round end with `margin-inline-start: calc(var(--py) - var(--px))` (or `-end` when the icon is last). The icon then has the same space (`--py`) on top, bottom and the outer side, so it sits in the centre of the half circle. Write it on `button > :first-child` / `:last-child` so it works mirrored.
+- **Text side (optical).** The text gets back the area the curve cut away: `margin-inline-end: calc(var(--r) * (1 - pi / 4) * var(--r) / var(--pill))` (`-start` when the text is first). On a full pill that is `r × 0.215`. Example: radius 20 gives 4px, so a 16px inset becomes 20 and reads as an even 16.
+- **Text only.** Both sides get the text-side extra, so a text-only pill is `px + r(1 - π/4)` on each side.
+- **Icon only.** A circle: same padding all round, icon `1lh`, width = height.
+- **Rounded, not pill.** The same formulas hold with the smaller `--r`; the extras shrink towards 0 as the corner gets squarer. Square buttons use plain padding.
+- **Figma.** Same maths in px: icon-side padding = vertical padding (for example 8 all round), text-side padding = horizontal padding + r × 0.215, rounded to the 4px grid only after the sum.
+- **Check.** At 400% zoom the icon is centred in its round end (equal space top, bottom and outer edge) and the space from the text to the curve looks equal to the space at the start. Any pill button that fails is a bug, not taste.
+
 ## Surfaces
 
 - No visible strokes on cards. Separate with a slightly lighter or darker gray.
