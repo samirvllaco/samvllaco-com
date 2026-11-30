@@ -12,6 +12,16 @@ export default function CaseAside({ items, hire = true }) {
   const [active, setActive] = useState(items[0]?.id);
   const list = useRef(null);
 
+  // Never cropped (owner, 30 Nov 2026: "don't crop"): when the column is taller than the screen it sticks by its foot,
+  // 24px above the bottom, so the hire card and its buttons always come fully into view; short columns stick at the top.
+  const side = useRef(null);
+  useEffect(() => {
+    const el = side.current;
+    if (!el || !("ResizeObserver" in window)) return undefined;
+    const set = () => el.style.setProperty("--aside-h", `${el.offsetHeight}px`);
+    const ro = new ResizeObserver(set); ro.observe(el); set();
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const ol = list.current;
     if (!ol || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { ol?.style.setProperty("--p", "1"); return; }
@@ -50,7 +60,7 @@ export default function CaseAside({ items, hire = true }) {
   }, [items]);
 
   return (
-    <aside className="case-aside">
+    <aside className="case-aside" ref={side}>
       <nav className="case-toc" aria-label="On this page">
         <p className="case-toc-label">On this page</p>
         <ol ref={list}>

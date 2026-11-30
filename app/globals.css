@@ -7794,3 +7794,6 @@ dialog.sz::backdrop { background: transparent; }
 .tw-promise b { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
 .tw-promise span { grid-column: 2; color: var(--muted); font-size: .9375rem; line-height: 1.5rem; }
 @media (max-width: 720px) { .tw-promise { grid-template-columns: minmax(0, 1fr); } }
+/* Side column never cropped (owner, 30 Nov 2026: "don't crop"; CaseAside.jsx sets --aside-h): a column taller than the
+   screen sticks by its foot, 24px above the bottom edge. */
+@media (min-width: 1100px) { :root:root .case-aside { top: min(124px, calc(100vh - var(--aside-h, 0px) - 24px)); } }
