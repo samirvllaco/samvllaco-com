@@ -6,6 +6,8 @@
 //                    listed component classes).
 //   one-off-radius   a corner that is not on the radius scale (4, 6, 8, 10, round dots, pills under 22px).
 //   off-grid         padding or gap on a button or card that is not on the 4px grid.
+//   nav-chevron      a menu item that opens no dropdown but shows a chevron or arrow (30 Nov 2026).
+//   (off-grid also covers chips, pills, badges and tags since 30 Nov 2026, and runs at 1440, 1024 and 390.)
 //   raw-color        (CSS) a new hex colour in a component block that has a token (--accent, --text, --muted, --line).
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
@@ -15,6 +17,7 @@ const WHY = {
   "raw-button": "A one-off button looks almost like ours but not quite, and it drifts. Use hero2-btn (primary or secondary), sd-btn for arrows, or a listed component class.",
   "one-off-radius": "Corners off the scale read as a different product. Use --r-sm 4, --r-inner 6, --r-card 8 or --r-bento 10.",
   "off-grid": "Spacing off the 4px grid makes rows that almost line up. Use 4, 8, 12, 16, 20, 24, 32, 40, 48.",
+  "nav-chevron": "Only menu items that open a dropdown carry a chevron; a single page has no icon, because an arrow promises a dropdown that isn't there (DESIGN.md, Interaction).",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
 let pages = process.argv.slice(2);
@@ -27,7 +30,7 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
 (async () => {
   const b = await chromium.launch();
   const found = [];
-  for (const vw of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  for (const vw of [{ width: 1440, height: 900 }, { width: 1024, height: 800 }, { width: 390, height: 844 }]) {
     const ctx = await b.newContext({ viewport: vw });
     for (const u of pages) {
       const p = await ctx.newPage();
@@ -57,6 +60,21 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
           if (!isBox) continue;
           if (rad && Number.isInteger(rad) && !ok.has(rad) && !(rad >= h / 2 - 1 && h < 22) && !s.borderTopLeftRadius.includes("%") && rad < 9999) out.push(["one-off-radius", (e.className || e.tagName).toString().slice(0, 50), `${rad}px`]);
           if (Math.abs(e.offsetWidth - e.offsetHeight) > 1) for (const k of ["paddingTop", "paddingLeft", "rowGap"]) { const v = parseFloat(s[k]); if (v > 2 && v % 4 !== 0 && (e.matches("a, button") || e.matches("[class*=card]"))) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${v}px`]); break; } }
+        }
+        // off-grid on chips, pills, badges and tags (spans included): padding and gap must land on the 4px grid,
+        // including sizes written in em that scale with the screen (DESIGN.md, Spacing).
+        for (const e of document.querySelectorAll("main :is([class*=chip], [class*=pill], [class*=badge], [class*=tag]):not(svg, path)")) {
+          if (!vis(e) || Math.abs(e.offsetWidth - e.offsetHeight) <= 1) continue;
+          const s = getComputedStyle(e);
+          const isBox = s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.boxShadow !== "none" || s.borderStyle !== "none";
+          if (!isBox) continue;
+          for (const k of ["paddingTop", "paddingLeft", "paddingRight", "columnGap"]) { if (k === "columnGap" && !/flex|grid/.test(s.display)) continue; const v = parseFloat(s[k]); if (v > 2 && Math.abs(v - Math.round(v / 4) * 4) > 0.05) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${Math.round(v * 10) / 10}px`]); break; } }
+        }
+        // nav-chevron: header and phone-menu items that open no dropdown must carry no chevron or arrow.
+        for (const e of document.querySelectorAll(".site-header nav :is(a, button), .mm-sheet nav :is(a, button)")) {
+          if (e.closest(".mm-sub, .mega")) continue;
+          if (e.hasAttribute("aria-expanded") || e.hasAttribute("aria-controls")) continue;
+          if (e.querySelector("svg")) out.push(["nav-chevron", (e.className || e.tagName).toString().slice(0, 40), e.textContent.trim().slice(0, 24)]);
         }
         // nested-radius: a rounded box tightly inside a rounded box (gap under 2x the outer radius on all four sides).
         for (const inner of document.querySelectorAll("main *")) {
@@ -94,5 +112,5 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
     console.log(`\n✖ ${rule} (${list.length})\n  ${WHY[rule]}`);
     for (const g of list.slice(0, 40)) console.log(`  - ${g.where}: ${g.what}  [${[...g.pages].slice(0, 3).join(", ")}${g.pages.size > 3 ? ` +${g.pages.size - 3}` : ""}]`);
   }
-  console.log(`\n${groups.size} design system problems, ${pages.length} pages x 2 sizes`);
+  console.log(`\n${groups.size} design system problems, ${pages.length} pages x 3 sizes`);
 })();

@@ -19,6 +19,8 @@ Two buttons side by side are the same width.
 - Focus: 3px blue ring, offset 2px.
 - Container link styles (`.head-nav a`, `.mega li a`, `.foot-map a`, `.socials a`) must exclude buttons with `:not(.hero2-btn)`. When adding any new link style for a container, add that exclusion.
 - Never use `btn btn-primary` or `btn-ghost` in new markup. Use the two classes above.
+- **One primary button per screen; the end-of-page CTA block owns Start a project.** Never add a second Start a project to a block that sits beside or just above that CTA block (a sign-off, a card, a summary). Why: two identical buttons close together compete and read as filler (inferred, confirmed in learn-taste). Checked by `scripts/ds-lint.cjs` (limit-per-view). <!-- 2026-11-30: "this button not needed since we have this cta" -->
+- **Two hovers, one split.** The two key buttons (`hero2-btn-primary`, `hero2-btn-light`) brighten on hover as above; every other clickable surface (cards, rows, bar buttons, arrows, chips, message buttons) uses the left-to-right wipe in Interaction. <!-- 2026-11-30: learn-taste conflict resolved -->
 
 ## Page hero position (owner, 25 Nov 2026)
 
@@ -48,6 +50,7 @@ Every margin, padding and gap is a multiple of 4: **4, 8, 12, 16, 20, 24, 28, 32
 - Card padding 16 (24 or 32 on large cards). Image to title 16. Text to action 24. Between cards 16. Touch targets 44px tall.
 - Inside `clamp()`, the px ends are on the grid; the `vw` middle can be fluid.
 - Full audit with every old and new value: `SPACING_AUDIT.md`.
+- **STRICT, including fluid sizes.** Padding, gap, margin and icon size written in `em`, `%`, `vw` or `clamp()` are wrapped in `round(<value>, 4px)` so the computed px is always on the grid. Verify the computed px at 1440, 1024 and 390 wide, never by eye. Why: "it should strictly follow" (the headline chips came out at 5.3px and 13.2px). Checked by `scripts/ds-lint.cjs` (off-grid, now also on chips, pills, badges and tags). <!-- 2026-11-30: "it should strictly follow" -->
 
 ## Nested corners (owner, 29 Nov 2026, after Diego Haz on concentric radius)
 
@@ -79,6 +82,8 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - No visible strokes on cards. Separate with a slightly lighter or darker gray.
 - Soft shadows only. No shadow on hover.
 - Images and screens follow the theme: dark frames in dark mode, light frames in light mode.
+- **Product logos are square 1:1 tiles with transparent rounded corners, cropped inside the tile edge.** Never stretched, never cropped by a parent, never with white or dark corners. Image rules target direct images (`.work-media > img`), never every `img`, so they can't reach a logo inside a badge. Why: white corners and skewed logos look broken. <!-- 2026-11-29: "crop logos perfectly dont show white"; 2026-11-30: "make them in badge 1:1 ratio not croped or skewed" -->
+- **Phone and product screens come from the Figma masters exported at 2x**, never cut from 1600px case-study slides; corners are transparent so no white shows round a screen. Why: soft screens and white crops look cheap. <!-- 2026-11-29: "upload higher quality screens", "dont show white crops around mockup" -->
 
 ## Client avatars
 
@@ -125,7 +130,13 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 18. **Postel's law.** Be liberal in what inputs accept (spaces, case, pasted links), strict in what is shown.
 19. **Jakob's law.** Use patterns people know: logo left, primary action right, underlined links.
 20. **Frequency of use.** The more often a control is used, the quieter and faster it is (nav 150ms). Rare moments (book offer, reveals) can be richer.
+- **Ambient attention effects run only while the visitor is idle, and stay soft.** Start after 3s with no scroll, pointer move, touch or key; stop on any input; thin (1.5px), slow (about 4s a loop), at most 60% strength, 1.2s in and 0.6s out. Why: "dont understand when stroke animation starts its confusing" and "make animation soft subtle". <!-- 2026-11-29/30: "it should start when we scroll and stop", "only when people stop do nothing", "make animation soft subtle" -->
+- **Carousels autoplay only until the first interaction.** The first swipe, click, key or sideways trackpad swipe on any carousel stops autoplay on every carousel for the rest of the visit; hover only pauses. Why: once someone is driving, moving things under them feels like losing control (inferred, confirmed in learn-taste). <!-- 2026-11-30: "stop all autoplay when people slide or interact" -->
 
 ## Interaction (learn-taste, 29 Nov 2026)
 - **Never scale anything up on hover; hover is a layer wiping in from the left plus a 3px icon nudge.** Why: a zoom reads as a different product and makes rows jump. Checked by `scripts/ds-css.cjs` (hover-zoom). <!-- 2026-11-29: "dont zoom buttons on hover use our hover effects" -->
 - **Green is only for live and available dots and success ticks; chips and badges use the neutral chip.** Why: green means "live" here, so a green chip reads as a status that isn't there. Checked by `scripts/ds-css.cjs` (green). <!-- 2026-11-29: "green is not our pattern" -->
+- **Every new clickable element gets the left-to-right wipe hover the day it is built** (light layer from the left, icon nudges 3px its own way, no zoom). Not a later pass. <!-- 2026-11-30: "left to right hover effects are missing" -->
+- **Only menu items that open a dropdown carry a chevron** (down, turns up when open). Single pages carry no icon at all, in the desktop header and the phone menu alike. Why: an arrow promises a dropdown that isn't there. Checked by `scripts/ds-lint.cjs` (nav-chevron). <!-- 2026-11-29: "why work is chevron? but its single page"; 2026-11-30: "no dropdown no chevron", "no dropdown no arrow" -->
+- **Hover-video cards and swipe cards never mix on one card.** The All view keeps hover video and click to open; filtered views use swipe cards, where a click on a screen zooms it and the project opens only from the row under the card. Why: a drag would fight the hover video and make a click ambiguous (agreed in chat). <!-- 2026-11-29: "should we do it only when they click desktop because we are interfering with natural hover" -->
+- **Sam's verified seal sits after his name wherever his name shows next to his photo** (hire card, footer, Ask Sam's AI, About): the blue seal from the review cards, 20px, 4px gap. <!-- 2026-11-30: "add verified icon here on my name"; scope confirmed in learn-taste -->
