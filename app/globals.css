@@ -604,7 +604,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
   .hire-wide { grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px 24px; padding: 20px 24px; }
   .hire-wide .hire-btn { padding-inline: 28px; }
   .hire-wide .hire-copy { min-width: 250px; }
-  .hire-wide .hire-x { display: none; }
+  .hire-wide .hire-x, .hire-wide .hire-msg { display: none; }
 }
 
 /* Work: category filter chips and tags on cards */
@@ -7546,3 +7546,10 @@ dialog.sz::backdrop { background: transparent; }
 .ec-name { margin: 24px 0 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
 .ec-line { margin: 8px 0 0; color: var(--muted); }
 .ec-btns { margin-top: 24px; justify-content: center; }
+
+/* Hire card message row (owner, 30 Nov 2026): X and Gmail as two equal 44px buttons under the email, same quiet fill. */
+.hire-msg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hire-msg a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); font-size: .875rem; font-weight: 600; text-decoration: none; transition: background-color .2s var(--ease-out); }
+.hire-msg a svg { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .hire-msg a:hover { background: color-mix(in srgb, var(--text) 12%, transparent); } }
+.hire-msg a:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
