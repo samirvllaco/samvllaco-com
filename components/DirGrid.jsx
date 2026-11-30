@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { useSearchLog } from "../lib/searchLog";
 import Link from "next/link";
 import { DIR, DIR_CATS } from "../lib/directory";
 import { RESOURCE_MENU } from "../lib/resources";
@@ -13,6 +14,7 @@ const MINE = RESOURCE_MENU.map((r) => ({ name: r.title, text: r.text, href: r.hr
 // site in a new tab. `cat` locks the grid to one category (the /resources/<id>/ pages) and hides the chips.
 export default function DirGrid({ cat = null, heading = true }) {
   const [q, setQ] = useState("");
+  useSearchLog(q, "resources");
   const [pick, setPick] = useState(cat || "all");
   const base = cat ? DIR.filter((d) => d.cat === cat) : DIR;
   const list = useMemo(() => {

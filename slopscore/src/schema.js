@@ -21,4 +21,8 @@ export const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS audits (id TEXT PRIMARY KEY, name TEXT, email TEXT NOT NULL, url TEXT NOT NULL, focus TEXT, details TEXT, mailed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, name TEXT, email TEXT NOT NULL, company TEXT, needs TEXT, budget TEXT, timeline TEXT, message TEXT NOT NULL, mailed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS subscribers (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, source TEXT, mailed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS ask_usage (id TEXT PRIMARY KEY, ask_id TEXT, model TEXT, input INTEGER, output INTEGER, cache_write INTEGER, cache_read INTEGER, usd REAL NOT NULL DEFAULT 0, created_at TEXT NOT NULL);",
+  "CREATE INDEX IF NOT EXISTS ask_usage_created ON ask_usage (created_at);",
+  "CREATE TABLE IF NOT EXISTS searches (id TEXT PRIMARY KEY, place TEXT NOT NULL, q TEXT NOT NULL, page TEXT, created_at TEXT NOT NULL);",
+  "CREATE INDEX IF NOT EXISTS searches_created ON searches (created_at);",
 ].join("\n");

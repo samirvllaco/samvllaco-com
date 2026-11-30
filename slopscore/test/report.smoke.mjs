@@ -1,0 +1,17 @@
+import { DatabaseSync } from "node:sqlite";
+import { SCHEMA } from "../src/schema.js";
+import { dayReport, reportLines, handleAsk } from "../src/api.js";
+const db = new DatabaseSync(":memory:");
+db.exec(SCHEMA);
+const wrap = (sql) => ({ args: [], bind(...a) { this.args = a; return this; }, all() { return { results: db.prepare(sql).all(...this.args) }; }, run() { db.prepare(sql).run(...this.args); return {}; }, first() { return db.prepare(sql).get(...this.args); } });
+const D1 = { prepare: wrap, batch: async (l) => l.map((s) => s.all()), exec: async (s) => db.exec(s) };
+const d = "2026-11-29";
+db.prepare("INSERT INTO asks VALUES ('a1','s1','/','How much?','From $5,000','2026-11-29T10:00:00Z')").run();
+db.prepare("INSERT INTO ask_usage VALUES ('u1','a1','claude-haiku-5-5',100,200,0,5000,0.00015,'2026-11-29T10:00:00Z')").run();
+db.prepare("INSERT INTO spend VALUES ('total', 3.2), ('day:2026-11-29', 0.4)").run();
+const kv = new Map(); const CACHE = { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v) };
+const env = { DB: D1, CACHE };
+const r = await handleAsk({ request: new Request("https://x/api/ask/search", { method: "POST", body: JSON.stringify({ q: "Dashboard", place: "insights", page: "/writing/" }) }), env });
+console.log("search", r.status, await r.text());
+db.prepare("UPDATE searches SET created_at='2026-11-29T11:00:00Z'").run();
+const rep = await dayReport(env, d); console.log(JSON.stringify(rep).slice(0, 400)); console.log(reportLines(rep).join("\n"));

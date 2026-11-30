@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
 import { ARTICLES, articleLink } from "../lib/site";
 
@@ -42,6 +43,7 @@ function Card({ a, big = false, eager = false }) {
 
 export default function InsightsGrid() {
   const [q, setQ] = useState("");
+  useSearchLog(q, "insights");
   const [cat, setCat] = useState("start");
   const [more, setMore] = useState(false);
   const col = COLS.find((c) => c[0] === cat);
