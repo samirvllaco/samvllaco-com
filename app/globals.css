@@ -8088,3 +8088,22 @@ dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
 :root:root .rs .dir-tools { justify-items: start; align-items: flex-start; }
 :root:root .rs .dir-chips { justify-content: flex-start; }
 :root:root .rs .dir-search { margin-inline: 0; }
+/* /polish on mobile tags (owner, 30 Nov 2026: "tags on mobile are not using our rules"). What I do verb chips get fixed
+   heights on the 4px grid, an icon about the cap height, icon-side padding equal to the space above and below the
+   icon (so it sits centred in its end), 8px from icon to word and a wider text side; rows of chips sit 8px apart.
+   Phone 36 tall, 20 icon, 8 | 8 | 12; tablet 48, 24 icon, 12 | 8 | 16; desktop 52, 28 icon, 12 | 8 | 16.
+   Hero work tags: text-only 24px tags, 8px each side (was 10). */
+:root:root:root .wd-h .wd-chip { display: inline-flex; align-items: center; box-sizing: border-box; height: 36px; padding: 0 12px 0 8px; gap: 8px; margin: 0; line-height: 1; vertical-align: baseline; text-box: trim-both cap alphabetic; }
+:root:root:root .wd-h .wd-chip svg { flex: none; width: 20px; height: 20px; margin: 0; vertical-align: 0; }
+:root:root:root .wd-h { line-height: 44px; }
+@media (min-width: 641px) {
+  :root:root:root .wd-h .wd-chip { height: 48px; padding: 0 16px 0 12px; }
+  :root:root:root .wd-h .wd-chip svg { width: 24px; height: 24px; }
+  :root:root:root .wd-h { line-height: 56px; }
+}
+@media (min-width: 1101px) {
+  :root:root:root .wd-h .wd-chip { height: 52px; }
+  :root:root:root .wd-h .wd-chip svg { width: 28px; height: 28px; }
+  :root:root:root .wd-h { line-height: 64px; }
+}
+:root:root .hs-tags span { padding: 0 8px; }
