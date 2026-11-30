@@ -1,4 +1,5 @@
 import EndSubscribe from "./EndSubscribe";
+import Verified from "./Verified";
 
 // End of a single article or case study (owner, 28 Nov 2026: "we should know when the article ends", "mark end of
 // single work and single article"): a hairline with "End of article" (or "End of case study") in its middle, then a short
@@ -16,7 +17,7 @@ function CaseEnd({ live }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/sam-face-144.webp?v=1" width="96" height="96" alt="" loading="lazy" decoding="async" />
       </div>
-      <p className="ec-name">Sam Vllaco</p>
+      <p className="ec-name">Sam Vllaco<Verified /></p>
       <p className="ec-line">Like this work? Tell me what you are building.</p>
       {live ? (
       <div className="btn-row ec-btns">
@@ -40,7 +41,7 @@ function ArticleEnd({ date, minutes }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/sam-face-144.webp?v=1" width="96" height="96" alt="" loading="lazy" decoding="async" />
       </div>
-      <p className="ec-name">Sam Vllaco</p>
+      <p className="ec-name">Sam Vllaco<Verified /></p>
       <p className="ec-line">Thanks for reading.{facts ? ` ${facts}.` : ""}</p>
       <div className="ec-sub"><EndSubscribe /></div>
     </div>

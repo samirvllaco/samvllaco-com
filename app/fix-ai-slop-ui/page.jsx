@@ -208,70 +208,43 @@ export default function Ebook() {
       <BeforeAfter />
 
       {/* Book in numbers (owner, 30 Nov 2026, after uxpeak's playbook stats row): real counts from the book, counting up once. */}
-      <section className="eb-sec eb-stats-sec" aria-label="The book in numbers">
+      <section className="eb-sec eb-stats-sec" aria-labelledby="eb-stats-h">
+        <p className="eb-eyebrow">The book in numbers</p>
+        <h2 id="eb-stats-h">One book that changes <span className="t2">how your app looks</span></h2>
         <ul className="eb-stats">
-          <li><b><CountUp to={27} ms={1000} /></b><span>Copy-paste prompts</span></li>
-          <li><b><CountUp to={59} ms={1200} /></b><span>Pages</span></li>
-          <li><b><CountUp to={100} ms={1400} /></b><span>UX laws in plain words</span></li>
-          <li><b><CountUp to={4} ms={700} /></b><span>Phases, in the order you use them</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9h10v10H9zM5 15V5h10"/></svg></i><b><CountUp to={27} ms={1000} /></b><span>Copy-paste prompts</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5zM12 6v13.5"/></svg></i><b><CountUp to={59} ms={1200} /></b><span>Pages</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg></i><b><CountUp to={100} ms={1400} /></b><span>UX laws in plain words</span></li>
+          <li><i className="eb-st-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></i><b><CountUp to={4} ms={700} /></b><span>Phases, in the order you use them</span></li>
         </ul>
       </section>
       <EbookMotion />
 
-      <section className="eb-sec eb-feel pain" aria-labelledby="eb-feel-h">
-        <h2 id="eb-feel-h">Sound <span className="t2">familiar?</span></h2>
-        <ul className="eb-pains pain-seg">
-          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-1)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></g></svg></i><b>You hesitate before sharing the link.</b><em>You shipped it. You're proud of it. Something still feels off.</em></li>
-          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-2)"><path d="M4 20 15 9M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7zM19 14l.7 1.3L21 16l-1.3.7L19 18l-.7-1.3L17 16l1.3-.7z" /></g></svg></i><b>"Make it look better" added another gradient.</b><em>The AI tries. It just doesn't know what better means.</em></li>
-          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-3)"><path d="M8 8h11v11H8zM5 16V5h11" /></g></svg></i><b>It looks like every other AI-built site.</b><em>And you can't quite say why.</em></li>
-        </ul>
-        <MarkerText className="eb-story">
-          <p>It's 1 a.m. The app works. Then you open it next to Linear or Stripe, and <Mark color="#ff9d2e">yours suddenly looks like a template.</Mark></p>
-          <p><em className="scr">I've been there.</em> I've designed products for 10 years, and I build my own with Claude and Cursor. They hand me the same purple, glowing first drafts they hand you. The difference is <Mark type="underline" color="#ff9d2e">I know what to ask for next.</Mark></p>
-          <p>So I wrote down the rules I use with clients, turned each one into a copy-paste prompt, and explained why it works. <em className="scr">That's this book.</em></p>
-          <p className="eb-story-sign scr">Sam</p>
-        </MarkerText>
-        <p className="pain-cta"><Buy label={<>Get the prompts <span className="eb-pill">{PRICE}</span></>} /><span>27 prompts, one evening. Yours to keep.</span></p>
-      </section>
-
-      <section className="eb-sec eb-vid eb-band" aria-labelledby="eb-vid-h">
-        <div className="eb-vid-in">
-          <div>
-            <p className="eb-grp-k">Bonus with every copy</p>
-            <h2 id="eb-vid-h">Watch me fix it, <span className="t2">live</span></h2>
-            <p className="eb-why-lede">When you buy the book, you also get a private video. For 15 to 30 minutes I take a page built with AI and turn it into a real product, live on screen. <em className="scr">No cuts, no tricks.</em></p>
-            <ul className="eb-ticks eb-ico">
-              <li data-i="play">See which prompt I run first, and why</li>
-              <li data-i="spark">Hear how I decide what stays and what goes</li>
-              <li data-i="list">Pause and copy my steps on your own project</li>
-              <li data-i="gauge">Test yourself: score the page with me before and after</li>
-            </ul>
-            <p className="eb-vid-note">It is the closest thing to sitting next to me while I work. You learn how I think, not just what I type.</p>
-          </div>
-          <div className="eb-vid-card" aria-hidden="true">
-            <span className="eb-vid-play" />
-            <span className="eb-vid-tag">Private video · 15 to 30 min</span>
-            <span className="eb-vid-cap">From AI first draft to a real product</span>
-          </div>
+      <section className="eb-sec">
+        <p className="eb-eyebrow">Free preview</p>
+        <h2>Look <span className="t2">inside</span></h2>
+        <FlipBook pages={[1, 2, 3, 4].map((i) => `/ebook/page-${i}.webp?v=2`)}>
+          <p className="fb-k">55 more pages inside</p>
+          <h3>All 27 prompts, <span className="t2">ready to paste</span></h3>
+          <ul>
+            <li>27 prompts in 4 phases, with the UX laws behind each</li>
+            <li>100 UX laws in plain words</li>
+            <li>DESIGN.md, the rules file your AI follows</li>
+            <li>Bonus motion and UX prompts</li>
+          </ul>
+          <Buy label={<>Get it for <span className="eb-pill">{PRICE}</span></>} />
+          <p className="fb-note"><em className="scr">You finished the preview.</em> The rest is one click away.</p>
+        </FlipBook>
+        <div className="eb-more">
+          <p><b>4 of 59 pages shown</b><span>55 more pages inside: all 27 prompts, 100 UX laws, DESIGN.md and the bonus motion and UX prompts.</span></p>
+          <Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} />
         </div>
-        <div className="btn-row"><Buy label={<>Get the book and the video <span className="eb-pill">{PRICE}</span></>} /></div>
       </section>
 
       <FreePrompts />
 
-      <section className="eb-sec eb-road eb-band" aria-labelledby="eb-road-h">
-        <h2 id="eb-road-h">Your first <span className="t2">30 minutes</span></h2>
-        <p className="eb-why-lede">This is the quick start. Open your app, open the book, and follow it. <em className="scr">Most of the change shows up here.</em> The full 27 steps take about an hour per page when you want to go further.</p>
-        <ol className="eb-road-l">
-          <li><b>0 to 5 min</b><span><strong>Audit your colors</strong>Run prompt 1. The AI lists every color and what to cut, without changing anything yet.</span></li>
-          <li><b>5 to 10 min</b><span><strong>Set your rules</strong>Fill in DESIGN.md with prompt 15, so your AI uses one gray base and one accent from now on.</span></li>
-          <li><b>10 to 20 min</b><span><strong>Fix type and spacing</strong>Prompts 16 and 17: four text sizes and one spacing scale. This is the biggest jump.</span></li>
-          <li><b>20 to 25 min</b><span><strong>Rewrite the hero</strong>Prompt 18: one clear headline, one sentence, one button.</span></li>
-          <li><b>25 to 30 min</b><span><strong>Rate it</strong>Prompt 27 and the scorecard. Fix the lowest score, then run it again.</span></li>
-        </ol>
-      </section>
-
       <section className="eb-sec" id="inside">
+        <p className="eb-eyebrow">What's inside</p>
         <h2>What's <span className="t2">inside</span></h2>
         <p className="eb-ph-lede">Four parts, in the order you use them. Start at step 1 and finish with a page that scores <em className="scr">10 out of 10.</em></p>
         <div className="eb-phases">
@@ -287,49 +260,8 @@ export default function Ebook() {
         </div>
       </section>
 
-      <section className="eb-sec eb-why eb-band">
-        <div className="eb-cov-h"><h2>Why this book is <span className="t2">different</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
-        <p className="eb-why-lede">I started with prompt packs too. Paste, get a nicer page, move on. Then the next page looked just as AI-made, and I had no idea why. The fix was not a better prompt. It was <em className="scr">knowing the rules behind it.</em></p>
-        <p className="eb-why-lede">So this book does not just hand you prompts. It teaches you why each fix works, so you can repeat it on anything you build.</p>
-        <div className="eb-why-grid">
-          <article className="eb-why-them">
-            <h3>Prompt packs</h3>
-            <ul>
-              <li data-i="dice">Paste it and hope it works</li>
-              <li data-i="page">Fixes the page you pasted it on</li>
-              <li data-i="eyeoff">You cannot tell when the AI gets it wrong</li>
-              <li data-i="broken">Stuck the moment it breaks</li>
-            </ul>
-          </article>
-          <article className="eb-why-us">
-            <h3>This book</h3>
-            <ul>
-              <li data-i="bulb">Every step explains what changes and why</li>
-              <li data-i="repeat">Principles you reuse on every project</li>
-              <li data-i="shield">You check the result before you accept it</li>
-              <li data-i="sliders">You tune the rules to your own taste</li>
-            </ul>
-          </article>
-        </div>
-        <div className="eb-why-any">
-          <p>Learn it once, use it anywhere</p>
-          <ul>{[["phone", "Mobile apps"], ["web", "Web apps"], ["chart", "SaaS dashboards"], ["globe", "Marketing sites"], ["rocket", "Landing pages"], ["mac", "Mac apps"], ["desk", "Desktop apps"], ["book", "Books"], ["pen", "Articles"]].map(([i, t]) => <li key={t} data-i={i}>{t}</li>)}</ul>
-        </div>
-        <p className="eb-why-end">When you know what is happening, you trust the result, you feel when something is off, and you can make it your own. Learn the principles and how to use AI properly, and there is not much you cannot build.</p>
-      </section>
-
-      <section className="eb-sec eb-sys" aria-labelledby="eb-sys-h">
-        <div className="eb-cov-h"><h2 id="eb-sys-h">A system, <span className="t2">not a pile of prompts</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
-        <p className="eb-why-lede">Prompts fix a page once. This is a loop you can <em className="scr">run on every page you build.</em></p>
-        <ol className="eb-sys-l">
-          <li><span>1</span><b>Rules</b><p>DESIGN.md gives your AI your spacing, colors, type, icons and copy rules, so it stops guessing.</p><code>DESIGN.md</code></li>
-          <li><span>2</span><b>Fix</b><p>27 copy-paste prompts, plus the motion and UX principles prompts. Each says why it works and what to check.</p><code>PROMPTS.md</code></li>
-          <li><span>3</span><b>Rate</b><p>The scorecard rates your page out of 10 and shows exactly what still looks generated.</p><code>SCORECARD.md</code></li>
-          <li><span>4</span><b>Re-run</b><p>Fix the lowest scores, rate again, repeat until it earns a 10. Then run it on the next page.</p><code>Loop</code></li>
-        </ol>
-      </section>
-
       <section className="eb-sec eb-band">
+        <p className="eb-eyebrow">The 27 steps</p>
         <div className="eb-cov-h"><h2>All 27 <span className="t2">steps</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
         <div className="eb-steps">
           {STEPS.map(([title, sub, items], gi) => {
@@ -394,28 +326,106 @@ export default function Ebook() {
         </div>
       </section>
 
-      <section className="eb-sec">
-        <h2>Look <span className="t2">inside</span></h2>
-        <FlipBook pages={[1, 2, 3, 4].map((i) => `/ebook/page-${i}.webp?v=2`)}>
-          <p className="fb-k">55 more pages inside</p>
-          <h3>All 27 prompts, <span className="t2">ready to paste</span></h3>
-          <ul>
-            <li>27 prompts in 4 phases, with the UX laws behind each</li>
-            <li>100 UX laws in plain words</li>
-            <li>DESIGN.md, the rules file your AI follows</li>
-            <li>Bonus motion and UX prompts</li>
-          </ul>
-          <Buy label={<>Get it for <span className="eb-pill">{PRICE}</span></>} />
-          <p className="fb-note"><em className="scr">You finished the preview.</em> The rest is one click away.</p>
-        </FlipBook>
-        <div className="eb-more">
-          <p><b>4 of 59 pages shown</b><span>55 more pages inside: all 27 prompts, 100 UX laws, DESIGN.md and the bonus motion and UX prompts.</span></p>
-          <Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} />
+      <section className="eb-sec eb-vid eb-band" aria-labelledby="eb-vid-h">
+        <div className="eb-vid-in">
+          <div>
+            <p className="eb-grp-k">Bonus with every copy</p>
+            <h2 id="eb-vid-h">Watch me fix it, <span className="t2">live</span></h2>
+            <p className="eb-why-lede">When you buy the book, you also get a private video. For 15 to 30 minutes I take a page built with AI and turn it into a real product, live on screen. <em className="scr">No cuts, no tricks.</em></p>
+            <ul className="eb-ticks eb-ico">
+              <li data-i="play">See which prompt I run first, and why</li>
+              <li data-i="spark">Hear how I decide what stays and what goes</li>
+              <li data-i="list">Pause and copy my steps on your own project</li>
+              <li data-i="gauge">Test yourself: score the page with me before and after</li>
+            </ul>
+            <p className="eb-vid-note">It is the closest thing to sitting next to me while I work. You learn how I think, not just what I type.</p>
+          </div>
+          <div className="eb-vid-card" aria-hidden="true">
+            <span className="eb-vid-play" />
+            <span className="eb-vid-tag">Private video · 15 to 30 min</span>
+            <span className="eb-vid-cap">From AI first draft to a real product</span>
+          </div>
         </div>
+        <div className="btn-row"><Buy label={<>Get the book and the video <span className="eb-pill">{PRICE}</span></>} /></div>
+      </section>
+
+      <section className="eb-sec eb-road eb-band" aria-labelledby="eb-road-h">
+        <p className="eb-eyebrow">Quick start</p>
+        <h2 id="eb-road-h">Your first <span className="t2">30 minutes</span></h2>
+        <p className="eb-why-lede">This is the quick start. Open your app, open the book, and follow it. <em className="scr">Most of the change shows up here.</em> The full 27 steps take about an hour per page when you want to go further.</p>
+        <ol className="eb-road-l">
+          <li><b>0 to 5 min</b><span><strong>Audit your colors</strong>Run prompt 1. The AI lists every color and what to cut, without changing anything yet.</span></li>
+          <li><b>5 to 10 min</b><span><strong>Set your rules</strong>Fill in DESIGN.md with prompt 15, so your AI uses one gray base and one accent from now on.</span></li>
+          <li><b>10 to 20 min</b><span><strong>Fix type and spacing</strong>Prompts 16 and 17: four text sizes and one spacing scale. This is the biggest jump.</span></li>
+          <li><b>20 to 25 min</b><span><strong>Rewrite the hero</strong>Prompt 18: one clear headline, one sentence, one button.</span></li>
+          <li><b>25 to 30 min</b><span><strong>Rate it</strong>Prompt 27 and the scorecard. Fix the lowest score, then run it again.</span></li>
+        </ol>
+      </section>
+
+      <section className="eb-sec eb-why eb-band">
+        <p className="eb-eyebrow">Why it works</p>
+        <div className="eb-cov-h"><h2>Why this book is <span className="t2">different</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
+        <p className="eb-why-lede">I started with prompt packs too. Paste, get a nicer page, move on. Then the next page looked just as AI-made, and I had no idea why. The fix was not a better prompt. It was <em className="scr">knowing the rules behind it.</em></p>
+        <p className="eb-why-lede">So this book does not just hand you prompts. It teaches you why each fix works, so you can repeat it on anything you build.</p>
+        <div className="eb-why-grid">
+          <article className="eb-why-them">
+            <h3>Prompt packs</h3>
+            <ul>
+              <li data-i="dice">Paste it and hope it works</li>
+              <li data-i="page">Fixes the page you pasted it on</li>
+              <li data-i="eyeoff">You cannot tell when the AI gets it wrong</li>
+              <li data-i="broken">Stuck the moment it breaks</li>
+            </ul>
+          </article>
+          <article className="eb-why-us">
+            <h3>This book</h3>
+            <ul>
+              <li data-i="bulb">Every step explains what changes and why</li>
+              <li data-i="repeat">Principles you reuse on every project</li>
+              <li data-i="shield">You check the result before you accept it</li>
+              <li data-i="sliders">You tune the rules to your own taste</li>
+            </ul>
+          </article>
+        </div>
+        <div className="eb-why-any">
+          <p>Learn it once, use it anywhere</p>
+          <ul>{[["phone", "Mobile apps"], ["web", "Web apps"], ["chart", "SaaS dashboards"], ["globe", "Marketing sites"], ["rocket", "Landing pages"], ["mac", "Mac apps"], ["desk", "Desktop apps"], ["book", "Books"], ["pen", "Articles"]].map(([i, t]) => <li key={t} data-i={i}>{t}</li>)}</ul>
+        </div>
+        <p className="eb-why-end">When you know what is happening, you trust the result, you feel when something is off, and you can make it your own. Learn the principles and how to use AI properly, and there is not much you cannot build.</p>
+      </section>
+
+      <section className="eb-sec eb-sys" aria-labelledby="eb-sys-h">
+        <p className="eb-eyebrow">The system</p>
+        <div className="eb-cov-h"><h2 id="eb-sys-h">A system, <span className="t2">not a pile of prompts</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
+        <p className="eb-why-lede">Prompts fix a page once. This is a loop you can <em className="scr">run on every page you build.</em></p>
+        <ol className="eb-sys-l">
+          <li><span>1</span><b>Rules</b><p>DESIGN.md gives your AI your spacing, colors, type, icons and copy rules, so it stops guessing.</p><code>DESIGN.md</code></li>
+          <li><span>2</span><b>Fix</b><p>27 copy-paste prompts, plus the motion and UX principles prompts. Each says why it works and what to check.</p><code>PROMPTS.md</code></li>
+          <li><span>3</span><b>Rate</b><p>The scorecard rates your page out of 10 and shows exactly what still looks generated.</p><code>SCORECARD.md</code></li>
+          <li><span>4</span><b>Re-run</b><p>Fix the lowest scores, rate again, repeat until it earns a 10. Then run it on the next page.</p><code>Loop</code></li>
+        </ol>
+      </section>
+
+      <section className="eb-sec eb-feel pain" aria-labelledby="eb-feel-h">
+        <p className="eb-eyebrow">The problem</p>
+        <h2 id="eb-feel-h">Sound <span className="t2">familiar?</span></h2>
+        <ul className="eb-pains pain-seg">
+          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-1)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></g></svg></i><b>You hesitate before sharing the link.</b><em>You shipped it. You're proud of it. Something still feels off.</em></li>
+          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-2)"><path d="M4 20 15 9M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7zM19 14l.7 1.3L21 16l-1.3.7L19 18l-.7-1.3L17 16l1.3-.7z" /></g></svg></i><b>"Make it look better" added another gradient.</b><em>The AI tries. It just doesn't know what better means.</em></li>
+          <li><i className="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ef-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity=".2" /></linearGradient></defs><g stroke="url(#ef-3)"><path d="M8 8h11v11H8zM5 16V5h11" /></g></svg></i><b>It looks like every other AI-built site.</b><em>And you can't quite say why.</em></li>
+        </ul>
+        <MarkerText className="eb-story">
+          <p>It's 1 a.m. The app works. Then you open it next to Linear or Stripe, and <Mark color="var(--gray-500)">yours suddenly looks like a template.</Mark></p>
+          <p><em className="scr">I've been there.</em> I've designed products for 10 years, and I build my own with Claude and Cursor. They hand me the same purple, glowing first drafts they hand you. The difference is <Mark type="underline" color="var(--blue-300)">I know what to ask for next.</Mark></p>
+          <p>So I wrote down the rules I use with clients, turned each one into a copy-paste prompt, and explained why it works. <em className="scr">That's this book.</em></p>
+          <p className="eb-story-sign scr">Sam</p>
+        </MarkerText>
+        <p className="pain-cta"><Buy label={<>Get the prompts <span className="eb-pill">{PRICE}</span></>} /><span>27 prompts, one evening. Yours to keep.</span></p>
       </section>
 
       <section className="eb-sec eb-for2 dark-island" aria-labelledby="eb-for-h">
         <div className="ef-head">
+          <p className="eb-eyebrow">Who it's for</p>
           <h2 id="eb-for-h">Is this <span className="t2">for you?</span></h2>
           <p className="ef-hook">Three kinds of people buy this book. They worry about different things. <em className="scr">They all have the same problem.</em></p>
           <p className="eb-people"><PeopleStack /><span>For founders, developers and designers who build with AI.</span></p>
@@ -447,7 +457,7 @@ export default function Ebook() {
           <div className="ef-one-copy">
             <p className="pn-k">One fix for all three</p>
             <h3>Different fears. <span className="t2">Same cause.</span></h3>
-            <MarkerText as="p">Your AI was <Mark color="#ff9d2e">never given design rules</Mark>, so it guesses. Every time. This book gives it the rules in <Mark type="circle" color="#ff9d2e">one evening</Mark>, and the scorecard keeps them there on every page you build next.</MarkerText>
+            <MarkerText as="p">Your AI was <Mark color="var(--gray-500)">never given design rules</Mark>, so it guesses. Every time. This book gives it the rules in <Mark type="circle" color="var(--blue-300)">one evening</Mark>, and the scorecard keeps them there on every page you build next.</MarkerText>
             <ul className="ef-ticks">
               <li><i className="ef-dot ef-f" aria-hidden="true" /><span><b>Founders</b> stop apologising for the design.</span></li>
               <li><i className="ef-dot ef-d" aria-hidden="true" /><span><b>Developers</b> get numbers, not opinions.</span></li>
@@ -462,6 +472,7 @@ export default function Ebook() {
       </section>
 
       <section className="eb-sec eb-rv" aria-labelledby="eb-rv-h">
+        <p className="eb-eyebrow">Real results</p>
         <h2 id="eb-rv-h">From a founder <span className="t2">who used it</span></h2>
         <figure className="eb-rv-card dark-island">
           <div className="eb-rv-ba">
@@ -488,6 +499,7 @@ export default function Ebook() {
 
       <section className="eb-sec eb-offer eb-offer2" data-bg="#0e0e10" aria-labelledby="eb-get-h">
         <div className="eo-main">
+          <p className="eb-eyebrow">In the box</p>
           <h2 id="eb-get-h">What <span className="t2">you get</span></h2>
           <p className="eo-k">In the book</p>
           <ul className="eb-ticks eb-ico eo-list">{GET.map(([i, t, d]) => <li key={t} data-i={i}><b>{t}</b><span>{d}</span></li>)}</ul>
@@ -505,6 +517,7 @@ export default function Ebook() {
       </section>
 
       <section className="eb-sec eb-pk eb-band" id="options" aria-labelledby="eb-pk-h">
+        <p className="eb-eyebrow">Pricing</p>
         <h2 id="eb-pk-h">Pick what <span className="t2">fits you</span></h2>
         <p className="eb-why-lede">Some founders want to fix it on their own. Others want a senior designer to look at their product and say honestly what works and what doesn't. Either way, you can start fixing today.</p>
         <div className="eb-pk-grid">
@@ -569,6 +582,15 @@ export default function Ebook() {
         </div>
       </section>
 
+      {/* Risk-free card (owner, 30 Nov 2026, after uxpeak's playbook): the money-back promise the page already makes, on its own. */}
+      <section className="eb-sec eb-risk" aria-labelledby="eb-risk-h">
+        <div className="eb-risk-card">
+          <span className="eb-risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span>
+          <h2 id="eb-risk-h">Risk-free purchase</h2>
+          <p>Not happy with the book after an honest try? Email me at <b>{EMAIL}</b> and I refund you in full. No questions.</p>
+        </div>
+      </section>
+
       <section className="hp eb-hp" aria-labelledby="eb-author-h" data-bg="#0e0e10">
         <div className="hp-left">
           <p className="hp-label hp-kick">About the author</p>
@@ -614,15 +636,16 @@ export default function Ebook() {
       <section className="eb-sec eb-end">
         <p className="eb-end-k">Built with AI. Finished with taste.</p>
         <h2>You built it. <span className="t2">Now make it look like you meant it.</span></h2>
-        <MarkerText as="p" className="eb-end-sub">Picture tomorrow morning. You open your link next to the products you admire, and <em className="scr">it holds up.</em> No more <Mark type="strike" color="#ff9d2e">&ldquo;it&rsquo;s just an MVP&rdquo;</Mark> in the post.</MarkerText>
+        <MarkerText as="p" className="eb-end-sub">Picture tomorrow morning. You open your link next to the products you admire, and <em className="scr">it holds up.</em> No more <Mark type="strike" color="var(--blue-300)">&ldquo;it&rsquo;s just an MVP&rdquo;</Mark> in the post.</MarkerText>
         <ol className="eb-end-path">
           <li><b>Tonight</b><span>Open the book and run prompt 1 on your app.</span></li>
           <li><b>One hour later</b><span>Colors, type, spacing and the hero are fixed.</span></li>
           <li><b>Tomorrow</b><span>You share the link without a disclaimer.</span></li>
         </ol>
         <div className="btn-row"><Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} /></div>
-        <MarkerText as="p" className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? <Mark type="box" color="#30d158">Full refund</Mark>, no questions.</span></MarkerText>
+        <MarkerText as="p" className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? <Mark type="box" color="var(--blue-300)">Full refund</Mark>, no questions.</span></MarkerText>
       </section>
+
     </div>
   );
 }

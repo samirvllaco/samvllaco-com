@@ -1,5 +1,6 @@
 import OnlineFace from "./OnlineFace";
 import { SITE } from "../lib/site";
+import Verified from "./Verified";
 
 // FAQ section: sticky intro card on the left, questions on the right.
 // The card shows who answers: photo, name, role and LinkedIn, then the call button (owner, 27 Nov 2026: no extra text).
@@ -33,7 +34,7 @@ export default function Faq({ items, children, a = "Questions", b = "founders as
           <div className="faq-who">
             <OnlineFace size={56} />
             <div>
-              <p className="faq-who-n">Sam Vllaco</p>
+              <p className="faq-who-n">Sam Vllaco<Verified size={16} /></p>
               <p className="faq-who-r">UI/UX and product designer</p>
               <a className="faq-in" href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="currentColor" /><path d="M7.1 9.6h2.4V17H7.1zM8.3 6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM11 9.6h2.3v1h.03c.32-.6 1.1-1.24 2.27-1.24 2.43 0 2.88 1.6 2.88 3.68V17h-2.4v-3.5c0-.84-.02-1.92-1.17-1.92-1.17 0-1.35.91-1.35 1.86V17H11z" /></svg>

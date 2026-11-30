@@ -23,12 +23,15 @@ export default function DragScroll() {
       if (moved) row.scrollLeft = s0 - dx;
     };
     const up = () => { if (row) row.classList.remove("is-drag"); row = null; };
+    // Links and images in a draggable row would start the browser's own drag; the row drags instead.
+    const nodrag = (e) => { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); };
     const click = (e) => { if (moved && e.target.closest && e.target.closest(SEL)) { e.preventDefault(); e.stopPropagation(); moved = false; } };
     document.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     document.addEventListener("click", click, true);
-    return () => { document.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); document.removeEventListener("click", click, true); };
+    document.addEventListener("dragstart", nodrag);
+    return () => { document.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); document.removeEventListener("click", click, true); document.removeEventListener("dragstart", nodrag); };
   }, []);
   return null;
 }

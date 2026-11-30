@@ -4,6 +4,7 @@ import CallIcon from "./CallIcon";
 import { EMAIL, SITE } from "../lib/site";
 import { useCopyChip } from "./CopyChip";
 import { copyText } from "../lib/copy";
+import Verified from "./Verified";
 
 // Card with Sam's photo and ways to get in touch. `wide` lays it out in one row.
 export default function HireCard({ wide = false }) {
@@ -16,7 +17,7 @@ export default function HireCard({ wide = false }) {
         <div className="hire-top">
           <OnlineFace size={56} alt="Sam Vllaco" lazy={false} />
           <div>
-            <p className="hire-name">Sam Vllaco<svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Verified"><path fill="#3b9bff" d="M12 1.800l2.500 1.800 3.100-.100 1 2.900 2.500 1.800-1 2.900 1 2.900-2.500 1.800-1 2.900-3.100-.100L12 21.400l-2.500-1.800-3.100.100-1-2.900L2.900 15l1-2.900-1-2.900 2.500-1.800 1-2.900 3.100.100L12 1.800Z" /><path fill="none" stroke="#fff" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" d="m8.300 12.200 2.500 2.500 4.900-5.200" /></svg></p>
+            <p className="hire-name">Sam Vllaco<Verified /></p>
             <p className="hire-status">Open to new projects</p>
           </div>
         </div>

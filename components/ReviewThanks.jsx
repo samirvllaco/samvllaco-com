@@ -25,7 +25,7 @@ export function Confetti() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const W = innerWidth, H = innerHeight;
     c.width = W * dpr; c.height = H * dpr; ctx.scale(dpr, dpr);
-    const cols = ["#ffb35c", "#2563eb", "#7cc4ff", "#ffffff", "#f39a2c", "#a5b4fc"];
+    const cols = ["#8fd3ff", "#2563eb", "#7cc4ff", "#ffffff", "#2f6bff", "#a5b4fc"];
     const parts = Array.from({ length: 140 }, (_, i) => {
       const left = i % 2 === 0;
       return { x: left ? -10 : W + 10, y: H * (0.55 + Math.random() * 0.3), vx: (left ? 1 : -1) * (6 + Math.random() * 8), vy: -(10 + Math.random() * 9), w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length] };

@@ -23,10 +23,10 @@ import { onLive } from "../lib/motion";
 
 
 const DEFAULT_COLOR = {
-  highlight: "#facc15",
-  underline: "#f97316",
-  circle: "#2563eb",
-  box: "#16a34a",
+  highlight: "var(--gray-500)",
+  underline: "var(--blue-300)",
+  circle: "var(--blue-300)",
+  box: "var(--blue-300)",
   strike: "#dc2626",
 };
 

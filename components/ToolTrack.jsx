@@ -38,5 +38,5 @@ export default function ToolTrack({ children }) {
     io.observe(el);
     return () => { run(false); io.disconnect(); el.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", free); window.removeEventListener("pointercancel", free); el.removeEventListener("touchstart", hold); el.removeEventListener("touchend", free); el.removeEventListener("wheel", wheel); };
   }, []);
-  return <div className="tb-view tb-swipe" ref={ref}>{children}</div>;
+  return <div className="tb-view tb-swipe" data-drag-own="" ref={ref}>{children}</div>;
 }

@@ -9,6 +9,7 @@ import CallIcon from "./CallIcon";
 import RouteHide, { RouteOnly } from "./RouteHide";
 import ScreenWall from "./ScreenWall";
 import { INDUSTRIES } from "../lib/industries";
+import Verified from "./Verified";
 
 // 16 point scalloped seal, drawn once and filled with a shared gold gradient
 function sealPath() {
@@ -171,7 +172,7 @@ export default function Footer() {
             <a className="fo-brand" href="/about/">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/sam-face-144.webp?v=1" width="32" height="32" alt="" loading="lazy" />
-              <span><b>Sam Vllaco</b><span>UI/UX and product designer</span></span>
+              <span><b>Sam Vllaco<Verified size={16} /></b><span>UI/UX and product designer</span></span>
             </a>
             <p className="fo-live"><span className="fo-live-t"><i aria-hidden="true" />1 to 2 new projects at a time</span>
               <RouteHide on={["/book/"]}><a href="/book/">Start a project</a></RouteHide>

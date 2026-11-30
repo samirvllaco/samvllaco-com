@@ -42,7 +42,7 @@ export default function WorkCarousel({ items }) {
         <button type="button" className="sd-btn" aria-label="Previous projects" onClick={() => go(-1)} disabled={edge.start}><Arrow d="M19 12H5M11 6l-6 6 6 6" /></button>
         <button type="button" className="sd-btn" aria-label="Next projects" onClick={() => go(1)} disabled={edge.end}><Arrow d="M5 12h14M13 6l6 6-6 6" /></button>
       </div>
-      <ul className="wc-track" ref={track} tabIndex={0} aria-label="Case studies, scroll sideways for more">
+      <ul className="wc-track" data-drag="" ref={track} tabIndex={0} aria-label="Case studies, scroll sideways for more">
         {items.map((w) => (
           <li key={w.slug} className="wc-card">
             <Link prefetch={false} href={`/work/${w.slug}/`} className="wc-link">

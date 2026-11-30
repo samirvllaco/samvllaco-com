@@ -99,7 +99,7 @@ export default function Fixes() {
           <p className="fx-oc">{x.oc}</p>
           <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#f0a43a" stopOpacity=".2" /><stop offset=".45" stopColor="#f0a43a" /><stop offset="1" stopColor="#62c1fd" /></linearGradient>
+              <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2f6bff" stopOpacity=".2" /><stop offset=".45" stopColor="#2f6bff" /><stop offset="1" stopColor="#62c1fd" /></linearGradient>
             </defs>
             <path d="M0 138 C60 96 90 70 150 72 S230 70 300 8" fill="none" stroke="url(#fx-g)" strokeWidth="2.5" />
             <circle cx="204" cy="68" r="5" fill="#fff" />

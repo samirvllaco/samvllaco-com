@@ -111,7 +111,7 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
         }
         // drag-row: sideways rows must be draggable with a mouse (checked at desktop width only).
         if (innerWidth >= 1200) for (const e of document.querySelectorAll("main *:not(pre, code, table, svg, svg *)")) {
-          if (!vis(e) || e.scrollWidth <= e.clientWidth + 4 || e.closest("table, pre, .pa-stage, [data-drag], .ask-chips")) continue;
+          if (!vis(e) || e.scrollWidth <= e.clientWidth + 4 || e.closest("table, pre, .pa-stage, [data-drag], [data-drag-own], .ask-chips")) continue;
           if (!/auto|scroll/.test(getComputedStyle(e).overflowX)) continue;
           out.push(["drag-row", (e.className || e.tagName).toString().slice(0, 40), `${e.scrollWidth}px wide in ${e.clientWidth}px`]);
         }

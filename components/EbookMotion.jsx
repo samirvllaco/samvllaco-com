@@ -7,13 +7,16 @@ import { reduced } from "../lib/motion";
 // [uxpeak.com/pages/playbook] + gsap animations"). Groups rise in once as they reach the screen: each item lifts 24px and
 // fades in, 0.6s power3.out, 80ms apart (stats, the 30-minute road, the four phases, the pricing cards). The hero book
 // tilts a few degrees with scroll, tied to the scroll position, never on its own. Reduced motion: everything static.
-const GROUPS = [".eb-stats li", ".eb-road-l > li", ".eb-phases > *", ".eb-pk-grid > *", ".eo-list > li"];
+const GROUPS = [".eb-stats li", ".eb-road-l > li", ".eb-phases > *", ".eb-pk-grid > *", ".eo-list > li", ".eb-eyebrow", ".eb-risk-card", ".eb-grp", ".eb-why-grid > *", ".eb-sys-l > li"];
+// Items are grouped by their parent, so each section's items rise together when that section arrives.
 
 export default function EbookMotion() {
   useEffect(() => {
     if (reduced()) return undefined;
     let alive = true, io = null, onScroll = null;
-    const sets = GROUPS.map((sel) => [...document.querySelectorAll(sel)]).filter((a) => a.length);
+    const byParent = new Map();
+    for (const sel of GROUPS) for (const el of document.querySelectorAll(sel)) { const k = el.parentElement; if (!byParent.has(k)) byParent.set(k, []); if (!byParent.get(k).includes(el)) byParent.get(k).push(el); }
+    const sets = [...byParent.values()];
     sets.flat().forEach((el) => { el.style.opacity = "0"; el.style.transform = "translateY(24px)"; });
     loadGsap().then((g) => {
       if (!alive) return;
