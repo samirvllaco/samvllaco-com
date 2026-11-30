@@ -387,7 +387,15 @@ export function MarkerText({
           top: r.top - origin.top,
           right: r.right - origin.left,
           bottom: r.bottom - origin.top,
-        }));
+        }))
+        // Word-split headings give one rect per word; join rects on the same line so the marker is one stroke per
+        // line, not a block per word (owner, 30 Nov 2026: "this highlight is off").
+        .reduce((acc, r) => {
+          const last = acc[acc.length - 1];
+          if (last && Math.abs(last.top - r.top) < 4 && r.left - last.right < 24) { last.right = Math.max(last.right, r.right); last.bottom = Math.max(last.bottom, r.bottom); last.top = Math.min(last.top, r.top); }
+          else acc.push({ ...r });
+          return acc;
+        }, []);
       if (lines.length === 0) {
         return;
       }
