@@ -11,6 +11,7 @@ import { POSTS } from "../../../lib/articles";
 import { TLDR } from "../../../lib/tldr";
 import ArticleTools from "../../../components/ArticleTools";
 import FollowTag from "../../../components/FollowTag";
+import ArticleView from "../../../components/ArticleView";
 import EndMark from "../../../components/EndMark";
 import ReadLine from "../../../components/ReadLine";
 import { parseMd } from "../../../lib/md";
@@ -107,6 +108,7 @@ export default async function Article({ params }) {
         <div className="art-body">
           <ArticleBody blocks={shown} post={p} />
         </div>
+        <ArticleView slug={slug} />
         <EndMark kind="article" date={fmt(p.published)} minutes={p.minutes} />
 
         {/* Related pages sit right under the article, above More articles (senior designer's Loom, 30 Nov 2026). */}

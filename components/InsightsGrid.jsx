@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
 import { ARTICLES, articleLink } from "../lib/site";
@@ -46,7 +46,14 @@ export default function InsightsGrid() {
   useSearchLog(q, "insights");
   const [cat, setCat] = useState("start");
   const [more, setMore] = useState(false);
-  const col = COLS.find((c) => c[0] === cat);
+  // "Most read" joins the collections once at least three stories have been read in the last 30 days (real counts,
+  // /api/ask/popular); until then it doesn't show.
+  const [top, setTop] = useState([]);
+  useEffect(() => {
+    fetch("/api/ask/popular").then((r) => (r.ok ? r.json() : null)).then((j) => { const l = ((j && j.list) || []).map((x) => x.slug).filter((s) => ARTICLES.some((a) => a.slug === s)); if (l.length >= 3) setTop(l); }).catch(() => {});
+  }, []);
+  const cols = top.length ? [["top", "Most read", (a) => top.includes(a.slug), (l) => [...l].sort((x, y) => top.indexOf(x.slug) - top.indexOf(y.slug))], ...COLS] : COLS;
+  const col = cols.find((c) => c[0] === cat);
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     // A search looks through every story, whatever is picked.
@@ -77,7 +84,7 @@ export default function InsightsGrid() {
           </label>
         </div>
         <div className="dir-chips ig-chips" role="group" aria-label="Filter by topic">
-          {COLS.map(([k, label, f]) => <button key={k} type="button" className="ig-col" aria-pressed={cat === k} onClick={() => pick(k)}>{label} <span>{ARTICLES.filter(f).length}</span></button>)}
+          {cols.map(([k, label, f]) => <button key={k} type="button" className="ig-col" aria-pressed={cat === k} onClick={() => pick(k)}>{label} <span>{ARTICLES.filter(f).length}</span></button>)}
           <i className="ig-sep" aria-hidden="true" />
           {CATS.map(([c, n]) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => pick(c)}>{c} <span>{n}</span></button>)}
         </div>

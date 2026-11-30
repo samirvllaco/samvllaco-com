@@ -422,12 +422,40 @@ async function search({ request, env }) {
   return json({ ok: true });
 }
 
+// Article reads, one per visitor per article a session (the browser sends it once), so Insights can offer "Most read"
+// from real numbers. No IP stored; at most 120 an hour per visitor.
+async function articleView({ request, env }) {
+  if (!env.DB || !env.CACHE) return json({ ok: false });
+  const b = await request.json().catch(() => ({}));
+  const slug = /^[a-z0-9-]{3,90}$/.test(b.slug || "") ? b.slug : "";
+  if (!slug) return fail("invalid");
+  const k = `view:${ipOf(request)}:${new Date().toISOString().slice(0, 13)}`;
+  if (Number((await env.CACHE.get(k)) || 0) >= 120) return json({ ok: false });
+  await bump(env, k, 3700);
+  await ensureSchema(env);
+  await env.DB.prepare("INSERT INTO views (slug, day, n) VALUES (?, ?, 1) ON CONFLICT(slug, day) DO UPDATE SET n = n + 1").bind(slug, new Date().toISOString().slice(0, 10)).run();
+  return json({ ok: true });
+}
+
+// The most read articles of the last 30 days, cached for 10 minutes.
+async function popular({ env }) {
+  if (!env.DB || !env.CACHE) return json({ list: [] });
+  const hit = await env.CACHE.get("views:top");
+  if (hit) return new Response(hit, { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
+  await ensureSchema(env);
+  const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const { results } = await env.DB.prepare("SELECT slug, SUM(n) n FROM views WHERE day >= ? GROUP BY slug ORDER BY n DESC LIMIT 12").bind(since).all();
+  const body = JSON.stringify({ list: results || [] });
+  await env.CACHE.put("views:top", body, { expirationTtl: 600 });
+  return new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
+}
+
 // One day's report (UTC day): Ask Sam's AI questions and what they cost, the whole AI spend, site searches, scans
 // and new leads. JSON for the admin link, and the lines of the daily email.
 export async function dayReport(env, day) {
   const from = `${day}T00:00:00.000Z`, to = `${day}T23:59:59.999Z`;
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
-  const [asks, use, spend, srch, scans, leads, subs] = await env.DB.batch([
+  const [asks, use, spend, srch, scans, leads, subs, reads] = await env.DB.batch([
     q("SELECT a.created_at, a.page, a.question, a.session, u.usd FROM asks a LEFT JOIN ask_usage u ON u.ask_id = a.id WHERE a.created_at BETWEEN ? AND ? ORDER BY a.created_at", from, to),
     q("SELECT COUNT(*) n, COALESCE(SUM(usd),0) usd, COALESCE(SUM(input),0) i, COALESCE(SUM(output),0) o, COALESCE(SUM(cache_read),0) cr, COALESCE(SUM(cache_write),0) cw FROM ask_usage WHERE created_at BETWEEN ? AND ?", from, to),
     q("SELECT k, usd FROM spend WHERE k IN ('total', ?)", `day:${day}`),
@@ -435,6 +463,7 @@ export async function dayReport(env, day) {
     q("SELECT COUNT(*) n FROM reports WHERE created_at BETWEEN ? AND ?", from, to),
     q("SELECT COUNT(*) n FROM leads WHERE created_at BETWEEN ? AND ?", from, to),
     q("SELECT COUNT(*) n FROM subscribers WHERE created_at BETWEEN ? AND ?", from, to),
+    q("SELECT slug, n FROM views WHERE day = ? ORDER BY n DESC LIMIT 15", day),
   ]);
   const sp = (k) => Number(((spend.results || []).find((r) => r.k === k) || {}).usd || 0);
   const a = asks.results || [], u = (use.results || [])[0] || {};
@@ -443,6 +472,7 @@ export async function dayReport(env, day) {
     ask: { questions: a.length, chats: new Set(a.map((r) => r.session)).size, usd: Number(u.usd || 0), tokens: { input: u.i || 0, output: u.o || 0, cacheRead: u.cr || 0, cacheWrite: u.cw || 0 }, list: a.map((r) => ({ at: r.created_at, page: r.page, q: r.question, usd: r.usd })) },
     spend: { day: sp(`day:${day}`), total: sp("total"), budget: Number(env.AI_BUDGET_USD) || BUDGET.total },
     searches: srch.results || [],
+    reads: reads.results || [],
     scans: ((scans.results || [])[0] || {}).n || 0, leads: ((leads.results || [])[0] || {}).n || 0, subscribers: ((subs.results || [])[0] || {}).n || 0,
   };
 }
@@ -458,6 +488,7 @@ export function reportLines(r) {
   ];
   if (r.searches.length) lines.push(`<b>Searches:</b><br>${r.searches.map((s) => `${esc(s.q)} (${s.place}${s.n > 1 ? `, ${s.n}x` : ""})`).join("<br>")}`);
   else lines.push("<b>Searches:</b> none.");
+  if (r.reads && r.reads.length) lines.push(`<b>Articles read:</b> ${r.reads.reduce((a, x) => a + x.n, 0)}<br>${r.reads.map((x) => `${esc(x.slug)} (${x.n})`).join("<br>")}`);
   if (r.ask.list.length) lines.push(`<b>Every question:</b><br>${r.ask.list.map((x) => `${esc(x.at.slice(11, 16))} ${esc(x.page || "")}: ${esc(x.q)}${x.usd != null ? ` <span style="color:#8e8e93">${usdF(x.usd)}</span>` : ""}`).join("<br>")}`);
   return lines;
 }
@@ -478,6 +509,8 @@ export async function handleAsk(ctx) {
   try {
     if (path === "status" && request.method === "GET") { await maybeDrip(ctx).catch(() => {}); await maybeDaily(ctx).catch(() => {}); }
     if (path === "search" && request.method === "POST") return await search(ctx);
+    if (path === "view" && request.method === "POST") return await articleView(ctx);
+    if (path === "popular" && request.method === "GET") return await popular(ctx);
     if (path === "admin/report") {
       if (!admin(request, env)) return fail("unauthorized", 401);
       if (!env.DB) return fail("setup", 409);

@@ -25,4 +25,5 @@ export const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS ask_usage_created ON ask_usage (created_at);",
   "CREATE TABLE IF NOT EXISTS searches (id TEXT PRIMARY KEY, place TEXT NOT NULL, q TEXT NOT NULL, page TEXT, created_at TEXT NOT NULL);",
   "CREATE INDEX IF NOT EXISTS searches_created ON searches (created_at);",
+  "CREATE TABLE IF NOT EXISTS views (slug TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (slug, day));",
 ].join("\n");
