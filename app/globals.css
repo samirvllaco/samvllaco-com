@@ -7614,3 +7614,9 @@ dialog.sz::backdrop { background: transparent; }
 @media (max-width: 760px) { .dir-suggest { flex-direction: column; align-items: flex-start; padding: 24px; } }
 .dir-other { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .dir-other a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); }
+/* Ebook numbers row (owner, 30 Nov 2026): four equal tiles, big number, short label. */
+.eb-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.eb-stats li { display: grid; gap: 8px; padding: 24px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: center; }
+.eb-stats b { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1; color: var(--text); }
+.eb-stats li > span { color: var(--muted); font-size: .9375rem; }
+@media (max-width: 760px) { .eb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

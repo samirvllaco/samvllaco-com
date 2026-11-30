@@ -13,6 +13,8 @@ import Faq from "../../components/Faq";
 import EbookBar from "../../components/EbookBar";
 import HeroReviews from "../../components/HeroReviews";
 import FlipBook from "../../components/FlipBook";
+import CountUp from "../../components/CountUp";
+import EbookMotion from "../../components/EbookMotion";
 import { share, PERSON_ID } from "../../lib/seo";
 import { SITE, EMAIL, REVIEW_URL, PERSONAL_REVIEW_URL } from "../../lib/site";
 
@@ -204,6 +206,17 @@ export default function Ebook() {
       </section>
 
       <BeforeAfter />
+
+      {/* Book in numbers (owner, 30 Nov 2026, after uxpeak's playbook stats row): real counts from the book, counting up once. */}
+      <section className="eb-sec eb-stats-sec" aria-label="The book in numbers">
+        <ul className="eb-stats">
+          <li><b><CountUp to={27} ms={1000} /></b><span>Copy-paste prompts</span></li>
+          <li><b><CountUp to={59} ms={1200} /></b><span>Pages</span></li>
+          <li><b><CountUp to={100} ms={1400} /></b><span>UX laws in plain words</span></li>
+          <li><b><CountUp to={4} ms={700} /></b><span>Phases, in the order you use them</span></li>
+        </ul>
+      </section>
+      <EbookMotion />
 
       <section className="eb-sec eb-feel pain" aria-labelledby="eb-feel-h">
         <h2 id="eb-feel-h">Sound <span className="t2">familiar?</span></h2>
