@@ -9,6 +9,8 @@ import { BRANDS } from "../lib/brands";
 // Swipe like iOS (owner, 29 Nov 2026: "i want swipe animation on iphones"): arrows and keys glide the phone screens with
 // GSAP's power3 curve instead of the browser's linear smooth scroll. Snap is off while GSAP moves the track, so the two
 // don't fight, and back on after. Reduced motion jumps straight to the screen.
+const stopped = { all: false };
+
 function slide(t, left, opts = {}) {
   if (reduced()) { t.scrollLeft = left; return Promise.resolve(); }
   return loadGsap().then((g) => new Promise((done) => {
@@ -44,7 +46,7 @@ function PhoneApp({ slug, title, a, desk }) {
     let vis = false, hold = false, timer = 0, alive = true;
     const run = () => {
       clearTimeout(timer);
-      const on = vis && !hold && !document.hidden;
+      const on = vis && !hold && !document.hidden && !stopped.all;
       setAuto(on);
       if (!on) return;
       timer = setTimeout(() => {
@@ -54,6 +56,14 @@ function PhoneApp({ slug, title, a, desk }) {
     };
     const holdOn = () => { hold = true; run(); };
     const holdOff = () => { hold = false; run(); };
+    // Once someone slides or clicks any card, autoplay stops on every card for the rest of the visit (owner, 30 Nov
+    // 2026: "stop all autoplay when people slide or interact"). Hover only pauses; a vertical wheel over a card is page
+    // scrolling and doesn't count.
+    const quit = () => { if (!stopped.all) { stopped.all = true; window.dispatchEvent(new Event("pa-stop")); } };
+    const onWheel = (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) quit(); };
+    el.addEventListener("pointerdown", quit); el.addEventListener("touchstart", quit, { passive: true });
+    el.addEventListener("keydown", quit); el.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("pa-stop", run);
     const off = watch(el, (v) => { vis = v; run(); }, { threshold: 0.5 });
     el.addEventListener("pointerenter", holdOn); el.addEventListener("pointerleave", holdOff);
     el.addEventListener("focusin", holdOn); el.addEventListener("focusout", holdOff);
@@ -61,6 +71,8 @@ function PhoneApp({ slug, title, a, desk }) {
     document.addEventListener("visibilitychange", run);
     return () => {
       alive = false; clearTimeout(timer); off();
+      el.removeEventListener("pointerdown", quit); el.removeEventListener("touchstart", quit);
+      el.removeEventListener("keydown", quit); el.removeEventListener("wheel", onWheel); window.removeEventListener("pa-stop", run);
       el.removeEventListener("pointerenter", holdOn); el.removeEventListener("pointerleave", holdOff);
       el.removeEventListener("focusin", holdOn); el.removeEventListener("focusout", holdOff);
       el.removeEventListener("touchstart", holdOn); el.removeEventListener("touchend", holdOff);
