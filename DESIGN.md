@@ -34,6 +34,8 @@ One icon style everywhere: a line glyph (24 grid, 1.8 to 2 stroke, round caps) o
 
 ## Type and copy
 
+- **Two weights only: Regular 400 and Medium 500.** Titles, names, buttons, labels and bold words are 500; nothing is 600 or heavier (owner, 30 Nov 2026, /polish "do all"). Why: one weight step reads calmer and keeps hierarchy in size and colour, not in heaviness.
+
 - Body paragraphs are at least 17px (1.0625rem), line height 1.6. Ledes under section titles 17 to 19px. Small grey text only for labels and notes.
 
 - Sans-serif for all titles and body text. No em dashes in copy.
