@@ -2077,7 +2077,7 @@ html.js .foot-tag, html.js .foot-tag[data-reveal], html.js .foot-tag[data-reveal
 @media (min-width: 900px) { .eb-27 { white-space: nowrap; } }
 
 /* Price highlight: low-opacity white pill */
-.eb-pill, .head-nav .top-badge { background: var(--alpha-white-20); border-radius: var(--r-sm); padding: .08em .55em; margin-left: .15em; }
+.eb-pill, .head-nav .top-badge { background: var(--alpha-white-20); border-radius: var(--r-sm); padding: .08em round(.55em, 4px); margin-left: .15em; }
 .hero2-btn .eb-pill { display: inline-block; line-height: 1.35; }
 
 /* Footer signature: one thin pen line, drawn in gold behind Sam */
@@ -5967,7 +5967,7 @@ html.on-light .edge-blur { opacity: 0; }
 /* Free audit page (owner, 27 Nov 2026) */
 .fa { display: grid; gap: var(--gap-content, 40px); max-width: 760px; }
 .fa-head { display: grid; gap: var(--gap-intro, 12px); justify-items: start; }
-.fa-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 6px 12px; border-radius: var(--r-sm); font-size: .875rem; color: var(--text-2, var(--gray-300)); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.fa-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 4px 12px; min-height: 32px; border-radius: var(--r-sm); font-size: .875rem; color: var(--text-2, var(--gray-300)); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 .fa-badge i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-highlight); } /* blue, not green: green is only the live and available dot (owner, 29 Nov 2026) */
 .fa-head h1 { margin: 0; font-size: var(--fs-section, 2.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
 .fa-lede { margin: 0; font-size: 1.125rem; line-height: 1.55; letter-spacing: -.015em; color: var(--muted); }
@@ -6729,7 +6729,7 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
 .bs-stage { position: relative; flex: 1; min-height: 340px; container-type: size; isolation: isolate; }
 .bs-ball { position: absolute; left: 50%; top: 50%; z-index: 2; display: block; width: min(66cqh, 52cqw); height: auto; aspect-ratio: 1; translate: -50% -50%; }
 .bs-chips { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.bs-chip { position: absolute; left: 0; top: 0; z-index: 3; padding: 6px 12px; border-radius: var(--r-sm); background: var(--gray-850); box-shadow: inset 0 0 0 1px var(--alpha-white-12); color: var(--text); font-size: .8125rem; line-height: 1.385; font-weight: 500; letter-spacing: -.011em; white-space: nowrap; will-change: transform; }
+.bs-chip { position: absolute; left: 0; top: 0; z-index: 3; padding: 4px 12px; min-height: 32px; display: inline-flex; align-items: center; border-radius: var(--r-sm); background: var(--gray-850); box-shadow: inset 0 0 0 1px var(--alpha-white-12); color: var(--text); font-size: .8125rem; line-height: 1.385; font-weight: 500; letter-spacing: -.011em; white-space: nowrap; will-change: transform; }
 .bs-chip.is-back { z-index: 1; }
 /* Stat cells */
 :root:root .bx2 .bx2-s { display: flex; flex-direction: column; gap: 16px; min-height: 280px; }
