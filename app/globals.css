@@ -8212,3 +8212,12 @@ dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
 /* Case bar next: the thumbnail sits as far from the edge as from the top and bottom (8). */
 @media (min-width: 641px) { :root:root:root:root .case-fab-next:has(.cf-thumb) { padding-left: 8px; } }
 :root:root:root:root .pa-meta > :is(.pa-ico, .pa-logo) { border-radius: var(--r-sm); }
+/* E. Touch targets (phones and tablets): every tap target is at least 44px tall. Rows that must keep their look get
+   an invisible hit area that reaches 44px (the footer site map, breadcrumbs, review tags, inline banner link). */
+@media (pointer: coarse), (max-width: 1100px) {
+  :root:root .foot-map li > a, :root:root .crumbs a, :root:root .tg-btn, :root:root .ax-banner a, :root:root .bd-you { position: relative; }
+  :root:root .foot-map li > a::after, :root:root .crumbs a::after, :root:root .tg-btn::after, :root:root .ax-banner a::after, :root:root .bd-you::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; min-width: 44px; translate: 0 -50%; }
+  :root:root .bd-you::after { left: 50%; right: auto; width: 44px; translate: -50% -50%; }
+  :root:root .top-note { min-height: 44px; }
+  :root:root .tags button, :root:root .device-switch button, :root:root .fp-copy { min-height: 44px; }
+}
