@@ -7565,7 +7565,8 @@ dialog.sz::backdrop { background: transparent; }
 /* Left-to-right hover on the newer buttons (owner, 30 Nov 2026: "left to right hover effects are missing"): the same wipe
    as .sd-btn: a light layer slides in from the left, the icon nudges 3px its own way, no zoom. Hire card X and Gmail, the
    email copy row, the case-study bar and the phone and desktop card arrows. */
-:is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button, .pa-arrow) { position: relative; isolation: isolate; overflow: hidden; }
+:is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button) { position: relative; }
+:is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button, .pa-arrow) { isolation: isolate; overflow: hidden; } /* .pa-arrow keeps its own absolute position (owner, 30 Nov 2026: "bring back arrows") */
 :is(.hire-msg a, .hire-copy, .case-fab a, .case-fab button, .pa-arrow)::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--alpha-white-10); transform: scaleX(0); transform-origin: left center; transition: transform .25s var(--ease-out); pointer-events: none; }
 :is(.hire-msg a, .case-fab a, .case-fab button, .pa-arrow) svg { transition: translate .25s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
