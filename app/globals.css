@@ -7726,3 +7726,61 @@ dialog.sz::backdrop { background: transparent; }
 .ab-work .pa-grid:not(.is-desk) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ab-work-all { display: flex; margin: var(--gap-content, 40px) 0 0; }
 @media (max-width: 640px) { .ab-work .pa-grid:not(.is-desk) { grid-template-columns: minmax(0, 1fr); } }
+
+/* How I work, three buying steps (owner, 30 Nov 2026, after designjoy.co). Each step's screen is drawn in code inside
+   .hw-shot (16:10): the booking, the shared request board with a Loom update, and the delivered screens in the client's
+   own Figma. Tokens only, so the white band and the dark state both read. 4px grid throughout. */
+@media (min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root .hw-main { min-height: 180vh; }
+  :root:root .hw-steps li:nth-child(2) .hw-n { animation-range: contain 30% contain 36%; }
+  :root:root .hw-steps li:nth-child(3) .hw-n { animation-range: contain 63% contain 69%; }
+  :root:root .hw-stage > li:nth-child(2) { animation-range: contain 30% contain 36%; }
+  :root:root .hw-stage > li:nth-child(3) { animation-range: contain 63% contain 69%; }
+}
+.hm { display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; padding: 16px; font-size: .75rem; line-height: 1rem; color: var(--text); background: var(--card-2, var(--gray-100)); text-align: left; }
+.hm b { font-weight: 600; }
+.hm > :last-child { margin-top: auto; }
+.hm-figma .hm-frames { margin-top: 0; flex: 1; }
+.hm-figma .hm-frame img { aspect-ratio: auto; height: 100%; max-height: 220px; }
+@media (max-width: 640px) { .hm { padding: 12px; gap: 8px; } .hm-bar > span:not(.hm-chip) { display: none; } }
+.hm-bar { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; box-shadow: inset 0 -1px 0 var(--line); }
+.hm-bar b { font-size: .875rem; line-height: 1.25rem; letter-spacing: -.01em; }
+.hm-bar > span { color: var(--muted); }
+.hm-chip { margin-left: auto; padding: 4px 8px; border-radius: var(--r-sm); color: var(--white) !important; background: var(--blue-500); font-weight: 600; }
+/* 1. Booking */
+.hm-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.hm-days > span { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: var(--r-inner); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.hm-days i { font-style: normal; color: var(--muted); }
+.hm-days b { font-size: 1rem; line-height: 1.25rem; }
+.hm-days .is-on { color: var(--white); background: var(--blue-500); box-shadow: none; }
+.hm-days .is-on i { color: var(--white); opacity: .8; }
+.hm-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hm-slots span { padding: 8px 4px; border-radius: var(--r-sm); text-align: center; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.hm-slots .is-on { color: var(--blue-500); font-weight: 600; box-shadow: inset 0 0 0 2px var(--blue-500); }
+.hm-ok { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.hm-ok i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--blue-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+/* 2. Board */
+.hm-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.hm-col { display: grid; gap: 8px; }
+.hm-col > i { font-style: normal; color: var(--muted); }
+.hm-col em { font-style: normal; margin-left: 4px; color: var(--text); }
+.hm-card { padding: 8px; border-radius: var(--r-sm); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.hm-card.is-now { box-shadow: inset 0 0 0 1px var(--blue-500), inset 4px 0 0 var(--blue-500); }
+.hm-card.is-done { color: var(--muted); }
+.hm-loom { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 8px; border-radius: var(--r-inner); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.hm-loom > span:nth-child(2) { display: grid; }
+.hm-loom > span:nth-child(2) > span { color: var(--muted); }
+.hm-face { flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); background: url(/sam-face-144.webp?v=1) center / cover; }
+.hm-play { flex: none; width: 24px; height: 24px; margin-left: auto; border-radius: 50%; background: var(--blue-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 8l6 4-6 4z' fill='white'/%3E%3C/svg%3E") center / 24px no-repeat; }
+/* 3. Figma */
+.hm-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.hm-frame { display: grid; gap: 4px; }
+.hm-frame i { font-style: normal; color: var(--muted); }
+.hm-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: left top; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--line); }
+.hm-frame:nth-child(2) img { box-shadow: 0 0 0 2px var(--blue-500); }
+:root:root .hw-stage .hm-frame img { animation: none; }
+/* Hero low-risk start (owner, 30 Nov 2026): one quiet line under the next-step line, two underlined links. */
+.hero3 .hero-low { margin: 8px auto 0; max-width: 34em; font-size: .9375rem; line-height: 1.5; text-align: center; text-wrap: balance; color: var(--muted); }
+.hero3 .hero-low a { color: var(--text); text-decoration: underline; text-decoration-color: var(--alpha-white-20); text-underline-offset: 3px; transition: text-decoration-color .25s var(--ease-out); }
+.hero3 .hero-low a:hover { text-decoration-color: currentColor; }
+@media (min-width: 1100px) { :root:root:root .hero-split .hero-low { max-width: 44em; margin-inline: 0; text-align: left; } }

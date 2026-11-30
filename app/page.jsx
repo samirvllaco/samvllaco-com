@@ -24,6 +24,7 @@ import Fixes from "../components/Fixes";
 import TrialWeek from "../components/TrialWeek";
 import HeroReviews from "../components/HeroReviews";
 import HeroShow from "../components/HeroShow";
+import { TRIAL_WEEK, usd } from "../lib/plans";
 import { preload } from "react-dom";
 import { LocalTime, CountUp } from "../components/Greeting";
 
@@ -114,6 +115,8 @@ export default function Home() {
           </div>
           {/* What happens after the button (owner, 28 Nov 2026, buyer objections "do 4": "I don't know what happens after I click Start a project"). */}
           <p className="hero-next">30-min call, fixed price in writing, start in 1 to 2 weeks.</p>
+          {/* The low-risk start (owner, 30 Nov 2026, after designjoy.co: "put the trial week in the hero as the low-risk start, next to the free audit"). */}
+          <p className="hero-low">Or start small: <a href="#trial">a {usd(TRIAL_WEEK)} trial week</a> or <a href="/free-audit/">a free UX audit</a>.</p>
           <div className="hero-proof">
             <p className="hero-award"><i className="lr lr-l" aria-hidden="true" /><i className="lr lr-r" aria-hidden="true" /><span>Award-winning</span><span>UI/UX designer</span></p>
             <i className="hp-div" aria-hidden="true" />

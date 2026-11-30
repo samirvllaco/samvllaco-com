@@ -11,20 +11,64 @@ import HowIWorkMotion from "./HowIWorkMotion";
 // the talk"), one screen at a time (owner, same day: "for each scroll show only one screen, animated, not multiple"):
 // each step has its screen; on desktop they swap in a pinned frame as the steps light up (same scroll timeline).
 // Phones and browsers without scroll timelines get a row you swipe, one screen per view.
-const WORK = [
-  { k: "audit", t: "UX audits", d: "Every gap found, ranked, with the fix", href: "/services/ux-audit/", alt: "An annotated web app screen with numbered UX findings" },
-  { k: "sprint", t: "UI/UX sprints", d: "The gap that costs most first: one week, a clickable prototype", href: "/services/saas-product-design/", alt: "Annotated mobile banking screens from a design sprint" },
-  { k: "redesign", t: "Redesigns", d: "Clearer screens on a system that lasts", href: "/services/website-design/", alt: "A law firm homepage before and after the redesign" },
-  { k: "test", t: "UX testing", d: "Watch real people, fix where they stall", href: "/services/ux-audit/", alt: "Annotated trip planner screens with the findings from user tests" },
-  { k: "doc", t: "Figma handoff", d: "Specs and files your team builds from", href: "/services/design-systems/", alt: "A marketplace screen with spec notes for developers" },
+// Three buying steps (owner, 30 Nov 2026, after designjoy.co: "turn How I work into three buying steps: book a call,
+// send your requests, get screens in 48h" and "show the working setup: a board where requests queue up, Loom updates,
+// files in their own Figma"). Each step's screen is drawn in code: the booking, the request board with a Loom update,
+// and the delivered screens in the client's own Figma. The old five steps (Audit to Hand over) were replaced at the
+// owner's request; their screen images stay in public/work/hw/.
+const STEPS = [
+  ["Book a call", "30 minutes on your product. You get a fixed price in writing."],
+  ["Send your requests", "Add them to the shared board: a Loom, a doc or a sketch is enough."],
+  ["Get screens in 48h", "Most requests land in your own Figma within 48 hours, with a Loom."],
 ];
 
-const STEPS = [
-  ["Audit", "Data, flows, heuristics and accessibility"],
-  ["Prioritise", "The gaps that cost you most, first"],
-  ["Design", "Fixes or a full redesign, in Figma"],
-  ["Test", "Usability tests and A/B tests"],
-  ["Hand over", "Specs, docs and files your team owns"],
+function Booking() {
+  const days = [["Mon", 1], ["Tue", 2], ["Wed", 3], ["Thu", 4], ["Fri", 5]];
+  return (
+    <span className="hm hm-book" aria-hidden="true">
+      <span className="hm-bar"><b>Product strategy call</b><span>30 min · Google Meet</span></span>
+      <span className="hm-days">{days.map(([d, n]) => <span key={d} className={n === 2 ? "is-on" : undefined}><i>{d}</i><b>{n}</b></span>)}</span>
+      <span className="hm-slots"><span>3:00 PM</span><span className="is-on">4:00 PM</span><span>5:00 PM</span><span>6:00 PM</span></span>
+      <span className="hm-ok"><i /> Booked for Tue 4:00 PM. Fixed price in writing after the call.</span>
+    </span>
+  );
+}
+
+function Board() {
+  const cols = [["Up next", ["Pricing page", "Empty states"]], ["In progress", ["Onboarding flow"]], ["Delivered", ["Dashboard redesign", "Settings"]]];
+  return (
+    <span className="hm hm-board" aria-hidden="true">
+      <span className="hm-bar"><b>Requests</b><span>Shared board</span></span>
+      <span className="hm-cols">
+        {cols.map(([h, cards], k) => (
+          <span key={h} className="hm-col"><i>{h} <em>{cards.length}</em></i>{cards.map((c) => <span key={c} className={`hm-card${k === 1 ? " is-now" : ""}${k === 2 ? " is-done" : ""}`}>{c}</span>)}</span>
+        ))}
+      </span>
+      <span className="hm-loom"><span className="hm-face" /><span><b>Loom update</b><span>Onboarding, first pass · 2:14</span></span><span className="hm-play" /></span>
+    </span>
+  );
+}
+
+function Figma() {
+  return (
+    <span className="hm hm-figma" aria-hidden="true">
+      <span className="hm-bar"><b>Your Figma</b><span>Onboarding flow</span><span className="hm-chip">Delivered in 46h</span></span>
+      <span className="hm-frames">
+        {["sprint", "redesign", "doc"].map((k, i) => (
+          <span key={k} className="hm-frame"><i>Screen {i + 1}</i>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/work/hw/${k}-l.webp?v=3`} width="1120" height="700" alt="" loading="lazy" decoding="async" />
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+const WORK = [
+  { k: "book", t: "Book a call", d: "Pick a time that suits you", href: "/book/", Shot: Booking },
+  { k: "board", t: "Send your requests", d: "One shared board, updates on Loom", href: "/services/", Shot: Board },
+  { k: "figma", t: "Get screens in 48h", d: "In your own Figma from day one", href: "/work/", Shot: Figma },
 ];
 
 export default function HowIWork() {
@@ -37,7 +81,7 @@ export default function HowIWork() {
           <p>I find the gaps in your product&apos;s UI and UX and fix them, whether you have an app already or are starting from zero. You get the process of a design agency, with one senior designer doing every part of it.</p>
         </header>
 
-        <ol className="hw-steps" aria-label="How every engagement runs">
+        <ol className="hw-steps" aria-label="How working with me runs">
           {STEPS.map(([t, d], i) => (
             <li key={t}><span className="hw-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><b>{t}</b><span>{d}</span></li>
           ))}
@@ -50,14 +94,11 @@ export default function HowIWork() {
       </div>
 
       <div className="hw-main">
-        <ul className="hw-stage" aria-label="Services">
+        <ul className="hw-stage" aria-label="The three steps, shown">
           {WORK.map((w) => (
             <li key={w.k}>
               <a href={w.href}>
-                <span className="hw-shot">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/work/hw/${w.k}-l.webp?v=3`} width="1120" height="700" alt={w.alt} loading="lazy" decoding="async" />
-                </span>
+                <span className="hw-shot"><w.Shot /></span>
                 <span className="hw-cap"><span className="hw-tt">{w.t}</span><span className="hw-td">{w.d}</span></span>
               </a>
             </li>

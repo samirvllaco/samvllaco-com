@@ -15,7 +15,8 @@ import { loadGsap } from "../lib/gsapLoad";
 //    rises in (and wipes down going back), and when you stop scrolling inside the section the page glides to the
 //    nearest step.
 // Same conditions as the CSS scroll timeline: wide and tall screens, motion allowed.
-const AT = [0, 0.2, 0.43, 0.655, 0.88];
+// Where each step lights, as a share of the pinned stretch (three steps since 30 Nov 2026).
+const AT = [0, 0.33, 0.66];
 export default function HowIWorkMotion() {
   useEffect(() => {
     const hw = document.querySelector(".hw");
