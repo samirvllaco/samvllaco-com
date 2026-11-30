@@ -6,6 +6,7 @@
 //                    listed component classes).
 //   one-off-radius   a corner that is not on the radius scale (4, 6, 8, 10, round dots, pills under 22px).
 //   off-grid         padding or gap on a button or card that is not on the 4px grid.
+//   bento-light      a light background (luminance over 0.6) on anything inside the dark bento .bx2 (30 Nov 2026).
 //   nav-chevron      a menu item that opens no dropdown but shows a chevron or arrow (30 Nov 2026).
 //   (off-grid also covers chips, pills, badges and tags since 30 Nov 2026, and runs at 1440, 1024 and 390.)
 //   raw-color        (CSS) a new hex colour in a component block that has a token (--accent, --text, --muted, --line).
@@ -17,6 +18,7 @@ const WHY = {
   "raw-button": "A one-off button looks almost like ours but not quite, and it drifts. Use hero2-btn (primary or secondary), sd-btn for arrows, or a listed component class.",
   "one-off-radius": "Corners off the scale read as a different product. Use --r-sm 4, --r-inner 6, --r-card 8 or --r-bento 10.",
   "off-grid": "Spacing off the 4px grid makes rows that almost line up. Use 4, 8, 12, 16, 20, 24, 32, 40, 48.",
+  "bento-light": "Cells in one group never mix styles: the dark bento uses dot-grid stages, one blue and outline drawings, never a white or light pane (DESIGN.md, Surfaces).",
   "nav-chevron": "Only menu items that open a dropdown carry a chevron; a single page has no icon, because an arrow promises a dropdown that isn't there (DESIGN.md, Interaction).",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
@@ -69,6 +71,14 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
           const isBox = s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.boxShadow !== "none" || s.borderStyle !== "none";
           if (!isBox) continue;
           for (const k of ["paddingTop", "paddingLeft", "paddingRight", "columnGap"]) { if (k === "columnGap" && !/flex|grid/.test(s.display)) continue; const v = parseFloat(s[k]); if (v > 2 && Math.abs(v - Math.round(v / 4) * 4) > 0.05) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${Math.round(v * 10) / 10}px`]); break; } }
+        }
+        // bento-light: no light pane inside the dark bento (logos and photos are images and are skipped).
+        for (const e of document.querySelectorAll(".bx2 *:not(img, svg, svg *, picture, video)")) {
+          if (!vis(e)) continue;
+          const m = getComputedStyle(e).backgroundColor.match(/rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/);
+          if (!m || (m[4] !== undefined && +m[4] < 0.5)) continue;
+          const L = (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
+          if (L > 0.6 && e.offsetWidth > 40 && e.offsetHeight > 40) out.push(["bento-light", (e.className || e.tagName).toString().slice(0, 40), `background ${getComputedStyle(e).backgroundColor}`]);
         }
         // nav-chevron: header and phone-menu items that open no dropdown must carry no chevron or arrow.
         for (const e of document.querySelectorAll(".site-header nav :is(a, button), .mm-sheet nav :is(a, button)")) {
