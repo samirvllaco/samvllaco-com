@@ -1,6 +1,6 @@
 // Article cover (1400x788 PNG, convert to WebP) and share image (1200x630 JPG) in the site's article style.
 // Style (owner, 30 Nov 2026: "also use this for thumbnail of blogs"): near-black canvas, one wide curve rising from
-// the lower left to the right edge, filled with a deep-to-pale wash of one of three palettes (blue, teal, coral) and a
+// the lower left to the right edge, filled with a deep-to-pale wash of one of three brand-blue tones (blue, deep, sky) and a
 // fine dot dither; the chip and title sit on the dark top, the byline on the deep part of the curve.
 // Run: node scripts/cover.cjs '[["slug","Chip text","Title on the cover"]]'  (or `all` to redo every article from lib/site.js),
 // then convert public/writing/<slug>.png to WebP at quality 80 (cwebp -q 80).

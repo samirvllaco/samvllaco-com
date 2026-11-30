@@ -86,7 +86,7 @@ export default function BookBand() {
   const path = usePathname() || "";
   // Not on single articles either (owner, 28 Nov 2026: "hide contact from single blog"), nor on the free tools
   // (owner, 28 Nov 2026: "hide this from free tools": /tools/, each tool and the Slop Score).
-  if (!BOOKING_URL || path.startsWith("/book") || path.startsWith("/fix-ai-slop-ui") || path.startsWith("/tools") || path.startsWith("/slop-score") || (path.startsWith("/writing/") && path !== "/writing/")) return null;
+  if (!BOOKING_URL || path.startsWith("/book") || path.startsWith("/fix-ai-slop-ui") || path.startsWith("/tools") || path.startsWith("/slop-score") || path.startsWith("/writing/") || path.startsWith("/resources/")) return null; // Insights and Resources too (senior designer's Loom, 30 Nov 2026: "on blogs remove the product strategy call", "same on resources")
   return (
     <section className="wrap book-band" id="book" aria-label="Book a call">
       <div className="book-cal">

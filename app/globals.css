@@ -8035,3 +8035,7 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 :root:root .ts-bar i { width: 8px; height: 8px; aspect-ratio: 1; margin: -4px 0 0 -4px; box-shadow: 0 0 0 2px var(--card, var(--gray-990)); }
 :root:root .ts-bar i.is-work { box-shadow: 0 0 0 2px var(--card, var(--gray-990)), 0 0 0 4px var(--alpha-blue-35); }
 @media (max-width: 640px) { :root:root .ts-row { grid-template-columns: 104px minmax(0, 1fr) 60px; } }
+/* Insights collections (Loom review, 30 Nov 2026): collections lead the chip row, a hairline parts them from topics,
+   and a list shows six stories until "Show all". */
+.ig-sep { flex: none; align-self: center; width: 1px; height: 24px; margin: 0 4px; background: var(--alpha-white-12); }
+.ig-more { display: flex; justify-content: center; margin-top: 32px; }

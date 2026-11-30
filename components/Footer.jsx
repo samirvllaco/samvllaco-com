@@ -103,7 +103,9 @@ export default function Footer() {
       {/* The portrait scene (FootStage.jsx) is off everywhere (owner, 27 Nov 2026: "hide this from everywhere"). */}
       {/* The closing call over the wall of screens (owner, 27 Nov 2026). Lean pages and About keep the plain call below. */}
       {/* About keeps the site map but not the wall of screens (owner, 29 Nov 2026: "remove this section from about"). */}
-      <RouteHide on={[...WALL_OFF, "/about/"]} sub={SHORT_SUB}>
+      {/* Insights and Resources keep the long footer but no wall (senior designer's Loom, 30 Nov 2026: "remove this CTA of
+          zooming out our work, only the footer is good", "same on resources"). */}
+      <RouteHide on={[...WALL_OFF, "/about/", "/writing/", "/resources/"]} sub={SHORT_SUB}>
         <ScreenWall cta={<>
           <h2 id="wall-h" className="wall-h">Work with the designer <span className="t2">who does the work</span></h2>
           <p className="wall-p">UI/UX and product design for SaaS, AI, fintech, health and law firms. One senior designer from the first call to the handover.</p>
