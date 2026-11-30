@@ -29,7 +29,7 @@ Every inner page puts its H1 at the same height so nothing jumps when moving bet
 ## Icons (locked, 14 Nov 2026)
 
 One icon style everywhere: a line glyph (24 grid, 1.8 to 2 stroke, round caps) on the graphite 3D tile used in the Services and Resources menus (radial graphite gradient, top highlight, soft drop shadow, corners about 30% of the size). Sizes 28, 32, 36, 44 px.
-- The tile never changes. The glyph color may: white by default, the book orange on the ebook page.
+- The tile never changes. The glyph color may: white by default, the brand blue on the ebook page (was the book orange until 30 Nov 2026; orange is gone, see Color).
 - Classes: `tg-ico` (any size), `pain-ico` (44px cards), `.eb-ico` lists (32px). No outlined colored boxes, emoji or filled colored squares as icon boxes.
 
 ## Type and copy
@@ -41,6 +41,10 @@ One icon style everywhere: a line glyph (24 grid, 1.8 to 2 stroke, round caps) o
 - Titles use the two-tone pattern: first part white, second part gray (`.t2`).
 
 - **Every text highlight is neutral grey from a token** (marker strokes and word boxes, site-wide; `var(--gray-500)` for markers, the flat grey box for FAQ highlights), never blue, yellow or another colour. Underlines keep the blue. Why: a coloured highlight competes with the one accent colour (inferred, confirmed). Checked by `scripts/ds-css.cjs` (jsx-color: no new hex strings in .jsx). <!-- 2026-11-30: "this highlight is off use simple grayscale" -->
+
+## Color (learn-taste, 30 Nov 2026)
+- **No orange, amber or gold on the site.** Accents, highlights, number badges, glows and buttons use the brand blues: `--blue-300` for text and lines, `--blue-500` for fills, white text on blue. Only exceptions: rating stars and the Slop Score status bands. The ebook's own cover art and preview pages stay as they are until Sam decides. Why: one brand colour; orange read as a second brand (inferred, confirmed). Checked by `scripts/ds-css.cjs` (warm). <!-- 2026-11-30: "lets get rid of orange" -->
+- **A style taken from a reference keeps its shape and layout and is always recoloured to the brand blues; never copy its palette.** Story covers: the curve style in blues, made by `scripts/cover.cjs`. Why: "thumbnails should have our brand color". <!-- 2026-11-30: "also use this for thumbnail of blogs", "thumbnails should have our brand color" -->
 
 ## Spacing: the 4-point grid (owner, 15 Nov 2026, locked)
 
@@ -55,6 +59,8 @@ Every margin, padding and gap is a multiple of 4: **4, 8, 12, 16, 20, 24, 28, 32
 - **STRICT, including fluid sizes.** Padding, gap, margin and icon size written in `em`, `%`, `vw` or `clamp()` are wrapped in `round(<value>, 4px)` so the computed px is always on the grid. Verify the computed px at 1440, 1024 and 390 wide, never by eye. Why: "it should strictly follow" (the headline chips came out at 5.3px and 13.2px). Checked by `scripts/ds-lint.cjs` (off-grid, now also on chips, pills, badges and tags). <!-- 2026-11-30: "it should strictly follow" -->
 
 - **Panels and popovers use one gap, 20px, between every block and at the edges; an empty or hidden box takes no space.** Why: "make equal spacing everywhere". Checked by `scripts/ds-lint.cjs` (panel-gap, `.ask-panel` and any `[data-panel]`). <!-- 2026-11-30: "when it opens make equal spacing everywhere" -->
+
+- **Cards and panels have the same space on all four sides, measured to the text,** not to the boxes; when the last row has its own bottom padding, the list takes it back (`margin-bottom: -<row padding>`). Why: a heavier bottom reads like a missing row (inferred, confirmed). Checked by `scripts/ds-lint.cjs` (card-padding). <!-- 2026-11-30: "fix padable area using /polish" -->
 
 ## Nested corners (owner, 29 Nov 2026, after Diego Haz on concentric radius)
 
@@ -152,3 +158,4 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 - **Sam's verified seal sits after his name wherever his name shows next to his photo** (hire card, footer, Ask Sam's AI, About): the blue seal from the review cards, 20px, 4px gap. <!-- 2026-11-30: "add verified icon here on my name"; scope confirmed in learn-taste -->
 - **A menu item that opens a dropdown also links to its hub page** (Services → /services/, Resources → /resources/), and the phone sub-list starts with "All …". Why: people click the label and expect a page (inferred, confirmed). <!-- 2026-11-30: "where is resources single page it should be clickable" -->
 - **Every row that scrolls sideways can also be dragged with a mouse** (`data-drag`, handled by `components/DragScroll.jsx`); a drag over 5px cancels the click. Why: on a desktop without a trackpad a row you can't drag reads as broken (inferred, confirmed). Checked by `scripts/ds-lint.cjs` (drag-row). <!-- 2026-11-30: "make this swipable" -->
+- **The card hover is the blue streak plus a dot field that shows only in the lit band at the top of the card;** never dots or texture behind words. Why: "only on top blue part, not inside card". <!-- 2026-11-30: "this hover should also have dots like these", "the card hover dots should be only on top blue part not inside card" -->

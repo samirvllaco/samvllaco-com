@@ -115,7 +115,7 @@ export default function FootSig() {
       <svg className="foot-sig-svg" viewBox="-12 -14 1034 228" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="sig-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1010" y2="60">
-            <stop offset="0" stopColor="#b98a2a" /><stop offset=".25" stopColor="#f6dd8a" /><stop offset=".5" stopColor="#d4a43a" /><stop offset=".75" stopColor="#fff0b0" /><stop offset="1" stopColor="#b98a2a" />
+            <stop offset="0" stopColor="#2f6bff" /><stop offset=".25" stopColor="#8fd3ff" /><stop offset=".5" stopColor="#62c1fd" /><stop offset=".75" stopColor="#e2f0ff" /><stop offset="1" stopColor="#2f6bff" />
           </linearGradient>
         </defs>
         {SIG.d.map((d, i) => <path key={i} ref={(el) => (paths.current[i] = el)} d={d} />)}

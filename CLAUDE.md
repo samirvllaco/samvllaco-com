@@ -17,6 +17,7 @@ New owner rules go into the matching file in `.claude/rules/` (with the date), n
 - Sam speaks as I, me and my, never we, our or us.
 - Publish small updates as soon as each one is checked; do not batch.
 - Design system is enforced (owner, 29 Nov 2026): `docs/COMPONENTS.md` says when and how to use each component and token. Use semantic tokens (`--content-tertiary`, `--surface-card`, `--action-primary`...), never a raw colour. `npm run build` fails on new raw colours or off-scale corners (`scripts/ds-css.cjs`); run `npm run lint:ds` with the local server for the browser checks.
+- When Sam shares a page as a reference, build its full structure in one pass: every section in its order, its labels, its pricing and trust parts and its motion, taking the style and feel, not a copy (owner, 30 Nov 2026: "too many things not finished"). Then compare it with the reference section by section before calling it done.
 - `scripts/tasks/` holds scripts for the scheduled tasks. They are not part of the site; a run that only uses them does not need the design rules.
 
 ## SEO (owner, 13 Nov 2026)

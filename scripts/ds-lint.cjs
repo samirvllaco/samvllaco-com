@@ -11,6 +11,7 @@
 //   (off-grid also covers chips, pills, badges and tags since 30 Nov 2026, and runs at 1440, 1024 and 390.)
 //   drag-row         (1440 only) a row in main that scrolls sideways but can't be dragged with a mouse (30 Nov 2026).
 //   panel-gap        a panel (.ask-panel, [data-panel]) whose gap or edge padding is not 20px (30 Nov 2026).
+//   card-padding     a card or panel whose space below its last text differs from the space above its first text (30 Nov 2026).
 //   raw-color        (CSS) a new hex colour in a component block that has a token (--accent, --text, --muted, --line).
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
@@ -24,6 +25,7 @@ const WHY = {
   "nav-chevron": "Only menu items that open a dropdown carry a chevron; a single page has no icon, because an arrow promises a dropdown that isn't there (DESIGN.md, Interaction).",
   "drag-row": "Every row that scrolls sideways can also be dragged with a mouse; add data-drag (DragScroll) or use the swipe cards. Without it a mouse user sees a row they can't move (DESIGN.md, Interaction).",
   "panel-gap": "Panels use one gap, 20px, between every block and at the edges; empty boxes take no space (DESIGN.md, Spacing).",
+  "card-padding": "Cards and panels have the same space on all four sides, measured to the text; when the last row has its own bottom padding, the list takes it back (DESIGN.md, Spacing).",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
 let pages = process.argv.slice(2);
@@ -114,6 +116,20 @@ const BTN_OK = [".hero2-btn", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".
           if (!vis(e) || e.scrollWidth <= e.clientWidth + 4 || e.closest("table, pre, .pa-stage, [data-drag], [data-drag-own], .ask-chips")) continue;
           if (!/auto|scroll/.test(getComputedStyle(e).overflowX)) continue;
           out.push(["drag-row", (e.className || e.tagName).toString().slice(0, 40), `${e.scrollWidth}px wide in ${e.clientWidth}px`]);
+        }
+        // card-padding: space above the first text vs below the last text inside a padded card (media at an edge skips it).
+        for (const e of document.querySelectorAll("main :is([class*=card], [class*=grp], [class*=panel], [class*=box]):not(svg, svg *)")) {
+          if (!vis(e) || e.offsetHeight < 80) continue;
+          const s = getComputedStyle(e), pt = parseFloat(s.paddingTop), pb = parseFloat(s.paddingBottom);
+          if (pt < 16 || pb < 16 || (s.backgroundColor === "rgba(0, 0, 0, 0)" && s.boxShadow === "none" && s.backgroundImage === "none")) continue;
+          if (e.querySelector(":scope > :is(img, picture, video, figure):first-child, :scope > :is(img, picture, video, figure):last-child")) continue;
+          const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let top = Infinity, bot = -Infinity, n;
+          while ((n = w.nextNode())) { if (!n.textContent.trim() || !vis(n.parentElement)) continue; const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) { if (!q.height) continue; top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } }
+          // Controls at the foot (buttons, fields) count as content too.
+          for (const c of e.querySelectorAll("a.hero2-btn, button, input, textarea, select")) { if (!vis(c)) continue; const q = c.getBoundingClientRect(); top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); }
+          if (!isFinite(top)) continue;
+          const r = e.getBoundingClientRect(), gt = top - r.top, gb = r.bottom - bot;
+          if (Math.abs(gt - gb) > 6 && gb > gt) out.push(["card-padding", (e.className || e.tagName).toString().slice(0, 40), `top ${Math.round(gt)}px, bottom ${Math.round(gb)}px`]);
         }
         // panel-gap: computed even while the panel is closed.
         for (const e of document.querySelectorAll(".ask-panel, [data-panel]")) {

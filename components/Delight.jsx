@@ -12,7 +12,7 @@ function burst() {
   c.height = window.innerHeight;
   document.body.appendChild(c);
   const g = c.getContext("2d");
-  const colors = ["#62c1fd", "#f5f5f7", "#e9b84a", "#7c6cf2"];
+  const colors = ["#62c1fd", "#f5f5f7", "#2f6bff", "#7c6cf2"];
   const parts = Array.from({ length: 70 }, (_, i) => ({
     x: c.width / 2,
     y: c.height * 0.38,

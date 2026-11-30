@@ -22,6 +22,17 @@ const jsxFiles = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.jsx$/.test(f) && !/ContrastChecker/.test(f)) jsxFiles.push(p); } })(path.join(__dirname, "..", "app"));
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.jsx$/.test(f) && !/ContrastChecker/.test(f)) jsxFiles.push(p); } })(path.join(__dirname, "..", "components"));
 const jsxColor = jsxFiles.reduce((n, f) => n + (fs.readFileSync(f, "utf8").match(/["'`]#[0-9a-fA-F]{3,8}["'`]/g) || []).length, 0);
+// warm: orange, amber or gold anywhere (owner, 30 Nov 2026: "lets get rid of orange"; DESIGN.md › Color). Hue 15 to 56
+// degrees with strong colour, in globals.css and .jsx, skipping rating stars, the Slop Score bands and the hidden certificates.
+const isWarm = (r, g, b) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (!d) return false;
+  const sat = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+  return h >= 15 && h <= 56 && sat > 0.45 && l > 0.25; };
+const WARM_SKIP = /stars|star|\.b[0-4] \{|band|cert|eng-gold|--orange|mega-gold|gold-g|stopColor="#(?:fff0b3|e9b84a|b9801f|f3cf6b|ffe9a0|e2ab3b)/i;
+const warmIn = (text) => text.split("\n").filter((l) => !WARM_SKIP.test(l)).reduce((n, l) => {
+  for (const m of l.matchAll(/#([0-9a-fA-F]{6})\b/g)) if (isWarm(parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4), 16))) n++;
+  for (const m of l.matchAll(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g)) if (isWarm(+m[1], +m[2], +m[3])) n++;
+  return n; }, 0);
+const warm = warmIn(CSS) + jsxFiles.filter((f) => !/PortraitGlow|Testimonials|Footer/.test(f)).reduce((n, f) => n + warmIn(fs.readFileSync(f, "utf8")), 0);
 const BASE = path.join(__dirname, "ds-baseline.json");
 const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, "utf8")) : {};
 const bad = [];
@@ -30,7 +41,8 @@ if (base.offRadii != null && radii > base.offRadii) bad.push(`radius: ${radii - 
 if (base.hoverZoom != null && hoverZoom > base.hoverZoom) bad.push(`hover-zoom: ${hoverZoom - base.hoverZoom} new hover rules that scale up. Our hover is a layer wiping in from the left and a 3px icon nudge; never a zoom.`);
 if (base.green != null && green > base.green) bad.push(`green: ${green - base.green} new green paints outside live dots and ticks. Green means live here; chips and badges use the neutral chip.`);
 if (base.jsxColor != null && jsxColor > base.jsxColor) bad.push(`jsx-color: ${jsxColor - base.jsxColor} new raw hex colours in .jsx. Pass a token ("var(--gray-500)", "var(--accent)"); in SVG set it with style={{ fill }}.`);
-const next = { jsxColor: Math.min(jsxColor, base.jsxColor ?? jsxColor), rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)." };
+if (base.warm != null && warm > base.warm) bad.push(`warm: ${warm - base.warm} new orange, amber or gold colours. Use the brand blues (--blue-300 text and lines, --blue-500 fills); only stars and status bands stay warm.`);
+const next = { warm: Math.min(warm, base.warm ?? warm), jsxColor: Math.min(jsxColor, base.jsxColor ?? jsxColor), rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)." };
 fs.writeFileSync(BASE, JSON.stringify(next, null, 2) + "\n");
 if (bad.length) { console.error("✖ Design system check failed\n  " + bad.join("\n  ")); process.exit(1); }
-console.log(`✓ design system: ${raw} raw colours, ${radii} off-scale radii, ${hoverZoom} hover zooms, ${green} green outside status, ${jsxColor} hex in jsx (none above baseline)`);
+console.log(`✓ design system: ${raw} raw colours, ${radii} off-scale radii, ${hoverZoom} hover zooms, ${green} green outside status, ${jsxColor} hex in jsx, ${warm} warm (none above baseline)`);
