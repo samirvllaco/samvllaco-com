@@ -136,6 +136,30 @@ export default function HowIWorkMotion() {
       clearTimeout(idle);
       if (Date.now() >= snapping) idle = setTimeout(snap, 180);
     };
+    // Steps are clickable (owner, 30 Nov 2026: "this should also be clickable and animation should start where they
+    // left"): a click or Enter glides the page to that step's stretch, so the rail, the highlight and the screen run on
+    // from the step you were on to the one picked, and scrolling carries on from there. On narrower screens it brings
+    // that step's screen into the swipe row.
+    const goTo = (k) => {
+      if (mq.matches) {
+        const r = hw.getBoundingClientRect(), span = r.height - window.innerHeight;
+        if (span <= 0) return;
+        const y = Math.round(window.scrollY + r.top + MID[k] * span);
+        snapping = Date.now() + 1300; clearTimeout(idle);
+        if (window.__smooth && window.__smooth.scrollTo) window.__smooth.scrollTo(y, { duration: 1, easing: (x) => 1 - Math.pow(1 - x, 3) });
+        else window.scrollTo({ top: y, behavior: "smooth" });
+      } else if (stage && cards[k]) {
+        stage.scrollTo({ left: cards[k].offsetLeft - stage.offsetLeft - parseFloat(getComputedStyle(stage).scrollPaddingLeft || 0), behavior: "smooth" });
+      }
+    };
+    const clicks = steps.map((li, k) => {
+      li.tabIndex = 0; li.setAttribute("role", "button");
+      li.setAttribute("aria-label", `Step ${k + 1}: ${li.querySelector("b")?.textContent || ""}`);
+      const c = () => goTo(k);
+      const kd = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo(k); } };
+      li.addEventListener("click", c); li.addEventListener("keydown", kd);
+      return () => { li.removeEventListener("click", c); li.removeEventListener("keydown", kd); li.removeAttribute("tabindex"); li.removeAttribute("role"); li.removeAttribute("aria-label"); };
+    });
     const resize = () => { centre(); on(); };
     loadGsap().then((gs) => { g = gs; cur = -2; update(); });
     centre();
@@ -150,7 +174,7 @@ export default function HowIWorkMotion() {
     const doc = document.documentElement;
     const io = new IntersectionObserver(([e]) => doc.classList.toggle("hw-hide", e.isIntersecting), { rootMargin: "-20px 0px -85% 0px" });
     io.observe(hw);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); cancelAnimationFrame(raf); clearTimeout(idle); ro?.disconnect(); takeOver(false); io.disconnect(); doc.classList.remove("hw-hide"); };
+    return () => { clicks.forEach((f) => f()); window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); cancelAnimationFrame(raf); clearTimeout(idle); ro?.disconnect(); takeOver(false); io.disconnect(); doc.classList.remove("hw-hide"); };
   }, []);
   return null;
 }

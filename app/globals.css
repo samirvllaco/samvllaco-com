@@ -1302,7 +1302,7 @@ html.js [data-reveal].is-shown { opacity: 1; transform: none; }
 .wall-stick { align-content: center; }
 /* Real reviews */
 .tm-card { gap: 16px; min-height: 0; }
-.tm-stars { display: inline-flex; align-items: center; gap: 2px; color: #ff9f0a; }
+.tm-stars { display: inline-flex; align-items: center; gap: 2px; color: var(--gray-50); }
 .tm-stars b { margin-left: 8px; font-size: .875rem; font-weight: 600; color: var(--text); }
 .tm-card blockquote { font-size: 1.0625rem; }
 .tm-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -1471,8 +1471,8 @@ html.is-scrolled .brand-me img.brand-face { box-shadow: none !important; }
 .book-cal iframe, :root .book-cal iframe { height: 860px; }
 @media (max-width: 760px) { .book-cal iframe, :root .book-cal iframe { height: 1320px; } }
 /* Reviews: glowing stars, badge tags, verified line, no divider */
-.tm-stars { color: #ff9500; gap: 4px; }
-.tm-stars svg { width: 18px; height: 18px; filter: drop-shadow(0 0 6px rgba(255, 149, 0, .7)) drop-shadow(0 2px 2px rgba(120, 50, 0, .6)); }
+.tm-stars { color: var(--gray-50); gap: 4px; }
+.tm-stars svg { width: 18px; height: 18px; }
 .tm-stars svg path { fill: url(#tm-star); }
 .tm-tags li { padding: 8px 12px; font-size: .8125rem; font-weight: 500; color: var(--text); background: var(--alpha-white-08); box-shadow: none; }
 .tm-card figcaption { border-top: 0; padding-top: 8px; }
@@ -1586,7 +1586,7 @@ html.is-end .to-top { transform: none; }
 }
 
 /* 200+ reviews as one line; softer shadows and stars */
-.tm-stars svg { filter: drop-shadow(0 0 4px rgba(255, 149, 0, .35)); }
+.tm-stars svg { filter: none; } /* stars are white, no glow (owner, 30 Nov 2026: "fix colors", after "get rid of orange") */
 /* FAQ card: light grey in light mode */
 
 /* Reviews: world card with flags, local time and a dotted globe */
@@ -1613,9 +1613,9 @@ body::after { transition: opacity .35s var(--ease-out); } html.is-end body::afte
 .ts-row { display: grid; grid-template-columns: 96px 1fr 64px; align-items: center; gap: 12px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ts-row:first-child { color: var(--text); }
 .ts-t { text-align: right; }
-.ts-bar { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgba(128, 128, 128, .22) 0 37.5%, rgba(98, 193, 253, .55) 37.5% 75%, rgba(128, 128, 128, .22) 75%); }
+.ts-bar { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--alpha-white-10) 0 37.5%, var(--blue-500) 37.5% 75%, var(--alpha-white-10) 75%); }
 .ts-bar i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--card, var(--gray-990)); transition: left 1s var(--ease-out); }
-.ts-bar i.is-work { background: #34c759; }
+.ts-bar i.is-work { background: var(--white); box-shadow: 0 0 0 2px var(--card, var(--gray-990)), 0 0 0 5px rgba(98, 193, 253, .35); } /* in working hours: a soft blue halo, not green (owner, 30 Nov 2026: "fix colors") */
 /* Laurels fade to gold on hover */
 .hero-award::before { background-image: url(/laurel-gold-l.webp) !important; }
 .hero-award::after { background-image: url(/laurel-gold-r.webp) !important; }
@@ -2924,7 +2924,7 @@ main p { font-size: 1.0625rem; line-height: 1.6; }
 .sv-work b { font-size: 1.0625rem; font-weight: 600; } .sv-work span { font-size: .9375rem; color: var(--muted); line-height: 1.45; }
 @media (hover: hover) { .sv-work:has(a:hover) li:not(:hover) { opacity: .55; } .sv-work li { transition: opacity .35s var(--ease-out); } }
 .sv-quote { display: grid; justify-items: center; text-align: center; gap: 16px; }
-.sv-stars { margin: 0; font-size: 1.25rem; letter-spacing: 4px; color: #ff9f0a; }
+.sv-stars { margin: 0; font-size: 1.25rem; letter-spacing: 4px; color: var(--gray-50); }
 .sv-quote blockquote { margin: 0; max-width: 34ch; font-size: clamp(1.375rem, 2.6vw, 2.125rem); line-height: 1.3; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
 .sv-quote-by { margin: 0; font-size: .9375rem; color: var(--muted); }
 .sv-end { display: grid; justify-items: center; text-align: center; }
@@ -3463,7 +3463,7 @@ html.mega-open :is(.vid, .bw, .to-top, .eb-bar) { opacity: 0 !important; visibil
 /* Hero reviews line (owner, 15 Nov 2026): the same 5.0 and 200+ reviews as the reviews card */
 .hr-rev { display: grid; justify-items: center; gap: 8px; margin: 0; font-size: .9375rem; line-height: 1.3; }
 .hr-stars { display: inline-flex; gap: 4px; }
-.hr-stars svg { width: 17px; height: 17px; fill: #ff9f0a; filter: drop-shadow(0 0 4px rgba(255, 149, 0, .35)); }
+.hr-stars svg { width: 17px; height: 17px; fill: var(--gray-50); }
 .hr-txt b { font-weight: 600; color: var(--text); }
 .hr-txt .t2 { color: var(--muted); }
 .hr-rev.hr-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; justify-items: start; margin: 20px 0 4px; }
@@ -7703,3 +7703,14 @@ dialog.sz::backdrop { background: transparent; }
 /* Verified seal next to Sam's name (Verified.jsx): 4px after the name, centred on the line. */
 :is(.hire-name, .ec-name, .faq-who-n, .fo-brand b) { display: inline-flex; align-items: center; gap: 4px; }
 .vseal { flex: none; }
+
+/* How I work steps are clickable (owner, 30 Nov 2026: "this should also be clickable and animation should start where
+   they left"; HowIWorkMotion.jsx): pointer cursor, a soft layer that wipes in from the left on hover (the same grey as
+   the current-step box, lighter), focus ring for keyboards. The current step keeps its own box. */
+.hw-steps li[role="button"] { cursor: pointer; position: relative; outline: none; }
+.hw-steps li[role="button"]:focus-visible { box-shadow: 0 0 0 2px var(--blue-300); border-radius: var(--r-inner); }
+@media (min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .hw.hw-gs .hw-steps li[role="button"] > * { position: relative; z-index: 1; }
+  .hw.hw-gs .hw-steps li[role="button"]::after { content: ""; position: absolute; inset: 0 0 0 -12px; z-index: 0; border-radius: var(--r-inner); pointer-events: none; background: color-mix(in srgb, var(--text) 4%, transparent); clip-path: inset(0 100% 0 0 round 6px); transition: clip-path .25s var(--ease-out); }
+  .hw.hw-gs .hw-steps li[role="button"]:not(.is-cur):hover::after { clip-path: inset(0 0 0 0 round 6px); }
+}
