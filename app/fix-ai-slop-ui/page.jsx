@@ -28,7 +28,7 @@ export const metadata = {
     "27 copy-paste prompts by product designer Sam Vllaco that make an AI-built app or site look designed, plus a DESIGN.md rules file and a private video.",
   keywords: ["fix AI slop UI", "AI slop UI", "fix AI slop design", "fix AI generated website design", "vibe coding design", "DESIGN.md", "copy-paste UI prompts", "Lovable Cursor v0 Claude design prompts", "UX laws", "private video tutorial", "live AI design demo", "Sam Vllaco"],
   alternates: { canonical: "/fix-ai-slop-ui/" },
-  ...share({ title: "27 Copy-Paste Prompts to Fix AI Slop UI", description: "Make your Claude, Cursor, Lovable or v0 app look designed. 27 prompts, a DESIGN.md rules file and a private video.", url: "/fix-ai-slop-ui/", image: "/og/fix-ai-slop-ui.jpg", alt: "The book 27 Copy-Paste Prompts to Fix AI Slop UI by Sam Vllaco" }),
+  ...share({ title: "27 Copy-Paste Prompts to Fix AI Slop UI", description: "Make your Claude, Cursor, Lovable or v0 app look designed. 27 prompts, a DESIGN.md rules file and a private video.", url: "/fix-ai-slop-ui/", image: "/og/fix-ai-slop-ui.jpg?v=2", alt: "The book 27 Copy-Paste Prompts to Fix AI Slop UI by Sam Vllaco" }),
 };
 
 const BOOK_LD = {
@@ -37,7 +37,7 @@ const BOOK_LD = {
   "@id": `${SITE.url}/fix-ai-slop-ui/#product`,
   name: "27 Copy-Paste Prompts to Fix AI Slop UI",
   description: "An ebook with 27 steps and copy-paste prompts that make an AI-built website or app look designed, a DESIGN.md rules file, PROMPTS.md, SCORECARD.md, UX-LAWS.md and a private 15 to 30 minute video.",
-  image: [`${SITE.url}/og/fix-ai-slop-ui.jpg`, `${SITE.url}/book-cover.webp`],
+  image: [`${SITE.url}/og/fix-ai-slop-ui.jpg?v=2`, `${SITE.url}/book-cover.webp`],
   category: "Ebook",
   brand: { "@type": "Brand", name: "Sam Vllaco" },
   author: { "@id": PERSON_ID },
@@ -191,7 +191,7 @@ export default function Ebook() {
         <div className="eb-cover eb-stage">
           {/* Only the book (owner, 28 Nov 2026: "keep only the book"); the before and after shots are gone from the hero. */}
           {/* The 3D book (owner, 28 Nov 2026, after spectup.com): still on load, turns toward the pointer */}
-          <Book3D className="eb-b3" still eager src="/ebook/cover.webp?v=2" srcSet="/ebook/cover-520.webp?v=1 520w, /ebook/cover.webp?v=2 936w" sizes="(max-width: 720px) 220px, 340px" alt="Cover of 27 Copy-Paste Prompts to Fix AI Slop UI" />
+          <Book3D className="eb-b3" still eager src="/ebook/cover.webp?v=3" srcSet="/ebook/cover-520.webp?v=3 520w, /ebook/cover.webp?v=3 936w" sizes="(max-width: 720px) 220px, 340px" alt="Cover of 27 Copy-Paste Prompts to Fix AI Slop UI" />
         </div>
       </header>
 
@@ -223,7 +223,7 @@ export default function Ebook() {
       <section className="eb-sec">
         <p className="eb-eyebrow">Free preview</p>
         <h2>Look <span className="t2">inside</span></h2>
-        <FlipBook pages={[1, 2, 3, 4].map((i) => `/ebook/page-${i}.webp?v=2`)}>
+        <FlipBook pages={[1, 2, 3, 4].map((i) => `/ebook/page-${i}.webp?v=3`)}>
           <p className="fb-k">55 more pages inside</p>
           <h3>All 27 prompts, <span className="t2">ready to paste</span></h3>
           <ul>
@@ -262,7 +262,7 @@ export default function Ebook() {
 
       <section className="eb-sec eb-band">
         <p className="eb-eyebrow">The 27 steps</p>
-        <div className="eb-cov-h"><h2>All 27 <span className="t2">steps</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
+        <div className="eb-cov-h"><h2>All 27 <span className="t2">steps</span></h2><img className="eb-cov" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
         <div className="eb-steps">
           {STEPS.map(([title, sub, items], gi) => {
             const bonus = gi === 3;
@@ -364,7 +364,7 @@ export default function Ebook() {
 
       <section className="eb-sec eb-why eb-band">
         <p className="eb-eyebrow">Why it works</p>
-        <div className="eb-cov-h"><h2>Why this book is <span className="t2">different</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
+        <div className="eb-cov-h"><h2>Why this book is <span className="t2">different</span></h2><img className="eb-cov" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
         <p className="eb-why-lede">I started with prompt packs too. Paste, get a nicer page, move on. Then the next page looked just as AI-made, and I had no idea why. The fix was not a better prompt. It was <em className="scr">knowing the rules behind it.</em></p>
         <p className="eb-why-lede">So this book does not just hand you prompts. It teaches you why each fix works, so you can repeat it on anything you build.</p>
         <div className="eb-why-grid">
@@ -396,7 +396,7 @@ export default function Ebook() {
 
       <section className="eb-sec eb-sys" aria-labelledby="eb-sys-h">
         <p className="eb-eyebrow">The system</p>
-        <div className="eb-cov-h"><h2 id="eb-sys-h">A system, <span className="t2">not a pile of prompts</span></h2><img className="eb-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
+        <div className="eb-cov-h"><h2 id="eb-sys-h">A system, <span className="t2">not a pile of prompts</span></h2><img className="eb-cov" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
         <p className="eb-why-lede">Prompts fix a page once. This is a loop you can <em className="scr">run on every page you build.</em></p>
         <ol className="eb-sys-l">
           <li><span>1</span><b>Rules</b><p>DESIGN.md gives your AI your spacing, colors, type, icons and copy rules, so it stops guessing.</p><code>DESIGN.md</code></li>
@@ -453,7 +453,7 @@ export default function Ebook() {
         </svg>
         <div className="ef-one">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ef-book" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+          <img className="ef-book" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" decoding="async" aria-hidden="true" />
           <div className="ef-one-copy">
             <p className="pn-k">One fix for all three</p>
             <h3>Different fears. <span className="t2">Same cause.</span></h3>
@@ -523,7 +523,7 @@ export default function Ebook() {
         <div className="eb-pk-grid">
           <article className="eb-pk-card is-main dark-island">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="eb-pk-media eb-pk-book" src="/ebook/cover-520.webp?v=1" width="936" height="1326" alt="" loading="lazy" />
+            <img className="eb-pk-media eb-pk-book" src="/ebook/cover-520.webp?v=3" width="936" height="1326" alt="" loading="lazy" />
             <p className="eb-pk-k">The full book</p>
             <h3>27 Copy-Paste Prompts</h3>
             <p className="eb-pk-price">{PRICE}<span>one-time</span></p>
@@ -561,7 +561,7 @@ export default function Ebook() {
               <img src="/me/ai/ai5-128.webp?v=1" width="128" height="128" alt="Sam Vllaco" loading="lazy" />
               <i className="eb-pk-plus" aria-hidden="true">+</i>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="eb-pk-mini" src="/ebook/cover-520.webp?v=1" width="936" height="1326" alt="The book" loading="lazy" />
+              <img className="eb-pk-mini" src="/ebook/cover-520.webp?v=3" width="936" height="1326" alt="The book" loading="lazy" />
               <span><b>Sam Vllaco</b>Review + the book</span>
             </div>
             <p className="eb-pk-k">Most complete</p>
@@ -627,7 +627,7 @@ export default function Ebook() {
       <div className="eb-sec eb-faqwrap eb-band">
         <Faq items={FAQ.map(([q, a]) => ({ q, a }))} a="Questions" b="before you buy" bg="#0e0e10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="faq-photo eb-faq-cov" src="/book-cover.webp?v=2" width="300" height="400" alt="" loading="lazy" />
+          <img className="faq-photo eb-faq-cov" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" />
           <p className="faq-go"><Buy label={<>Get the book <span className="eb-pill">{PRICE}</span></>} /></p>
           <p className="faq-mail">Or email me at <b>{EMAIL}</b></p>
         </Faq>

@@ -8,7 +8,7 @@ import { loadGsap } from "../lib/gsapLoad";
 // it at rest.
 // still: no slide-in and no shelf, only the pointer turn (for above the fold, where nothing may move on load);
 // eager: the image is the page's LCP.
-export default function Book3D({ src = "/ebook/cover-520.webp?v=1", srcSet, sizes = "240px", alt = "", className = "", still = false, eager = false }) {
+export default function Book3D({ src = "/ebook/cover-520.webp?v=3", srcSet, sizes = "240px", alt = "", className = "", still = false, eager = false }) {
   const root = useRef(null);
   useEffect(() => {
     const el = root.current;

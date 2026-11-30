@@ -99,7 +99,7 @@ export default function FlipBook({ pages, children }) {
     if (!it) return <div className="fb-blank" />;
     if (it.cta) return <div className="fb-cta">{children}</div>;
     // eslint-disable-next-line @next/next/no-img-element
-    if (it.cover) return <img src="/ebook/cover.webp?v=1" width="936" height="1326" alt="Front cover of 27 Copy-Paste Prompts to Fix AI Slop UI" loading="lazy" draggable="false" />;
+    if (it.cover) return <img src="/ebook/cover.webp?v=3" width="936" height="1326" alt="Front cover of 27 Copy-Paste Prompts to Fix AI Slop UI" loading="lazy" draggable="false" />;
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={it.src} width="936" height="1326" alt={it.alt} loading="lazy" draggable="false" />;
   };

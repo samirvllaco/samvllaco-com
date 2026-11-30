@@ -38,7 +38,7 @@ export default function BookPopup() {
       <button type="button" className="bw-tab" aria-expanded={open} aria-controls="bw-card" onPointerDown={(e) => { ptr.current = e.pointerType; }}
         onClick={() => { if (ptr.current !== "mouse") setOpen((v) => !v); ptr.current = ""; }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/book-cover.webp?v=2" width="300" height="400" alt="" />
+        <img src="/book-cover.webp?v=3" width="300" height="400" alt="" />
         <span className="bw-price">27 AI slop fixes</span>
         <span className="sr-only">Show my book</span>
       </button>
@@ -49,7 +49,7 @@ export default function BookPopup() {
         </button>
         <div className="bw-top">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bw-cover" src="/ebook/cover-520.webp?v=1" width="936" height="1326" alt="" loading="lazy" />
+          <img className="bw-cover" src="/ebook/cover-520.webp?v=3" width="936" height="1326" alt="" loading="lazy" />
           <div>
             <p className="bw-k">AI slop fix</p>
             <p className="bw-t">Your AI design looks generated?</p>
