@@ -7110,28 +7110,32 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 .dd-flow { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr) 32px minmax(0, 1fr); align-items: center; }
 .dd-pane { display: grid; gap: 8px; min-width: 0; margin: 0; }
 .dd-pane figcaption { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; font-weight: 500; color: var(--muted); }
-.dd-pane figcaption i { width: 8px; height: 8px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 8px rgba(167, 139, 250, .7); }
+.dd-pane figcaption i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-300); box-shadow: 0 0 8px var(--alpha-blue-70); } /* 30 Nov 2026: one blue, like the cells above (owner: "design code live should be same way vector like other top") */
 .dd-code figcaption i { background: var(--blue-300); box-shadow: 0 0 8px var(--alpha-blue-70); }
-.dd-live figcaption i { background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, .7); }
-.dd-stage { position: relative; height: 196px; overflow: hidden; border-radius: var(--r-inner); box-shadow: inset 0 0 0 1px var(--alpha-white-08), 0 16px 32px -20px var(--alpha-black-80); }
-.dd-canvas { display: grid; place-items: center; background: radial-gradient(rgba(17, 17, 18, .12) 1px, transparent 1.4px) 0 0 / 12px 12px, #f2f2f4; }
-.dd-card { display: grid; gap: 4px; justify-items: start; width: min(84%, 200px); padding: 16px; border-radius: 8px; background: var(--white); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 8px 20px -10px var(--alpha-black-25); }
-.dd-card b { font-size: .875rem; font-weight: 600; color: var(--gray-990); letter-spacing: -.01em; }
-.dd-card > span { font-size: .75rem; color: #55555c; }
-.dd-btn { position: relative; margin-top: 8px; padding: 6px 12px; border-radius: 4px; font-size: .75rem; font-style: normal; font-weight: 600; color: var(--white); background: var(--blue-550); }
+.dd-design figcaption i { opacity: .55; } .dd-code figcaption i { opacity: .8; }
+.dd-stage { position: relative; height: 196px; overflow: hidden; border-radius: var(--r-inner); background: radial-gradient(var(--alpha-white-08) 1px, transparent 1.4px) 0 0 / 12px 12px; box-shadow: inset 0 0 0 1px var(--alpha-white-10); }
+.dd-canvas { display: grid; place-items: center; }
+/* Design pane: the card is a wireframe (hairline outline, grey text, outlined button); the live pane fills it in. */
+.dd-card { display: grid; gap: 4px; justify-items: start; width: min(84%, 200px); padding: 16px; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--alpha-white-24, var(--alpha-white-20)); }
+.dd-card-live { background: var(--gray-850); box-shadow: inset 0 0 0 1px var(--alpha-white-12), 0 12px 28px -16px var(--alpha-black-80); }
+.dd-card b { font-size: .875rem; font-weight: 600; color: var(--text); letter-spacing: -.01em; }
+.dd-design .dd-card b { color: var(--muted); }
+.dd-card > span { font-size: .75rem; color: var(--muted); }
+.dd-btn { position: relative; margin-top: 8px; padding: 4px 12px; border-radius: 4px; font-size: .75rem; font-style: normal; font-weight: 600; color: var(--white); background: var(--blue-550); }
+.dd-design .dd-btn { color: var(--blue-300); background: transparent; box-shadow: inset 0 0 0 1px var(--alpha-blue-60); }
 .dd-sel { position: absolute; inset: -4px; outline: 1.5px solid #0d99ff; pointer-events: none; }
 .dd-sel i { position: absolute; width: 6px; height: 6px; margin: -3px; background: var(--white); box-shadow: 0 0 0 1.5px #0d99ff; }
 .dd-sel i:nth-child(1) { left: 0; top: 0; } .dd-sel i:nth-child(2) { right: 0; top: 0; margin: -3px -3px 0 0; } .dd-sel i:nth-child(3) { left: 0; bottom: 0; margin: 0 0 -3px -3px; } .dd-sel i:nth-child(4) { right: 0; bottom: 0; margin: 0 -3px -3px 0; }
 .dd-sel s { position: absolute; left: -1.5px; top: calc(100% + 6px); padding: 2px 6px; border-radius: 3px; font-size: .6875rem; font-weight: 600; text-decoration: none; white-space: nowrap; color: var(--white); background: #0a6fd6; }
-.dd-code .dd-stage { background: #0b0b0c; }
+.dd-code .dd-stage { background: transparent; }
 .dd-code pre { display: grid; margin: 0; padding: 14px 12px; font: 500 .71875rem/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #e6e6ea; white-space: pre; overflow: hidden; }
 .dd-ln { display: block; padding: 0 6px; border-radius: 3px; }
 .dd-hl { background: rgba(98, 193, 253, .08); }
 .dd-no { display: inline-block; width: 18px; margin-right: 8px; text-align: right; color: #8a8a90; }
 .dd-t { color: #7cc8ff; } .dd-a { color: #c9b2ff; } .dd-v { color: #ffbf7a; } .dd-x { color: #f2f2f4; }
-.dd-browser { display: grid; grid-template-rows: 28px 1fr; background: #f2f2f4; }
-.dd-bar { display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #1c1c1f; }
-.dd-bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3f; }
+.dd-browser { display: grid; grid-template-rows: 28px 1fr; }
+.dd-bar { display: flex; align-items: center; gap: 8px; padding: 0 12px; box-shadow: inset 0 -1px 0 var(--alpha-white-10); }
+.dd-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--alpha-white-12); }
 .dd-bar span { margin-left: 8px; font-size: .6875rem; color: var(--gray-400); white-space: nowrap; }
 .dd-page { display: grid; place-items: center; }
 .dd-ring { position: absolute; inset: -4px; border-radius: 8px; box-shadow: 0 0 0 2px var(--blue-500); opacity: 0; pointer-events: none; }
