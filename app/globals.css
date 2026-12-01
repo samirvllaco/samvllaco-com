@@ -4565,10 +4565,6 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .ask-badge { position: relative; flex: none; width: 36px; height: 36px; margin-top: 8px; }
 .ask-badge img { display: block; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #1c1c1e, 0 0 0 3px rgba(143, 125, 255, .6), 0 0 16px -2px rgba(143, 125, 255, .6); }
 /* A small wizard hat on Sam's photo: the AI that speaks for him. */
-.ask-hat { position: absolute; left: 50%; top: -19px; translate: -44% 0; rotate: 10deg; overflow: visible; filter: drop-shadow(0 2px 4px var(--alpha-black-50)); }
-.ask-hat path { fill: #7b5cff; stroke: #c4b8ff; stroke-width: 1.2; stroke-linejoin: round; }
-.ask-hat path:first-child { fill: none; stroke: #8f7dff; stroke-width: 2.4; stroke-linecap: round; }
-.ask-hat .ask-star { fill: #62c1fd; stroke: none; }
 .ask-live { display: inline-block; width: 6px; height: 6px; margin: 0 6px 1px 0; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 3px rgba(48, 209, 88, .18); }
 .ask-head .ask-title { margin: 0; font-size: 1rem; line-height: 1.375; font-weight: 500; letter-spacing: -.01em; }
 .ask-head p:not(.ask-title) { margin: 0; font-size: .8125rem; line-height: 1.4; color: var(--gray-400); }
@@ -4836,8 +4832,6 @@ html.is-live .ask-pill::before { animation-play-state: running; }
   @keyframes ask-key { from { scale: .82; } }
   .ask-send svg, .ask-x svg { transition: translate .35s var(--spring), rotate .35s var(--spring); }
   /* While it thinks, the wizard hat sways a little. */
-  .ask-panel.is-busy .ask-hat { animation: ask-hat 1.4s var(--ease-wind, ease-in-out) infinite; transform-origin: 30% 95%; }
-  @keyframes ask-hat { 0%, 100% { rotate: 10deg; } 50% { rotate: -4deg; } }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ask-send:not(:disabled):hover svg { translate: 0 -2px; }
@@ -4848,7 +4842,6 @@ html.is-live .ask-pill::before { animation-play-state: running; }
   @keyframes ask-down { to { translate: 0 100%; } }
   .ask-panel.is-closing { animation-duration: .24s; }
 }
-@media (prefers-reduced-motion: reduce) { .ask-chips li > *, .ask-meta, .ask-send, .ask-panel.is-busy .ask-hat { animation: none; } }
 
 
 /* ==========================================================================
@@ -7195,7 +7188,6 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    sideways strip, gone once the chat has started, and more room between the parts of the sheet. */
 @media (max-width: 640px) {
   :root:root .ask-panel { gap: 20px; padding-inline: 24px; /* every gap and edge 20 to 24 (owner, 30 Nov 2026: "when it opens make equal spacing everywhere") */ }
-  :root:root .ask-hat { display: none; }
   :root:root .ask-head { gap: 12px; padding-bottom: 20px; }
   /* One row that scrolls sideways and fades at the edges (owner, 29 Nov 2026: "same line, not break, fade and scrollable so we earn space"). */
   :root:root .ask-chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; -webkit-mask-image: linear-gradient(to right, transparent 0, var(--black) 24px, var(--black) calc(100% - 48px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, var(--black) 24px, var(--black) calc(100% - 48px), transparent 100%); }
@@ -8429,3 +8421,17 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :root:root .fa-split .fap { display: flex; flex-direction: column; }
   :root:root .fa-split .fap-stat { align-self: flex-end; }
 }
+
+/* Ask Sam's AI face (owner, 1 Dec 2026: "remove the wizard hat, make it more premium, glow stroke, animated liquid
+   metal"): no hat; a 2px liquid-metal ring runs round the photo, a chrome sweep (white, silver, graphite, a touch of
+   the brand ice blue) that turns slowly, with a soft blur of the same metal behind it. Faster while the AI is answering;
+   waits for the first interaction like every loop; still for reduced motion. */
+@property --lm { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root:root .ask-badge { isolation: isolate; border-radius: var(--r-inner); }
+:root:root .ask-badge img { border-radius: var(--r-inner); box-shadow: none; }
+.ask-badge::before, .ask-badge::after { content: ""; position: absolute; pointer-events: none; border-radius: calc(var(--r-inner) + 2px); background: conic-gradient(from var(--lm), var(--white), var(--gray-400), var(--gray-750), var(--gray-200), var(--blue-300), var(--white), var(--gray-500), var(--gray-850), var(--white)); animation: ask-lm 5s linear infinite; }
+.ask-badge::before { inset: -2px; z-index: 1; padding: 2px; -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
+.ask-badge::after { inset: -4px; z-index: -1; filter: blur(8px); opacity: .45; }
+.ask-panel.is-busy .ask-badge::before, .ask-panel.is-busy .ask-badge::after { animation-duration: 1.6s; }
+@keyframes ask-lm { to { --lm: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .ask-badge::before, .ask-badge::after { animation: none; } }

@@ -322,7 +322,6 @@ export default function AskSam() {
             <span className="ask-badge" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/sam-face-144.webp?v=1" width="40" height="40" alt="" />
-              <svg className="ask-hat" viewBox="0 0 32 28" width="30" height="26"><path d="M3 24.5c6-2.6 20-2.6 26 0" /><path d="M7 23.4 17.5 2.5c.6-1.2 2.3-.7 2.2.6L21.8 22.6" /><path className="ask-star" d="m15.2 13.6.7 1.8 1.9.1-1.5 1.2.5 1.8-1.6-1-1.6 1 .5-1.8-1.5-1.2 1.9-.1z" /></svg>
             </span>
             <div>
               <p id="ask-h" className="ask-title">Ask Sam's AI</p>
