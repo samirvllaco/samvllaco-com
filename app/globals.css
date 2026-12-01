@@ -5286,8 +5286,6 @@ html.on-light body::after { opacity: 0; }
 .intro { position: fixed; inset: 0; z-index: 100000; display: grid; place-content: center; justify-items: center; transition: opacity .5s var(--ease-out), visibility 0s linear .5s; }
 html:not(.js) .intro, html.no-intro .intro { display: none; }
 html.intro-out .intro { opacity: 0; visibility: hidden; pointer-events: none; }
-.intro-half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--gray-950); will-change: transform; }
-.intro-top { top: 0; } .intro-bot { bottom: 0; }
 .intro-rail { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--alpha-white-12); transform: scaleY(0); transform-origin: 50% 0; }
 .intro-l { left: calc(50% - 96px); } .intro-r { left: calc(50% + 96px); transform-origin: 50% 100%; }
 .intro-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--alpha-white-12); transform: scaleX(0); }
@@ -8287,3 +8285,15 @@ svg path[d^="M0 0Z"] { fill: currentColor !important; stroke: none !important; f
 @media (max-width: 1100px) { .dl-read .dl-pct { top: calc(var(--hb, 0px) + 8px); } }
 .dl-read { --p: 0; }
 .dl-read .dl-pct { left: clamp(28px, calc(var(--p) * 100%), calc(100% - 28px)); }
+/* Intro loader, columns and count (owner, 1 Dec 2026, after abdulqaharusman.com): ten dark columns cover the page and
+   lift away left to right; a 0 to 100% count (tabular figures, a CSS counter on a registered property) runs under the
+   name while the photo opens. GSAP lifts the columns; without it the same lift runs in CSS. */
+@property --ip { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.intro-col { position: absolute; top: 0; bottom: 0; left: calc(var(--c) * 10%); width: calc(10% + 1px); background: var(--gray-950); will-change: transform; }
+.intro-pct { position: absolute; z-index: 1; left: 0; right: 0; top: calc(50% + 100px); text-align: center; font-size: .75rem; font-weight: 500; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--muted); counter-reset: ip var(--ip); }
+.intro-pct::after { content: counter(ip) "%"; }
+html:is(.intro-gs, .intro-css) .intro-pct { animation: intro-count .75s cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes intro-count { from { --ip: 0; } to { --ip: 100; } }
+html.intro-css.intro-out .intro { opacity: 1; transition: opacity .3s linear .6s, visibility 0s linear .9s; }
+html.intro-css.intro-out .intro-col { transform: translateY(-100%); transition: transform .6s cubic-bezier(.87, 0, .13, 1) calc(var(--c) * 35ms); }
+html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .intro-line) { opacity: 0; transition: opacity .2s; }
