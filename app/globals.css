@@ -6573,7 +6573,7 @@ html:has(.bw .bw-tab) body:not(:has(.case-fab)) .ask-pill.is-side { --ask-left: 
    or a resources section as a band keeps the section rhythm around it; the orange "Example" label darkens on white. */
 :root:root:root .page > :is(.svc-group, .sv-sec).band-light { margin-top: calc(var(--sec) / 2) !important; }
 :root:root:root .page > :is(.svc-group, .sv-sec).band-light + * { margin-top: calc(var(--sec) / 2) !important; }
-:root:root .band-light .svc-ex span { color: #a8590a; }
+:root:root .band-light:not(.is-dim) .svc-ex span { color: var(--blue-500); } /* brand blue on white, never orange (owner, 30 Nov 2026 colour rule) */
 
 /* FAQ card LinkedIn mark: fixed colours so it shows at once with the band (owner, 28 Nov 2026: "the LinkedIn logo
    appears after a lag"); it was tied to tokens that animate in at different speeds. */
@@ -8856,3 +8856,26 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    and the bento sections is off, the pointer-reactive canvas (HeroDots) is gone and the proof panel's dots too. The
    card hover's square field is a different pattern and stays. */
 .hero2::before, .faq::before, .book-band::before, .eb-end::before, .bx-sec:has(.ms-grid)::before, .bx-sec:has(.pr-grid)::before, main > .page:not(:has(> .hero2))::before { content: none !important; }
+
+/* Card hover, Loom pass (owner, 1 Dec 2026: "the lights should be square, the same size as the dots; the squares should be
+   the same and just the light appears on one of the squares; no additional light up here, it breaks the flow; concentrate
+   everything more on top so there is room to read; the light mode is broken"). One even field of 2px squares on a 4px
+   grid (every square the same strength), packed in the top band and gone by 32%; no sweeping shine and no brightness
+   patches; the only lights are single squares (GradHover). The blue wash stops by 46%. On a light band the wash is a pale
+   blue, the squares and lights are brand blue and the words keep their own dark greys. */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card) { --gh-wash: var(--blue-550); --gh-wash-2: var(--blue-900); --gh-sq: var(--blue-300); }
+:root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card) { --gh-wash: color-mix(in srgb, var(--blue-500) 16%, var(--white)); --gh-wash-2: color-mix(in srgb, var(--blue-500) 6%, var(--white)); --gh-sq: var(--blue-500); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::before { background: linear-gradient(180deg, var(--gh-wash) 0%, var(--gh-wash-2) 22%, transparent 46%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+  background: var(--gh-sq);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat, linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 14%, transparent 32%) no-repeat;
+  -webkit-mask-composite: source-in;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat intersect, linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 14%, transparent 32%) no-repeat;
+  opacity: calc(var(--gh-o, 0) * .45);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover::after { animation: gh-rise .25s linear infinite; will-change: mask-position; }
+}
+@keyframes gh-rise { from { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; } to { -webkit-mask-position: 0 -4px, 0 0; mask-position: 0 -4px, 0 0; } }
+@media (hover: hover) and (pointer: fine) { :root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover { --muted: var(--gray-600); --gray-400: var(--gray-600); --gray-500: var(--gray-600); } }
+:root:root:root .band-light:not(.is-dim) .gh-sp i { background: var(--blue-500); box-shadow: none; }
