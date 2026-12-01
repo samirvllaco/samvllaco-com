@@ -42,7 +42,9 @@ function Thinking() {
     </span>
   );
 }
-const HIDE = ["/fix-ai-slop-ui/", "/book/"];
+// Off on pages that are one form or one tool, where the pill sat on top of the work (owner, Loom 1 Dec 2026: "remove or
+// hide AI, put it somewhere else, so it doesn't interfere").
+const HIDE = ["/fix-ai-slop-ui/", "/book/", "/free-audit/", "/slop-score/", "/tools/"];
 const ERR = {
   rate: "You've asked a lot this hour. Start a project and Sam answers you himself.",
   cap: "The assistant is busy today. Start a project or email Sam.",
@@ -282,7 +284,9 @@ export default function AskSam() {
   // In the middle by default; on a single case study or article it is a small key at the bottom left, beside the
   // ebook tab, labelled AI, that opens out on hover (owner, 28 Nov 2026: "Ask Sam's AI should be in the middle; only on
   // single work and single blog it can be on the left, name it AI, no black dot").
-  const side = /^\/(work|writing)\/[^/]+\/?$/.test(path);
+  // A small key at the bottom left on every page but home (owner, Loom 1 Dec 2026: "or just put it as an icon on the left
+  // so it doesn't interfere"); home keeps the pill in the middle.
+  const side = path !== "/";
   // After the first full answer, the panel offers the call: the one next step that converts.
   const answered = !busy && msgs.some((m) => m.role === "assistant" && m.content);
 

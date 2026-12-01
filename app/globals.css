@@ -7331,20 +7331,20 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    --gh-x/--gh-y (the lean toward the pointer, in %). Cards with a picture on top (tools, What I do) get the rich band
    behind the picture, so only its rim of light shows; text cards (services, resources) get the soft wash, dark enough
    that muted words keep 4.5:1 over its brightest part. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card) { position: relative; isolation: isolate; overflow: hidden; }
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; opacity: var(--gh-o, 0); filter: blur(24px); transform: translate(calc(var(--gh-x, 0) * 1%), calc(var(--gh-y, 0) * 1%)) rotate(calc(var(--gh-r, 0) * 1deg)) scale(var(--gh-s, 1));
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap) { position: relative; isolation: isolate; overflow: hidden; }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; opacity: var(--gh-o, 0); filter: blur(24px); transform: translate(calc(var(--gh-x, 0) * 1%), calc(var(--gh-y, 0) * 1%)) rotate(calc(var(--gh-r, 0) * 1deg)) scale(var(--gh-s, 1));
   background: linear-gradient(170deg, rgba(226, 240, 255, .5) 0%, rgba(98, 193, 253, .52) 13%, rgba(47, 107, 255, .78) 27%, rgba(24, 52, 170, .45) 39%, rgba(14, 14, 16, 0) 52%, rgba(14, 14, 16, 0) 74%, rgba(47, 107, 255, .12) 92%, rgba(98, 193, 253, .08) 100%); }
 :is(.svc-card, .rs-grid a, .ig-news)::before { background: linear-gradient(160deg, rgba(47, 107, 255, .22) 0%, rgba(47, 107, 255, .1) 28%, rgba(14, 14, 16, 0) 52%, rgba(14, 14, 16, 0) 72%, rgba(47, 107, 255, .1) 100%); }
 /* Dot field on the gradient hover (owner, 30 Nov 2026: "this hover should also have dots like these"): a 12px grid of
    1.5px brand-blue dots fades in with the streak (same --gh-o) and shows only in a soft pool that follows the pointer
    (--gh-x), only in the lit blue band at the top of the card, never behind the words (owner, 30 Nov 2026: "dots only on
    top blue part, not inside card"). Under the content, like the streak. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--gh-o, 0) * .7);
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--gh-o, 0) * .7);
   background: radial-gradient(circle, var(--blue-300) 0 .75px, transparent 1.25px) 0 0 / 12px 12px;
   -webkit-mask: radial-gradient(70% 38% at calc(50% + var(--gh-x, 0) * 4%) 0%, black 0%, var(--alpha-black-35) 50%, transparent 100%);
           mask: radial-gradient(70% 38% at calc(50% + var(--gh-x, 0) * 4%) 0%, black 0%, var(--alpha-black-35) 50%, transparent 100%); }
 :is(.svc-card, .rs-grid a, .ig-news)::after { opacity: calc(var(--gh-o, 0) * .6); } /* text cards: dots stay behind the words */
-@media (prefers-reduced-motion: reduce) { :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after { opacity: calc(var(--gh-o, 0) * .5); } }
+@media (prefers-reduced-motion: reduce) { :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after { opacity: calc(var(--gh-o, 0) * .5); } }
 
 /* Wireframe mask on the About portrait (owner, 29 Nov 2026; AboutMesh.jsx): a 3D shell of rings and meridians round the
    lower face, over the photo and its layers, under the hover lens and the plan, design, build panel. */
@@ -8398,29 +8398,29 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    title at section size (40/48), 16px lede, 48px fields 16px apart, a 3-line note field, the "how it works" steps as one
    quiet row of titles, the panel's rhythm 20px. Shorter or narrower screens keep the scrolling layout. */
 @media (min-width: 1100px) and (min-height: 820px) {
-  :root:root .wrap.page.fa-split { box-sizing: border-box; height: calc(100svh - var(--head-h, 113px)); min-height: 0; padding-top: 32px; padding-bottom: 96px; align-items: stretch; gap: 48px; }
+  :root:root .wrap.page.fa-split { box-sizing: border-box; height: calc(100svh - var(--head-h, 113px)); min-height: 0; padding-top: 32px; padding-bottom: 40px; align-items: stretch; gap: 48px; }
   :root:root .fa-split > .fa { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
   :root:root .fa-split .fa-head { gap: 12px; }
-  :root:root .fa-split .fa-head h1 { font-size: 2.5rem; line-height: 3rem; letter-spacing: -.035em; }
+  :root:root .fa-split .fa-head h1 { font-size: 2rem; line-height: 2.5rem; letter-spacing: -.035em; }
   :root:root .fa-split .fa-lede { font-size: 1rem; line-height: 1.5rem; }
   :root:root .fa-split .fa-form, :root:root .fa-split .fa-grid { gap: 16px; }
   :root:root .fa-split .fa-f { gap: 8px; }
   :root:root .fa-split .fa-f > span { font-size: .875rem; line-height: 1.25rem; }
-  :root:root .fa-split .sx-input:not(textarea) { height: 48px; }
-  :root:root .fa-split .fa-ta { height: 96px; min-height: 96px; resize: none; }
+  :root:root .fa-split .sx-input:not(textarea) { height: 44px; }
+  :root:root .fa-split .fa-ta { height: 88px; min-height: 88px; resize: none; }
   :root:root .fa-split .fa-small { display: none; }
   :root:root .fa-split .fa-steps { margin-top: auto; gap: 16px; }
   :root:root .fa-split .fa-steps li { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: center; }
   :root:root .fa-split .fa-steps b { width: 24px; height: 24px; font-size: .75rem; }
   :root:root .fa-split .fa-steps span { font-size: .875rem; line-height: 1.25rem; }
   :root:root .fa-split .fa-steps small { display: none; }
-  :root:root .fa-split .fap { position: static; height: 100%; min-height: 0; gap: 20px; padding: 32px 32px 0; }
+  :root:root .fa-split .fap { position: static; height: 100%; min-height: 0; gap: 16px; padding: 24px 24px 0; }
   :root:root .fa-split .fap-q { gap: 16px; }
-  :root:root .fa-split .fap-q blockquote { font-size: 1.75rem; line-height: 2.25rem; }
+  :root:root .fa-split .fap-q blockquote { font-size: 1.125rem; line-height: 1.75rem; }
   :root:root .fa-split .fap-stat { padding: 16px 20px; }
   :root:root .fa-split .fap-stat b { font-size: 2.5rem; line-height: 2.5rem; }
-  :root:root .fa-split .fap-logos { margin: 0 -32px; }
-  :root:root .fa-split .fap-logos li { height: 72px; }
+  :root:root .fa-split .fap-logos { margin: 0 -24px; }
+  :root:root .fa-split .fap-logos li { height: 56px; }
 }
 @media (min-width: 1100px) and (min-height: 820px) {
   :root:root .fa-split > .fa { gap: 20px; }
@@ -8479,7 +8479,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    laid back in perspective like a lit floor, that twinkle as soft light patches drift across them. The colour is the
    token; the squares, the pool at the top band (still never behind the words) and the drifting patches are three mask
    layers intersected. Only while hovered (it rides the same --gh-o as the streak); still for reduced motion. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   inset: -10% -20% 0; background: var(--blue-300); transform-origin: 50% 0; transform: perspective(520px) rotateX(38deg) rotateZ(-8deg);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='4' y='4' width='4' height='4' rx='.6' fill='black'/%3E%3C/svg%3E") 0 0 / 12px 12px,
     radial-gradient(70% 45% at calc(50% + var(--gh-x, 0) * 4%) 0%, var(--black) 0%, var(--alpha-black-35) 55%, transparent 100%),
@@ -8496,7 +8496,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 }
 :is(.svc-card, .rs-grid a, .ig-news)::after { opacity: calc(var(--gh-o, 0) * .85); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover::after { animation: gh-twinkle 3.2s linear infinite; }
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover::after { animation: gh-twinkle 3.2s linear infinite; }
 }
 @keyframes gh-twinkle { to { -webkit-mask-position: 0 0, 0 0, 60% 140%, -90% 110%, 0 0; mask-position: 0 0, 0 0, 60% 140%, -90% 110%, 0 0; } }
 
@@ -8544,10 +8544,10 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    squares on a 16px grid, tilted back and turned a little, cover it, brighter toward the foot; two soft light patches
    drift across them while hovered so they twinkle. Text cards (services, resources, newsletter) keep a darker foot so
    the words stay readable. Reduced motion: no drift. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::before { inset: 0; filter: none; transform: none; opacity: var(--gh-o, 0);
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { inset: 0; filter: none; transform: none; opacity: var(--gh-o, 0);
   background: linear-gradient(180deg, var(--gray-950) 0%, var(--blue-900) 38%, var(--blue-550) 100%); }
 :is(.svc-card, .rs-grid a, .ig-news)::before { background: linear-gradient(180deg, var(--gray-950) 0%, var(--blue-900) 50%, color-mix(in srgb, var(--blue-550) 55%, var(--blue-900)) 100%); }
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   inset: -20% -15% -10%; background: var(--blue-300); transform-origin: 50% 100%; transform: perspective(700px) rotateX(24deg) rotateZ(-10deg);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='5.5' y='5.5' width='5' height='5' rx='.8' fill='black'/%3E%3C/svg%3E") 0 0 / 16px 16px, linear-gradient(180deg, transparent 0%, var(--alpha-black-35) 30%, var(--black) 100%), radial-gradient(closest-side, var(--black), transparent) 0 0 / 55% 45%, radial-gradient(closest-side, var(--alpha-black-80), transparent) 0 0 / 40% 35%, linear-gradient(var(--alpha-black-55) 0 0);
   -webkit-mask-repeat: repeat, no-repeat, repeat, repeat, no-repeat;
@@ -8559,16 +8559,16 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 :is(.svc-card, .rs-grid a, .ig-news)::after { opacity: calc(var(--gh-o, 0) * .7); }
 @keyframes gh-twinkle { to { -webkit-mask-position: 0 0, 0 0, 110% 90%, -80% 120%, 0 0; mask-position: 0 0, 0 0, 110% 90%, -80% 120%, 0 0; } }
 /* On the blue, secondary words brighten so they stay readable (4.5:1 on the lit foot). */
-@media (hover: hover) and (pointer: fine) { :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover { --muted: var(--gray-100); --gray-400: var(--gray-100); --gray-500: var(--gray-100); } }
+@media (hover: hover) and (pointer: fine) { :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover { --muted: var(--gray-100); --gray-400: var(--gray-100); --gray-500: var(--gray-100); } }
 :is(.tl-list a, .hres-card, .mx-tools-row a, .wd-card)::after { opacity: calc(var(--gh-o, 0) * .8); }
 
 /* Square hover, second pass (owner, 1 Dec 2026: "the blue hover should be on top and dots should be all different opacity
    and animated shiny, not on bottom"): the blue sits at the top of the card and fades down; the squares live in that top
    band only, each one its own brightness (a 4x4 tile of 16 squares at 20% to 100%), and a shine sweeps across them with a
    drifting glint while hovered. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::before { background: linear-gradient(180deg, var(--blue-550) 0%, var(--blue-900) 42%, transparent 78%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, var(--blue-550) 0%, var(--blue-900) 42%, transparent 78%); }
 :is(.svc-card, .rs-grid a, .ig-news)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-550) 70%, var(--blue-900)) 0%, var(--blue-900) 45%, transparent 80%); }
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   inset: -10% -15% 0; transform-origin: 50% 0; transform: perspective(700px) rotateX(24deg) rotateZ(-10deg);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='5.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.9'/%3E%3Crect x='21.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.35'/%3E%3Crect x='37.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.6'/%3E%3Crect x='53.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='5.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.5'/%3E%3Crect x='21.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='1'/%3E%3Crect x='37.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.25'/%3E%3Crect x='53.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.7'/%3E%3Crect x='5.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='21.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.65'/%3E%3Crect x='37.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.95'/%3E%3Crect x='53.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.4'/%3E%3Crect x='5.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.8'/%3E%3Crect x='21.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='37.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.55'/%3E%3Crect x='53.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='1'/%3E%3C/svg%3E") 0 0 / 64px 64px;
   -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 35%, transparent 70%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-50) 0 0);
@@ -8580,7 +8580,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 }
 :is(.svc-card, .rs-grid a, .ig-news)::after { opacity: calc(var(--gh-o, 0) * .75); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite; }
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite; }
 }
 @keyframes gh-shine { 0% { -webkit-mask-position: 0 0, 120% 0, 0 0, 0 0; mask-position: 0 0, 120% 0, 0 0, 0 0; } 100% { -webkit-mask-position: 0 0, -120% 0, 80% 60%, 0 0; mask-position: 0 0, -120% 0, 80% 60%, 0 0; } }
 
@@ -8610,7 +8610,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 /* Square hover, third pass (owner, 1 Dec 2026: "dots should be super small pattern and animated moving and more on top"):
    2px squares on an 8px grid, each its own brightness, only in the top band (gone by 45% of the card), and the whole
    field drifts up and across while hovered, under the sweeping shine. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   inset: -6% -10% 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='3' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.9'/%3E%3Crect x='11' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.35'/%3E%3Crect x='19' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.6'/%3E%3Crect x='27' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='3' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.5'/%3E%3Crect x='11' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='1'/%3E%3Crect x='19' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.25'/%3E%3Crect x='27' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.7'/%3E%3Crect x='3' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='11' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.65'/%3E%3Crect x='19' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.95'/%3E%3Crect x='27' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.4'/%3E%3Crect x='3' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.8'/%3E%3Crect x='11' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='19' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.55'/%3E%3Crect x='27' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='1'/%3E%3C/svg%3E") 0 0 / 32px 32px;
   -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 22%, transparent 45%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-60) 0 0);
   -webkit-mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
@@ -8619,7 +8619,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite, gh-drift 4s linear infinite; }
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite, gh-drift 4s linear infinite; }
 }
 @keyframes gh-drift { to { background-position: 32px -32px; } }
 /* What I do visuals: a tighter frame around the screen (owner, 1 Dec 2026: "space area should be smaller, padding
@@ -8693,14 +8693,14 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 /* Work in the proof panel (owner, 1 Dec 2026: "add our work as well on contact right side"): the case study still of
    one project per review fills the free band between the review and the rating, centred, with a small
    caption chip; it cross-fades with the review. Below 1100px it keeps a 16:10 frame. */
-.fap-work { position: relative; display: block; flex: 1 1 auto; min-height: 160px; overflow: hidden; border-radius: var(--r-card); background: var(--gray-900); box-shadow: inset 0 0 0 1px var(--alpha-white-08); text-decoration: none; }
-.fap-work img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity .5s var(--ease-out); }
+.fap-work { position: relative; display: block; flex: 1 1 auto; min-height: 160px; overflow: hidden; border-radius: var(--r-card); background: var(--gray-50); box-shadow: inset 0 0 0 1px var(--alpha-white-08); text-decoration: none; }
+.fap-work img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; opacity: 0; transition: opacity .5s var(--ease-out); }
 .fap-work img.is-on { opacity: 1; }
 .fap-work-cap { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--gray-950) 86%, transparent); color: var(--gray-300); font-size: .8125rem; line-height: 1.25rem; }
 .fap-work-cap b { font-weight: 500; color: var(--white); }
 @media (hover: hover) and (pointer: fine) { .fap-work:hover .fap-work-cap { color: var(--white); } }
 .fap-work:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
-@media (max-width: 1100px) { .fap-work { flex: none; aspect-ratio: 16 / 10; min-height: 0; } }
+@media (max-width: 1100px) { .fap-work { flex: none; aspect-ratio: 4 / 3; min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .fap-work img { transition: none; } }
 
 /* Ask Sam's AI answers, easy to scan (owner, 1 Dec 2026: "easy to read, easy to reply, easy to scan, guide users to the
@@ -8735,7 +8735,7 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    foot) and rise straight up while hovered. GradHover (GSAP) drives the rest: on enter the field wipes in from the top
    (--gh-w) and sparkles twinkle across it; on leave it sinks and fades (--gh-ly). The field drifts against the pointer
    while the drawing leans with it, so the two read as layers. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   inset: 0; transform: translate(calc(var(--gh-x, 0) * -1px), calc(var(--gh-ly, 0px) + var(--gh-y, 0) * -1px));
   clip-path: inset(0 0 calc((1 - var(--gh-w, 1)) * 100%) 0);
   -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 55%, var(--alpha-black-25) 100%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-60) 0 0);
@@ -8745,7 +8745,7 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
   mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite, gh-rise 6s linear infinite; }
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite, gh-rise 6s linear infinite; }
 }
 @keyframes gh-rise { to { background-position: 0 -32px; } }
 /* Sparkles: small four-point stars GradHover adds on hover, under the words and the drawing, over the field. */
@@ -8762,7 +8762,7 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 /* Square hover, fifth pass (owner, 1 Dec 2026: "we shouldnt have any dots in the bottom and we should have
    concentration of more dots, animations should be quick 150ms max"): a dense field (2px squares on a 4px grid, each
    its own brightness) packed at the top and gone by 45% of the card; every hover transition is 150ms (GradHover). */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.9'/%3E%3Crect x='5' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.25'/%3E%3Crect x='9' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.6'/%3E%3Crect x='13' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.4'/%3E%3Crect x='1' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.15'/%3E%3Crect x='5' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.75'/%3E%3Crect x='9' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='13' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.55'/%3E%3Crect x='1' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.5'/%3E%3Crect x='5' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='9' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.85'/%3E%3Crect x='13' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.35'/%3E%3Crect x='1' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.65'/%3E%3Crect x='5' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='9' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.45'/%3E%3Crect x='13' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.95'/%3E%3C/svg%3E") 0 0 / 16px 16px;
   -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 22%, transparent 45%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-60) 0 0);
   -webkit-mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
@@ -8775,7 +8775,7 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 /* Faster, more fluid field (owner, 1 Dec 2026: "faster dots animations inside and more fluid"): the squares rise one
    tile a second without a seam, the shine crosses in 1.4s on an even ease, and the brightness patches swirl in 2s. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover::after { animation: gh-shine 1.4s cubic-bezier(.45, 0, .55, 1) infinite, gh-rise 1s linear infinite; will-change: background-position, mask-position; }
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover::after { animation: gh-shine 1.4s cubic-bezier(.45, 0, .55, 1) infinite, gh-rise 1s linear infinite; will-change: background-position, mask-position; }
 }
 /* An underline mark is a span around its words, not a word: it keeps full strength so its words read like the rest. */
 .ab-text span[data-mark] { opacity: 1; }
@@ -8784,9 +8784,9 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    fully more concentrated on top and faded below more"): the shine is round glowing dots (a white core in a blue halo),
    ten per card, in the top band only; the square field is full strength across the top 10% and gone by 36%, and the
    blue fades out by 62%. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::before { background: linear-gradient(180deg, var(--blue-550) 0%, var(--blue-900) 30%, transparent 62%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, var(--blue-550) 0%, var(--blue-900) 30%, transparent 62%); }
 :is(.svc-card, .rs-grid a, .ig-news)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-550) 70%, var(--blue-900)) 0%, var(--blue-900) 32%, transparent 64%); }
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--black) 10%, var(--alpha-black-55) 20%, transparent 36%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-80) 0 0);
   -webkit-mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
   -webkit-mask-composite: source-in, source-over, source-over;
@@ -8863,10 +8863,10 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    grid (every square the same strength), packed in the top band and gone by 32%; no sweeping shine and no brightness
    patches; the only lights are single squares (GradHover). The blue wash stops by 46%. On a light band the wash is a pale
    blue, the squares and lights are brand blue and the words keep their own dark greys. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card) { --gh-wash: var(--blue-550); --gh-wash-2: var(--blue-900); --gh-sq: var(--blue-300); }
-:root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card) { --gh-wash: color-mix(in srgb, var(--blue-500) 16%, var(--white)); --gh-wash-2: color-mix(in srgb, var(--blue-500) 6%, var(--white)); --gh-sq: var(--blue-500); }
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::before { background: linear-gradient(180deg, var(--gh-wash) 0%, var(--gh-wash-2) 22%, transparent 46%); }
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card)::after {
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap) { --gh-wash: var(--blue-550); --gh-wash-2: var(--blue-900); --gh-sq: var(--blue-300); }
+:root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap) { --gh-wash: color-mix(in srgb, var(--blue-500) 16%, var(--white)); --gh-wash-2: color-mix(in srgb, var(--blue-500) 6%, var(--white)); --gh-sq: var(--blue-500); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, var(--gh-wash) 0%, var(--gh-wash-2) 22%, transparent 46%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   background: var(--gh-sq);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat, linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 14%, transparent 32%) no-repeat;
   -webkit-mask-composite: source-in;
@@ -8874,8 +8874,14 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
   opacity: calc(var(--gh-o, 0) * .45);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover::after { animation: gh-rise .25s linear infinite; will-change: mask-position; }
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover::after { animation: gh-rise .25s linear infinite; will-change: mask-position; }
 }
 @keyframes gh-rise { from { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; } to { -webkit-mask-position: 0 -4px, 0 0; mask-position: 0 -4px, 0 0; } }
-@media (hover: hover) and (pointer: fine) { :root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card):hover { --muted: var(--gray-600); --gray-400: var(--gray-600); --gray-500: var(--gray-600); } }
+@media (hover: hover) and (pointer: fine) { :root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap):hover { --muted: var(--gray-600); --gray-400: var(--gray-600); --gray-500: var(--gray-600); } }
 :root:root:root .band-light:not(.is-dim) .gh-sp i { background: var(--blue-500); box-shadow: none; }
+
+/* Proof panel header (Loom, 1 Dec 2026: "more compact"): the 5.0 rating moved up beside "What clients say", so the work
+   presentation gets the height it needs to show whole. */
+.fap-k { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.fap-k-r { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--gray-400); }
+.fap-k-r b { margin-right: 4px; font-weight: 500; color: var(--text); }

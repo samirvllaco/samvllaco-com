@@ -5,14 +5,14 @@ import { reduced } from "../lib/motion";
 // Free audit, right side (owner, 1 Dec 2026: "make it left and right, right should be an image, something like this",
 // after grafit.agency's proof panel): a dark panel with a dot texture, one real client review at a time (word for word
 // from lib/testimonials.js, no client names), a stat card with a real number, three tabs whose lines fill as a timer and
-// move to the next review, and the "Trusted by" logos. A click on a tab opens it and restarts its timer; hover pauses;
-// reduced motion never rotates.
+// move to the next review, and the "Trusted by" logos. It moves by itself, hover included (owner, Loom 1 Dec 2026: "this
+// should auto-move by itself"); a click on a tab opens it and restarts its timer; reduced motion never rotates.
 const MS = 7000;
 
 export default function FaProof({ items, logos, work = [] }) {
   const [i, setI] = useState(0);
   const [run, setRun] = useState(0);
-  const [hold, setHold] = useState(false);
+  const hold = false;
   const still = useRef(false);
   useEffect(() => { still.current = reduced(); }, []);
   useEffect(() => {
@@ -22,8 +22,8 @@ export default function FaProof({ items, logos, work = [] }) {
   }, [i, run, hold, items.length]);
   const it = items[i];
   return (
-    <aside className="fap" aria-label="What clients say" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
-      <p className="fap-k">What clients say</p>
+    <aside className="fap" aria-label="What clients say">
+      <p className="fap-k"><span>What clients say</span><span className="fap-k-r"><b>5.0</b> from 200+ reviews</span></p>
       <div className="fap-qs">
         {items.map((t) => (
           <div key={`g-${t.project}`} className="fap-q fap-ghost" aria-hidden="true">
@@ -47,10 +47,6 @@ export default function FaProof({ items, logos, work = [] }) {
           <span className="fap-work-cap"><b>{work[i % work.length].title}</b>See the case study</span>
         </a>
       ) : null}
-      <div className="fap-stat">
-        <b>5.0</b>
-        <span>Average rating from 200+ client reviews</span>
-      </div>
       <div className="fap-tabs" role="tablist" aria-label="Reviews">
         {items.map((t, k) => (
           <button key={t.project} type="button" role="tab" aria-selected={k === i} className={k === i ? "is-on" : undefined} style={{ "--ms": `${MS}ms` }} onClick={() => { setI(k); setRun((n) => n + 1); }}>
