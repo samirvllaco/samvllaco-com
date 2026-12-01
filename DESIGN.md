@@ -135,13 +135,14 @@ Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card 
 
 | Kind | Used for | Look | Action |
 | --- | --- | --- | --- |
-| Thumbnail card | Work (home carousel, /work, a case study's More work), services (What I do), tools (home, /tools) | `--card-low` panel with a hairline, `--r-card`; a 4:3 thumbnail 12px in, `--r-inner`; title 20/500; one muted line | The whole card is the link; ends with the card link ("See the case study", "See web design", "Open the tool") whose arrow nudges 3px; blue square hover; work thumbnails also carry the follow tag |
-| Story card | Articles (Writing, Insights) | Open, no panel: a 16:9 designed cover, `--r-inner`; category, title, one line | The whole card is the link; the follow tag "Read the story" |
+| Thumbnail card | Work (home carousel, /work, a case study's More work), services (What I do), tools (home, /tools) | `--card-low` panel with a hairline, `--r-card`; a 4:3 thumbnail 12px in, `--r-inner`; title 20/500; one muted line | The whole card is the link; ends with the card link ("See the case study", "See web design", "Open the tool") whose arrow nudges 3px; blue square hover; work thumbnails also carry the follow tag (arrow only) |
+| Story card | Articles (Writing, Insights) | Open, no panel: a 16:9 designed cover, `--r-inner`; category, title, one line | The whole card is the link; the follow tag (arrow only) |
 | Text card | Cards without a picture (services list, resources) | Panel, 24px in, `--r-card`; optional icon tile; title 20/500; muted text | The whole card is the link; arrow top right; blue square hover |
 
 - Never a big 3D button inside a card: cards end with the card link, so a section keeps one primary button. <!-- 2026-12-01: "Text link + arrow" -->
 - Work cards show title, one line and the card link; tag chips are for the filters, not the card face. <!-- 2026-12-01: "Panel, like home" -->
 - Cards in a row or grid are 20px apart.
+- The follow tag on every thumbnail is an arrow alone in a 48px rounded box of dark glass (`--r-card`), never a text label ("View case study", "Read the story" are gone). The before and after keeps its left and right arrows the same way. <!-- 2026-12-01: "dont add full text just arrow works better rounded box on all" -->
 - The logo badge on a work thumbnail sits on dark glass (`--alpha-black-70`, hairline, white name), never a white pill; thumbnail image rules only target the direct image (`> img`) so the 28px logo inside keeps its size. <!-- 2026-12-01: "logos broken + logo shouldnt have white bg" -->
 - Menu tiles in the big menus are a compact pattern of their own, not cards.
 <!-- 2026-12-01: "check all thumbnail cards ... make them similar in look and action for consistency or define if they differ how and which use case, tokenize them and lock them" -->

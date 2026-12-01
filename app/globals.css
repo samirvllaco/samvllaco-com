@@ -8839,3 +8839,8 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 /* Text cards: one padding and one title size. */
 :root:root :is(.svc-card, .rs-grid a, .dir-card) { padding: var(--card-pad-text); border-radius: var(--r-card); }
 :root:root :is(.svc-card, .rs-grid a, .dir-card) :is(h2, h3, b.dir-t, .rs-t) { font-size: var(--card-title); }
+
+/* Follow tag, arrow only (owner, 1 Dec 2026: "don't add full text, just arrow works better, rounded box, on all"): a 48px
+   rounded box of dark glass with the arrow (or the left and right arrows on the before and after), on every thumbnail. */
+:root:root:root .work-open { width: 48px; height: 48px; padding: 0; gap: 0; justify-content: center; border-radius: var(--r-card); }
+:root:root:root .work-open svg { width: 20px; height: 20px; }
