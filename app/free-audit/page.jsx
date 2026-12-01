@@ -1,13 +1,9 @@
 import FreeAuditForm from "../../components/FreeAuditForm";
 import FaProof from "../../components/FaProof";
 import { share } from "../../lib/seo";
-import { TESTIMONIALS } from "../../lib/testimonials";
-import fs from "node:fs";
-import path from "node:path";
+import { PROOF, LOGOS } from "../../lib/proof";
 
 // The proof panel on the right: three real reviews (short ones read best) and the logos the home page uses.
-const PROOF = [1, 0, 7].map((k) => TESTIMONIALS[k]).map(({ quote, project, when, rating }) => ({ quote, project, when, rating: rating || null }));
-const LOGOS = [["netflix", "Netflix"], ["google", "Google"], ["youtube", "YouTube"], ["linkedin", "LinkedIn"]].map(([id, name]) => [id, name, fs.readFileSync(path.join(process.cwd(), "public", "social", `${id}.svg`), "utf8")]);
 
 const TITLE = "Free UX audit of your product";
 const DESC = "Send a link to your website, web app or mobile app. Sam records a short Loom showing what to fix first in your UX and conversion, and how he would fix it.";

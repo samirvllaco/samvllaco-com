@@ -10,7 +10,7 @@ const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Jus
 // "Book a call" or "Send message" on /book/ (owner, 28 Nov 2026: "add a book a call and send message switch so they can
 // message us on the contact form as well"). The calendar stays the default; the message goes to /api/message, which
 // emails Sam with the visitor as reply-to and keeps a copy.
-export default function ContactSwitch({ call }) {
+export default function ContactSwitch({ call, aside }) {
   const [tab, setTab] = useState("call");
   const [state, setState] = useState("idle");
   const [err, setErr] = useState("");
@@ -45,6 +45,8 @@ export default function ContactSwitch({ call }) {
       <div className="cs-stack">
       <div id="cs-panel-call" role="tabpanel" aria-labelledby="cs-tab-call" className={`cs-pane${tab === "call" ? " is-on" : ""}`} inert={tab !== "call"} aria-hidden={tab !== "call"}>{call}</div>
       <div id="cs-panel-message" role="tabpanel" aria-labelledby="cs-tab-message" className={`cs-pane cs-msg${tab === "message" ? " is-on" : ""}`} inert={tab !== "message"} aria-hidden={tab !== "message"}>
+        <div className="fa-split cs-split">
+        <div className="cs-left">
         {state === "done" ? (
           <div className="fa-done" role="status">
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--ok, #3ecf7a)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -78,6 +80,9 @@ export default function ContactSwitch({ call }) {
             <p className="fa-small">No call needed. I read every message myself and reply by email.</p>
           </form>
         )}
+        </div>
+        {aside}
+        </div>
       </div>
       </div>
     </div>

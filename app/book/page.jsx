@@ -1,6 +1,8 @@
 import CalFrame from "../../components/CalFrame";
 import { BookAlt } from "../../components/BookBand";
 import ContactSwitch from "../../components/ContactSwitch";
+import FaProof from "../../components/FaProof";
+import { PROOF, LOGOS } from "../../lib/proof";
 import { SITE, BOOKING_URL } from "../../lib/site";
 
 const TITLE = "Start a project with Sam Vllaco";
@@ -24,7 +26,7 @@ export default function Book() {
       <div className="book-split is-full">
       {BOOKING_URL ? (
         <section className="book-cal" id="calendar" aria-label="Book a call or send a message">
-          <ContactSwitch call={<><CalFrame src={`${BOOKING_URL}?embed=true&theme=dark&layout=month_view&ui.color-scheme=dark`} /><BookAlt /></>} />
+          <ContactSwitch aside={<FaProof items={PROOF} logos={LOGOS} />} call={<><CalFrame src={`${BOOKING_URL}?embed=true&theme=dark&layout=month_view&ui.color-scheme=dark`} /><BookAlt /></>} />
         </section>
       ) : null}
       </div>

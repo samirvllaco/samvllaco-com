@@ -6233,6 +6233,9 @@ html.js .site-footer.fp-on:has(.wall) > * { translate: 0 var(--fp, 0px); } /* on
 .cs-switch button:not([aria-selected="true"]):hover { color: var(--text); }
 .cs-switch button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
 .cs-msg { width: min(760px, 100%); justify-self: center; }
+/* Send message split like the free audit (owner, 1 Dec 2026): form left, the proof panel right. */
+.cs-msg:has(.cs-split) { width: 100%; }
+.cs-left { min-width: 0; }
 @media (max-width: 640px) { .cs-switch { justify-self: stretch; } .cs-switch button { min-width: 0; padding: 0 12px; } }
 
 /* Chrome keycap for the AI buttons (owner, 28 Nov 2026, after adamperlis.com's "Run" key): a brushed silver face, a
@@ -6308,7 +6311,7 @@ html.is-live .fo-open-t i::after { animation-play-state: running; }
 .cs-set { margin: 0; padding: 0; border: 0; min-width: 0; }
 .cs-set legend { padding: 0; margin-bottom: 8px; font-size: .9375rem; font-weight: 500; color: var(--text); }
 .cs-set legend em { margin-left: 6px; font-style: normal; font-weight: 400; color: var(--muted); }
-.cs-chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.cs-chips { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px; }
 .cs-chip { position: relative; display: inline-flex; cursor: pointer; }
 .cs-chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .cs-chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--r-sm); font-size: .875rem; font-weight: 500; color: var(--text-2, var(--gray-300)); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: background-color .25s var(--ease-out), color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
