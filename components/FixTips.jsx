@@ -11,25 +11,14 @@ const Page = ({ children, className = "" }) => (
 );
 
 const UI = {
-  Heatmaps: () => (
-    <Page className="ft-heat">
-      <span className="ft-l w60" /><span className="ft-l w40" /><span className="ft-btn">Get started</span>
-      <span className="ft-card" /><span className="ft-fold">Fold</span>
-      <i className="ft-hot h1" /><i className="ft-hot h2" /><i className="ft-hot h3" />
-    </Page>
-  ),
-  "A/B tests": () => (
-    <span className="ft-ab">
-      {["A", "B"].map((v) => (
-        <span key={v} className={`ft-var${v === "B" ? " is-win" : ""}`}>
-          <b>Version {v}</b>
-          <Page><span className="ft-l w60" />{v === "A" ? <span className="ft-l w40" /> : null}<span className={`ft-btn${v === "B" ? " is-big" : ""}`}>{v === "A" ? "Learn more" : "Start free"}</span></Page>
-          <span className="ft-meter"><i style={{ "--w": v === "A" ? "46%" : "78%" }} /></span>
-          {v === "B" ? <em>Kept</em> : <em>Dropped</em>}
-        </span>
-      ))}
-    </span>
-  ),
+  // A real heatmap from a store redesign (owner, 1 Dec 2026: "for heatmap we can beautifully show this screen, boxed"),
+  // cropped to the hero and the category grid so no brand name shows.
+  // eslint-disable-next-line @next/next/no-img-element
+  Heatmaps: () => <img className="ft-shot" src="/work/heatmap-576.webp?v=1" width="576" height="276" alt="" loading="lazy" decoding="async" />,
+  // Real redesign work (owner, 1 Dec 2026: "you can use some of this as well"): the live app next to the redesign, and
+  // an annotated audit of what changed and why.
+  // eslint-disable-next-line @next/next/no-img-element
+  "A/B tests": () => <img className="ft-shot is-light" src="/work/tip-ab-576.webp?v=1" width="576" height="281" alt="" loading="lazy" decoding="async" />,
   "Funnel data": () => (
     <span className="ft-funnel">
       {[["Visit", 100], ["Sign-up", 64], ["Onboarding", 30], ["Paid", 22]].map(([l, w], k) => (
@@ -61,13 +50,8 @@ const UI = {
       </span>
     </span>
   ),
-  "UI audit": () => (
-    <span className="ft-audit">
-      <Page><span className="ft-l w60" /><span className="ft-l w40" /><span className="ft-card" /><span className="ft-btn">Continue</span>
-        <i className="ft-pin p1">1</i><i className="ft-pin p2">2</i><i className="ft-pin p3">3</i></Page>
-      <span className="ft-list"><span><i>1</i>Two type sizes for one heading</span><span><i>2</i>Gap off the 4px grid</span><span><i>3</i>Button text fails contrast</span></span>
-    </span>
-  ),
+  // eslint-disable-next-line @next/next/no-img-element
+  "UI audit": () => <img className="ft-shot is-light" src="/work/tip-audit-576.webp?v=1" width="576" height="280" alt="" loading="lazy" decoding="async" />,
   "Component library": () => (
     <span className="ft-lib">
       <span className="ft-row"><em>Button</em><span className="ft-btn">Default</span><span className="ft-btn is-hover">Hover</span><span className="ft-btn is-off">Disabled</span></span>
@@ -80,38 +64,35 @@ const UI = {
       <span className="ft-vars">
         <span className="ft-vh"><b>Color</b><em>Light</em><em>Dark</em></span>
         {[
-          ["surface/page", "gray-50", "gray-950", "--gray-50", "--gray-950"],
-          ["surface/card", "white", "gray-900", "--white", "--gray-900"],
-          ["text/primary", "gray-900", "gray-50", "--gray-900", "--gray-50"],
-          ["text/muted", "gray-500", "gray-400", "--gray-500", "--gray-400"],
-          ["action/primary", "blue-500", "blue-300", "--blue-500", "--blue-300"],
-        ].map(([n, a, b, ca, cb]) => (
-          <span key={n} className="ft-vr"><b>{n}</b><em><i style={{ background: `var(${ca})` }} />{a}</em><em><i style={{ background: `var(${cb})` }} />{b}</em></span>
+          ["surface/card", "--white", "--gray-900"],
+          ["text/primary", "--gray-900", "--gray-50"],
+          ["action/primary", "--blue-500", "--blue-300"],
+          ["border/subtle", "--gray-200", "--gray-700"],
+        ].map(([n, ca, cb]) => (
+          <span key={n} className="ft-vr"><b>{n}</b><em><i style={{ background: `var(${ca})` }} /></em><em><i style={{ background: `var(${cb})` }} /></em></span>
         ))}
       </span>
       <span className="ft-modes">
         {["light", "dark"].map((m) => (
           <span key={m} className={`ft-mode is-${m}`}>
-            <span className="ft-mc"><i className="ft-av" /><span className="ft-l w60" /><span className="ft-l w40" /><span className="ft-btn">Continue</span></span>
-            <em>{m === "light" ? "Light" : "Dark"}</em>
+            <span className="ft-mc"><i className="ft-av" /><span className="ft-l w60" /><span className="ft-btn">Continue</span></span>
           </span>
         ))}
       </span>
-      <span className="ft-styles"><i>space/4 to 48</i><i>radius/8</i><i>text/body 16/24</i></span>
     </span>
   ),
 };
 
 export const FIX_TIPS = {
   Heatmaps: "I see where people click, stall and stop scrolling.",
-  "A/B tests": "I ship two versions to the same traffic and keep the one that wins.",
+  "A/B tests": "I test the live version against the redesign and keep the one that wins.",
   "Funnel data": "I find the step where most people leave, and fix that one first.",
   "Usability tests": "I watch real people try a task and note where they get stuck.",
   "Drop-off data": "I track where new users leave their first session.",
-  "5-second tests": "I show the page for five seconds, then ask what the company does.",
-  "UI audit": "I mark every spacing, type and contrast break across your screens.",
+  "5-second tests": "I show the page for five seconds, then ask what you do.",
+  "UI audit": "I mark what changes on every screen, and which UX rule it follows.",
   "Component library": "Every part your team builds with, with all its states, in one place.",
-  "Design tokens": "Colours, type, spacing and radius as named variables, with light and dark modes, so code and design use the same values.",
+  "Design tokens": "Colours, type and spacing as named values, in light and dark.",
 };
 
 export function TipScreen({ label }) {

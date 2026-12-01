@@ -19,18 +19,18 @@ const FIXES = [
 ];
 
 // Each outcome has its own picture (senior designer's Loom, 1 Dec 2026: "these graphs can be in different positions ... 12
-// should not look the same as Trusted or +200% retention ... it was 100% before, then we made it 200%"): a dashed
-// "Before" line at the starting level, the curve to where it ended, and the point marked "After". Retention climbs
-// steeply, conversion gently, trust jumps early and holds, and the design system is twelve monthly bars that grow.
-// Shapes only: no axis values, so nothing reads as a number Sam did not give. viewBox 300 x 140, y down.
-const BARS = Array.from({ length: 12 }, (_, k) => ({ x: 8 + k * 24, y: 112 - k * 6 }));
+// should not look the same as Trusted or +200% retention ... it was 100% before, then we made it 200%"; owner, same day:
+// "12 months should look like others, and trusted can have another chart"): the number outcomes are line charts with a
+// dashed "Before" level and the point marked "After" (retention steep, conversion gentle, the design system a steady climb
+// from Month 1 to Month 12); Trusted has no number, so it is a first-impression scale, Looks cheap to Looks premium, with
+// where it stood before and where it lands after. Shapes only: no axis values. viewBox 300 x 140, y down.
 const CHARTS = [
   { d: "M0 112 C60 111 100 104 150 90 S240 62 300 50", base: 112, pt: [272, 56], b: "Before", a: "After" },
   { d: "M0 120 C90 119 150 114 200 92 S270 28 300 12", base: 120, pt: [268, 38.9], b: "Before", a: "After" },
-  { d: "M0 124 C24 123 40 66 74 44 S170 30 300 28", base: 124, pt: [74, 44], b: "Before", a: "First look", al: "start" },
-  { d: `M${BARS.map((r) => `${r.x + 6} ${r.y}`).join(" L")}`, bars: true, pt: [BARS[11].x + 6, BARS[11].y], b: "Month 1", a: "Month 12" },
+  { scale: true, from: 22, to: 88 },
+  { d: "M0 116 C70 112 120 96 170 80 S250 52 300 44", base: 116, pt: [268, 50.2], b: "Month 1", a: "Month 12" },
 ];
-const areaOf = (c) => (c.bars ? BARS.map((r) => `M${r.x} ${r.y}h12V140h-12Z`).join("") : `${c.d} L300 140 L0 140 Z`);
+const areaOf = (c) => `${c.d} L300 140 L0 140 Z`;
 // The area under the curve as a stretchable mask for the square field.
 const maskOf = (c) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 140' preserveAspectRatio='none'><path d='${areaOf(c)}'/></svg>`)}")`;
 
@@ -90,19 +90,23 @@ export default function Fixes() {
       // Choreography (owner, 1 Dec 2026: "make animation smooth", /choreograph): the words rise from a clip in reading
       // order with shrinking gaps; the chart (line and the fade under it together) wipes in from the left; the dot lands
       // as the wipe passes its point; the "Measured with" pills only fade, with the outcome line.
+      const c = CHARTS[i];
       const words = r.querySelectorAll(".fx-said, .fx-big, .fx-o:not(.fx-stat), .fx-stat > span:not(.fx-v), .fx-stat small, .fx-oc");
       const curve = r.querySelectorAll(".fx-curve, .fx-dots"), dot = r.querySelector(".fx-pt"), how = r.querySelectorAll(".fx-how button");
-      const bars = r.querySelectorAll(".fx-bar"), marks = r.querySelectorAll(".fx-mark");
+      const scale = r.querySelector(".fx-sc-a"), ticks = r.querySelectorAll(".fx-sc-t i"), marks = r.querySelectorAll(".fx-mark");
       tl = g.timeline()
         .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.14, ease: "power1.out" }, clearProps: "clipPath,transform" })
         .fromTo(how, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.14)
         .fromTo(curve, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power2.out", clearProps: "clipPath" }, 0.1)
-        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, bars.length ? 0.55 : 0.5)
+        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.5)
         .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.25, clearProps: "opacity" }, 0.3)
         // The line under Sam's name names the new service: it fades in place with the support words (no movement).
         .fromTo(r.querySelector(".fx-role"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.1);
-      // Twelve months grow one bar at a time, left to right, inside the same second as the line.
-      if (bars.length) tl.fromTo(bars, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: { amount: 0.36, ease: "power1.in" }, clearProps: "transform" }, 0.1);
+      // Trusted: the ticks fill left to right and the After mark slides from where it stood before to where it lands.
+      if (scale) {
+        tl.fromTo(ticks, { opacity: 0.25 }, { opacity: 1, duration: 0.3, ease: "power2.out", stagger: { amount: 0.5 }, clearProps: "opacity" }, 0.1)
+          .fromTo(scale, { left: `${c.from}%` }, { left: `${c.to}%`, duration: 0.9, ease: "power3.inOut" }, 0.2);
+      }
       // The result number rolls its digits into place, right digit last, with a vertical blur while they move.
       const cols = r.querySelectorAll(".fx-stat .fx-col"), blur = r.querySelector("#fx-vb feGaussianBlur"), num = r.querySelector(".fx-stat .fx-num");
       if (cols.length && blur && num) {
@@ -147,7 +151,7 @@ export default function Fixes() {
     for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; p = path.getPointAtLength(m); if (p.x < want) lo = m; else hi = m; }
     box.classList.add("is-on"); glide("pt", box, place, p.x, p.y);
   };
-  const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); glide("pt", box, place, CHARTS[i].pt[0], CHARTS[i].pt[1]); };
+  const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); if (CHARTS[i].pt) glide("pt", box, place, CHARTS[i].pt[0], CHARTS[i].pt[1]); };
   const lit = (e, snap) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); glide("lx", e.currentTarget, light, e.clientX - r.left, e.clientY - r.top, snap); };
   const next = () => setI((v) => (v + 1) % FIXES.length);
   const x = FIXES[i], c = CHARTS[i];
@@ -228,23 +232,34 @@ export default function Fixes() {
               ))}
             </p>
           ) : null}
-          <div className="fx-chart" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack} style={{ "--px": `${(c.pt[0] / 300) * 100}%`, "--py": `${(c.pt[1] / 140) * 100}%` }}>
-            <span className="fx-dots" style={{ "--area": maskOf(c) }} />
-            <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: .2 }} /><stop offset=".45" style={{ stopColor: "var(--blue-500)" }} /><stop offset="1" style={{ stopColor: "var(--blue-300)" }} /></linearGradient>
-                <linearGradient id="fx-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: c.bars ? .5 : .32 }} /><stop offset="1" style={{ stopColor: "var(--blue-500)", stopOpacity: 0 }} /></linearGradient>
-              </defs>
-              {c.base ? <path className="fx-base" d={`M0 ${c.base} L300 ${c.base}`} /> : null}
-              {c.bars ? BARS.map((r, k) => <rect key={k} className="fx-bar" x={r.x} y={r.y} width="12" height={140 - r.y} fill="url(#fx-a)" />) : <path className="fx-area" d={areaOf(c)} fill="url(#fx-a)" />}
-              <path className="fx-line" d={c.d} fill="none" stroke="url(#fx-g)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-            </svg>
-            {/* Where it started and where it ended, in words (Loom: "show it was 100% before, then 200%"). */}
-            <span className="fx-mark is-b" style={{ "--my": `${((c.base ?? BARS[0].y) / 140) * 100}%` }}>{c.b}</span>
-            <span className={`fx-mark is-a${c.al ? " at-start" : ""}`} style={{ "--mx": `${(c.pt[0] / 300) * 100}%`, "--my": `${(c.pt[1] / 140) * 100}%` }}>{c.a}</span>
-            <span className="fx-guide" />
-            <span className="fx-pt" />
-          </div>
+          {c.scale ? (
+            <div className="fx-chart fx-scale" aria-hidden="true">
+              <span className="fx-sc-w">
+                <span className="fx-sc-m fx-sc-b" style={{ left: `${c.from}%` }}><em>Before</em></span>
+                <span className="fx-sc-m fx-sc-a" style={{ left: `${c.to}%` }}><em>After</em></span>
+                <span className="fx-sc-t">{Array.from({ length: 12 }, (_, k) => <i key={k} style={{ "--k": k }} />)}</span>
+              </span>
+              <span className="fx-sc-l"><span>Looks cheap</span><span>Looks premium</span></span>
+            </div>
+          ) : (
+            <div className="fx-chart" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack} style={{ "--px": `${(c.pt[0] / 300) * 100}%`, "--py": `${(c.pt[1] / 140) * 100}%` }}>
+              <span className="fx-dots" style={{ "--area": maskOf(c) }} />
+              <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: .2 }} /><stop offset=".45" style={{ stopColor: "var(--blue-500)" }} /><stop offset="1" style={{ stopColor: "var(--blue-300)" }} /></linearGradient>
+                  <linearGradient id="fx-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: .32 }} /><stop offset="1" style={{ stopColor: "var(--blue-500)", stopOpacity: 0 }} /></linearGradient>
+                </defs>
+                <path className="fx-base" d={`M0 ${c.base} L300 ${c.base}`} />
+                <path className="fx-area" d={areaOf(c)} fill="url(#fx-a)" />
+                <path className="fx-line" d={c.d} fill="none" stroke="url(#fx-g)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+              </svg>
+              {/* Where it started and where it ended, in words (Loom: "show it was 100% before, then 200%"). */}
+              <span className="fx-mark is-b" style={{ "--my": `${(c.base / 140) * 100}%` }}>{c.b}</span>
+              <span className="fx-mark is-a" style={{ "--mx": `${(c.pt[0] / 300) * 100}%`, "--my": `${(c.pt[1] / 140) * 100}%` }}>{c.a}</span>
+              <span className="fx-guide" />
+              <span className="fx-pt" />
+            </div>
+          )}
         </div>
         <span className={`fx-tip${tip?.measured ? " is-open" : ""}`} role="tooltip" id="fx-tip" ref={tipEl} style={tip?.measured ? { left: tip.x, top: tip.y, "--ax": `${tip.ax}px` } : undefined}>
           {tip ? (<>
