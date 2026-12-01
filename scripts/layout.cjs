@@ -5,7 +5,8 @@
 //   edge    every panel, grid or card row inside a section lines up with the 1200px content box: it spans it,
 //           starts at its left edge, ends at its right edge, or is a centered text block no wider than 800px.
 //   intro   a section title and the lede under it are 12px apart.
-//   content the intro and the content below it are 40px apart (32px on phones), and so is the content and its button row.
+//   content the intro and the content below it are --gap-title apart (32px, 24 on phones, from the last line's baseline);
+//           the content and its button row, and a button right under an intro, are --gap-content (40px, 32 on phones).
 //   gap     cards in a row or grid are 20px apart (rows and columns).
 //   pad     card padding is on the spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
 //   section consecutive sections are var(--space-section) apart (128px at 1440, 64px on phones).
@@ -121,7 +122,10 @@ function check(vw) {
       if (!nb) continue;
       const g = vtop(nb) - box(end).bottom;
       if (g < -2) continue; // side by side
-      if (Math.abs(g - GC) > 2) bad.push(`content ${where(h)}${name(end)} -> ${name(nb)}  ${Math.round(g)}px (want ${GC})`);
+      // Intro to content is --gap-title (32, 24 on phones; owner, 1 Dec 2026); a button row right under the intro keeps --gap-content.
+      const btnRow = nb.matches(".hero2-btn, .btn-row, [class*='-cta'], [class*='-go'], form") || !!nb.querySelector("input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea") || ([...nb.children].length && [...nb.children].every((c) => c.classList.contains("hero2-btn")));
+      const want = btnRow ? GC : (vw < 768 ? 24 : 32);
+      if (Math.abs(g - want) > 2) bad.push(`content ${where(h)}${name(end)} -> ${name(nb)}  ${Math.round(g)}px (want ${want})`);
     }
     for (const btn of s.querySelectorAll(".hero2-btn")) {
       if (!seen(btn) || inCard(btn)) continue;

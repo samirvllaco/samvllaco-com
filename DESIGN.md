@@ -125,6 +125,16 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Never use a "+" as a pattern or decoration** (corner marks, crosses where lines meet, cross grids). Lines alone carry the structure. A "+" stays only where it means plus (an expand control, "Sam + the book"). `npm run build` fails on `content: "+"` in CSS (`scripts/ds-css.cjs`, plus-deco).
   <!-- 2026-12-01: "remove plus never use as pattern / decoration" -->
 
+## Section title to content (owner, 1 Dec 2026, senior designer's Loom, strict)
+
+- **Every section's intro (its title, or the lede under it) sits `--gap-title` above the section's content: 32px, 24px on phones, the same on every page.** It is measured from the last line's baseline: the intro's last line is trimmed to its ink (`text-box: trim-end cap alphabetic`), so the box gap is the gap the eye sees. Title to lede stays `--gap-intro` (12). Why: "this title can be closer to the section ... distance between title and section should be same on all pages". Checked by `scripts/layout.cjs` (content). <!-- 2026-12-01 Loom: "Distance between title and section should be same on all pages" -->
+- **Exceptions are written here with their rule, token, page and why; anything not listed follows `--gap-title`.**
+
+  | Exception | Token | Pages | Why |
+  | --- | --- | --- | --- |
+  | A button row (or a form) right under an intro | `--gap-content` (40, 32 on phones) | Home trial week, service closing panels, /resources/ closing panel, Insights newsletter band | The button is the section's action, not its content; it keeps the content-to-button distance. |
+  | A page head (h1, lede) to the page's first block | its own page-head rules | every page head | The page head opens the page, not a section. |
+
 ## Layout (learn-taste, 1 Dec 2026)
 
 - **Index pages (Insights, Resources) browse by titled divisions, never filter chips.** Each division: its title with the count, "See all N" on the right, one row of three; a row skips cards already shown above it. The page title is left aligned with the search right under it; a search swaps the divisions for one result grid. Why: Sam asked for "divisions like this with title" and had to repeat it. <!-- 2026-12-01: "u didnt listen my word about adding multiple title division about categories you added filters categories i wanted divisions like this with title"; "left align blogs and add search" -->

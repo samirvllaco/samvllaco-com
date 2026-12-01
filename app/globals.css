@@ -4941,6 +4941,13 @@ html.is-live .ask-pill::before { animation-play-state: running; }
    ========================================================================== */
 :root { --gap-content: 40px; }
 @media (max-width: 767px) { :root { --gap-content: 32px; } }
+/* --gap-title: a section's intro (its title, or the lede under it) to the section's content, the same on every page
+   (senior designer's Loom, 1 Dec 2026: "the title can be closer to the section ... distance between title and section
+   should be the same on all pages; exceptions get a rule, a token name, the page and why"). Measured from the last
+   line's baseline: the intro's last line is trimmed to its ink (below), so the box gap is the gap the eye sees.
+   Exceptions are listed in DESIGN.md › Spacing & layout. */
+:root { --gap-title: 32px; }
+@media (max-width: 767px) { :root { --gap-title: 24px; } }
 
 /* Intro blocks: title and lede 12px apart, nothing else adding to it. */
 :root:root :is(.hw-head, .fx-head, .pain2 .pn-head) { gap: var(--gap-intro); }
@@ -4950,9 +4957,9 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 :root:root:root #work.work > h2 + .work-lede { margin-top: var(--gap-intro) !important; }
 
 /* Intro to content: 48px (32px on phones). */
-:root:root .pain2 .pn-head, :root:root .fx-head { margin-bottom: var(--gap-content); }
-:root:root .bx-soft .bx-title { margin-bottom: var(--gap-content); }
-:root:root .faq-side h2 { margin: 0 0 var(--gap-content); }
+:root:root .pain2 .pn-head, :root:root .fx-head { margin-bottom: var(--gap-title); }
+:root:root .bx-soft .bx-title { margin-bottom: var(--gap-title); }
+:root:root .faq-side h2 { margin: 0 0 var(--gap-title); }
 
 /* Work: title, lede, filters, grid and button on one rhythm. */
 :root:root #work.work { gap: 0; }
@@ -4977,7 +4984,7 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 /* Reviews: 20px between cards, 24px padding. */
 :root:root .tm-card { padding: 24px; }
 :root:root .bx-sec > .bx-lede:has(+ .tm-wrap) { margin-bottom: 0; }
-:root:root .bx-sec > .bx-lede + .tm-wrap { margin-top: var(--gap-content); }
+:root:root .bx-sec > .bx-lede + .tm-wrap { margin-top: var(--gap-title); }
 
 /* "One designer for the whole product": the bento spans the content box and lines up with the facts row above it. */
 
@@ -5002,7 +5009,7 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 :root:root:root:root :is(.sub-head, .ef-head, .case-chapter-head) > :is(h2, p) { margin: 0 !important; }
 :root:root .case-chapter-head { gap: var(--gap-intro); }
 :root:root .ef-head { gap: var(--gap-intro); }
-:root:root .sub-head { margin-bottom: var(--gap-content); }
+:root:root .sub-head { margin-bottom: var(--gap-title); }
 
 /* Sections that stack in one column with a grid gap: the gap is the content gap, the lede pulls up to 12px. */
 :root:root :is(.case-section:not(.case-close), .ab-part, .eb-feel, .eb-bn) { gap: var(--gap-content); }
@@ -5013,18 +5020,18 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 :root:root .case-close > .btn-row { margin-top: calc(var(--gap-content) - 12px); }
 
 /* Sections in normal flow: title 0 below when a lede follows, lede 12px below the title, content 48px below either. */
-:root:root:root :is(.sv-sec, .tl-how, .tl-cta, .pr-start, .pr-ladder, .rv-box, .eb-sec:not(.eb-feel, .eb-bn, .eb-why, .eb-sys), .fp-box, .eo-main, .hp-left) > h2 { margin-top: 0; margin-bottom: var(--gap-content); }
+:root:root:root :is(.sv-sec, .tl-how, .tl-cta, .pr-start, .pr-ladder, .rv-box, .eb-sec:not(.eb-feel, .eb-bn, .eb-why, .eb-sys), .fp-box, .eo-main, .hp-left) > h2 { margin-top: 0; margin-bottom: var(--gap-title); }
 :root:root:root :is(.sv-sec, .tl-how, .tl-cta, .pr-start, .pr-ladder, .rv-box, .eb-sec, .fp-box, .eo-main, .hp-left) > h2:has(+ p) { margin-bottom: 0; }
 :root:root:root:root :is(.eb-feel, .eb-bn) > :is(h2, .pn-head) { margin-bottom: 0 !important; }
 :root:root:root :is(.eb-feel, .eb-bn) > :is(.pain-cta, .eb-bn-cta) { margin-top: 0; }
 :root:root:root:root :is(.sv-sec, .tl-how, .tl-cta, .pr-start, .pr-ladder, .pr-proj, .rv-box, .eb-sec, .fp-box, .eo-main, .hp-left, .eb-vid-in > div) > h2 + p { margin-top: var(--gap-intro) !important; }
-:root:root:root:root :is(.sv-sec, .tl-how, .tl-cta, .pr-ladder, .rv-box, .eb-road, .eb-vid, .eb-pk, .eb-offer, .fp-box, .eo-main, .hp-left, .eb-vid-in > div) > h2 + p:not(:last-child) { margin-bottom: var(--gap-content); }
+:root:root:root:root :is(.sv-sec, .tl-how, .tl-cta, .pr-ladder, .rv-box, .eb-road, .eb-vid, .eb-pk, .eb-offer, .fp-box, .eo-main, .hp-left, .eb-vid-in > div) > h2 + p:not(:last-child) { margin-bottom: var(--gap-title); }
 :root:root:root :is(.sv-sec, .tl-how, .tl-cta, .pr-ladder, .rv-box, .eb-road, .eb-vid, .eb-pk, .eo-main, .hp-left, .eb-vid-in > div) > h2 + p + * { margin-top: 0; }
-:root:root:root :is(.eb-sec, .eb-for2) > :is(.ef-head, .eb-ph-lede, .eb-end-sub) + * { margin-top: var(--gap-content); }
+:root:root:root :is(.eb-sec, .eb-for2) > :is(.ef-head, .eb-ph-lede, .eb-end-sub) + * { margin-top: var(--gap-title); }
 :root:root:root :is(.ef-head, .eb-sec > .eb-ph-lede, .eb-sec > .eb-end-sub) { margin-bottom: 0; }
 :root:root .eb-rv-card { margin-top: 0; }
 /* The older group-spacing variable (--grp-next) now follows the content gap where a lede leads into content. */
-:root:root :is(.eb-sec > .eb-ph-lede + .eb-phases, .eb-why-lede + .eb-ticks.eb-ico, .eo-main > .eo-k + .eb-ticks) { --grp-next: var(--gap-content); }
+:root:root :is(.eb-sec > .eb-ph-lede + .eb-phases, .eb-why-lede + .eb-ticks.eb-ico, .eo-main > .eo-k + .eb-ticks) { --grp-next: var(--gap-title); }
 :root:root .eb-sec.eb-bn > .eb-bn-lede + .eb-bn-grid { --grp-next: 0px; }
 :root:root .sub-req { margin-top: var(--gap-content); }
 /* About: the four parts are chapters, a section gap apart. */
@@ -5049,10 +5056,10 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 /* Case studies: the "More work" block keeps its hairline, with the section gap above the line and 48px below it. */
 :root:root .case-more-head + .case-more-grid { margin-top: 0; }
 /* Services index: each group is half a section gap above and below, so groups sit a full gap apart. */
-:root:root .svc-group { padding-block: calc(var(--sec) / 2); row-gap: var(--gap-content); }
+:root:root .svc-group { padding-block: calc(var(--sec) / 2); row-gap: var(--gap-title); }
 /* Pricing: the project panel stacks with the content gap on phones. */
 /* Writing index. */
-:root:root .home-writing > .blog-head + * { margin-top: var(--gap-content); }
+:root:root .home-writing > .blog-head + * { margin-top: var(--gap-title); }
 
 /* --- Booking band and footer on the same grid as the page (owner, 26 Nov 2026: "still some layout issues"). --- */
 /* The Cal.com calendar has a fixed 1040px card, so on wider screens it sits in a hairline frame that spans the content box;
@@ -5579,8 +5586,8 @@ html.on-light .ask-me svg { background: var(--white); }
 /* Statement line with inline service chips (owner, 27 Nov 2026, after grafit.agency) */
 /* One designer, end to end (components/GrowthSystem.jsx): the curve draws once in view, then a light runs along it
    every 6s and each stage's dots light as it passes. Only lines and dots move; the words stay put. */
-.gs { display: grid; gap: var(--gap-content); }
-.gs > h2 { margin: 0; text-align: center; }
+.gs:has(> .gs-art) { display: grid; gap: var(--gap-content); } /* only the GrowthSystem section: GSAP marks other sections "gs" too */
+.gs:has(> .gs-art) > h2 { margin: 0; text-align: center; }
 .gs-art { position: relative; overflow: hidden; border-radius: var(--r-bento); background: radial-gradient(60% 50% at 70% 30%, var(--alpha-white-05), transparent 70%), linear-gradient(180deg, #1f1f23, var(--gray-925)); box-shadow: inset 0 0 0 1px var(--alpha-white-08); padding: clamp(16px, 3vw, 40px); }
 .gs-art svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
 .gs-col { stroke: var(--alpha-white-08); stroke-width: 1; }
@@ -5704,7 +5711,7 @@ html.on-light .ask-me svg { background: var(--white); }
    section intros sit left (title in two tones, no full stop, lede under it); closing actions under a full-width
    block stay centered; card labels are sentence case, never tracked capitals; no illustrations in cards; each fact
    shows once; buttons are never pills; nothing dims or rises on hover. */
-:root:root:root .fx-head { margin: 0 auto var(--gap-content); text-align: center; justify-items: center; } /* centred like the line under the panel (owner, 1 Dec 2026: "middle align title and paragraph") */
+:root:root:root .fx-head { margin: 0 auto var(--gap-title); text-align: center; justify-items: center; } /* centred like the line under the panel (owner, 1 Dec 2026: "middle align title and paragraph") */
 :root:root:root .bx-soft .bx-title { text-align: left; }
 :root:root:root:root .bx-soft h3.bx-t { font-size: .875rem; line-height: 1.5; font-weight: 500; letter-spacing: -.011em; text-transform: none; color: var(--muted); }
 :root:root:root .tb-name, :root:root:root .tb-grid .tb-name { font-size: .75rem; letter-spacing: 0; text-transform: none; }
@@ -5808,7 +5815,7 @@ html.on-light .ask-me svg { background: var(--white); }
 .wc-go svg { width: 16px; height: 16px; transition: translate .25s var(--ease-out); }
 .wc-link:hover .wc-go svg { translate: 3px 0; }
 :root:root .wc-all { display: flex; justify-content: center; margin-top: var(--gap-content, 40px); }
-:root:root:root #work .work-lede + .wc { margin-top: var(--gap-content, 40px); }
+:root:root:root #work .work-lede + .wc { margin-top: var(--gap-title, 32px); }
 
 /* White bands animate their color on scroll (owner, 27 Nov 2026: "not fan of fade sections, should smoothly animate on
    scroll to desired color"). A band is dark (.is-dim) until it reaches the 60% line of the screen, then its paint and
@@ -6617,7 +6624,7 @@ html:has(.bw .bw-tab) body:not(:has(.case-fab)) .ask-pill.is-side { --ask-left: 
    and a landing page whose main button gets clicked. Loops wait for html.is-live and pause off screen. */
 :root:root .stack-lg > .wd { margin-top: var(--sec); }
 .wd { display: grid; }
-.wd-head { display: grid; gap: var(--gap-intro); max-width: var(--prose); margin: 0 0 var(--gap-content); text-align: left; justify-items: start; }
+.wd-head { display: grid; gap: var(--gap-intro); max-width: var(--prose); margin: 0 0 var(--gap-title); text-align: left; justify-items: start; }
 .wd-head h2, .wd-head p { margin: 0; }
 .wd-head p { font-size: var(--fs-lede); line-height: 2; color: var(--muted); letter-spacing: -.015em; }
 .wd-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; margin: 0 2px; vertical-align: 1px; border-radius: var(--r-sm); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); font-weight: 500; line-height: 1; white-space: nowrap; }
@@ -6880,7 +6887,7 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
    whole card is the link; on hover the rim lightens and the arrow nudges, nothing rises or dims. */
 :root:root .stack-lg > .hres { margin-top: var(--sec); }
 .hres { display: grid; }
-.hres-head { display: grid; gap: var(--gap-intro); max-width: var(--prose); margin: 0 0 var(--gap-content); }
+.hres-head { display: grid; gap: var(--gap-intro); max-width: var(--prose); margin: 0 0 var(--gap-title); }
 :root:root:root:root .hres-head > * { margin: 0 !important; }
 .hres-head p { font-size: var(--fs-lede); line-height: 1.556; color: var(--muted); letter-spacing: -.015em; }
 .hres-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid); margin: 0; padding: 0; list-style: none; }
@@ -7758,7 +7765,7 @@ dialog.sz.is-zoomed .sz-stage { touch-action: none; }
 /* About: the work, screen by screen (owner, 30 Nov 2026: "show scrollable design screens on mobile and desktop on about
    as well"). The same swipe cards as /work/; the two phones share one row so no lone column is left empty. */
 .ab-work { display: grid; margin-top: var(--space-section); }
-.ab-work-head { display: grid; gap: var(--gap-intro, 12px); margin-bottom: var(--gap-content, 40px); }
+.ab-work-head { display: grid; gap: var(--gap-intro, 12px); margin-bottom: var(--gap-title, 32px); }
 :root:root .ab-work-head > h2, :root:root .ab-work-head > p { margin: 0 !important; }
 .ab-work-head p { max-width: var(--prose); color: var(--muted); font-size: var(--fs-lede, 1.125rem); }
 .ab-work-k { margin: 0 0 20px; font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -.02em; }
@@ -8518,7 +8525,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 :root:root:root .ph.is-left { justify-items: start; text-align: left; margin-inline: 0; max-width: none; }
 :root:root:root .ph.is-left > p { margin-left: 0 !important; margin-right: 0 !important; }
 :root:root:root .ph .ig-search { width: min(100%, 480px); margin: var(--gap-content) 0 0; }
-.ig-sec { display: grid; gap: var(--gap-content); margin-top: var(--sec); } /* the site rhythm: section gap, line halfway, 40/32 under a title */
+.ig-sec { display: grid; gap: var(--gap-title); margin-top: var(--sec); } /* the site rhythm: section gap, line halfway, 40/32 under a title */
 .ig-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .ig-sec-head h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: round(1.2em, 4px); letter-spacing: -.03em; font-weight: 500; }
 .ig-see { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: .9375rem; line-height: 1.25rem; font-weight: 500; color: var(--muted); cursor: pointer; transition: color .2s var(--ease-out); }
@@ -9164,3 +9171,19 @@ a.ig-see { text-decoration: none; }
 :root:root:root .fixes .fx-stat .fx-v small { font-size: 1.25rem; line-height: 1.75rem; }
 /* Tags sit above the chart, so the bars never take their hover. */
 :root:root .fx-how { position: relative; z-index: 2; }
+
+/* Title to content (--gap-title), the trim: the last line of a section intro ends at its baseline, so the eye sees the
+   token, not the token plus the font's leading and descent. Browsers without text-box keep the box gap (a few px more). */
+@supports (text-box: trim-end cap alphabetic) {
+  main section > h2:not(:has(+ p)), main section > h2 + p, main section :is(header, [class*="-head"]):not(li *, article *, dialog *) > :is(h2, p):last-child, main .faq-side > h2 { text-box: trim-end cap alphabetic; }
+}
+/* Sections laid out as one grid column (case studies, About parts, ebook "Sound familiar" and bonus): the first gap
+   after the intro is --gap-title, the rest keep --gap-content. */
+:root:root:root:root :is(.case-section:not(.case-close), .ab-part, .eb-feel, .eb-bn) > h2 + :not(p),
+:root:root:root:root :is(.case-section:not(.case-close), .ab-part, .eb-bn) > h2 + p + * { margin-top: calc(var(--gap-title) - var(--gap-content)); }
+
+:root:root:root .hw-side > .hw-head + * { margin-top: calc(var(--gap-title) - var(--gap-content)); }
+/* A closing panel's line keeps --gap-content to its buttons (a button row, not section content). */
+:root:root:root:root:root .sv-end > h2 + p:not(:last-child) { margin-bottom: var(--gap-content); }
+:root:root:root .eb-sec.eb-bn > .eb-bn-lede + .eb-bn-grid { --grp-next: calc(var(--gap-title) - var(--gap-content)); }
+:root:root:root .sub-head + .sub-req { margin-top: var(--gap-title); }

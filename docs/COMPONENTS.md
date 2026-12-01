@@ -37,6 +37,7 @@ White bands swap the roles behind the scenes, so a component never needs a light
 Hover: a layer wipes in from the left and the icon nudges 3px; never a zoom, rise or glow. Press: scale .97 for 100ms. Mouse only for hover looks.
 
 ## Cards and layout
+- `--gap-title` (32, 24 on phones): a section intro to its content, measured from the last line's baseline. `--gap-content` (40, 32): between content groups and from content to its button row. Exceptions: DESIGN.md › Section title to content.
 - Cards: `--r-card` 8, padding 24 (32 for big panels), 20px between cards, edges `--border-subtle`.
 - Boxes inside cards and media: `--r-inner` 6. Chips, buttons, small parts: `--r-sm` 4. Bento: `--r-bento` 10.
 - Spacing only 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128.
