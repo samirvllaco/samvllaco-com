@@ -40,7 +40,7 @@ export default function CostCalc() {
         <a href={`/work/${SHOTS[type][0]}/`} className="cc2-shot-pic">
           {Object.entries(SHOTS).map(([k, [slug, title]]) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={k} className={k === type ? "is-on" : undefined} src={`/work/${slug}-cs-02-1080.webp?v=1`} width="1080" height="810" alt={k === type ? `${title}, a project like this` : ""} loading="lazy" decoding="async" />
+            <img key={k} className={k === type ? "is-on" : undefined} src={`/work/${slug}-device-1080.webp?v=1`} width="1080" height="810" alt={k === type ? `${title}, a project like this` : ""} loading="lazy" decoding="async" />
           ))}
         </a>
         <figcaption><b>What you get, for example</b><span>{SHOTS[type][1]}: {SHOTS[type][2]}. <a href={`/work/${SHOTS[type][0]}/`}>See the case study</a></span></figcaption>

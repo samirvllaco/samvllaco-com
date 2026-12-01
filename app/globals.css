@@ -9233,3 +9233,6 @@ a.ig-see { text-decoration: none; }
 .ft-shot.is-light { object-position: 50% 0; }
 :root:root:root:root .case-section:not(.case-close) > :is(.case-more-head, .case-chapter-head) + * { margin-top: calc(var(--gap-title) - var(--gap-content)); }
 :root:root:root:root:root .tl-cta > h2 + p:not(:last-child) { margin-bottom: var(--gap-content); }
+/* Proof panel work: the device presentations (owner, 1 Dec 2026 Loom: "PNG beautiful versions, not cropped") sit whole on
+   their own edge colour (set per shot in lib/proof.js), which fades with the swap. */
+:root:root .fap-work { background: var(--gray-950); transition: background-color .5s var(--ease-out); }

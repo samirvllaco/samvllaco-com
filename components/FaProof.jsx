@@ -39,7 +39,7 @@ export default function FaProof({ items, logos, work = [] }) {
       {/* The work under the reviews: one project per tab, it changes with the review (owner, 1 Dec 2026). All three sit in
           one cell, so nothing moves when they swap. */}
       {work.length ? (
-        <a className="fap-work" href={`/work/${work[i % work.length].slug}/`}>
+        <a className="fap-work" href={`/work/${work[i % work.length].slug}/`} style={{ background: work[i % work.length].bg }}>
           {work.map((w, k) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={w.slug} className={k === i % work.length ? "is-on" : undefined} src={w.src} width={w.w} height={w.h} alt={k === i % work.length ? w.alt : ""} loading="lazy" decoding="async" />
