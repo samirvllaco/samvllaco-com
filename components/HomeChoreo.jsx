@@ -27,9 +27,11 @@ export default function HomeChoreo() {
   useEffect(() => {
     const root = document.querySelector("[data-choreo]");
     if (!root || reduced()) return undefined;
-    // One beat per section: the moment its title reaches 90% of the screen, the section gets .ch-go and every part
-    // runs on its own delay. Once all have landed the clips come off, so shadows, glows and hovers are untouched.
-    const go = (sec) => { sec.classList.add("ch-go"); setTimeout(() => sec.querySelectorAll("[data-ch]").forEach((el) => { el.removeAttribute("data-ch"); el.style.removeProperty("--chd"); }), 1600); };
+    // One beat per section: the moment its title reaches 90% of the screen, the section gets data-ch-go and every part
+    // runs on its own delay. An attribute, not a class: React rewrites className when a section re-renders (What I do
+    // does as it comes into view), which wiped the beat and blanked the section until the clips came off (owner,
+    // 1 Dec 2026: "this screen goes blank then appears"). Once all have landed the clips come off, so shadows, glows and hovers are untouched.
+    const go = (sec) => { sec.setAttribute("data-ch-go", ""); setTimeout(() => sec.querySelectorAll("[data-ch]").forEach((el) => { el.removeAttribute("data-ch"); el.style.removeProperty("--chd"); }), 1600); };
     const wait = [];
     const mark = (el, kind, d) => { el.setAttribute("data-ch", kind); el.style.setProperty("--chd", `${d}ms`); };
     SECS.forEach((c) => {
