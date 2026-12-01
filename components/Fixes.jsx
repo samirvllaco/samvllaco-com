@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import CallIcon from "./CallIcon";
 import { useLive, useInView, reduced } from "../lib/motion";
 import { loadGsap } from "../lib/gsapLoad";
 
@@ -135,7 +134,6 @@ export default function Fixes() {
       </div>
       <div className="fx-go">
         <p>Not sure which one is yours? Tell me what you see and I&rsquo;ll tell you.</p>
-        <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
       </div>
     </section>
   );
