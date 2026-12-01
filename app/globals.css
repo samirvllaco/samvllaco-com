@@ -8628,3 +8628,11 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 /* What I do visuals: a tighter frame around the screen (owner, 1 Dec 2026: "space area should be smaller, padding
    around"): 16 at the sides, 12 top and bottom (the screen keeps its 4:3), was about 29 all round. */
 :root:root .wd-stage { left: 16px; top: 12px; width: calc(100% - 32px); }
+
+/* The page you are on is lit in the big menus (owner, 1 Dec 2026: "active pages when we open big menu should be highlighted
+   like this"): a tool card keeps its hover look (blue top, tiny drifting squares, shine) while you are on its page; a text
+   row gets the same blue top as a soft fill. */
+.head-nav .mega .mx-tools-row a[aria-current="page"] { --gh-o: 1 !important; }
+@media (prefers-reduced-motion: no-preference) { .head-nav .mega .mx-tools-row a[aria-current="page"]::after { animation: gh-shine 2.8s var(--ease-out) infinite, gh-drift 4s linear infinite; } }
+.head-nav .mega a[aria-current="page"]:not(.mx-tools-row a) { color: var(--text); background: linear-gradient(180deg, color-mix(in srgb, var(--blue-550) 45%, transparent), color-mix(in srgb, var(--blue-900) 35%, transparent) 70%, color-mix(in srgb, var(--blue-900) 20%, transparent)); }
+.head-nav .mega a[aria-current="page"]:not(.mx-tools-row a) :is(em, small) { color: var(--gray-100); }
