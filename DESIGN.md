@@ -142,6 +142,7 @@ Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card 
 - Never a big 3D button inside a card: cards end with the card link, so a section keeps one primary button. <!-- 2026-12-01: "Text link + arrow" -->
 - Work cards show title, one line and the card link; tag chips are for the filters, not the card face. <!-- 2026-12-01: "Panel, like home" -->
 - Cards in a row or grid are 20px apart.
+- The logo badge on a work thumbnail sits on dark glass (`--alpha-black-70`, hairline, white name), never a white pill; thumbnail image rules only target the direct image (`> img`) so the 28px logo inside keeps its size. <!-- 2026-12-01: "logos broken + logo shouldnt have white bg" -->
 - Menu tiles in the big menus are a compact pattern of their own, not cards.
 <!-- 2026-12-01: "check all thumbnail cards ... make them similar in look and action for consistency or define if they differ how and which use case, tokenize them and lock them" -->
 
