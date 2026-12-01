@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { reduced } from "../lib/motion";
 import Verified from "./Verified";
+import { useQrZoom } from "./QrZoom";
 
 // About: the portrait hangs as a 3D design pass on a lanyard (owner, 1 Dec 2026: "about left side should be a 3D badge",
 // after jagdishm.netlify.app). The pass swings from the top of its strap like a pendulum: scrolling gives it a push,
@@ -10,6 +11,7 @@ import Verified from "./Verified";
 // (years, clients, rating) and the strap and barcode are decoration (aria-hidden).
 export default function AboutBadge({ children }) {
   const root = useRef(null);
+  const qr = useQrZoom();
   useEffect(() => {
     const el = root.current;
     if (!el || reduced()) return undefined;
@@ -59,7 +61,7 @@ export default function AboutBadge({ children }) {
     };
     const onLeave = () => { tx = 0; ty = 0; go(); };
     const onDown = (e) => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || e.target.closest("button, a")) return;
       e.preventDefault();
       const r = el.getBoundingClientRect();
       drag = { x: r.left + r.width / 2, y: r.top - 72, id: e.pointerId };
@@ -117,14 +119,19 @@ export default function AboutBadge({ children }) {
             <li><b>5.0</b><span>rating</span></li>
           </ul>
           {/* The pass's code is the real booking QR (the same Cal.com link as the booking band; owner, 1 Dec 2026). */}
-          <a className="bdg-foot" href="/book/">
+          <div className="bdg-foot">
             <span><b>Scan to book a call</b><span>Tirana · Works worldwide</span></span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="bdg-qr" src="/cal-qr.svg?v=1" width="64" height="64" alt="QR code to book a call with Sam" loading="lazy" draggable={false} />
-          </a>
+            {/* A click opens the code big with the same zoom as the booking band (owner, 1 Dec 2026). */}
+            <button type="button" className="bdg-qr-btn" ref={qr.pic} onClick={qr.open} aria-haspopup="dialog">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="bdg-qr" src="/cal-qr.svg?v=1" width="64" height="64" alt="" loading="lazy" draggable={false} />
+              <span className="sr-only">Show the booking QR code larger</span>
+            </button>
+          </div>
         </div>
       </div>
       </div>
+      {qr.dialog}
     </div>
   );
 }

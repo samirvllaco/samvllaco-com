@@ -8435,3 +8435,6 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .ask-panel.is-busy .ask-badge::before, .ask-panel.is-busy .ask-badge::after { animation-duration: 1.6s; }
 @keyframes ask-lm { to { --lm: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .ask-badge::before, .ask-badge::after { animation: none; } }
+/* The pass's QR is a button: it opens the same zoom as the booking band (owner, 1 Dec 2026). 44px+ target, wipe-free. */
+.bdg-qr-btn { flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: none; cursor: zoom-in; }
+.bdg-qr-btn:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
