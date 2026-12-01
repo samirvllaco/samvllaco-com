@@ -9187,3 +9187,14 @@ a.ig-see { text-decoration: none; }
 :root:root:root:root:root .sv-end > h2 + p:not(:last-child) { margin-bottom: var(--gap-content); }
 :root:root:root .eb-sec.eb-bn > .eb-bn-lede + .eb-bn-grid { --grp-next: calc(var(--gap-title) - var(--gap-content)); }
 :root:root:root .sub-head + .sub-req { margin-top: var(--gap-title); }
+/* Ebook motion (senior designer's Loom, 1 Dec 2026): the first 30 minutes light as you reach them, the system loop runs
+   its light once. Both are colour and a bar, nothing moves the layout; still for reduced motion (EbookMotion skips). */
+.eb-road-l > li { position: relative; overflow: hidden; transition: box-shadow .35s var(--ease-out); }
+.eb-road-l > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--blue-300), var(--blue-500)); transform: scaleY(0); transform-origin: 50% 0; transition: transform .5s var(--ease-out); }
+.eb-road-l > li.is-on::before { transform: none; }
+.eb-road-l > li.is-on { box-shadow: inset 0 0 0 1px var(--alpha-blue-35); }
+.eb-sys-l > li { transition: box-shadow .35s var(--ease-out), background-color .35s var(--ease-out); }
+.eb-sys-l > li.is-hot { box-shadow: inset 0 0 0 1px var(--alpha-blue-60), 0 12px 32px var(--alpha-black-35); }
+.eb-sys-l > li.is-hot > span { box-shadow: 0 0 0 4px var(--alpha-blue-35), 0 0 16px var(--blue-500); }
+.eb-sys-l > li > span { transition: box-shadow .35s var(--ease-out); }
+:root:root .eb-bar { background: color-mix(in srgb, var(--gray-900) 94%, transparent); } /* near-solid, so the price keeps 4.5:1 over light screenshots behind it */
