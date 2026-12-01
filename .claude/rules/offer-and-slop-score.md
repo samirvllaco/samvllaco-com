@@ -29,3 +29,10 @@ Accessibility and Slop Score offers (owner, 25 Nov 2026): EAA audit $1,500 (5 wo
 - The chat facts (`facts()` in `slopscore/src/ask.js`) are built from the whole site at bundle time: plans, ladder, services, work and deep case studies, process, real reviews (`lib/testimonials.js`), free tools, articles and FAQs; cached for an hour. New site data a visitor might ask about goes in there too.
 - App errors return 4xx: Cloudflare replaces a 5xx body from a Function with its own "error code" page.
 - Pages Functions cannot bind Browser Rendering, so page renders run in a separate Worker, `samvllaco-scanner` (`scanner/`, deployed by Workers Builds from this repo), reached through the Pages service binding `SCANNER`. `node slopscore/build.mjs` rebuilds both `functions/_slop/api.js` and `scanner/worker.js`; commit both.
+
+## Server reliability (owner, 1 Dec 2026: "analyse code and improve bugs", "fix all")
+- Rate counters and run-once locks (drip lock, daily report) live in D1 `counters` (one atomic upsert with RETURNING, window per key); KV is the fallback without a DB. Limits count first, then compare.
+- The AI budget guard checks and books in one D1 batch (`take` in budget.js), tested with parallel calls.
+- Drip rows are claimed before sending; a paid report is emailed once per purchase row; an address that unsubscribed never gets follow-ups again.
+- Email unsubscribe links open a page with an Unsubscribe button (a plain visit changes nothing); mail apps' one-click POST still works.
+- Admin CSV cells that start like a formula are prefixed with '; email sends time out after 15s; the chat ends a stalled answer after 30s and keeps its session on errors.
