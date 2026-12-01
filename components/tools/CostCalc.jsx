@@ -5,6 +5,13 @@ import { useState } from "react";
 import { PROJECT_FROM } from "../../lib/plans";
 const WEEK = 2500;
 const TYPES = { site: ["Marketing website", 5], app: ["Web or mobile app", 3], landing: ["Landing page", 0] };
+// What you get (owner, Loom 1 Dec 2026: "we need to show our mock-ups ... so they can calculate and see what they are
+// getting"): a real project of the kind picked, shown whole as its presentation slide, swapping with the choice.
+const SHOTS = {
+  site: ["mining-news-portal", "Mining news portal", "A news site redesign, homepage to video hub"],
+  app: ["mobile-banking", "Mobile banking", "A banking app for balances, spending and sending money"],
+  landing: ["revenue-attribution", "Revenue attribution site", "A marketing site that turns ad clicks into revenue"],
+};
 export default function CostCalc() {
   const [type, setType] = useState("site");
   const [pages, setPages] = useState(5);
@@ -29,6 +36,15 @@ export default function CostCalc() {
         <label className="cc2-chk"><input type="checkbox" checked={brand} onChange={(e) => setBrand(e.target.checked)} /> Logo and brand identity</label>
         <label className="cc2-chk"><input type="checkbox" checked={build} onChange={(e) => setBuild(e.target.checked)} /> Build it too (front end)</label>
       </div>
+      <figure className="cc2-shot">
+        <a href={`/work/${SHOTS[type][0]}/`} className="cc2-shot-pic">
+          {Object.entries(SHOTS).map(([k, [slug, title]]) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={k} className={k === type ? "is-on" : undefined} src={`/work/${slug}-cs-02-1080.webp?v=1`} width="1080" height="810" alt={k === type ? `${title}, a project like this` : ""} loading="lazy" decoding="async" />
+          ))}
+        </a>
+        <figcaption><b>What you get, for example</b><span>{SHOTS[type][1]}: {SHOTS[type][2]}. <a href={`/work/${SHOTS[type][0]}/`}>See the case study</a></span></figcaption>
+      </figure>
       <div className="cc2-out" aria-live="polite">
         <p className="cc2-k">Estimated cost</p>
         <p className="cc2-price">{f(low)}<span> to {f(high)}</span></p>
