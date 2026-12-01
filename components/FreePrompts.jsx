@@ -22,7 +22,7 @@ export default function FreePrompts() {
           </article>
         ))}
       </div>
-      <p className="fp-more">Liked these? There are 25 more inside, plus DESIGN.md and the private video.</p>
+      <p className="fp-more">Liked these? There are 25 more inside, plus the DESIGN.md rules file.</p>
       </div>
     </section>
   );

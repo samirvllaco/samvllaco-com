@@ -8907,3 +8907,10 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    given it the lede's 18px text; it is the 32px chip again, 14px text, 16px above the title. */
 :root:root:root:root .ph > .ph-badge { margin: 0 auto 16px !important; min-height: 32px; padding: 4px 12px; font-size: .875rem !important; line-height: 1.25rem !important; }
 :root:root:root .sx-page .ph > p:not(.ph-badge) { max-width: 640px; margin-inline: auto; }
+
+/* Ebook lists without icon tiles (owner, Loom 1 Dec 2026: "too many icons here, can be simplified and removed ... a lot
+   of the old icons are left"): every icon list on the book page is plain text with a small brand-blue square bullet. */
+:root:root .eb .eb-ico li { display: block; min-height: 0; padding-left: 20px; }
+:root:root .eb .eb-ico li::before { top: .6em; left: 2px; width: 6px; height: 6px; margin: 0; border-radius: 1px; background: var(--blue-300); box-shadow: none; }
+:root:root .eb .eb-ico li::after { content: none; }
+:root:root .eb .eb-ico.eo-list li { display: grid; gap: 4px; }

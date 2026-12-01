@@ -12,7 +12,7 @@ _Every deal below was checked on the seller's own page on 25 November 2026, with
 
 ## 1. 27 Copy-Paste Prompts to Fix AI Slop UI: $12.99, 25% off
 
-If you built an app with Lovable, Cursor, Bolt, v0 or Claude Code and it looks like every other AI-built app, this is the book I wrote for you. It's 27 prompts you paste into your AI tool, each with the UX reason behind it, plus a DESIGN.md rules file so the next screen doesn't drift back to generic. You also get a private video of me fixing a real AI-built page, and every update for life.
+If you built an app with Lovable, Cursor, Bolt, v0 or Claude Code and it looks like every other AI-built app, this is the book I wrote for you. It's 27 prompts you paste into your AI tool, each with the UX reason behind it, plus a DESIGN.md rules file so the next screen doesn't drift back to generic. You also get every update for life.
 
 The price is $12.99, down from $17.32. [Read what's inside the book](/fix-ai-slop-ui/).
 

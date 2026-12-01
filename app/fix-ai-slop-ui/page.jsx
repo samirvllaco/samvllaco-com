@@ -25,10 +25,10 @@ const WAS = "$17.32"; // compare-at price Whop shows for its 25% discount (owner
 export const metadata = {
   title: "Fix AI Slop UI and Design: 27 Copy-Paste Prompts",
   description:
-    "27 copy-paste prompts by product designer Sam Vllaco that make an AI-built app or site look designed, plus a DESIGN.md rules file and a private video.",
-  keywords: ["fix AI slop UI", "AI slop UI", "fix AI slop design", "fix AI generated website design", "vibe coding design", "DESIGN.md", "copy-paste UI prompts", "Lovable Cursor v0 Claude design prompts", "UX laws", "private video tutorial", "live AI design demo", "Sam Vllaco"],
+    "27 copy-paste prompts by product designer Sam Vllaco that make an AI-built app or site look designed, plus a DESIGN.md rules file and three bonus prompts.",
+  keywords: ["fix AI slop UI", "AI slop UI", "fix AI slop design", "fix AI generated website design", "vibe coding design", "DESIGN.md", "copy-paste UI prompts", "Lovable Cursor v0 Claude design prompts", "UX laws", "live AI design demo", "Sam Vllaco"],
   alternates: { canonical: "/fix-ai-slop-ui/" },
-  ...share({ title: "27 Copy-Paste Prompts to Fix AI Slop UI", description: "Make your Claude, Cursor, Lovable or v0 app look designed. 27 prompts, a DESIGN.md rules file and a private video.", url: "/fix-ai-slop-ui/", image: "/og/fix-ai-slop-ui.jpg?v=2", alt: "The book 27 Copy-Paste Prompts to Fix AI Slop UI by Sam Vllaco" }),
+  ...share({ title: "27 Copy-Paste Prompts to Fix AI Slop UI", description: "Make your Claude, Cursor, Lovable or v0 app look designed. 27 prompts, a DESIGN.md rules file and three bonus prompts.", url: "/fix-ai-slop-ui/", image: "/og/fix-ai-slop-ui.jpg?v=2", alt: "The book 27 Copy-Paste Prompts to Fix AI Slop UI by Sam Vllaco" }),
 };
 
 const BOOK_LD = {
@@ -36,7 +36,7 @@ const BOOK_LD = {
   "@type": "Product",
   "@id": `${SITE.url}/fix-ai-slop-ui/#product`,
   name: "27 Copy-Paste Prompts to Fix AI Slop UI",
-  description: "An ebook with 27 steps and copy-paste prompts that make an AI-built website or app look designed, a DESIGN.md rules file, PROMPTS.md, SCORECARD.md, UX-LAWS.md and a private 15 to 30 minute video.",
+  description: "An ebook with 27 steps and copy-paste prompts that make an AI-built website or app look designed, a DESIGN.md rules file, PROMPTS.md, SCORECARD.md, UX-LAWS.md and three bonus prompts.",
   image: [`${SITE.url}/og/fix-ai-slop-ui.jpg?v=2`, `${SITE.url}/book-cover.webp`],
   category: "Ebook",
   brand: { "@type": "Brand", name: "Sam Vllaco" },
@@ -127,15 +127,13 @@ const GET = [
   ["repeat", "Lifetime updates", "Updated every week. Every new version is yours."],
 ];
 const BONUS = [
-  ["play", "Private video, 15 to 30 min", "Watch me turn an AI-built page into a real product, live."],
   ["spark", "All-in-one prompt", "Asks first and waits for your go-ahead."],
   ["motion", "Motion prompt", "12 animation principles in subtle values."],
   ["hand", "UX principles prompt", "8 rules that check every button, link and list."],
 ];
 
 const FAQ = [
-  ["What format is it?", "**A PDF** plus **four plain text files** (DESIGN.md, SCORECARD.md, PROMPTS.md and UX-LAWS.md) you can drop into your project, and ==a private video link==."],
-  ["What is the private video?", "A **15 to 30 minute screen recording** where I take an AI-built page and turn it into a real product, _live_, using the prompts from the book. You see ==every decision and why I make it==, so you can pause, copy my steps and learn how I think."],
+  ["What format is it?", "**A PDF** plus **four plain text files** (DESIGN.md, SCORECARD.md, PROMPTS.md and UX-LAWS.md) you can ==drop into your project==."],
   ["Which AI tools does it work with?", "==Any tool that takes a prompt==, such as **Claude, Lovable, v0, Codex, Cursor and Bolt**. The prompts are plain language."],
   ["Do I need design skills?", "**Nope.** Each step tells you ==what to do, why it matters and what to check== before you say yes to the AI's change."],
   ["How long does it take?", "Two speeds. The **30-minute quick start** covers color, type, spacing and the hero, where you see ==the biggest jump==. The **full 27 steps** take about an hour per page."],
@@ -154,10 +152,6 @@ function Buy({ label }) {
 }
 
 // Raised icon tile inside the hero headline, the same tiles as the home page headline.
-function EbIco({ n }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <span className="eb-ico-t" aria-hidden="true"><img src={`/hero/${n}.webp?v=4`} width="256" height="256" alt="" /></span>;
-}
 
 export default function Ebook() {
   let n = 0;
@@ -170,9 +164,9 @@ export default function Ebook() {
 
       <header className="eb-hero" data-bg="#0e0e10">
         <div className="eb-copy">
-          <p className="eb-sale"><b>25% OFF</b><span><s aria-label={`was ${WAS}`}>{WAS}</s> now {PRICE}, video included</span></p>
+          <p className="eb-sale"><b>25% OFF</b><span><s aria-label={`was ${WAS}`}>{WAS}</s> now {PRICE}</span></p>
           <p className="eb-kick">Designed, not generated.</p>
-          <h1 className="eb-h1"><span className="eb-27">27 copy-paste prompts</span> to fix <EbIco n="wand" /> <span className="t2">AI slop UI</span> <EbIco n="sparkle" /></h1>
+          <h1 className="eb-h1"><span className="eb-27">27 copy-paste prompts</span> to fix <span className="t2">AI slop UI</span></h1>
           <p className="eb-sub">You built it fast. It works. Then you open it next to a real product and something feels off: the purple gradient, the three little cards, the glow. Visitors notice it <em className="scr">before they read a word.</em> These prompts fix that, one step at a time, without rebuilding anything.</p>
           <div className="btn-row">
             <Buy label={<>Buy now for <span className="eb-pill"><s aria-label={`was ${WAS}`}>{WAS}</s> {PRICE}</span></>} />
@@ -184,7 +178,6 @@ export default function Ebook() {
             <li data-i="list">27 prompts, one per step</li>
             <li data-i="file">DESIGN.md rules file included</li>
             <li data-i="motion">Bonus: motion and UX principles prompts</li>
-            <li data-i="play">Bonus: a private video of me fixing a real AI build, live</li>
             <li data-i="hand">No design skills needed. Nothing gets rebuilt</li>
           </ul>
         </div>
@@ -326,29 +319,8 @@ export default function Ebook() {
         </div>
       </section>
 
-      <section className="eb-sec eb-vid eb-band" aria-labelledby="eb-vid-h">
-        <div className="eb-vid-in">
-          <div>
-            <p className="eb-grp-k">Bonus with every copy</p>
-            <h2 id="eb-vid-h">Watch me fix it, <span className="t2">live</span></h2>
-            <p className="eb-why-lede">When you buy the book, you also get a private video. For 15 to 30 minutes I take a page built with AI and turn it into a real product, live on screen. <em className="scr">No cuts, no tricks.</em></p>
-            <ul className="eb-ticks eb-ico">
-              <li data-i="play">See which prompt I run first, and why</li>
-              <li data-i="spark">Hear how I decide what stays and what goes</li>
-              <li data-i="list">Pause and copy my steps on your own project</li>
-              <li data-i="gauge">Test yourself: score the page with me before and after</li>
-            </ul>
-            <p className="eb-vid-note">It is the closest thing to sitting next to me while I work. You learn how I think, not just what I type.</p>
-          </div>
-          <div className="eb-vid-card" aria-hidden="true">
-            <span className="eb-vid-play" />
-            <span className="eb-vid-tag">Private video · 15 to 30 min</span>
-            <span className="eb-vid-cap">From AI first draft to a real product</span>
-          </div>
-        </div>
-        <div className="btn-row"><Buy label={<>Get the book and the video <span className="eb-pill">{PRICE}</span></>} /></div>
-      </section>
-
+      {/* The bonus video section is hidden until the video exists (owner, Loom 1 Dec 2026: "remove or hide videos we
+          don't have yet ... no point of showing them at all"). */}
       <section className="eb-sec eb-road eb-band" aria-labelledby="eb-road-h">
         <p className="eb-eyebrow">Quick start</p>
         <h2 id="eb-road-h">Your first <span className="t2">30 minutes</span></h2>
@@ -512,7 +484,7 @@ export default function Ebook() {
           <p className="eb-price">{PRICE}<span>one-time</span></p>
           <Buy label="Get your copy" />
           <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Full refund, no questions.</span></p>
-          <p className="eb-note">PDF, four .md files and the video link open in your Whop library right after checkout.</p>
+          <p className="eb-note">PDF and four .md files open in your Whop library right after checkout.</p>
         </aside>
       </section>
 
@@ -530,7 +502,6 @@ export default function Ebook() {
             <ul className="eb-ticks eb-ico">
               <li data-i="book">59 pages, 27 steps, one prompt each</li>
               <li data-i="file">DESIGN.md, SCORECARD.md, PROMPTS.md, UX-LAWS.md</li>
-              <li data-i="play">Private video of me fixing a real AI build</li>
               <li data-i="repeat">Lifetime updates, every week</li>
             </ul>
             <Buy label={<>Get the book <span className="eb-pill">{PRICE}</span></>} />
