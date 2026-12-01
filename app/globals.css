@@ -5650,7 +5650,11 @@ html.on-light .ask-me svg { background: var(--white); }
 .fx-tabs { display: grid; grid-auto-rows: 1fr; border-right: 1px solid var(--alpha-white-12); }
 .fx-tabs button { position: relative; display: grid; align-content: center; justify-items: start; gap: 8px; min-height: 112px; padding: 24px 32px; border: 0; border-bottom: 1px solid var(--alpha-white-08); background: none; font: inherit; text-align: left; color: var(--gray-500); cursor: pointer; transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
 .fx-tabs button:last-child { border-bottom: 0; }
-.fx-tabs button.is-on { color: var(--gray-50); background: linear-gradient(180deg, #26262a, #1f1f23); }
+.fx-tabs button.is-on { color: var(--gray-50); }
+/* The open tab's fill fades in with the click (choreograph, 1 Dec 2026): a gradient cannot transition, so it lives on a layer. */
+.fx-tabs button { isolation: isolate; }
+.fx-tabs button::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #26262a, #1f1f23); opacity: 0; transition: opacity .3s var(--ease-out); }
+.fx-tabs button.is-on::before { opacity: 1; }
 @media (hover: hover) and (pointer: fine) { .fx-tabs button:not(.is-on):hover { color: #d1d1d6; background: rgba(255, 255, 255, .03); } }
 .fx-tabs button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: -3px; }
 .fx-tabs .fx-n { font-size: .75rem; font-weight: 500; letter-spacing: .08em; color: var(--gray-500); }

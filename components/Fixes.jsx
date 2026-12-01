@@ -65,7 +65,16 @@ export default function Fixes() {
         .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.14, ease: "power1.out" }, clearProps: "clipPath,transform" })
         .fromTo(how, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.14)
         .fromTo(curve, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power2.out", clearProps: "clipPath" }, 0.1)
-        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.5);
+        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.5)
+        // The line under Sam's name names the new service: it fades in place with the support words (no movement).
+        .fromTo(r.querySelector(".fx-me > span > span"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.1);
+      // A real stat counts up with its own reveal (12, +23%, +200%), landing as the words settle. The text node is
+      // updated in place so React keeps ownership of it.
+      const b = r.querySelector(".fx-stat b"), m = b && b.firstChild && /^(\+?)(\d+)(%?)$/.exec(b.textContent);
+      if (m) {
+        const t = b.firstChild, n = { v: 0 };
+        tl.to(n, { v: +m[2], duration: 0.7, ease: "power2.out", onUpdate: () => { t.nodeValue = `${m[1]}${Math.round(n.v)}${m[3]}`; } }, 0.12);
+      }
     });
     // A switch mid-flight finishes the last one first (its end state clears the props), then starts the new one.
     return () => { if (tl) { tl.progress(1); tl.kill(); } };
