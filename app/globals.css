@@ -8597,13 +8597,34 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :is(a, button):hover > .roll > span { transform: translateY(-100%); }
   :is(a, button):hover > .roll::after { transform: none; }
 }
+/* The light runs along the whole nav bar, not around the links (owner, 1 Dec 2026: "dont add stroke animation on nav
+   items but on nav as whole"); it shows once the bar floats (scrolled), when the bar has an edge. */
 @media (hover: hover) and (pointer: fine) {
-  .head-nav { position: relative; isolation: isolate; }
-  .head-nav::before, .head-nav::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-sm); pointer-events: none; opacity: 0; transition: opacity .4s var(--ease-out); }
-  .head-nav::after { z-index: 2; padding: 1px; background: radial-gradient(140px circle at var(--nx, 50%) var(--ny, 0), var(--blue-300), var(--alpha-blue-35) 40%, transparent 72%);
+  html.is-scrolled .site-header .wrap.head-row { position: relative; isolation: isolate; }
+  html.is-scrolled .site-header .wrap.head-row::before, html.is-scrolled .site-header .wrap.head-row::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease-out); }
+  html.is-scrolled .site-header .wrap.head-row::after { z-index: 2; padding: 1px; background: radial-gradient(180px circle at var(--nx, 50%) var(--ny, 0), var(--blue-300), var(--alpha-blue-35) 40%, transparent 72%);
     -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor;
     mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
-  .head-nav::before { z-index: -1; background: radial-gradient(180px circle at var(--nx, 50%) var(--ny, 0), var(--blue-500), transparent 70%); }
-  .head-nav:hover::after { opacity: 1; }
-  .head-nav:hover::before { opacity: .12; }
+  html.is-scrolled .site-header .wrap.head-row::before { z-index: -1; background: radial-gradient(220px circle at var(--nx, 50%) var(--ny, 0), var(--blue-500), transparent 70%); }
+  html.is-scrolled .site-header .wrap.head-row:hover::after { opacity: 1; }
+  html.is-scrolled .site-header .wrap.head-row:hover::before { opacity: .12; }
 }
+
+/* Square hover, third pass (owner, 1 Dec 2026: "dots should be super small pattern and animated moving and more on top"):
+   2px squares on an 8px grid, each its own brightness, only in the top band (gone by 45% of the card), and the whole
+   field drifts up and across while hovered, under the sweeping shine. */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::after {
+  inset: -6% -10% 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='3' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.9'/%3E%3Crect x='11' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.35'/%3E%3Crect x='19' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.6'/%3E%3Crect x='27' y='3' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='3' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.5'/%3E%3Crect x='11' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='1'/%3E%3Crect x='19' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.25'/%3E%3Crect x='27' y='11' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.7'/%3E%3Crect x='3' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='11' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.65'/%3E%3Crect x='19' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.95'/%3E%3Crect x='27' y='19' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.4'/%3E%3Crect x='3' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.8'/%3E%3Crect x='11' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='19' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.55'/%3E%3Crect x='27' y='27' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='1'/%3E%3C/svg%3E") 0 0 / 32px 32px;
+  -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 22%, transparent 45%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-60) 0 0);
+  -webkit-mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  -webkit-mask-composite: source-in, source-over, source-over;
+  mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 22%, transparent 45%) intersect, linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100% add, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40% add, linear-gradient(var(--alpha-black-60) 0 0);
+  mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite, gh-drift 4s linear infinite; }
+}
+@keyframes gh-drift { to { background-position: 32px -32px; } }
+/* What I do visuals: a tighter frame around the screen (owner, 1 Dec 2026: "space area should be smaller, padding
+   around"): 16 at the sides, 12 top and bottom (the screen keeps its 4:3), was about 29 all round. */
+:root:root .wd-stage { left: 16px; top: 12px; width: calc(100% - 32px); }

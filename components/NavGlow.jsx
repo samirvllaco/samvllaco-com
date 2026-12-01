@@ -2,11 +2,11 @@
 import { useEffect } from "react";
 import { reduced } from "../lib/motion";
 
-// A blue light runs along the edge of the main nav and follows the pointer (owner, 1 Dec 2026, after usarion.com's nav):
+// A blue light runs along the edge of the whole nav bar and follows the pointer (owner, 1 Dec 2026, after usarion.com's nav):
 // it glides toward the pointer each frame (time constant about 110ms) and fades when the pointer leaves. Mouse only.
 export default function NavGlow() {
   useEffect(() => {
-    const nav = document.querySelector(".head-nav");
+    const nav = document.querySelector(".site-header .head-row");
     if (!nav || !matchMedia("(hover: hover) and (pointer: fine)").matches) return undefined;
     const o = { x: 0, y: 0, tx: 0, ty: 0, raf: 0, t: 0 };
     const set = () => { nav.style.setProperty("--nx", `${o.x}px`); nav.style.setProperty("--ny", `${o.y}px`); };
