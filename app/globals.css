@@ -8232,3 +8232,37 @@ svg path[d^="M0 0Z"] { fill: currentColor !important; stroke: none !important; f
 :root:root .eb-why-any ul > li { display: inline-flex; align-items: center; box-sizing: border-box; height: 32px; padding-block: 0; line-height: 1; }
 :root:root:root .eb-sys-l code { height: 24px; line-height: 1; }
 :root:root .dd-ln { line-height: 20px; }
+/* Page titles on phones: smaller and left aligned, same as the Resources head (owner, 1 Dec 2026). */
+@media (max-width: 640px) {
+  :root:root .ph, :root:root .case-head.ph-std { justify-items: start; text-align: left; margin-inline: 0; }
+  :root:root :is(.ph, .case-head, .dir-hero-l, .pg.svc, .fa-head) h1 { font-size: 2rem; line-height: 2.25rem; letter-spacing: -.04em; text-wrap: pretty; }
+  :root:root .ph > p, :root:root .case-head.ph-std > .lede { margin-inline: 0 !important; }
+  :root:root :is(.ph, .case-head.ph-std) :is(.btn-row, .ph-cta) { justify-content: flex-start; }
+}
+/* A hairline sits in the middle: the same gap above and below it (owner, 1 Dec 2026: "spacing from stroke to tldr is not equal"). Article bar: 32 above the line, 32 to whatever follows. */
+:root:root .art-head .art-bar { padding-bottom: 32px; }
+:root:root .case-head.art-head { margin-bottom: 32px; }
+:root:root .art-head + .art-tldr { margin-top: 0; }
+/* Footer hairlines sit in the middle: 40 above and below on tablet and desktop, 32 on phones (owner, 1 Dec 2026). */
+.site-footer { --fl: 40px; }
+@media (max-width: 640px) { .site-footer { --fl: 32px; } }
+:root:root:root .fo-top { min-height: 0; padding-top: 16px; padding-bottom: var(--fl); }
+:root:root:root .fo-right { gap: var(--fl); padding-top: var(--fl); padding-bottom: var(--fl); }
+:root:root:root .fo-ai-row { padding-top: var(--fl); }
+:root:root:root .fo-bottom { min-height: 0; padding-top: var(--fl); padding-bottom: 24px; }
+/* The footer's top line: 64 above and below on tablet and desktop, 48 on phones (owner, 1 Dec 2026). Articles end on
+   this line now that the footer wall is off there, so More articles drops its own closing line (no double stroke). */
+:root { --ft: 64px; }
+@media (max-width: 640px) { :root { --ft: 48px; } }
+:root:root:root .site-footer > .wrap { padding-top: calc(var(--ft) - 16px); }
+:root:root:root:root:root:root:root .case-section.art-more.art-more { border-bottom: 0; border-image: none; padding-bottom: 0; }
+:root:root:root .art-wrap, :root:root:root .rs { padding-bottom: var(--ft); row-gap: 0; }
+:root:root:root .rs .sv-end { padding-bottom: 0; }
+:root:root:root .wrap.page.pg:has(> .ig-news:last-child) { padding-bottom: var(--ft); }
+/* Share hugs its label: the hidden "Link copied" no longer widens the button and leaves a gap after "Share" (owner, 1 Dec 2026). */
+:root:root .at-sw { position: relative; justify-items: start; }
+:root:root .at-sw > [aria-hidden="true"] { position: absolute; left: 0; top: 0; white-space: nowrap; }
+/* Resources: the Polish A rounding rule (.sv-hero padding) came after the hero fix and brought back a 96px band under
+   the lede (owner, 1 Dec 2026: "what is this space about?"). Lede to search is 40 at every width. */
+:root:root:root .dir-hero-l { padding-bottom: 0; }
+:root:root:root .rs .dir-sec { padding-top: 16px; }

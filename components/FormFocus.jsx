@@ -52,5 +52,31 @@ export default function FormFocus() {
     document.addEventListener("submit", before, true);
     return () => { clearTimeout(t); document.removeEventListener("click", before, true); document.removeEventListener("submit", before, true); };
   }, []);
+  // 3) The keyboard never covers the field (owner, 1 Dec 2026). On touch screens, once the keyboard is up, the
+  // focused field (with its label and button) moves into the middle of what is left of the screen: below the sticky
+  // header and clear of the keyboard and its suggestion bar. Fields in fixed panels (the chat) handle themselves.
+  useEffect(() => {
+    if (finePointer()) return undefined;
+    const vv = window.visualViewport;
+    let t = 0;
+    const fit = () => {
+      const a = document.activeElement;
+      if (!a || !a.matches || !a.matches(`${FIELD}, select`) || a.closest(".ask, dialog, [role='dialog']")) return;
+      for (let n = a; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === "fixed") return;
+      const box = (a.closest("form, label, .field") || a).getBoundingClientRect();
+      const r = box.height > (vv ? vv.height : innerHeight) * 0.5 ? a.getBoundingClientRect() : box;
+      const head = document.querySelector(".site-header");
+      const top = Math.max(vv ? vv.offsetTop : 0, head ? head.getBoundingClientRect().bottom : 0) + 16;
+      const bottom = (vv ? vv.offsetTop + vv.height : innerHeight) - 72; // 72: room for the iOS suggestion bar
+      if (r.top >= top && r.bottom <= bottom) return;
+      const want = top + Math.max(0, (bottom - top - r.height) / 2);
+      window.scrollBy({ top: r.top - want, behavior: "smooth" });
+    };
+    const soon = () => { clearTimeout(t); t = setTimeout(fit, 320); };
+    const onFocus = (e) => { if (e.target.matches && e.target.matches(`${FIELD}, select`)) soon(); };
+    document.addEventListener("focusin", onFocus);
+    vv && vv.addEventListener("resize", soon);
+    return () => { clearTimeout(t); document.removeEventListener("focusin", onFocus); vv && vv.removeEventListener("resize", soon); };
+  }, []);
   return null;
 }
