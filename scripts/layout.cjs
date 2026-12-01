@@ -124,7 +124,8 @@ function check(vw) {
       if (g < -2) continue; // side by side
       // Intro to content is --gap-title (32, 24 on phones; owner, 1 Dec 2026); a button row right under the intro keeps --gap-content.
       const btnRow = nb.matches(".hero2-btn, .btn-row, [class*='-cta'], [class*='-go'], form") || !!nb.querySelector("input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea") || ([...nb.children].length && [...nb.children].every((c) => c.classList.contains("hero2-btn")));
-      const want = btnRow ? GC : (vw < 768 ? 24 : 32);
+      // Closing panels (title, line, then the action) keep --gap-content: DESIGN.md › Section title to content, exceptions.
+      const want = btnRow || s.matches(".sv-end, .tl-cta, .case-close, .eb-end") ? GC : (vw < 768 ? 24 : 32);
       if (Math.abs(g - want) > 2) bad.push(`content ${where(h)}${name(end)} -> ${name(nb)}  ${Math.round(g)}px (want ${want})`);
     }
     for (const btn of s.querySelectorAll(".hero2-btn")) {
