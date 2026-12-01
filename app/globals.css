@@ -8801,3 +8801,14 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
   box-shadow: 0 0 4px 1px var(--blue-300), 0 0 12px 4px var(--alpha-blue-60); }
 .gh-sp i:nth-child(3n) { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
 .gh-sp i:nth-child(4n) { background: var(--blue-300); }
+/* What I do visuals back in a thumbnail (owner, 1 Dec 2026: "use thumbnail, I was wrong, this one looks good", pointing
+   at the Slop Score tool card): the same panel as the tool cards (`.hres-thumb`: gray-850, hairline ring, inner radius),
+   the drawing's browser window set in from the top left and running off the right and bottom edges, like a cropped
+   screen. The blue hover then shows round the thumbnail, not behind the drawing. */
+:root:root .wd-vis { overflow: hidden; background: var(--gray-850); box-shadow: 0 0 0 1px var(--alpha-white-06); }
+:root:root .wd-stage { left: 10%; top: 10%; width: 100%; }
+.wd-card .wa-win, .wd-card .wa-dots { display: revert; }
+.wd-card svg.wa { filter: none; }
+/* The audit's After label sits at the screen's right edge, so that screen ends at the thumbnail's edge instead of
+   running off it. */
+:root:root .wd-ba .wd-stage { width: 90%; }
