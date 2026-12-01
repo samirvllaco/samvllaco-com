@@ -8958,3 +8958,8 @@ a.ig-see { text-decoration: none; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat intersect, linear-gradient(180deg, var(--black) 0%, transparent 10%) no-repeat;
   opacity: calc(var(--gh-o, 0) * .25);
 }
+/* About work, every card the same size (owner, 1 Dec 2026: "all same size please"): the phone cards take the desktop
+   cards' frame, the same 16px sides and a picture box as tall as a 4:3 screen at that width, the phone fitted inside it. */
+:root:root .ab-work .ab-mob .pa-stage { container-type: inline-size; }
+:root:root .ab-work .ab-mob .pa-slide { padding: 56px 16px 40px; }
+:root:root .ab-work .ab-mob .pa-slide img { width: auto; height: calc((100cqw - 32px) * .75); max-width: 100%; }
