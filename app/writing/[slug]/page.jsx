@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import SeeAll from "../../../components/SeeAll";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -118,7 +119,10 @@ export default async function Article({ params }) {
         </nav>
 
         <section className="case-section art-more" id="more" aria-labelledby="more-h">
-          <h2 id="more-h">More articles</h2>
+          <div className="case-more-head">
+            <h2 id="more-h">More articles</h2>
+            <SeeAll href="/writing/">See all stories</SeeAll>
+          </div>
           <div className="blog-grid art-more-grid">
             {more.map((a) => {
               const l = articleLink(a);

@@ -3,6 +3,7 @@ import EndMark from "../../../components/EndMark";
 import CaseMotion from "../../../components/CaseMotion";
 import Link from "next/link";
 import FollowTag from "../../../components/FollowTag";
+import SeeAll from "../../../components/SeeAll";
 import CardGo from "../../../components/CardGo";
 import WorkBadge from "../../../components/WorkBadge";
 import { preload } from "react-dom";
@@ -71,7 +72,7 @@ function MoreWork({ others }) {
     <section className="case-section case-more" id="more" aria-labelledby="more-work">
       <div className="case-more-head">
         <h2 id="more-work">More work</h2>
-        <Link prefetch={false} href="/work/">All work</Link>
+        <SeeAll href="/work/">See all work</SeeAll>
       </div>
       <div className="case-more-grid">
         {others.map((o) => (

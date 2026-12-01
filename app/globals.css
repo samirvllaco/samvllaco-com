@@ -524,7 +524,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .case-shot figcaption { color: var(--muted); font-size: .9375rem; padding-inline: 4px; }
 .case-more { padding-top: 48px; border-top: 1px solid var(--line); padding-bottom: 48px; border-bottom: 1px solid var(--line); margin-bottom: 48px; } /* closing hairline after More work: owner, 30 Nov 2026 */
 .case-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.case-more-head a { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
+.case-more-head a:not(.ig-see) { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
 .case-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 900px) { .case-overview { grid-template-columns: minmax(0, 1fr); } .case-section { margin-top: 64px; } }
 @media (max-width: 620px) { .case-more-grid { grid-template-columns: minmax(0, 1fr); } .case-shots { gap: 40px; } }
@@ -6523,11 +6523,13 @@ html:has(.bw .bw-tab) body:not(:has(.case-fab)) .ask-pill.is-side { --ask-left: 
    The others' screens go grey and dim and their words drop to the muted grey, which still keeps 4.5:1. Mouse only. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .wc-media img, .work-grid .work-card :is(img, video) { transition: filter .45s var(--ease-out); }
-  .wc-t, .wc-go, .work-grid .work-title { transition: color .35s var(--ease-out); }
+  .wc-t, .wc-s, .card-go, .work-title, .work-sub { transition: color .25s var(--ease-out); }
   :root:root .wc-track:has(.wc-card:hover) .wc-card:not(:hover) .wc-media img,
-  :root:root .work-grid:has(.work-card:hover) .work-card:not(:hover) :is(img, video) { filter: grayscale(1) brightness(.55); }
-  :root:root .wc-track:has(.wc-card:hover) .wc-card:not(:hover) :is(.wc-t, .wc-go),
-  :root:root .work-grid:has(.work-card:hover) .work-card:not(:hover) .work-title { color: var(--gray-400); }
+  :root:root :is(.work-grid, .case-more-grid):has(.work-card:hover) .work-card:not(:hover) :is(img, video) { filter: grayscale(1) brightness(.55); }
+  /* Every word on a dimmed card dims with it, the card link too (owner, 1 Dec 2026: "inactive elements: See the case
+     study is too light"); the same on the case study More work row. */
+  :root:root .wc-track:has(.wc-card:hover) .wc-card:not(:hover) :is(.wc-t, .wc-s, .card-go),
+  :root:root :is(.work-grid, .case-more-grid):has(.work-card:hover) .work-card:not(:hover) :is(.work-title, .work-sub, .card-go) { color: var(--gray-500); }
 }
 
 /* Glass header (owner, 28 Nov 2026: "make this glassmorphic"): the floating bar shows the page through a strong blur
@@ -8943,3 +8945,4 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 :root:root .svc > .case-head > :is(h1, .lede, .case-eyebrow) { margin-left: 0 !important; margin-right: 0 !important; text-align: left; }
 :root:root .svc > .case-head .btn-row { justify-content: start; }
 :root:root:root .svc > .svc-work { padding-block: 0; margin-block: var(--sec) calc(var(--sec) / 2); }
+a.ig-see { text-decoration: none; }
