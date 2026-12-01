@@ -36,6 +36,8 @@ function burst() {
   })(t0);
 }
 
+const WAVE = [0, 90, 160, 210, 240, 260, 275, 285];
+
 // Global playful layer: toasts, quiet click sounds and three hidden secrets.
 export default function Delight() {
   const [item, setItem] = useState(null);
@@ -48,19 +50,29 @@ export default function Delight() {
       e.classList.add("is-shown");
       // Auto-tagged blocks drop the attribute once they have faded in, so their own hover styles work again.
       if (e.getAttribute("data-reveal") === "auto") setTimeout(() => { e.removeAttribute("data-reveal"); e.classList.remove("is-shown"); e.style.removeProperty("--rd"); }, 1700);
+      else setTimeout(() => e.classList.add("rv-done"), 1700); // hand-marked blocks keep the attribute; only the clip comes off
     };
-    if (!("IntersectionObserver" in window)) { document.querySelectorAll("[data-reveal]").forEach(show); return; }
-    const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
+    // Checked on scroll (one frame at a time), not with an IntersectionObserver: a block rises out of a clip that
+    // starts fully closed, and Chrome reports a fully clipped block as never intersecting; a scroll check also opens
+    // blocks jumped past by an anchor or a restored scroll.
+    const wait = new Set();
+    let raf = 0;
+    const check = () => { raf = 0; const line = innerHeight * 0.94; wait.forEach((e) => { if (!e.isConnected) { wait.delete(e); return; } if (e.getBoundingClientRect().top < line) { wait.delete(e); show(e); } }); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+    const io = { observe: (e) => { wait.add(e); on(); }, disconnect: () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); } };
     const seen = new WeakSet();
     // Blocks that fade in without being marked by hand. Only ones still below the fold are tagged,
-    // so nothing already on screen flickers. Siblings get a small stagger.
-    const AUTO = "main h2, main section > p, main details, main .card, .eb article, .eb-steps > div, .eb-pages img, .eb-offer, .eb-author, .eb-faq > div, .eb-tools, .ab-wrap section, .trust, .hw-start > li, .hw-grid > li, .hw-steps > li, .fx-row, .pn-cards > li";
+    // so nothing already on screen flickers. Titles are not in the list: HeadReveal writes them in letter by letter,
+    // and a second entrance on the same title made people wait twice (owner, 1 Dec 2026, /choreograph "do all").
+    // Siblings follow on a wave whose gaps shrink (0, 90, 160, 210, 240...), never an even beat.
+    const AUTO = "main section > p, main details, main .card, .eb article, .eb-steps > div, .eb-pages img, .eb-offer, .eb-author, .eb-faq > div, .eb-tools, .ab-wrap section, .trust, .hw-start > li, .hw-grid > li, .hw-steps > li, .fx-row, .pn-cards > li";
     const tag = () => document.querySelectorAll(AUTO).forEach((e) => {
       if (e.dataset.rv || e.hasAttribute("data-reveal") || e.closest("[data-reveal], [data-choreo], .site-footer, .site-header")) return; // the home page runs its own choreography (HomeChoreo)
       e.dataset.rv = "1";
       if (e.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       const sibs = e.parentElement ? Array.from(e.parentElement.children).filter((c) => c.matches(AUTO)) : [];
-      e.style.setProperty("--rd", `${Math.min(Math.max(sibs.indexOf(e), 0), 5) * 90}ms`);
+      e.style.setProperty("--rd", `${WAVE[Math.min(Math.max(sibs.indexOf(e), 0), WAVE.length - 1)]}ms`);
       e.setAttribute("data-reveal", "auto");
     });
     const scan = () => { tag(); document.querySelectorAll("[data-reveal]:not(.is-shown)").forEach((e) => { if (!seen.has(e)) { seen.add(e); io.observe(e); } }); };
