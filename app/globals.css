@@ -8979,3 +8979,11 @@ a.ig-see { text-decoration: none; }
 .adm-t a { color: var(--blue-300); }
 .adm-dim { color: var(--gray-500); }
 .adm-bad { color: var(--gray-400); font-size: .75rem; }
+
+/* Dots in the Fixes chart fade (owner, 1 Dec 2026): 2px brand-blue dots on an 8px grid inside the area under the line,
+   strongest right under the curve and toward the right, fading out by 70% down and toward the left. */
+.fx-dots { position: absolute; inset: 0; pointer-events: none; opacity: .6;
+  background: radial-gradient(circle, var(--blue-300) 1px, transparent 1.5px) 0 0 / 8px 8px;
+  -webkit-mask: var(--area) 0 0 / 100% 100% no-repeat, linear-gradient(180deg, var(--black) 0%, transparent 70%), linear-gradient(90deg, transparent 10%, var(--black) 60%);
+  -webkit-mask-composite: source-in, source-in;
+  mask: var(--area) 0 0 / 100% 100% no-repeat intersect, linear-gradient(180deg, var(--black) 0%, transparent 70%) intersect, linear-gradient(90deg, transparent 10%, var(--black) 60%); }

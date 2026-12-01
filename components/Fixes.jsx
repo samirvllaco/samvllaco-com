@@ -17,6 +17,8 @@ const FIXES = [
 ];
 
 const CURVE = "M0 138 C60 96 90 70 150 72 S230 70 300 8";
+// The area under the curve as a stretchable mask for the dot layer.
+const AREA_MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 140' preserveAspectRatio='none'><path d='${CURVE} L300 140 L0 140 Z'/></svg>`)}")`;
 const PT = [204, 68];
 
 export default function Fixes() {
@@ -60,7 +62,7 @@ export default function Fixes() {
       // order with shrinking gaps; the chart (line and the fade under it together) wipes in from the left; the dot lands
       // as the wipe passes its point; the "Measured with" pills only fade, with the outcome line.
       const words = r.querySelectorAll(".fx-said, .fx-big, .fx-o, .fx-oc");
-      const curve = r.querySelector(".fx-curve"), dot = r.querySelector(".fx-pt"), how = r.querySelectorAll(".fx-how i");
+      const curve = r.querySelectorAll(".fx-curve, .fx-dots"), dot = r.querySelector(".fx-pt"), how = r.querySelectorAll(".fx-how i");
       tl = g.timeline()
         .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.14, ease: "power1.out" }, clearProps: "clipPath,transform" })
         .fromTo(how, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.14)
@@ -150,6 +152,10 @@ export default function Fixes() {
               circle 1:1, and interactive"): the area under the line fades out, the point is an HTML dot so it stays
               round while the chart stretches, and with a mouse it follows the pointer along the line with a guide. */}
           <div className="fx-chart" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack}>
+            {/* Brand-blue dots in the fade (owner, 1 Dec 2026: "on fade add our blue dots strategically"): a fine dot grid
+                cut to the area under the line, strongest just under the curve and toward the growth on the right,
+                gone toward the foot and the left. HTML, so the dots stay round while the chart stretches. */}
+            <span className="fx-dots" style={{ "--area": AREA_MASK }} />
             <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2f6bff" stopOpacity=".2" /><stop offset=".45" stopColor="#2f6bff" /><stop offset="1" stopColor="#62c1fd" /></linearGradient>
