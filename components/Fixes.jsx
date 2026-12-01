@@ -75,7 +75,7 @@ export default function Fixes() {
   // designer's Loom, 30 Nov 2026; replaces "a click stops the rotation").
   const pick = (k) => { setI(k); setRun((n) => n + 1); };
   // The dot follows the pointer along the line (mouse only) and rests on its point when the pointer leaves. Both the dot
-  // and the frame's soft light ease toward the pointer (owner, 1 Dec 2026: "more smooth gsap style"): each frame closes
+  // and the middle panel's soft light ease toward the pointer (owner, 1 Dec 2026: "more smooth gsap style"): each frame closes
   // part of the gap, like gsap.quickTo, so they glide and never jump.
   const ease = useRef({});
   const glide = (key, el, set, x, y, snap) => {
@@ -111,7 +111,7 @@ export default function Fixes() {
       <header className="fx-head">
         <h2 id="fx-h">Design stops being <span className="t2">the problem</span></h2>
       </header>
-      <div className="fx-frame" onPointerMove={(e) => lit(e)} onPointerEnter={(e) => { lit(e, true); hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
+      <div className="fx-frame" onPointerEnter={() => { hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
         <div className="fx-tabs" role="tablist" aria-label="Design problems">
           {FIXES.map((f, k) => (
             <button key={f.t} type="button" role="tab" id={`fx-tab-${k}`} aria-selected={k === i} aria-controls="fx-panel" className={k === i ? "is-on" : undefined} onClick={() => pick(k)}>
@@ -121,7 +121,7 @@ export default function Fixes() {
             </button>
           ))}
         </div>
-        <div className="fx-panel" id="fx-panel" role="tabpanel" aria-labelledby={`fx-tab-${i}`}>
+        <div className="fx-panel" id="fx-panel" role="tabpanel" aria-labelledby={`fx-tab-${i}`} onPointerMove={(e) => lit(e)} onPointerEnter={(e) => lit(e, true)}>
           <p className="fx-said">{x.p}</p>
           <p className="fx-big">{x.f}</p>
           <div className="fx-by">
