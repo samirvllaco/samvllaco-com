@@ -8305,9 +8305,9 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .bdg-strap span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-size: .75rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--gray-300); }
 .bdg-clip { position: absolute; z-index: 3; left: 50%; top: -28px; width: 68px; height: 48px; translate: -50% 0; border-radius: var(--r-card); background: var(--gray-950); box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 8px 16px -8px var(--alpha-black-60); }
 .bdg-clip i { position: absolute; left: 50%; top: 12px; width: 28px; height: 8px; translate: -50% 0; border-radius: var(--r-sm); background: var(--gray-750); }
-.bdg-card { --rx: 0deg; --ry: 0deg; position: relative; overflow: hidden; border-radius: var(--r-bento); background: var(--white); color: var(--gray-950); transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); box-shadow: 0 0 0 6px var(--alpha-white-12), 0 32px 64px -24px var(--alpha-black-70), 0 8px 24px -12px var(--alpha-black-50); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bdg-card { position: relative; overflow: hidden; border-radius: var(--r-bento); background: var(--white); color: var(--gray-950); transform: translateZ(0); box-shadow: 0 0 0 6px var(--alpha-white-12); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .bdg.is-drag .bdg-card { cursor: grabbing; }
-.bdg-card::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; background: linear-gradient(calc(115deg + var(--ry) * 4), transparent 35%, var(--alpha-white-50) 50%, transparent 65%); background-size: 260% 100%; background-position: calc(50% + var(--ry) * 6) 0; mix-blend-mode: soft-light; opacity: .7; }
+.bdg-sheen { position: absolute; top: 0; bottom: 0; left: -100%; width: 300%; z-index: 4; pointer-events: none; background: linear-gradient(105deg, transparent 42%, var(--alpha-white-50) 50%, transparent 58%); mix-blend-mode: soft-light; opacity: .7; transform: translate3d(var(--sh, 0px), 0, 0); will-change: transform; }
 .bdg-top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; background: var(--gray-950); color: var(--white); }
 .bdg-top b { font-size: 1.125rem; font-weight: 500; letter-spacing: -.02em; }
 .bdg-top code { font: 500 .75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; color: var(--gray-300); }
@@ -8325,7 +8325,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .bdg-stats b { font-size: 1.5rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .bdg-stats span { font-size: .8125rem; color: var(--gray-600); }
 @media (max-width: 860px) { .bdg { margin-top: 64px; transform-origin: 50% -64px; } }
-@media (prefers-reduced-motion: reduce) { .bdg, .bdg-card { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bdg, .bdg-3d, .bdg-sheen { transform: none; } }
 /* The pass and the year under it fit one screen while the column is pinned. */
 @media (min-width: 861px) { :root:root .ab-photo:has(.bdg) { top: 88px; } :root:root .ab-photo:has(.bdg) .ab-year { margin-top: 24px; justify-items: center; text-align: center; } }
 /* Pass, follow-up (owner, 1 Dec 2026: "the string should be all the way on top, and feel more 3D; the image should not
@@ -8334,9 +8334,14 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    has a 6px edge that shows its thickness on the side it turns away, a moving shadow and a stronger tilt perspective; the
    photo can't be dragged out as a ghost image and ignores the pointer, so a grab always takes the whole pass. */
 .ph, .ab-wrap > :not(.ab-photo) { position: relative; z-index: 1; }
-.bdg-strap { transform: rotateY(calc(var(--sw, 0deg) * -2)); transform-origin: 50% 100%; background: linear-gradient(90deg, var(--gray-950), var(--gray-850) 40%, var(--gray-900)); }
-.bdg { perspective: 900px; }
-.bdg-card { transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; --e: 0px; --sx: 0px; box-shadow: var(--e) 3px 0 0 var(--gray-300), calc(var(--e) / 2) 2px 0 0 var(--gray-200), 0 0 0 6px var(--alpha-white-12), var(--sx) 40px 64px -24px var(--alpha-black-80), 0 8px 24px -12px var(--alpha-black-50); }
+.bdg-strap { transform: rotateY(calc(var(--sw, 0deg) * -2)); transform-origin: 50% 100%; will-change: transform; background: linear-gradient(90deg, var(--gray-950), var(--gray-850) 40%, var(--gray-900)); }
+.bdg { will-change: transform; }
+/* The 3D stack (smooth pass, 1 Dec 2026): .bdg-3d turns in real 3D; behind the card sit its 6px thickness (a layer 6px
+   back, so its edge shows on the side the pass turns away) and a soft shadow that slides with the swing. All of it moves
+   by transform only. */
+.bdg-3d { --rx: 0deg; --ry: 0deg; --sx: 0px; position: relative; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; }
+.bdg-edge { position: absolute; inset: 0; border-radius: var(--r-bento); background: linear-gradient(180deg, var(--gray-200), var(--gray-400)); transform: translateZ(-6px); }
+.bdg-shadow { position: absolute; left: 8%; right: 8%; top: 16%; bottom: -4%; border-radius: var(--r-bento); background: var(--alpha-black-80); filter: blur(28px); transform: translate3d(var(--sx), 32px, -40px); will-change: transform; }
 .bdg-photo img, .bdg-photo canvas { pointer-events: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .bdg-photo { isolation: isolate; contain: paint; }
 /* Phones: the title spans the width, so the strap fades out above the pass instead of running through the title. */
@@ -8386,3 +8391,5 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .bdg-foot b { font-size: .8125rem; font-weight: 500; color: var(--gray-950); }
 .bdg-foot > span > span { font-size: .75rem; color: var(--gray-600); }
 .bdg-qr { flex: none; width: 64px; height: 64px; pointer-events: none; -webkit-user-drag: none; }
+/* While the pass is held, it rides above the story column so it never slides under the moodboard photo. */
+.ab-photo:has(.bdg.is-drag) { z-index: 3; }

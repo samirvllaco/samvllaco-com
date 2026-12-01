@@ -5,7 +5,7 @@ import Verified from "./Verified";
 
 // About: the portrait hangs as a 3D design pass on a lanyard (owner, 1 Dec 2026: "about left side should be a 3D badge",
 // after jagdishm.netlify.app). The pass swings from the top of its strap like a pendulum: scrolling gives it a push,
-// it can be grabbed and swung, and a mouse tilts it in 3D as it moves over the card. A small spring (stiffness, damping)
+// it can be grabbed and swung, and a mouse tilts it in 3D as it moves over the card. A damped spring (see the effect)
 // runs only while it is moving and stops when it settles. Reduced motion: it hangs still. Every number is real
 // (years, clients, rating) and the strap and barcode are decoration (aria-hidden).
 export default function AboutBadge({ children }) {
@@ -13,71 +13,73 @@ export default function AboutBadge({ children }) {
   useEffect(() => {
     const el = root.current;
     if (!el || reduced()) return undefined;
-    const card = el.querySelector(".bdg-card");
-    let a = 0, v = 0, tx = 0, ty = 0, rx = 0, ry = 0, raf = 0, drag = null, lastY = window.scrollY;
-    const K = 38, C = 4.2;
-    const paint = () => {
+    const box3 = el.querySelector(".bdg-3d"), card = el.querySelector(".bdg-card");
+    // Super smooth (owner, 1 Dec 2026: "make the 3D ID feel super smooth"): the pass is a damped spring that follows a
+    // target angle instead of taking kicks. Scrolling sets the target from a smoothed scroll speed (it leans with the
+    // page and settles with one soft overshoot when the page stops); a drag sets the target from the pointer and a stiffer
+    // spring follows it; the tilt eases toward the pointer. The spring is integrated in fixed 4ms steps, so it moves the
+    // same at 60 and 120 frames a second, and everything it writes is a transform (the thickness is a real 3D layer, the
+    // shadow and sheen move by translate), so no frame repaints. The loop sleeps once everything is at rest.
+    let a = 0, v = 0, aT = 0, sv = 0, rx = 0, ry = 0, tx = 0, ty = 0, raf = 0, last = 0, lastY = window.scrollY, acc = 0, drag = null;
+    const write = () => {
       el.style.setProperty("--a", `${a.toFixed(3)}deg`);
-      el.style.setProperty("--sw", `${Math.max(-12, Math.min(12, v * 0.2)).toFixed(2)}deg`);
-      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-      const turn = Math.max(-28, Math.min(28, ry - v * 0.3));
-      card.style.setProperty("--ry", `${turn.toFixed(2)}deg`);
-      card.style.setProperty("--e", `${Math.max(-8, Math.min(8, -turn * 0.6)).toFixed(2)}px`);
-      card.style.setProperty("--sx", `${Math.max(-40, Math.min(40, -a * 2.5)).toFixed(1)}px`);
+      el.style.setProperty("--sw", `${Math.max(-10, Math.min(10, v * 0.12)).toFixed(2)}deg`);
+      const turn = Math.max(-24, Math.min(24, ry - v * 0.18));
+      box3.style.setProperty("--rx", `${rx.toFixed(3)}deg`);
+      box3.style.setProperty("--ry", `${turn.toFixed(3)}deg`);
+      box3.style.setProperty("--sx", `${Math.max(-40, Math.min(40, -a * 2.4)).toFixed(2)}px`);
+      box3.style.setProperty("--sh", `${(turn * 6).toFixed(1)}px`);
     };
-    let t0 = 0;
-    const step = (t) => {
-      const dt = Math.min(0.032, t0 ? (t - t0) / 1000 : 0.016);
-      t0 = t;
-      if (!drag) { v += (-K * a - C * v) * dt; a += v * dt; }
-      rx += (tx - rx) * Math.min(1, dt * 10);
-      ry += (ty - ry) * Math.min(1, dt * 10);
-      paint();
-      if (!drag && Math.abs(a) < 0.02 && Math.abs(v) < 0.05 && Math.abs(rx - tx) < 0.02 && Math.abs(ry - ty) < 0.02) { a = 0; v = 0; paint(); raf = 0; t0 = 0; return; }
-      raf = requestAnimationFrame(step);
-    };
-    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
-    const onScroll = () => {
-      const y = window.scrollY, d = y - lastY;
+    const tick = (t) => {
+      const dt = Math.min(0.05, last ? (t - last) / 1000 : 1 / 60);
+      last = t;
+      const y = window.scrollY;
+      const raw = (y - lastY) / Math.max(dt, 0.001);
       lastY = y;
-      if (Math.abs(d) < 1) return;
-      v += Math.max(-40, Math.min(40, d * 0.35));
-      go();
+      sv += (raw - sv) * (1 - Math.exp(-dt * 7));
+      if (!drag) aT = Math.max(-9, Math.min(9, sv * 0.006));
+      const K = drag ? 140 : 26, C = drag ? 22 : 5.2;
+      acc += dt;
+      while (acc >= 0.004) { v += (-K * (a - aT) - C * v) * 0.004; a += v * 0.004; acc -= 0.004; }
+      const k = 1 - Math.exp(-dt * 6);
+      rx += (tx - rx) * k; ry += (ty - ry) * k;
+      write();
+      const rest = !drag && Math.abs(sv) < 2 && Math.abs(a - aT) < 0.01 && Math.abs(v) < 0.01 && Math.abs(rx - tx) < 0.01 && Math.abs(ry - ty) < 0.01;
+      if (rest) { raf = 0; last = 0; acc = 0; return; }
+      raf = requestAnimationFrame(tick);
     };
-    const box = () => el.getBoundingClientRect();
+    const go = () => { if (!raf) { lastY = window.scrollY; raf = requestAnimationFrame(tick); } };
+    const onScroll = () => go();
     const onMove = (e) => {
       if (e.pointerType !== "mouse" || drag) return;
       const r = card.getBoundingClientRect();
-      ty = ((e.clientX - r.left) / r.width - 0.5) * 14;
-      tx = -((e.clientY - r.top) / r.height - 0.5) * 10;
+      ty = ((e.clientX - r.left) / r.width - 0.5) * 12;
+      tx = -((e.clientY - r.top) / r.height - 0.5) * 9;
       go();
     };
     const onLeave = () => { tx = 0; ty = 0; go(); };
     const onDown = (e) => {
       if (e.button !== 0) return;
       e.preventDefault();
-      const r = box();
-      drag = { x: r.left + r.width / 2, y: r.top, id: e.pointerId, last: a, lt: performance.now() };
+      const r = el.getBoundingClientRect();
+      drag = { x: r.left + r.width / 2, y: r.top - 72, id: e.pointerId };
       card.setPointerCapture(e.pointerId);
       el.classList.add("is-drag");
       go();
     };
     const onDrag = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      const ang = (Math.atan2(drag.x - e.clientX, e.clientY - drag.y) * 180) / Math.PI;
-      const now = performance.now();
-      const na = Math.max(-35, Math.min(35, ang));
-      v = ((na - drag.last) / Math.max(8, now - drag.lt)) * 1000 * 0.6;
-      drag.last = na; drag.lt = now; a = na;
+      aT = Math.max(-32, Math.min(32, (Math.atan2(drag.x - e.clientX, e.clientY - drag.y) * 180) / Math.PI));
+      go();
     };
     const onUp = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      drag = null;
+      drag = null; aT = 0;
       el.classList.remove("is-drag");
       go();
     };
-    // A first small swing as the pass comes into view.
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { v += 26; go(); io.disconnect(); } }, { threshold: 0.3 });
+    // One soft swing as the pass first comes into view.
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { v += 22; go(); io.disconnect(); } }, { threshold: 0.3 });
     io.observe(el);
     window.addEventListener("scroll", onScroll, { passive: true });
     card.addEventListener("pointermove", onMove);
@@ -99,7 +101,11 @@ export default function AboutBadge({ children }) {
     <div className="bdg" ref={root}>
       <div className="bdg-strap" aria-hidden="true"><span>Sam Vllaco · Sam Vllaco · Sam Vllaco</span></div>
       <div className="bdg-clip" aria-hidden="true"><i /></div>
+      <div className="bdg-3d">
+      <i className="bdg-shadow" aria-hidden="true" />
+      <i className="bdg-edge" aria-hidden="true" />
       <div className="bdg-card">
+        <i className="bdg-sheen" aria-hidden="true" />
         <div className="bdg-top"><b>Design pass</b><code aria-hidden="true">SV-2013</code></div>
         <div className="bdg-photo">{children}</div>
         <div className="bdg-body">
@@ -117,6 +123,7 @@ export default function AboutBadge({ children }) {
             <img className="bdg-qr" src="/cal-qr.svg?v=1" width="64" height="64" alt="QR code to book a call with Sam" loading="lazy" draggable={false} />
           </a>
         </div>
+      </div>
       </div>
     </div>
   );
