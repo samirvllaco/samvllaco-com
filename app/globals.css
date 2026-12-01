@@ -8722,3 +8722,7 @@ html.js [data-choreo] .ch-go [data-ch] { clip-path: inset(-48px); transform: non
 .ask-next button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-300); }
 @media (hover: hover) and (pointer: fine) { .ask-next button:hover { background: var(--alpha-white-12); } }
 .ask-next button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 1px; }
+
+/* Title reveal letters (HeadReveal): --hr-a fades the letter in, --hr-b is how much brand blue is left in it. The base
+   is currentColor, the colour the title would have anyway, so the end state always matches the band it sits on. */
+.hr-c { color: color-mix(in srgb, color-mix(in srgb, var(--blue-500) calc(var(--hr-b, 0) * 100%), currentColor) calc(var(--hr-a, 1) * 100%), transparent); }

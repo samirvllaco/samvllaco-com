@@ -18,26 +18,28 @@ export default function HeadReveal() {
     let gone = false;
     const made = [];
     const off = onLive(() => {
-      const hs = [...document.querySelectorAll("main h2")].filter((h) => !h.closest(SKIP));
+      // A title already on screen when the page opens stays as it is: there is no scroll left to write it in
+      // (owner, 1 Dec 2026: "text not readable" on the services page head).
+      const fold = window.innerHeight * 0.92;
+      const hs = [...document.querySelectorAll("main h2")].filter((h) => !h.closest(SKIP) && h.getBoundingClientRect().top + window.scrollY > fold);
       if (!hs.length) return;
       loadPlugins("ScrollTrigger", "SplitText").then((g) => {
         if (!g || gone) return;
         const ST = window.SplitText;
-        const css = getComputedStyle(document.documentElement);
-        const ice = css.getPropertyValue("--blue-300").trim() || "lightskyblue";
-        const blue = css.getPropertyValue("--blue-500").trim() || "royalblue";
         hs.forEach((h) => {
           made.push(ST.create(h, {
             type: "words,chars", autoSplit: true,
+            charsClass: "hr-c",
             onSplit: (self) => {
               const chars = self.chars;
-              const tl = g.timeline({ scrollTrigger: { trigger: h, start: "top 92%", end: "top 52%", scrub: 0.6 } });
+              const tl = g.timeline({ scrollTrigger: { trigger: h, start: "top 92%", end: "clamp(top 52%)", scrub: 0.6 } });
               const step = 1 / Math.max(chars.length, 1);
+              // Each letter fades in as brand blue (--hr-a), then the blue drains into the letter's own colour (--hr-b).
+              // The own colour is never read or written here: CSS mixes with currentColor, so a band that turns from
+              // dark to light on the way in still ends with readable letters (owner, 1 Dec 2026: "text not readable").
               chars.forEach((c, i) => {
-                const to = getComputedStyle(c).color;
-                tl.fromTo(c, { color: "rgba(0, 0, 0, 0)" }, { color: ice, duration: step * 2, ease: "none" }, i * step)
-                  .to(c, { color: blue, duration: step * 2, ease: "none" }, i * step + step * 2)
-                  .to(c, { color: to, duration: step * 3, ease: "none" }, i * step + step * 4);
+                tl.fromTo(c, { "--hr-a": 0, "--hr-b": 1 }, { "--hr-a": 1, duration: step * 3, ease: "none" }, i * step)
+                  .to(c, { "--hr-b": 0, duration: step * 4, ease: "none" }, i * step + step * 3);
               });
               return tl;
             },
