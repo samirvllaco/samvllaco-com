@@ -8946,3 +8946,15 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 :root:root .svc > .case-head .btn-row { justify-content: start; }
 :root:root:root .svc > .svc-work { padding-block: 0; margin-block: var(--sec) calc(var(--sec) / 2); }
 a.ig-see { text-decoration: none; }
+
+/* Card hover, only the top 10% (owner, 1 Dec 2026: "the gradient should be only on the top part, only 10% of the card,
+   and intensity only 5% on top, this is too much"): the wash is brand blue at 5% at the top edge, gone by 10% of the
+   card; the square field lives in the same 10% band at a quarter strength. */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 5%, transparent) 0%, transparent 10%); }
+:root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 5%, transparent) 0%, transparent 10%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat, linear-gradient(180deg, var(--black) 0%, transparent 10%) no-repeat;
+  -webkit-mask-composite: source-in;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat intersect, linear-gradient(180deg, var(--black) 0%, transparent 10%) no-repeat;
+  opacity: calc(var(--gh-o, 0) * .25);
+}

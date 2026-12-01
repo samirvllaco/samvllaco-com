@@ -41,15 +41,15 @@ export default function GradHover() {
       // Only where the field shows: on a card with a thumbnail that is the 12px frame at its sides (the three square
       // columns each side); elsewhere anywhere in the top band. Rows start low enough to rise 26px and stay inside.
       const th = card.querySelector(".wc-media, .work-media, .wd-vis, .hres-thumb, .tl-thumb, .blog-media");
-      const cols = Math.floor(card.clientWidth / 4), rows = Math.max(1, Math.floor((card.clientHeight * 0.28) / 4) - 7);
+      const cols = Math.floor(card.clientWidth / 4), rows = Math.max(1, Math.floor((card.clientHeight * 0.1) / 4)); // the top 10% band
       const side = Math.floor(Math.random() * 3);
       const col = th ? (Math.random() < 0.5 ? side : cols - 1 - side) : Math.floor(Math.random() * cols);
-      const row = 7 + Math.floor(Math.random() * rows);
-      const life = 1.6;
+      const row = Math.floor(Math.random() * rows);
+      const life = 0.9; // short, so a light stays inside the 10% band while it rides up with its square
       x.set(el, { left: 1 + col * 4, top: 1 + row * 4 + shift, y: 0, opacity: 0 });
       x.timeline({ delay: first ? Math.random() * 0.6 : 0.4 + Math.random() * 1.6, onComplete: () => twinkle(x, card, el) })
         .to(el, { y: -16 * life, duration: life, ease: "none" }, 0)
-        .to(el, { opacity: 0.4 + Math.random() * 0.4, duration: life * 0.45, ease: "sine.inOut" }, 0)
+        .to(el, { opacity: 0.3 + Math.random() * 0.3, duration: life * 0.45, ease: "sine.inOut" }, 0)
         .to(el, { opacity: 0, duration: life * 0.55, ease: "sine.inOut" }, life * 0.45);
     };
     const stage = (card) => card.querySelector(".wd-stage");
