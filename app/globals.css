@@ -5647,11 +5647,17 @@ html.on-light .ask-me svg { background: var(--white); }
 .fx-tabs button { position: relative; display: grid; align-content: center; justify-items: start; gap: 8px; min-height: 112px; padding: 24px 32px; border: 0; border-bottom: 1px solid var(--alpha-white-08); background: none; font: inherit; text-align: left; color: var(--gray-500); cursor: pointer; transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
 .fx-tabs button:last-child { border-bottom: 0; }
 .fx-tabs button.is-on { color: var(--gray-50); }
-/* The open tab's fill fades in with the click (choreograph, 1 Dec 2026): a gradient cannot transition, so it lives on a layer. */
+/* The open tab's fill wipes in from the left with the switch, the site's hover motion (owner, 1 Dec 2026: "on switch add
+   animation of hover effect, left to right colour change"); the tab it leaves wipes back out. Hover on a closed tab wipes
+   a faint light layer the same way. Gradients can't transition, so both live on layers. */
 .fx-tabs button { isolation: isolate; }
-.fx-tabs button::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #26262a, #1f1f23); opacity: 0; transition: opacity .3s var(--ease-out); }
-.fx-tabs button.is-on::before { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .fx-tabs button:not(.is-on):hover { color: #d1d1d6; background: rgba(255, 255, 255, .03); } }
+.fx-tabs button::before, .fx-tabs button::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: inset(0 100% 0 0); transition: clip-path .4s var(--ease-out); }
+.fx-tabs button::before { background: linear-gradient(180deg, #26262a, #1f1f23); }
+.fx-tabs button::after { z-index: -2; background: var(--alpha-white-04); transition-duration: .25s; }
+.fx-tabs button.is-on::before { clip-path: inset(0); }
+.fx-tabs button { transition: color .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .fx-tabs button:not(.is-on):hover { color: #d1d1d6; } .fx-tabs button:not(.is-on):hover::after { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .fx-tabs button::before, .fx-tabs button::after { transition: none; } }
 .fx-tabs button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: -3px; }
 .fx-tabs .fx-n { font-size: .75rem; font-weight: 500; letter-spacing: .08em; color: var(--gray-500); }
 .fx-tabs .fx-tt { font-size: 1.125rem; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
@@ -8982,8 +8988,23 @@ a.ig-see { text-decoration: none; }
 
 /* Dots in the Fixes chart fade (owner, 1 Dec 2026): 2px brand-blue dots on an 8px grid inside the area under the line,
    strongest right under the curve and toward the right, fading out by 70% down and toward the left. */
-.fx-dots { position: absolute; inset: 0; pointer-events: none; opacity: .6;
-  background: radial-gradient(circle, var(--blue-300) 1px, transparent 1.5px) 0 0 / 8px 8px;
+.fx-dots { position: absolute; inset: 0; pointer-events: none; opacity: .5; animation: fx-rise 1s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4' fill='%2362c1fd'/%3E%3C/svg%3E") 0 0 / 4px 4px; /* the card hover's square field (owner, 1 Dec 2026: "use that on here as well") */
   -webkit-mask: var(--area) 0 0 / 100% 100% no-repeat, linear-gradient(180deg, var(--black) 0%, transparent 70%), linear-gradient(90deg, transparent 10%, var(--black) 60%);
   -webkit-mask-composite: source-in, source-in;
   mask: var(--area) 0 0 / 100% 100% no-repeat intersect, linear-gradient(180deg, var(--black) 0%, transparent 70%) intersect, linear-gradient(90deg, transparent 10%, var(--black) 60%); }
+
+/* Thumbnail cards show the hover only in the 12px frame round the picture (owner, 1 Dec 2026: "blue barely visible
+   here now"): there the wash is stronger and runs further down the sides, so the frame reads as lit; text cards keep the
+   quiet top 10%. */
+:is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a, .mx-tools-row a)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 38%, transparent) 0%, color-mix(in srgb, var(--blue-500) 14%, transparent) 30%, transparent 60%); }
+:is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a, .mx-tools-row a)::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat, linear-gradient(180deg, var(--black) 0%, transparent 45%) no-repeat;
+  -webkit-mask-composite: source-in;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat intersect, linear-gradient(180deg, var(--black) 0%, transparent 45%) no-repeat;
+  opacity: calc(var(--gh-o, 0) * .55);
+}
+:root:root:root .band-light:not(.is-dim) :is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a, .mx-tools-row a)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 18%, transparent) 0%, transparent 50%); }
+@keyframes fx-rise { to { background-position: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .fx-dots { animation: none; } }
+.fixes[data-paused] .fx-dots { animation-play-state: paused; }
