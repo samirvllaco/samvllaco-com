@@ -1,7 +1,7 @@
 import FreeAuditForm from "../../components/FreeAuditForm";
 import FaProof from "../../components/FaProof";
 import { share } from "../../lib/seo";
-import { PROOF, LOGOS } from "../../lib/proof";
+import { PROOF, LOGOS, WORKSHOTS } from "../../lib/proof";
 
 // The proof panel on the right: three real reviews (short ones read best) and the logos the home page uses.
 
@@ -33,7 +33,7 @@ export default function FreeAudit() {
         <li><b>3</b><span><strong>You get a Loom</strong><small>What to fix first, and how. Keep it and use it.</small></span></li>
       </ol>
     </div>
-    <FaProof items={PROOF} logos={LOGOS} />
+    <FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} />
     </div>
   );
 }

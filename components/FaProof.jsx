@@ -9,7 +9,7 @@ import { reduced } from "../lib/motion";
 // reduced motion never rotates.
 const MS = 7000;
 
-export default function FaProof({ items, logos }) {
+export default function FaProof({ items, logos, work = [] }) {
   const [i, setI] = useState(0);
   const [run, setRun] = useState(0);
   const [hold, setHold] = useState(false);
@@ -37,6 +37,17 @@ export default function FaProof({ items, logos }) {
           <figcaption><span className="fap-stars" aria-label={`Rated ${it.rating || "5.0"} out of 5`}>★★★★★</span>{it.project}, {it.when}</figcaption>
         </figure>
       </div>
+      {/* The work under the reviews: one project per tab, it changes with the review (owner, 1 Dec 2026). All three sit in
+          one cell, so nothing moves when they swap. */}
+      {work.length ? (
+        <a className="fap-work" href={`/work/${work[i % work.length].slug}/`}>
+          {work.map((w, k) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={w.slug} className={k === i % work.length ? "is-on" : undefined} src={w.src} width={w.w} height={w.h} alt={k === i % work.length ? w.alt : ""} loading="lazy" decoding="async" />
+          ))}
+          <span className="fap-work-cap"><b>{work[i % work.length].title}</b>See the case study</span>
+        </a>
+      ) : null}
       <div className="fap-stat">
         <b>5.0</b>
         <span>Average rating from 200+ client reviews</span>
