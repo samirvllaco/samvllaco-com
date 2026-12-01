@@ -52,6 +52,7 @@ One icon style everywhere: a filled glyph, Heroicons solid on the 24 grid (fille
 ## Color (learn-taste, 30 Nov 2026)
 - **No orange, amber or gold on the site.** Accents, highlights, number badges, glows and buttons use the brand blues: `--blue-300` for text and lines, `--blue-500` for fills, white text on blue. Rating stars stay golden, as before (owner, 30 Nov 2026: "5 stars also can be golden like they were"); with the Slop Score status bands they are the only warm colours. The ebook's cover art and preview pages on the site are blue too (30 Nov 2026); only other tools' logos keep their own colours. Why: one brand colour; orange read as a second brand (inferred, confirmed). Checked by `scripts/ds-css.cjs` (warm). <!-- 2026-11-30: "lets get rid of orange" -->
 - **A style taken from a reference keeps its shape and layout and is always recoloured to the brand blues; never copy its palette.** Story covers: the curve style in blues, made by `scripts/cover.cjs`. Why: "thumbnails should have our brand color". <!-- 2026-11-30: "also use this for thumbnail of blogs", "thumbnails should have our brand color" -->
+- **Shine and sparkle accents are round glowing dots (a white or `--blue-300` core in a soft blue halo), never star shapes.** Why: stars read as clip-art; dots belong with the square field (inferred, approved). <!-- 2026-12-01: "shines should not be stars but brighter glowing dots" -->
 - **Every embedded third-party widget (Cal.com, forms) is set to the brand colours from the tokens at runtime** (`--blue-500` brand, `--blue-300` emphasis, `--white` text; see `components/CalFrame.jsx`), never left in the vendor's default colour. Why: a stranger's colour inside the page breaks one brand (inferred, approved). <!-- 2026-12-01: "use our brand color here" (Cal.com) -->
 
 ## Content: promises (learn-taste, 30 Nov 2026)
@@ -158,7 +159,7 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 6. **Slow in and slow out.** No linear easing. Entering uses `--ease-out`, leaving uses `--ease-in`.
 7. **Moving in arcs.** Arrows and icons move on a curve: x and y get different easings.
 8. **Secondary action.** One small supporting movement per interaction (price tag nudge, icon rotate).
-9. **Snappy timing.** UI feedback is 90 to 250ms. Only reveals and hero moments go longer.
+9. **Snappy timing.** UI feedback is 90 to 250ms. Only reveals and hero moments go longer. Hover enter and leave transitions take 150ms at most; loops that run while hovered (a drift, a shine) are not transitions. <!-- 2026-12-01: "animations should be quick 150ms max" -->
 10. **Exaggerated feedback.** Press is clearly visible, never subtle.
 11. **Solid drawing in 3D.** Keep one light direction. Hover is a straight lift, with no shadow change.
 12. **Overall appeal.** One personality: soft, springy, calm. No bounce on text blocks.
