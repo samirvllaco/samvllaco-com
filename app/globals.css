@@ -8536,3 +8536,27 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 /* Send message, compact (owner, 1 Dec 2026: "make this compact usable good ux"): budget and timeline each take one full
    row of short chips, the message box starts at four lines. */
 :root:root .cs-msg .fa-ta { min-height: 104px; }
+
+/* Blue square field hover, over the whole card (owner, 1 Dec 2026, with a reference: "hover should have this effect on
+   some cards, and the squares should be animated on hover as well"; then "why this was not done" when the first pass only
+   lit a faint band at the top). The card fills with a navy-to-brand-blue gradient from top to bottom; small rounded
+   squares on a 16px grid, tilted back and turned a little, cover it, brighter toward the foot; two soft light patches
+   drift across them while hovered so they twinkle. Text cards (services, resources, newsletter) keep a darker foot so
+   the words stay readable. Reduced motion: no drift. */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::before { inset: 0; filter: none; transform: none; opacity: var(--gh-o, 0);
+  background: linear-gradient(180deg, var(--gray-950) 0%, var(--blue-900) 38%, var(--blue-550) 100%); }
+:is(.svc-card, .rs-grid a, .ig-news)::before { background: linear-gradient(180deg, var(--gray-950) 0%, var(--blue-900) 50%, color-mix(in srgb, var(--blue-550) 55%, var(--blue-900)) 100%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::after {
+  inset: -20% -15% -10%; background: var(--blue-300); transform-origin: 50% 100%; transform: perspective(700px) rotateX(24deg) rotateZ(-10deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='5.5' y='5.5' width='5' height='5' rx='.8' fill='black'/%3E%3C/svg%3E") 0 0 / 16px 16px, linear-gradient(180deg, transparent 0%, var(--alpha-black-35) 30%, var(--black) 100%), radial-gradient(closest-side, var(--black), transparent) 0 0 / 55% 45%, radial-gradient(closest-side, var(--alpha-black-80), transparent) 0 0 / 40% 35%, linear-gradient(var(--alpha-black-55) 0 0);
+  -webkit-mask-repeat: repeat, no-repeat, repeat, repeat, no-repeat;
+  -webkit-mask-composite: source-in, source-in, source-over, source-over;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='5.5' y='5.5' width='5' height='5' rx='.8' fill='black'/%3E%3C/svg%3E") 0 0 / 16px 16px intersect, linear-gradient(180deg, transparent 0%, var(--alpha-black-35) 30%, var(--black) 100%) intersect, radial-gradient(closest-side, var(--black), transparent) 0 0 / 55% 45% add, radial-gradient(closest-side, var(--alpha-black-80), transparent) 0 0 / 40% 35% add, linear-gradient(var(--alpha-black-55) 0 0);
+  mask-repeat: repeat, no-repeat, repeat, repeat, no-repeat;
+  opacity: var(--gh-o, 0);
+}
+:is(.svc-card, .rs-grid a, .ig-news)::after { opacity: calc(var(--gh-o, 0) * .7); }
+@keyframes gh-twinkle { to { -webkit-mask-position: 0 0, 0 0, 110% 90%, -80% 120%, 0 0; mask-position: 0 0, 0 0, 110% 90%, -80% 120%, 0 0; } }
+/* On the blue, secondary words brighten so they stay readable (4.5:1 on the lit foot). */
+@media (hover: hover) and (pointer: fine) { :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover { --muted: var(--gray-100); --gray-400: var(--gray-100); --gray-500: var(--gray-100); } }
+:is(.tl-list a, .hres-card, .mx-tools-row a, .wd-card)::after { opacity: calc(var(--gh-o, 0) * .8); }
