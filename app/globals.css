@@ -8502,8 +8502,8 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    the search right under it, then titled divisions of three with "See all" on the right. Spacing only, no lines. */
 :root:root:root .ph.is-left { justify-items: start; text-align: left; margin-inline: 0; max-width: none; }
 :root:root:root .ph.is-left > p { margin-left: 0 !important; margin-right: 0 !important; }
-:root:root:root .ig-search { width: min(100%, 480px); margin: 0 0 var(--gap-content); }
-.ig-sec { display: grid; gap: 24px; margin-top: 96px; --rule-up: 48px; } /* the structure line sits halfway in the gap */
+:root:root:root .ph .ig-search { width: min(100%, 480px); margin: var(--gap-content) 0 0; }
+.ig-sec { display: grid; gap: var(--gap-content); margin-top: var(--sec); } /* the site rhythm: section gap, line halfway, 40/32 under a title */
 .ig-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .ig-sec-head h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: round(1.2em, 4px); letter-spacing: -.03em; font-weight: 500; }
 .ig-see { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: .9375rem; line-height: 1.25rem; font-weight: 500; color: var(--muted); cursor: pointer; transition: color .2s var(--ease-out); }
@@ -8513,4 +8513,3 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .ig-see:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 4px; border-radius: var(--r-sm); }
 :root:root:root .ig-sec .ig-grid { margin-top: 0; }
 :root:root:root .ig-found { margin-top: 0; }
-@media (max-width: 620px) { .ig-sec { gap: 16px; margin-top: 64px; --rule-up: 32px; } }

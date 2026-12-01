@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
+import PageHead from "./PageHead";
 import { ARTICLES, articleLink } from "../lib/site";
 
 // Insights hub (owner, 30 Nov 2026: "insights can have search, number of articles, creative layout, tags, categories,
@@ -59,7 +60,7 @@ function Division({ id, title, list, row }) {
   );
 }
 
-export default function InsightsGrid() {
+export default function InsightsGrid({ head }) {
   const [q, setQ] = useState("");
   useSearchLog(q, "insights");
   // "Most read" leads the divisions once at least three stories have been read in the last 30 days (real counts,
@@ -83,11 +84,13 @@ export default function InsightsGrid() {
   const rows = divs.map(([, , list]) => { const r = [...list.filter((a) => !seen.has(key(a))), ...list.filter((a) => seen.has(key(a)))].slice(0, 3); r.forEach((a) => seen.add(key(a))); return r; });
   return (
     <>
-      <label className="dir-search ig-search">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
-        <span className="sr-only">Search {ARTICLES.length} stories</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${ARTICLES.length} stories...`} />
-      </label>
+      <PageHead {...head}>
+        <label className="dir-search ig-search">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
+          <span className="sr-only">Search {ARTICLES.length} stories</span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${ARTICLES.length} stories...`} />
+        </label>
+      </PageHead>
       {s ? (
         <section className="ig-sec ig-found" aria-labelledby="ig-found" aria-live="polite">
           <div className="ig-sec-head"><h2 id="ig-found">Search results <span className="t2">{found.length}</span></h2></div>

@@ -110,7 +110,6 @@ export default function Fixes() {
     <section className={`fixes${gs ? " gs" : ""}`} ref={root} aria-labelledby="fx-h" data-bg="#0e0e10" data-live={live && !held ? "" : undefined} data-paused={seen ? undefined : ""}>
       <header className="fx-head">
         <h2 id="fx-h">Design stops being <span className="t2">the problem</span></h2>
-        <p>Startups and enterprise teams bring me the same four problems. I fix the design side of each one, so when growth stalls you can rule design out and put your energy into product and marketing.</p>
       </header>
       <div className="fx-frame" onPointerMove={(e) => lit(e)} onPointerEnter={(e) => { lit(e, true); hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
         <div className="fx-tabs" role="tablist" aria-label="Design problems">
