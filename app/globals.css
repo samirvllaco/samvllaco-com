@@ -8586,3 +8586,24 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite; }
 }
 @keyframes gh-shine { 0% { -webkit-mask-position: 0 0, 120% 0, 0 0, 0 0; mask-position: 0 0, 120% 0, 0 0, 0 0; } 100% { -webkit-mask-position: 0 0, -120% 0, 80% 60%, 0 0; mask-position: 0 0, -120% 0, 80% 60%, 0 0; } }
+
+/* Nav hover (owner, 1 Dec 2026: "navigation can have this hover effect in blue", after usarion.com): each label rolls up
+   and a copy rises from below (600ms, their curve); a blue light runs along the nav's edge and follows the pointer
+   (NavGlow), with a faint blue pool inside. Fades out when the pointer leaves. */
+.roll { position: relative; display: inline-grid; overflow: hidden; vertical-align: top; }
+.roll > span, .roll::after { grid-area: 1 / 1; transition: transform .6s cubic-bezier(.25, .74, .22, .99); }
+.roll::after { content: attr(data-t); transform: translateY(100%); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover > .roll > span { transform: translateY(-100%); }
+  :is(a, button):hover > .roll::after { transform: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .head-nav { position: relative; isolation: isolate; }
+  .head-nav::before, .head-nav::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-sm); pointer-events: none; opacity: 0; transition: opacity .4s var(--ease-out); }
+  .head-nav::after { z-index: 2; padding: 1px; background: radial-gradient(140px circle at var(--nx, 50%) var(--ny, 0), var(--blue-300), var(--alpha-blue-35) 40%, transparent 72%);
+    -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
+  .head-nav::before { z-index: -1; background: radial-gradient(180px circle at var(--nx, 50%) var(--ny, 0), var(--blue-500), transparent 70%); }
+  .head-nav:hover::after { opacity: 1; }
+  .head-nav:hover::before { opacity: .12; }
+}

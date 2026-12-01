@@ -9,6 +9,8 @@ import { EMAIL } from "../lib/site";
 import HeadCta from "./HeadCta";
 import MobileMenu from "./MobileMenu";
 import { MAIN_NAV } from "../lib/nav";
+import Roll from "./Roll";
+import NavGlow from "./NavGlow";
 
 // Short nav (owner, 27 Nov 2026: "some items can be only on footer, nav can have a direct link to insights"): Services,
 // Work, Insights, Resources (a menu, owner 28 Nov 2026) and About; the button starts a project.
@@ -32,12 +34,13 @@ export default function Header() {
           <span className="brand-tip" aria-hidden="true">Home</span>
         </Link>
         <nav className="head-nav" aria-label="Main">
+          <NavGlow />
           <ServicesMenu />
           {NAV.flatMap((n) => {
             const link = (
               <Link prefetch={false} key={n.href} href={n.href}>
                 {n.dot ? <i className="nav-dot" aria-hidden="true" /> : null}
-                {n.label}
+                <Roll>{n.label}</Roll>
                 {n.badge ? <span className="top-badge">{n.badge}</span> : null}
               </Link>
             );

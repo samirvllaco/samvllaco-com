@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Roll from "./Roll";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { openPop } from "../lib/onePop";
@@ -84,7 +85,7 @@ export default function MegaShell({ id, label, href, children }) {
         <Link prefetch={false} href={href} className={`mega-btn${open ? " is-open" : ""}${cur}`} aria-expanded={open} aria-controls={id}
           onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); requestAnimationFrame(() => wrap.current?.querySelector(`#${id} a`)?.focus()); } }}
           onClick={(e) => { if (!hoverable() && !open) { e.preventDefault(); setOpen(true); } else setOpen(false); }}>
-          {label}
+          <Roll>{label}</Roll>
           {/* Only items that open a panel carry a chevron (owner, 29 Nov 2026: "no dropdown no chevron"). */}
           <svg className="mega-chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
         </Link>
