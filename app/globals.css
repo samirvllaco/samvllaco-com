@@ -8843,3 +8843,10 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    rounded box of dark glass with the arrow (or the left and right arrows on the before and after), on every thumbnail. */
 :root:root:root .work-open { width: 48px; height: 48px; padding: 0; gap: 0; justify-content: center; border-radius: var(--r-card); }
 :root:root:root .work-open svg { width: 20px; height: 20px; }
+
+/* Shines are the field's own squares lighting up (owner, 1 Dec 2026: "the shines should be subtle and they should be
+   already existing boxes, more smooth"): 2px, the squares' corner, white or ice with a faint blue halo, on the same
+   layer offset as the field so each one sits exactly on a square. */
+.gh-sp { transform: translate(calc(var(--gh-x, 0) * -1px), calc(var(--gh-ly, 0px) + var(--gh-y, 0) * -1px)); }
+.gh-sp i, .gh-sp i:nth-child(3n) { width: 2px; height: 2px; margin: 0; border-radius: .5px; scale: 1; background: var(--white); box-shadow: 0 0 3px var(--alpha-blue-60); }
+.gh-sp i:nth-child(4n) { background: var(--blue-300); }

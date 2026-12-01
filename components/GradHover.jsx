@@ -22,20 +22,35 @@ export default function GradHover() {
     // blue hover sometimes stays when the mouse leaves").
     const lit = new Set();
     // Every hover transition is 150ms (owner, 1 Dec 2026: "animations should be quick 150ms max").
-    // Glow dots (owner, 1 Dec 2026: "make some shine like sparkle, use gsap", then "not stars but brighter glowing
-    // dots"): ten round dots with a white core in a blue halo per card, added on first hover. While the card is lit they twinkle one by one at random spots in the top band, where the squares are
+    // Shines (owner, 1 Dec 2026: "make some shine like sparkle, use gsap", then "subtle ... already existing boxes"):
+    // ten per card, added on first hover, each one a lit square of the field. While the card is lit they twinkle one by one at random spots in the top band, where the squares are
     // (grow and turn in, shrink out), each on its own loop, so the light never pulses in step.
     const stars = (card) => {
       let box = card.querySelector(":scope > .gh-sp");
       if (!box) { box = document.createElement("span"); box.className = "gh-sp"; box.setAttribute("aria-hidden", "true"); box.innerHTML = "<i></i>".repeat(10); card.appendChild(box); }
       return [...box.children];
     };
+    // Each shine lights one of the field's own squares (owner, 1 Dec 2026: "the shines should be subtle and they
+    // should be already existing boxes, more smooth"): it lands on the 4px grid where a square is at that moment (the
+    // field rises 16px a second, read from its gh-rise animation), rides up with it, and fades in and out slowly.
     const twinkle = (x, card, el, first) => {
       if (!lit.has(card)) return;
-      x.set(el, { left: `${4 + Math.random() * 92}%`, top: `${2 + Math.random() * 26}%` });
-      x.timeline({ delay: first ? Math.random() * 0.5 : 0.3 + Math.random() * 1.4, onComplete: () => twinkle(x, card, el) })
-        .to(el, { opacity: 1, scale: 0.7 + Math.random() * 0.6, duration: 0.15, ease: "back.out(2)" })
-        .to(el, { opacity: 0, scale: 0, duration: 0.15, ease: "power2.in" }, "+=0.3");
+      const rise = card.getAnimations({ subtree: true }).find((a) => a.animationName === "gh-rise");
+      const t = rise && rise.currentTime != null ? rise.currentTime % 1000 : 0;
+      const shift = (((-(t / 1000) * 16) % 4) + 4) % 4;
+      // Only where the field shows: on a card with a thumbnail that is the 12px frame at its sides (the three square
+      // columns each side); elsewhere anywhere in the top band. Rows start low enough to rise 26px and stay inside.
+      const th = card.querySelector(".wc-media, .work-media, .wd-vis, .hres-thumb, .tl-thumb, .blog-media");
+      const cols = Math.floor(card.clientWidth / 4), rows = Math.max(1, Math.floor((card.clientHeight * 0.28) / 4) - 7);
+      const side = Math.floor(Math.random() * 3);
+      const col = th ? (Math.random() < 0.5 ? side : cols - 1 - side) : Math.floor(Math.random() * cols);
+      const row = 7 + Math.floor(Math.random() * rows);
+      const life = 1.6;
+      x.set(el, { left: 1 + col * 4, top: 1 + row * 4 + shift, y: 0, opacity: 0 });
+      x.timeline({ delay: first ? Math.random() * 0.6 : 0.4 + Math.random() * 1.6, onComplete: () => twinkle(x, card, el) })
+        .to(el, { y: -16 * life, duration: life, ease: "none" }, 0)
+        .to(el, { opacity: 0.4 + Math.random() * 0.4, duration: life * 0.45, ease: "sine.inOut" }, 0)
+        .to(el, { opacity: 0, duration: life * 0.55, ease: "sine.inOut" }, life * 0.45);
     };
     const stage = (card) => card.querySelector(".wd-stage");
     // Leave (a different motion from the enter): the field sinks 16px as it fades, the stars blink out at once and the
@@ -46,7 +61,7 @@ export default function GradHover() {
         g.killTweensOf(card);
         g.to(card, { "--gh-o": 0, "--gh-ly": "16px", "--gh-x": 0, "--gh-y": 0, duration: 0.15, ease: "power2.in", onComplete: () => { if (!lit.has(card)) card.style.setProperty("--gh-ly", "0px"); } });
         const sp = card.querySelectorAll(":scope > .gh-sp i");
-        g.killTweensOf(sp); g.to(sp, { opacity: 0, scale: 0, duration: 0.1, ease: "power2.in", overwrite: true });
+        g.killTweensOf(sp); g.to(sp, { opacity: 0, duration: 0.15, ease: "power2.in", overwrite: true });
         const st = stage(card); if (st) g.to(st, { "--px": "0px", "--py": "0px", duration: 0.15, ease: "power3.out", overwrite: "auto" });
       } else card.style.setProperty("--gh-o", "0");
     };
