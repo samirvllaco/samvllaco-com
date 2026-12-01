@@ -51,19 +51,34 @@ const ERR = {
 };
 const OFF = `The assistant is offline right now. Email ${EMAIL} or book a call.`;
 
-// Answers may hold [text](/path/) links to pages on this site; everything else stays plain text.
-function Text({ t }) {
+// Answers may hold [text](/path/) links to pages on this site and **bold** words; lines that start with "- " are a list
+// (owner, 1 Dec 2026: "easy to read, easy to reply, easy to scan, guide users to the end goal"). The model's last
+// "Next: a | b" line is not shown here; it becomes reply chips under the answer (`nextOf`).
+function Inline({ t }) {
   const out = [];
-  const re = /\[([^\]]{1,80})\]\((\/[^)\s]{0,120})\)|\*\*/g;
+  const re = /\[([^\]]{1,80})\]\((\/[^)\s]{0,120})\)|\*\*([^*]{1,80})\*\*|\*\*/g;
   let last = 0, m, k = 0;
   while ((m = re.exec(t))) {
     if (m.index > last) out.push(t.slice(last, m.index));
     if (m[1]) out.push(<a key={k++} href={m[2]}>{m[1]}</a>);
+    else if (m[3]) out.push(<b key={k++}>{m[3]}</b>);
     last = re.lastIndex;
   }
   out.push(t.slice(last));
   return out;
 }
+const body = (t) => t.replace(/\n?\s*Next:[^\n]*$/i, "").replace(/\n?\s*Next:?\s*$/i, "");
+function Text({ t }) {
+  const lines = body(t).split("\n").map((l) => l.trim()).filter(Boolean);
+  const out = [];
+  let list = null;
+  lines.forEach((l, i) => {
+    if (/^[-•*] /.test(l)) { if (!list) { list = []; out.push(<ul key={`u${i}`} className="ask-ul">{list}</ul>); } list.push(<li key={i}><Inline t={l.slice(2)} /></li>); }
+    else { list = null; out.push(<p key={i}><Inline t={l} /></p>); }
+  });
+  return out;
+}
+const nextOf = (t) => { const m = /Next:\s*([^\n]+)\s*$/i.exec(t || ""); return m ? m[1].split("|").map((q) => q.trim().replace(/^["']|["']$/g, "")).filter((q) => q && q.length < 60).slice(0, 2) : []; };
 
 // The answer types out at an even pace instead of jumping chunk by chunk as the stream arrives (owner, 28 Nov 2026:
 // "smoother"): each frame shows a few more characters, more when it falls behind. A half-written [link](/path/) waits
@@ -336,10 +351,14 @@ export default function AskSam() {
             <p className="ask-msg is-ai">Hi. Ask me about Sam's services, prices, process or past work.</p>
             {msgs.map((m, i) => (
               <div key={i} className={`ask-turn ${m.role === "user" ? "is-me" : "is-ai"}`}>
-                <p className={`ask-msg ${m.role === "user" ? "is-me" : "is-ai"}`}>
+                <div className={`ask-msg ${m.role === "user" ? "is-me" : "is-ai"}`}>
                   {m.role === "user" ? <span className="sr-only">You: </span> : <span className="sr-only">Assistant: </span>}
-                  {m.content ? (i === fresh.current ? <Typed t={m.content} live={busy} onTick={stick} /> : <Text t={m.content} />) : <Thinking />}
-                </p>
+                  {m.role === "user" ? m.content : m.content ? (i === fresh.current ? <Typed t={m.content} live={busy} onTick={stick} /> : <Text t={m.content} />) : <Thinking />}
+                </div>
+                {/* Reply chips under the latest answer: the two questions the model expects next, one tap to ask. */}
+                {m.role === "assistant" && m.content && i === msgs.length - 1 && !busy && nextOf(m.content).length ? (
+                  <div className="ask-next" aria-label="Ask next">{nextOf(m.content).map((q) => <button key={q} type="button" onClick={() => send(q, "chip")}>{q}</button>)}</div>
+                ) : null}
                 {m.role === "assistant" && m.content && !(busy && i === msgs.length - 1) ? <p className="ask-meta" aria-hidden="true">Sam&apos;s AI · Just now</p> : null}
               </div>
             ))}
