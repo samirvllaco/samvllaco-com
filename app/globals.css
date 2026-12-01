@@ -9236,3 +9236,6 @@ a.ig-see { text-decoration: none; }
 /* Proof panel work: the device presentations (owner, 1 Dec 2026 Loom: "PNG beautiful versions, not cropped") sit whole on
    their own edge colour (set per shot in lib/proof.js), which fades with the swap. */
 :root:root .fap-work { background: var(--gray-950); transition: background-color .5s var(--ease-out); }
+/* A form or a closing path right under an intro keeps --gap-content (DESIGN.md › Section title to content, exceptions). */
+:root:root:root:root:root .rv-box > h2 + p:not(:last-child) { margin-bottom: var(--gap-content); }
+:root:root:root:root .eb-sec.eb-end > .eb-end-sub + * { margin-top: var(--gap-content); }
