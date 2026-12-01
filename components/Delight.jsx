@@ -56,7 +56,7 @@ export default function Delight() {
     // so nothing already on screen flickers. Siblings get a small stagger.
     const AUTO = "main h2, main section > p, main details, main .card, .eb article, .eb-steps > div, .eb-pages img, .eb-offer, .eb-author, .eb-faq > div, .eb-tools, .ab-wrap section, .trust, .hw-start > li, .hw-grid > li, .hw-steps > li, .fx-row, .pn-cards > li";
     const tag = () => document.querySelectorAll(AUTO).forEach((e) => {
-      if (e.dataset.rv || e.hasAttribute("data-reveal") || e.closest("[data-reveal], .site-footer, .site-header")) return;
+      if (e.dataset.rv || e.hasAttribute("data-reveal") || e.closest("[data-reveal], [data-choreo], .site-footer, .site-header")) return; // the home page runs its own choreography (HomeChoreo)
       e.dataset.rv = "1";
       if (e.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       const sibs = e.parentElement ? Array.from(e.parentElement.children).filter((c) => c.matches(AUTO)) : [];

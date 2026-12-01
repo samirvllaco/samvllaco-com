@@ -1,4 +1,5 @@
 import CopyEmailInline from "../components/HirePanelCopy";
+import HomeChoreo from "../components/HomeChoreo";
 import Link from "next/link";
 import { WORK } from "../lib/work";
 import SkyPhoto from "../components/SkyPhoto";
@@ -93,7 +94,8 @@ export default function Home() {
   // The hero shot is the LCP image; it sits last in the hero markup, so ask for it early.
   if (HERO_SHOW[0]?.small) preload(HERO_SHOW[0].small, { as: "image", fetchPriority: "high" });
   return (
-    <div className="wrap page stack-lg">
+    <div className="wrap page stack-lg" data-choreo="">
+        <HomeChoreo />
       <SectionColors />
       <section className="hero2" data-bg="#0e0e10">
         <div className="hero3 hero-split">

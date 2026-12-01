@@ -1,0 +1,64 @@
+"use client";
+import { useEffect } from "react";
+import { reduced } from "../lib/motion";
+
+// Home page entrances, one choreography per section (owner, 1 Dec 2026: "/choreograph the full homepage each section").
+// Each section enters on one beat, the moment its title reaches 90% of the screen (the same trigger as the title's
+// line lift in HeadReveal): the title is the lead, the lede follows at 120ms, the content at 200ms with gaps that
+// shrink item to item (a wave, never a metronome), the button lands last, decoration only fades. Containers that move
+// on their own (the work carousel, the fixes panel, the review rows, the FAQ list) enter once as a block and carry
+// their children. Words never fade: blocks rise out of a clip, so text keeps its contrast. Only sections still below
+// the screen take part, nothing on screen ever hides; reduced motion shows everything at once.
+const SECS = [
+  { s: "section.wd", lead: ".wd-h", items: ".wd-grid > li" },
+  { s: "section.hw", sup: ".hw-head > p", block: ".hw-steps", cta: ".hw-go" },
+  { s: "section.work", sup: ".work-lede", block: ".wc", cta: ".wc-all" },
+  { s: "section.fixes", block: ".fx-frame", cta: ".fx-go" },
+  { s: "section.bx-sec:not(.bx2)", sup: ".bx-lede", block: ".tm-wrap" },
+  { s: "section.bx2", items: ".bx2-grid > .bx2-c" },
+  { s: "section.hres", sup: ".hres-head > p", items: ".hres-grid > li" },
+  { s: "section.tw", sup: ":scope > p", cta: ".tw-go", items: ".tw-promise > li" },
+  { s: "section.faq", block: ".faq-card", items: ".faq-list" },
+];
+// Item delays after the content beat: the gaps shrink (90, 70, 50, 30...), so the group reads as one wave.
+const WAVE = [0, 90, 160, 210, 240, 260, 275, 285];
+
+export default function HomeChoreo() {
+  useEffect(() => {
+    const root = document.querySelector("[data-choreo]");
+    if (!root || reduced()) return undefined;
+    // One beat per section: the moment its title reaches 90% of the screen, the section gets .ch-go and every part
+    // runs on its own delay. Once all have landed the clips come off, so shadows, glows and hovers are untouched.
+    const go = (sec) => { sec.classList.add("ch-go"); setTimeout(() => sec.querySelectorAll("[data-ch]").forEach((el) => { el.removeAttribute("data-ch"); el.style.removeProperty("--chd"); }), 1600); };
+    const wait = [];
+    const mark = (el, kind, d) => { el.setAttribute("data-ch", kind); el.style.setProperty("--chd", `${d}ms`); };
+    SECS.forEach((c) => {
+      const sec = root.querySelector(c.s);
+      if (!sec || sec.getBoundingClientRect().top < innerHeight) return;
+      let t = 200;
+      if (c.lead) { const l = sec.querySelector(c.lead); if (l) mark(l, "lead", 0); }
+      if (c.sup) sec.querySelectorAll(c.sup).forEach((el) => mark(el, "sup", 120));
+      if (c.block) sec.querySelectorAll(c.block).forEach((el) => mark(el, "item", 200));
+      if (c.items) {
+        const list = [...sec.querySelectorAll(c.items)];
+        list.forEach((el, i) => mark(el, "item", (c.block ? 260 : 200) + WAVE[Math.min(i, WAVE.length - 1)]));
+        t = (c.block ? 260 : 200) + WAVE[Math.min(list.length - 1, WAVE.length - 1)];
+      }
+      if (c.cta) sec.querySelectorAll(c.cta).forEach((el) => mark(el, "cta", Math.min(t + 80, 420)));
+      wait.push([sec, sec.querySelector("h2") || sec]);
+    });
+    // Checked on scroll (inside one frame), not with an observer: a jump past a section (an anchor, a restored scroll,
+    // a fast fling) must still open it, and an observer never reports a title that skips from below to above the screen.
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      for (let i = wait.length - 1; i >= 0; i--) if (wait[i][1].getBoundingClientRect().top < innerHeight * 0.9) { go(wait[i][0]); wait.splice(i, 1); }
+      if (!wait.length) removeEventListener("scroll", on);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    addEventListener("scroll", on, { passive: true });
+    on();
+    return () => { removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, []);
+  return null;
+}
