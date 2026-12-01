@@ -53,6 +53,10 @@ if (base.hoverZoom != null && hoverZoom > base.hoverZoom) bad.push(`hover-zoom: 
 if (base.green != null && green > base.green) bad.push(`green: ${green - base.green} new green paints outside live dots and ticks. Green means live here; chips and badges use the neutral chip.`);
 if (base.jsxColor != null && jsxColor > base.jsxColor) bad.push(`jsx-color: ${jsxColor - base.jsxColor} new raw hex colours in .jsx. Pass a token ("var(--gray-500)", "var(--accent)"); in SVG set it with style={{ fill }}.`);
 if (base.warm != null && warm > base.warm) bad.push(`warm: ${warm - base.warm} new orange, amber or gold colours. Use the brand blues (--blue-300 text and lines, --blue-500 fills); only stars and status bands stay warm.`);
+// thin-progress: a tab progress line under 4px (owner, 1 Dec 2026: "this lines should be like second image"): every timed
+// tab uses the fixes line, 4px with a blue fill and a bright head.
+const thinProgress = CSS.split("\n").filter((l) => /tabs?\b[^{]*\{[^}]*\bheight:\s*[123]px/.test(l)).length;
+if (thinProgress > 0) bad.push(`thin-progress: ${thinProgress} tab progress lines under 4px. Use the fixes progress line: 4px, blue fill, bright head (DESIGN.md › Motion).`);
 // plus-deco: a "+" drawn in CSS as decoration (owner, 1 Dec 2026: "remove plus, never use as pattern / decoration").
 const plusDeco = CSS.split("\n").filter((l) => /content:\s*["']\+["']/.test(l)).length;
 if (plusDeco > 0) bad.push(`plus-deco: ${plusDeco} CSS rules draw a "+" as decoration. Never use plus marks as a pattern or corner decoration (DESIGN.md).`);

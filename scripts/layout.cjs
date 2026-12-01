@@ -9,6 +9,7 @@
 //   gap     cards in a row or grid are 20px apart (rows and columns).
 //   pad     card padding is on the spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
 //   section consecutive sections are var(--space-section) apart (128px at 1440, 64px on phones).
+//   clip    no form field sits inside a container that clips it (focus rings need 6px of room).
 // Prints one line per problem and exits 1 when there are any. Desktop (1440) and phone (390).
 const fs = require("fs");
 const path = require("path");
@@ -189,6 +190,16 @@ function check(vw) {
     if (b.rt < a.rb - 2) continue; // overlapping (sticky)
     const g = Math.round(b.top - a.bottom);
     if (Math.abs(g - S) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${S})`);
+  }
+  // clip   forms are never clipped (owner, 1 Dec 2026: "dont clip forms"): no field sits inside a container that
+  //        clips (overflow hidden or clip) closer than its 6px focus ring.
+  for (const f of document.querySelectorAll("main input:not([type=hidden]):not([type=range]):not([tabindex='-1']), main textarea, main select")) {
+    const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) continue;
+    for (let e = f.parentElement; e && e !== document.body; e = e.parentElement) {
+      const c = getComputedStyle(e); if (!/hidden|clip/.test(c.overflowX + c.overflowY)) continue;
+      const er = e.getBoundingClientRect();
+      if (fr.left - er.left < 6 || er.right - fr.right < 6 || fr.top - er.top < 6 || er.bottom - fr.bottom < 6) { bad.push(`clip   ${name(e)} clips ${name(f)}`); break; }
+    }
   }
   return bad;
 }
