@@ -700,8 +700,6 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .hero2-btn:hover { text-decoration: none; }
 .hero2-btn-primary { background: var(--blue-500); color: var(--white); }
 .hero2-btn-primary:hover { background: #4a80ff; }
-.hero2-btn-light { background: var(--gray-50); color: var(--gray-990); }
-.hero2-btn-light:hover { background: var(--white); }
 .hero2-btn:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 3px; }
 .show { display: grid; gap: 0; min-width: 0; padding-top: 8px; }
 @keyframes show-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -743,8 +741,9 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 }
 /* Sky key: the site accent */
 .hire-btn { --k-top: #a3dcff; --k-mid: #62c1fd; --k-low: #45adf0; --k-edge: #1c79b8; --k-line: #0d4f80; --k-glow: rgba(98, 193, 253, .28); --k-hi: rgba(255, 255, 255, .75); --k-ink: #06213a; text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
-/* Paper key: the light secondary */
-.hero2-btn-light { --k-top: #ffffff; --k-mid: #f1f1f4; --k-low: #dcdce2; --k-edge: #9a9aa4; --k-line: #6f6f78; --k-glow: rgba(255, 255, 255, .1); --k-hi: #fff; --k-ink: #111112; text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+/* Graphite key: the secondary, grey, never white (owner, 1 Dec 2026: "secondary button should be gray not white and
+   should have the hover effect"); white words, and the same left-to-right wipe as the primary shows on it. */
+.hero2-btn-light { --k-top: var(--gray-700); --k-mid: var(--gray-750); --k-low: var(--gray-800); --k-edge: var(--gray-900); --k-line: var(--gray-950); --k-glow: var(--alpha-white-06); --k-hi: var(--alpha-white-20); --k-ink: var(--white); text-shadow: 0 1px 0 var(--alpha-black-50); }
 /* Graphite key: quiet actions on dark */
 .hero2-btn { border-radius: var(--r-sm); font-weight: 500; }
 .head-cta { border-radius: var(--r-sm); min-height: 42px; }
@@ -5226,7 +5225,7 @@ html.is-live .ask-pill::before { animation-play-state: running; }
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
   :root:root :is(.hero2-btn, .head-cta) { position: relative; isolation: isolate; --wipe: rgba(0, 0, 0, .22); }
-  :root:root :is(.hero2-btn-light, .work-more .hero2-btn) { --wipe: rgba(255, 255, 255, .1); }
+  :root:root :is(.hero2-btn-light, .work-more .hero2-btn) { --wipe: var(--alpha-white-14); }
   :root:root :is(.hero2-btn, .head-cta)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--wipe); transform: scaleX(0); transform-origin: left center; transition: transform .25s cubic-bezier(.22, .61, .36, 1); pointer-events: none; }
   :root:root :is(.hero2-btn, .head-cta):hover::before { transform: scaleX(1); }
   :root:root :is(.hero2-btn, .head-cta):hover { filter: none; translate: none; }

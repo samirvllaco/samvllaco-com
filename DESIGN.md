@@ -7,7 +7,7 @@ Read this before any UI work on the site. If a request would break a rule here, 
 Two button styles only. Both are fully rounded pills with the raised "key" look.
 
 - **Primary:** `hero2-btn hero2-btn-primary`. Blue key, white text. One per screen.
-- **Secondary:** `hero2-btn hero2-btn-light`. Graphite key with white text in dark mode, paper key with dark text in light mode. Optional leading icon.
+- **Secondary:** `hero2-btn hero2-btn-light`. Graphite key (`--gray-700` to `--gray-800`) with white text, in both modes; never white. Its hover is the same left-to-right wipe and brighten as the primary, visible on the grey. Optional leading icon. <!-- 2026-12-01: "secondary button should be gray not white and should have the hover effect" -->
 
 Do not use `btn-ghost` (blue text on graphite) for page actions. It is not the secondary button.
 Two buttons side by side are the same width.
