@@ -345,6 +345,25 @@ function admin(request, env) {
 // A cell that starts like a formula is read as text by spreadsheet apps (CSV injection).
 const csv = (v) => { const t = String(v ?? ""); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" : "") + t.replace(/"/g, '""')}"`; };
 
+// Every address typed into the Slop Score, newest first, with the email given and the score when a report exists
+// (owner, 1 Dec 2026: "I want to see which links were submitted to the AI slop check and who did them"). Shown on
+// /admin/scans/. No IPs are stored, so "who" is the email.
+async function scansList(env) {
+  const [tries, reports, leads] = await Promise.all([
+    env.DB.prepare("SELECT input, ok, email, created_at FROM scan_tries ORDER BY created_at DESC LIMIT 1000").all(),
+    env.DB.prepare("SELECT id, url, score, label, unlocked, created_at FROM reports ORDER BY created_at DESC LIMIT 2000").all(),
+    env.DB.prepare("SELECT email, report_id FROM leads WHERE report_id IS NOT NULL").all(),
+  ]);
+  const byUrl = new Map(), emails = new Map();
+  for (const r of reports.results) if (!byUrl.has(r.url)) byUrl.set(r.url, r);
+  for (const l of leads.results) emails.set(l.report_id, [...new Set([...(emails.get(l.report_id) || []), l.email])]);
+  const rows = tries.results.map((t) => {
+    const c = checkUrl(t.input), r = c.ok ? byUrl.get(c.url) : null;
+    return { at: t.created_at, input: t.input, valid: !!t.ok, email: t.email || (r && (emails.get(r.id) || [])[0]) || "", score: r ? r.score : null, label: r ? r.label : "", report: r ? r.id : "", paid: !!(r && r.unlocked) };
+  });
+  return json({ count: rows.length, reports: reports.results.length, rows });
+}
+
 async function leadsCsv(env) {
   const { results } = await env.DB.prepare("SELECT email, url, report_id, consent_marketing, created_at FROM leads ORDER BY created_at DESC").all();
   const rows = ["email,url,report_id,consent_marketing,created_at", ...results.map((r) => [r.email, r.url, r.report_id, r.consent_marketing, r.created_at].map(csv).join(","))];
@@ -385,6 +404,7 @@ export async function handleApi(ctx) {
       if (path === "admin/leads.csv") return await leadsCsv(env);
       if (path === "admin/stats") return await stats(env);
       if (path === "admin/drip") return json({ sent: await runDrip(env, 50) });
+      if (path === "admin/scans") return await scansList(env);
     }
     return fail("not_found", 404);
   } catch (e) {
