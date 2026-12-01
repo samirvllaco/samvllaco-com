@@ -8468,3 +8468,28 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 @media (prefers-reduced-motion: reduce) { .bdg-rim, .bdg-photo::before { animation: none; } }
 /* Pass stats sit centred in three equal columns (owner, 1 Dec 2026: "middle align elements"). */
 :root:root .bdg-stats li, :root:root .bdg-stats li:first-child { justify-items: center; text-align: center; padding-left: 0; }
+/* Square field on the gradient hover (owner, 1 Dec 2026: "hover should have this effect on some cards, and the squares
+   should be animated on hover as well"; replaces the round dots of 30 Nov): small brand-blue squares on a 12px grid,
+   laid back in perspective like a lit floor, that twinkle as soft light patches drift across them. The colour is the
+   token; the squares, the pool at the top band (still never behind the words) and the drifting patches are three mask
+   layers intersected. Only while hovered (it rides the same --gh-o as the streak); still for reduced motion. */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::after {
+  inset: -10% -20% 0; background: var(--blue-300); transform-origin: 50% 0; transform: perspective(520px) rotateX(38deg) rotateZ(-8deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='4' y='4' width='4' height='4' rx='.6' fill='black'/%3E%3C/svg%3E") 0 0 / 12px 12px,
+    radial-gradient(70% 45% at calc(50% + var(--gh-x, 0) * 4%) 0%, var(--black) 0%, var(--alpha-black-35) 55%, transparent 100%),
+    radial-gradient(18% 22% at 30% 30%, var(--black), transparent 70%) 0 0 / 60% 70%,
+    radial-gradient(14% 18% at 70% 60%, var(--alpha-black-55), transparent 70%) 0 0 / 45% 55%,
+    linear-gradient(var(--alpha-black-50) 0 0);
+  -webkit-mask-composite: source-in, source-in, source-over, source-over;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='4' y='4' width='4' height='4' rx='.6' fill='black'/%3E%3C/svg%3E") 0 0 / 12px 12px intersect,
+    radial-gradient(70% 45% at calc(50% + var(--gh-x, 0) * 4%) 0%, var(--black) 0%, var(--alpha-black-35) 55%, transparent 100%) intersect,
+    radial-gradient(18% 22% at 30% 30%, var(--black), transparent 70%) 0 0 / 60% 70% add,
+    radial-gradient(14% 18% at 70% 60%, var(--alpha-black-55), transparent 70%) 0 0 / 45% 55% add,
+    linear-gradient(var(--alpha-black-50) 0 0);
+  opacity: var(--gh-o, 0);
+}
+:is(.svc-card, .rs-grid a, .ig-news)::after { opacity: calc(var(--gh-o, 0) * .85); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover::after { animation: gh-twinkle 3.2s linear infinite; }
+}
+@keyframes gh-twinkle { to { -webkit-mask-position: 0 0, 0 0, 60% 140%, -90% 110%, 0 0; mask-position: 0 0, 0 0, 60% 140%, -90% 110%, 0 0; } }
