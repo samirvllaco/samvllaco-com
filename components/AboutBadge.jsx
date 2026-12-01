@@ -71,7 +71,7 @@ export default function AboutBadge({ children }) {
     };
     const onDrag = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      aT = Math.max(-32, Math.min(32, (Math.atan2(drag.x - e.clientX, e.clientY - drag.y) * 180) / Math.PI));
+      aT = Math.max(-12, Math.min(12, (Math.atan2(drag.x - e.clientX, e.clientY - drag.y) * 180) / Math.PI));
       go();
     };
     const onUp = (e) => {
@@ -106,6 +106,7 @@ export default function AboutBadge({ children }) {
       <div className="bdg-3d">
       <i className="bdg-shadow" aria-hidden="true" />
       <i className="bdg-edge" aria-hidden="true" />
+      <i className="bdg-rim" aria-hidden="true" />
       <div className="bdg-card">
         <i className="bdg-sheen" aria-hidden="true" />
         <div className="bdg-top"><b>Design pass</b><code aria-hidden="true">SV-2013</code></div>

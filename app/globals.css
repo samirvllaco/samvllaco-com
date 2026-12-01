@@ -8304,7 +8304,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .bdg-top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; background: var(--gray-950); color: var(--white); }
 .bdg-top b { font-size: 1.125rem; font-weight: 500; letter-spacing: -.02em; }
 .bdg-top code { font: 500 .75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; color: var(--gray-300); }
-.bdg-photo { position: relative; overflow: hidden; background: var(--gray-950); box-shadow: 0 -2px 0 var(--blue-300); }
+.bdg-photo { position: relative; overflow: hidden; background: var(--gray-950); }
 .bdg-photo .ap { border-radius: 0; }
 :root:root .bdg-photo .ap { max-width: none; }
 .bdg-body { display: grid; gap: 12px; padding: 20px; }
@@ -8456,3 +8456,15 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 :root:root .case-list > li:first-child { border-top: 0; padding-top: 0; }
 @media (max-width: 1099px) { :root:root .case-more { margin-bottom: 0; } :root:root .case-wrap { row-gap: 48px; } }
 :root:root .case-head .case-meta { padding-top: 32px; }
+/* Pass, metal stroke (owner, 1 Dec 2026: "use this stroke, make it more shiny, and add it on the ID", after the icon
+   tiles' rim; "the ID card shouldn't be able to move onto the text"): the holder's outer edge is a 2px liquid-metal rim
+   (white, ice blue, graphite and a soft rose, the tiles' colours, turning slowly like the AI face ring), and the line
+   under "Design pass" is the same metal with a light that runs along it. A held pass swings at most 12 degrees, so it
+   stays in its column. */
+:root { --metal-ice: rgba(143, 211, 255, .75); --metal-rose: rgba(255, 160, 210, .55); }
+.bdg-rim { position: absolute; inset: -6px; z-index: 2; pointer-events: none; border-radius: calc(var(--r-bento) + 6px); padding: 2px; background: conic-gradient(from var(--lm), var(--white), var(--metal-ice) 12%, var(--gray-600) 30%, var(--gray-300) 48%, var(--metal-ice) 66%, var(--metal-rose) 82%, var(--white)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); transform: translateZ(1px); animation: ask-lm 7s linear infinite; }
+.bdg-photo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 2px; background: linear-gradient(90deg, var(--gray-500), var(--white) 20%, var(--metal-ice) 35%, var(--gray-400) 50%, var(--metal-rose) 65%, var(--white) 80%, var(--gray-500)) 0 0 / 200% 100%; animation: bdg-line 4s linear infinite; }
+@keyframes bdg-line { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { .bdg-rim, .bdg-photo::before { animation: none; } }
+/* Pass stats sit centred in three equal columns (owner, 1 Dec 2026: "middle align elements"). */
+:root:root .bdg-stats li, :root:root .bdg-stats li:first-child { justify-items: center; text-align: center; padding-left: 0; }
