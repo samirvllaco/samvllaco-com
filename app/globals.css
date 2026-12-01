@@ -6895,7 +6895,8 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
 
 /* Product badge on work thumbnails (WorkBadge.jsx, owner, 28 Nov 2026): logo and name in the bottom left, a white pill
    that reads on light and dark shots. Logos live in public/work/logo/; a missing logo shows a lettered tile. */
-.wbadge { position: absolute; left: 16px; bottom: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 4px; border-radius: 10px; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--gray-990); font-size: .875rem; font-weight: 500; line-height: 1; letter-spacing: -.005em; white-space: nowrap; box-shadow: 0 0 0 1px rgba(17, 17, 18, .06), 0 4px 16px -4px rgba(0, 0, 0, .18); pointer-events: none; }
+/* Logo badge on dark glass, never a white pill (owner, 1 Dec 2026: "logo shouldn't have white bg"). */
+.wbadge { position: absolute; left: 16px; bottom: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 4px; border-radius: 10px; background: var(--alpha-black-70); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--white); font-size: .875rem; font-weight: 500; line-height: 1; letter-spacing: -.005em; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--alpha-white-12), 0 8px 24px -12px var(--alpha-black-50); pointer-events: none; }
 :root:root .wbadge img, :root:root .wbadge i { flex: none; align-self: center; width: 28px; height: 28px; aspect-ratio: 1; border-radius: 6px; }
 :root:root .wbadge img { object-fit: cover; position: static; inset: auto; }
 .wbadge i { display: grid; place-items: center; color: var(--white); font-style: normal; font-size: .875rem; font-weight: 500; }
@@ -8825,7 +8826,7 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 :root { --card-pad: 12px; --card-pad-text: 24px; --thumb-ratio: 4 / 3; --cover-ratio: 16 / 9; --card-title: 1.25rem; --card-line: .9375rem; }
 :root:root :is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a) { display: flex; flex-direction: column; gap: 0; padding: var(--card-pad); border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); text-decoration: none; }
 :root:root :is(.wc-media, .work-card .work-media, .wd-vis, .hres-thumb, .tl-thumb) { display: block; width: 100%; aspect-ratio: var(--thumb-ratio); border-radius: var(--r-inner); overflow: hidden; }
-:root:root :is(.wc-media, .work-card .work-media, .hres-thumb, .tl-thumb) img { width: 100%; height: 100%; object-fit: cover; }
+:root:root :is(.wc-media, .work-card .work-media, .hres-thumb, .tl-thumb) > img { width: 100%; height: 100%; object-fit: cover; }
 :root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 20px 12px 12px; flex: 1; }
 :root:root :is(.wc-t, .work-card .work-title, .wd-txt h3, .hres-t, .tl-body b) { margin: 0; font-size: var(--card-title); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
 :root:root :is(.wc-s, .work-card .work-sub, .wd-txt p, .hres-p, .tl-body em) { margin: 0; font-size: var(--card-line); line-height: 1.6; font-style: normal; color: var(--muted); }
