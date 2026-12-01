@@ -39,6 +39,11 @@ const PROMISE = /\d+% back|refund|pause anytime|pause or cancel/i;
 const promiseFiles = [...jsxFiles, ...fs.readdirSync(path.join(__dirname, "..", "lib")).filter((f) => f.endsWith(".js")).map((f) => path.join(__dirname, "..", "lib", f))]
   .filter((f) => !/fix-ai-slop-ui|plans\.js|dashboards\.js/.test(f));
 const promise = promiseFiles.reduce((n, f) => n + fs.readFileSync(f, "utf8").split("\n").filter((l) => PROMISE.test(l) && !/^\s*(\/\/|\{\/\*|\*)/.test(l) && !/TRIAL_REFUND_PCT|MONTHLY_FROM/.test(l)).length, 0);
+// outline-icon: an icon drawn in CSS (mask, background or --m with an SVG data URL) as strokes (owner, 1 Dec 2026: "here
+// you still use old style icons"; DESIGN.md › Icons). Why: 48 outline icons on the ebook page survived the filled-icon pass
+// because they lived in CSS. Checks, arrows and ticks stay strokes: those selectors are listed in OUTLINE_OK.
+const OUTLINE_OK = /\.eb-ticks|\.eb-why-us|\.pr-items|\.sx-steps|\.sx-unlock|\.hm-ok|\.hm-files|\.hx-ok/;
+const outlineIcon = CSS.split("\n").filter((l) => /url\("data:image\/svg\+xml[^"]*stroke=/.test(l) && !OUTLINE_OK.test(l)).length;
 const BASE = path.join(__dirname, "ds-baseline.json");
 const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, "utf8")) : {};
 const bad = [];
@@ -48,8 +53,9 @@ if (base.hoverZoom != null && hoverZoom > base.hoverZoom) bad.push(`hover-zoom: 
 if (base.green != null && green > base.green) bad.push(`green: ${green - base.green} new green paints outside live dots and ticks. Green means live here; chips and badges use the neutral chip.`);
 if (base.jsxColor != null && jsxColor > base.jsxColor) bad.push(`jsx-color: ${jsxColor - base.jsxColor} new raw hex colours in .jsx. Pass a token ("var(--gray-500)", "var(--accent)"); in SVG set it with style={{ fill }}.`);
 if (base.warm != null && warm > base.warm) bad.push(`warm: ${warm - base.warm} new orange, amber or gold colours. Use the brand blues (--blue-300 text and lines, --blue-500 fills); only stars and status bands stay warm.`);
+if (outlineIcon > 0) bad.push(`outline-icon: ${outlineIcon} CSS icons drawn as strokes. Interface icons are filled Heroicons (DESIGN.md › Icons); only checks, arrows, chevrons, close and plus/minus stay strokes (add their selector to OUTLINE_OK).`);
 if (base.promise != null && promise > base.promise) bad.push(`promise: ${promise - base.promise} new refund or pause lines that don't use lib/plans.js. Read TRIAL_REFUND_PCT or MONTHLY_FROM; only Sam sets these terms.`);
 const next = { promise: Math.min(promise, base.promise ?? promise), warm: Math.min(warm, base.warm ?? warm), jsxColor: Math.min(jsxColor, base.jsxColor ?? jsxColor), rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)." };
 fs.writeFileSync(BASE, JSON.stringify(next, null, 2) + "\n");
 if (bad.length) { console.error("✖ Design system check failed\n  " + bad.join("\n  ")); process.exit(1); }
-console.log(`✓ design system: ${raw} raw colours, ${radii} off-scale radii, ${hoverZoom} hover zooms, ${green} green outside status, ${jsxColor} hex in jsx, ${warm} warm, ${promise} promise lines (none above baseline)`);
+console.log(`✓ design system: ${outlineIcon} outline CSS icons, ${raw} raw colours, ${radii} off-scale radii, ${hoverZoom} hover zooms, ${green} green outside status, ${jsxColor} hex in jsx, ${warm} warm, ${promise} promise lines (none above baseline)`);

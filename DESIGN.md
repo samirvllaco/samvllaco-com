@@ -28,9 +28,11 @@ Every inner page puts its H1 at the same height so nothing jumps when moving bet
 
 ## Icons (locked, 14 Nov 2026)
 
-One icon style everywhere: a line glyph (24 grid, 1.8 to 2 stroke, round caps) on the graphite 3D tile used in the Services and Resources menus (radial graphite gradient, top highlight, soft drop shadow, corners about 30% of the size). Sizes 28, 32, 36, 44 px.
+One icon style everywhere: a filled glyph, Heroicons solid on the 24 grid (filled since 30 Nov 2026; was a 1.8 to 2 stroke line glyph) on the graphite 3D tile used in the Services and Resources menus (radial graphite gradient, top highlight, soft drop shadow, corners about 30% of the size). Sizes 28, 32, 36, 44 px.
 - The tile never changes. The glyph color may: white by default, the brand blue on the ebook page (was the book orange until 30 Nov 2026; orange is gone, see Color).
 - Classes: `tg-ico` (any size), `pain-ico` (44px cards), `.eb-ico` lists (32px). No outlined colored boxes, emoji or filled colored squares as icon boxes.
+- **Joining a Heroicon's paths into one `M0 0Z` path: every later part that opens with a relative `m x y` becomes `M x y`, and if more points follow straight after, they get an `l`. Never swap the letter alone, never paste the parts as they are.** Why: a relative move after `Z` starts from the previous part, and a lone `M` turns the following points into absolute lines; both broke the home and stack icons. Checked by `scripts/icons-check.cjs` (runs before every build; the correct joins are in `scripts/icons-solid.json`, add new icons there). <!-- 2026-12-01: "icon looks broken" -->
+- **Icons drawn in CSS (a mask, background or `--m` with an SVG data URL) are filled Heroicons too; only checks, arrows, chevrons, close and plus/minus stay strokes.** Why: 48 outline icons on the ebook page survived the filled pass because they lived in CSS. Checked by `scripts/ds-css.cjs` (outline-icon; stroke icons that are allowed list their selector in `OUTLINE_OK`). <!-- 2026-12-01: "here you still use old style icons" -->
 
 ## Type and copy
 
@@ -65,6 +67,7 @@ Every margin, padding and gap is a multiple of 4: **4, 8, 12, 16, 20, 24, 28, 32
 - Full audit with every old and new value: `SPACING_AUDIT.md`.
 - **STRICT, including fluid sizes.** Padding, gap, margin and icon size written in `em`, `%`, `vw` or `clamp()` are wrapped in `round(<value>, 4px)` so the computed px is always on the grid. Verify the computed px at 1440, 1024 and 390 wide, never by eye. Why: "it should strictly follow" (the headline chips came out at 5.3px and 13.2px). Checked by `scripts/ds-lint.cjs` (off-grid, now also on chips, pills, badges and tags). <!-- 2026-11-30: "it should strictly follow" -->
 
+- **Menus, popovers and panels size to their content: `width: max-content` with a `min-width`, capped at the screen width minus 32. Never a fixed width that cuts a label.** Why: the breadcrumb Jump to panel was a fixed 220px and cut "You are here". <!-- 2026-12-01: "looks clipped" -->
 - **Panels and popovers use one gap, 20px, between every block and at the edges; an empty or hidden box takes no space.** Why: "make equal spacing everywhere". Checked by `scripts/ds-lint.cjs` (panel-gap, `.ask-panel` and any `[data-panel]`). <!-- 2026-11-30: "when it opens make equal spacing everywhere" -->
 
 - **Cards and panels have the same space on all four sides, measured to the text,** not to the boxes; when the last row has its own bottom padding, the list takes it back (`margin-bottom: -<row padding>`). Why: a heavier bottom reads like a missing row (inferred, confirmed). Checked by `scripts/ds-lint.cjs` (card-padding). <!-- 2026-11-30: "fix padable area using /polish" -->
