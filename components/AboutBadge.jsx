@@ -110,10 +110,12 @@ export default function AboutBadge({ children }) {
             <li><b>573</b><span>clients</span></li>
             <li><b>5.0</b><span>rating</span></li>
           </ul>
-          <div className="bdg-foot">
-            <p>Tirana<span aria-hidden="true">·</span>Works worldwide</p>
-            <i className="bdg-code" aria-hidden="true" />
-          </div>
+          {/* The pass's code is the real booking QR (the same Cal.com link as the booking band; owner, 1 Dec 2026). */}
+          <a className="bdg-foot" href="/book/">
+            <span><b>Scan to book a call</b><span>Tirana · Works worldwide</span></span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="bdg-qr" src="/cal-qr.svg?v=1" width="64" height="64" alt="QR code to book a call with Sam" loading="lazy" draggable={false} />
+          </a>
         </div>
       </div>
     </div>

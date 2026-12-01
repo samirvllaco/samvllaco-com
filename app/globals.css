@@ -8300,7 +8300,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 /* About: the portrait as a 3D design pass on a lanyard (owner, 1 Dec 2026, after jagdishm.netlify.app; AboutBadge.jsx).
    The whole pass turns round the top of its strap (--a, a spring in JS); the card tilts toward a mouse in 3D (--rx, --ry).
    A white card on the dark page is this page's one pattern-breaker; its words keep 4.5:1 on white. */
-.bdg { --a: 0deg; position: relative; width: min(100%, 320px); margin: 72px auto 0; transform-origin: 50% -72px; transform: rotate(var(--a)); }
+.bdg { --a: 0deg; position: relative; width: min(100%, 288px); margin: 72px auto 0; transform-origin: 50% -72px; transform: rotate(var(--a)); }
 .bdg-strap { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 44px; height: 300vh; translate: -50% 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 32px; background: var(--gray-900); box-shadow: inset 1px 0 0 var(--alpha-white-08), inset -1px 0 0 var(--alpha-white-08); overflow: hidden; }
 .bdg-strap span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-size: .75rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--gray-300); }
 .bdg-clip { position: absolute; z-index: 3; left: 50%; top: -28px; width: 68px; height: 48px; translate: -50% 0; border-radius: var(--r-card); background: var(--gray-950); box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 8px 16px -8px var(--alpha-black-60); }
@@ -8324,9 +8324,6 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .bdg-stats li:first-child { padding-left: 0; border-left: 0; }
 .bdg-stats b { font-size: 1.5rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .bdg-stats span { font-size: .8125rem; color: var(--gray-600); }
-.bdg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.bdg-foot p { display: flex; gap: 8px; margin: 0; font-size: .8125rem; color: var(--gray-600); }
-.bdg-code { width: 96px; height: 32px; flex: none; background: repeating-linear-gradient(90deg, var(--gray-950) 0 2px, transparent 2px 4px, var(--gray-950) 4px 5px, transparent 5px 8px, var(--gray-950) 8px 11px, transparent 11px 12px); }
 @media (max-width: 860px) { .bdg { margin-top: 64px; transform-origin: 50% -64px; } }
 @media (prefers-reduced-motion: reduce) { .bdg, .bdg-card { transform: none; } }
 /* The pass and the year under it fit one screen while the column is pinned. */
@@ -8377,3 +8374,15 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 @media (max-width: 1100px) { .fa-split { grid-template-columns: minmax(0, 1fr); gap: 48px; } .fap { position: static; min-height: 0; } }
 @media (max-width: 640px) { .fap { padding: 24px 24px 0; gap: 24px; } .fap-logos { margin: 0 -24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .fap-logos li:nth-child(3) { border-left: 0; } .fap-logos li:nth-child(n+3) { border-top: 1px solid var(--alpha-white-08); } .fap-stat { justify-self: stretch; width: auto; min-height: 0; } .fap-tabs { gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .fap-q { animation: none; } .fap-tabs s.is-run { animation: none; transform: none; } }
+/* Pass, smaller with the booking QR (owner, 1 Dec 2026: "add the QR code here for scan to book, we have it for cal.com,
+   and make this a bit smaller card"): 288 wide, the name at card-title size, and the foot is the real Cal.com QR with
+   "Scan to book a call"; the foot also links to /book/ for anyone who taps it. */
+:root:root .bdg-name { font-size: 1.25rem; line-height: 1.4; letter-spacing: -.02em; }
+:root:root .bdg-body { gap: 12px; padding: 16px 20px 20px; }
+:root:root .bdg-stats b { font-size: 1.25rem; }
+:root:root .bdg-role { font-size: .8125rem; }
+.bdg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: inherit; text-decoration: none; }
+.bdg-foot > span { display: grid; gap: 4px; }
+.bdg-foot b { font-size: .8125rem; font-weight: 500; color: var(--gray-950); }
+.bdg-foot > span > span { font-size: .75rem; color: var(--gray-600); }
+.bdg-qr { flex: none; width: 64px; height: 64px; pointer-events: none; -webkit-user-drag: none; }
