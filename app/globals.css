@@ -8914,3 +8914,22 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 :root:root .eb .eb-ico li::before { top: .6em; left: 2px; width: 6px; height: 6px; margin: 0; border-radius: 1px; background: var(--blue-300); box-shadow: none; }
 :root:root .eb .eb-ico li::after { content: none; }
 :root:root .eb .eb-ico.eo-list li { display: grid; gap: 4px; }
+
+/* About pass, a little more real (owner, Loom 1 Dec 2026: "add a slight light effect to add more realism, without
+   overcomplicating"): the card is lit softly from the top and darkens a touch at the foot, like plastic under a ceiling
+   light, and the moving sheen is a little brighter. */
+.bdg-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg, var(--alpha-white-50) 0%, transparent 22%, transparent 70%, var(--alpha-black-10) 100%); mix-blend-mode: soft-light; }
+:root:root .bdg-sheen { opacity: .9; }
+
+/* About work, smaller cards (owner, Loom 1 Dec 2026: "this one can be smaller, like the work section we have, to fit much
+   more instead of only two per screen"): four across on wide screens, two on tablets, one on phones. */
+@media (min-width: 1100px) { :root:root .ab-work .pa-grid, :root:root .ab-work .pa-grid:not(.is-desk) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 641px) and (max-width: 1099px) { :root:root .ab-work .pa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The mobile row: two phones and the see-all panel share one row of four. */
+.ab-mob { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr); gap: 20px; align-items: stretch; }
+:root:root .ab-work .ab-mob .pa-grid:not(.is-desk) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root:root .ab-mob .ab-work-all { display: grid; align-content: center; justify-items: start; gap: 12px; margin: 0; padding: 32px; border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
+.ab-work-all-k { margin: 0; font-size: var(--card-title, 1.25rem); line-height: 1.4; font-weight: 500; color: var(--text); }
+.ab-work-all-t { margin: 0 0 8px; max-width: 36ch; color: var(--muted); line-height: 1.6; }
+@media (max-width: 1099px) { .ab-mob { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { :root:root .ab-work .ab-mob .pa-grid:not(.is-desk) { grid-template-columns: minmax(0, 1fr); } :root:root .ab-mob .ab-work-all { padding: 24px; } }

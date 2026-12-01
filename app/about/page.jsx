@@ -85,8 +85,15 @@ export default function About() {
         <h3 className="ab-work-k">Web apps and sites</h3>
         <PhoneApps items={WORK.filter((w) => w.platform === "desktop").slice(0, 4)} desk />
         <h3 className="ab-work-k">Mobile apps</h3>
-        <PhoneApps items={WORK.filter((w) => w.platform === "mobile")} />
-        <p className="ab-work-all"><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">See all work</Link></p>
+        {/* Two phones and the way to the rest fill one row of four (owner, Loom 1 Dec 2026: "smaller ... fit much more"). */}
+        <div className="ab-mob">
+          <PhoneApps items={WORK.filter((w) => w.platform === "mobile")} />
+          <div className="ab-work-all">
+            <p className="ab-work-all-k">{WORK.length} projects</p>
+            <p className="ab-work-all-t">SaaS, dashboards, fintech, marketplaces, law firms and mobile apps, each with the problem and how I solved it.</p>
+            <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">See all work</Link>
+          </div>
+        </div>
       </section>
 
       {/* Moved here from the home page (owner, 27 Nov 2026) */}
