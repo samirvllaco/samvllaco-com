@@ -23,7 +23,6 @@ export default function FaProof({ items, logos, work = [] }) {
   const it = items[i];
   return (
     <aside className="fap" aria-label="What clients say" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
-      <div className="fap-dots" aria-hidden="true" />
       <p className="fap-k">What clients say</p>
       <div className="fap-qs">
         {items.map((t) => (

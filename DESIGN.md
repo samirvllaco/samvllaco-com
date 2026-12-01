@@ -121,6 +121,7 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **A section that explains how working with me goes (How I work, the service pages' "how it works") shows each step as a small product screen drawn in code** (booking, request board, Figma, Loom), not stock photos or icon rows. Why: it makes the service feel like a product (inferred, confirmed). <!-- 2026-11-30: "show the working setup: a board where requests queue up, Loom updates, files in their own Figma" -->
 
 - **Nothing that holds a form clips (no `overflow: hidden` or `clip` on a form's containers).** Images and iframes clip their own corners instead. Why: focus rings, autofill and form edges got cut on /book/. Checked by `scripts/layout.cjs` (clip: no field closer than 6px to a clipping edge). <!-- 2026-12-01: "dont clip forms" -->
+- **No dot pattern anywhere: no dotted textures behind sections and no pointer-reactive (magnetic) dots.** The card hover's square field is the only pattern. Why: "it just doesn't bring any addition". <!-- 2026-12-01 Loom: "remove the magnetic dot pattern forever on all of the places" -->
 - **Never use a "+" as a pattern or decoration** (corner marks, crosses where lines meet, cross grids). Lines alone carry the structure. A "+" stays only where it means plus (an expand control, "Sam + the book"). `npm run build` fails on `content: "+"` in CSS (`scripts/ds-css.cjs`, plus-deco).
   <!-- 2026-12-01: "remove plus never use as pattern / decoration" -->
 

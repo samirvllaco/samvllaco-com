@@ -886,7 +886,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 
 /* Footer scene v2: cut-out portrait in a spotlight, objects around, mode switch in the corner */
 .foot-stage { min-height: 0; height: clamp(440px, 56vw, 820px); padding: 0; display: block;
-  background: radial-gradient(42% 62% at 50% 52%, #3d3d3f 0%, #1c1c1d 46%, transparent 76%), radial-gradient(circle, var(--alpha-white-16) 1px, transparent 1.6px) 0 0 / 88px 88px, #0d0d0e; }
+  background: radial-gradient(42% 62% at 50% 52%, #3d3d3f 0%, #1c1c1d 46%, transparent 76%), #0d0d0e; }
 
 /* Footer scene v3: the supplied portrait, blended into a matching dark stage */
 .foot-stage.foot-photo { height: auto; min-height: 0; display: grid; justify-items: center; padding: 24px 0 0; overflow: hidden;
@@ -8850,3 +8850,9 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 .gh-sp { transform: translate(calc(var(--gh-x, 0) * -1px), calc(var(--gh-ly, 0px) + var(--gh-y, 0) * -1px)); }
 .gh-sp i, .gh-sp i:nth-child(3n) { width: 2px; height: 2px; margin: 0; border-radius: .5px; scale: 1; background: var(--white); box-shadow: 0 0 3px var(--alpha-blue-60); }
 .gh-sp i:nth-child(4n) { background: var(--blue-300); }
+
+/* No dot pattern anywhere (owner, 1 Dec 2026, Loom: "remove the magnetic dot pattern forever on all of the places, it
+   just doesn't bring any addition"): the dotted texture behind heroes, page heads, the FAQ, the book band, the ebook end
+   and the bento sections is off, the pointer-reactive canvas (HeroDots) is gone and the proof panel's dots too. The
+   card hover's square field is a different pattern and stays. */
+.hero2::before, .faq::before, .book-band::before, .eb-end::before, .bx-sec:has(.ms-grid)::before, .bx-sec:has(.pr-grid)::before, main > .page:not(:has(> .hero2))::before { content: none !important; }
