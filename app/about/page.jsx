@@ -4,6 +4,7 @@ import ScrollText from "../../components/ScrollText";
 import { MarkerText, Mark } from "../../components/MarkerText";
 import Link from "next/link";
 import AboutPortrait from "../../components/AboutPortrait";
+import AboutBadge from "../../components/AboutBadge";
 import AboutMotion from "../../components/AboutMotion";
 import PageHead from "../../components/PageHead";
 import { SITE } from "../../lib/site";
@@ -39,7 +40,7 @@ export default function About() {
       <PageHead crumb="About" href="/about/" a="I design your app." b="Then I build it, production ready." />
       <div className="ab-wrap">
       <div className="ab-photo">
-        <AboutPortrait />
+        <AboutBadge><AboutPortrait /></AboutBadge>
         {/* The year follows the story part being read and can be dragged (AboutMotion.jsx); the server shows today. */}
         <p className="ab-year" role="slider" tabIndex={0} aria-label="Year in Sam's story" aria-valuemin={2013} aria-valuemax={new Date().getFullYear()} aria-valuenow={new Date().getFullYear()}><span className="ab-year-n">{new Date().getFullYear()}</span><span className="ab-year-t"><span>Moved to Tirana in 2026, working with US and EU teams</span></span><span className="ab-year-hint" aria-hidden="true">Drag the year</span></p>
       </div>

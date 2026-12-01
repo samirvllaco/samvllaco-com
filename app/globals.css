@@ -8297,3 +8297,37 @@ html:is(.intro-gs, .intro-css) .intro-pct { animation: intro-count .75s cubic-be
 html.intro-css.intro-out .intro { opacity: 1; transition: opacity .3s linear .6s, visibility 0s linear .9s; }
 html.intro-css.intro-out .intro-col { transform: translateY(-100%); transition: transform .6s cubic-bezier(.87, 0, .13, 1) calc(var(--c) * 35ms); }
 html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .intro-line) { opacity: 0; transition: opacity .2s; }
+/* About: the portrait as a 3D design pass on a lanyard (owner, 1 Dec 2026, after jagdishm.netlify.app; AboutBadge.jsx).
+   The whole pass turns round the top of its strap (--a, a spring in JS); the card tilts toward a mouse in 3D (--rx, --ry).
+   A white card on the dark page is this page's one pattern-breaker; its words keep 4.5:1 on white. */
+.bdg { --a: 0deg; position: relative; width: min(100%, 320px); margin: 72px auto 0; transform-origin: 50% -72px; transform: rotate(var(--a)); }
+.bdg-strap { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 44px; height: 200px; translate: -50% 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 32px; background: var(--gray-900); box-shadow: inset 1px 0 0 var(--alpha-white-08), inset -1px 0 0 var(--alpha-white-08); overflow: hidden; }
+.bdg-strap span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-size: .75rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--gray-300); }
+.bdg-clip { position: absolute; z-index: 3; left: 50%; top: -28px; width: 68px; height: 48px; translate: -50% 0; border-radius: var(--r-card); background: var(--gray-950); box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 8px 16px -8px var(--alpha-black-60); }
+.bdg-clip i { position: absolute; left: 50%; top: 12px; width: 28px; height: 8px; translate: -50% 0; border-radius: var(--r-sm); background: var(--gray-750); }
+.bdg-card { --rx: 0deg; --ry: 0deg; position: relative; overflow: hidden; border-radius: var(--r-bento); background: var(--white); color: var(--gray-950); transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); box-shadow: 0 0 0 6px var(--alpha-white-12), 0 32px 64px -24px var(--alpha-black-70), 0 8px 24px -12px var(--alpha-black-50); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bdg.is-drag .bdg-card { cursor: grabbing; }
+.bdg-card::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; background: linear-gradient(calc(115deg + var(--ry) * 4), transparent 35%, var(--alpha-white-50) 50%, transparent 65%); background-size: 260% 100%; background-position: calc(50% + var(--ry) * 6) 0; mix-blend-mode: soft-light; opacity: .7; }
+.bdg-top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; background: var(--gray-950); color: var(--white); }
+.bdg-top b { font-size: 1.125rem; font-weight: 500; letter-spacing: -.02em; }
+.bdg-top code { font: 500 .75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; color: var(--gray-300); }
+.bdg-photo { position: relative; overflow: hidden; background: var(--gray-950); box-shadow: 0 -2px 0 var(--blue-300); }
+.bdg-photo .ap { border-radius: 0; }
+:root:root .bdg-photo .ap { max-width: none; }
+.bdg-body { display: grid; gap: 12px; padding: 20px; }
+.bdg-name { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: -.03em; color: var(--gray-950); }
+.bdg-role { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 0; font-size: .875rem; color: var(--gray-600); }
+.bdg-open { display: inline-flex; align-items: center; gap: 8px; color: var(--gray-950); }
+.bdg-open i { width: 8px; height: 8px; border-radius: 50%; background: var(--status-live); }
+.bdg-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 4px 0 0; padding: 12px 0; list-style: none; border-block: 1px solid var(--alpha-black-10); }
+.bdg-stats li { display: grid; gap: 4px; padding-left: 12px; border-left: 1px solid var(--alpha-black-10); }
+.bdg-stats li:first-child { padding-left: 0; border-left: 0; }
+.bdg-stats b { font-size: 1.5rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.bdg-stats span { font-size: .8125rem; color: var(--gray-600); }
+.bdg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bdg-foot p { display: flex; gap: 8px; margin: 0; font-size: .8125rem; color: var(--gray-600); }
+.bdg-code { width: 96px; height: 32px; flex: none; background: repeating-linear-gradient(90deg, var(--gray-950) 0 2px, transparent 2px 4px, var(--gray-950) 4px 5px, transparent 5px 8px, var(--gray-950) 8px 11px, transparent 11px 12px); }
+@media (max-width: 860px) { .bdg { margin-top: 64px; transform-origin: 50% -64px; } .bdg-strap { height: 72px; } }
+@media (prefers-reduced-motion: reduce) { .bdg, .bdg-card { transform: none; } }
+/* The pass and the year under it fit one screen while the column is pinned. */
+@media (min-width: 861px) { :root:root .ab-photo:has(.bdg) { top: 88px; } :root:root .ab-photo:has(.bdg) .ab-year { margin-top: 24px; justify-items: center; text-align: center; } }
