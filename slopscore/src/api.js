@@ -58,16 +58,40 @@ async function turnstile(env, token, ip) {
 }
 const tsFail = (codes) => json({ error: "turnstile", codes }, 403);
 
+// Rate counters live in D1: one upsert adds one and returns the new count atomically, so parallel requests never lose a
+// count or fail (KV allows one write a second per key). Without a DB they fall back to KV. A counter starts over once its
+// time window (ttl seconds) has passed.
+let countersReady = false;
+async function counters(env) {
+  if (countersReady) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS counters (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)").run();
+  countersReady = true;
+}
 async function bump(env, key, ttl) {
+  if (env.DB) {
+    await counters(env);
+    const now = Date.now();
+    const r = await env.DB.prepare("INSERT INTO counters (k, n, exp) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN exp < ? THEN 1 ELSE n + 1 END, exp = CASE WHEN exp < ? THEN excluded.exp ELSE exp END RETURNING n")
+      .bind(key, now + ttl * 1000, now, now).first();
+    if (Math.random() < 0.01) await env.DB.prepare("DELETE FROM counters WHERE exp < ?").bind(now).run(); // old windows
+    return Number(r && r.n) || 1;
+  }
   const n = Number((await env.CACHE.get(key)) || 0) + 1;
-  // KV takes about one write a second per key; a second visitor in the same second must not turn into an error.
   try { await env.CACHE.put(key, String(n), { expirationTtl: ttl }); } catch (e) { console.error(JSON.stringify({ bump: key, err: String(e.message).slice(0, 80) })); }
   return n;
+}
+async function peek(env, key) {
+  if (env.DB) {
+    await counters(env);
+    const r = await env.DB.prepare("SELECT n FROM counters WHERE k = ? AND exp >= ?").bind(key, Date.now()).first();
+    return Number(r && r.n) || 0;
+  }
+  return Number((await env.CACHE.get(key)) || 0);
 }
 // Only finished scans count toward a visitor's limit; tries are capped separately so failing scans can't run forever.
 async function limited(env, ip) {
   const now = new Date(), hour = now.toISOString().slice(0, 13), day = now.toISOString().slice(0, 10);
-  const [h, d, g, t] = await Promise.all([env.CACHE.get(`sc:h:${ip}:${hour}`), env.CACHE.get(`sc:d:${ip}:${day}`), env.CACHE.get(`cap:${day}`), env.CACHE.get(`sc:t:${ip}:${day}`)]);
+  const [h, d, g, t] = await Promise.all([peek(env, `sc:h:${ip}:${hour}`), peek(env, `sc:d:${ip}:${day}`), peek(env, `cap:${day}`), peek(env, `sc:t:${ip}:${day}`)]);
   if (Number(g || 0) >= SLOP.dailyCap) return "cap";
   if (Number(t || 0) >= SLOP.triesPerDay) return "rate_day";
   if (Number(d || 0) >= SLOP.perDay) return "rate_day";
@@ -242,24 +266,33 @@ async function stripeHook(ctx) {
 }
 
 // One click stops every email to that address. GET from the link, POST from mail apps (List-Unsubscribe-Post).
+// The link in an email opens a page with one Unsubscribe button: a plain visit changes nothing, so mail security
+// scanners that open every link can't unsubscribe people. Mail apps' one-click POST (List-Unsubscribe-Post) and the
+// button's POST both unsubscribe.
 async function unsubscribe(request, env) {
   const t = new URL(request.url).searchParams.get("t") || "";
+  const valid = /^[A-Za-z0-9]{24}$/.test(t);
+  const page = (body) => new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Unsubscribe | Sam Vllaco</title><body style="margin:0;padding:48px 24px;background:#121214;color:#f5f5f7;font:17px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif"><main style="max-width:560px;margin:0 auto">${body}<p><a style="color:#8ab4ff" href="/">Back to samvllaco.com</a></p></main>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  const broken = "<p>That link didn't work. Reply to any of my emails and I'll take you off the list myself.</p>";
+  if (request.method === "GET") {
+    if (!valid) return page(broken);
+    return page(`<p>Stop the emails about your Slop Score report?</p><form method="post" action="?t=${t}"><input type="hidden" name="confirm" value="1"><button type="submit" style="min-height:44px;padding:0 20px;border:0;border-radius:4px;background:#2f6bff;color:#fff;font:inherit;font-weight:500;cursor:pointer">Unsubscribe</button></form>`);
+  }
   let ok = false;
-  if (/^[A-Za-z0-9]{24}$/.test(t)) {
+  if (valid) {
     const row = await env.DB.prepare("SELECT email FROM drip WHERE token = ?").bind(t).first();
     if (row) { await env.DB.prepare("UPDATE drip SET unsub = 1 WHERE email = ?").bind(row.email).run(); ok = true; }
   }
-  if (request.method === "POST") return json({ ok });
-  const msg = ok ? "You're unsubscribed. You won't get more emails from me about your report." : "That link didn't work. Reply to any of my emails and I'll take you off the list myself.";
-  return new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unsubscribe | Sam Vllaco</title><body style="margin:0;padding:48px 24px;background:#121214;color:#f5f5f7;font:17px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif"><main style="max-width:560px;margin:0 auto"><p>${msg}</p><p><a style="color:#8ab4ff" href="/">Back to samvllaco.com</a></p></main>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  const form = await request.clone().formData().catch(() => null);
+  if (!(form && form.get("confirm") === "1")) return json({ ok }); // a mail app's one-click POST
+  return page(ok ? "<p>You're unsubscribed. You won't get more emails from me about your report.</p>" : broken);
 }
 
 // Pages has no cron, so due emails go out on site traffic: at most every 10 minutes, after the response is sent.
 async function maybeDrip(ctx) {
   const { env } = ctx;
   if (!mailReady(env) || !env.DB || !env.CACHE || !ctx.waitUntil) return;
-  if (await env.CACHE.get("drip:lock")) return;
-  await env.CACHE.put("drip:lock", "1", { expirationTtl: 600 });
+  if ((await bump(env, "drip:lock", 600)) > 1) return; // an atomic lock: only the first request in 10 minutes runs it
   ctx.waitUntil(ensureSchema(env).then(() => runDrip(env)).catch((e) => console.error(JSON.stringify({ drip: String(e.message).slice(0, 120) }))));
 }
 
@@ -366,10 +399,10 @@ export const askReady = (env) => Boolean(env.CACHE && env.DB && env.ANTHROPIC_AP
 
 async function askLimited(env, ip) {
   const now = new Date(), hour = now.toISOString().slice(0, 13), day = now.toISOString().slice(0, 10);
-  const [h, d, g] = await Promise.all([env.CACHE.get(`ask:h:${ip}:${hour}`), env.CACHE.get(`ask:d:${ip}:${day}`), env.CACHE.get(`ask:cap:${day}`)]);
-  if (Number(g || 0) >= ASK.dailyCap) return "cap";
-  if (Number(h || 0) >= ASK.perHour || Number(d || 0) >= ASK.perDay) return "rate";
-  await Promise.all([bump(env, `ask:h:${ip}:${hour}`, 3700), bump(env, `ask:d:${ip}:${day}`, 90000), bump(env, `ask:cap:${day}`, 90000)]);
+  // Count first, then compare what came back: no read-then-write gap for parallel messages to slip through.
+  const [h, d] = await Promise.all([bump(env, `ask:h:${ip}:${hour}`, 3700), bump(env, `ask:d:${ip}:${day}`, 90000)]);
+  if (h > ASK.perHour || d > ASK.perDay) return "rate";
+  if ((await bump(env, `ask:cap:${day}`, 90000)) > ASK.dailyCap) return "cap";
   return null;
 }
 
@@ -431,8 +464,7 @@ async function askEmail(ctx) {
   if (!EMAIL.test(email)) return fail("email");
   if (!sid || !(await env.CACHE.get(`ask:s:${sid}`))) return fail("session", 409);
   const k = `ask:mail:${ipOf(request)}:${new Date().toISOString().slice(0, 10)}`;
-  if (Number((await env.CACHE.get(k)) || 0) >= 5) return fail("rate", 429);
-  await bump(env, k, 90000);
+  if ((await bump(env, k, 90000)) > 5) return fail("rate", 429);
   await ensureSchema(env);
   const page = clip(b.page, 200), at = new Date().toISOString();
   await env.DB.prepare("INSERT INTO ask_leads (id, session, email, page, how, created_at) VALUES (?, ?, ?, ?, 'chat form', ?)").bind(newId(), sid, email, page, at).run();
@@ -465,8 +497,7 @@ async function search({ request, env }) {
   const q = clip(b.q, 100), place = ["insights", "resources"].includes(b.place) ? b.place : "";
   if (!place || q.length < 2) return fail("invalid");
   const k = `srch:${ipOf(request)}:${new Date().toISOString().slice(0, 13)}`;
-  if (Number((await env.CACHE.get(k)) || 0) >= 60) return json({ ok: false });
-  await bump(env, k, 3700);
+  if ((await bump(env, k, 3700)) > 60) return json({ ok: false });
   await ensureSchema(env);
   await env.DB.prepare("INSERT INTO searches (id, place, q, page, created_at) VALUES (?, ?, ?, ?, ?)").bind(newId(), place, q.toLowerCase(), clip(b.page, 200), new Date().toISOString()).run();
   return json({ ok: true });
@@ -480,8 +511,7 @@ async function articleView({ request, env }) {
   const slug = /^[a-z0-9-]{3,90}$/.test(b.slug || "") ? b.slug : "";
   if (!slug) return fail("invalid");
   const k = `view:${ipOf(request)}:${new Date().toISOString().slice(0, 13)}`;
-  if (Number((await env.CACHE.get(k)) || 0) >= 120) return json({ ok: false });
-  await bump(env, k, 3700);
+  if ((await bump(env, k, 3700)) > 120) return json({ ok: false });
   await ensureSchema(env);
   await env.DB.prepare("INSERT INTO views (slug, day, n) VALUES (?, ?, 1) ON CONFLICT(slug, day) DO UPDATE SET n = n + 1").bind(slug, new Date().toISOString().slice(0, 10)).run();
   return json({ ok: true });
@@ -553,8 +583,7 @@ async function maybeDaily(ctx) {
   const { env } = ctx;
   if (!mailReady(env) || !env.DB || !env.CACHE || !ctx.waitUntil) return;
   const day = new Date(Date.now() - 864e5).toISOString().slice(0, 10), key = `report:sent:${day}`;
-  if (await env.CACHE.get(key)) return;
-  await env.CACHE.put(key, "1", { expirationTtl: 3 * 86400 });
+  if ((await bump(env, key, 3 * 86400)) > 1) return; // atomic: the day's report goes out once
   ctx.waitUntil(ensureSchema(env).then(() => dayReport(env, day)).then((r) => sendToSam(env, `Site report ${day}: ${r.ask.questions} AI questions, ${usdF(r.spend.day)} spent`, reportLines(r))).catch((e) => console.error(JSON.stringify({ daily: String(e.message).slice(0, 120) }))));
 }
 
@@ -646,9 +675,7 @@ export async function handleAudit(ctx) {
     if (!env.DB && !mailReady(env)) return fail("unavailable", 422);
     const ip = await sha(`${ipOf(request)}:${new Date().toISOString().slice(0, 10)}`);
     if (env.CACHE) {
-      const k = `audit:${ip}`, n = Number((await env.CACHE.get(k)) || 0);
-      if (n >= 3) return fail("limit", 429);
-      await env.CACHE.put(k, String(n + 1), { expirationTtl: 90000 });
+      if ((await bump(env, `audit:${ip}`, 90000)) > 3) return fail("limit", 429);
     }
     const id = newId(), at = new Date().toISOString();
     if (env.DB) { await ensureSchema(env); await env.DB.prepare("INSERT INTO audits (id, name, email, url, focus, details, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, name, email, url, focus, details, at).run(); }
@@ -701,9 +728,7 @@ export async function handleMessage(ctx) {
     if (!env.DB && !mailReady(env)) return fail("unavailable", 422);
     const ip = await sha(`${ipOf(request)}:${new Date().toISOString().slice(0, 10)}`);
     if (env.CACHE) {
-      const k = `msg:${ip}`, n = Number((await env.CACHE.get(k)) || 0);
-      if (n >= 5) return fail("limit", 429);
-      await env.CACHE.put(k, String(n + 1), { expirationTtl: 90000 });
+      if ((await bump(env, `msg:${ip}`, 90000)) > 5) return fail("limit", 429);
     }
     const id = newId(), at = new Date().toISOString();
     if (env.DB) {
@@ -762,9 +787,7 @@ export async function handleSubscribe(ctx) {
     if (!env.DB && !mailReady(env)) return fail("unavailable", 422);
     const ip = await sha(`${ipOf(request)}:${new Date().toISOString().slice(0, 10)}`);
     if (env.CACHE) {
-      const k = `sub:${ip}`, n = Number((await env.CACHE.get(k)) || 0);
-      if (n >= 5) return fail("limit", 429);
-      await env.CACHE.put(k, String(n + 1), { expirationTtl: 90000 });
+      if ((await bump(env, `sub:${ip}`, 90000)) > 5) return fail("limit", 429);
     }
     const id = newId(), at = new Date().toISOString();
     let fresh = true;
@@ -791,3 +814,5 @@ export async function handleSubscribe(ctx) {
     return json({ error: "server" }, 422);
   }
 }
+
+export { bump, peek }; // for the tests
