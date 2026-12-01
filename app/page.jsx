@@ -102,14 +102,9 @@ export default function Home() {
           {/* Right side: Sam's work in a design file window (owner, 27 Nov 2026: "add my designs / animations", then "our own better version"). */}
           <HeroShow items={HERO_SHOW} />
           {/* The "Available for" badge is off (owner, 27 Nov 2026: "remove it looks weird"); HeroRole.jsx stays for later. */}
-          <h1 className="h3-flip">
-            {/* Shorter headline (owner, 28 Nov 2026: "make title and paragraph shorter text"). */}
-            <W t="I design UI/UX" /> <Ico id="a" tiles={[["figma", 12], ["photoshop", 5], ["chatgpt", 2.5], ["illustrator", 5], ["pen", 5], ["claude", 2.5], ["systems", 5], ["wand", 4]]} />{" "}<br />
-            <span className="h3-nw"><W t="people love" /><Ico id="b" gap="l" tiles={[["love", 9], "star", "smile", "like", "chat"]} delay={2} at={1} /><W t="," /></span>{" "}<br />
-            <span className="t2"><W t="built to convert" /></span> <Ico id="c" tiles={["growth", "money", "target", "bolt", "rocket", "click"]} delay={4} at={2} />
-          </h1>
-          {/* Runs before the first paint: the headline first reads as plain text, then the icons open their space. */}
-          <script dangerouslySetInnerHTML={{ __html: H1_FLIP }} />
+          {/* Plain headline (owner, 1 Dec 2026: "use normal title, remove logos and animations here"): no icon tiles, no word
+              flip. Ico, W and H1_FLIP stay unused below. */}
+          <h1 className="h3-plain">I design UI/UX people love,<br /> <span className="t2">built to convert</span></h1>
           <p className="hero2-sub">I find the gaps in your app and fix them, or design it from zero.</p>
           <div className="hero2-cta btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
