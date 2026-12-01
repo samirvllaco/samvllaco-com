@@ -5698,7 +5698,7 @@ html.on-light .ask-me svg { background: var(--white); }
    section intros sit left (title in two tones, no full stop, lede under it); closing actions under a full-width
    block stay centered; card labels are sentence case, never tracked capitals; no illustrations in cards; each fact
    shows once; buttons are never pills; nothing dims or rises on hover. */
-:root:root:root .fx-head { margin: 0 0 var(--gap-content); text-align: left; justify-items: start; }
+:root:root:root .fx-head { margin: 0 auto var(--gap-content); text-align: center; justify-items: center; } /* centred like the line under the panel (owner, 1 Dec 2026: "middle align title and paragraph") */
 :root:root:root .bx-soft .bx-title { text-align: left; }
 :root:root:root:root .bx-soft h3.bx-t { font-size: .875rem; line-height: 1.5; font-weight: 500; letter-spacing: -.011em; text-transform: none; color: var(--muted); }
 :root:root:root .tb-name, :root:root:root .tb-grid .tb-name { font-size: .75rem; letter-spacing: 0; text-transform: none; }
