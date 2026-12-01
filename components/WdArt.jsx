@@ -5,7 +5,7 @@
 const Win = () => (
   <>
     <rect className="wa-win" x="0.5" y="0.5" width="399" height="299" rx="10" />
-    <g className="wa-dim"><circle cx="20" cy="20" r="4" /><circle cx="34" cy="20" r="4" /><circle cx="48" cy="20" r="4" /></g>
+    <g className="wa-dim wa-dots"><circle cx="20" cy="20" r="4" /><circle cx="34" cy="20" r="4" /><circle cx="48" cy="20" r="4" /></g>
   </>
 );
 

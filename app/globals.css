@@ -8726,3 +8726,39 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 /* Title reveal letters (HeadReveal): --hr-a fades the letter in, --hr-b is how much brand blue is left in it. The base
    is currentColor, the colour the title would have anyway, so the end state always matches the band it sits on. */
 .hr-c { color: color-mix(in srgb, color-mix(in srgb, var(--blue-500) calc(var(--hr-b, 0) * 100%), currentColor) calc(var(--hr-a, 1) * 100%), transparent); }
+
+/* What I do visuals, not boxed (owner, 1 Dec 2026: "dont make this feel boxed", "shouldnt use thumbnail or be boxed"):
+   no cover thumbnail behind the screen, no ring and no second frame. The drawing sits right on the card and fills its
+   4:3 space, lifted by one super soft shadow; on hover it leans with the pointer over the pattern (depth). */
+:root:root .wd-vis { background: none; box-shadow: none; overflow: visible; }
+:root:root .wd-stage { left: 0; top: 0; width: 100%; translate: var(--px, 0px) var(--py, 0px); box-shadow: 0 16px 40px -24px var(--alpha-black-70); }
+
+/* Square hover, fourth pass (owner, 1 Dec 2026: "make patterns fully fill it, make it straight not diagonal, make some
+   shine like sparkle, use gsap, this should add depth and it should appear in a smooth way, and on mouse leave a
+   different effect"): the squares sit flat on a straight grid and fill the whole card (full at the top, a quarter at the
+   foot) and rise straight up while hovered. GradHover (GSAP) drives the rest: on enter the field wipes in from the top
+   (--gh-w) and sparkles twinkle across it; on leave it sinks and fades (--gh-ly). The field drifts against the pointer
+   while the drawing leans with it, so the two read as layers. */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::after {
+  inset: 0; transform: translate(calc(var(--gh-x, 0) * -1px), calc(var(--gh-ly, 0px) + var(--gh-y, 0) * -1px));
+  clip-path: inset(0 0 calc((1 - var(--gh-w, 1)) * 100%) 0);
+  -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 55%, var(--alpha-black-25) 100%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-60) 0 0);
+  -webkit-mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  -webkit-mask-composite: source-in, source-over, source-over;
+  mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 55%, var(--alpha-black-25) 100%) intersect, linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100% add, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40% add, linear-gradient(var(--alpha-black-60) 0 0);
+  mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite, gh-rise 6s linear infinite; }
+}
+@keyframes gh-rise { to { background-position: 0 -32px; } }
+/* Sparkles: small four-point stars GradHover adds on hover, under the words and the drawing, over the field. */
+.gh-sp { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.gh-sp i { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; color: var(--white); opacity: 0; scale: 0; }
+.gh-sp i:nth-child(3n) { color: var(--blue-300); width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+.gh-sp svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 4px var(--alpha-blue-60)); }
+/* No window either (owner, 1 Dec 2026: "shouldnt use thumbnail or be boxed"): the page parts float right on the card,
+   over the hover pattern, each lifted by a super soft shadow; no browser frame, no dots, no box shadow on the stage. */
+:root:root .wd-stage { box-shadow: none; }
+.wd-card .wa-win, .wd-card .wa-dots { display: none; }
+.wd-card svg.wa { overflow: visible; filter: drop-shadow(0 12px 24px var(--alpha-black-50)); }
