@@ -8463,7 +8463,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    stays in its column. */
 :root { --metal-ice: rgba(143, 211, 255, .75); --metal-rose: rgba(255, 160, 210, .55); }
 .bdg-rim { position: absolute; inset: -6px; z-index: 2; pointer-events: none; border-radius: calc(var(--r-bento) + 6px); padding: 2px; background: conic-gradient(from var(--lm), var(--white), var(--metal-ice) 12%, var(--gray-600) 30%, var(--gray-300) 48%, var(--metal-ice) 66%, var(--metal-rose) 82%, var(--white)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); transform: translateZ(1px); animation: ask-lm 7s linear infinite; }
-.bdg-photo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 2px; background: linear-gradient(90deg, var(--gray-500), var(--white) 20%, var(--metal-ice) 35%, var(--gray-400) 50%, var(--metal-rose) 65%, var(--white) 80%, var(--gray-500)) 0 0 / 200% 100%; animation: bdg-line 4s linear infinite; }
+.bdg-photo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 3; height: 2px; background: linear-gradient(90deg, var(--gray-500), var(--white) 20%, var(--metal-ice) 35%, var(--gray-400) 50%, var(--metal-rose) 65%, var(--white) 80%, var(--gray-500)) 0 0 / 200% 100%; animation: bdg-line 4s linear infinite; }
 @keyframes bdg-line { to { background-position: 200% 0; } }
 @media (prefers-reduced-motion: reduce) { .bdg-rim, .bdg-photo::before { animation: none; } }
 /* Pass stats sit centred in three equal columns (owner, 1 Dec 2026: "middle align elements"). */
@@ -8493,3 +8493,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover::after { animation: gh-twinkle 3.2s linear infinite; }
 }
 @keyframes gh-twinkle { to { -webkit-mask-position: 0 0, 0 0, 60% 140%, -90% 110%, 0 0; mask-position: 0 0, 0 0, 60% 140%, -90% 110%, 0 0; } }
+
+/* Forms are never clipped (owner, 1 Dec 2026: "dont clip forms"): the booking section on /book/ lets focus rings and
+   the message form show in full; the calendar iframe keeps its own rounded corners. */
+:root:root .book-split .book-cal { overflow: visible; }
