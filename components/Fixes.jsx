@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useLive, useInView, reduced } from "../lib/motion";
 import { loadGsap } from "../lib/gsapLoad";
+import Verified from "./Verified";
+import { FIX_TIPS, TipScreen } from "./FixTips";
 
 // Home page: the four design problems teams bring to Sam (owner, 27 Nov 2026: "do a section like this", after grafit.agency's
 // testimonial switcher). A framed panel: the problems as tabs on the left (the open one fills a line while it is shown),
@@ -13,13 +15,40 @@ const FIXES = [
   { t: "Low conversion", p: "Traffic comes in, but people don't sign up or buy, and you can't tell if it's the page, the offer or the price.", f: "I find where people drop off and redesign the path to yes: one clear message, one clear next step.", o: "More yes", oc: "From the same traffic you already pay for.", href: "/services/marketing-design/#conversion-optimization", how: ["Heatmaps", "A/B tests", "Funnel data"], stat: { n: "+23%", l: "conversion" }, link: "Conversion optimization" },
   { t: "Confusing UX", p: "Your product does a lot, but new users get lost and leave before they see the value.", f: "I simplify the flows and the first session, so people reach the good part before they give up.", o: "Users stay", oc: "And +47% activation: they reach the value before they give up.", stat: { n: "+200%", l: "retention" }, href: "/services/ux-audit/", how: ["Heatmaps", "Usability tests", "Drop-off data"], link: "UX audit and redesign" },
   { t: "Looks cheaper than you are", p: "Next to bigger competitors your site looks dated or generic, and buyers and investors notice.", f: "I give it a premium, consistent look that earns trust before anyone reads a word.", o: "Trusted", oc: "Before anyone reads a word.", href: "/services/website-design/", how: ["5-second tests", "A/B tests", "Heatmaps"], link: "Website design" },
-  { t: "Design that doesn't scale", p: "Every new screen looks a little different, and each release takes your team longer.", f: "I build a design system your developers and AI tools follow, so new features look right the first time.", o: "Faster releases", oc: "New screens look right the first time.", href: "/services/design-systems/", how: ["UI audit", "Component library", "Design tokens"], stat: { n: "12", l: "months on one design system" }, link: "Design systems" },
+  { t: "Design that doesn't scale", p: "Every new screen looks a little different, and each release takes your team longer.", f: "I build a design system your developers and AI tools follow, so new features look right the first time.", o: "Faster releases", oc: "New screens look right the first time.", href: "/services/design-systems/", how: ["UI audit", "Component library", "Design tokens"], stat: { n: "12", u: "months", l: "on one design system" }, link: "Design systems" },
 ];
 
-const CURVE = "M0 138 C60 96 90 70 150 72 S230 70 300 8";
-// The area under the curve as a stretchable mask for the dot layer.
-const AREA_MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 140' preserveAspectRatio='none'><path d='${CURVE} L300 140 L0 140 Z'/></svg>`)}")`;
-const PT = [204, 68];
+// Each outcome has its own picture (senior designer's Loom, 1 Dec 2026: "these graphs can be in different positions ... 12
+// should not look the same as Trusted or +200% retention ... it was 100% before, then we made it 200%"): a dashed
+// "Before" line at the starting level, the curve to where it ended, and the point marked "After". Retention climbs
+// steeply, conversion gently, trust jumps early and holds, and the design system is twelve monthly bars that grow.
+// Shapes only: no axis values, so nothing reads as a number Sam did not give. viewBox 300 x 140, y down.
+const BARS = Array.from({ length: 12 }, (_, k) => ({ x: 8 + k * 24, y: 112 - k * 6 }));
+const CHARTS = [
+  { d: "M0 112 C60 111 100 104 150 90 S240 62 300 50", base: 112, pt: [272, 56], b: "Before", a: "After" },
+  { d: "M0 120 C90 119 150 114 200 92 S270 28 300 12", base: 120, pt: [268, 38.9], b: "Before", a: "After" },
+  { d: "M0 124 C24 123 40 66 74 44 S170 30 300 28", base: 124, pt: [74, 44], b: "Before", a: "First look", al: "start" },
+  { d: `M${BARS.map((r) => `${r.x + 6} ${r.y}`).join(" L")}`, bars: true, pt: [BARS[11].x + 6, BARS[11].y], b: "Month 1", a: "Month 12" },
+];
+const areaOf = (c) => (c.bars ? BARS.map((r) => `M${r.x} ${r.y}h12V140h-12Z`).join("") : `${c.d} L300 140 L0 140 Z`);
+// The area under the curve as a stretchable mask for the square field.
+const maskOf = (c) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 140' preserveAspectRatio='none'><path d='${areaOf(c)}'/></svg>`)}")`;
+
+// A result number whose digits roll into place with a vertical motion blur (Loom: "slide blur when animating the
+// numbers, just like Apple does"). Each digit is a column of 0 to 9 twice; at rest it shows its own digit in the
+// second run, so the server render is already final and a roll is only a transform.
+function Roll({ n }) {
+  return (
+    <b className="fx-num">
+      <span className="sr-only">{n}</span>
+      <span aria-hidden="true">
+        {[...n].map((ch, k) => (/\d/.test(ch)
+          ? <span key={k} className="fx-dg"><span className="fx-col" data-d={ch} style={{ transform: `translateY(${-(10 + +ch) * 5}%)` }}>{"01234567890123456789".split("").map((c, j) => <span key={j}>{c}</span>)}</span></span>
+          : <span key={k} className="fx-ch">{ch}</span>))}
+      </span>
+    </b>
+  );
+}
 
 export default function Fixes() {
   const [i, setI] = useState(0);
@@ -33,9 +62,9 @@ export default function Fixes() {
   // reveals the new words from a clip (never faded) and redraws the outcome curve. Without GSAP the CSS line runs.
   const [gs, setGs] = useState(false);
   const tw = useRef(null);
-  const hold = useRef({ seen: false, hover: false });
+  const hold = useRef({ seen: false, hover: false, tip: false });
   const first = useRef(true);
-  const play = () => { const t = tw.current; if (t) (hold.current.seen && !hold.current.hover ? t.play() : t.pause()); };
+  const play = () => { const t = tw.current; if (t) (hold.current.seen && !hold.current.hover && !hold.current.tip ? t.play() : t.pause()); };
 
   useEffect(() => {
     if (!live || held) return;
@@ -61,21 +90,26 @@ export default function Fixes() {
       // Choreography (owner, 1 Dec 2026: "make animation smooth", /choreograph): the words rise from a clip in reading
       // order with shrinking gaps; the chart (line and the fade under it together) wipes in from the left; the dot lands
       // as the wipe passes its point; the "Measured with" pills only fade, with the outcome line.
-      const words = r.querySelectorAll(".fx-said, .fx-big, .fx-o, .fx-oc");
-      const curve = r.querySelectorAll(".fx-curve, .fx-dots"), dot = r.querySelector(".fx-pt"), how = r.querySelectorAll(".fx-how i");
+      const words = r.querySelectorAll(".fx-said, .fx-big, .fx-o:not(.fx-stat), .fx-stat > span:not(.fx-v), .fx-stat small, .fx-oc");
+      const curve = r.querySelectorAll(".fx-curve, .fx-dots"), dot = r.querySelector(".fx-pt"), how = r.querySelectorAll(".fx-how button");
+      const bars = r.querySelectorAll(".fx-bar"), marks = r.querySelectorAll(".fx-mark");
       tl = g.timeline()
         .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.14, ease: "power1.out" }, clearProps: "clipPath,transform" })
         .fromTo(how, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.14)
         .fromTo(curve, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power2.out", clearProps: "clipPath" }, 0.1)
-        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.5)
+        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, bars.length ? 0.55 : 0.5)
+        .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.25, clearProps: "opacity" }, 0.3)
         // The line under Sam's name names the new service: it fades in place with the support words (no movement).
-        .fromTo(r.querySelector(".fx-me > span > span"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.1);
-      // A real stat counts up with its own reveal (12, +23%, +200%), landing as the words settle. The text node is
-      // updated in place so React keeps ownership of it.
-      const b = r.querySelector(".fx-stat b"), m = b && b.firstChild && /^(\+?)(\d+)(%?)$/.exec(b.textContent);
-      if (m) {
-        const t = b.firstChild, n = { v: 0 };
-        tl.to(n, { v: +m[2], duration: 0.7, ease: "power2.out", onUpdate: () => { t.nodeValue = `${m[1]}${Math.round(n.v)}${m[3]}`; } }, 0.12);
+        .fromTo(r.querySelector(".fx-role"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.1);
+      // Twelve months grow one bar at a time, left to right, inside the same second as the line.
+      if (bars.length) tl.fromTo(bars, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: { amount: 0.36, ease: "power1.in" }, clearProps: "transform" }, 0.1);
+      // The result number rolls its digits into place, right digit last, with a vertical blur while they move.
+      const cols = r.querySelectorAll(".fx-stat .fx-col"), blur = r.querySelector("#fx-vb feGaussianBlur"), num = r.querySelector(".fx-stat .fx-num");
+      if (cols.length && blur && num) {
+        const b = { v: 0 }, set = () => blur.setAttribute("stdDeviation", `0 ${b.v.toFixed(2)}`);
+        num.style.filter = "url(#fx-vb)";
+        cols.forEach((c, k) => { const d = +c.dataset.d; tl.fromTo(c, { y: 0, yPercent: -d * 5 }, { y: 0, yPercent: -(10 + d) * 5, duration: 0.9 + k * 0.08, ease: "power3.out" }, 0.12); });
+        tl.fromTo(b, { v: 5 }, { v: 0, duration: 0.8 + cols.length * 0.08, ease: "power2.in", onUpdate: set, onComplete: () => num.style.removeProperty("filter") }, 0.12);
       }
     });
     // A switch mid-flight finishes the last one first (its end state clears the props), then starts the new one.
@@ -113,10 +147,42 @@ export default function Fixes() {
     for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; p = path.getPointAtLength(m); if (p.x < want) lo = m; else hi = m; }
     box.classList.add("is-on"); glide("pt", box, place, p.x, p.y);
   };
-  const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); glide("pt", box, place, PT[0], PT[1]); };
+  const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); glide("pt", box, place, CHARTS[i].pt[0], CHARTS[i].pt[1]); };
   const lit = (e, snap) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); glide("lx", e.currentTarget, light, e.clientX - r.left, e.clientY - r.top, snap); };
   const next = () => setI((v) => (v + 1) % FIXES.length);
-  const x = FIXES[i];
+  const x = FIXES[i], c = CHARTS[i];
+  // A switch starts the dot from the new chart's own point.
+  useEffect(() => { delete ease.current.pt; }, [i]);
+
+  // Method tooltip: one card inside the frame, placed over the tag and kept inside the frame's width. While it is open the
+  // rotation holds, so the panel never changes under it (Loom: "when we hover, everything stops").
+  const [tip, setTip] = useState(null);
+  const tipEl = useRef(null), tipOff = useRef(0);
+  const showTip = (btn, label) => {
+    clearTimeout(tipOff.current);
+    const fr = root.current.querySelector(".fx-frame").getBoundingClientRect(), b = btn.getBoundingClientRect();
+    setTip({ label, bx: b.left - fr.left + b.width / 2, by: b.top - fr.top, fw: fr.width, x: 0, y: 0, ax: 0, measured: false });
+    hold.current.tip = true; play();
+  };
+  const hideTip = (now) => {
+    clearTimeout(tipOff.current);
+    const off = () => { setTip(null); hold.current.tip = false; play(); };
+    if (now === true) off(); else tipOff.current = setTimeout(off, 120);
+  };
+  useEffect(() => {
+    if (!tip || tip.measured || !tipEl.current) return;
+    const w = tipEl.current.offsetWidth, h = tipEl.current.offsetHeight;
+    const x = Math.round(Math.max(8, Math.min(tip.fw - w - 8, tip.bx - w / 2)));
+    setTip({ ...tip, x, y: Math.round(tip.by - h - 12), ax: Math.round(tip.bx - x), measured: true });
+  }, [tip]);
+  useEffect(() => {
+    if (!tip) return;
+    const esc = (e) => { if (e.key === "Escape") hideTip(true); };
+    const away = (e) => { if (!e.target.closest?.(".fx-how button")) hideTip(true); };
+    document.addEventListener("keydown", esc); document.addEventListener("pointerdown", away);
+    return () => { document.removeEventListener("keydown", esc); document.removeEventListener("pointerdown", away); };
+  }, [tip]);
+  useEffect(() => { if (tip) hideTip(true); }, [i]);
   return (
     <section className={`fixes${gs ? " gs" : ""}`} ref={root} aria-labelledby="fx-h" data-bg="#0e0e10" data-live={live && !held ? "" : undefined} data-paused={seen ? undefined : ""}>
       <header className="fx-head">
@@ -139,39 +205,57 @@ export default function Fixes() {
             <span className="fx-me">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/sam-face-144.webp?v=1" width="40" height="40" alt="" loading="lazy" />
-              <span><b>Sam Vllaco</b><span>My fix, {x.link.toLowerCase()}</span></span>
+              {/* Name with the seal and a role line in business terms (Loom, 1 Dec 2026: "add my verified badge ... 'My fix'
+                  is a bit too informal, sound more business and solution-oriented after the avatar"). */}
+              <span><span className="fx-nm"><b>Sam Vllaco</b><Verified size={16} /></span><span className="fx-role">Senior product designer · {x.link}</span></span>
             </span>
             <a className="hero2-btn hero2-btn-light" href={x.href}>See the service<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
           </div>
         </div>
         <div className="fx-out" aria-live="off">
-          {x.stat ? <p className="fx-o fx-stat"><b>{x.stat.n}</b><span>{x.stat.l}</span></p> : <p className="fx-o">{x.o}</p>}
+          {x.stat ? <p className="fx-o fx-stat" key={i}><span className="fx-v"><Roll n={x.stat.n} />{x.stat.u ? <small>{x.stat.u}</small> : null}</span><span>{x.stat.l}</span></p> : <p className="fx-o">{x.o}</p>}
           <p className="fx-oc">{x.oc}</p>
-          {x.how ? <p className="fx-how"><span>Measured with</span>{x.how.map((h) => <i key={h}>{h}</i>)}</p> : null}
-          {/* Outcome chart (senior designer's Loom, 30 Nov 2026: "a fade under the line so it really reads as a graph, the
-              circle 1:1, and interactive"): the area under the line fades out, the point is an HTML dot so it stays
-              round while the chart stretches, and with a mouse it follows the pointer along the line with a guide. */}
-          <div className="fx-chart" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack}>
-            {/* Brand-blue dots in the fade (owner, 1 Dec 2026: "on fade add our blue dots strategically"): a fine dot grid
-                cut to the area under the line, strongest just under the curve and toward the growth on the right,
-                gone toward the foot and the left. HTML, so the dots stay round while the chart stretches. */}
-            <span className="fx-dots" style={{ "--area": AREA_MASK }} />
+          {/* The methods, each one opening a small real screen of it (Loom: "this label can be removed, just show the
+              tags, and they open a beautiful tooltip"). Hover or focus shows it; a tap toggles it on touch. */}
+          {x.how ? (
+            <p className="fx-how">
+              <span className="sr-only">Measured with </span>
+              {x.how.map((h) => (
+                <button key={h} type="button" aria-expanded={tip?.label === h} aria-describedby={tip?.label === h ? "fx-tip" : undefined}
+                  onPointerEnter={(e) => { if (e.pointerType === "mouse") showTip(e.currentTarget, h); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideTip(); }}
+                  onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) showTip(e.currentTarget, h); }} onBlur={hideTip}
+                  onClick={(e) => (tip?.label === h ? hideTip(true) : showTip(e.currentTarget, h))}>{h}</button>
+              ))}
+            </p>
+          ) : null}
+          <div className="fx-chart" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack} style={{ "--px": `${(c.pt[0] / 300) * 100}%`, "--py": `${(c.pt[1] / 140) * 100}%` }}>
+            <span className="fx-dots" style={{ "--area": maskOf(c) }} />
             <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none">
               <defs>
-                <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2f6bff" stopOpacity=".2" /><stop offset=".45" stopColor="#2f6bff" /><stop offset="1" stopColor="#62c1fd" /></linearGradient>
-                <linearGradient id="fx-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: .32 }} /><stop offset="1" style={{ stopColor: "var(--blue-500)", stopOpacity: 0 }} /></linearGradient>
+                <linearGradient id="fx-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: .2 }} /><stop offset=".45" style={{ stopColor: "var(--blue-500)" }} /><stop offset="1" style={{ stopColor: "var(--blue-300)" }} /></linearGradient>
+                <linearGradient id="fx-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--blue-500)", stopOpacity: c.bars ? .5 : .32 }} /><stop offset="1" style={{ stopColor: "var(--blue-500)", stopOpacity: 0 }} /></linearGradient>
               </defs>
-              <path className="fx-area" d={`${CURVE} L300 140 L0 140 Z`} fill="url(#fx-a)" />
-              <path className="fx-line" d={CURVE} fill="none" stroke="url(#fx-g)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+              {c.base ? <path className="fx-base" d={`M0 ${c.base} L300 ${c.base}`} /> : null}
+              {c.bars ? BARS.map((r, k) => <rect key={k} className="fx-bar" x={r.x} y={r.y} width="12" height={140 - r.y} fill="url(#fx-a)" />) : <path className="fx-area" d={areaOf(c)} fill="url(#fx-a)" />}
+              <path className="fx-line" d={c.d} fill="none" stroke="url(#fx-g)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
             </svg>
+            {/* Where it started and where it ended, in words (Loom: "show it was 100% before, then 200%"). */}
+            <span className="fx-mark is-b" style={{ "--my": `${((c.base ?? BARS[0].y) / 140) * 100}%` }}>{c.b}</span>
+            <span className={`fx-mark is-a${c.al ? " at-start" : ""}`} style={{ "--mx": `${(c.pt[0] / 300) * 100}%`, "--my": `${(c.pt[1] / 140) * 100}%` }}>{c.a}</span>
             <span className="fx-guide" />
             <span className="fx-pt" />
           </div>
         </div>
+        <span className={`fx-tip${tip?.measured ? " is-open" : ""}`} role="tooltip" id="fx-tip" ref={tipEl} style={tip?.measured ? { left: tip.x, top: tip.y, "--ax": `${tip.ax}px` } : undefined}>
+          {tip ? (<>
+            <span className="fx-tip-h"><b>{tip.label}</b><em>How I use it</em></span>
+            <span className="fx-tip-t">{FIX_TIPS[tip.label]}</span>
+            <span className="fx-tip-ui"><TipScreen label={tip.label} /></span>
+          </>) : null}
+        </span>
       </div>
-      <div className="fx-go">
-        <p>Not sure which one is yours? Tell me what you see and I&rsquo;ll tell you.</p>
-      </div>
+      {/* Vertical-only blur for the rolling digits. */}
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}><filter id="fx-vb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="0 0" /></filter></svg>
     </section>
   );
 }

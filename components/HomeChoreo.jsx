@@ -13,7 +13,7 @@ const SECS = [
   { s: "section.wd", lead: ".wd-h", items: ".wd-grid > li" },
   { s: "section.hw", sup: ".hw-head > p", block: ".hw-steps", cta: ".hw-go" },
   { s: "section.work", sup: ".work-lede", block: ".wc", cta: ".wc-all" },
-  { s: "section.fixes", block: ".fx-frame", cta: ".fx-go" },
+  { s: "section.fixes", block: ".fx-frame" },
   { s: "section.bx-sec:not(.bx2)", sup: ".bx-lede", block: ".tm-wrap" },
   { s: "section.bx2", items: ".bx2-grid > .bx2-c" },
   { s: "section.hres", sup: ".hres-head > p", items: ".hres-grid > li" },
