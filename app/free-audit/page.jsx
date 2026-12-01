@@ -32,9 +32,9 @@ export default function FreeAudit() {
       </header>
       <FreeAuditForm />
       <ol className="fa-steps" aria-label="How it works">
-        <li><b>1</b><span><strong>Send the link</strong>Your product and what bothers you about it.</span></li>
-        <li><b>2</b><span><strong>I go through it</strong>Myself, like a new user would, with a designer&apos;s eye.</span></li>
-        <li><b>3</b><span><strong>You get a Loom</strong>What to fix first, and how. Keep it and use it.</span></li>
+        <li><b>1</b><span><strong>Send the link</strong><small>Your product and what bothers you about it.</small></span></li>
+        <li><b>2</b><span><strong>I go through it</strong><small>Myself, like a new user would, with a designer&apos;s eye.</small></span></li>
+        <li><b>3</b><span><strong>You get a Loom</strong><small>What to fix first, and how. Keep it and use it.</small></span></li>
       </ol>
     </div>
     <FaProof items={PROOF} logos={LOGOS} />

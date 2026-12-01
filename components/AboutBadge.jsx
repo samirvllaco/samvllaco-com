@@ -23,8 +23,8 @@ export default function AboutBadge({ children }) {
     let a = 0, v = 0, aT = 0, sv = 0, rx = 0, ry = 0, tx = 0, ty = 0, raf = 0, last = 0, lastY = window.scrollY, acc = 0, drag = null;
     const write = () => {
       el.style.setProperty("--a", `${a.toFixed(3)}deg`);
-      el.style.setProperty("--sw", `${Math.max(-10, Math.min(10, v * 0.12)).toFixed(2)}deg`);
-      const turn = Math.max(-24, Math.min(24, ry - v * 0.18));
+      el.style.setProperty("--sw", `${Math.max(-6, Math.min(6, v * 0.1)).toFixed(2)}deg`);
+      const turn = Math.max(-16, Math.min(16, ry - v * 0.12));
       box3.style.setProperty("--rx", `${rx.toFixed(3)}deg`);
       box3.style.setProperty("--ry", `${turn.toFixed(3)}deg`);
       box3.style.setProperty("--sx", `${Math.max(-40, Math.min(40, -a * 2.4)).toFixed(2)}px`);
@@ -36,9 +36,9 @@ export default function AboutBadge({ children }) {
       const y = window.scrollY;
       const raw = (y - lastY) / Math.max(dt, 0.001);
       lastY = y;
-      sv += (raw - sv) * (1 - Math.exp(-dt * 7));
-      if (!drag) aT = Math.max(-9, Math.min(9, sv * 0.006));
-      const K = drag ? 140 : 26, C = drag ? 22 : 5.2;
+      sv += (Math.max(-2500, Math.min(2500, raw)) - sv) * (1 - Math.exp(-dt * 4));
+      if (!drag) aT = Math.max(-3.5, Math.min(3.5, sv * 0.0025));
+      const K = drag ? 140 : 22, C = drag ? 22 : 6.6;
       acc += dt;
       while (acc >= 0.004) { v += (-K * (a - aT) - C * v) * 0.004; a += v * 0.004; acc -= 0.004; }
       const k = 1 - Math.exp(-dt * 6);
@@ -79,7 +79,7 @@ export default function AboutBadge({ children }) {
       go();
     };
     // One soft swing as the pass first comes into view.
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { v += 22; go(); io.disconnect(); } }, { threshold: 0.3 });
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { v += 10; go(); io.disconnect(); } }, { threshold: 0.3 });
     io.observe(el);
     window.addEventListener("scroll", onScroll, { passive: true });
     card.addEventListener("pointermove", onMove);

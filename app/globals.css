@@ -5993,6 +5993,7 @@ html.on-light .edge-blur { opacity: 0; }
 .fa-steps b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); font-size: .875rem; color: var(--text); background: var(--card-2); }
 .fa-steps span { display: grid; gap: 4px; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 .fa-steps strong { color: var(--text); font-weight: 500; }
+.fa-steps small { font-size: inherit; }
 @media (max-width: 720px) { .fa-grid, .fa-steps { grid-template-columns: minmax(0, 1fr); } }
 
 
@@ -8393,3 +8394,38 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .bdg-qr { flex: none; width: 64px; height: 64px; pointer-events: none; -webkit-user-drag: none; }
 /* While the pass is held, it rides above the story column so it never slides under the moodboard photo. */
 .ab-photo:has(.bdg.is-drag) { z-index: 3; }
+/* Free audit fits one screen (owner, 1 Dec 2026: "non scrollable, full height 100vh, compact and beautiful", /polish):
+   on screens at least 1100 wide and 820 tall the two columns fill the space under the header exactly, the form and the
+   proof panel end on the same line, and nothing reaches the AI pill at the bottom centre. Compact on the 4px grid: the
+   title at section size (40/48), 16px lede, 48px fields 16px apart, a 3-line note field, the "how it works" steps as one
+   quiet row of titles, the panel's rhythm 20px. Shorter or narrower screens keep the scrolling layout. */
+@media (min-width: 1100px) and (min-height: 820px) {
+  :root:root .wrap.page.fa-split { box-sizing: border-box; height: calc(100svh - var(--head-h, 113px)); min-height: 0; padding-top: 32px; padding-bottom: 96px; align-items: stretch; gap: 48px; }
+  :root:root .fa-split > .fa { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+  :root:root .fa-split .fa-head { gap: 12px; }
+  :root:root .fa-split .fa-head h1 { font-size: 2.5rem; line-height: 3rem; letter-spacing: -.035em; }
+  :root:root .fa-split .fa-lede { font-size: 1rem; line-height: 1.5rem; }
+  :root:root .fa-split .fa-form, :root:root .fa-split .fa-grid { gap: 16px; }
+  :root:root .fa-split .fa-f { gap: 8px; }
+  :root:root .fa-split .fa-f > span { font-size: .875rem; line-height: 1.25rem; }
+  :root:root .fa-split .sx-input:not(textarea) { height: 48px; }
+  :root:root .fa-split .fa-ta { height: 96px; min-height: 96px; resize: none; }
+  :root:root .fa-split .fa-small { display: none; }
+  :root:root .fa-split .fa-steps { margin-top: auto; gap: 16px; }
+  :root:root .fa-split .fa-steps li { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: center; }
+  :root:root .fa-split .fa-steps b { width: 24px; height: 24px; font-size: .75rem; }
+  :root:root .fa-split .fa-steps span { font-size: .875rem; line-height: 1.25rem; }
+  :root:root .fa-split .fa-steps small { display: none; }
+  :root:root .fa-split .fap { position: static; height: 100%; min-height: 0; gap: 20px; padding: 32px 32px 0; }
+  :root:root .fa-split .fap-q { gap: 16px; }
+  :root:root .fa-split .fap-q blockquote { font-size: 1.375rem; line-height: 1.875rem; }
+  :root:root .fa-split .fap-stat { min-height: 0; gap: 24px; padding: 20px; }
+  :root:root .fa-split .fap-stat b { font-size: 2.5rem; }
+  :root:root .fa-split .fap-logos { margin: 0 -32px; }
+  :root:root .fa-split .fap-logos li { height: 72px; }
+}
+@media (min-width: 1100px) and (min-height: 820px) {
+  :root:root .fa-split > .fa { gap: 20px; }
+  :root:root .fa-split .fap { display: flex; flex-direction: column; }
+  :root:root .fa-split .fap-stat { align-self: flex-end; }
+}
