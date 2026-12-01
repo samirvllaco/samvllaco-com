@@ -116,6 +116,9 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Pages that sell me (About, the service pages, landing pages) show real work as the phone and desktop swipe cards from /work/ (`PhoneApps`), not only words.** Why: "I want to be tied and productized". <!-- 2026-11-30: "show scrollable design screens on mobile and desktop on about as well" -->
 - **A section that explains how working with me goes (How I work, the service pages' "how it works") shows each step as a small product screen drawn in code** (booking, request board, Figma, Loom), not stock photos or icon rows. Why: it makes the service feel like a product (inferred, confirmed). <!-- 2026-11-30: "show the working setup: a board where requests queue up, Loom updates, files in their own Figma" -->
 
+- **Never use a "+" as a pattern or decoration** (corner marks, crosses where lines meet, cross grids). Lines alone carry the structure. A "+" stays only where it means plus (an expand control, "Sam + the book"). `npm run build` fails on `content: "+"` in CSS (`scripts/ds-css.cjs`, plus-deco).
+  <!-- 2026-12-01: "remove plus never use as pattern / decoration" -->
+
 ## Client avatars
 
 - Component: `components/ClientAvatars.jsx`. Data: `lib/clients.js` (names, projects, photos in one file).
@@ -163,6 +166,8 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 20. **Frequency of use.** The more often a control is used, the quieter and faster it is (nav 150ms). Rare moments (book offer, reveals) can be richer.
 - **Ambient attention effects run only while the visitor is idle, and stay soft.** Start after 3s with no scroll, pointer move, touch or key; stop on any input; thin (1.5px), slow (about 4s a loop), at most 60% strength, 1.2s in and 0.6s out. Why: "dont understand when stroke animation starts its confusing" and "make animation soft subtle". <!-- 2026-11-29/30: "it should start when we scroll and stop", "only when people stop do nothing", "make animation soft subtle" -->
 - **Carousels autoplay only until the first interaction.** The first swipe, click, key or sideways trackpad swipe on any carousel stops autoplay on every carousel for the rest of the visit; hover only pauses. Why: once someone is driving, moving things under them feels like losing control (inferred, confirmed in learn-taste). <!-- 2026-11-30: "stop all autoplay when people slide or interact" -->
+
+- **Pointer-following light and markers glide, they never jump** (owner, 1 Dec 2026: "make circle smaller and less light and more smooth gsap style"): ease toward the pointer each frame (time constant about 110ms, like gsap.quickTo), snap on pointer enter so nothing flies in from the middle. Hover light is small and faint: a 200px circle at 4% white.
 
 ## Interaction (learn-taste, 29 Nov 2026)
 - **Never scale anything up on hover; hover is a layer wiping in from the left plus a 3px icon nudge.** Why: a zoom reads as a different product and makes rows jump. Checked by `scripts/ds-css.cjs` (hover-zoom). <!-- 2026-11-29: "dont zoom buttons on hover use our hover effects" -->

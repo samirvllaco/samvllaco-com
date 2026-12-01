@@ -56,31 +56,54 @@ export default function Fixes() {
     loadGsap().then((g) => {
       const r = root.current;
       if (!g || !r) return;
+      // Choreography (owner, 1 Dec 2026: "make animation smooth", /choreograph): the words rise from a clip in reading
+      // order with shrinking gaps; the chart (line and the fade under it together) wipes in from the left; the dot lands
+      // as the wipe passes its point; the "Measured with" pills only fade, with the outcome line.
       const words = r.querySelectorAll(".fx-said, .fx-big, .fx-o, .fx-oc");
-      const path = r.querySelector(".fx-line"), dot = r.querySelector(".fx-pt");
-      const len = path.getTotalLength();
+      const curve = r.querySelector(".fx-curve"), dot = r.querySelector(".fx-pt"), how = r.querySelectorAll(".fx-how i");
       tl = g.timeline()
-        .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.55, ease: "power3.out", stagger: 0.06, clearProps: "clipPath,transform" })
-        .fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset" }, 0.1)
-        .fromTo(dot, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)", clearProps: "transform" }, 0.75);
+        .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.14, ease: "power1.out" }, clearProps: "clipPath,transform" })
+        .fromTo(how, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.14)
+        .fromTo(curve, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power2.out", clearProps: "clipPath" }, 0.1)
+        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.5);
     });
-    return () => { if (tl) tl.kill(); };
+    // A switch mid-flight finishes the last one first (its end state clears the props), then starts the new one.
+    return () => { if (tl) { tl.progress(1); tl.kill(); } };
   }, [i]);
 
   // A click opens that problem and starts its timer again from zero; the rotation carries on from there (senior
   // designer's Loom, 30 Nov 2026; replaces "a click stops the rotation").
   const pick = (k) => { setI(k); setRun((n) => n + 1); };
-  // The dot follows the pointer along the line (mouse only); it rests on its point when the pointer leaves.
+  // The dot follows the pointer along the line (mouse only) and rests on its point when the pointer leaves. Both the dot
+  // and the frame's soft light ease toward the pointer (owner, 1 Dec 2026: "more smooth gsap style"): each frame closes
+  // part of the gap, like gsap.quickTo, so they glide and never jump.
+  const ease = useRef({});
+  const glide = (key, el, set, x, y, snap) => {
+    const o = ease.current[key] || (ease.current[key] = { x, y, tx: x, ty: y, raf: 0, t: 0 });
+    o.tx = x; o.ty = y;
+    if (snap || reduced()) { o.x = x; o.y = y; set(el, x, y); return; }
+    if (o.raf) return;
+    o.t = performance.now();
+    const step = (now) => {
+      const k = 1 - Math.exp(-(now - o.t) / 110); o.t = now;
+      o.x += (o.tx - o.x) * k; o.y += (o.ty - o.y) * k;
+      set(el, o.x, o.y);
+      o.raf = Math.abs(o.tx - o.x) + Math.abs(o.ty - o.y) > 0.05 ? requestAnimationFrame(step) : 0;
+    };
+    o.raf = requestAnimationFrame(step);
+  };
   const place = (el, x, y) => { el.style.setProperty("--px", `${(x / 300) * 100}%`); el.style.setProperty("--py", `${(y / 140) * 100}%`); };
+  const light = (el, x, y) => { el.style.setProperty("--lx", `${x}px`); el.style.setProperty("--ly", `${y}px`); };
   const track = (e) => {
     if (e.pointerType !== "mouse") return;
     const box = e.currentTarget, r = box.getBoundingClientRect(), path = box.querySelector(".fx-line");
     const want = Math.min(300, Math.max(0, ((e.clientX - r.left) / r.width) * 300));
     let lo = 0, hi = path.getTotalLength(), p = path.getPointAtLength(0);
     for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; p = path.getPointAtLength(m); if (p.x < want) lo = m; else hi = m; }
-    box.classList.add("is-on"); place(box, p.x, p.y);
+    box.classList.add("is-on"); glide("pt", box, place, p.x, p.y);
   };
-  const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); place(box, PT[0], PT[1]); };
+  const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); glide("pt", box, place, PT[0], PT[1]); };
+  const lit = (e, snap) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); glide("lx", e.currentTarget, light, e.clientX - r.left, e.clientY - r.top, snap); };
   const next = () => setI((v) => (v + 1) % FIXES.length);
   const x = FIXES[i];
   return (
@@ -89,7 +112,7 @@ export default function Fixes() {
         <h2 id="fx-h">Design stops being <span className="t2">the problem</span></h2>
         <p>Startups and enterprise teams bring me the same four problems. I fix the design side of each one, so when growth stalls you can rule design out and put your energy into product and marketing.</p>
       </header>
-      <div className="fx-frame" onPointerMove={(e) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--lx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--ly", `${e.clientY - r.top}px`); }} onPointerEnter={() => { hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
+      <div className="fx-frame" onPointerMove={(e) => lit(e)} onPointerEnter={(e) => { lit(e, true); hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
         <div className="fx-tabs" role="tablist" aria-label="Design problems">
           {FIXES.map((f, k) => (
             <button key={f.t} type="button" role="tab" id={`fx-tab-${k}`} aria-selected={k === i} aria-controls="fx-panel" className={k === i ? "is-on" : undefined} onClick={() => pick(k)}>
