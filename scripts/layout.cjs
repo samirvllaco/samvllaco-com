@@ -10,6 +10,8 @@
 //   pad     card padding is on the spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
 //   section consecutive sections are var(--space-section) apart (128px at 1440, 64px on phones).
 //   clip    no form field sits inside a container that clips it (focus rings need 6px of room).
+//   h1      the page title is plain text: no image, icon or video inside it (owner, 1 Dec 2026).
+//   current every header and menu link to the page you are on carries aria-current="page" (owner, 1 Dec 2026).
 // Prints one line per problem and exits 1 when there are any. Desktop (1440) and phone (390).
 const fs = require("fs");
 const path = require("path");
@@ -200,6 +202,13 @@ function check(vw) {
       const er = e.getBoundingClientRect();
       if (fr.left - er.left < 6 || er.right - fr.right < 6 || fr.top - er.top < 6 || er.bottom - fr.bottom < 6) { bad.push(`clip   ${name(e)} clips ${name(f)}`); break; }
     }
+  }
+  // h1     the page title is plain text (owner, 1 Dec 2026: "use normal title remove logos and animations here").
+  for (const h of document.querySelectorAll("main h1")) if (h.querySelector("img, svg, video, picture, canvas")) bad.push(`h1     ${name(h)} holds an image or icon`);
+  // current the page you are on is marked in every menu (owner, 1 Dec 2026: "active pages ... should be highlighted").
+  for (const a of document.querySelectorAll(".head-nav a[href], .mega a[href]")) {
+    let u; try { u = new URL(a.getAttribute("href"), location.href); } catch { continue; }
+    if (u.origin === location.origin && u.pathname === location.pathname && !u.hash && a.getAttribute("aria-current") !== "page") bad.push(`current ${name(a)} links here without aria-current`);
   }
   return bad;
 }
