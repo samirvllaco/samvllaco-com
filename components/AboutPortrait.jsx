@@ -160,7 +160,7 @@ export default function AboutPortrait() {
     <figure className="ap" ref={box}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <span className="ap-pic">
-      <img ref={img} src="/me/sam-front-840.webp?v=1" srcSet="/me/sam-front-480.webp?v=1 480w, /me/sam-front-840.webp?v=1 840w, /me/sam-front-1254.webp?v=1 1254w" sizes="(max-width: 860px) 100vw, 440px" width="1254" height="1254" alt="Sam Vllaco, front facing, in a black t-shirt" fetchPriority="high" decoding="async" />
+      <img ref={img} draggable={false} src="/me/sam-front-840.webp?v=1" srcSet="/me/sam-front-480.webp?v=1 480w, /me/sam-front-840.webp?v=1 840w, /me/sam-front-1254.webp?v=1 1254w" sizes="(max-width: 860px) 100vw, 440px" width="1254" height="1254" alt="Sam Vllaco, front facing, in a black t-shirt" fetchPriority="high" decoding="async" />
       </span>
       {ALL ? <span className="ap-layers" aria-hidden="true">
         {LAYERS.filter((L) => DRAW.includes(L[0])).map((L, i) => {

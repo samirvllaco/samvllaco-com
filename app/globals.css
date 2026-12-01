@@ -8301,7 +8301,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    The whole pass turns round the top of its strap (--a, a spring in JS); the card tilts toward a mouse in 3D (--rx, --ry).
    A white card on the dark page is this page's one pattern-breaker; its words keep 4.5:1 on white. */
 .bdg { --a: 0deg; position: relative; width: min(100%, 320px); margin: 72px auto 0; transform-origin: 50% -72px; transform: rotate(var(--a)); }
-.bdg-strap { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 44px; height: 200px; translate: -50% 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 32px; background: var(--gray-900); box-shadow: inset 1px 0 0 var(--alpha-white-08), inset -1px 0 0 var(--alpha-white-08); overflow: hidden; }
+.bdg-strap { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 44px; height: 300vh; translate: -50% 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 32px; background: var(--gray-900); box-shadow: inset 1px 0 0 var(--alpha-white-08), inset -1px 0 0 var(--alpha-white-08); overflow: hidden; }
 .bdg-strap span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-size: .75rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--gray-300); }
 .bdg-clip { position: absolute; z-index: 3; left: 50%; top: -28px; width: 68px; height: 48px; translate: -50% 0; border-radius: var(--r-card); background: var(--gray-950); box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 8px 16px -8px var(--alpha-black-60); }
 .bdg-clip i { position: absolute; left: 50%; top: 12px; width: 28px; height: 8px; translate: -50% 0; border-radius: var(--r-sm); background: var(--gray-750); }
@@ -8327,7 +8327,20 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .bdg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .bdg-foot p { display: flex; gap: 8px; margin: 0; font-size: .8125rem; color: var(--gray-600); }
 .bdg-code { width: 96px; height: 32px; flex: none; background: repeating-linear-gradient(90deg, var(--gray-950) 0 2px, transparent 2px 4px, var(--gray-950) 4px 5px, transparent 5px 8px, var(--gray-950) 8px 11px, transparent 11px 12px); }
-@media (max-width: 860px) { .bdg { margin-top: 64px; transform-origin: 50% -64px; } .bdg-strap { height: 72px; } }
+@media (max-width: 860px) { .bdg { margin-top: 64px; transform-origin: 50% -64px; } }
 @media (prefers-reduced-motion: reduce) { .bdg, .bdg-card { transform: none; } }
 /* The pass and the year under it fit one screen while the column is pinned. */
 @media (min-width: 861px) { :root:root .ab-photo:has(.bdg) { top: 88px; } :root:root .ab-photo:has(.bdg) .ab-year { margin-top: 24px; justify-items: center; text-align: center; } }
+/* Pass, follow-up (owner, 1 Dec 2026: "the string should be all the way on top, and feel more 3D; the image should not
+   go out of frame when dragging, pointer none only on the image"): the strap runs up past the top of the page (under the
+   header and behind the page title); the card turns on its vertical axis as it swings (--sw from the spring's speed) and
+   has a 6px edge that shows its thickness on the side it turns away, a moving shadow and a stronger tilt perspective; the
+   photo can't be dragged out as a ghost image and ignores the pointer, so a grab always takes the whole pass. */
+.ph, .ab-wrap > :not(.ab-photo) { position: relative; z-index: 1; }
+.bdg-strap { transform: rotateY(calc(var(--sw, 0deg) * -2)); transform-origin: 50% 100%; background: linear-gradient(90deg, var(--gray-950), var(--gray-850) 40%, var(--gray-900)); }
+.bdg { perspective: 900px; }
+.bdg-card { transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; --e: 0px; --sx: 0px; box-shadow: var(--e) 3px 0 0 var(--gray-300), calc(var(--e) / 2) 2px 0 0 var(--gray-200), 0 0 0 6px var(--alpha-white-12), var(--sx) 40px 64px -24px var(--alpha-black-80), 0 8px 24px -12px var(--alpha-black-50); }
+.bdg-photo img, .bdg-photo canvas { pointer-events: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.bdg-photo { isolation: isolate; contain: paint; }
+/* Phones: the title spans the width, so the strap fades out above the pass instead of running through the title. */
+@media (max-width: 860px) { .bdg-strap { height: 120px; -webkit-mask-image: linear-gradient(to top, var(--black) 40%, transparent); mask-image: linear-gradient(to top, var(--black) 40%, transparent); } }

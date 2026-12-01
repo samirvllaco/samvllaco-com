@@ -18,8 +18,12 @@ export default function AboutBadge({ children }) {
     const K = 38, C = 4.2;
     const paint = () => {
       el.style.setProperty("--a", `${a.toFixed(3)}deg`);
+      el.style.setProperty("--sw", `${Math.max(-12, Math.min(12, v * 0.2)).toFixed(2)}deg`);
       card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      const turn = Math.max(-28, Math.min(28, ry - v * 0.3));
+      card.style.setProperty("--ry", `${turn.toFixed(2)}deg`);
+      card.style.setProperty("--e", `${Math.max(-8, Math.min(8, -turn * 0.6)).toFixed(2)}px`);
+      card.style.setProperty("--sx", `${Math.max(-40, Math.min(40, -a * 2.5)).toFixed(1)}px`);
     };
     let t0 = 0;
     const step = (t) => {
@@ -29,7 +33,7 @@ export default function AboutBadge({ children }) {
       rx += (tx - rx) * Math.min(1, dt * 10);
       ry += (ty - ry) * Math.min(1, dt * 10);
       paint();
-      if (!drag && Math.abs(a) < 0.02 && Math.abs(v) < 0.02 && Math.abs(rx - tx) < 0.02 && Math.abs(ry - ty) < 0.02) { a = 0; v = 0; paint(); raf = 0; t0 = 0; return; }
+      if (!drag && Math.abs(a) < 0.02 && Math.abs(v) < 0.05 && Math.abs(rx - tx) < 0.02 && Math.abs(ry - ty) < 0.02) { a = 0; v = 0; paint(); raf = 0; t0 = 0; return; }
       raf = requestAnimationFrame(step);
     };
     const go = () => { if (!raf) raf = requestAnimationFrame(step); };
@@ -51,6 +55,7 @@ export default function AboutBadge({ children }) {
     const onLeave = () => { tx = 0; ty = 0; go(); };
     const onDown = (e) => {
       if (e.button !== 0) return;
+      e.preventDefault();
       const r = box();
       drag = { x: r.left + r.width / 2, y: r.top, id: e.pointerId, last: a, lt: performance.now() };
       card.setPointerCapture(e.pointerId);
