@@ -21,6 +21,16 @@ const UI = {
   },
 };
 
+// Brand blue on the picked day, buttons and links (owner, 1 Dec 2026: "use our brand color here"). The calendar lives in
+// Cal.com's own frame and can't read the site's tokens, so their values are read here and sent with the "ui" message.
+const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const withBrand = () => {
+  const blue = tok("--blue-500"), sky = tok("--blue-300"), white = tok("--white") || "white";
+  if (!blue) return UI;
+  return { ...UI, styles: { ...UI.styles, branding: { brandColor: blue, darkBrandColor: blue } },
+    cssVarsPerTheme: { dark: { ...UI.cssVarsPerTheme.dark, "cal-brand": blue, "cal-brand-emphasis": sky || blue, "cal-brand-text": white } } };
+};
+
 export default function CalFrame({ src }) {
   const ref = useRef(null);
   // The calendar (about 5 MB from Cal.com) loads only when the frame is about a screen away, not with the page: on a slow
@@ -51,7 +61,7 @@ export default function CalFrame({ src }) {
     const touch = () => { touched = true; };
     const fr = ref.current;
     if (fr) { fr.addEventListener("pointerenter", touch); fr.addEventListener("focus", touch); }
-    const send = () => { const f = ref.current; if (f && f.contentWindow) { f.contentWindow.postMessage({ originator: "CAL", method: "ui", arg: UI }, "*"); sent++; } };
+    const send = () => { const f = ref.current; if (f && f.contentWindow) { f.contentWindow.postMessage({ originator: "CAL", method: "ui", arg: withBrand() }, "*"); sent++; } };
     const onMsg = (e) => {
       const f = ref.current;
       if (!f || e.source !== f.contentWindow) return;
