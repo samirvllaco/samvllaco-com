@@ -63,15 +63,15 @@ export default function ContactSwitch({ call, aside }) {
                 <legend>What do you need? <em>Optional</em></legend>
                 <div className="cs-chips">{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
-              <fieldset className="fa-f cs-set">
+              <fieldset className="fa-f fa-wide cs-set">
                 <legend>Budget <em>Optional</em></legend>
-                <div className="cs-chips">{[...BUDGETS, "Not sure yet"].map((n) => <label key={n} className="cs-chip"><input type="radio" name="budget" value={n} /><span>{n}</span></label>)}</div>
+                <div className="cs-chips">{[...BUDGETS, "Not sure yet"].map((n) => <label key={n} className="cs-chip"><input type="radio" name="budget" value={n} /><span>{n.replace(/,000/g, "k")}</span></label>)}</div>
               </fieldset>
-              <fieldset className="fa-f cs-set">
+              <fieldset className="fa-f fa-wide cs-set">
                 <legend>Timeline <em>Optional</em></legend>
                 <div className="cs-chips">{TIMES.map((n) => <label key={n} className="cs-chip"><input type="radio" name="timeline" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
-              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={6} required placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} /></label>
+              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} /></label>
               <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
             </div>
             {err && err !== "fallback" ? <p className="fa-err" role="alert">{err}</p> : null}

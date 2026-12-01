@@ -25,10 +25,18 @@ export default function FaProof({ items, logos }) {
     <aside className="fap" aria-label="What clients say" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
       <div className="fap-dots" aria-hidden="true" />
       <p className="fap-k">What clients say</p>
-      <figure className={`fap-q${run || i ? " is-swap" : ""}`} key={i}>
-        <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
-        <figcaption><span className="fap-stars" aria-label={`Rated ${it.rating || "5.0"} out of 5`}>★★★★★</span>{it.project}, {it.when}</figcaption>
-      </figure>
+      <div className="fap-qs">
+        {items.map((t) => (
+          <div key={`g-${t.project}`} className="fap-q fap-ghost" aria-hidden="true">
+            <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+            <p className="fap-cap"><span className="fap-stars">★★★★★</span>{t.project}, {t.when}</p>
+          </div>
+        ))}
+        <figure className={`fap-q${run || i ? " is-swap" : ""}`} key={i}>
+          <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
+          <figcaption><span className="fap-stars" aria-label={`Rated ${it.rating || "5.0"} out of 5`}>★★★★★</span>{it.project}, {it.when}</figcaption>
+        </figure>
+      </div>
       <div className="fap-stat">
         <b>5.0</b>
         <span>Average rating from 200+ client reviews</span>
