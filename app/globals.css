@@ -8762,3 +8762,22 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 :root:root .wd-stage { box-shadow: none; }
 .wd-card .wa-win, .wd-card .wa-dots { display: none; }
 .wd-card svg.wa { overflow: visible; filter: drop-shadow(0 12px 24px var(--alpha-black-50)); }
+
+/* Square hover, fifth pass (owner, 1 Dec 2026: "we shouldnt have any dots in the bottom and we should have
+   concentration of more dots, animations should be quick 150ms max"): a dense field (2px squares on a 4px grid, each
+   its own brightness) packed at the top and gone by 45% of the card; every hover transition is 150ms (GradHover). */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.9'/%3E%3Crect x='5' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.25'/%3E%3Crect x='9' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.6'/%3E%3Crect x='13' y='1' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.4'/%3E%3Crect x='1' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.15'/%3E%3Crect x='5' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.75'/%3E%3Crect x='9' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='13' y='5' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.55'/%3E%3Crect x='1' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.5'/%3E%3Crect x='5' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='9' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.85'/%3E%3Crect x='13' y='9' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.35'/%3E%3Crect x='1' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.65'/%3E%3Crect x='5' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='9' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.45'/%3E%3Crect x='13' y='13' width='2' height='2' rx='.4' fill='%2362c1fd' fill-opacity='0.95'/%3E%3C/svg%3E") 0 0 / 16px 16px;
+  -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 22%, transparent 45%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-60) 0 0);
+  -webkit-mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  -webkit-mask-composite: source-in, source-over, source-over;
+  mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 22%, transparent 45%) intersect, linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100% add, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40% add, linear-gradient(var(--alpha-black-60) 0 0);
+  mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+@keyframes gh-rise { to { background-position: 0 -16px; } }
+.gh-sp i { top: 0; }
+/* Faster, more fluid field (owner, 1 Dec 2026: "faster dots animations inside and more fluid"): the squares rise one
+   tile a second without a seam, the shine crosses in 1.4s on an even ease, and the brightness patches swirl in 2s. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover::after { animation: gh-shine 1.4s cubic-bezier(.45, 0, .55, 1) infinite, gh-rise 1s linear infinite; will-change: background-position, mask-position; }
+}
