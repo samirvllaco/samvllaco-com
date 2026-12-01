@@ -8375,7 +8375,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .fap-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -40px; padding: 0; list-style: none; }
 .fap-logos li { display: grid; place-items: center; height: 80px; color: var(--gray-400); }
 .fap-logos svg { display: block; width: auto; max-width: 96px; height: 24px; fill: currentColor; }
-@media (max-width: 1100px) { .fa-split { grid-template-columns: minmax(0, 1fr); gap: 48px; } .fap { position: static; min-height: 0; } }
+@media (max-width: 1100px) { .fa-split { grid-template-columns: minmax(0, 1fr); gap: 48px; } .fap { position: relative; min-height: 0; } }
 @media (max-width: 640px) { .fap { padding: 24px 24px 0; gap: 24px; } .fap-logos { margin: 0 -24px; } .fap-logos li { height: 64px; } .fap-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .fap-tabs button { gap: 0; align-content: center; font-size: 0; line-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .fap-q { animation: none; } .fap-tabs s.is-run { animation: none; clip-path: inset(0 0 0 0 round 2px); } }
 /* Pass, smaller with the booking QR (owner, 1 Dec 2026: "add the QR code here for scan to book, we have it for cal.com,
@@ -8414,7 +8414,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :root:root .fa-split .fa-steps b { width: 24px; height: 24px; font-size: .75rem; }
   :root:root .fa-split .fa-steps span { font-size: .875rem; line-height: 1.25rem; }
   :root:root .fa-split .fa-steps small { display: none; }
-  :root:root .fa-split .fap { position: static; height: 100%; min-height: 0; gap: 16px; padding: 24px 24px 0; }
+  :root:root .fa-split .fap { position: relative; height: 100%; min-height: 0; gap: 16px; padding: 24px 24px 0; }
   :root:root .fa-split .fap-q { gap: 16px; }
   :root:root .fa-split .fap-q blockquote { font-size: 1.125rem; line-height: 1.75rem; }
   :root:root .fa-split .fap-stat { padding: 16px 20px; }
