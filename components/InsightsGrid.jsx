@@ -17,7 +17,6 @@ const COLS = [
   ["lists", "Top lists", (a) => /^\d/.test(a.title) || /\b\d+ (checks|rules|signs|fixes|patterns|mistakes|ways|best)\b/i.test(a.title)],
   ["new", "Newest", () => true],
 ];
-const PAGE = 6;
 const CATS = (() => {
   const m = new Map();
   for (const a of ARTICLES) m.set(a.category, (m.get(a.category) || 0) + 1);
@@ -41,59 +40,71 @@ function Card({ a, big = false, eager = false }) {
   );
 }
 
+// Divisions, not filters (owner, 1 Dec 2026: "i wanted divisions like this with title", "left align blogs and add
+// search"): the search sits under the page title; then the latest three, then one titled division per collection and
+// topic, each showing one row of three with "See all" to open the rest. A row skips stories already shown above it, so
+// the same card never shows twice in view; topics with fewer than three stories share one "More topics" division.
+// A search replaces the divisions with one result grid across every story.
+function Division({ id, title, list, row }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? list : row;
+  return (
+    <section className="ig-sec" aria-labelledby={`ig-${id}`}>
+      <div className="ig-sec-head">
+        <h2 id={`ig-${id}`}>{title} <span className="t2">{list.length}</span></h2>
+        {list.length > 3 ? <button type="button" className="ig-see" aria-expanded={all} onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `See all ${list.length}`}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M0 0ZM3.75 12a.75.75 0 0 1 .75-.75h13.19l-5.47-5.47a.75.75 0 1 1 1.06-1.06l6.75 6.75a.75.75 0 0 1 0 1.06l-6.75 6.75a.75.75 0 1 1-1.06-1.06l5.47-5.47H4.5a.75.75 0 0 1-.75-.75Z" /></svg></button> : null}
+      </div>
+      <div className="ig-grid">{shown.map((a) => <Card key={a.url || a.slug} a={a} />)}</div>
+    </section>
+  );
+}
+
 export default function InsightsGrid() {
   const [q, setQ] = useState("");
   useSearchLog(q, "insights");
-  const [cat, setCat] = useState("start");
-  const [more, setMore] = useState(false);
-  // "Most read" joins the collections once at least three stories have been read in the last 30 days (real counts,
+  // "Most read" leads the divisions once at least three stories have been read in the last 30 days (real counts,
   // /api/ask/popular); until then it doesn't show.
   const [top, setTop] = useState([]);
   useEffect(() => {
     fetch("/api/ask/popular").then((r) => (r.ok ? r.json() : null)).then((j) => { const l = ((j && j.list) || []).map((x) => x.slug).filter((s) => ARTICLES.some((a) => a.slug === s)); if (l.length >= 3) setTop(l); }).catch(() => {});
   }, []);
-  const cols = top.length ? [["top", "Most read", (a) => top.includes(a.slug), (l) => [...l].sort((x, y) => top.indexOf(x.slug) - top.indexOf(y.slug))], ...COLS] : COLS;
-  const col = cols.find((c) => c[0] === cat);
-  const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    // A search looks through every story, whatever is picked.
-    if (s) return ARTICLES.filter((a) => `${a.title} ${a.short} ${a.summary || ""} ${a.category}`.toLowerCase().includes(s));
-    if (col) { const l = ARTICLES.filter(col[2]); return col[3] ? col[3](l) : l; }
-    return ARTICLES.filter((a) => a.category === cat);
-  }, [q, cat, col]);
-  const shown = more || q.trim() ? list : list.slice(0, PAGE);
-  const pick = (c) => { setCat(c); setMore(false); };
+  const s = q.trim().toLowerCase();
+  const found = useMemo(() => (s ? ARTICLES.filter((a) => `${a.title} ${a.short} ${a.summary || ""} ${a.category}`.toLowerCase().includes(s)) : []), [s]);
+  const cols = top.length ? [["top", "Most read", (a) => top.includes(a.slug), (l) => [...l].sort((x, y) => top.indexOf(x.slug) - top.indexOf(y.slug))], ...COLS.filter((c) => c[0] !== "new")] : COLS.filter((c) => c[0] !== "new");
+  const divs = [
+    ...cols.map(([k, label, f, sort]) => { const l = ARTICLES.filter(f); return [k, label, sort ? sort(l) : l]; }),
+    ...CATS.filter(([, n]) => n >= 3).map(([c]) => [c.toLowerCase().replace(/[^a-z0-9]+/g, "-"), c, ARTICLES.filter((a) => a.category === c)]),
+  ];
+  const small = CATS.filter(([, n]) => n < 3).map(([c]) => c);
+  if (small.length) divs.push(["more", "More topics", ARTICLES.filter((a) => small.includes(a.category))]);
   const [first, second, third] = ARTICLES;
+  const key = (a) => a.slug || a.url;
+  const seen = new Set([first, second, third].map(key));
+  const rows = divs.map(([, , list]) => { const r = [...list.filter((a) => !seen.has(key(a))), ...list.filter((a) => seen.has(key(a)))].slice(0, 3); r.forEach((a) => seen.add(key(a))); return r; });
   return (
     <>
-      <section className="ig-feat" aria-label="Latest stories">
-        <Card a={first} big eager />
-        <div className="ig-side">
-          <Card a={second} eager />
-          <Card a={third} eager />
-        </div>
-      </section>
-
-      <section className="ig-all" aria-labelledby="ig-h">
-        <div className="ig-head">
-          <h2 id="ig-h">{q.trim() ? "Search results" : col ? col[1] : cat} <span className="t2">{list.length}</span></h2>
-          <label className="dir-search ig-search">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
-            <span className="sr-only">Search stories</span>
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search stories..." />
-          </label>
-        </div>
-        <div className="dir-chips ig-chips" role="group" aria-label="Filter by topic">
-          {cols.map(([k, label, f]) => <button key={k} type="button" className="ig-col" aria-pressed={cat === k} onClick={() => pick(k)}>{label} <span>{ARTICLES.filter(f).length}</span></button>)}
-          <i className="ig-sep" aria-hidden="true" />
-          {CATS.map(([c, n]) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => pick(c)}>{c} <span>{n}</span></button>)}
-        </div>
-        <div className="ig-grid" aria-live="polite">
-          {shown.map((a) => <Card key={a.url || a.slug} a={a} />)}
-        </div>
-        {shown.length < list.length ? <div className="ig-more"><button type="button" className="hero2-btn hero2-btn-light" onClick={() => setMore(true)}>Show all {list.length} stories</button></div> : null}
-        {list.length ? null : <p className="dir-none">No story matches &ldquo;{q}&rdquo;. Try a shorter word.</p>}
-      </section>
+      <label className="dir-search ig-search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
+        <span className="sr-only">Search {ARTICLES.length} stories</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${ARTICLES.length} stories...`} />
+      </label>
+      {s ? (
+        <section className="ig-sec ig-found" aria-labelledby="ig-found" aria-live="polite">
+          <div className="ig-sec-head"><h2 id="ig-found">Search results <span className="t2">{found.length}</span></h2></div>
+          {found.length ? <div className="ig-grid">{found.map((a) => <Card key={a.url || a.slug} a={a} />)}</div> : <p className="dir-none">No story matches &ldquo;{q}&rdquo;. Try a shorter word.</p>}
+        </section>
+      ) : (
+        <>
+          <section className="ig-feat" aria-label="Latest stories">
+            <Card a={first} big eager />
+            <div className="ig-side">
+              <Card a={second} eager />
+              <Card a={third} eager />
+            </div>
+          </section>
+          {divs.map(([k, label, list], n) => <Division key={k} id={k} title={label} list={list} row={rows[n]} />)}
+        </>
+      )}
     </>
   );
 }
