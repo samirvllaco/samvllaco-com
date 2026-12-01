@@ -8271,3 +8271,11 @@ svg path[d^="M0 0Z"] { fill: currentColor !important; stroke: none !important; f
 :root:root :is(svg path[d^="M0 0ZM1.5 8.67v8.58a3 3 "], svg path[d^="M0 0ZM11.47 3.841a.75.75"], svg path[d^="M0 0ZM11.644 1.59a.75.75"], svg path[d^="M0 0ZM11.7 2.805a.75.75 "], svg path[d^="M0 0ZM7.5 3.375c0-1.036."]) { fill-rule: nonzero !important; }
 /* The breadcrumb Jump to panel grows to fit "You are here" instead of cutting it (owner, 1 Dec 2026: "looks clipped"). */
 :root:root .crumb-pop { width: max-content; min-width: 220px; max-width: calc(100vw - 32px); }
+/* Cards in a row share a height; the last line sits on the bottom padding so every card has the same space at its foot
+   and the extra room falls between the text and the action (owner, 1 Dec 2026: "plenty things not finished"; ds-lint card-padding). */
+:root:root .svc-card > :last-child, :root:root .page .grid > .card > p:last-child:has(a) { margin-top: auto; }
+:root:root .page .grid > .card { display: flex; flex-direction: column; }
+/* Insights sections on the section rhythm (layout check: 96 where the page wants 128): the All stories line sits in
+   the middle of one section gap (half above, half below, equal on phones too), and the newsletter is one gap below. */
+:root:root:root .ig-all { margin-top: calc(var(--sec) / 2); padding-top: calc(var(--sec) / 2); }
+:root:root:root .ig-news { margin-top: var(--sec); }
