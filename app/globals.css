@@ -8377,7 +8377,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 .fap-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -40px; padding: 0; list-style: none; }
 .fap-logos li { display: grid; place-items: center; height: 80px; color: var(--gray-400); }
 .fap-logos svg { display: block; width: auto; max-width: 96px; height: 24px; fill: currentColor; }
-@media (max-width: 1100px) { .fa-split { grid-template-columns: minmax(0, 1fr); gap: 48px; } .fap { position: relative; min-height: 0; } }
+@media (max-width: 1100px) { .fa-split { grid-template-columns: minmax(0, 1fr); gap: 48px; } .fap { position: relative; top: auto; min-height: 0; } }
 @media (max-width: 640px) { .fap { padding: 24px 24px 0; gap: 24px; } .fap-logos { margin: 0 -24px; } .fap-logos li { height: 64px; } .fap-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .fap-tabs button { gap: 0; align-content: center; font-size: 0; line-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .fap-q { animation: none; } .fap-tabs s.is-run { animation: none; clip-path: inset(0 0 0 0 round 2px); } }
 /* Pass, smaller with the booking QR (owner, 1 Dec 2026: "add the QR code here for scan to book, we have it for cal.com,
@@ -8399,7 +8399,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    proof panel end on the same line, and nothing reaches the AI pill at the bottom centre. Compact on the 4px grid: the
    title at section size (40/48), 16px lede, 48px fields 16px apart, a 3-line note field, the "how it works" steps as one
    quiet row of titles, the panel's rhythm 20px. Shorter or narrower screens keep the scrolling layout. */
-@media (min-width: 1100px) and (min-height: 820px) {
+@media (min-width: 1101px) and (min-height: 820px) {
   :root:root .wrap.page.fa-split { box-sizing: border-box; height: calc(100svh - var(--head-h, 113px)); min-height: 0; padding-top: 32px; padding-bottom: 40px; align-items: stretch; gap: 48px; }
   :root:root .fa-split > .fa { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
   :root:root .fa-split .fa-head { gap: 12px; }
@@ -8411,20 +8411,21 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :root:root .fa-split .sx-input:not(textarea) { height: 44px; }
   :root:root .fa-split .fa-ta { height: 88px; min-height: 88px; resize: none; }
   :root:root .fa-split .fa-small { display: none; }
-  :root:root .fa-split .fa-steps { margin-top: auto; gap: 16px; }
+  :root:root .fa-split .fa-steps { margin-top: 4px; gap: 16px; } /* right under the button (owner, 1 Dec 2026: "make them compact") */
   :root:root .fa-split .fa-steps li { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: center; }
   :root:root .fa-split .fa-steps b { width: 24px; height: 24px; font-size: .75rem; }
   :root:root .fa-split .fa-steps span { font-size: .875rem; line-height: 1.25rem; }
   :root:root .fa-split .fa-steps small { display: none; }
-  :root:root .fa-split .fap { position: relative; height: 100%; min-height: 0; gap: 16px; padding: 24px 24px 0; }
+  :root:root .fa-split .fap { position: relative; top: auto; height: 100%; min-height: 0; gap: 16px; padding: 24px 24px 0; }
   :root:root .fa-split .fap-q { gap: 16px; }
   :root:root .fa-split .fap-q blockquote { font-size: 1.125rem; line-height: 1.75rem; }
   :root:root .fa-split .fap-stat { padding: 16px 20px; }
   :root:root .fa-split .fap-stat b { font-size: 2.5rem; line-height: 2.5rem; }
   :root:root .fa-split .fap-logos { margin: 0 -24px; }
   :root:root .fa-split .fap-logos li { height: 56px; }
+  :root:root .fa-split .fap-trust { padding-top: 8px; }
 }
-@media (min-width: 1100px) and (min-height: 820px) {
+@media (min-width: 1101px) and (min-height: 820px) {
   :root:root .fa-split > .fa { gap: 20px; }
   :root:root .fa-split .fap { display: flex; flex-direction: column; }
   :root:root .fa-split .fap-stat { align-self: stretch; }
@@ -8950,13 +8951,13 @@ a.ig-see { text-decoration: none; }
 /* Card hover, only the top 10% (owner, 1 Dec 2026: "the gradient should be only on the top part, only 10% of the card,
    and intensity only 5% on top, this is too much"): the wash is brand blue at 5% at the top edge, gone by 10% of the
    card; the square field lives in the same 10% band at a quarter strength. */
-:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 5%, transparent) 0%, transparent 10%); }
-:root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 5%, transparent) 0%, transparent 10%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 14%, transparent) 0%, transparent 10%); }
+:root:root:root .band-light:not(.is-dim) :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 8%, transparent) 0%, transparent 10%); }
 :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap)::after {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat, linear-gradient(180deg, var(--black) 0%, transparent 10%) no-repeat;
   -webkit-mask-composite: source-in;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='1' y='1' width='2' height='2' rx='.4'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat intersect, linear-gradient(180deg, var(--black) 0%, transparent 10%) no-repeat;
-  opacity: calc(var(--gh-o, 0) * .25);
+  opacity: calc(var(--gh-o, 0) * .35);
 }
 /* About work, every card the same size (owner, 1 Dec 2026: "all same size please"): the phone cards take the desktop
    cards' frame, the same 16px sides and a picture box as tall as a 4:3 screen at that width, the phone fitted inside it. */
