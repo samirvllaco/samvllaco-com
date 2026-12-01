@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CardGo from "../../components/CardGo";
 import PageHead from "../../components/PageHead";
 import { TOOLS } from "../../lib/tools";
 
@@ -18,8 +19,7 @@ export default function Tools() {
             <Link prefetch={false} href={t.href || `/tools/${t.slug}/`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <span className="tl-thumb"><img src={`/tools/thumb/${t.slug}.webp?v=2`} width="800" height="500" alt="" loading="lazy" decoding="async" /></span>
-              <span><b>{t.name}</b><em>{t.text}</em></span>
-              <span className="tl-go">Open the tool <span aria-hidden="true">→</span></span>
+              <span className="tl-body"><b>{t.name}</b><em>{t.text}</em><CardGo>Open the tool</CardGo></span>
             </Link>
           </li>
         ))}

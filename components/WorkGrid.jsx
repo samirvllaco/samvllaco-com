@@ -8,6 +8,7 @@ import PhoneApps from "./PhoneApps";
 import { PHONE_APPS } from "../lib/phones";
 import { INDUSTRIES } from "../lib/industries";
 import FollowTag from "./FollowTag";
+import CardGo from "./CardGo";
 import WorkBadge from "./WorkBadge";
 import { loadPlugins, onLive, reduced } from "../lib/motion";
 
@@ -52,9 +53,11 @@ function WorkCard({ w, seen, first }) {
         <WorkBadge slug={w.slug} />
         <FollowTag />
       </span>
+      {/* Card system, work card (owner, 1 Dec 2026: "Panel, like home"): title, one line, the card link. */}
       <span className="work-meta">
         <span className="work-title">{w.title}</span>
-        <span className="work-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</span>
+        {w.sub ? <span className="work-sub">{w.sub}</span> : null}
+        <CardGo>See the case study</CardGo>
       </span>
     </Link>
   );

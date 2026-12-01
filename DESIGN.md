@@ -129,6 +129,22 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Index pages (Insights, Resources) browse by titled divisions, never filter chips.** Each division: its title with the count, "See all N" on the right, one row of three; a row skips cards already shown above it. The page title is left aligned with the search right under it; a search swaps the divisions for one result grid. Why: Sam asked for "divisions like this with title" and had to repeat it. <!-- 2026-12-01: "u didnt listen my word about adding multiple title division about categories you added filters categories i wanted divisions like this with title"; "left align blogs and add search" -->
 - **Full-page lead forms (free audit, Send message) are split: the form on the left, the proof panel on the right (`FaProof`: reviews, logos and real work stills that cross-fade between projects, linking to each case study), stacked under the form below 1100px.** Newsletter boxes and small inline forms stay single. Why: proof next to the ask helps people send it (inferred, approved). <!-- 2026-12-01: "send message can be like send free audit divided into half" --> <!-- 2026-12-01: "add our work as-well on contact right side"; why (inferred, approved): real work next to the ask builds trust faster than quotes alone -->
 
+## Cards (locked, owner, 1 Dec 2026)
+
+Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card system"): `--card-pad` 12px, `--card-pad-text` 24px, `--thumb-ratio` 4/3, `--cover-ratio` 16/9, `--card-title` 1.25rem, `--card-line` .9375rem. The card link is `components/CardGo.jsx`. A new card is one of these three or it is not built.
+
+| Kind | Used for | Look | Action |
+| --- | --- | --- | --- |
+| Thumbnail card | Work (home carousel, /work, a case study's More work), services (What I do), tools (home, /tools) | `--card-low` panel with a hairline, `--r-card`; a 4:3 thumbnail 12px in, `--r-inner`; title 20/500; one muted line | The whole card is the link; ends with the card link ("See the case study", "See web design", "Open the tool") whose arrow nudges 3px; blue square hover; work thumbnails also carry the follow tag |
+| Story card | Articles (Writing, Insights) | Open, no panel: a 16:9 designed cover, `--r-inner`; category, title, one line | The whole card is the link; the follow tag "Read the story" |
+| Text card | Cards without a picture (services list, resources) | Panel, 24px in, `--r-card`; optional icon tile; title 20/500; muted text | The whole card is the link; arrow top right; blue square hover |
+
+- Never a big 3D button inside a card: cards end with the card link, so a section keeps one primary button. <!-- 2026-12-01: "Text link + arrow" -->
+- Work cards show title, one line and the card link; tag chips are for the filters, not the card face. <!-- 2026-12-01: "Panel, like home" -->
+- Cards in a row or grid are 20px apart.
+- Menu tiles in the big menus are a compact pattern of their own, not cards.
+<!-- 2026-12-01: "check all thumbnail cards ... make them similar in look and action for consistency or define if they differ how and which use case, tokenize them and lock them" -->
+
 ## Client avatars
 
 - Component: `components/ClientAvatars.jsx`. Data: `lib/clients.js` (names, projects, photos in one file).

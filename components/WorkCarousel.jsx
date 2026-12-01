@@ -1,5 +1,6 @@
 "use client";
 import FollowTag from "./FollowTag";
+import CardGo from "./CardGo";
 import WorkBadge from "./WorkBadge";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -55,7 +56,7 @@ export default function WorkCarousel({ items }) {
               <span className="wc-body">
                 <span className="wc-t">{w.title}</span>
                 <span className="wc-s">{w.sub}</span>
-                <span className="wc-go">See the case study <Arrow d="M5 12h14M13 6l6 6-6 6" /></span>
+                <CardGo>See the case study</CardGo>
               </span>
             </Link>
           </li>

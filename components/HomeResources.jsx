@@ -1,5 +1,5 @@
 import Link from "next/link";
-import CallIcon from "./CallIcon";
+import CardGo from "./CardGo";
 import { TOOLS } from "../lib/tools";
 
 // Home page Resources: only the free tools, each as a card with its screen thumbnail (owner, 28 Nov 2026: "resources
@@ -23,7 +23,7 @@ export default function HomeResources() {
               <span className="hres-body">
                 <span className="hres-t">{t.name}<span className="hres-free">Free</span></span>
                 <span className="hres-p">{t.text}</span>
-                <span className="hres-go">Open the tool<CallIcon /></span>
+                <CardGo>Open the tool</CardGo>
               </span>
             </Link>
           </li>

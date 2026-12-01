@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import CallIcon from "./CallIcon";
 import FollowTag from "./FollowTag";
+import CardGo from "./CardGo";
 import { loadGsap } from "../lib/gsapLoad";
 import { useLive, useInView } from "../lib/motion";
 import { WebArt, AdArt, AuditBefore, AuditAfter } from "./WdArt";
@@ -136,7 +136,7 @@ export default function WhatIDo() {
             <div className="wd-txt">
               <h3>{c.t}</h3>
               <p>{c.p}</p>
-              <a className="hero2-btn hero2-btn-light" href={c.href}>{c.cta}<CallIcon /></a>
+              <CardGo href={c.href}>{c.cta}</CardGo>
             </div>
           </li>
         ))}

@@ -3,6 +3,7 @@ import EndMark from "../../../components/EndMark";
 import CaseMotion from "../../../components/CaseMotion";
 import Link from "next/link";
 import FollowTag from "../../../components/FollowTag";
+import CardGo from "../../../components/CardGo";
 import WorkBadge from "../../../components/WorkBadge";
 import { preload } from "react-dom";
 import CallIcon from "../../../components/CallIcon";
@@ -85,7 +86,7 @@ function MoreWork({ others }) {
             <span className="work-meta">
               <span className="work-title">{o.title}</span>
               <span className="work-sub">{o.sub}</span>
-              <span className="work-tags">{o.tags.map((t) => <span key={t}>{t}</span>)}</span>
+              <CardGo>See the case study</CardGo>
             </span>
           </Link>
         ))}
