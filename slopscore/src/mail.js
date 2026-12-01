@@ -162,7 +162,7 @@ async function deliver(env, m, fetcher = fetch, random = Math.random) {
     const [url, headers, body] = x.request(env[x.key], m);
     let r;
     try {
-      r = await fetcher(url, { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) });
+      r = await fetcher(url, { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) }); // a hung sender must not hang the form
     } catch (e) {
       last = `${x.name} 0: ${String(e.message).slice(0, 100)}`;
       continue;
@@ -207,6 +207,9 @@ export async function runDrip(env, limit = 15) {
   const { results } = await env.DB.prepare("SELECT * FROM drip WHERE unsub = 0 AND next_at <= ? AND step < ? AND (step = 0 OR consent = 1) ORDER BY next_at LIMIT ?").bind(now, STEPS.length, limit).all();
   let sent = 0;
   for (const row of results) {
+    // Claim the row first, so two runs at once (a lead and the status ping) never send the same email twice.
+    const claim = await env.DB.prepare("UPDATE drip SET next_at = ? WHERE id = ? AND next_at = ? AND step = ?").bind(now + 600000, row.id, row.next_at, row.step).run();
+    if (!(claim.meta && claim.meta.changes)) continue;
     const report = await env.DB.prepare("SELECT score, label, issues, unlocked FROM reports WHERE id = ?").bind(row.report_id).first();
     const step = row.step;
     try {

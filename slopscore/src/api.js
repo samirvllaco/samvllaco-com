@@ -60,7 +60,8 @@ const tsFail = (codes) => json({ error: "turnstile", codes }, 403);
 
 async function bump(env, key, ttl) {
   const n = Number((await env.CACHE.get(key)) || 0) + 1;
-  await env.CACHE.put(key, String(n), { expirationTtl: ttl });
+  // KV takes about one write a second per key; a second visitor in the same second must not turn into an error.
+  try { await env.CACHE.put(key, String(n), { expirationTtl: ttl }); } catch (e) { console.error(JSON.stringify({ bump: key, err: String(e.message).slice(0, 80) })); }
   return n;
 }
 // Only finished scans count toward a visitor's limit; tries are capped separately so failing scans can't run forever.
@@ -154,7 +155,7 @@ async function run(env, u, hash, ip, owner, send) {
     const err = String(e.message).slice(0, 120);
     console.error(JSON.stringify({ id, err }));
     // Book what the tries really used; a request the API rejected outright used nothing.
-    await settle(env, EST.scan, SLOP.model, e.usage || {});
+    if (e.usage !== null) await settle(env, EST.scan, SLOP.model, e.usage || {});
     await logFail(env, "review", "review", err, u.url);
     return { error: "review", detail: owner ? err : undefined };
   }
@@ -200,15 +201,17 @@ async function saveLead(env, ctx, rawEmail, rawConsent, id, url) {
   const report = /^[A-Za-z0-9]{10}$/.test(id || "") ? await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(id).first() : null;
   const writes = [env.DB.prepare("INSERT INTO leads (id, email, report_id, url, consent_marketing, created_at) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(newId(), email, report ? report.id : null, String((report && report.url) || url || "").slice(0, 2048), consent, new Date().toISOString())];
-  if (report) {
+  // An address that unsubscribed once never gets the follow-ups again, from any report.
+  const optedOut = report ? await env.DB.prepare("SELECT 1 FROM drip WHERE email = ? AND unsub = 1 LIMIT 1").bind(email).first() : null;
+  if (report && !optedOut) {
     const now = Date.now(), domain = new URL(report.url).hostname.replace(/^www\./, "");
     writes.push(
-      env.DB.prepare("INSERT INTO drip (id, email, report_id, domain, score, consent, token, step, next_at, created_ms) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?) ON CONFLICT(email, report_id) DO UPDATE SET consent = MAX(consent, excluded.consent), unsub = 0")
+      env.DB.prepare("INSERT INTO drip (id, email, report_id, domain, score, consent, token, step, next_at, created_ms) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?) ON CONFLICT(email, report_id) DO UPDATE SET consent = MAX(consent, excluded.consent)")
         .bind(newId(), email, report.id, domain, report.score, consent, newId(24), now, now),
     );
   }
   await env.DB.batch(writes);
-  if (report && ctx.waitUntil) ctx.waitUntil(runDrip(env).catch(() => {}));
+  if (report && !optedOut && ctx.waitUntil) ctx.waitUntil(runDrip(env).catch(() => {}));
   return { report };
 }
 
@@ -228,12 +231,13 @@ async function stripeHook(ctx) {
     if (p.email) {
       const now = Date.now(), domain = new URL(report.url).hostname.replace(/^www\./, "");
       // The full report goes out now; the row then waits for the day-2 follow-up (sent only with consent).
-      writes.push(env.DB.prepare("INSERT INTO drip (id, email, report_id, domain, score, consent, token, step, next_at, created_ms) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT(email, report_id) DO UPDATE SET consent = MAX(consent, excluded.consent), unsub = 0")
+      writes.push(env.DB.prepare("INSERT INTO drip (id, email, report_id, domain, score, consent, token, step, next_at, created_ms) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT(email, report_id) DO UPDATE SET consent = MAX(consent, excluded.consent)")
         .bind(newId(), p.email, report.id, domain, report.score, p.consent ? 1 : 0, newId(24), now + 2 * 86400000, now));
     }
   }
-  await env.DB.batch(writes);
-  if (report && p.email && ctx.waitUntil) ctx.waitUntil(sendReportNow(env, p.email, report.id).catch((x) => console.error(JSON.stringify({ paidmail: String(x.message).slice(0, 120) }))));
+  const done = await env.DB.batch(writes);
+  const fresh = !!(done[0] && done[0].meta && done[0].meta.changes); // Stripe retries a webhook; the purchase row is the once-only key
+  if (fresh && report && p.email && ctx.waitUntil) ctx.waitUntil(sendReportNow(env, p.email, report.id).catch((x) => console.error(JSON.stringify({ paidmail: String(x.message).slice(0, 120) }))));
   return json({ ok: true });
 }
 
@@ -305,7 +309,8 @@ function admin(request, env) {
   let d = 0; for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ got.charCodeAt(i);
   return d === 0;
 }
-const csv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+// A cell that starts like a formula is read as text by spreadsheet apps (CSV injection).
+const csv = (v) => { const t = String(v ?? ""); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" : "") + t.replace(/"/g, '""')}"`; };
 
 async function leadsCsv(env) {
   const { results } = await env.DB.prepare("SELECT email, url, report_id, consent_marketing, created_at FROM leads ORDER BY created_at DESC").all();
@@ -382,16 +387,18 @@ async function ask(ctx) {
     sid = newId(16);
     await env.CACHE.put(`ask:s:${sid}`, "1", { expirationTtl: ASK.sessionHours * 3600 });
   }
+  // Errors after this point still carry the session, so the next try doesn't resend a spent Turnstile token.
+  const keep = (r) => { r.headers.set("x-ask-sid", sid); return r; };
   const lim = await askLimited(env, ip);
-  if (lim) return fail(lim, 429);
+  if (lim) return keep(fail(lim, 429));
   await ensureSchema(env);
-  if (!(await take(env, EST.ask))) return fail("cap", 429); // free credit guard
+  if (!(await take(env, EST.ask))) return keep(fail("cap", 429)); // free credit guard
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({ model: env.ASK_MODEL || ASK.model, max_tokens: ASK.maxTokens, stream: true, system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral", ttl: "1h" } }], messages: msgs }),
   });
-  if (!res.ok || !res.body) { console.error(JSON.stringify({ ask: res.status })); await settle(env, EST.ask, ASK.model, {}); return fail("model", 422); }
+  if (!res.ok || !res.body) { console.error(JSON.stringify({ ask: res.status })); await settle(env, EST.ask, ASK.model, {}); return keep(fail("model", 422)); }
   const question = msgs[msgs.length - 1].content, page = String(b.page || "").slice(0, 200), src = b.src === "chip" ? "chip" : "typed";
   const log = (answer, meta) => {
     const id = newId(), at = new Date().toISOString(), u = (meta && meta.usage) || {}, model = (meta && meta.model) || ASK.model;

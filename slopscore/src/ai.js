@@ -45,7 +45,7 @@ export async function review(env, { shots, metrics, det, axe, url }) {
   });
   const used = { input_tokens: 0, output_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 };
   const add = (u) => { for (const k of Object.keys(used)) used[k] += Number(u?.[k] || 0); };
-  let out, parsed, last = "", max = 8000;
+  let out, parsed, last = "", max = 8000, lost = false; // lost: a try timed out, so its real cost is unknown
   for (let attempt = 1; attempt <= 3; attempt++) {
     if (attempt > 1) await new Promise((r) => setTimeout(r, 1500 * (attempt - 1)));
     let res;
@@ -56,7 +56,7 @@ export async function review(env, { shots, metrics, det, axe, url }) {
         body: body(max),
         signal: AbortSignal.timeout(100000),
       });
-    } catch (e) { last = `anthropic network: ${String(e && e.message).slice(0, 80)}`; continue; }
+    } catch (e) { last = `anthropic network: ${String(e && e.message).slice(0, 80)}`; lost = true; continue; }
     if (!res.ok) {
       const t = await res.text().catch(() => "");
       let m = t; try { m = JSON.parse(t).error.message; } catch { /* raw */ }
@@ -72,7 +72,8 @@ export async function review(env, { shots, metrics, det, axe, url }) {
       if (out.stop_reason === "max_tokens") max = 12000; // give the answer room to finish next time
     }
   }
-  if (!parsed) { const err = new Error(last || "anthropic failed"); err.usage = used; throw err; }
+  // A timed-out try may still be billed: report no usage, so the booked estimate stays instead of being refunded.
+  if (!parsed) { const err = new Error(last || "anthropic failed"); err.usage = lost ? null : used; throw err; }
   const r = undash(parsed);
   r.issues = (r.issues || []).slice(0, 15).map((x, i) => ({ ...x, id: x.id || `i${i + 1}` }));
   return { ...r, model: out.model || SLOP.model, usage: used };

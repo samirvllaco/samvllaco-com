@@ -44,12 +44,18 @@ export async function hasBudget(env, est) {
 }
 
 // Books the estimate and returns true, or returns false when the call would pass a limit.
+// Check and book in one D1 batch (one transaction), so parallel requests can't all read the same total and pass.
 export async function take(env, est) {
   if (!env.DB) return false;
-  const s = await spent(env), l = limits(env);
-  if (s.total + est > l.total || s.day + est > l.day) return false;
-  await add(env, est);
-  return true;
+  const l = limits(env), day = dayKey();
+  const seed = "INSERT OR IGNORE INTO spend (k, usd) VALUES (?, 0)";
+  const r = await env.DB.batch([
+    env.DB.prepare(seed).bind("total"),
+    env.DB.prepare(seed).bind(day),
+    env.DB.prepare("UPDATE spend SET usd = usd + ? WHERE k = 'total' AND usd + ? <= ? AND (SELECT usd FROM spend WHERE k = ?) + ? <= ?").bind(est, est, l.total, day, est, l.day),
+    env.DB.prepare("UPDATE spend SET usd = usd + ? WHERE k = ? AND changes() > 0").bind(est, day),
+  ]);
+  return !!(r[2] && r[2].meta && r[2].meta.changes);
 }
 
 // Swaps the booked estimate for the real cost.

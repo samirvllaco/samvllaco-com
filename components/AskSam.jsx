@@ -300,17 +300,20 @@ export default function AskSam() {
     setMsgs([...next, { role: "assistant", content: "" }]);
     try {
       const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next, sid: sid.current, token: ts.token, page: path, src }) });
+      // The session comes back on errors too, so a retry never resends a spent check.
+      const s = r.headers.get("x-ask-sid");
+      if (s) { sid.current = s; try { sessionStorage.setItem("ask:sid", s); } catch { /* optional */ } }
       if (!r.ok) {
         const j = await r.json().catch(() => ({}));
         if (j.error === "turnstile") { sid.current = ""; ts.reset(); }
         throw new Error(ERR[j.error] || OFF);
       }
-      const s = r.headers.get("x-ask-sid");
-      if (s) { sid.current = s; try { sessionStorage.setItem("ask:sid", s); } catch { /* optional */ } }
       const rd = r.body.getReader(), dec = new TextDecoder();
       let a = "";
+      // A stream that stalls for 30s ends the answer, so the chat never stays busy for good.
+      const idle = () => new Promise((_, no) => setTimeout(() => no(new Error(OFF)), 30000));
       for (;;) {
-        const { value, done } = await rd.read();
+        const { value, done } = await Promise.race([rd.read(), idle()]).catch((e) => { rd.cancel().catch(() => {}); if (a) return { done: true }; throw e; });
         if (done) break;
         a += dec.decode(value, { stream: true });
         setMsgs([...next, { role: "assistant", content: a }]);
