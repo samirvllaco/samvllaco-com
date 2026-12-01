@@ -8438,3 +8438,21 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 /* The pass's QR is a button: it opens the same zoom as the booking band (owner, 1 Dec 2026). 44px+ target, wipe-free. */
 .bdg-qr-btn { flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: none; cursor: zoom-in; }
 .bdg-qr-btn:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
+/* "You might also like" (case study bar), /polish (owner, 1 Dec 2026: "spacing off"): one 8px inset everywhere: the
+   label's text, the thumbnails and the row hovers all start 16px from the panel edge and end 16px from its foot; rows
+   have 8px padding all round so the hover never touches the picture; corners nest (panel 8, row 4 at its floor, picture
+   4); thumbnails 64x48 (4:3 on the grid); type on the 4px grid (title 14/20, line 12/16, label 11/16). */
+:root:root .case-fab .cf-more { gap: 4px; padding: 8px; }
+:root:root .cf-more-k { padding: 8px 8px 4px; line-height: 16px; }
+:root:root:root .case-fab .cf-more a { gap: 12px; padding: 8px; border-radius: var(--r-sm); align-items: center; }
+:root:root .cf-more img { width: 64px; height: 48px; border-radius: var(--r-sm); }
+:root:root .cf-more b { line-height: 20px; }
+:root:root .cf-more em { margin-top: 4px; line-height: 16px; }
+/* Case study hairlines, /polish (owner, 1 Dec 2026: "spacing off ... audit and tell me before and after"): the line
+   over the facts row sits in the middle (32 above to the buttons, 32 below to the numbers); the first problem in a list
+   has no line of its own under the intro; on phones More work's closing line is 48 from the hire card below it, the
+   same as above it. */
+:root:root .case-facts { margin-top: 12px; padding-top: 32px; }
+:root:root .case-list > li:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 1099px) { :root:root .case-more { margin-bottom: 0; } :root:root .case-wrap { row-gap: 48px; } }
+:root:root .case-head .case-meta { padding-top: 32px; }
