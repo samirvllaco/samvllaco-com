@@ -27,9 +27,12 @@ export default function FormFocus() {
   // 1) On load and on every new page.
   useEffect(() => {
     if (!finePointer() || location.hash) return undefined;
+    // Only contact and message forms take the caret on load (owner, Loom 1 Dec 2026: "we should not focus immediately
+    // ... on insights or other parts, only on contact and messaging"); search fields and tools wait for a click.
+    if (!/^\/(free-audit|book)\/?$/.test(path || "")) return undefined;
     const t = setTimeout(() => {
       if (typing() || window.scrollY > 120) return;
-      const f = fields()[0];
+      const f = fields().filter((el) => el.type !== "search" && !el.closest("[role='search'], .ig-search, .dir-search"))[0];
       if (f) f.focus({ preventScroll: true });
     }, 350);
     return () => clearTimeout(t);

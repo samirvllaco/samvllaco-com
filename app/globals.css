@@ -8933,3 +8933,13 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 .ab-work-all-t { margin: 0 0 8px; max-width: 36ch; color: var(--muted); line-height: 1.6; }
 @media (max-width: 1099px) { .ab-mob { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { :root:root .ab-work .ab-mob .pa-grid:not(.is-desk) { grid-template-columns: minmax(0, 1fr); } :root:root .ab-mob .ab-work-all { padding: 24px; } }
+/* Insights "Newest" title over the featured row (Loom, 1 Dec 2026): the same head as every division, one section gap under
+   the search, 40 (32 on phones) above the cards. */
+:root:root .ig-latest .ig-feat { margin-top: 0; }
+
+/* Services (Loom, 1 Dec 2026: "this also should be consistent left to right alignment"): the head starts at the left
+   edge like the group heads and the work under it. */
+:root:root .svc > .case-head { justify-items: start; text-align: left; margin-inline: 0; }
+:root:root .svc > .case-head > :is(h1, .lede, .case-eyebrow) { margin-left: 0 !important; margin-right: 0 !important; text-align: left; }
+:root:root .svc > .case-head .btn-row { justify-content: start; }
+:root:root:root .svc > .svc-work { padding-block: 0; margin-block: var(--sec) calc(var(--sec) / 2); }

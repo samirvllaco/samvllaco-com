@@ -98,11 +98,17 @@ export default function InsightsGrid({ head }) {
         </section>
       ) : (
         <>
-          <section className="ig-feat" aria-label="Latest stories">
-            <Card a={first} big eager />
-            <div className="ig-side">
-              <Card a={second} eager />
-              <Card a={third} eager />
+          {/* The newest three carry a title like every division (owner, Loom 1 Dec 2026: "show most popular articles,
+              recent articles"); Most read follows as soon as reads are counted. */}
+          {/* The newest three carry a title like every division (owner, Loom 1 Dec 2026: "show most popular articles, recent articles"); Most read leads once reads are counted. */}
+          <section className="ig-sec ig-latest" aria-labelledby="ig-latest">
+            <div className="ig-sec-head"><h2 id="ig-latest">Newest</h2></div>
+            <div className="ig-feat">
+              <Card a={first} big eager />
+              <div className="ig-side">
+                <Card a={second} eager />
+                <Card a={third} eager />
+              </div>
             </div>
           </section>
           {divs.map(([k, label, list], n) => <Division key={k} id={k} title={label} list={list} row={rows[n]} />)}
