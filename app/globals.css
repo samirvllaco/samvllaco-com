@@ -8560,3 +8560,25 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 /* On the blue, secondary words brighten so they stay readable (4.5:1 on the lit foot). */
 @media (hover: hover) and (pointer: fine) { :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover { --muted: var(--gray-100); --gray-400: var(--gray-100); --gray-500: var(--gray-100); } }
 :is(.tl-list a, .hres-card, .mx-tools-row a, .wd-card)::after { opacity: calc(var(--gh-o, 0) * .8); }
+
+/* Square hover, second pass (owner, 1 Dec 2026: "the blue hover should be on top and dots should be all different opacity
+   and animated shiny, not on bottom"): the blue sits at the top of the card and fades down; the squares live in that top
+   band only, each one its own brightness (a 4x4 tile of 16 squares at 20% to 100%), and a shine sweeps across them with a
+   drifting glint while hovered. */
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::before { background: linear-gradient(180deg, var(--blue-550) 0%, var(--blue-900) 42%, transparent 78%); }
+:is(.svc-card, .rs-grid a, .ig-news)::before { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-550) 70%, var(--blue-900)) 0%, var(--blue-900) 45%, transparent 80%); }
+:is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news)::after {
+  inset: -10% -15% 0; transform-origin: 50% 0; transform: perspective(700px) rotateX(24deg) rotateZ(-10deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='5.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.9'/%3E%3Crect x='21.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.35'/%3E%3Crect x='37.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.6'/%3E%3Crect x='53.5' y='5.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='5.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.5'/%3E%3Crect x='21.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='1'/%3E%3Crect x='37.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.25'/%3E%3Crect x='53.5' y='21.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.7'/%3E%3Crect x='5.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.3'/%3E%3Crect x='21.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.65'/%3E%3Crect x='37.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.95'/%3E%3Crect x='53.5' y='37.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.4'/%3E%3Crect x='5.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.8'/%3E%3Crect x='21.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.2'/%3E%3Crect x='37.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='0.55'/%3E%3Crect x='53.5' y='53.5' width='5' height='5' rx='.8' fill='%2362c1fd' fill-opacity='1'/%3E%3C/svg%3E") 0 0 / 64px 64px;
+  -webkit-mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 35%, transparent 70%), linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100%, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40%, linear-gradient(var(--alpha-black-50) 0 0);
+  -webkit-mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  -webkit-mask-composite: source-in, source-over, source-over;
+  mask: linear-gradient(180deg, var(--black) 0%, var(--alpha-black-55) 35%, transparent 70%) intersect, linear-gradient(110deg, transparent 40%, var(--black) 50%, transparent 60%) 100% 0 / 250% 100% add, radial-gradient(closest-side, var(--black), transparent) 0 0 / 50% 40% add, linear-gradient(var(--alpha-black-50) 0 0);
+  mask-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  opacity: var(--gh-o, 0);
+}
+:is(.svc-card, .rs-grid a, .ig-news)::after { opacity: calc(var(--gh-o, 0) * .75); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news):hover::after { animation: gh-shine 2.8s var(--ease-out) infinite; }
+}
+@keyframes gh-shine { 0% { -webkit-mask-position: 0 0, 120% 0, 0 0, 0 0; mask-position: 0 0, 120% 0, 0 0, 0 0; } 100% { -webkit-mask-position: 0 0, -120% 0, 80% 60%, 0 0; mask-position: 0 0, -120% 0, 80% 60%, 0 0; } }
