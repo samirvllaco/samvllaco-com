@@ -22,21 +22,20 @@ export default function GradHover() {
     // blue hover sometimes stays when the mouse leaves").
     const lit = new Set();
     // Every hover transition is 150ms (owner, 1 Dec 2026: "animations should be quick 150ms max").
-    // Sparkles (owner, 1 Dec 2026: "make some shine like sparkle, use gsap"): six small four-point stars per card,
-    // added on first hover. While the card is lit they twinkle one by one at random spots in the top band, where the squares are
+    // Glow dots (owner, 1 Dec 2026: "make some shine like sparkle, use gsap", then "not stars but brighter glowing
+    // dots"): ten round dots with a white core in a blue halo per card, added on first hover. While the card is lit they twinkle one by one at random spots in the top band, where the squares are
     // (grow and turn in, shrink out), each on its own loop, so the light never pulses in step.
-    const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" fill="currentColor"/></svg>';
     const stars = (card) => {
       let box = card.querySelector(":scope > .gh-sp");
-      if (!box) { box = document.createElement("span"); box.className = "gh-sp"; box.setAttribute("aria-hidden", "true"); box.innerHTML = `<i>${STAR}</i>`.repeat(6); card.appendChild(box); }
+      if (!box) { box = document.createElement("span"); box.className = "gh-sp"; box.setAttribute("aria-hidden", "true"); box.innerHTML = "<i></i>".repeat(10); card.appendChild(box); }
       return [...box.children];
     };
     const twinkle = (x, card, el, first) => {
       if (!lit.has(card)) return;
-      x.set(el, { left: `${4 + Math.random() * 92}%`, top: `${3 + Math.random() * 36}%`, rotate: -45 });
+      x.set(el, { left: `${4 + Math.random() * 92}%`, top: `${2 + Math.random() * 26}%` });
       x.timeline({ delay: first ? Math.random() * 0.5 : 0.3 + Math.random() * 1.4, onComplete: () => twinkle(x, card, el) })
-        .to(el, { opacity: 1, scale: 0.6 + Math.random() * 0.5, rotate: 0, duration: 0.15, ease: "back.out(2)" })
-        .to(el, { opacity: 0, scale: 0, rotate: 45, duration: 0.15, ease: "power2.in" }, "+=0.15");
+        .to(el, { opacity: 1, scale: 0.7 + Math.random() * 0.6, duration: 0.15, ease: "back.out(2)" })
+        .to(el, { opacity: 0, scale: 0, duration: 0.15, ease: "power2.in" }, "+=0.3");
     };
     const stage = (card) => card.querySelector(".wd-stage");
     // Leave (a different motion from the enter): the field sinks 16px as it fades, the stars blink out at once and the
