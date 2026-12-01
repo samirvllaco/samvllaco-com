@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MarkerText, Mark } from "./MarkerText";
 import { loadPlugins, reduced } from "../lib/motion";
 
@@ -8,11 +8,20 @@ import { loadPlugins, reduced } from "../lib/motion";
 export default function ScrollText({ text, className, mark }) {
   const ref = useRef(null);
   const words = text.split(" ");
+  // The marker waits for its words (owner, 1 Dec 2026: "show highlights after I see the text and it becomes active
+  // white, not immediately"): it draws once the last word of the marked phrase is fully read, and clears when the
+  // reading point scrolls back before the phrase, so the order is always read, then marked.
+  const [lit, setLit] = useState(false);
+  const litRef = useRef(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const spans = [...el.querySelectorAll("span")];
-    if (reduced()) { spans.forEach((s) => (s.style.opacity = 1)); return; }
+    // Word spans only: an underline mark is itself a span and must not count as a word.
+    const spans = [...el.querySelectorAll("span:not([data-mark])")];
+    const inMark = spans.map((x) => !!x.closest("[data-mark]"));
+    const m0 = inMark.indexOf(true), m1 = inMark.lastIndexOf(true);
+    const mark = (on) => { if (on !== litRef.current) { litRef.current = on; setLit(on); } };
+    if (reduced()) { spans.forEach((s) => (s.style.opacity = 1)); mark(true); return; }
     let raf = 0, tw = null, gone = false, off = null;
     // The story reads itself (owner, 28 Nov 2026, About GSAP idea 1): words go from dim to full as you scroll and the
     // few being "read" right now turn blue. GSAP eases the reading point so it glides. Dim words keep 4.5:1.
@@ -23,6 +32,7 @@ export default function ScrollText({ text, className, mark }) {
         spans[i].style.opacity = (0.6 + 0.4 * k).toFixed(3);
         spans[i].classList.toggle("is-now", k > 0.12 && k < 0.88);
       }
+      if (m1 >= 0) { const k1 = (o.at - m1) / 4; if (k1 >= 1) mark(true); else if (o.at < m0) mark(false); }
     };
     // ScrollTrigger scrubs the reading point from the block's top at 86% of the screen to its foot at 44% (owner, 28 Nov
     // 2026: "do all"); without GSAP a scroll listener sets it straight.
@@ -51,7 +61,7 @@ export default function ScrollText({ text, className, mark }) {
   const a = pre ? pre.split(" ") : [], b = mark.p.split(" "), c = post.trim() ? post.trim().split(" ") : [];
   const glue = post && !post.startsWith(" ") ? c.shift() : "";
   return (
-    <MarkerText>
+    <MarkerText show={lit}>
       <p ref={ref} className={className}>
         {w(a, 0, false)}<Mark type={mark.type} color={mark.color}>{w(b, a.length, true)}</Mark>{glue ? <span>{glue}</span> : null}{c.length ? " " : ""}{w(c, a.length + b.length + 1, true)}
       </p>
