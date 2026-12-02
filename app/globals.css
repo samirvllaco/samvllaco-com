@@ -9643,3 +9643,26 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 @media (max-width: 640px) { .fap-marq { margin: 0 -24px; } :root:root:root .fap-marq .fap-logos li { width: 120px; } }
 :root:root .fa-split .fap-marq { margin: 0 -24px; }
 @media (prefers-reduced-motion: reduce) { :root:root:root .fap-marq .fap-logos { animation: none; } }
+/* Tooltips after grok.com/product/grok (owner, 2 Dec 2026: "tooltips and rich tooltips should be like this, super smoothly
+   animated"). Rich tips (the Fixes method tags) read as a message card: Sam's face and name with the method as a quiet
+   label, his line in full ink, the small screen in its own inner card. Opening lifts 8px from .96 over 300ms on the
+   ease-out curve and the parts rise in reading order (0, 40, 80ms); closing is 150ms. Simple tips share the surface. */
+:root:root .fx-tip { background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--alpha-white-10), 0 24px 48px -12px var(--alpha-black-70), 0 4px 12px var(--alpha-black-35); transform: translateY(8px) scale(.96); transition: opacity .15s var(--ease-out), transform .15s var(--ease-out), visibility 0s .15s; }
+:root:root .fx-tip.is-open { transform: none; transition: opacity .3s var(--ease-out), transform .3s var(--ease-out), visibility 0s; }
+.fx-tip-in { display: grid; gap: 8px; }
+.fx-tip-who { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; line-height: 20px; font-weight: 500; color: var(--content-primary); }
+.fx-tip-who img { width: 20px; height: 20px; border-radius: var(--r-sm); object-fit: cover; }
+:root:root .fx-tip-h { align-items: center; }
+:root:root .fx-tip-h em { font-size: .75rem; line-height: 16px; color: var(--content-tertiary); }
+:root:root .fx-tip-t { color: var(--content-primary); }
+:root:root .fx-tip-ui { border-radius: var(--r-inner); background: var(--surface-card, var(--gray-925)); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-tip.is-open .fx-tip-in > * { animation: ft-rise .35s var(--ease-out) both; }
+  .fx-tip.is-open .fx-tip-in > :nth-child(2) { animation-delay: 40ms; }
+  .fx-tip.is-open .fx-tip-in > :nth-child(3) { animation-delay: 80ms; }
+}
+@keyframes ft-rise { from { translate: 0 8px; clip-path: inset(0 0 100% 0); } }
+/* The simple "Home" tip: the same raised surface, a short lift and scale from its corner. */
+:root:root .brand-tip { background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--alpha-white-10), 0 12px 24px -8px var(--alpha-black-70); transform-origin: 0 0; scale: .96; transition: opacity .15s var(--ease-out), translate .15s var(--ease-out), scale .15s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { :root:root .brand-me:hover .brand-tip { scale: 1; transition-duration: .25s; } }
+:root:root .brand-me:focus-visible .brand-tip { scale: 1; }

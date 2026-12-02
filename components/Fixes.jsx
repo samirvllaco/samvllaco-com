@@ -278,11 +278,17 @@ export default function Fixes() {
           )}
         </div>
         <span className={`fx-tip${tip?.measured ? " is-open" : ""}`} role="tooltip" id="fx-tip" ref={tipEl} style={tip?.measured ? { left: tip.x, top: tip.y, "--ax": `${tip.ax}px` } : undefined}>
-          {tip ? (<>
-            <span className="fx-tip-h"><b>{tip.label}</b><em>How I use it</em></span>
-            <span className="fx-tip-t">{FIX_TIPS[tip.label]}</span>
-            <span className="fx-tip-ui"><TipScreen label={tip.label} /></span>
-          </>) : null}
+          {/* A message card after grok.com/product/grok (owner, 2 Dec 2026: "tooltips and rich tooltips should be like this,
+              super smoothly animated"): who says it, the line, then the small screen; keyed by label so the parts rise
+              in again when the pointer moves to another tag. */}
+          {tip ? (
+            <span className="fx-tip-in" key={tip.label}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <span className="fx-tip-h"><span className="fx-tip-who"><img src="/me/sam-front-480.webp" width="20" height="20" alt="" />Sam</span><em>{tip.label}</em></span>
+              <span className="fx-tip-t">{FIX_TIPS[tip.label]}</span>
+              <span className="fx-tip-ui"><TipScreen label={tip.label} /></span>
+            </span>
+          ) : null}
         </span>
       </div>
       {/* Vertical-only blur for the rolling digits. */}
