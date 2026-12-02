@@ -125,6 +125,10 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Never use a "+" as a pattern or decoration** (corner marks, crosses where lines meet, cross grids). Lines alone carry the structure. A "+" stays only where it means plus (an expand control, "Sam + the book"). `npm run build` fails on `content: "+"` in CSS (`scripts/ds-css.cjs`, plus-deco).
   <!-- 2026-12-01: "remove plus never use as pattern / decoration" -->
 
+## Floating parts never touch (owner, 2 Dec 2026, strict)
+
+- **Two floating parts on one picture (the cursor tag, the logo badge, chips, captions, tooltips) never touch or overlap: at least 12px of clear space between them, always.** When the pointer would push the cursor tag into the badge, the tag sits 12px above it (or beside it when there is no room above). Anything new that floats over a picture gets `data-avoid` so the tag keeps clear of it too (`FollowTag.jsx`). Why: a tag glued to the badge reads as one broken shape. <!-- 2026-12-02: "this can't connect together like this, make rule to never connect" -->
+
 ## Section title to content (owner, 1 Dec 2026, senior designer's Loom, strict)
 
 - **Every section's intro (its title, or the lede under it) sits `--gap-title` above the section's content: 32px, 24px on phones, the same on every page.** It is measured from the last line's baseline: the intro's last line is trimmed to its ink (`text-box: trim-end cap alphabetic`), so the box gap is the gap the eye sees. Title to lede stays `--gap-intro` (12). Why: "this title can be closer to the section ... distance between title and section should be same on all pages". Checked by `scripts/layout.cjs` (content). <!-- 2026-12-01 Loom: "Distance between title and section should be same on all pages" -->

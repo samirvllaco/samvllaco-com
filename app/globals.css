@@ -9239,3 +9239,8 @@ a.ig-see { text-decoration: none; }
 /* A form or a closing path right under an intro keeps --gap-content (DESIGN.md › Section title to content, exceptions). */
 :root:root:root:root:root .rv-box > h2 + p:not(:last-child) { margin-bottom: var(--gap-content); }
 :root:root:root:root .eb-sec.eb-end > .eb-end-sub + * { margin-top: var(--gap-content); }
+/* Insights divisions (owner, 2 Dec 2026: "make titles smaller and numbers"): card-title size, the count small and quiet
+   beside it on the same baseline. */
+:root:root:root .ig-sec-head h2 { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -.02em; }
+:root:root:root .ig-sec-head h2 .t2 { margin-left: 4px; font-size: .875rem; line-height: 1.25rem; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--gray-500); }
+:root:root:root .ig-sec-head .ig-see { font-size: .875rem; }

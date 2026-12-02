@@ -18,10 +18,23 @@ export default function FollowTag({ label = "View case study", drag = false }) {
     const o = { x: 0, y: 0 };
     let qx = null, qy = null;
     const paint = () => { tag.style.setProperty("--fx", `${o.x.toFixed(1)}px`); tag.style.setProperty("--fy", `${o.y.toFixed(1)}px`); };
+    // Floating parts never touch (owner, 2 Dec 2026: "this can't connect together like this, make a rule to never
+    // connect"): the tag keeps GAP clear of the logo badge and anything marked data-avoid in the same picture. When the
+    // pointer would put it against one, it sits GAP above it instead (or beside it when there is no room above).
+    const GAP = 14;
     const at = (e) => {
       const r = box.getBoundingClientRect();
-      const w = tag.offsetWidth / 2 + 12, h = tag.offsetHeight / 2 + 12;
-      return [clamp(e.clientX - r.left, w, r.width - w), clamp(e.clientY - r.top, h, r.height - h)];
+      const tw = tag.offsetWidth / 2, th = tag.offsetHeight / 2, w = tw + 12, h = th + 12;
+      let x = clamp(e.clientX - r.left, w, r.width - w), y = clamp(e.clientY - r.top, h, r.height - h);
+      for (const el of box.querySelectorAll(".wbadge, [data-avoid]")) {
+        if (el === tag || !el.offsetWidth) continue;
+        const b = el.getBoundingClientRect(), L = b.left - r.left - GAP, R = b.right - r.left + GAP, T = b.top - r.top - GAP, B = b.bottom - r.top + GAP;
+        if (x + tw > L && x - tw < R && y + th > T && y - th < B) {
+          if (T - th >= h) y = T - th;
+          else x = R + tw <= r.width - 12 ? R + tw : L - tw;
+        }
+      }
+      return [x, y];
     };
     const enter = (e) => {
       [o.x, o.y] = at(e);
