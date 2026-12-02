@@ -9828,3 +9828,5 @@ html.is-live:root:root:root:root:root:root .ask-pill::before { animation-play-st
   animation: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite;
 }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root :is(.ask-pill, .ask-send)::before { animation: none; } }
+/* The send key's chrome ring stands still until there is something to send (owner, 2 Dec 2026). */
+:root:root:root:root:root:root .ask-send:disabled::before { animation-play-state: paused; }
