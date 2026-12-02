@@ -11,6 +11,10 @@
 //   pad     card padding is on the spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
 //   section consecutive sections are var(--space-section) apart (128px at 1440, 64px on phones).
 //   clip    no form field sits inside a container that clips it (focus rings need 6px of room).
+//   crop    nothing readable is cut (owner's Loom, 3 Dec 2026: "this crops... make sure on any update this never happens
+//           again"): a field, button, heading, label or line of text is never partly outside a box that hides overflow,
+//           its own text never overflows a box that hides it (unless it ends in an ellipsis or a line clamp), and a
+//           field's line box is never shorter than its text.
 //   h1      the page title is plain text: no image, icon or video inside it (owner, 1 Dec 2026).
 //   current every header and menu link to the page you are on carries aria-current="page" (owner, 1 Dec 2026).
 // Prints one line per problem and exits 1 when there are any. Desktop (1440) and phone (390).
@@ -207,6 +211,37 @@ function check(vw) {
       const er = e.getBoundingClientRect();
       if (fr.left - er.left < 6 || er.right - fr.right < 6 || fr.top - er.top < 6 || er.bottom - fr.bottom < 6) { bad.push(`clip   ${name(e)} clips ${name(f)}`); break; }
     }
+  }
+  // crop   nothing readable is cut (owner's Loom, 3 Dec 2026: "make sure on any update this never happens again").
+  const hides = (c) => /hidden|clip/.test(c.overflowX + c.overflowY);
+  const masked = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const c = getComputedStyle(a); if ((c.maskImage || c.webkitMaskImage || "none") !== "none") return true; } return false; };
+  const skip = (e) => masked(e) || e.closest("[aria-hidden=true], [hidden], dialog:not([open]), .sr-only, [data-drag], .wl, .loop, .marquee, .ticker, .rv-mask, .hr-l, .site-footer .wall, .tool-track");
+  const reads = "main input:not([type=hidden]):not([type=range]):not([type=checkbox]):not([type=radio]), main textarea, main select, main button, main a[class*=btn], main h1, main h2, main h3, main label, main p";
+  for (const e of document.querySelectorAll(reads)) {
+    if (!seen(e) || skip(e)) continue;
+    const r = box(e); if (r.width < 8 || r.height < 8) continue;
+    // cut by an ancestor that hides overflow (scroll rows are skipped: they hide on purpose and scroll)
+    for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+      const c = getComputedStyle(a); if (!hides(c)) continue;
+      const ar = box(a); if (ar.width < 2 || ar.height < 2) break;
+      const outX = Math.max(0, ar.left - r.left) + Math.max(0, r.right - ar.right), outY = Math.max(0, ar.top - r.top) + Math.max(0, r.bottom - ar.bottom);
+      const partX = outX > 1 && outX < r.width - 1, partY = outY > 1 && outY < r.height - 1;
+      if (partX || partY) bad.push(`crop   ${where(e)}${name(a)} cuts ${name(e)} by ${Math.round(Math.max(outX, outY))}px`);
+      break;
+    }
+    // its own text overflows a box that hides it
+    const c = getComputedStyle(e);
+    if (hides(c) && c.textOverflow !== "ellipsis" && c.webkitLineClamp === "none" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) {
+      const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t, cut = 0;
+      while ((t = w.nextNode())) {
+        if (!t.textContent.trim() || getComputedStyle(t.parentElement).visibility === "hidden" || t.parentElement.closest("[aria-hidden=true]")) continue;
+        const rg = document.createRange(); rg.selectNodeContents(t);
+        for (const q of rg.getClientRects()) cut = Math.max(cut, r.left - q.left, q.right - r.right, r.top - q.top, q.bottom - r.bottom);
+      }
+      if (cut > 1) bad.push(`crop   ${where(e)}${name(e)} cuts its own text by ${Math.round(cut)}px`);
+    }
+    // a field shorter than its text
+    if (/^(INPUT|SELECT)$/.test(e.tagName)) { const inner = e.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom); if (inner + 1 < parseFloat(c.fontSize)) bad.push(`crop   ${where(e)}${name(e)} is shorter than its text (${Math.round(inner)} < ${c.fontSize})`); }
   }
   // h1     the page title is plain text (owner, 1 Dec 2026: "use normal title remove logos and animations here").
   for (const h of document.querySelectorAll("main h1")) if (h.querySelector("img, svg, video, picture, canvas")) bad.push(`h1     ${name(h)} holds an image or icon`);

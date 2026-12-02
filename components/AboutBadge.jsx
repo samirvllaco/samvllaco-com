@@ -12,6 +12,25 @@ import { useQrZoom } from "./QrZoom";
 export default function AboutBadge({ children }) {
   const root = useRef(null);
   const qr = useQrZoom();
+  // The photo turns toward the pointer (owner, 3 Dec 2026: "animate those pictures smoothly depending on where the cursor
+  // goes left or right"): three frames of one shoot (left, front, right), lined up on the head and neck, so a switch is
+  // only a 200ms crossfade of the face. A quarter of the card width left or right of its centre turns it; it comes back
+  // a little nearer the middle, so it never flickers on the line. Mouse and pen anywhere on the page, touch while dragging.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || reduced()) return undefined;
+    let look = "c", raf = 0, px = null;
+    const pick = () => {
+      raf = 0; if (px === null) return;
+      const r = el.querySelector(".bdg-card").getBoundingClientRect();
+      const d = (px - (r.left + r.width / 2)) / r.width;
+      const next = look === "l" ? (d > -0.15 ? (d > 0.25 ? "r" : "c") : "l") : look === "r" ? (d < 0.15 ? (d < -0.25 ? "l" : "c") : "r") : d < -0.25 ? "l" : d > 0.25 ? "r" : "c";
+      if (next !== look) { look = next; el.dataset.look = look; }
+    };
+    const move = (e) => { px = e.clientX; if (!raf) raf = requestAnimationFrame(pick); };
+    addEventListener("pointermove", move, { passive: true });
+    return () => { removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
+  }, []);
   useEffect(() => {
     const el = root.current;
     if (!el || reduced()) return undefined;

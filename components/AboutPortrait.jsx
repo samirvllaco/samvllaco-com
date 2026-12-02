@@ -159,7 +159,10 @@ export default function AboutPortrait() {
     <figure className="ap" ref={box}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <span className="ap-pic">
-      <img ref={img} draggable={false} src="/me/sam-front-840.webp?v=1" srcSet="/me/sam-front-480.webp?v=1 480w, /me/sam-front-840.webp?v=1 840w, /me/sam-front-1254.webp?v=1 1254w" sizes="(max-width: 860px) 100vw, 440px" width="1254" height="1254" alt="Sam Vllaco, front facing, in a black t-shirt" fetchPriority="high" decoding="async" />
+      <img ref={img} draggable={false} src="/me/sam-look-c-720.webp?v=1" srcSet="/me/sam-look-c-400.webp?v=1 400w, /me/sam-look-c-720.webp?v=1 720w" sizes="(max-width: 860px) 100vw, 320px" width="720" height="720" alt="Sam Vllaco, front facing, in a black t-shirt" fetchPriority="high" decoding="async" />
+      {/* The same shoot turned left and right (owner, 3 Dec 2026: "animate those pictures depending on where the cursor
+          goes"); AboutBadge picks one with data-look on the pass. Decorative copies of the photo above. */}
+      {["l", "r"].map((k) => <img key={k} className={`ap-look ap-look-${k}`} draggable={false} src={`/me/sam-look-${k}-720.webp?v=1`} srcSet={`/me/sam-look-${k}-400.webp?v=1 400w, /me/sam-look-${k}-720.webp?v=1 720w`} sizes="(max-width: 860px) 100vw, 320px" width="720" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async" />)}
       </span>
       {ALL ? <span className="ap-layers" aria-hidden="true">
         {LAYERS.filter((L) => DRAW.includes(L[0])).map((L, i) => {

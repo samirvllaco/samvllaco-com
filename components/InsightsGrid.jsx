@@ -106,6 +106,8 @@ export default function InsightsGrid({ head, meta = {} }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [tryN, setTryN] = useState(0);
+  const [rolled, setRolled] = useState(false);
+  const tryP = rolled ? (tryN + TRY.length - 1) % TRY.length : tryN;
   const [focus, setFocus] = useState(false);
   const [open, setOpen] = useState({});
   const bar = useRef(null);
@@ -113,7 +115,7 @@ export default function InsightsGrid({ head, meta = {} }) {
   useEffect(() => { try { const v = new URLSearchParams(location.search).get("q"); if (v) setQ(v); } catch {} }, []);
   useEffect(() => {
     if (q || focus || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const id = setInterval(() => setTryN((n) => (n + 1) % TRY.length), 2600);
+    const id = setInterval(() => { setRolled(true); setTryN((n) => (n + 1) % TRY.length); }, 4000);
     return () => clearInterval(id);
   }, [q, focus]);
   // The topic heads stick right under the bar, so the bar's height is kept as a variable.
@@ -161,7 +163,7 @@ export default function InsightsGrid({ head, meta = {} }) {
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.75" /><path d="M15.5 15.5 21 21" /></svg>
             <span className="sr-only">Search {ARTICLES.length} stories</span>
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)} placeholder="" aria-describedby="ig2-try" />
-            {q ? null : <span className="ig2-ph" id="ig2-try" aria-hidden="true">Search {ARTICLES.length} stories, try <span className="ig2-ph-w"><em key={tryN}>{TRY[tryN]}</em></span></span>}
+            {q ? null : <span className="ig2-ph" id="ig2-try" aria-hidden="true">Search {ARTICLES.length} stories, try <span className="ig2-ph-w">{tryN !== tryP ? <em key={`o${tryP}`} className="is-out">{TRY[tryP]}</em> : null}<em key={tryN}>{TRY[tryN]}</em></span></span>}
           </label>
           {focus && !q ? (
             <div className="ig2-sug" role="group" aria-label="Try a search">
