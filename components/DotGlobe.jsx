@@ -13,19 +13,50 @@ export default function DotGlobe() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, stop = null, on = false; const t0 = performance.now();
     const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    // Reads as a solid ball (owner, 2 Dec 2026: "keep globe same but make it more 3D and noticeable that it is 3D"): a dark
+    // body lit from the top left with a soft blue rim, the far side's dots faint through it, front dots that grow and
+    // brighten toward the viewer and the light, and a small glint.
+    const L = [-0.5, 0.55, 0.67];
     const draw = (now) => {
-      const lon = -10 + ((now - t0) / 1000) * 4, c0 = 24 * RAD, R = w * 0.5, cx = w / 2, cy = h / 2;
+      const lon = -10 + ((now - t0) / 1000) * 4, c0 = 24 * RAD, R = w * 0.46, cx = w / 2, cy = h / 2;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = getComputedStyle(cv).color;
+      const ink = getComputedStyle(cv).color;
+      const pts = [];
       for (let i = 0; i < DOTS.length; i++) {
         const p = DOTS[i][0] * RAD, l = (DOTS[i][1] - lon) * RAD;
         const z = Math.sin(p) * Math.sin(c0) + Math.cos(p) * Math.cos(l) * Math.cos(c0);
-        if (z <= 0.02) continue;
         const x = Math.cos(p) * Math.sin(l), y = Math.sin(p) * Math.cos(c0) - Math.cos(p) * Math.cos(l) * Math.sin(c0);
-        ctx.globalAlpha = 0.15 + 0.6 * z;
-        ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, 1.15, 0, 7); ctx.fill();
+        pts.push(x, y, z);
       }
+      // far side, faint and small, seen through the body
+      ctx.fillStyle = ink;
+      for (let i = 0; i < pts.length; i += 3) {
+        const z = pts[i + 2]; if (z > -0.02) continue;
+        ctx.globalAlpha = 0.05 + 0.05 * -z;
+        ctx.beginPath(); ctx.arc(cx - pts[i] * R, cy - pts[i + 1] * R, 0.7, 0, 7); ctx.fill();
+      }
+      // the body: lit from the top left, dark at the limb
       ctx.globalAlpha = 1;
+      const body = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.05, cx, cy, R);
+      body.addColorStop(0, "rgba(64, 68, 78, .55)"); body.addColorStop(0.55, "rgba(22, 23, 28, .72)"); body.addColorStop(1, "rgba(8, 8, 10, .9)");
+      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+      // atmosphere: a thin blue rim that fades out
+      const rim = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.08);
+      rim.addColorStop(0, "rgba(98, 193, 253, 0)"); rim.addColorStop(0.45, "rgba(98, 193, 253, .22)"); rim.addColorStop(1, "rgba(98, 193, 253, 0)");
+      ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R * 1.08, 0, 7); ctx.fill();
+      // near side: size and light by depth and by the angle to the light
+      ctx.fillStyle = ink;
+      for (let i = 0; i < pts.length; i += 3) {
+        const x = pts[i], y = pts[i + 1], z = pts[i + 2]; if (z <= 0.02) continue;
+        const lit = Math.max(0, x * L[0] + y * L[1] + z * L[2]);
+        ctx.globalAlpha = Math.min(1, 0.1 + 0.85 * lit * (0.4 + 0.6 * z));
+        ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, 0.55 + 1.15 * z, 0, 7); ctx.fill();
+      }
+      // glint
+      ctx.globalAlpha = 1;
+      const g = ctx.createRadialGradient(cx - R * 0.42, cy - R * 0.48, 0, cx - R * 0.42, cy - R * 0.48, R * 0.5);
+      g.addColorStop(0, "rgba(255, 255, 255, .14)"); g.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
     };
     // Turns on the shared GSAP clock (lib/motion.js loop) while on screen (owner, 28 Nov 2026, GSAP "do all").
     const run = (go) => { if (go && !stop) stop = loop(draw); if (!go && stop) { stop(); stop = null; } };

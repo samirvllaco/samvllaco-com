@@ -9699,3 +9699,9 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 .b3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s var(--ease-out); }
 .b3d.is-3d canvas { opacity: 1; }
 .bx2 .gk-rate { flex-wrap: wrap; row-gap: 4px; } .bx2 .gk-rate span:last-child { white-space: nowrap; }
+
+/* Reviews globe card (owner, 2 Dec 2026: "keep globe same but make it more 3D and noticeable, card can be slightly
+   wider to show things beautifully"): the card grows by 80px and the globe by a step, so more of the lit ball shows. */
+:root:root:root .tm-wrap .tm-world { width: min(800px, calc(100% - 32px)); }
+:root:root:root .tm-world .dg { width: 440px; height: 440px; right: -96px; top: -48px; -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--black) 32%); mask-image: linear-gradient(90deg, transparent 0, var(--black) 32%); }
+@media (max-width: 720px) { :root:root:root .tm-world .dg { width: 340px; height: 340px; right: -210px; top: -24px; opacity: .7; } }
