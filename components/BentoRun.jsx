@@ -246,44 +246,49 @@ export default function BentoRun({ at }) {
         // builds and a pointer presses the button. Words move only inside clips. Loops while live and on screen.
         const dd = sec.querySelector(".dd");
         if (dd) {
-          const sel = dd.querySelector(".dd-sel"), lines = dd.querySelectorAll(".dd-ln"), dots = dd.querySelectorAll(".dd-link i"), links = dd.querySelectorAll(".dd-link");
-          const browser = dd.querySelector(".dd-browser"), card = dd.querySelector(".dd-card-live"), btn = card.querySelector(".dd-btn"), ring = card.querySelector(".dd-ring"), cur = dd.querySelector(".dd-cur");
+          // Four panes (owner, 2 Dec 2026: design, code, SEO, audit): the design selection opens, the code types in, the
+          // product's search result climbs from third to first, then the live card builds, two audit pins pop and the
+          // checks tick. Everything returns to its start at the end, so the loop restarts without a jump.
+          const sel = dd.querySelector(".dd-sel"), lines = dd.querySelectorAll(".dd-ln");
+          const others = [...dd.querySelectorAll(".dd-r:not(.dd-mine)")], mine = dd.querySelector(".dd-mine");
+          const card = dd.querySelector(".dd-card-live"), pins = dd.querySelectorAll(".dd-pin"), checks = dd.querySelectorAll(".dd-checks li");
           const stages = dd.querySelectorAll(".dd-stage"), caps = dd.querySelectorAll(".dd-pane figcaption");
-          // Phones: the panes share one stage (links hidden), so each step wipes in over the last.
-          const stacked = () => links[0].offsetWidth === 0;
+          // Phones: the panes share one stage, so each step wipes in over the last.
+          const stacked = () => matchMedia("(max-width: 719px)").matches;
           const shut = () => (stacked() ? "inset(0 0 0 100%)" : "inset(0 0 0 0%)");
           const dim = getComputedStyle(caps[0]).color, lit = "#f5f5f7";
-          const run = (dot, link) => g.fromTo(dot, { x: 0, opacity: 1 }, { x: () => link.offsetWidth, duration: 0.45, ease: "power2.inOut" });
-          const at = (f) => () => { const b = browser.getBoundingClientRect(), r = btn.getBoundingClientRect(); return f(b, r); };
-          const tl = g.timeline({ repeat: -1, repeatDelay: 1.4, paused: true })
+          const step = () => mine.offsetHeight + 4;
+          const tl = g.timeline({ repeat: -1, repeatDelay: 1.2, paused: true })
             .set(sel, { clipPath: "inset(50% 50% 50% 50%)" })
             .set(lines, { clipPath: "inset(0 100% 0 0)" })
-            .set(dots, { opacity: 0, x: 0, y: 0 })
+            .set([mine, ...others], { y: 0 })
             .set(card, { clipPath: "inset(0 0 100% 0 round 8px)", y: 10 })
-            .set(cur, { opacity: 0, x: at((b) => b.width - 24), y: at((b) => b.height - 20) })
-            .set(ring, { opacity: 0, scale: 1 })
-            .set([stages[1], stages[2]], { clipPath: shut })
+            .set(pins, { scale: 0 })
+            .set(checks, { clipPath: "inset(0 100% 0 0)" })
+            .set([stages[1], stages[2], stages[3]], { clipPath: shut })
             .set(caps, { color: dim })
             .to(caps[0], { color: lit, duration: 0.3, ease: "none" }, 0.2)
             .to(sel, { clipPath: "inset(-40px -40px -40px -40px)", duration: 0.5, ease: "power3.out" }, 0.2)
-            .add(run(dots[0], links[0]), ">0.15")
-            .to(dots[0], { opacity: 0, duration: 0.15 }, ">-0.05")
-            .to(stages[1], { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power3.inOut" }, "<")
+            .to(stages[1], { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power3.inOut" }, ">0.3")
             .to(caps[1], { color: lit, duration: 0.3, ease: "none" }, "<")
-            .to(lines, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "none", stagger: 0.14 }, ">-0.05")
-            .add(run(dots[1], links[1]), ">0.1")
-            .to(dots[1], { opacity: 0, duration: 0.15 }, ">-0.05")
-            .to(stages[2], { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power3.inOut" }, "<")
+            .to(lines, { clipPath: "inset(0 0% 0 0)", duration: 0.24, ease: "none", stagger: 0.12 }, ">-0.05")
+            .to(stages[2], { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power3.inOut" }, ">0.2")
             .to(caps[2], { color: lit, duration: 0.3, ease: "none" }, "<")
+            .to(mine, { y: () => -2 * step(), duration: 0.8, ease: "power3.inOut" }, ">0.1")
+            .to(others, { y: () => step(), duration: 0.8, ease: "power3.inOut" }, "<")
+            .to(stages[3], { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power3.inOut" }, ">0.2")
+            .to(caps[3], { color: lit, duration: 0.3, ease: "none" }, "<")
             .to(card, { clipPath: "inset(0 0 0% 0 round 8px)", y: 0, duration: 0.55, ease: "power3.out" }, ">-0.05")
-            .to(cur, { opacity: 1, duration: 0.2, ease: "none" }, ">-0.1")
-            .to(cur, { x: at((b, r) => r.left - b.left + r.width * 0.6), y: at((b, r) => r.top - b.top + r.height * 0.5), duration: 0.9, ease: "power3.inOut" }, "<")
-            .to(btn, { scale: 0.94, duration: 0.12, ease: "power2.out" })
-            .to(btn, { scale: 1, duration: 0.45, ease: "back.out(3)" })
-            .fromTo(ring, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.35, duration: 0.7, ease: "power2.out" }, "<")
-            .to(cur, { opacity: 0, duration: 0.3, ease: "none" }, "+=0.9")
-            .to(caps, { color: dim, duration: 0.4, ease: "none" }, "+=0.4")
-            .to([stages[2], stages[1]], { clipPath: shut, duration: 0.5, ease: "power3.inOut", stagger: 0.15 }, "<");
+            .to(pins, { scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: 0.15 }, ">-0.1")
+            .to(checks, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power2.out", stagger: 0.12 }, ">-0.1")
+            .to(caps, { color: dim, duration: 0.4, ease: "none" }, "+=1.6")
+            .to([mine, ...others], { y: 0, duration: 0.5, ease: "power3.inOut" }, "<")
+            .to(pins, { scale: 0, duration: 0.25, ease: "power2.in" }, "<")
+            .to(checks, { clipPath: "inset(0 100% 0 0)", duration: 0.25, ease: "power2.in" }, "<")
+            .to(card, { clipPath: "inset(0 0 100% 0 round 8px)", y: 10, duration: 0.4, ease: "power2.in" }, "<")
+            .to(lines, { clipPath: "inset(0 100% 0 0)", duration: 0.3, ease: "power2.in" }, "<")
+            .to(sel, { clipPath: "inset(50% 50% 50% 50%)", duration: 0.3, ease: "power2.in" }, "<")
+            .to([stages[3], stages[2], stages[1]], { clipPath: shut, duration: 0.5, ease: "power3.inOut", stagger: 0.15 }, "<");
           tls.push(tl);
           const ro = new ResizeObserver(() => tl.invalidate());
           ro.observe(dd);
@@ -292,6 +297,64 @@ export default function BentoRun({ at }) {
           const syncD = () => { if (seenD && liveD) tl.play(); else tl.pause(); };
           offs.push(onLive(() => { liveD = true; syncD(); }));
           offs.push(watch(dd, (v) => { seenD = v; syncD(); }, { threshold: 0.3 }));
+        }
+        // Grok-style cells (owner, 2 Dec 2026: "bentos should have illustrations like this ... super smoothly animated").
+        // The checks log streams: every 2.6s the oldest row comes back on top with the time moved on, rising out of a
+        // clip while the others slide down one row. The turnaround line fills from the request to the delivery while
+        // its hours count up. Both play once in view; the log loops only while live and on screen.
+        const log = sec.querySelector(".gk-log ol");
+        if (log) {
+          let t = 0, seenL = false, liveL = false, timer = 0, clock = 10 * 3600 + 41 * 60 + 7;
+          const fmt = (n) => [Math.floor(n / 3600), Math.floor(n / 60) % 60, n % 60].map((v) => String(v).padStart(2, "0")).join(":");
+          const tick = () => {
+            const rows = log.children, last = rows[rows.length - 1], h = rows[0].getBoundingClientRect().height;
+            clock += 3 + (t++ % 4) * 2;
+            last.querySelector("time").textContent = fmt(clock);
+            log.prepend(last);
+            g.fromTo([...log.children].slice(1), { y: -h }, { y: 0, duration: 0.6, ease: "power3.out" });
+            g.fromTo(last, { clipPath: "inset(0 0 100% 0)", y: -8 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", clearProps: "clipPath" });
+          };
+          const syncL = () => { clearInterval(timer); if (seenL && liveL) timer = setInterval(tick, 2600); };
+          offs.push(() => clearInterval(timer));
+          offs.push(onLive(() => { liveL = true; syncL(); }));
+          offs.push(watch(log, (v) => { seenL = v; syncL(); }, { threshold: 0.3 }));
+        }
+        // Cards in the Grok-style cells rise into place once, in reading order.
+        // Checked on scroll (like Delight): a shared observer missed some cells, which left their cards clipped shut.
+        const gkWait = [];
+        sec.querySelectorAll(".gk").forEach((cell) => {
+          const parts = cell.querySelectorAll(".gk-ask, .gk-card, .gk-rate, .gk-run, .gk-bar");
+          if (!parts.length || cell.getBoundingClientRect().top < innerHeight * 0.85) return;
+          g.set(parts, { y: 16, clipPath: "inset(0 0 100% 0)" });
+          gkWait.push([cell, parts]);
+        });
+        if (gkWait.length) {
+          let raf = 0;
+          const check = () => {
+            raf = 0;
+            for (let k = gkWait.length - 1; k >= 0; k--) {
+              const [cell, parts] = gkWait[k];
+              if (cell.getBoundingClientRect().top < innerHeight * 0.85) {
+                gkWait.splice(k, 1);
+                g.to(parts, { y: 0, clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "power3.out", stagger: (j) => [0, 0.09, 0.16, 0.21, 0.24, 0.26, 0.275, 0.285, 0.29, 0.295][Math.min(j, 9)], clearProps: "clipPath,transform" });
+              }
+            }
+            if (!gkWait.length) { removeEventListener("scroll", onS); removeEventListener("resize", onS); }
+          };
+          const onS = () => { if (!raf) raf = requestAnimationFrame(check); };
+          addEventListener("scroll", onS, { passive: true }); addEventListener("resize", onS); onS();
+          offs.push(() => { removeEventListener("scroll", onS); removeEventListener("resize", onS); cancelAnimationFrame(raf); });
+        }
+        const run = sec.querySelector(".gk-run");
+        if (run) {
+          const fill = run.querySelector("i"), hrs = run.querySelector("b"), o = { v: 0 };
+          g.set(fill, { scaleX: 0, transformOrigin: "0 50%" });
+          const off = watch(run, (on) => {
+            if (!on) return; off();
+            g.to(fill, { scaleX: 1, duration: 1.6, ease: "power2.inOut", delay: 0.5 });
+            g.to(o, { v: 46, duration: 1.6, ease: "power2.inOut", delay: 0.5, onUpdate: () => { hrs.textContent = `${Math.round(o.v)}h`; } });
+          }, { threshold: 0.4 });
+          offs.push(off);
         }
         // Turnaround line.
         const track = sec.querySelector(".bt-track");

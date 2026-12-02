@@ -9555,3 +9555,82 @@ a.ig-see { text-decoration: none; }
 html:has(.sx-rpage) .site-header { transition: translate .35s var(--ease-out); }
 html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 @media (prefers-reduced-motion: reduce) { html:has(.sx-rpage) .site-header { transition: none; } }
+
+/* Home bento, Grok-style illustrations (owner, 2 Dec 2026: "bentos should have illustrations like this, super smoothly
+   animated", grok.com/product/grok; the big cell is Design, code, SEO and audit and the Design and code row is gone).
+   Each cell: title (28/36) with a small caps label on the right, one muted line, then real-looking UI cards at the foot.
+   Cards: raised surface, 8% edge, --r-card, 16 inside; the cells keep the hairline grid. */
+.bx2-grid { grid-template-areas: "a a b c" "a a e e" "t t t t"; }
+@media (max-width: 1099px) { .bx2-grid { grid-template-areas: "a a" "b c" "e e" "t t"; } }
+@media (max-width: 719px) { .bx2-grid { grid-template-areas: "a" "b" "c" "e" "t"; } }
+:root:root .bx2 .gk { display: flex; flex-direction: column; gap: 12px; padding: 32px; overflow: hidden; }
+@media (max-width: 719px) { :root:root .bx2 .gk { padding: 24px; } }
+.gk-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+:root:root:root .bx2 .gk .gk-h h3 { margin: 0; font-size: 1.75rem; line-height: 36px; font-weight: 500; letter-spacing: -.02em; color: var(--content-primary); }
+.gk-k { flex: none; font-size: .75rem; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--content-tertiary); }
+:root:root:root .bx2 .gk .gk-d { margin: 0; max-width: 36ch; font-size: 1rem; line-height: 24px; color: var(--content-secondary); }
+.gk-vis { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--gap-grid); margin-top: 20px; min-height: 0; }
+.gk-card { position: relative; padding: 16px; border-radius: var(--r-card); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--alpha-white-08), 0 16px 32px -20px var(--alpha-black-80); }
+.gk-card p { margin: 0; }
+.gk-ask { align-self: flex-end; max-width: 80%; margin: 0; padding: 12px 16px; border-radius: var(--r-card); font-size: .9375rem; line-height: 20px; color: var(--content-primary); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
+.gk-sm { font-size: .8125rem; line-height: 20px; color: var(--content-tertiary); }
+.gk-big { font-size: 2rem; line-height: 40px; font-weight: 500; letter-spacing: -.03em; color: var(--content-primary); font-variant-numeric: tabular-nums; }
+.gk-sub { font-size: .875rem; line-height: 20px; color: var(--content-secondary); }
+.gk-q { font-size: 1rem; line-height: 24px; color: var(--content-primary); }
+/* Experience: the answer card stands in front of the bars, which run off the cell's foot. */
+.gk-years { justify-content: flex-start; }
+.gk-who { display: flex; align-items: center; gap: 8px; font-size: .8125rem; line-height: 20px; color: var(--content-secondary); }
+.gk-who img { width: 16px; height: 16px; border-radius: var(--r-sm); object-fit: cover; }
+.gk-who span { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--content-tertiary); }
+.gk-ans { z-index: 1; margin-right: 24px; }
+@media (min-width: 720px) { .gk-ans .gk-sub { min-height: 40px; } }
+.gk-bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 8px; height: 120px; margin: -48px -32px -32px 0; }
+.gk-bar { height: var(--h); padding: 0; border: 0; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--gray-800); cursor: pointer; transition: background-color .25s var(--ease-out); }
+.gk-bar.is-now { background: var(--blue-500); }
+.gk-bar.is-on:not(.is-now) { background: var(--gray-600); }
+.gk-bar:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 2px; }
+@media (max-width: 719px) { .gk-bars { margin-right: -24px; margin-bottom: -24px; } }
+/* Clients: an approval card with the next client, then the rating. */
+.gk-ok .gk-big { margin-top: 4px; }
+.gk-acts { display: flex; align-items: center; gap: 12px; margin-top: 16px !important; }
+.gk-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--r-sm); font-size: .875rem; font-weight: 500; color: var(--white); background: var(--blue-500); text-decoration: none; }
+.gk-link { font-size: .875rem; color: var(--content-secondary); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .gk-btn:hover { background: var(--blue-550); } .gk-link:hover { color: var(--content-primary); } }
+.gk-rate { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .875rem; line-height: 20px; color: var(--content-secondary); }
+.gk-rate b { font-weight: 500; color: var(--content-primary); }
+.gk-stars { letter-spacing: 2px; color: var(--star); }
+/* Turnaround: the request, a line that fills with the hours, the delivery. */
+.gk-turn { flex-direction: row; align-items: center; justify-content: flex-start; }
+.gk-turn .gk-card { flex: 1 1 0; min-width: 0; }
+.gk-done { box-shadow: inset 0 0 0 1px var(--alpha-blue-35), 0 16px 32px -20px var(--alpha-blue-35); }
+.gk-run { position: relative; flex: none; align-self: center; display: grid; justify-items: center; gap: 4px; width: 72px; }
+.gk-run::before { content: ""; width: 100%; height: 2px; border-radius: 1px; background: var(--alpha-white-12); }
+.gk-run i { position: absolute; left: 0; top: 0; width: 100%; height: 2px; border-radius: 1px; background: var(--blue-300); box-shadow: 0 0 8px var(--alpha-blue-70); }
+.gk-run b { font-size: .8125rem; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--blue-300); }
+@media (max-width: 719px) { .gk-turn { flex-direction: column; } .gk-run { width: auto; height: 32px; } .gk-run::before, .gk-run i { width: 2px; height: 100%; } }
+/* The big cell: the request, the code change, the live checks. */
+.gk-code { align-self: flex-start; width: min(100%, 400px); padding: 0; overflow: hidden; }
+.gk-file { display: flex; justify-content: space-between; padding: 12px 16px 0; font-size: .8125rem; line-height: 20px; color: var(--content-secondary); }
+.gk-file b { font-weight: 500; color: var(--blue-300); }
+.gk-code pre { display: grid; margin: 0; padding: 8px 8px 12px; font: 500 .8125rem/24px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--gray-200, var(--gray-100)); white-space: pre; overflow: hidden; }
+.gk-code pre span { padding: 0 8px; border-radius: var(--r-sm); }
+.gk-code pre .is-add { color: var(--blue-300); background: color-mix(in srgb, var(--blue-300) 10%, transparent); }
+.gk-log { padding: 0; overflow: hidden; }
+.gk-log-h { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: .8125rem; line-height: 20px; color: var(--content-secondary); box-shadow: inset 0 -1px 0 var(--alpha-white-06); }
+.gk-live { display: inline-flex; align-items: center; gap: 8px; }
+.gk-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--status-live); }
+.gk-log ol { display: grid; margin: 0; padding: 4px 0; list-style: none; overflow: hidden; height: calc(6 * 40px + 8px); }
+.gk-log li { display: grid; grid-template-columns: 64px 56px 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; height: 40px; padding: 0 16px; font-size: .8125rem; line-height: 20px; color: var(--content-secondary); white-space: nowrap; }
+.gk-log time, .gk-log code { font: 500 .75rem/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--content-tertiary); font-variant-numeric: tabular-nums; }
+.gk-log code { color: var(--content-secondary); }
+.gk-tag { justify-self: start; display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-sm); font-size: .75rem; line-height: 16px; font-weight: 500; color: var(--content-primary); background: var(--alpha-white-06); }
+.gk-what { overflow: hidden; text-overflow: ellipsis; color: var(--content-primary); }
+.gk-log b { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--blue-300); }
+.gk-log b svg, .gk-log b svg path { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 719px) { .gk-log li { grid-template-columns: 56px minmax(0, 1fr) auto; } .gk-log time, .gk-log code { display: none; } }
+:root:root:root .bx2 .gk-tb .gk-h h3 { margin: 0; font-size: 1.75rem; line-height: 36px; font-weight: 500; letter-spacing: -.02em; color: var(--content-primary); }
+:root:root:root .bx2 .gk-tb .gk-d { margin: 12px 0 0; max-width: 36ch; font-size: 1rem; line-height: 24px; color: var(--content-secondary); }
+:root:root .bx2 .gk-tb { padding: 32px; }
+@media (max-width: 719px) { :root:root .bx2 .gk-tb { padding: 24px; } }
+@media (max-width: 719px) { .gk-run { justify-items: start; padding-left: 50%; } .gk-run::before, .gk-run i { position: absolute; left: 50%; top: 0; } .gk-run b { margin-left: 12px; align-self: center; } }
+.gk-ok { padding-bottom: 12px; }

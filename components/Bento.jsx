@@ -1,13 +1,11 @@
-import { LAST_YEAR, FIRST_YEAR, factOf } from "../lib/years";
 import Link from "next/link";
 import Toolbox from "./Toolbox";
 import DesignDev from "./DesignDev";
-import CountUp from "./CountUp";
+import GkYears from "./GkYears";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
 import fs from "node:fs";
 import path from "node:path";
-import { ORBIT_CHIPS, orbitAt, orbitTf } from "../lib/orbit";
 
 // Work deck cut-outs live in public/work/cut/ under the screen's base name. When the work list moves to new shots
 // ("-cs-800"), use the cut-out with the base name if there is one, otherwise the shot itself, so a deck card never shows
@@ -57,12 +55,6 @@ export function MainServices() {
   );
 }
 
-// Experience gauge: 27 ticks over half a circle, 2013 on the left and today on the right.
-const TICKS = Array.from({ length: 27 }, (_, k) => {
-  const a = Math.PI + (k / 26) * Math.PI, long = k % 13 === 0;
-  const r1 = long ? 80 : 86, r2 = 100;
-  return { k, x1: 110 + r1 * Math.cos(a), y1: 108 + r1 * Math.sin(a), x2: 110 + r2 * Math.cos(a), y2: 108 + r2 * Math.sin(a) };
-});
 
 // Home bento (owner, 28 Nov 2026: "bento grid like this with our context", after grafit.agency): one hairline grid with
 // crosses at the corners. The big cell is the whole-product promise, a dithered sphere with the parts of the work
@@ -74,68 +66,48 @@ export default function Bento() {
     <section className="bx-sec bx-soft bx2" aria-labelledby="bx-h" data-bg="#0e0e10">
       <h2 id="bx-h" className="bx-title">One designer <span className="t2">for the whole product</span></h2>
       <div className="bx2-grid">
-        <div className="bx2-c bx2-a">
-          <div className="bs-stage">
-            <canvas className="bs-ball" aria-hidden="true" />
-            <ul className="bs-chips" aria-label="What I cover">
-              {ORBIT_CHIPS.map((t, i) => { const p = orbitAt(i, 0); return <li key={t} className={`bs-chip${p.front ? "" : " is-back"}`} style={{ transform: orbitTf(p) }}>{t}</li>; })}
-            </ul>
-          </div>
-          <div className="bx2-txt">
-            <p className="bx2-k">End to end</p>
-            <h3>From first call to handover</h3>
-            <p>One senior designer the whole way. You talk to the person who does the work.</p>
+        {/* The big cell is Design, code, SEO and audit (owner, 2 Dec 2026); the sphere with the orbiting chips is gone. */}
+        <DesignDev />
+        {/* Stat cells after grok.com/product/grok (owner, 2 Dec 2026: "bentos should have illustrations like this"): title,
+            label and one line, then a real-looking card that carries the number. Facts only: since 2013, 573 clients,
+            200+ reviews at 5.0, about 48h back, 46h on the request shown. */}
+        <div className="bx2-c bx2-s bx2-b gk">
+          <header className="gk-h"><h3>Experience</h3><span className="gk-k">Since 2013</span></header>
+          <p className="gk-d">Logos for friends in Prizren first, product teams worldwide now.</p>
+          <GkYears />
+        </div>
+        <div className="bx2-c bx2-s bx2-cl gk">
+          <header className="gk-h"><h3>Clients</h3><span className="gk-k">573 so far</span></header>
+          <p className="gk-d">Teams in Europe, the US, Canada, Australia and the UAE.</p>
+          <div className="gk-vis gk-next">
+            <div className="gk-card gk-ok">
+              <p className="gk-sm">Next client</p>
+              <p className="gk-big">Client 574</p>
+              <p className="gk-sub">Could be you. A 30-min call first.</p>
+              <p className="gk-acts"><a className="gk-btn" href="/book/">Book a call</a><a className="gk-link" href="/work/">See work</a></p>
+            </div>
+            <p className="gk-rate"><span className="gk-stars" aria-hidden="true">★★★★★</span><b>5.0</b> from 200+ reviews</p>
           </div>
         </div>
-        <div className="bx2-c bx2-s bx2-b">
-          <p className="bx2-k">Experience</p>
-          <div className="bx2-vis">
-            {/* A year slider (owner, 28 Nov 2026: "make this interactive, show years like in About"): move over the gauge,
-                drag it or use the arrow keys; the needle snaps to the year and the line under it says what changed. */}
-            <div className="bg-gauge" role="slider" tabIndex={0} aria-label="Years in design" aria-valuemin={FIRST_YEAR} aria-valuemax={LAST_YEAR} aria-valuenow={LAST_YEAR} aria-valuetext={`${LAST_YEAR}: ${factOf(LAST_YEAR)}`}>
-              <div className="bg-arc">
-              <svg viewBox="0 0 220 112" width="220" height="112" aria-hidden="true">
-                <defs>
-                  <radialGradient id="bg-glow" cx="50%" cy="100%" r="70%"><stop offset="0" stopColor="#62c1fd" stopOpacity=".22" /><stop offset="1" stopColor="#62c1fd" stopOpacity="0" /></radialGradient>
-                  <filter id="bg-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
-                </defs>
-                <path className="bg-halo" d="M10 108a100 100 0 0 1 200 0Z" fill="url(#bg-glow)" />
-                <g className="bg-ticks-glow" filter="url(#bg-blur)">{TICKS.map((t) => <line key={t.k} x1={t.x1.toFixed(2)} y1={t.y1.toFixed(2)} x2={t.x2.toFixed(2)} y2={t.y2.toFixed(2)} />)}</g>
-                <g className="bg-ticks">{TICKS.map((t) => <line key={t.k} x1={t.x1.toFixed(2)} y1={t.y1.toFixed(2)} x2={t.x2.toFixed(2)} y2={t.y2.toFixed(2)} style={{ "--i": t.k }} />)}</g>
-                <g className="bg-needle" transform="rotate(90 110 108)"><line x1="110" y1="108" x2="110" y2="40" /><circle cx="110" cy="40" r="3.5" /></g>
-                <circle className="bg-hub" cx="110" cy="108" r="6" />
-              </svg>
-              <span className="bg-end bg-l" aria-hidden="true">{FIRST_YEAR}</span><span className="bg-end bg-r" aria-hidden="true">Today</span>
-              </div>
-              <p className="bg-cap" aria-hidden="true"><b className="bg-year">{LAST_YEAR}</b><span className="bg-fact">{factOf(LAST_YEAR)}</span></p>
+        <div className="bx2-c bx2-s bx2-e gk">
+          <header className="gk-h"><h3>Turnaround</h3><span className="gk-k">About 48h</span></header>
+          <p className="gk-d">Send a request today, get screens back in about two days, in your own Figma.</p>
+          <div className="gk-vis gk-turn">
+            <div className="gk-card gk-req">
+              <p className="gk-sm">Request · Mon 10:12</p>
+              <p className="gk-q">“Can you redo the pricing hero?”</p>
+              <p className="gk-sub">From the shared board, with a Loom.</p>
+            </div>
+            <div className="gk-run" aria-hidden="true"><i /><b>46h</b></div>
+            <div className="gk-card gk-done">
+              <p className="gk-sm">Delivered · Wed 08:40</p>
+              <p className="gk-q">3 screens in your Figma</p>
+              <p className="gk-sub">With a Loom walkthrough.</p>
             </div>
           </div>
-          <p className="bx2-n"><CountUp to={10} ms={900} /><span>Years of experience</span></p>
-        </div>
-        <div className="bx2-c bx2-s bx2-cl">
-          <p className="bx2-k">Clients</p>
-          <div className="bx2-vis">
-            {/* The next dot is you (owner, 28 Nov 2026: "next can be you, add a dot for them, interactive to book a call"). */}
-            <div className="bd-wrap">
-              <canvas className="bd-dots" aria-hidden="true" />
-              <a className="bd-you" href="/book/" style={{ left: `${((573 % 48) + 0.5) / 48 * 100}%`, top: `${(Math.floor(573 / 48) + 0.5) / 12 * 100}%` }}><i aria-hidden="true" /><span>Client 574 could be you. Book a call</span></a>
-            </div>
-          </div>
-          <p className="bx2-n"><CountUp to={573} ms={2200} curve="inout" /><span>Clients served, one dot each</span></p>
-        </div>
-        <div className="bx2-c bx2-s bx2-e">
-          <p className="bx2-k">Turnaround</p>
-          <div className="bx2-vis" aria-hidden="true">
-            <div className="bt-time">
-              <span className="bt-track"><i className="bt-dot" /><b className="bt-head" /><b className="bt-end" /></span>
-              <span className="bt-ends"><span>Request</span><span>Back to you</span></span>
-            </div>
-          </div>
-          <p className="bx2-n"><CountUp to={48} suffix="h" ms={1000} /><span>Most requests come back in about two days</span></p>
         </div>
         {/* The work deck cell is gone (owner, 29 Nov 2026: "some bentos can be combined, we have too many"): the work has
             its own carousel and page; Turnaround takes its place across both columns. */}
-        <DesignDev />
         <Toolbox />
       </div>
       <BentoLazy />
