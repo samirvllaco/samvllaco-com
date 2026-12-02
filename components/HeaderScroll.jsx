@@ -1,12 +1,16 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+let remeasure = () => {};
 
 // Marks the page as scrolled so the header can collapse into floating pills.
 export default function HeaderScroll() {
+  const path = usePathname();
   useEffect(() => {
     const root = document.documentElement;
     let raf = 0, on = null, end = null, dark = null, lastY = window.scrollY, down = null;
-    const update = () => { raf = 0; const y = window.scrollY; if (Math.abs(y - lastY) > 6) { const d = y > lastY && y > 90; if (d !== down) { down = d; root.classList.toggle("is-down", d); } lastY = y; } const v = window.scrollY > (on ? 40 : 90); if (v !== on) { on = v; root.classList.toggle("is-scrolled", v); }  let d = false; for (const el of document.querySelectorAll(".site-footer, .book-band, .dark-island")) { const r = el.getBoundingClientRect(); if (r.top <= 64 && r.bottom > 40 && r.width > window.innerWidth * .8) { d = true; break; } } if (d !== dark) { dark = d; root.classList.toggle("on-dark", d); } const e = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 220; if (e !== end) { end = e; root.classList.toggle("is-end", e); } };
+    const update = () => { raf = 0; const y = window.scrollY; if (Math.abs(y - lastY) > 6) { const d = y > lastY && y > 90; if (d !== down) { down = d; root.classList.toggle("is-down", d); } lastY = y; } const v = window.scrollY > (on ? 40 : 90); if (v !== on) { on = v; root.classList.toggle("is-scrolled", v); if (!v) measure(); }  let d = false; for (const el of document.querySelectorAll(".site-footer, .book-band, .dark-island")) { const r = el.getBoundingClientRect(); if (r.top <= 64 && r.bottom > 40 && r.width > window.innerWidth * .8) { d = true; break; } } if (d !== dark) { dark = d; root.classList.toggle("on-dark", d); } const e = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 220; if (e !== end) { end = e; root.classList.toggle("is-end", e); } };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     // The header keeps the height it had at load while it collapses into pills, so the page under it never moves
     // (CLS fix, 28 Nov 2026: the top note and the row shrinking by 43px counted as a layout shift on every page).
@@ -21,6 +25,7 @@ export default function HeaderScroll() {
       root.style.setProperty("--head-h", `${hd.offsetHeight}px`);
       root.classList.remove("head-measure");
     };
+    remeasure = measure;
     measure();
     document.fonts?.ready.then(measure);
     let rz = 0;
@@ -32,7 +37,11 @@ export default function HeaderScroll() {
     const live = () => { root.classList.add("is-live"); ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.removeEventListener(e, live)); };
     if (window.scrollY > 0) live(); else ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.addEventListener(e, live, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down"); };
+    return () => { remeasure = () => {}; window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down"); };
   }, []);
+  // A page can change what the header shows (the Slop Score result hides the nav and the top note), so the kept height
+  // is measured again on every page change; it carried the short result header to the next page (owner, 2 Dec 2026:
+  // "fix bug here", the header line cutting through the nav on /slop-score/ after the result page).
+  useEffect(() => { const id = requestAnimationFrame(() => remeasure()); return () => cancelAnimationFrame(id); }, [path]);
   return null;
 }
