@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { load, save, play } from "../lib/delight";
+import { usePathname } from "next/navigation";
+import { save, play, soundOn } from "../lib/delight";
 
 export default function SoundToggle() {
   const [on, setOn] = useState(false);
-  useEffect(() => { setOn(load("sound", false) === true); }, []);
+  const path = usePathname();
+  // Re-read per page: the Slop Score result is on by default when the visitor never chose (lib/delight soundOn).
+  useEffect(() => { setOn(soundOn()); }, [path]);
   function flip() {
     const next = !on;
     setOn(next);

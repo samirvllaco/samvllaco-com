@@ -38,7 +38,7 @@ const warm = warmIn(CSS) + jsxFiles.filter((f) => !/PortraitGlow|Testimonials|Fo
 const PROMISE = /\d+% back|refund|pause anytime|pause or cancel/i;
 const promiseFiles = [...jsxFiles, ...fs.readdirSync(path.join(__dirname, "..", "lib")).filter((f) => f.endsWith(".js")).map((f) => path.join(__dirname, "..", "lib", f))]
   .filter((f) => !/fix-ai-slop-ui|plans\.js|dashboards\.js/.test(f));
-const promise = promiseFiles.reduce((n, f) => n + fs.readFileSync(f, "utf8").split("\n").filter((l) => PROMISE.test(l) && !/^\s*(\/\/|\{\/\*|\*)/.test(l) && !/TRIAL_REFUND_PCT|MONTHLY_FROM/.test(l)).length, 0);
+const promise = promiseFiles.reduce((n, f) => n + fs.readFileSync(f, "utf8").split("\n").filter((l) => PROMISE.test(l) && !/^\s*(\/\/|\{\/\*|\*)/.test(l) && !/TRIAL_REFUND_PCT|MONTHLY_FROM|SLOP_REFUND/.test(l)).length, 0);
 // outline-icon: an icon drawn in CSS (mask, background or --m with an SVG data URL) as strokes (owner, 1 Dec 2026: "here
 // you still use old style icons"; DESIGN.md › Icons). Why: 48 outline icons on the ebook page survived the filled-icon pass
 // because they lived in CSS. Checks, arrows and ticks stay strokes: those selectors are listed in OUTLINE_OK.
@@ -61,7 +61,7 @@ if (thinProgress > 0) bad.push(`thin-progress: ${thinProgress} tab progress line
 const plusDeco = CSS.split("\n").filter((l) => /content:\s*["']\+["']/.test(l)).length;
 if (plusDeco > 0) bad.push(`plus-deco: ${plusDeco} CSS rules draw a "+" as decoration. Never use plus marks as a pattern or corner decoration (DESIGN.md).`);
 if (outlineIcon > 0) bad.push(`outline-icon: ${outlineIcon} CSS icons drawn as strokes. Interface icons are filled Heroicons (DESIGN.md › Icons); only checks, arrows, chevrons, close and plus/minus stay strokes (add their selector to OUTLINE_OK).`);
-if (base.promise != null && promise > base.promise) bad.push(`promise: ${promise - base.promise} new refund or pause lines that don't use lib/plans.js. Read TRIAL_REFUND_PCT or MONTHLY_FROM; only Sam sets these terms.`);
+if (base.promise != null && promise > base.promise) bad.push(`promise: ${promise - base.promise} new refund or pause lines that don't use lib/plans.js. Read TRIAL_REFUND_PCT, MONTHLY_FROM or SLOP_REFUND; only Sam sets these terms.`);
 const next = { promise: Math.min(promise, base.promise ?? promise), warm: Math.min(warm, base.warm ?? warm), jsxColor: Math.min(jsxColor, base.jsxColor ?? jsxColor), rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)." };
 fs.writeFileSync(BASE, JSON.stringify(next, null, 2) + "\n");
 if (bad.length) { console.error("✖ Design system check failed\n  " + bad.join("\n  ")); process.exit(1); }

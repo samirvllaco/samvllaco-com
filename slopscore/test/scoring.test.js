@@ -46,13 +46,16 @@ test("hand-made rich pages land low, the AI-builder look lands high", () => {
 });
 
 import { view } from "../src/view.js";
-test("locked reports never send prompts or the hidden issues", () => {
-  const issues = Array.from({ length: 10 }, (_, i) => ({ id: `i${i}`, title: `T${i}`, prompts: { lovable: "p", cursor: "p", claude_code: "p" } }));
+test("locked reports send one fix's prompts and only a peek at the hidden issues", () => {
+  const issues = Array.from({ length: 10 }, (_, i) => ({ id: `i${i}`, title: `T${i}`, fix: "f", why: "w", severity: "high", category: "copy", effort_minutes: 10, prompts: { lovable: "p", cursor: "p", claude_code: "p" } }));
   const row = { id: "AbCdEfGh23", url: "https://www.site.com/x", score: 52, label: "Sloppy", verdict: "v", categories: JSON.stringify([{ k: "accessibility", score: 55 }]), issues: JSON.stringify(issues), metrics: JSON.stringify({ axeElements: 7, smallTargets: 3, imagesNoAlt: 1 }), unlocked: 0, created_at: "2026-11-25" };
   const v = view(row);
   assert.equal(v.issues.length, 3);
-  assert.ok(v.issues.every((x) => !("prompts" in x)));
+  assert.ok(v.issues[0].prompts, "the first fix keeps its prompts as a free taste");
+  assert.ok(v.issues.slice(1).every((x) => !("prompts" in x)));
   assert.equal(v.locked, 7);
+  assert.equal(v.peek.length, 7);
+  assert.deepEqual(Object.keys(v.peek[0]).sort(), ["category", "effort_minutes", "severity", "title"]);
   assert.equal(v.domain, "site.com");
   assert.deepEqual(v.a11y, { score: 55, issues: 11, nudge: true });
   const u = view({ ...row, unlocked: 1 });

@@ -16,6 +16,7 @@ export const SLOP = {
   gotoMs: 20000, // page load timeout
   idleMs: 5000, // wait for network idle, at most
   freeIssues: 3, // issues shown before unlock
+  freePrompts: 1, // issues whose copy-paste prompts show before unlock (owner, 2 Dec 2026: a taste of the paid part)
 };
 
 // Order here is the order on the result page (worst first is sorted at render time).

@@ -4,9 +4,11 @@ import CallIcon from "../CallIcon";
 import CopyBlock, { CopyButton } from "../CopyBlock";
 import { copyText } from "../../lib/copy";
 import { useTurnstile, track } from "./useTurnstile";
-import { CATS, SLOP } from "../../slopscore/config";
-import { PERSONAL_REVIEW_URL, REVIEW_URL, LEADS_ENDPOINT } from "../../lib/site";
-import { usd, TRIAL_WEEK, PROJECT_FROM } from "../../lib/plans";
+import { CATS, SLOP, LABELS } from "../../slopscore/config";
+import { PERSONAL_REVIEW_URL, REVIEW_URL, LEADS_ENDPOINT, EMAIL } from "../../lib/site";
+import { play, buzz } from "../../lib/delight";
+import { confetti } from "../../lib/confetti";
+import { usd, TRIAL_WEEK, PROJECT_FROM, SLOP_REFUND } from "../../lib/plans";
 import { loadGsap } from "../../lib/gsapLoad";
 import { reduced, watch } from "../../lib/motion";
 import Swap from "../Swap";
@@ -25,6 +27,31 @@ const idFromUrl = () => {
 };
 const when = (iso) => { try { return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }); } catch { return ""; } };
 
+const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
+// Minutes as "45 min" or "4 h 20 min" (rounded to 5), for the work a fix list maps out.
+const mins = (n) => { const m = Math.round(n / 5) * 5; return m < 60 ? `${Math.max(5, m)} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`; };
+const SEV = { high: "High impact", medium: "Medium impact", low: "Low impact" };
+// The standard the score is read against: the same bands as the label, and where real sites land (the checker FAQ:
+// hand-made brand sites under 15, custom design 15 to 35, a template look 35 to 60, the AI-builder look above 60).
+// Owner, 2 Dec 2026: "add score explainer and standard".
+const STANDARD = [[0, 15, "Hand-made brands"], [15, 35, "Custom design"], [35, 60, "Template look"], [60, 100, "AI-builder look"]];
+function Scale({ score }) {
+  const at = Math.min(100, Math.max(0, score));
+  const mine = STANDARD.find(([a, b]) => at >= a && at <= b) || STANDARD[0];
+  return (
+    <div className="sx-scale">
+      <p className="sx-scale-h"><b>Where {score} sits</b><span>Lower is better. Most hand-made brand sites score under 15.</span></p>
+      <div className="sx-scale-bar" aria-hidden="true">
+        {LABELS.map(([max], k) => <i key={max} className={`b${k}${band(at) === k ? " is-on" : ""}`} />)}
+        <span className="sx-scale-you" style={{ left: `${at}%` }}><b>You · {score}</b></span>
+      </div>
+      <ol className="sx-scale-bands" aria-label="Score bands">{LABELS.map(([max, name], k) => <li key={max} className={band(at) === k ? "is-on" : ""}><span>{k ? LABELS[k - 1][0] + 1 : 0} to {max}</span>{name}</li>)}</ol>
+      <ol className="sx-std" aria-label="Where real sites land">{STANDARD.map(([a, b, n]) => <li key={n} className={mine[2] === n ? "is-on" : ""} style={{ "--a": `${a}%`, "--w": `${b - a}%` }}><span>{n}</span><small>{a ? (b === 100 ? `${a}+` : `${a} to ${b}`) : `under ${b}`}</small></li>)}</ol>
+    </div>
+  );
+}
+// The free fixes' progress as a small ring (CSS eases the fill).
+const Ring2 = ({ n, of }) => <svg className="sx-pring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle className="sx-pring-v" cx="12" cy="12" r="9" style={{ strokeDashoffset: 56.55 * (1 - (of ? n / of : 0)) }} /></svg>;
 const Lock = () => <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
 
 // One fix as a to-do: tick it off when it's done (kept in this browser), open it for the why, the fix and the prompts.
@@ -32,7 +59,7 @@ const Lock = () => <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10
 function Issue({ x, open, done, onDone, locked, onUnlock, price }) {
   return (
     <li className={`sx-issue is-${x.severity || "medium"}${done ? " is-done" : ""}`}>
-      <label className="sx-do"><input type="checkbox" checked={done} onChange={(e) => onDone(e.target.checked)} /><span className="sr-only">Mark "{x.title}" as done</span></label>
+      <label className="sx-do"><input type="checkbox" checked={done} onChange={(e) => onDone(e.target.checked, e.target)} /><span className="sr-only">Mark "{x.title}" as done</span></label>
       <details className="sx-fix" open={open}>
         <summary>
           <span className="sx-sev"><span>{x.severity === "high" ? "High impact" : x.severity === "low" ? "Low impact" : "Medium impact"}</span>{NAME[x.category] || ""}{x.effort_minutes ? ` · about ${x.effort_minutes} min` : ""}</span>
@@ -44,7 +71,7 @@ function Issue({ x, open, done, onDone, locked, onUnlock, price }) {
           <p><b>The fix:</b> {x.fix}</p>
           {x.prompts ? (
             <div className="sx-prompts">
-              <p className="sx-ptool-h">Copy-paste prompts</p>
+              <p className="sx-ptool-h">Copy-paste prompts{locked ? <span className="sx-free">Free preview</span> : null}</p>
               {[["lovable", "Lovable"], ["cursor", "Cursor"], ["claude_code", "Claude Code"]].map(([k, n]) => (x.prompts[k] ? <div key={k}><p className="sx-ptool">{n}</p><CopyBlock text={x.prompts[k]} /></div> : null))}
             </div>
           ) : locked ? (
@@ -101,8 +128,9 @@ export default function SlopResult() {
       g.timeline({ delay: 0.15 })
         .fromTo(ring, { strokeDashoffset: c }, { strokeDashoffset: to, duration: 1.4, ease: "power3.out" })
         .fromTo(n, { v: 0 }, { v: r.score, duration: 1.4, ease: "power3.out", onUpdate: () => { num.textContent = Math.round(n.v); } }, "<")
+        .fromTo(el.querySelector(".sx-scale-you"), { left: "0%" }, { left: `${Math.min(100, Math.max(0, r.score))}%`, duration: 1.4, ease: "power3.out" }, "<")
         .fromTo(el.querySelector(".sx-lab"), { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, "-=0.6")
-        .fromTo(el.querySelectorAll(".sx-verdict, .sx-meta, .sx-next li, .sx-thumb"), { clipPath: "inset(0 0 100% 0)", y: 16 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.7, ease: "power3.out", stagger: 0.07, clearProps: "clipPath,transform" }, 0.2);
+        .fromTo(el.querySelectorAll(".sx-verdict, .sx-meta, .sx-path li, .sx-thumb"), { clipPath: "inset(0 0 100% 0)", y: 16 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.7, ease: "power3.out", stagger: 0.07, clearProps: "clipPath,transform" }, 0.2);
       const cats = el.querySelector(".sx-cats");
       if (cats) {
         const rows = [...cats.querySelectorAll("li")];
@@ -158,7 +186,7 @@ export default function SlopResult() {
       }
       const lock = el.querySelector(".sx-locked");
       if (lock) {
-        const items = lock.querySelectorAll(".sx-blur li"), card = lock.querySelector(".sx-unlock");
+        const items = lock.querySelectorAll(".sx-peek li"), card = lock.querySelector(".sx-unlock");
         g.set(items, { y: 24 }); g.set(card, { y: 32, scale: 0.96 });
         const off = watch(lock, (on) => {
           if (!on) return; off();
@@ -209,6 +237,18 @@ export default function SlopResult() {
     return () => removeEventListener("beforeprint", open);
   }, []);
 
+  // Paid: the unlock chime, a buzz and confetti, then the fixes that were locked rise in one after another.
+  useEffect(() => {
+    if (!paidOk) return;
+    play("unlock"); buzz([16, 60, 24]); confetti();
+    if (reduced()) return;
+    loadGsap().then((g) => {
+      if (!g) return;
+      const els = [...document.querySelectorAll(".sx-issues > li")].slice(SLOP.freeIssues);
+      g.fromTo(els, { y: 24, clipPath: "inset(0 0 100% 0)" }, { y: 0, clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "power3.out", stagger: (k) => [0, 0.09, 0.16, 0.21, 0.24, 0.26, 0.275, 0.285][Math.min(k, 7)], clearProps: "clipPath,transform" });
+    });
+  }, [paidOk]);
+
   if (state === "loading") return <p className="sx-msg" aria-live="polite">Loading your report…</p>;
   if (state === "missing") return <div className="sx-msg"><p>I couldn't find that report. Reports live for good once made, so the link may be mistyped.</p><p><a className="hero2-btn hero2-btn-primary" href="/slop-score/">Check a site</a></p></div>;
   if (state === "error" || !r) return <div className="sx-msg"><p>The report didn't load. Try again in a minute.</p><p><a className="hero2-btn hero2-btn-primary" href="/slop-score/">Check a site</a></p></div>;
@@ -217,8 +257,21 @@ export default function SlopResult() {
   const shareText = `My site got a Slop Score of ${r.score}/100 (lower is better). Check yours: ${TOOL}`;
   const pageUrl = `https://samvllaco.com/slop-score/r/${r.id}`;
 
-  const mark = (key, v) => setDone((d) => { const n = { ...d, [key]: v }; try { localStorage.setItem(`ss:done:${r.id}`, JSON.stringify(n)); } catch { /* optional */ } return n; });
-  const doneCount = r.issues.filter((x) => done[x.id]).length;
+  // Ticking a fix: a soft tick and a short buzz; the last free fix also plays the win and a burst of confetti from
+  // its box, then the page points at the rest (owner, 2 Dec 2026: "sounds, animations, haptics, gamification").
+  const mark = (key, v, box) => {
+    const n = { ...done, [key]: v };
+    setDone(n);
+    try { localStorage.setItem(`ss:done:${r.id}`, JSON.stringify(n)); } catch { /* optional */ }
+    play(v ? "tick" : "untick"); buzz(v ? 12 : 6);
+    if (v && !r.unlocked && r.issues.every((x) => n[x.id])) {
+      const b = box && box.getBoundingClientRect();
+      setTimeout(() => { play("win"); buzz([12, 40, 24]); confetti(b ? { x: b.left + b.width / 2, y: b.top } : null); }, 120);
+    }
+  };
+  const freeDone = r.issues.filter((x) => done[x.id]).length, freeN = r.issues.length;
+  const lockedMin = (r.peek || []).reduce((a, x) => a + (x.effort_minutes || 0), 0);
+  const toFixes = () => document.getElementById("sx-fix-h")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
   const total = r.issues.length + (r.locked || 0);
   // $5 unlock through the Stripe Payment Link; the report id rides along as client_reference_id.
   // With the in-page checkout set up (status.embedKey), the Stripe form sits right in the unlock card and every other
@@ -264,13 +317,24 @@ export default function SlopResult() {
         </div>
         <div className="sx-ver">
           <p className="sx-verdict">{r.verdict}</p>
-          <p className="sx-meta">{r.domain} · scanned {when(r.created_at)} · lower is better</p>
-          <ul className="sx-next" aria-label="Your next steps">
-            <li><b>1</b>Fix the top {Math.min(3, r.issues.length)} below. Each has copy-paste prompts{r.unlocked ? "" : " in the full report"}.</li>
-            <li><b>2</b>Check again after: <a href={`/slop-score/?url=${encodeURIComponent(r.url)}`}>rescan {r.domain}</a></li>
-            <li><b>3</b>Want a designer's eyes? <a href="/book/" onClick={() => track("book_click", r.id)}>Start a project</a></li>
-          </ul>
+          <p className="sx-meta">{r.domain} · scanned {when(r.created_at)} · lower is better · <a href={`/slop-score/?url=${encodeURIComponent(r.url)}`}>Rescan</a></p>
+          {/* Three easy steps, one direction: see the score, fix the top three free, unlock the rest
+              (owner, 2 Dec 2026: "show easy steps ... sales directions"). */}
+          <ol className="sx-path" aria-label="Your next steps">
+            <li className="is-done"><span className="sx-path-c"><span className="sx-path-n"><Check /></span><span className="sx-path-t"><b>Your score</b><small>{r.score}/100, {r.label.toLowerCase()}</small></span></span></li>
+            <li className={freeDone === freeN ? "is-done" : "is-now"}>
+              <button type="button" onClick={toFixes}><span className="sx-path-n">{freeDone === freeN ? <Check /> : 2}</span><span className="sx-path-t"><b>Fix the top {freeN}{r.unlocked ? "" : ", free"}</b><small>{freeDone} of {freeN} done</small></span></button>
+            </li>
+            {r.unlocked ? (
+              <li className="is-done"><span className="sx-path-c"><span className="sx-path-n"><Check /></span><span className="sx-path-t"><b>Full report</b><small>Unlocked, in your inbox</small></span></span></li>
+            ) : (
+              <li className="is-next">
+                <button type="button" onClick={pay} disabled={!canPay}><span className="sx-path-n">3</span><span className="sx-path-t"><b>Unlock {r.locked} more</b><small>{usd(SLOP.reportPrice)} one time</small></span></button>
+              </li>
+            )}
+          </ol>
         </div>
+        <Scale score={r.score} />
         {shot ? (
           <figure className="sx-thumb">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={shot} alt={`${r.domain}, first screen`} width="1440" height="900" /></figure>
         ) : null}
@@ -297,11 +361,25 @@ export default function SlopResult() {
 
       <section className="sv-sec" aria-labelledby="sx-fix-h">
         <h2 id="sx-fix-h">Your fixes, <span className="t2">biggest first</span></h2>
-        <p className="sx-todo-h" role="status">{doneCount} of {total} done{r.locked ? ` · ${r.locked} more in the full report` : ""}</p>
-        <ol className="sx-issues">{r.issues.map((x, i) => <Issue key={x.id} x={x} open={i === 0} done={Boolean(done[x.id])} onDone={(v) => mark(x.id, v)} locked={!r.unlocked} onUnlock={canPay ? pay : null} price={usd(SLOP.reportPrice)} />)}</ol>
+        <p className="sx-todo-h" role="status"><Ring2 n={freeDone} of={freeN} /><span><b>{freeDone} of {freeN}</b> {r.unlocked ? "fixes done" : "free fixes done"}{r.locked ? ` · ${r.locked} more in the full report` : ""}</span></p>
+        <ol className="sx-issues">{r.issues.map((x, i) => <Issue key={x.id} x={x} open={i === 0} done={Boolean(done[x.id])} onDone={(v, el) => mark(x.id, v, el)} locked={!r.unlocked} onUnlock={canPay ? pay : null} price={usd(SLOP.reportPrice)} />)}</ol>
+        {r.locked && freeDone === freeN ? (
+          <p className="sx-win" role="status"><span className="sx-win-ico"><Check /></span><span><b>Top {freeN} done.</b> {r.locked} more fixes are waiting for {r.domain}.</span></p>
+        ) : null}
         {r.locked ? (
           <div className="sx-locked">
-            <ol className="sx-blur" aria-hidden="true">{Array.from({ length: Math.min(5, r.locked) }, (_, i) => <li key={i}><span /><b>{["Fix the spacing scale across sections", "One primary button per task in the hero", "Raise contrast on the muted gray text", "Replace generic feature icons", "Tighten the type scale to 6 sizes"][i]}</b><i /><i /></li>)}</ol>
+            {/* The real names of the locked fixes, with their impact and time; the fix and prompts stay locked
+                (owner, 2 Dec 2026: "show more free things, then premium, a no brainer for $5"). */}
+            <p className="sx-peek-h"><b>{r.locked} more fixes found on {r.domain}</b>{lockedMin ? <span>About {mins(lockedMin)} of work, mapped out step by step</span> : null}</p>
+            <ol className="sx-peek">
+              {(r.peek && r.peek.length ? r.peek : Array.from({ length: r.locked }, () => ({}))).map((x, i) => (
+                <li key={i} className={`is-${x.severity || "medium"}`}>
+                  <span className="sx-sev"><span>{SEV[x.severity] || "Locked"}</span>{NAME[x.category] || ""}{x.effort_minutes ? ` · about ${x.effort_minutes} min` : ""}</span>
+                  <b>{x.title || "Fix in the full report"}</b>
+                  <span className="sx-peek-lock"><span className="sx-lock-ico"><Lock /></span>Fix and prompts</span>
+                </li>
+              ))}
+            </ol>
             <div className={`sx-unlock${status.embedKey ? " has-pay" : ""}`}>
               <i className="sx-glow" aria-hidden="true" />
               {/* Exactly what the $5 buys, counted from this report (owner, 26 Nov 2026: make Stripe feel connected to the product). */}
@@ -310,6 +388,7 @@ export default function SlopResult() {
               <p className="sx-price"><b>{usd(SLOP.reportPrice)}</b><span>one time</span></p>
               <ul className="sx-unlock-get">
                 <li><b>{r.locked}</b> more fixes for {r.domain}, ranked by impact, each with the exact fix</li>
+                {lockedMin ? <li><b>{mins(lockedMin)}</b> of work mapped out, step by step</li> : null}
                 <li><b>{total * 3}</b> copy-paste prompts, one each for Lovable, Cursor and Claude Code on every fix</li>
                 <li><b>1</b> full report emailed to you, yours to keep</li>
               </ul>
@@ -319,6 +398,7 @@ export default function SlopResult() {
                 <button type="button" className="hero2-btn hero2-btn-primary" onClick={pay}>Unlock the full report<CallIcon /></button>
               ) : <p className="sx-note">Paid unlock opens shortly. Leave your email below and I'll send your score.</p>}
               <p className="sx-note">One-time {usd(SLOP.reportPrice)}: pay in a tap with Apple Pay or Google Pay on your phone, or by card. Secure through Stripe, no account, {status.embedKey ? "right here on this page" : "and you come straight back here with everything unlocked"}.</p>
+              <p className="sx-note sx-refund">{SLOP_REFUND.lead} <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${SLOP_REFUND.subject}, ${r.id}`)}`}>{SLOP_REFUND.link}</a> {SLOP_REFUND.tail} {usd(SLOP.reportPrice)}.</p>
             </div>
             {!mail.sent ? (
               <form className="sx-form sx-gate" onSubmit={sendMail}>

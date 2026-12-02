@@ -4498,7 +4498,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .sx-issue p b { color: var(--text); }
 .sx-sev { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .875rem !important; color: var(--muted) !important; }
 .sx-sev span { padding: 2px 10px; border-radius: var(--r-sm); font-weight: 500; color: var(--text); background: var(--card-3); }
-.sx-issue.is-high .sx-sev span { color: var(--gray-990); background: #ffb4a8; }
+:is(.sx-issue, .sx-peek li).is-high .sx-sev span { color: var(--gray-990); background: #ffb4a8; }
 .sx-prompts { margin-top: 8px; }
 .sx-prompts summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--text); cursor: pointer; }
 .sx-ptool { margin: 12px 0 4px !important; font-size: .875rem !important; font-weight: 500; color: var(--muted) !important; }
@@ -9408,3 +9408,79 @@ body:has(.sx-rpage) .site-header :is(.top-note, .head-nav, .head-end) { display:
 .sx-unlock .sx-glow { background: radial-gradient(closest-side, var(--alpha-blue-35), transparent); opacity: 0; }
 /* With the nav hidden, the floating header hugs the logo instead of a wide empty bar (owner, 2 Dec 2026). */
 html:root:has(.sx-rpage).is-scrolled .site-header .wrap.head-row { grid-template-columns: auto !important; max-width: fit-content !important; }
+
+/* Slop Score result, productized (owner, 2 Dec 2026: "show more free things and then premium to be way more no brainer
+   for only $5, show easy steps, sounds, animations, haptics, gamification, sales directions"). */
+/* Three steps in the score card: done steps checked, the current one lit, the $5 step the one blue button. */
+.sx-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.sx-path li { min-width: 0; }
+.sx-path-c, .sx-path button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px; border: 0; border-radius: var(--r-sm); font: inherit; text-align: left; color: var(--content-primary); background: var(--alpha-white-04); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
+.sx-path button { cursor: pointer; transition: background-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.sx-path button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
+.sx-path-n { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); font-size: .875rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--content-primary); background: var(--alpha-white-08); }
+.sx-path-n svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sx-path-t { display: grid; gap: 0; min-width: 0; }
+.sx-path-t b { font-size: .9375rem; line-height: 20px; font-weight: 500; }
+.sx-path-t small { font-size: .8125rem; line-height: 16px; color: var(--content-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-path .is-done .sx-path-n { color: var(--gray-990); background: var(--band, var(--blue-300)); }
+.sx-path .is-now button { box-shadow: inset 0 0 0 1px var(--alpha-white-20); }
+.sx-path .is-next button { background: var(--blue-500); box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 12px 24px -12px var(--alpha-blue-60); }
+.sx-path .is-next .sx-path-n { background: var(--alpha-white-20); color: var(--white); }
+.sx-path .is-next small { color: var(--alpha-white-80, var(--gray-100)); }
+@media (hover: hover) and (pointer: fine) { .sx-path .is-now button:hover { background: var(--alpha-white-08); } .sx-path .is-next button:hover { background: var(--blue-550); } }
+@media (max-width: 900px) { .sx-path { grid-template-columns: minmax(0, 1fr); } }
+/* Free fixes progress: a ring and the count. */
+:root:root:root .sx-result .sx-todo-h { display: flex; align-items: center; gap: 8px; }
+.sx-todo-h b { font-weight: 500; color: var(--content-primary); font-variant-numeric: tabular-nums; }
+.sx-pring { flex: none; width: 24px; height: 24px; rotate: -90deg; }
+.sx-pring circle { fill: none; stroke-width: 3; stroke: var(--alpha-white-12); }
+.sx-pring .sx-pring-v { stroke: var(--blue-300); stroke-linecap: round; stroke-dasharray: 56.55; transition: stroke-dashoffset .5s var(--ease-out); }
+.sx-free { display: inline-flex; align-items: center; min-height: 24px; margin-left: 8px; padding: 0 8px; border-radius: var(--r-sm); font-size: .75rem; line-height: 16px; font-weight: 500; color: var(--gray-990); background: var(--blue-300); vertical-align: 2px; }
+/* All free fixes done. */
+.sx-win { display: flex; align-items: center; gap: 12px; margin: var(--gap-grid) 0 0; padding: 16px; border-radius: var(--r-card); font-size: 1rem; line-height: 24px; color: var(--content-secondary); background: color-mix(in srgb, var(--blue-300) 10%, transparent); box-shadow: inset 0 0 0 1px var(--alpha-blue-35); }
+.sx-win b { font-weight: 500; color: var(--content-primary); }
+.sx-win-ico { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); color: var(--gray-990); background: var(--blue-300); }
+.sx-win-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) { .sx-win { animation: sx-win .5s var(--ease-out) both; } }
+@keyframes sx-win { from { clip-path: inset(0 0 100% 0 round var(--r-card)); translate: 0 16px; } }
+/* The locked part: the real names of the fixes, then the $5 card under them (no longer laid over a blurred list). */
+:root:root:root .sx-result .sx-locked { display: grid; gap: var(--gap-grid); padding: 24px; }
+:root:root:root .sx-result .sx-locked .sx-unlock { grid-area: auto; justify-self: center; }
+.sx-peek-h { display: grid; gap: 4px; margin: 0; }
+.sx-peek-h b { font-size: var(--fs-card); line-height: 28px; font-weight: 500; color: var(--content-primary); }
+.sx-peek-h span { font-size: .9375rem; line-height: 20px; color: var(--content-secondary); }
+.sx-peek { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sx-peek li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "sev lock" "t lock"; align-items: center; gap: 4px 16px; padding: 16px; border-radius: var(--r-sm); background: var(--alpha-white-04); box-shadow: inset 0 0 0 1px var(--alpha-white-06); }
+.sx-peek .sx-sev { grid-area: sev; }
+.sx-peek li > b { grid-area: t; font-size: 1rem; line-height: 24px; font-weight: 500; color: var(--content-primary); }
+.sx-peek-lock { grid-area: lock; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 500; color: var(--content-secondary); background: var(--alpha-white-06); }
+@media (max-width: 640px) { .sx-peek li { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sev" "t" "lock"; } .sx-peek-lock { justify-self: start; } }
+.sx-refund a { color: var(--content-primary); text-decoration: underline; text-underline-offset: 3px; }
+/* The sound key stays in the header on the result page (sounds play here by default, this mutes them). */
+body:has(.sx-rpage) .site-header .head-end { display: flex !important; }
+body:has(.sx-rpage) .site-header .head-end > :not(.snd) { display: none !important; }
+/* Score explainer and standard (owner, 2 Dec 2026: "add score explainer and standard"): the five bands on a 0 to 100
+   bar with "You" on it, the band names with their ranges, and where real sites land under it. */
+:root:root .sx-scale { grid-column: 1 / -1; display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--alpha-white-08); }
+.sx-scale-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0; }
+.sx-scale-h b { font-size: 1rem; line-height: 24px; font-weight: 500; color: var(--content-primary); }
+.sx-scale-h span { font-size: .875rem; line-height: 20px; color: var(--content-secondary); }
+.sx-scale-bar { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; height: 8px; margin: 36px 0 0; }
+.sx-scale-bar { grid-template-rows: 8px; }
+.sx-scale-bar i { display: block; height: 8px; min-height: 0; padding: 0; overflow: hidden; border-radius: var(--r-sm); background: var(--band); opacity: .3; }
+.sx-scale-bar i.is-on { opacity: 1; box-shadow: 0 0 16px -2px var(--band); }
+.sx-scale-you { position: absolute; bottom: -4px; width: 2px; height: 16px; translate: -1px 0; border-radius: 1px; background: var(--white); box-shadow: 0 0 0 2px var(--gray-950); }
+.sx-scale-you b { position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50% 0; display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-sm); font-size: .75rem; line-height: 16px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--gray-990); background: var(--white); }
+.sx-scale-bands { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .8125rem; line-height: 16px; color: var(--content-tertiary); }
+.sx-scale-bands li { display: grid; gap: 0; }
+.sx-scale-bands span { font-variant-numeric: tabular-nums; }
+.sx-scale-bands .is-on { color: var(--content-primary); }
+.sx-std { position: relative; height: 40px; margin: 4px 0 0; padding: 0; list-style: none; }
+.sx-std li { position: absolute; left: var(--a); width: var(--w); top: 0; display: grid; gap: 0; padding: 8px 4px 0; border-top: 2px solid var(--alpha-white-12); font-size: .75rem; line-height: 16px; color: var(--content-tertiary); }
+.sx-std li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-std small { font-size: .75rem; font-variant-numeric: tabular-nums; }
+.sx-std .is-on { border-top-color: var(--white); color: var(--content-primary); }
+@media (max-width: 720px) {
+  .sx-scale-bands { grid-template-columns: minmax(0, 1fr); } .sx-scale-bands li { grid-template-columns: 72px 1fr; } .sx-scale-bands li:not(.is-on) { display: none; }
+  .sx-std { height: auto; display: grid; gap: 4px; } .sx-std li { position: static; width: auto; grid-template-columns: 1fr auto; padding: 4px 0; border-top: 0; } .sx-std li::before { content: none; }
+}
