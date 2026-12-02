@@ -15,7 +15,8 @@ const CtaNudge = dynamic(() => import("./CtaNudge"), { ssr: false });
 const GradHover = dynamic(() => import("./GradHover"), { ssr: false });
 const FormFocus = dynamic(() => import("./FormFocus"), { ssr: false });
 const ShotZoom = dynamic(() => import("./ShotZoom"), { ssr: false });
+const FaqFit = dynamic(() => import("./FaqFit"), { ssr: false });
 
 export default function LazyExtras() {
-  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><AskSam /><DragScroll /><WidgetLoops /><HeadReveal /><CtaNudge /><GradHover /><FormFocus /><ShotZoom /></>);
+  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><AskSam /><DragScroll /><WidgetLoops /><HeadReveal /><CtaNudge /><GradHover /><FormFocus /><ShotZoom /><FaqFit /></>);
 }
