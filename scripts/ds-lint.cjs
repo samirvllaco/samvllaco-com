@@ -28,6 +28,7 @@ const WHY = {
   "panel-gap": "Panels use one gap, 20px, between every block and at the edges; empty boxes take no space (DESIGN.md, Spacing).",
   "step-click": "A list that a scroll animation steps through is also clickable: each item is a button or link, and a click plays on from the current step (DESIGN.md, Interaction).",
   "card-padding": "Cards and panels have the same space on all four sides, measured to the text; when the last row has its own bottom padding, the list takes it back (DESIGN.md, Spacing).",
+  "tile-radius": "Icon tiles of one size share one corner radius, --r-sm 4 (DESIGN.md, Surfaces). Two radii side by side read as two different parts.",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
 let pages = process.argv.slice(2);
@@ -94,6 +95,9 @@ const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", 
           if (e.hasAttribute("aria-expanded") || e.hasAttribute("aria-controls")) continue;
           if (e.querySelector("svg")) out.push(["nav-chevron", (e.className || e.tagName).toString().slice(0, 40), e.textContent.trim().slice(0, 24)]);
         }
+        // tile-radius: same-size icon tiles in view share one radius.
+        { const tiles = {}; for (const el of document.querySelectorAll(".tg-ico, .crumb-home > a, .pa-ico")) { if (!vis(el)) continue; const r = getComputedStyle(el).borderTopLeftRadius, w = Math.round(el.getBoundingClientRect().width); (tiles[w] = tiles[w] || {})[r] = (el.className || el.tagName).toString().slice(0, 30); }
+          for (const [w, g] of Object.entries(tiles)) if (Object.keys(g).length > 1) out.push(["tile-radius", `${w}px tiles`, Object.entries(g).map(([r, c]) => `${c} ${r}`).join(" vs ")]); }
         // nested-radius: a rounded box tightly inside a rounded box (gap under 2x the outer radius on all four sides).
         for (const inner of document.querySelectorAll("main *")) {
           if (!vis(inner)) continue;
