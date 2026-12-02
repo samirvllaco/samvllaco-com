@@ -18,6 +18,7 @@ import ReadLine from "../../../components/ReadLine";
 import { parseMd } from "../../../lib/md";
 import { SITE, ARTICLES, articleLink } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
+import { tagsOf } from "../../../lib/tags";
 
 export const dynamicParams = false;
 
@@ -65,18 +66,27 @@ export default async function Article({ params }) {
   const others = ARTICLES.filter((a) => a.slug && a.slug !== slug);
   const more = [...others.filter((a) => a.category === p.category), ...others.filter((a) => a.category !== p.category)].slice(0, 3);
   preload(p.cover.src, { as: "image", fetchPriority: "high" });
+  const tags = tagsOf(p);
+  // One outside link from the stories about hiring and cost (owner, 3 Dec 2026 Loom: "interlink ... spinaton.com, but
+  // not mention that it's my agency, an indirect way"): a plain related link to a small studio, never "my agency".
+  const outside = ["Hiring", "Hiring a designer", "Pricing"].includes(p.category) ? [["https://spinaton.com/", "A small UI/UX studio for SaaS teams"]] : [];
 
   return (
     <div className="wrap page case-wrap art-wrap">
       <ReadLine pct />
       <article className="case art">
         {faq.length ? <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} /> : null}
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, url: `${SITE.url}/writing/${slug}/`, mainEntityOfPage: `${SITE.url}/writing/${slug}/`, image: `${SITE.url}${p.og}`, datePublished: p.published, dateModified: p.modified, wordCount: words, articleSection: p.category, inLanguage: "en", author: { "@id": PERSON_ID }, publisher: { "@id": PERSON_ID } }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, url: `${SITE.url}/writing/${slug}/`, mainEntityOfPage: `${SITE.url}/writing/${slug}/`, image: `${SITE.url}${p.og}`, datePublished: p.published, dateModified: p.modified, wordCount: words, articleSection: p.category, keywords: [p.category, ...tags].join(", "), inLanguage: "en", author: { "@id": PERSON_ID }, publisher: { "@id": PERSON_ID } }} />
         <Crumbs items={[{ name: "Insights", href: "/writing/" }, { name: p.metaTitle, href: `/writing/${slug}/` }]} />
 
         <header className="case-head art-head" id="intro">
           <h1>{p.title}</h1>
           <p className="lede">{lede}</p>
+          {/* Tags (owner, 3 Dec 2026 Loom: "tags as well for the taxonomy"): each opens Insights searched for it. */}
+          <ul className="art-tags" aria-label="Tags">
+            <li><Link prefetch={false} href={`/writing/?q=${encodeURIComponent(p.category)}`}>{p.category}</Link></li>
+            {tags.filter((t) => t !== p.category).map((t) => <li key={t}><Link prefetch={false} href={`/writing/?q=${encodeURIComponent(t)}`}>#{t}</Link></li>)}
+          </ul>
           <div className="art-bar">
             {/* Byline with Sam's photo and icons (owner, 28 Nov 2026: "add my image + icons and improve hierarchy") */}
             <div className="art-by">
@@ -87,6 +97,7 @@ export default async function Article({ params }) {
               </Link>
               <p className="art-by-facts">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0ZM6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z" /></svg><time dateTime={p.published}>{fmt(p.published)}</time></span>
+                {p.modified && p.modified !== p.published ? <span className="art-upd">Updated <time dateTime={p.modified}>{fmt(p.modified)}</time></span> : null}
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0ZM12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" /></svg>{p.minutes} min read</span>
               </p>
             </div>
@@ -115,7 +126,7 @@ export default async function Article({ params }) {
         {/* Related pages sit right under the article, above More articles (senior designer's Loom, 30 Nov 2026). */}
         <nav className="sv-more art-related" aria-label="Related pages">
           <p className="mx-k">Related</p>
-          <ul>{p.related.map(([href, name]) => <li key={href}><Link prefetch={false} href={href}>{name}</Link></li>)}</ul>
+          <ul>{p.related.map(([href, name]) => <li key={href}><Link prefetch={false} href={href}>{name}</Link></li>)}{outside.map(([href, name]) => <li key={href}><a href={href} target="_blank" rel="noopener">{name}</a></li>)}</ul>
         </nav>
 
         <section className="case-section art-more" id="more" aria-labelledby="more-h">
