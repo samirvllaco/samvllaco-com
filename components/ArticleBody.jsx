@@ -26,6 +26,8 @@ export default function ArticleBody({ blocks, post }) {
     if (b.t === "ul") return <ul key={i}>{b.items.map((x) => <li key={x}><T text={x} /></li>)}</ul>;
     if (b.t === "ol") return <ol key={i}>{b.items.map((x) => <li key={x}><T text={x} /></li>)}</ol>;
     if (b.t === "code") return <CopyBlock key={i} text={b.text} />;
+    // eslint-disable-next-line @next/next/no-img-element
+    if (b.t === "photo") return <figure key={i} className="art-fig"><img src={b.src} width="1400" height="788" alt={b.alt} loading="lazy" decoding="async" /></figure>;
     if (b.t === "img") {
       const n = Number(b.ref.replace("IMG", ""));
       if (n === 1 && post.coverIsFirst) return null;

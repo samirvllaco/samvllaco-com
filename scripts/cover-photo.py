@@ -1,6 +1,7 @@
 # Insights cover background (owner, 2 Dec 2026: covers like the reference, "image generation + filter on top", Insights
 # only, calm places): any photo -> the house look, so every generated photo reads as one series.
-#   python3 scripts/cover-photo.py <photo> <out.png> <width> <height>
+#   python3 scripts/cover-photo.py <photo> <out.png> <width> <height> [nofade]
+# nofade: in-article photos (second image per story) have no words on top, so they skip the left fade.
 # Steps: cover-crop, levels, a brand-blue gradient map (deep navy -> #2f6bff -> sky -> ice), a fine ordered dither on a
 # 3px grid mixed in so the photo stays readable, a soft bloom on the lights, and a dark fade on the left third where the
 # words sit. No text here; scripts/cover.cjs sets the words on top.
@@ -31,5 +32,6 @@ base = np.maximum(np.asarray(img, np.float32), bloom * 0.9) * 0.3 + np.asarray(i
 # lake or sky still gives white words enough contrast
 zone = base[int(H * .3):int(H * .7), : int(W * .45)].mean() / 255
 x = np.linspace(0, 1, W)[None, :, None]; fade = np.clip(1 - x / 0.62, 0, 1) ** 1.4 * float(np.clip(0.55 + zone * 1.2, 0.62, 0.88))
+if len(sys.argv) > 5 and sys.argv[5] == "nofade": fade = fade * 0
 base = base * (1 - fade) + np.array([3, 6, 36], np.float32) * fade
 Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).save(out)

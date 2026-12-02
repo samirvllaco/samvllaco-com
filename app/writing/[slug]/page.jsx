@@ -8,6 +8,7 @@ import Crumbs from "../../../components/Crumbs";
 import CaseAside from "../../../components/CaseAside";
 import JsonLd from "../../../components/JsonLd";
 import ArticleBody from "../../../components/ArticleBody";
+import { INLINE_PHOTOS } from "../../../lib/inlinePhotos";
 import { POSTS } from "../../../lib/articles";
 import { TLDR } from "../../../lib/tldr";
 import ArticleTools from "../../../components/ArticleTools";
@@ -60,7 +61,10 @@ export default async function Article({ params }) {
   // One note from Sam before the middle section (senior designer's Loom, 30 Nov 2026), never inside the questions.
   const h2s = body.map((b, i) => (b.t === "h2" && !/^questions/i.test(b.text) ? i : -1)).filter((i) => i > 0);
   const at = h2s.length > 2 ? h2s[Math.floor(h2s.length / 2)] : -1;
-  const shown = at > 0 ? [...body.slice(0, at), { t: "note" }, ...body.slice(at)] : body;
+  // Second image per story (owner's Loom, 3 Dec 2026): one photo before the second section, never where the note sits;
+  // stories that already carry their own pictures keep them instead.
+  const pAt = INLINE_PHOTOS[slug] && !body.some((b) => b.t === "img") && h2s.length ? (h2s.length > 3 ? h2s[1] : h2s[0]) : -1;
+  const shown = body.flatMap((b, i) => [...(i === pAt ? [{ t: "photo", src: `/writing/${slug}-2.webp?v=1`, alt: INLINE_PHOTOS[slug] }] : []), ...(i === at ? [{ t: "note" }] : []), b]);
   const toc = [{ id: "intro", label: "Intro" }, ...body.filter((b) => b.t === "h2").map((b) => ({ id: b.id, label: b.text.replace(/\*\*/g, "") }))];
   // Related articles (owner, 28 Nov 2026: "add other related articles"): the same category first, then the newest.
   const others = ARTICLES.filter((a) => a.slug && a.slug !== slug);

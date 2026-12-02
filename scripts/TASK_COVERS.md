@@ -15,3 +15,10 @@ For a new article `<slug>`:
 3. `node scripts/cover.cjs '[["<slug>","<category>","<short cover title>"]]'` writes `public/writing/<slug>.png` and
    `public/og/writing-<slug>.jpg`; convert the PNG to WebP (quality 80) and delete the PNG.
 4. Look at the cover: the words must read on the left. If the photo is busy or bright there, generate a new photo.
+
+Second image in the article (owner's Loom, 3 Dec 2026: "one more image per article"):
+5. Generate a second photo the same way, a different scene of the same topic (no dark left third needed), save it as
+   `scripts/assets/inline-src/<slug>.webp`, then
+   `python3 scripts/cover-photo.py scripts/assets/inline-src/<slug>.webp /tmp/<slug>.png 1400 788 nofade` and save the
+   PNG as `public/writing/<slug>-2.webp` (quality 80).
+6. Add `"<slug>": "<alt: what the photo shows>"` to `lib/inlinePhotos.js`. The page puts it before the second section.
