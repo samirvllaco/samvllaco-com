@@ -220,7 +220,7 @@ export default function SlopResult() {
     try { const m = sessionStorage.getItem(`ss:mail:${i}`); if (m) setMail((x) => ({ ...x, email: m, sent: true })); } catch { /* optional */ }
     fetch("/api/slop-score/status").then((x) => x.json()).then(setStatus).catch(() => {});
     const load = () => fetch(`/api/slop-score/report/${i}`).then((x) => (x.ok ? x.json() : Promise.reject(x.status)));
-    load().then((j) => { setR(j); setState("ok"); if (new URLSearchParams(location.search).get("paid") && !j.unlocked) poll(); })
+    load().then((j) => { setR(j); setState("ok"); if (j.shot) setShot((v) => v || j.shot); if (new URLSearchParams(location.search).get("paid") && !j.unlocked) poll(); })
       .catch((code) => setState(code === 404 ? "missing" : "error"));
     pollRef.current = () => poll();
     // After checkout, Stripe's webhook unlocks the report. Wait for it for up to 30 seconds.
@@ -318,26 +318,33 @@ export default function SlopResult() {
         <div className="sx-ver">
           <p className="sx-verdict">{r.verdict}</p>
           <p className="sx-meta">{r.domain} · scanned {when(r.created_at)} · lower is better · <a href={`/slop-score/?url=${encodeURIComponent(r.url)}`}>Rescan</a></p>
-          {/* Three easy steps, one direction: see the score, fix the top three free, unlock the rest
-              (owner, 2 Dec 2026: "show easy steps ... sales directions"). */}
-          <ol className="sx-path" aria-label="Your next steps">
-            <li className="is-done"><span className="sx-path-c"><span className="sx-path-n"><Check /></span><span className="sx-path-t"><b>Your score</b><small>{r.score}/100, {r.label.toLowerCase()}</small></span></span></li>
-            <li className={freeDone === freeN ? "is-done" : "is-now"}>
-              <button type="button" onClick={toFixes}><span className="sx-path-n">{freeDone === freeN ? <Check /> : 2}</span><span className="sx-path-t"><b>Fix the top {freeN}{r.unlocked ? "" : ", free"}</b><small>{freeDone} of {freeN} done</small></span></button>
-            </li>
-            {r.unlocked ? (
-              <li className="is-done"><span className="sx-path-c"><span className="sx-path-n"><Check /></span><span className="sx-path-t"><b>Full report</b><small>Unlocked, in your inbox</small></span></span></li>
-            ) : (
-              <li className="is-next">
-                <button type="button" onClick={pay} disabled={!canPay}><span className="sx-path-n">3</span><span className="sx-path-t"><b>Unlock {r.locked} more</b><small>{usd(SLOP.reportPrice)} one time</small></span></button>
-              </li>
-            )}
-          </ol>
+
         </div>
-        <Scale score={r.score} />
         {shot ? (
-          <figure className="sx-thumb">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={shot} alt={`${r.domain}, first screen`} width="1440" height="900" /></figure>
+          // Their own site, in a small browser with the AI rim, so the report reads as theirs (owner, 2 Dec 2026:
+          // "add their web screenshot on results so they feel special and customized").
+          <figure className="sx-thumb">
+            <figcaption className="sx-thumb-bar" aria-hidden="true"><i /><i /><i /><span>{r.domain}</span></figcaption>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={shot} alt={`${r.domain}, first screen as the checker saw it`} width="720" height="450" />
+          </figure>
         ) : null}
+        {/* Three easy steps, one direction: see the score, fix the top three free, unlock the rest
+            (owner, 2 Dec 2026: "show easy steps ... sales directions"). */}
+        <ol className="sx-path" aria-label="Your next steps">
+          <li className="is-done"><span className="sx-path-c"><span className="sx-path-n"><Check /></span><span className="sx-path-t"><b>Your score</b><small>{r.score}/100, {r.label.toLowerCase()}</small></span></span></li>
+          <li className={freeDone === freeN ? "is-done" : "is-now"}>
+            <button type="button" onClick={toFixes}><span className="sx-path-n">{freeDone === freeN ? <Check /> : 2}</span><span className="sx-path-t"><b>Fix the top {freeN}{r.unlocked ? "" : ", free"}</b><small>{freeDone} of {freeN} done</small></span></button>
+          </li>
+          {r.unlocked ? (
+            <li className="is-done"><span className="sx-path-c"><span className="sx-path-n"><Check /></span><span className="sx-path-t"><b>Full report</b><small>Unlocked, in your inbox</small></span></span></li>
+          ) : (
+            <li className="is-next">
+              <button type="button" onClick={pay} disabled={!canPay}><span className="sx-path-n">3</span><span className="sx-path-t"><b>Unlock {r.locked} more</b><small>{usd(SLOP.reportPrice)} one time</small></span></button>
+            </li>
+          )}
+        </ol>
+        <Scale score={r.score} />
       </section>
 
       {paying ? <p className="sx-paying" role="status">Payment received. Unlocking your full report…</p> : paidOk ? <p className="sx-paying" role="status">Unlocked. The full report is on its way to your inbox.</p> : null}

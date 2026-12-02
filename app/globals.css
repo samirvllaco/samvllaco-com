@@ -9507,3 +9507,16 @@ body:has(.sx-rpage) .site-header .head-end > :not(.snd) { display: none !importa
 html:has(.sx-rpage) .site-header { position: fixed; top: 0; left: 0; right: 0; translate: 0 calc(-100% - 24px); transition: translate .35s var(--ease-out); }
 html.is-up:has(.sx-rpage) .site-header { translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { html:has(.sx-rpage) .site-header { transition: none; } }
+/* Their screenshot on the result (owner, 2 Dec 2026): a small browser (dots and their domain) with the turning
+   liquid-metal rim, right of the verdict; the three steps run full width under both. */
+:root:root .sx-score > .sx-path { grid-column: 1 / -1; margin: 0; }
+:root:root .sx-score.has-shot { grid-template-columns: auto minmax(0, 1fr) minmax(0, 320px); }
+:root:root .sx-thumb { position: relative; isolation: isolate; align-self: center; margin: 0; overflow: hidden; border-radius: var(--r-inner); background: var(--gray-950); box-shadow: 0 24px 48px -24px var(--alpha-black-80), 0 0 40px -12px var(--alpha-blue-35); }
+.sx-thumb::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none; background: conic-gradient(from var(--lm), var(--white), var(--metal-ice) 12%, var(--gray-600) 30%, var(--gray-300) 48%, var(--metal-ice) 66%, var(--metal-rose) 82%, var(--white)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); animation: ask-lm 8s linear infinite; }
+.sx-thumb-bar { display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; background: var(--gray-900); }
+.sx-thumb-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-700); }
+.sx-thumb-bar span { flex: 1; min-width: 0; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .6875rem; line-height: 16px; color: var(--content-secondary); }
+:root:root .sx-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+@media (max-width: 960px) { :root:root .sx-score.has-shot { grid-template-columns: auto minmax(0, 1fr); } :root:root .sx-thumb { grid-column: 1 / -1; } }
+@media (max-width: 720px) { :root:root .sx-score.has-shot { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .sx-thumb::before { animation: none; } }

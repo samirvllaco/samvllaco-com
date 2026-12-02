@@ -31,4 +31,5 @@ export const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS ask_leads_created ON ask_leads (created_at);",
   "CREATE TABLE IF NOT EXISTS scan_tries (id TEXT PRIMARY KEY, input TEXT NOT NULL, ok INTEGER NOT NULL DEFAULT 0, email TEXT, created_at TEXT NOT NULL);",
   "CREATE INDEX IF NOT EXISTS scan_tries_created ON scan_tries (created_at);",
+  "CREATE TABLE IF NOT EXISTS shots (report_id TEXT PRIMARY KEY, img TEXT NOT NULL, created_at TEXT NOT NULL);",
 ].join("\n");

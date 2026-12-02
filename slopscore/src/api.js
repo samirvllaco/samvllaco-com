@@ -193,6 +193,7 @@ async function run(env, u, hash, ip, owner, send) {
   const metrics = { ...page.metrics, copy: undefined, axeOk: page.axeOk, axeRules: page.axe.length, axeElements: page.axe.reduce((s, v) => s + (v.nodes || 0), 0), axeCritical: page.axe.some((v) => v.impact === "critical") };
   await env.DB.prepare("INSERT INTO reports (id, url, url_hash, score, label, verdict, categories, issues, metrics, unlocked, model, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)")
     .bind(id, u.url, hash, fin.score, fin.label, ai.verdict || "", JSON.stringify(fin.categories), JSON.stringify(ai.issues || []), JSON.stringify(metrics), ai.model, new Date().toISOString()).run();
+  if (page.thumb) await env.DB.prepare("INSERT OR REPLACE INTO shots (report_id, img, created_at) VALUES (?, ?, ?)").bind(id, page.thumb, new Date().toISOString()).run().catch(() => {});
   await env.CACHE.put(`u2:${hash}`, id, { expirationTtl: SLOP.cacheHours * 3600 });
   await count(env, ip); // a finished scan is what counts
   const r = await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(id).first();
@@ -203,7 +204,19 @@ async function report(env, id) {
   if (!env.DB) return fail("setup", 409);
   if (!/^[A-Za-z0-9]{10}$/.test(id)) return fail("not_found", 404);
   const r = await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(id).first();
-  return r ? json(view(r)) : fail("not_found", 404);
+  if (!r) return fail("not_found", 404);
+  const s = await env.DB.prepare("SELECT 1 AS n FROM shots WHERE report_id = ?").bind(id).first().catch(() => null);
+  return json({ ...view(r), shot: s ? `/api/slop-score/shot/${id}` : null });
+}
+
+// The visitor's own first screen for their result page; public like the report itself, cached for good.
+async function shotImg(env, id) {
+  if (!env.DB || !/^[A-Za-z0-9]{10}$/.test(id)) return fail("not_found", 404);
+  const s = await env.DB.prepare("SELECT img FROM shots WHERE report_id = ?").bind(id).first().catch(() => null);
+  if (!s) return fail("not_found", 404);
+  const bin = atob(s.img), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable" } });
 }
 
 // Free email: sends the score and top fixes by email and (with consent) starts the follow-ups. The full report is the $5 unlock.
@@ -412,6 +425,7 @@ export async function handleApi(ctx) {
     if (path === "status" && m === "GET") return json({ ready: ready(env) && (await ensureSchema(env), await hasBudget(env, EST.scan)), siteKey: env.TURNSTILE_SITE_KEY || null, payments: payments(env), payLink: payLink(env), embedKey: embedKey(env), price: SLOP.reportPrice });
     if (path === "scan" && m === "POST") return await scan(ctx);
     if (path.startsWith("report/") && m === "GET") return await report(env, path.slice(7));
+    if (path.startsWith("shot/") && m === "GET") return await shotImg(env, path.slice(5));
     if (path === "lead" && m === "POST") return await lead(ctx);
     if (path === "unsubscribe" && (m === "GET" || m === "POST")) return await unsubscribe(request, env);
     if (path === "event" && m === "POST") return await event(ctx);
