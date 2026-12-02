@@ -6542,11 +6542,11 @@ html:has(.bw .bw-tab) body:not(:has(.case-fab)) .ask-pill.is-side { --ask-left: 
   .wc-media img, .work-grid .work-card :is(img, video) { transition: filter .45s var(--ease-out); }
   .wc-t, .wc-s, .card-go, .work-title, .work-sub { transition: color .25s var(--ease-out); }
   :root:root .wc-track:has(.wc-card:hover) .wc-card:not(:hover) .wc-media img,
-  :root:root :is(.work-grid, .case-more-grid):has(.work-card:hover) .work-card:not(:hover) :is(img, video) { filter: grayscale(1) brightness(.55); }
+  :root:root :is(.work-grid, .case-more-grid, .wd-grid):has(.work-card:hover) .work-card:not(:hover) :is(img, video) { filter: grayscale(1) brightness(.55); }
   /* Every word on a dimmed card dims with it, the card link too (owner, 1 Dec 2026: "inactive elements: See the case
      study is too light"); the same on the case study More work row. */
   :root:root .wc-track:has(.wc-card:hover) .wc-card:not(:hover) :is(.wc-t, .wc-s, .card-go),
-  :root:root :is(.work-grid, .case-more-grid):has(.work-card:hover) .work-card:not(:hover) :is(.work-title, .work-sub, .card-go) { color: var(--gray-500); }
+  :root:root :is(.work-grid, .case-more-grid, .wd-grid):has(.work-card:hover) .work-card:not(:hover) :is(.work-title, .work-sub, .card-go) { color: var(--gray-500); }
 }
 
 /* Glass header (owner, 28 Nov 2026: "make this glassmorphic"): the floating bar shows the page through a strong blur
