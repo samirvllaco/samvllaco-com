@@ -159,7 +159,9 @@ export default function ShotZoom() {
       set.forEach((s, k) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "sz-th"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", `Screen ${k + 1}: ${altOf(s)}`);
-        b.innerHTML = `<img alt="" decoding="async">`;
+        // The first nine carry their number key in a corner, so the shortcut is seen where it is used.
+        b.innerHTML = `<img alt="" decoding="async">${k < 9 ? `<kbd class="sz-k" aria-hidden="true">${k + 1}</kbd>` : ""}`;
+        if (k < 9) b.setAttribute("aria-keyshortcuts", String(k + 1));
         b.querySelector("img").src = srcOf(s);
         b.addEventListener("click", (e) => { e.stopPropagation(); go(k); });
         strip.append(b);
@@ -190,6 +192,8 @@ export default function ShotZoom() {
         else if (e.key === "+" || e.key === "=") { e.preventDefault(); step(1); }
         else if (e.key === "-") { e.preventDefault(); step(-1); }
         else if (e.key === "0") { e.preventDefault(); zoomTo(1); }
+        // Number keys jump to that screen (owner, 2 Dec 2026: "user can also change this with number, slide 1 2 3 ... shortcuts").
+        else if (/^[1-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && +e.key <= set.length) { e.preventDefault(); e.stopPropagation(); go(+e.key - 1); }
       };
       document.addEventListener("keydown", onViewKey, true);
       // At 100% a sideways drag of 48px or more moves one screen; zoomed in, a drag pans the screen.

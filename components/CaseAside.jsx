@@ -28,12 +28,24 @@ export default function CaseAside({ items, hire = true }) {
     const v = { p: 0 };
     let q = null, raf = 0;
     const paint = () => ol.style.setProperty("--p", v.p.toFixed(4));
+    // The rail follows the sections, not the page (owner, 2 Dec 2026: "we are at screens already and table of contents
+    // doesn't follow"): it fills to the current item, plus how far you are through that section, measured in the list's
+    // own pixels, and the same reading sets the current item, so the two can never disagree.
+    const LINE = 140;
     const update = () => {
       raf = 0;
-      const first = document.getElementById(items[0]?.id);
-      const top = first ? first.getBoundingClientRect().top + window.scrollY : 0;
-      const end = document.documentElement.scrollHeight - window.innerHeight;
-      const t = Math.min(1, Math.max(0, (window.scrollY - top + 140) / Math.max(1, end - top + 140)));
+      const els = items.map((it) => document.getElementById(it.id));
+      const tops = els.map((el) => (el ? el.getBoundingClientRect().top + window.scrollY : Infinity));
+      const y = window.scrollY + LINE, endY = document.documentElement.scrollHeight - window.innerHeight + LINE;
+      let i = 0;
+      tops.forEach((t, k) => { if (t <= y) i = k; });
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atEnd) i = items.length - 1;
+      const from = Math.min(tops[i], y), to = i + 1 < tops.length ? tops[i + 1] : Math.max(endY, from + 1);
+      const frac = atEnd ? 1 : Math.min(1, Math.max(0, (y - from) / Math.max(1, to - from)));
+      const lis = ol.children, li = lis[i];
+      const t = li ? Math.min(1, (li.offsetTop + frac * li.offsetHeight) / Math.max(1, ol.scrollHeight)) : 0;
+      setActive(items[i]?.id);
       if (q) q(t); else { v.p = t; paint(); }
     };
     loadGsap().then((g) => { if (g) { q = g.quickTo(v, "p", { duration: 0.6, ease: "power3.out", onUpdate: paint }); update(); } });
@@ -64,20 +76,6 @@ export default function CaseAside({ items, hire = true }) {
     setActive(id);
   };
 
-  useEffect(() => {
-    function onScroll() {
-      let cur = items[0]?.id;
-      for (const it of items) {
-        const el = document.getElementById(it.id);
-        if (el && el.getBoundingClientRect().top <= 140) cur = it.id;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items[items.length - 1].id;
-      setActive(cur);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [items]);
 
   return (
     <aside className="case-aside" ref={side}>
