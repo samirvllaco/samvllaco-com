@@ -1,34 +1,166 @@
-// What each "measured with" tag on the Fixes panel means, shown as a small real screen of the method in a tooltip.
-// (senior designer's Loom, 1 Dec 2026: "this one can open a beautiful tooltip showing more information ... when you show
-// the design tokens, show the real screens of how a design token can look: variables with colors, tokens, light mode,
-// dark mode, different screens, styles ... real, simple illustrations that grab attention"). Every screen is a crop of
-// real portfolio work (2 Dec 2026), never a drawing made up for the tip.
-const UI = {
-  // A real heatmap from a store redesign (owner, 1 Dec 2026: "for heatmap we can beautifully show this screen, boxed"),
-  // cropped to the hero and the category grid so no brand name shows.
-  // eslint-disable-next-line @next/next/no-img-element
-  Heatmaps: () => <img className="ft-shot" src="/work/heatmap-576.webp?v=1" width="576" height="276" alt="" loading="lazy" decoding="async" />,
-  // Real redesign work (owner, 1 Dec 2026: "you can use some of this as well"): the live app next to the redesign, and
-  // an annotated audit of what changed and why.
-  // eslint-disable-next-line @next/next/no-img-element
-  "A/B tests": () => <img className="ft-shot is-light" src="/work/tip-ab-576.webp?v=1" width="576" height="281" alt="" loading="lazy" decoding="async" />,
-  // Real portfolio screens for every method (owner, 2 Dec 2026: "illustration should use images from portfolio or
-  // sketches"), cropped to the part that shows the method: no code-drawn screens.
-  // eslint-disable-next-line @next/next/no-img-element
-  "Funnel data": () => <img className="ft-shot" src="/work/tip-funnel-480.webp?v=1" width="480" height="232" alt="" loading="lazy" decoding="async" />,
-  // eslint-disable-next-line @next/next/no-img-element
-  "Usability tests": () => <img className="ft-shot" src="/work/tip-usability-480.webp?v=1" width="480" height="232" alt="" loading="lazy" decoding="async" />,
-  // eslint-disable-next-line @next/next/no-img-element
-  "Drop-off data": () => <img className="ft-shot" src="/work/tip-dropoff-480.webp?v=1" width="480" height="232" alt="" loading="lazy" decoding="async" />,
-  // eslint-disable-next-line @next/next/no-img-element
-  "5-second tests": () => <img className="ft-shot" src="/work/tip-five-480.webp?v=1" width="480" height="232" alt="" loading="lazy" decoding="async" />,
-  // eslint-disable-next-line @next/next/no-img-element
-  "UI audit": () => <img className="ft-shot is-light" src="/work/tip-audit-576.webp?v=1" width="576" height="280" alt="" loading="lazy" decoding="async" />,
-  // eslint-disable-next-line @next/next/no-img-element
-  "Component library": () => <img className="ft-shot" src="/work/tip-library-480.webp?v=1" width="480" height="232" alt="" loading="lazy" decoding="async" />,
-  // eslint-disable-next-line @next/next/no-img-element
-  "Design tokens": () => <img className="ft-shot" src="/work/tip-tokens-480.webp?v=1" width="480" height="232" alt="" loading="lazy" decoding="async" />,
-};
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+// What each "measured with" tag on the Fixes panel means. Each tip holds a small, live piece of the method that you can
+// play with (owner, 2 Dec 2026: "on tooltips and bentos I need interactive creative elements, not rectangle
+// illustrations ... if we mention design system we have to show tokens, semantic, simple, color dark light, make it
+// interactive and smart"; orionix.framer.website as a reference for the feel, not a copy). Drawn in code with the site's
+// tokens; no invented figures, only shapes and words. The tooltip stays open while the pointer is inside it.
+
+function Seg({ opts, v, set, label }) {
+  return (
+    <span className="ft2-seg" role="radiogroup" aria-label={label}>
+      {opts.map((o) => <button key={o} type="button" role="radio" aria-checked={v === o} onClick={() => set(o)}>{o}</button>)}
+    </span>
+  );
+}
+
+// Semantic tokens in light and dark: switch the mode, hover a token to see the part it paints.
+const TOKENS = [["surface/card", "sf"], ["text/primary", "tx"], ["action/primary", "ac"], ["border/subtle", "bd"]];
+function Tokens() {
+  const [m, setM] = useState("Dark");
+  const [hi, setHi] = useState("");
+  return (
+    <span className={`ft2 ft2-tok is-${m.toLowerCase()}`} data-hi={hi || undefined}>
+      <Seg opts={["Light", "Dark"]} v={m} set={setM} label="Mode" />
+      <span className="ft2-tokgrid">
+        <span className="ft2-prev" aria-hidden="true"><span className="p-card"><i className="p-av" /><span className="p-l" /><span className="p-l s" /><span className="p-btn">Continue</span></span></span>
+        <span className="ft2-list">
+          {TOKENS.map(([n, k]) => (
+            <button key={k} type="button" className={`t-${k}`} onPointerEnter={() => setHi(k)} onPointerLeave={() => setHi("")} onFocus={() => setHi(k)} onBlur={() => setHi("")}><i aria-hidden="true" />{n}</button>
+          ))}
+        </span>
+      </span>
+    </span>
+  );
+}
+
+// One component, every state: pick a state and the button shows it.
+function Library() {
+  const [s, setS] = useState("Default");
+  return (
+    <span className="ft2 ft2-lib">
+      <span className="ft2-stage" aria-hidden="true"><span className={`ft2-btn is-${s.toLowerCase()}`}>{s === "Loading" ? <i className="ft2-spin" /> : null}Book a call</span></span>
+      <Seg opts={["Default", "Hover", "Loading", "Disabled"]} v={s} set={setS} label="State" />
+    </span>
+  );
+}
+
+// A small page: clicks as warm spots, or how far people scroll. The pointer leaves its own trail of heat.
+function Heat() {
+  const [m, setM] = useState("Clicks");
+  const pg = useRef(null);
+  const move = (e) => { const r = pg.current.getBoundingClientRect(); pg.current.style.setProperty("--hx", `${e.clientX - r.left}px`); pg.current.style.setProperty("--hy", `${e.clientY - r.top}px`); };
+  return (
+    <span className={`ft2 ft2-heat is-${m.toLowerCase()}`}>
+      <span className="ft2-page" ref={pg} onPointerMove={move} aria-hidden="true">
+        <span className="pg-bar" /><span className="pg-h" /><span className="pg-h s" /><span className="pg-cta" />
+        <span className="pg-cards"><i /><i /><i /></span>
+        <i className="hot h1" /><i className="hot h2" /><i className="hot h3" /><i className="hot me" />
+        <span className="fold"><em>Most stop here</em></span>
+      </span>
+      <Seg opts={["Clicks", "Scroll"]} v={m} set={setM} label="Map" />
+    </span>
+  );
+}
+
+// Two versions run side by side; press Run and the one that wins pulls ahead.
+function AB() {
+  const [run, setRun] = useState(false);
+  return (
+    <span className={`ft2 ft2-ab${run ? " is-run" : ""}`}>
+      <span className="ft2-vs" aria-hidden="true">
+        {["A", "B"].map((v) => (
+          <span key={v} className={`v v-${v.toLowerCase()}`}><b>{v}</b><span className="mini"><span className="m-l" /><span className="m-l s" /><span className="m-cta" /></span><span className="bar"><i /></span></span>
+        ))}
+      </span>
+      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setRun((r) => !r)}>{run ? "Reset" : "Run test"}</button><em className="win">B wins, it ships</em></span>
+    </span>
+  );
+}
+
+// Steps from visit to paid: hover a step to see who leaves there; the biggest drop is marked.
+const FUNNEL = [["Visit", 100], ["Sign-up", 64], ["Onboarding", 30], ["Paid", 22]];
+function Funnel() {
+  const [h, setH] = useState(2);
+  return (
+    <span className="ft2 ft2-fun">
+      {FUNNEL.map(([l, w], k) => (
+        <button key={l} type="button" className={k === h ? "is-on" : undefined} onPointerEnter={() => setH(k)} onFocus={() => setH(k)} style={{ "--w": `${w}%`, "--p": `${k ? FUNNEL[k - 1][1] : 100}%` }}>
+          <b>{l}</b><span className="tr"><i className="lost" /><i className="kept" /></span>
+        </button>
+      ))}
+      <em className="ft2-note">{h === 2 ? "Biggest drop: fix this step first" : h ? "Some leave here" : "Everyone starts here"}</em>
+    </span>
+  );
+}
+
+// A session replay: press play, the cursor tries the task, stalls, then finds the way.
+function Usability() {
+  const [k, setK] = useState(0);
+  return (
+    <span className="ft2 ft2-use">
+      <span className={`ft2-page${k ? " is-play" : ""}`} key={k} aria-hidden="true">
+        <span className="pg-bar"><i /><i /><i className="set" /></span><span className="pg-h" /><span className="pg-field" /><span className="pg-inv">Invite</span>
+        <i className="cur" /><em className="stuck">Stuck: looked in Settings</em>
+      </span>
+      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setK((n) => n + 1)}>{k ? "Replay" : "Play session"}</button><em>Task: invite a teammate</em></span>
+    </span>
+  );
+}
+
+// People walk the onboarding steps; some fall off at step 3. Hover a step for its name.
+const STEPS = ["Account", "Profile", "Connect data", "First report", "Invite"];
+function DropOff() {
+  const [h, setH] = useState(2);
+  return (
+    <span className="ft2 ft2-drop">
+      <span className="ft2-path" aria-hidden="true">{Array.from({ length: 7 }, (_, n) => <i key={n} className={`u u${n}`} />)}</span>
+      <span className="ft2-nodes">{STEPS.map((s, n) => <button key={s} type="button" className={n === h ? "is-on" : n === 2 ? "is-drop" : undefined} onPointerEnter={() => setH(n)} onFocus={() => setH(n)} aria-label={`Step ${n + 1}: ${s}`}>{n + 1}</button>)}</span>
+      <em className="ft2-note">{STEPS[h]}{h === 2 ? ": most leave here" : ""}</em>
+    </span>
+  );
+}
+
+// Five seconds on the page, then it hides and one question asks what stuck.
+function Five() {
+  const [st, setSt] = useState(0); // 0 ready, 1 counting, 2 asked, 3 answered
+  useEffect(() => { if (st !== 1) return; const t = setTimeout(() => setSt(2), matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 5000); return () => clearTimeout(t); }, [st]);
+  return (
+    <span className={`ft2 ft2-five s${st}`}>
+      <span className="ft2-page" aria-hidden="true"><span className="pg-bar" /><span className="pg-h" /><span className="pg-h s" /><span className="pg-cta" /></span>
+      {st >= 2 ? (
+        <span className="ft2-q">
+          <b>What does this company do?</b>
+          <span className="ft2-ans">{["Design", "Hosting", "Not sure"].map((a) => <button key={a} type="button" onClick={() => setSt(3)}>{a}</button>)}</span>
+          {st === 3 ? <em>Clear page: most get it right</em> : null}
+        </span>
+      ) : null}
+      <span className="ft2-row">
+        <button type="button" className="ft2-go" onClick={() => setSt(st === 1 ? 1 : st ? 0 : 1)} disabled={st === 1}>{st === 0 ? "Start 5 s" : st === 1 ? "Look..." : "Again"}</button>
+        <span className={`ft2-ring${st === 1 ? " is-on" : ""}`} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle className="on" cx="12" cy="12" r="9" /></svg></span>
+      </span>
+    </span>
+  );
+}
+
+// Before and after: drag the line to compare; the pins mark what changed.
+function Audit() {
+  const [x, setX] = useState(50);
+  return (
+    <span className="ft2 ft2-aud" style={{ "--x": `${x}%` }}>
+      <span className="ft2-cmp" aria-hidden="true">
+        <span className="side before"><span className="pg-bar" /><span className="mess"><i /><i /><i /><i /></span><span className="b1" /><span className="b2" /><span className="b3" /></span>
+        <span className="side after"><span className="pg-bar" /><span className="pg-h" /><span className="pg-h s" /><span className="pg-cta" /><i className="pin p1">1</i><i className="pin p2">2</i></span>
+        <span className="handle" />
+      </span>
+      <input type="range" min="0" max="100" value={x} onChange={(e) => setX(+e.target.value)} aria-label="Compare before and after" />
+      <span className="ft2-row ft2-lbl"><em>Before</em><em>After</em></span>
+    </span>
+  );
+}
+
+const UI = { Heatmaps: Heat, "A/B tests": AB, "Funnel data": Funnel, "Usability tests": Usability, "Drop-off data": DropOff, "5-second tests": Five, "UI audit": Audit, "Component library": Library, "Design tokens": Tokens };
 
 export const FIX_TIPS = {
   Heatmaps: "I see where people click, stall and stop scrolling.",

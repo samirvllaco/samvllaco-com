@@ -173,7 +173,7 @@ export default function Fixes() {
   const hideTip = (now) => {
     clearTimeout(tipOff.current);
     const off = () => { setTip(null); hold.current.tip = false; play(); };
-    if (now === true) off(); else tipOff.current = setTimeout(off, 120);
+    if (now === true) off(); else tipOff.current = setTimeout(off, 220); // time to cross into the tip, which is live now
   };
   useEffect(() => {
     if (!tip || tip.measured || !tipEl.current) return;
@@ -184,7 +184,7 @@ export default function Fixes() {
   useEffect(() => {
     if (!tip) return;
     const esc = (e) => { if (e.key === "Escape") hideTip(true); };
-    const away = (e) => { if (!e.target.closest?.(".fx-how button")) hideTip(true); };
+    const away = (e) => { if (!e.target.closest?.(".fx-how button, .fx-tip")) hideTip(true); };
     document.addEventListener("keydown", esc); document.addEventListener("pointerdown", away);
     return () => { document.removeEventListener("keydown", esc); document.removeEventListener("pointerdown", away); };
   }, [tip]);
@@ -277,7 +277,7 @@ export default function Fixes() {
             </div>
           )}
         </div>
-        <span className={`fx-tip${tip?.measured ? " is-open" : ""}`} role="tooltip" id="fx-tip" ref={tipEl} style={tip?.measured ? { left: tip.x, top: tip.y, "--ax": `${tip.ax}px` } : undefined}>
+        <span className={`fx-tip${tip?.measured ? " is-open" : ""}`} role="group" aria-label={tip ? `${tip.label}, try it` : undefined} id="fx-tip" ref={tipEl} onPointerEnter={() => clearTimeout(tipOff.current)} onFocus={() => clearTimeout(tipOff.current)} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideTip(); }} style={tip?.measured ? { left: tip.x, top: tip.y, "--ax": `${tip.ax}px` } : undefined}>
           {/* A message card after grok.com/product/grok (owner, 2 Dec 2026: "tooltips and rich tooltips should be like this,
               super smoothly animated"): who says it, the line, then the small screen; keyed by label so the parts rise
               in again when the pointer moves to another tag. */}
