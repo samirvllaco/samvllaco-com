@@ -9790,3 +9790,7 @@ html.head-measure .top-note { transition: none !important; }
 :root:root:root .ask-send:disabled { opacity: .72; }
 :root:root:root .ask-msg.is-ai { box-shadow: inset 0 1px 0 var(--alpha-white-06); }
 @media (prefers-reduced-motion: reduce) { :root:root:root :is(.ask-panel, .ask-form)::before { animation: none; } }
+/* Top nav items have no hover fill (owner, 2 Dec 2026: "don't add this hover effect on nav items, left to right brings
+   unnecessary complication", replaces the 27 Nov wipe for the top links): the label brightens and rolls, nothing else.
+   Menu rows inside the big menus keep their wipe. */
+:root:root:root:root:root:root :is(.head-nav > a, .head-nav .mega-btn, .head-nav .mega-btn.is-open) { background: none; }
