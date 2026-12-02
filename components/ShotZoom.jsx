@@ -45,7 +45,8 @@ export default function ShotZoom() {
       $(".sz-n").textContent = `${cur + 1} / ${set.length}`;
       $(".sz-cap").textContent = altOf(el);
       $(".sz-prev").disabled = cur === 0;
-      $(".sz-next").disabled = false;
+      $(".sz-next").disabled = cur === set.length - 1;
+      end(set.length > 1 && cur === set.length - 1);
       dlg.querySelectorAll(".sz-th").forEach((t, k) => { t.classList.toggle("is-on", k === cur); t.setAttribute("aria-current", k === cur ? "true" : "false"); });
       const th = dlg.querySelectorAll(".sz-th")[cur], strip = $(".sz-thumbs");
       if (th && strip) strip.scrollTo({ left: th.offsetLeft - (strip.clientWidth - th.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
@@ -93,27 +94,24 @@ export default function ShotZoom() {
     const step = (d) => { const i = Z.findIndex((v) => v >= z - 0.001); zoomTo(Z[Math.min(Z.length - 1, Math.max(0, (d > 0 ? (Z[i] > z + 0.001 ? i : i + 1) : (i - 1))))]); };
     const resetZoom = () => { z = 1; px = 0; py = 0; if (dlg) applyZoom(true); };
 
-    // After the last screen comes an end card (senior designer's Loom, 30 Nov 2026: "when the portfolio ends, prompt
-    // them to the next project, or to book a call"): the next case study (from the case bar) and Start a project.
+    // The last screen carries a compact end bar at its foot (owner, 2 Dec 2026, /polish: "this should appear compactly
+    // on the last screen, the user should not slide again to see this"; replaces the end card that came after it,
+    // senior designer's Loom of 30 Nov 2026): "That's every screen", Start a project and the next case study (from the
+    // case bar) or All work. The screen stays in view; nothing takes focus.
     const end = (on) => {
+      if (!dlg || on === ended) return;
       ended = on;
       const card = $(".sz-end");
       card.hidden = !on; dlg.classList.toggle("is-end", on);
-      $(".sz-next").disabled = on;
-      $(".sz-n").textContent = on ? "The end" : `${cur + 1} / ${set.length}`;
-      $(".sz-cap").textContent = on ? "" : altOf(set[cur]);
       if (on) {
         const nx = document.querySelector(".case-fab-next");
         const a = card.querySelector(".sz-end-next");
         if (nx) { a.href = nx.getAttribute("href"); a.querySelector("b").textContent = nx.querySelector("span")?.lastChild?.textContent || "Next project"; a.hidden = false; } else a.hidden = true;
-        if (g && !still) g.fromTo(card, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" });
-        card.querySelector("a:not([hidden])")?.focus({ preventScroll: true });
+        if (g && !still) g.fromTo(card, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, delay: 0.25, ease: "power3.out" });
       }
     };
     const go = (k) => {
       if (!dlg || busy) return;
-      if (ended) { if (k >= set.length) return; end(false); if (k === cur) return; }
-      if (k === set.length) { end(true); return; }
       if (k < 0 || k >= set.length || k === cur) return;
       if (z !== 1) { const old = $(".sz-img.is-on"); if (old) { old.style.transform = ""; if (g) g.set(old, { clearProps: "transform" }); } z = 1; px = 0; py = 0; }
       const dir = k > cur ? 1 : -1;
@@ -154,7 +152,7 @@ export default function ShotZoom() {
         <button type="button" class="sz-arrow sz-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="sz-arrow sz-next" aria-label="Next screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="sz-thumbs" role="tablist" aria-label="All screens"></div>
-        <div class="sz-end" hidden><p class="sz-end-k">That's every screen</p><p class="sz-end-t">Like this work? Let's talk about yours.</p><div class="sz-end-go"><a class="hero2-btn hero2-btn-primary" href="/book/">Start a project</a><a class="hero2-btn hero2-btn-light sz-end-next" href="/work/" hidden><span>Next project:</span> <b></b></a><a class="hero2-btn hero2-btn-light sz-end-all" href="/work/">All work</a></div></div>`;
+        <div class="sz-end" hidden><p class="sz-end-t">That's every screen. Like this work?</p><a class="sz-end-btn is-primary" href="/book/">Start a project</a><a class="sz-end-btn sz-end-next" href="/work/" hidden><span>Next:</span> <b></b><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sz-end-btn sz-end-all" href="/work/">All work</a></div>`;
       const strip = dlg.querySelector(".sz-thumbs");
       if (set.length < 2) dlg.classList.add("is-one");
       set.forEach((s, k) => {
@@ -168,6 +166,8 @@ export default function ShotZoom() {
         strip.append(b);
       });
       document.body.append(dlg);
+      // The end bar floats 16px over the thumbnails (2 Dec 2026).
+      dlg.style.setProperty("--sz-th-h", `${set.length < 2 ? 0 : strip.offsetHeight}px`);
       document.documentElement.classList.add("sz-open");
       dlg.showModal();
       const img = paint(0);
@@ -176,7 +176,7 @@ export default function ShotZoom() {
       dlg.querySelector(".sz-zo").addEventListener("click", (e) => { e.stopPropagation(); step(-1); });
       dlg.querySelector(".sz-zr").addEventListener("click", (e) => { e.stopPropagation(); zoomTo(1); });
       resetZoom();
-      dlg.querySelector(".sz-prev").addEventListener("click", (e) => { e.stopPropagation(); (ended ? end(false) : go(cur - 1)); });
+      dlg.querySelector(".sz-prev").addEventListener("click", (e) => { e.stopPropagation(); go(cur - 1); });
       dlg.querySelector(".sz-next").addEventListener("click", (e) => { e.stopPropagation(); go(cur + 1); });
       // A click on the veil closes; a click on the screen, the bar or the thumbnails does not.
       dlg.addEventListener("click", (e) => { if (z > 1 || stage.dataset.panned) return; if (e.target === dlg || e.target.classList.contains("sz-stage")) close(); });
@@ -187,7 +187,7 @@ export default function ShotZoom() {
         // Keys stay inside the viewer: the case study's own arrow keys (next project) must not fire behind it.
         if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) e.stopPropagation();
         if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
-        else if (e.key === "ArrowLeft") { e.preventDefault(); (ended ? end(false) : go(cur - 1)); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
         else if (e.key === "Home") { e.preventDefault(); go(0); }
         else if (e.key === "End") { e.preventDefault(); go(set.length - 1); }
         else if (e.key === "+" || e.key === "=") { e.preventDefault(); step(1); }

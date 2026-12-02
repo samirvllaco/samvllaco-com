@@ -8095,15 +8095,6 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 :root:root .crumb-pop a.is-here .tg-ico svg { fill: var(--blue-300); }
 .crumb-here { margin-left: auto; padding-left: 12px; color: var(--blue-300); font-size: .75rem; font-weight: 500; white-space: nowrap; }
 /* Viewer end card (Loom review, 30 Nov 2026): after the last screen, the next case study and Start a project. */
-.sz-end { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; display: grid; justify-items: center; gap: 12px; width: min(560px, calc(100% - 32px)); padding: 40px 32px; border-radius: var(--r-bento); text-align: center; background: color-mix(in srgb, var(--white) 6%, var(--black)); box-shadow: inset 0 0 0 1px var(--alpha-white-10), 0 32px 80px -24px var(--alpha-black-70); }
-.sz-end[hidden] { display: none; }
-.sz-end-k { margin: 0; color: var(--gray-500); font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; }
-.sz-end-t { margin: 0; color: var(--white); font-size: 1.5rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
-.sz-end-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
-.sz-end-go a[hidden] { display: none; }
-.sz-end-next span { margin-right: 4px; color: var(--gray-500); font-weight: 400; }
-dialog.sz.is-end .sz-stage .sz-img { opacity: .12; filter: blur(8px); transition: opacity .3s, filter .3s; }
-dialog.sz.is-end .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
 /* Resources reads left to right like the other pages (owner, 30 Nov 2026: "this should be left to right like other
    pages"): title, lede, search and chips start on the left edge. */
 :root:root .dir-hero-l { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 0; margin-bottom: 0; text-align: left; }
@@ -9838,4 +9829,28 @@ html.is-live:root:root:root:root:root:root .ask-pill::before { animation-play-st
 body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 160px 160px; background-attachment: fixed;
+}
+
+/* Screen viewer end bar (owner, 2 Dec 2026, /polish: "this should appear compactly on the last screen, the user should
+   not slide again to see this"): on the last screen a compact bar floats 16px over the thumbnails, the screen stays
+   in full view. 8px inside, buttons 44 tall at --r-sm (8 - 8 = concentric floor 4), the line 14/20. Phones: the line
+   over two equal buttons. */
+.sz-end { position: absolute; left: 50%; bottom: calc(var(--sz-th-h, 96px) + 16px); translate: -50% 0; z-index: 3; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); padding: 8px 8px 8px 20px; border-radius: var(--r-card); background: color-mix(in srgb, var(--gray-850) 92%, transparent); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 0 0 1px var(--alpha-white-10), inset 0 1px 0 var(--alpha-white-08), 0 24px 48px -20px var(--alpha-black-70); }
+.sz-end[hidden] { display: none; }
+.sz-end-t { margin: 0 12px 0 0; color: var(--gray-50); font-size: .875rem; line-height: 20px; white-space: nowrap; }
+.sz-end-btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-sm); white-space: nowrap; font-size: .875rem; font-weight: 500; line-height: 20px; text-decoration: none; color: var(--gray-50); background: var(--alpha-white-06); }
+.sz-end-btn.is-primary { color: var(--white); background: var(--action-primary); }
+.sz-end-btn span { color: var(--gray-400); font-weight: 400; }
+.sz-end-btn b { font-weight: 500; }
+.sz-end-btn svg { margin-right: -4px; transition: translate .2s var(--ease-out); }
+.sz-end-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--alpha-white-06); transform: scaleX(0); transform-origin: left center; transition: transform .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .sz-end-btn:hover::after { transform: scaleX(1); } .sz-end-btn:hover svg { translate: 3px 0; } }
+.sz-end-btn:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
+.sz-end-btn[hidden], dialog.sz .sz-end-next:not([hidden]) ~ .sz-end-all { display: none; }
+@media (max-width: 640px) {
+  .sz-end { flex-wrap: wrap; justify-content: center; width: calc(100% - 32px); padding: 12px 8px 8px; }
+  .sz-end-t { flex-basis: 100%; margin: 0 0 4px; text-align: center; }
+  .sz-end-btn { flex: 1 1 auto; justify-content: center; min-width: 0; }
+  .sz-end-btn b { overflow: hidden; text-overflow: ellipsis; }
+  .sz-end-next > span { display: none; } /* phones: the arrow says next, the name gets the room */
 }
