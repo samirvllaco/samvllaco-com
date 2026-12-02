@@ -117,6 +117,45 @@ export default function SlopResult() {
         }, { threshold: 0.2 });
         offs.push(off);
       }
+      // One beat per block as it reaches the screen (owner, 2 Dec 2026, /polish "use GSAP for smooth animations and
+      // premium effects"): rows and cards rise 24px out of a clip, never fade; blocks that arrive together follow on
+      // shrinking gaps. Checked on scroll, like Delight, because a fully clipped block never reports as intersecting.
+      // The page is data-choreo, so Delight's own fade skips it; titles keep HeadReveal; blocks on screen never hide.
+      const WAVE = [0, 0.09, 0.16, 0.21, 0.24, 0.26, 0.275, 0.285];
+      const wait = [...el.querySelectorAll(".sx-todo-h, .sx-cats > li, .sx-issues > li, .sx-up > li, .sx-share, .sx-book")].filter((e) => e.getBoundingClientRect().top > innerHeight * 0.92);
+      g.set(wait, { y: 24, clipPath: "inset(0 0 100% 0)" });
+      let raf = 0;
+      const check = () => {
+        raf = 0;
+        const due = wait.filter((e) => e.getBoundingClientRect().top - 24 < innerHeight * 0.92);
+        if (!due.length) return;
+        due.forEach((e) => wait.splice(wait.indexOf(e), 1));
+        g.to(due, { y: 0, clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "power3.out", stagger: (k) => WAVE[Math.min(k, WAVE.length - 1)], clearProps: "clipPath,transform" });
+        if (!wait.length) { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); }
+      };
+      const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+      if (wait.length) { addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); offs.push(() => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); }); }
+      // A soft light in the band colour follows the pointer over the score card and the unlock card, and the score
+      // dial leans toward it (6 degrees at most). Mouse only; it eases back when the pointer leaves.
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        el.querySelectorAll(".sx-score, .sx-unlock").forEach((card) => {
+          const glow = card.querySelector(":scope > .sx-glow"), dial = card.querySelector(".sx-num");
+          if (!glow) return;
+          const gx = g.quickTo(glow, "x", { duration: 0.6, ease: "power3" }), gy = g.quickTo(glow, "y", { duration: 0.6, ease: "power3" });
+          const go = g.quickTo(glow, "opacity", { duration: 0.4, ease: "power2.out" });
+          const rx = dial && g.quickTo(dial, "rotationX", { duration: 0.6, ease: "power3" }), ry = dial && g.quickTo(dial, "rotationY", { duration: 0.6, ease: "power3" });
+          if (dial) g.set(dial, { transformPerspective: 800 });
+          const move = (e) => {
+            const b = card.getBoundingClientRect();
+            gx(e.clientX - b.left); gy(e.clientY - b.top);
+            if (dial) { const d = dial.getBoundingClientRect(); ry(g.utils.clamp(-6, 6, ((e.clientX - d.left) / d.width - 0.5) * 12)); rx(g.utils.clamp(-6, 6, -((e.clientY - d.top) / d.height - 0.5) * 12)); }
+          };
+          const enter = (e) => { const b = card.getBoundingClientRect(); g.set(glow, { x: e.clientX - b.left, y: e.clientY - b.top }); go(1); };
+          const leave = () => { go(0); if (dial) { rx(0); ry(0); } };
+          card.addEventListener("pointerenter", enter); card.addEventListener("pointermove", move); card.addEventListener("pointerleave", leave);
+          offs.push(() => { card.removeEventListener("pointerenter", enter); card.removeEventListener("pointermove", move); card.removeEventListener("pointerleave", leave); });
+        });
+      }
       const lock = el.querySelector(".sx-locked");
       if (lock) {
         const items = lock.querySelectorAll(".sx-blur li"), card = lock.querySelector(".sx-unlock");
@@ -215,8 +254,9 @@ export default function SlopResult() {
   };
 
   return (
-    <div className="sx-result" ref={root}>
+    <div className="sx-result" ref={root} data-choreo="">
       <section className={`sx-score b${band(r.score)}${shot ? " has-shot" : ""}`} aria-labelledby="sx-score-h">
+        <i className="sx-glow" aria-hidden="true" />
         <div className="sx-num">
           <p id="sx-score-h" className="sx-k">Slop Score</p>
           <div className="sx-dial"><Ring score={r.score} /><p className="sx-big"><b>{r.score}</b><span>/100</span></p></div>
@@ -263,6 +303,7 @@ export default function SlopResult() {
           <div className="sx-locked">
             <ol className="sx-blur" aria-hidden="true">{Array.from({ length: Math.min(5, r.locked) }, (_, i) => <li key={i}><span /><b>{["Fix the spacing scale across sections", "One primary button per task in the hero", "Raise contrast on the muted gray text", "Replace generic feature icons", "Tighten the type scale to 6 sizes"][i]}</b><i /><i /></li>)}</ol>
             <div className={`sx-unlock${status.embedKey ? " has-pay" : ""}`}>
+              <i className="sx-glow" aria-hidden="true" />
               {/* Exactly what the $5 buys, counted from this report (owner, 26 Nov 2026: make Stripe feel connected to the product). */}
               <span className="tg-ico sx-unlock-ico"><Lock /></span>
               <p className="sx-unlock-h">Unlock all {total} fixes and {total * 3} prompts</p>
@@ -334,6 +375,7 @@ export default function SlopResult() {
           <button type="button" className="hero2-btn hero2-btn-light" onClick={() => copyText(pageUrl).then((ok) => { if (ok) { setCopied(true); setTimeout(() => setCopied(false), 2000); } })}>{copied ? "Link copied" : "Copy link"}</button>
         </div>
         <p className="sr-only" role="status">{copied ? "Link copied" : ""}</p>
+      <p className="sx-book">Want to know why these fixes work? <a href="/fix-ai-slop-ui/" onClick={() => track("book_click", r.id)}>My book teaches the system behind them.</a></p>
       </section>
 
       {r.locked && !r.unlocked && canPay ? (
@@ -345,7 +387,6 @@ export default function SlopResult() {
       ) : null}
 
 
-      <p className="sx-book">Want to know why these fixes work? <a href="/fix-ai-slop-ui/" onClick={() => track("book_click", r.id)}>My book teaches the system behind them.</a></p>
     </div>
   );
 }

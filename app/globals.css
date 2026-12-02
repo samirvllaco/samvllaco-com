@@ -9356,3 +9356,53 @@ a.ig-see { text-decoration: none; }
 /* Slop Score result: focus on paying (owner, 2 Dec 2026: "hide the navigation on this page so people focus only on
    paying"). Only the logo stays; :has() on the server-rendered page class, so nothing shows and then hides. */
 body:has(.sx-rpage) .site-header :is(.top-note, .head-nav, .head-end) { display: none; }
+
+/* Slop Score result, polish (owner, 2 Dec 2026: "the full page and fix spacings and use GSAP for smooth animations and
+   premium effects"). One 1040 column with every title and line left in it (was 1040, 960 and 1280 with titles left or
+   centred); the page title sits --gap-title over the score card (it touched it); the score card ends half a section
+   above the first divider, so the line no longer runs through its edge; tags 24 tall, chips 32, every gap on the 4px
+   grid; no lines between the check rows. SlopResult.jsx adds the beats and the pointer light (.sx-glow). */
+:root:root:root .sx-rpage .ph { margin-bottom: var(--gap-title); }
+:root:root:root .sx-result { width: 100%; max-width: 1040px; margin-inline: auto; }
+:root:root:root .sx-result :is(.sx-score, .sx-cats, .sx-issues, .sx-locked, .sx-paying, .sx-up.pr-plans) { max-width: none; }
+:root:root:root .sx-result .sx-score { margin-bottom: calc(var(--space-section) / 2); }
+:root:root:root .sx-result .sv-sec > h2 { margin-inline: 0; text-align: left; }
+:root:root:root .sx-result .sv-sec > h2:has(+ .sx-todo-h) { margin-bottom: var(--gap-intro); }
+:root:root:root .sx-result .sx-todo-h { margin: 0 0 var(--gap-title); text-align: left; line-height: 1.5; }
+:root:root:root .sx-result .sx-keep { text-align: left; }
+:root:root:root .sx-result .sx-share { justify-content: flex-start; margin: 0; }
+:root:root:root .sx-result .sx-book { max-width: none; margin: var(--gap-content) 0 0; text-align: left; }
+@media (max-width: 900px) { :root:root:root .sx-result .sx-up.pr-plans { max-width: none; } }
+@media (max-width: 720px) { :root:root:root .sx-result .sx-score { padding: 24px; gap: 24px; } }
+.sx-lab { display: inline-flex; align-items: center; min-height: 32px; padding-block: 0; line-height: 20px; }
+:root:root .sx-sev span { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; line-height: 16px; }
+:root:root .sx-ev-t { min-height: 32px; padding: 0 12px; }
+.sx-ev-blur i { height: 12px; }
+:root:root .sx-fix summary { padding-block: 12px; }
+:root:root .sx-fix summary::after { top: 24px; }
+:root:root .sx-fix[open] summary::after { top: 28px; }
+:root:root .sx-plock-v { gap: 12px; }
+:root:root .sx-plock-v i { height: 12px; }
+.sx-unlock-get { gap: 8px; }
+:root:root .sx-result .sx-unlock ul { gap: 8px; }
+:root:root .sx-unlock { padding: 32px; }
+@media (max-width: 640px) { :root:root .sx-unlock { padding: 24px; } }
+:root:root .sx-check input { margin: 0; }
+:root:root .sx-order code { padding: 4px 8px; border-radius: var(--r-sm); }
+:root:root .sx-bar-pay p { gap: 4px; }
+:root:root .sx-cats li { border-top: 0; }
+/* Done: the title stays readable (muted, never faded) and a line wipes across it left to right. */
+:root:root .sx-issue.is-done { opacity: 1; }
+:root:root .sx-issue.is-done h3 { text-decoration: none; color: var(--content-secondary); }
+.sx-issue h3 { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1px; transition: background-size .35s var(--ease-out), color .25s var(--ease-out); }
+.sx-issue.is-done h3 { background-size: 100% 1px; }
+/* Fixes open and close by height, like the FAQ. */
+@media (prefers-reduced-motion: no-preference) {
+  .sx-fix { interpolate-size: allow-keywords; }
+  .sx-fix::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--ease-out), content-visibility .3s allow-discrete; }
+  .sx-fix[open]::details-content { block-size: auto; }
+}
+/* Pointer light (GSAP moves it): a soft pool in the band colour, under the card's words. */
+:root:root .sx-unlock, :root:root .sx-score { isolation: isolate; }
+.sx-glow { position: absolute; left: -240px; top: -240px; z-index: -1; width: 480px; height: 480px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--band, var(--blue-300)) 24%, transparent), transparent); }
+.sx-unlock .sx-glow { background: radial-gradient(closest-side, var(--alpha-blue-35), transparent); opacity: 0; }
