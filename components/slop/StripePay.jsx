@@ -20,6 +20,7 @@ const loadStripe = () => loading || (loading = new Promise((res, rej) => {
 }));
 
 export default function StripePay({ pk, reportId, email, onPaid, fallback }) {
+  const wrap = useRef(null);
   const box = useRef(null);
   const [st, setSt] = useState("idle"); // idle | loading | ready | error
   const [near, setNear] = useState(false);
@@ -30,7 +31,7 @@ export default function StripePay({ pk, reportId, email, onPaid, fallback }) {
   mail.current = email;
 
   useEffect(() => {
-    const el = box.current;
+    const el = wrap.current; // the mount box is display: none until Stripe fills it, so it never intersects
     if (!el || near) return undefined;
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
     io.observe(el);
@@ -54,7 +55,7 @@ export default function StripePay({ pk, reportId, email, onPaid, fallback }) {
   }, [near, pk, reportId]);
 
   return (
-    <div id="sx-pay" className="sx-pay" tabIndex={-1} aria-label="Secure checkout">
+    <div ref={wrap} id="sx-pay" className="sx-pay" tabIndex={-1} aria-label="Secure checkout">
       {st === "idle" || st === "loading" ? <p className="sx-pay-msg" role="status">Loading secure checkout…</p> : null}
       {st === "error" ? (
         <div className="sx-pay-msg" role="alert">
