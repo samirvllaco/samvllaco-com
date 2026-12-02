@@ -6343,14 +6343,20 @@ html.is-live .fo-open-t i::after { animation-play-state: running; }
 .cs-stack { display: grid; }
 /* Tab switch choreography (owner, 2 Dec 2026: "choreography sliding between tabs"): one gesture. The white thumb slides
    to the tab, and at the same moment the old pane leaves toward its own side while the new one comes in from its side
-   (Book a call lives left, Send message right), so the motion follows the tab you pressed. Exit 200ms, entry 320ms,
-   one ease-out family; the entry starts 40ms in so the two overlap instead of queueing. */
-.cs-pane { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transform: translateX(-24px); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility 0s .2s; }
-.cs-msg:not(.is-on) { transform: translateX(24px); }
+   (Book a call lives left, Send message right). Exit 200ms, entry 320ms starting 40ms in, one ease-out family. They are
+   animations, not resting offsets, so a hidden pane rests in place and never widens the page (iOS let the page pan to
+   the 24px-offset form). They run only after a switch (.is-moved), never on load. */
+.cs-pane { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; }
+.cs-pane.is-on { opacity: 1; visibility: visible; }
+.cs.is-moved .cs-pane.is-on { animation: cs-in .32s var(--ease-out) .04s both; --cs-x: -24px; }
+.cs.is-moved .cs-msg.is-on { --cs-x: 24px; }
+.cs.is-moved .cs-pane:not(.is-on) { animation: cs-out .2s var(--ease-out); --cs-x: -24px; }
+.cs.is-moved .cs-msg:not(.is-on) { --cs-x: 24px; }
+@keyframes cs-in { from { opacity: 0; translate: var(--cs-x) 0; visibility: visible; } to { opacity: 1; translate: 0 0; visibility: visible; } }
+@keyframes cs-out { from { opacity: 1; translate: 0 0; visibility: visible; } to { opacity: 0; translate: var(--cs-x) 0; visibility: visible; } }
 .cs-pane:not(.is-on) { height: 0; } /* the hidden tab takes no room: the tall message form left ~900px empty under the calendar on phones (owner, 2 Dec 2026: "remove empty space"); it still fades out over the stack */
-.cs-pane.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .32s var(--ease-out) .04s, transform .32s var(--ease-out) .04s, visibility 0s; }
 .cs-msg { align-self: start; }
-@media (prefers-reduced-motion: reduce) { .cs-pane, .cs-pane.is-on, .cs-msg:not(.is-on) { transform: none; } .cs-switch::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cs.is-moved .cs-pane { animation: none; } .cs-switch::before { transition: none; } }
 /* Optional chips: what you need, budget, timeline (owner, 28 Nov 2026: "a safer space for people who want to write") */
 .cs-set { margin: 0; padding: 0; border: 0; min-width: 0; }
 .cs-set legend { padding: 0; margin-bottom: 8px; font-size: .9375rem; font-weight: 500; color: var(--text); }
@@ -9994,7 +10000,24 @@ body {
 .dir-tools .dir-chips button { flex: none; white-space: nowrap; }
 .dir-tools:not(:has(.dir-chips)) .dir-search { width: min(100%, 640px); }
 @media (max-width: 720px) {
-  :root:root .dir-tools { flex-direction: column; align-items: stretch; top: calc(var(--head-h, 64px) + 4px); }
+  :root:root:root .dir-tools { flex-direction: column; align-items: stretch; top: calc(var(--head-h, 64px) + 4px); }
+  :root:root .dir-tools .dir-chips { width: 100%; }
   :root:root .dir-tools .dir-search { width: 100%; }
 }
 @media (min-width: 1261px) { :root:root:root .dir-tools { top: 92px; } }
+/* About year (owner, 2 Dec 2026: "middle align year to ID and make obvious it's swipeable or draggable"): the year sits
+   centred under the ID card at every width, with a ruler under it (one tick per year, 2013 to today, a blue thumb at
+   the year) and step arrows either side, so it reads as a slider before anyone touches it. The hint shows on touch too. */
+:root:root .ab-photo:has(.bdg) .ab-year { justify-items: center; text-align: center; margin-top: 24px; }
+.ab-ruler { display: flex; align-items: center; gap: 8px; width: min(100%, 280px); margin-top: 8px; }
+.ab-step { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--r-sm); color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: color .2s var(--ease-out), background-color .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .ab-step:hover { color: var(--text); background: var(--alpha-white-06); } }
+.ab-step:active { scale: .94; }
+.ab-ticks { position: relative; flex: 1; display: flex; justify-content: space-between; align-items: flex-end; height: 20px; }
+.ab-ticks i { width: 2px; height: 8px; border-radius: 1px; background: var(--alpha-white-20); }
+.ab-ticks i:first-child, .ab-ticks i:nth-last-child(2) { height: 16px; }
+.ab-ticks b { position: absolute; bottom: -4px; left: calc(var(--yp, 1) * (100% - 4px)); width: 4px; height: 24px; border-radius: 2px; background: var(--blue-300); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-300) 20%, transparent); }
+:root:root .ab-year.is-drag .ab-ticks b { box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue-300) 25%, transparent); }
+@media (hover: none) { :root:root .ab-year-hint { display: inline-flex; } }
+@media (min-width: 1261px) { .ab-ruler { width: min(100%, 320px); } }
+.ab-year-n { order: 0; } .ab-ruler { order: 1; } .ab-year-t { order: 2; } .ab-year-hint { order: 3; } /* the ruler sits right under the number it moves */

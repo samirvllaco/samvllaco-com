@@ -42,7 +42,7 @@ export default function About() {
       <div className="ab-photo">
         <AboutBadge><AboutPortrait /></AboutBadge>
         {/* The year follows the story part being read and can be dragged (AboutMotion.jsx); the server shows today. */}
-        <p className="ab-year" role="slider" tabIndex={0} aria-label="Year in Sam's story" aria-valuemin={2013} aria-valuemax={new Date().getFullYear()} aria-valuenow={new Date().getFullYear()}><span className="ab-year-n">{new Date().getFullYear()}</span><span className="ab-year-t"><span>Moved to Tirana in 2026, working with US and EU teams</span></span><span className="ab-year-hint" aria-hidden="true">Drag the year</span></p>
+        <p className="ab-year" role="slider" tabIndex={0} aria-label="Year in Sam's story" aria-valuemin={2013} aria-valuemax={new Date().getFullYear()} aria-valuenow={new Date().getFullYear()}><span className="ab-year-n">{new Date().getFullYear()}</span><span className="ab-year-t"><span>Moved to Tirana in 2026, working with US and EU teams</span></span><span className="ab-ruler" aria-hidden="true"><span className="ab-step" data-step="-1">&lsaquo;</span><span className="ab-ticks">{Array.from({ length: new Date().getFullYear() - 2012 }, (_, i) => <i key={i} />)}<b /></span><span className="ab-step" data-step="1">&rsaquo;</span></span><span className="ab-year-hint" aria-hidden="true">Drag or swipe the year</span></p>
       </div>
       <AboutMotion />
       <div className="ab">

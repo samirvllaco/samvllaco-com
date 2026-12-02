@@ -50,7 +50,7 @@ export default function AboutMotion() {
         if (num.textContent !== String(year)) num.textContent = String(year);
         const f = manual ? factOf(year) : fact;
         setFact(f);
-        if (yr) { yr.setAttribute("aria-valuenow", String(year)); yr.setAttribute("aria-valuetext", `${year}: ${f}`); }
+        if (yr) { yr.style.setProperty("--yp", ((v.y - START) / (NOW - START)).toFixed(4)); yr.setAttribute("aria-valuenow", String(year)); yr.setAttribute("aria-valuetext", `${year}: ${f}`); }
       }
       if (pic) pic.style.setProperty("--m", v.m.toFixed(4));
     };
@@ -95,7 +95,7 @@ export default function AboutMotion() {
     // Scrub the year: drag sideways (one year per 16px) or use the arrow keys, Home and End.
     const scrub = (y) => { manual = true; if (tw) tw.kill(); v.y = Math.min(NOW, Math.max(START, y)); paint(); };
     let drag = null;
-    const down = (e) => { if (!yr) return; drag = { x: e.clientX, y: Math.round(v.y) }; yr.setPointerCapture?.(e.pointerId); yr.classList.add("is-drag"); };
+    const down = (e) => { if (!yr) return; const st = e.target.closest?.(".ab-step"); if (st) { scrub(Math.round(v.y) + Number(st.dataset.step)); return; } drag = { x: e.clientX, y: Math.round(v.y) }; yr.setPointerCapture?.(e.pointerId); yr.classList.add("is-drag"); };
     const move = (e) => { if (drag) scrub(drag.y + Math.round((e.clientX - drag.x) / 16)); };
     const up = () => { drag = null; yr?.classList.remove("is-drag"); };
     const key = (e) => {

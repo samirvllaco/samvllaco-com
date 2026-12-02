@@ -13,6 +13,8 @@ const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Jus
 // emails Sam with the visitor as reply-to and keeps a copy.
 export default function ContactSwitch({ call, aside }) {
   const [tab, setTab] = useState("call");
+  const [moved, setMoved] = useState(false); // the slide plays only after a switch, never on load
+  const go = (t) => { setMoved(true); setTab(t); };
   const [state, setState] = useState("idle");
   const [err, setErr] = useState("");
   const [sentTo, setSentTo] = useState("");
@@ -32,12 +34,12 @@ export default function ContactSwitch({ call, aside }) {
   }
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
-    <div className={`cs${sentTo && tab === "message" ? " is-sent" : ""}`}>
+    <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`}>
       <div className="cs-switch" role="tablist" aria-label="How to reach me">
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`cs-tab-${id}`} aria-controls={`cs-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
-            onClick={() => setTab(id)}
-            onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = id === "call" ? "message" : "call"; setTab(n); document.getElementById(`cs-tab-${n}`)?.focus(); } }}>
+            onClick={() => go(id)}
+            onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = id === "call" ? "message" : "call"; go(n); document.getElementById(`cs-tab-${n}`)?.focus(); } }}>
             {label}
           </button>
         ))}
