@@ -72,7 +72,10 @@ export default function WorkGrid({ cap = false }) {
   const [look, setLook] = useState("all");
   // Filters sit in one panel you can fold away; it starts open so every choice shows at first (owner, 28 Nov 2026:
   // "at first make them all visible but collapsible", after "collapsible with toggle" on 27 Nov).
-  const [open, setOpen] = useState(true);
+  // On phones it starts folded (owner, 2 Dec 2026: "this takes too much space on mobile, collapse the filter"): null means
+  // "by screen size" in CSS until the page knows the width, so nothing jumps.
+  const [open, setOpen] = useState(null);
+  useEffect(() => { setOpen((o) => (o === null ? !window.matchMedia("(max-width: 720px)").matches : o)); }, []);
   const refs = useRef({});
   const seenList = useSeen();
   const okTab = (w, t) => t === "all" || w.tags.includes(t);
@@ -130,7 +133,7 @@ export default function WorkGrid({ cap = false }) {
       {TABS.length > 2 && WORK.length > 1 ? (
       <div className="wf">
         <div className="wf-bar">
-          <button type="button" className="wf-toggle" aria-expanded={open} aria-controls="wf-panel" onClick={() => setOpen(!open)}>
+          <button type="button" className="wf-toggle" aria-expanded={open !== false} aria-controls="wf-panel" onClick={() => setOpen(open === false)}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM18.75 12.75h1.5a.75.75 0 0 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM12 6a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 6ZM12 18a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 18ZM3.75 6.75h1.5a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM5.25 18.75h-1.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5ZM3 12a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 12ZM9 3.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12.75 12a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0ZM9 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z" /></svg>
             Filters{active ? <span className="wf-n">{active}<span className="sr-only"> on</span></span> : null}<Chev />
           </button>
@@ -142,7 +145,7 @@ export default function WorkGrid({ cap = false }) {
             {active > 1 ? <button type="button" className="af-clear" onClick={() => pick(() => { setTab("all"); setDevice("all"); setLook("all"); })}>Clear all</button> : null}
           </div>
         </div>
-        <div id="wf-panel" className={`wf-panel${open ? " is-open" : ""}`} inert={!open}>
+        <div id="wf-panel" className={`wf-panel${open ? " is-open" : open === null ? " is-auto" : ""}`} inert={open === false}>
           <div className="wf-clip">
             <div className="wf-box">
               <div className="wf-group">
