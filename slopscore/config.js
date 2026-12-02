@@ -7,9 +7,9 @@ export const SLOP = {
   sprintPrice: TRIAL_WEEK, // the trial week, the paid next step after a report
   model: "claude-sonnet-5-5", // Anthropic model for the design review
   axeVersion: "4.10.2", // axe-core build injected into the scanned page
-  perHour: 2, // scans per IP per hour
-  perDay: 2, // scans per IP per day (owner: one or two per person)
-  triesPerDay: 6, // scan attempts per IP per day, finished or not
+  perHour: 6, // scans per IP per hour
+  perDay: 10, // scans per IP per day (owner, 2 Dec 2026: "we can't really limit, it may hurt conversions"; was 2). Cost is held by the $ guard in src/budget.js
+  triesPerDay: 20, // scan attempts per IP per day, finished or not (was 6)
   dailyCap: 100, // scans per day for the whole tool; the $ guard in src/budget.js sits on top
   cacheHours: 24, // same URL inside this window returns the last report
   budgetMs: 45000, // whole browser step, hard stop
