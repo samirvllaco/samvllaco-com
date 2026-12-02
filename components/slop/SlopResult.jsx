@@ -10,6 +10,7 @@ import { usd, TRIAL_WEEK, PROJECT_FROM } from "../../lib/plans";
 import { loadGsap } from "../../lib/gsapLoad";
 import { reduced, watch } from "../../lib/motion";
 import Swap from "../Swap";
+import StripePay from "./StripePay";
 
 const NAME = Object.fromEntries(CATS.map((c) => [c.k, c.name]));
 // Lower is better, so colors tell the story at a glance: green is clean, coral is slop.
@@ -75,6 +76,8 @@ export default function SlopResult() {
   const [r, setR] = useState(null);
   const [state, setState] = useState("loading"); // loading | ok | missing | error
   const [paying, setPaying] = useState(false);
+  const [payOpen, setPayOpen] = useState(false); // in-page Stripe checkout
+  const pollRef = useRef(null);
   const [paidOk, setPaidOk] = useState(false);
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState({});
@@ -133,14 +136,14 @@ export default function SlopResult() {
   // A slim unlock bar on wide screens: shown once the score has scrolled away, hidden while the unlock card is in view.
   useEffect(() => {
     const el = root.current;
-    if (state !== "ok" || !el || !r || r.unlocked || !r.locked || !status.payLink || !matchMedia("(min-width: 900px)").matches) return;
+    if (state !== "ok" || !el || !r || r.unlocked || !r.locked || !(status.payLink || status.embedKey) || !matchMedia("(min-width: 900px)").matches) return;
     const card = el.querySelector(".sx-score"), lock = el.querySelector(".sx-unlock");
     let past = false, near = false;
     const sync = () => setBar(past && !near);
     const a = watch(card, (on, e) => { past = !on && e.boundingClientRect.top < 0; sync(); });
     const b = watch(lock, (on) => { near = on; sync(); });
     return () => { a(); b(); };
-  }, [state, r && r.id, r && r.unlocked, status.payLink]);
+  }, [state, r && r.id, r && r.unlocked, status.payLink, status.embedKey]);
 
   useEffect(() => {
     const i = idFromUrl(); setId(i);
@@ -153,6 +156,7 @@ export default function SlopResult() {
     const load = () => fetch(`/api/slop-score/report/${i}`).then((x) => (x.ok ? x.json() : Promise.reject(x.status)));
     load().then((j) => { setR(j); setState("ok"); if (new URLSearchParams(location.search).get("paid") && !j.unlocked) poll(); })
       .catch((code) => setState(code === 404 ? "missing" : "error"));
+    pollRef.current = () => poll();
     // After checkout, Stripe's webhook unlocks the report. Wait for it for up to 30 seconds.
     function poll() {
       setPaying(true);
@@ -179,11 +183,19 @@ export default function SlopResult() {
   const doneCount = r.issues.filter((x) => done[x.id]).length;
   const total = r.issues.length + (r.locked || 0);
   // $5 unlock through the Stripe Payment Link; the report id rides along as client_reference_id.
-  const pay = () => {
-    track("unlock_click", r.id);
+  // With the in-page checkout set up (status.embedKey), Stripe opens on this page; otherwise, or if it fails to load,
+  // the Payment Link page.
+  const toLink = () => {
     try { localStorage.setItem("ss:pay", r.id); } catch { /* optional */ }
     location.assign(`${status.payLink}?client_reference_id=${r.id}`);
   };
+  const pay = () => {
+    track("unlock_click", r.id);
+    if (status.embedKey) { setPayOpen(true); return; }
+    toLink();
+  };
+  const canPay = Boolean(status.payLink || status.embedKey);
+  const paidHere = () => { setPayOpen(false); if (pollRef.current) pollRef.current(); };
   // Free: the score and top fixes by email, plus the follow-ups when the box is ticked.
   const sendMail = async (e) => {
     e.preventDefault();
@@ -244,7 +256,7 @@ export default function SlopResult() {
       <section className="sv-sec" aria-labelledby="sx-fix-h">
         <h2 id="sx-fix-h">Your fixes, <span className="t2">biggest first</span></h2>
         <p className="sx-todo-h" role="status">{doneCount} of {total} done{r.locked ? ` · ${r.locked} more in the full report` : ""}</p>
-        <ol className="sx-issues">{r.issues.map((x, i) => <Issue key={x.id} x={x} open={i === 0} done={Boolean(done[x.id])} onDone={(v) => mark(x.id, v)} locked={!r.unlocked} onUnlock={status.payLink ? pay : null} price={usd(SLOP.reportPrice)} />)}</ol>
+        <ol className="sx-issues">{r.issues.map((x, i) => <Issue key={x.id} x={x} open={i === 0} done={Boolean(done[x.id])} onDone={(v) => mark(x.id, v)} locked={!r.unlocked} onUnlock={canPay ? pay : null} price={usd(SLOP.reportPrice)} />)}</ol>
         {r.locked ? (
           <div className="sx-locked">
             <ol className="sx-blur" aria-hidden="true">{Array.from({ length: Math.min(5, r.locked) }, (_, i) => <li key={i}><span /><b>{["Fix the spacing scale across sections", "One primary button per task in the hero", "Raise contrast on the muted gray text", "Replace generic feature icons", "Tighten the type scale to 6 sizes"][i]}</b><i /><i /></li>)}</ol>
@@ -258,10 +270,10 @@ export default function SlopResult() {
                 <li><b>{total * 3}</b> copy-paste prompts, one each for Lovable, Cursor and Claude Code on every fix</li>
                 <li><b>1</b> full report emailed to you, yours to keep</li>
               </ul>
-              {status.payLink ? (
+              {canPay ? (
                 <button type="button" className="hero2-btn hero2-btn-primary" onClick={pay}>Unlock the full report<CallIcon /></button>
               ) : <p className="sx-note">Paid unlock opens shortly. Leave your email below and I'll send your score.</p>}
-              <p className="sx-note">One-time {usd(SLOP.reportPrice)}: pay in a tap with Apple Pay or Google Pay on your phone, or by card. Secure through Stripe, no account. You come straight back here with everything unlocked.</p>
+              <p className="sx-note">One-time {usd(SLOP.reportPrice)}: pay in a tap with Apple Pay or Google Pay on your phone, or by card. Secure through Stripe, no account, {status.embedKey ? "right here on this page" : "and you come straight back here with everything unlocked"}.</p>
             </div>
             {!mail.sent ? (
               <form className="sx-form sx-gate" onSubmit={sendMail}>
@@ -320,13 +332,15 @@ export default function SlopResult() {
         <p className="sr-only" role="status">{copied ? "Link copied" : ""}</p>
       </section>
 
-      {r.locked && !r.unlocked && status.payLink ? (
+      {r.locked && !r.unlocked && canPay ? (
         <div className={`sx-bar-pay${bar ? " is-on" : ""}`} aria-hidden={bar ? undefined : "true"}>
           <span className="tg-ico"><Lock /></span>
           <p><b>{r.locked} more fixes and {total * 3} prompts</b><span>for {r.domain}, in the full report</span></p>
           <button type="button" className="hero2-btn hero2-btn-primary" onClick={pay} tabIndex={bar ? undefined : -1}>Unlock for {usd(SLOP.reportPrice)}</button>
         </div>
       ) : null}
+
+      {status.embedKey && r.locked && !r.unlocked ? <StripePay open={payOpen} pk={status.embedKey} reportId={r.id} email={mail.email} price={usd(SLOP.reportPrice)} onClose={() => setPayOpen(false)} onPaid={paidHere} fallback={status.payLink ? toLink : null} /> : null}
 
       <p className="sx-book">Want to know why these fixes work? <a href="/fix-ai-slop-ui/" onClick={() => track("book_click", r.id)}>My book teaches the system behind them.</a></p>
     </div>

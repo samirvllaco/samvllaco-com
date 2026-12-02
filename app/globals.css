@@ -9341,3 +9341,21 @@ a.ig-see { text-decoration: none; }
   .wl > li { flex-basis: 84%; }
 }
 .wd-all { margin-top: var(--gap-content); }
+
+/* In-page Stripe checkout for the Slop Score report (owner, 2 Dec 2026, after fileworld.co: "iframed Stripe, doesn't go
+   to a new Stripe page"; StripePay.jsx). A dark card with the price line and a square close key, Stripe's light form
+   in a white well under it, 8px in, corners nested (card 8, well 4). Narrow enough that Stripe lays out one column. */
+.sx-pay { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: var(--r-card); background: var(--surface-card); color: var(--content-primary); box-shadow: inset 0 0 0 1px var(--alpha-white-08), 0 32px 64px -24px var(--alpha-black-80); overflow: hidden; }
+.sx-pay::backdrop { background: var(--alpha-black-70); }
+.sx-pay-card { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: calc(100dvh - 32px); }
+.sx-pay-head { display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 20px; }
+.sx-pay-head p { display: grid; gap: 4px; margin: 0; flex: 1; min-width: 0; }
+.sx-pay-head b { font-size: 1rem; line-height: 1.5; font-weight: 500; }
+.sx-pay-head span { font-size: .875rem; line-height: 1.43; color: var(--content-secondary); }
+.sx-pay-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-sm); color: var(--content-primary); background: var(--alpha-white-08); cursor: pointer; }
+.sx-pay-x:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
+.sx-pay-body { margin: 0 8px 8px; border-radius: var(--r-sm); background: var(--white); overflow-y: auto; overscroll-behavior: contain; min-height: 200px; }
+.sx-pay-msg { display: grid; justify-items: center; gap: 16px; margin: 0; padding: 48px 24px; text-align: center; font-size: .9375rem; color: var(--gray-700); }
+.sx-pay-msg p { margin: 0; }
+.sx-pay-mount:empty { display: none; }
+@media (hover: hover) and (pointer: fine) { .sx-pay-x:hover { background: var(--alpha-white-12); } }

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyStripe, paidSession } from "../src/stripe.js";
+import { verifyStripe, paidSession, sessionForm } from "../src/stripe.js";
 
 const sign = async (secret, t, body) => {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -23,4 +23,16 @@ test("paidSession reads the report id, email and consent from a paid session onl
   assert.equal(paidSession({ type: "payment_intent.succeeded" }), null);
   assert.equal(paidSession({ ...e, type: "checkout.session.async_payment_succeeded" }).reportId, "AbCdEfGhIj");
   assert.equal(paidSession({ ...e, data: { object: { ...e.data.object, client_reference_id: "../x" } } }).reportId, null);
+});
+
+test("sessionForm builds one embedded $5 checkout for the report, email only when given", () => {
+  const f = new URLSearchParams(sessionForm("Abc123XYZ0", 5, "a@b.co"));
+  assert.equal(f.get("ui_mode"), "embedded");
+  assert.equal(f.get("mode"), "payment");
+  assert.equal(f.get("redirect_on_completion"), "never");
+  assert.equal(f.get("client_reference_id"), "Abc123XYZ0");
+  assert.equal(f.get("line_items[0][price_data][unit_amount]"), "500");
+  assert.equal(f.get("line_items[0][price_data][currency]"), "usd");
+  assert.equal(f.get("customer_email"), "a@b.co");
+  assert.equal(new URLSearchParams(sessionForm("Abc123XYZ0", 5)).get("customer_email"), null);
 });

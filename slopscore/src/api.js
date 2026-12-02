@@ -13,7 +13,7 @@ import { view } from "./view.js";
 import { ASK, SYSTEM, cleanMessages, sseToText } from "./ask.js";
 import { EST, take, settle, hasBudget, costOf, BUDGET } from "./budget.js";
 import { mailReady, runDrip, sendReportNow, sendToSam } from "./mail.js";
-import { verifyStripe, paidSession } from "./stripe.js";
+import { verifyStripe, paidSession, sessionForm } from "./stripe.js";
 
 let schemaReady = false;
 // Failed scans are written down (owner, 26 Nov 2026) so the cause is visible later: stage, error code, a short detail and
@@ -40,6 +40,8 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[a-z]{2,24}$/i;
 export const ready = (env) => Boolean((env.BROWSER || env.SCANNER) && env.DB && env.CACHE && env.ANTHROPIC_API_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY);
 const payments = (env) => Boolean(env.WHOP_API_KEY && env.WHOP_ACCOUNT_ID && env.WHOP_REPORT_PLAN_ID && env.DB);
 const payLink = (env) => (env.STRIPE_REPORT_LINK && env.STRIPE_WEBHOOK_SECRET && env.DB ? env.STRIPE_REPORT_LINK : null);
+// In-page Stripe checkout: the public key the page mounts with, or null when it is not set up (the Payment Link stays).
+const embedKey = (env) => (env.STRIPE_SECRET_KEY && env.STRIPE_PUBLISHABLE_KEY && env.STRIPE_WEBHOOK_SECRET && env.DB ? env.STRIPE_PUBLISHABLE_KEY : null);
 
 // Returns null when the visitor passed, or Turnstile's error codes (safe to show: they name no secret).
 async function turnstile(env, token, ip) {
@@ -239,6 +241,25 @@ async function saveLead(env, ctx, rawEmail, rawConsent, id, url) {
   return { report };
 }
 
+// In-page checkout for one locked report: an embedded Checkout Session, its client secret back to the page.
+// 20 a visitor an hour, so nobody can mint sessions in bulk.
+async function stripeSession(ctx) {
+  const { request, env } = ctx;
+  if (!embedKey(env)) return fail("setup", 409);
+  if ((await bump(env, `ss:stripe:${await sha(ipOf(request))}`, 3600)) > 20) return fail("limited", 429);
+  const b = await request.json().catch(() => ({}));
+  const id = String(b.id || "");
+  if (!/^[A-Za-z0-9]{10}$/.test(id)) return fail("invalid");
+  const row = await env.DB.prepare("SELECT id, unlocked FROM reports WHERE id = ?").bind(id).first();
+  if (!row) return fail("not_found", 404);
+  if (row.unlocked) return json({ unlocked: true });
+  const email = EMAIL.test(String(b.email || "")) ? String(b.email).toLowerCase() : null;
+  const r = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST", headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" }, body: sessionForm(id, SLOP.reportPrice, email) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.client_secret) { console.error(JSON.stringify({ stripeSession: r.status, err: String((j.error && j.error.message) || "").slice(0, 120) })); return fail("stripe", 422); }
+  return json({ clientSecret: j.client_secret });
+}
+
 // Stripe: a paid $5 Payment Link session unlocks its report and emails the full report to the buyer.
 async function stripeHook(ctx) {
   const { request, env } = ctx;
@@ -388,7 +409,7 @@ export async function handleApi(ctx) {
   try {
     if (path !== "status") await ensureSchema(env);
     if (path === "status" && m === "GET") await maybeDrip(ctx).catch(() => {});
-    if (path === "status" && m === "GET") return json({ ready: ready(env) && (await ensureSchema(env), await hasBudget(env, EST.scan)), siteKey: env.TURNSTILE_SITE_KEY || null, payments: payments(env), payLink: payLink(env), price: SLOP.reportPrice });
+    if (path === "status" && m === "GET") return json({ ready: ready(env) && (await ensureSchema(env), await hasBudget(env, EST.scan)), siteKey: env.TURNSTILE_SITE_KEY || null, payments: payments(env), payLink: payLink(env), embedKey: embedKey(env), price: SLOP.reportPrice });
     if (path === "scan" && m === "POST") return await scan(ctx);
     if (path.startsWith("report/") && m === "GET") return await report(env, path.slice(7));
     if (path === "lead" && m === "POST") return await lead(ctx);
@@ -396,6 +417,7 @@ export async function handleApi(ctx) {
     if (path === "event" && m === "POST") return await event(ctx);
     if (path === "checkout" && m === "POST") return await checkout(ctx);
     if (path === "whop-webhook" && m === "POST") return await webhook(ctx);
+    if (path === "stripe-session" && m === "POST") return await stripeSession(ctx);
     if (path === "stripe-webhook" && m === "POST") return await stripeHook(ctx);
     if (path === "claim" && m === "POST") return await claim(ctx);
     if (path.startsWith("admin/")) {
