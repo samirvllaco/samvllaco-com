@@ -120,11 +120,16 @@ export default function ShotZoom() {
       resetZoom();
     };
 
+    // iOS ignores overflow: hidden on the page while a dialog is open, so the body is pinned in place and put back on close
+    // (owner, 2 Dec 2026: "page should not be scrollable when gallery opens").
+    let lockY = 0;
+    const lockPage = () => { lockY = window.scrollY; const b = document.body.style; b.position = "fixed"; b.top = `-${lockY}px`; b.left = b.right = "0"; document.documentElement.classList.add("sz-open"); };
+    const unlockPage = () => { const h = document.documentElement, b = document.body.style; h.classList.remove("sz-open"); b.position = b.top = b.left = b.right = ""; h.style.scrollBehavior = "auto"; window.scrollTo(0, lockY); h.style.scrollBehavior = ""; };
     const close = () => {
       if (!dlg) return;
       const d = dlg, img = $(".sz-img.is-on"), back = set[cur] === from ? from : null;
       dlg = null;
-      const done = () => { d.close(); d.remove(); document.documentElement.classList.remove("sz-open"); (back || from)?.focus({ preventScroll: true }); };
+      const done = () => { d.close(); d.remove(); unlockPage(); (back || from)?.focus({ preventScroll: true }); };
       if (!g || still) { done(); return; }
       const chrome = d.querySelectorAll(".sz-top, .sz-arrow, .sz-thumbs");
       g.to(chrome, { opacity: 0, duration: 0.2, ease: "power2.out" });
@@ -168,7 +173,7 @@ export default function ShotZoom() {
       document.body.append(dlg);
       // The end bar floats 16px over the thumbnails (2 Dec 2026).
       dlg.style.setProperty("--sz-th-h", `${set.length < 2 ? 0 : strip.offsetHeight}px`);
-      document.documentElement.classList.add("sz-open");
+      lockPage();
       dlg.showModal();
       const img = paint(0);
       dlg.querySelector(".sz-x").addEventListener("click", close);
@@ -233,7 +238,7 @@ export default function ShotZoom() {
     const onKey = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.zoom) { e.preventDefault(); open(e.target); } };
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); if (dlg) { dlg.close(); dlg.remove(); dlg = null; document.documentElement.classList.remove("sz-open"); } };
+    return () => { document.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); if (dlg) { dlg.close(); dlg.remove(); dlg = null; unlockPage(); } };
   }, [path]);
   return null;
 }
