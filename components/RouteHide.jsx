@@ -14,8 +14,8 @@ export default function RouteHide({ on = LEAN, sub = [], children }) {
   return hit(path, on, sub) ? null : children;
 }
 
-// Renders children only on the given path prefixes.
-export function RouteOnly({ on, sub = [], children }) {
+// Renders children only on the given path prefixes, or only on the exact paths in `exact`.
+export function RouteOnly({ on = [], sub = [], exact = [], children }) {
   const path = usePathname() || "/";
-  return hit(path, on, sub) ? children : null;
+  return hit(path, on, sub) || exact.includes(path) ? children : null;
 }

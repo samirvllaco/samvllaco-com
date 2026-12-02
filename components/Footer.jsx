@@ -105,16 +105,16 @@ export default function Footer() {
       {/* About keeps the site map but not the wall of screens (owner, 29 Nov 2026: "remove this section from about"). */}
       {/* Insights and Resources keep the long footer but no wall (senior designer's Loom, 30 Nov 2026: "remove this CTA of
           zooming out our work, only the footer is good", "same on resources"). */}
-      <RouteHide on={[...WALL_OFF, "/about/", "/writing/", "/resources/"]} sub={SHORT_SUB}>
+      {/* Only on the Work page (owner, 2 Dec 2026: "this section should only be on work, nowhere else"). */}
+      <RouteOnly exact={["/work/"]}>
         <ScreenWall cta={<>
           <h2 id="wall-h" className="wall-h">Work with the designer <span className="t2">who does the work</span></h2>
           <p className="wall-p">UI/UX and product design for SaaS, AI, fintech, health and law firms. One senior designer from the first call to the handover.</p>
           <div className="btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
-            <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
           </div>
         </>} />
-      </RouteHide>
+      </RouteOnly>
       <div className="wrap">
         {SHOW_CERTS ? (
         <div className="certs" role="group" aria-label="Certificates">
