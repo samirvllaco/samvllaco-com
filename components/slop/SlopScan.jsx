@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTurnstile } from "./useTurnstile";
 import { LEADS_ENDPOINT } from "../../lib/site";
 import { CATS } from "../../slopscore/config";
-import { usd, SLOP_REPORT_PRICE } from "../../lib/plans";
+import { usd, SLOP_REPORT_PRICE, SLOP_REFUND } from "../../lib/plans";
+import { play, buzz } from "../../lib/delight";
 import { loadGsap } from "../../lib/gsapLoad";
 import CallIcon from "../CallIcon";
 
@@ -84,6 +85,8 @@ function useReel(on) {
   }, [on]);
   return view;
 }
+
+const Tick = () => <svg className="sx-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
 
 function Live({ url, shot, long, step, secs }) {
   const reel = useReel(Boolean(long || shot));
@@ -168,6 +171,7 @@ export default function SlopScan() {
     e.preventDefault();
     setErr("");
     if (!url.trim() || !/\./.test(url)) { setErr("invalid"); return; }
+    play("tab"); buzz(8); // each step answers with a soft click and a short buzz (owner, 2 Dec 2026: "sounds, haptics")
     goStage("mail");
   };
 
@@ -193,10 +197,12 @@ export default function SlopScan() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.email.trim())) { setErr("email"); return; }
     if (!ts.token && !owner) { setErr("turnstile"); return; }
     setBusy(true); setStep(0); setShot(""); setLong(""); setSecs(0);
+    play("on"); buzz(12);
     const t0 = Date.now();
     timers.current = [setInterval(() => setSecs(Math.round((Date.now() - t0) / 1000)), 1000)];
     const done = (j) => {
       try { sessionStorage.setItem(`ss:${j.id}`, JSON.stringify(j)); if (mail.email.trim()) sessionStorage.setItem(`ss:mail:${j.id}`, mail.email.trim()); } catch { /* optional */ }
+      play("win"); buzz([12, 40, 24]);
       location.assign(`/slop-score/r/${j.id}`);
     };
     let j = {}, img = "";
@@ -216,7 +222,7 @@ export default function SlopScan() {
             if (!line.trim()) continue;
             let ev; try { ev = JSON.parse(line); } catch { continue; }
             if (ev.t === "shot" && ev.img) { img = ev.img; setShot(ev.img); if (ev.full) setLong(ev.full); }
-            if (ev.t === "step") setStep((n) => Math.max(n, ev.i));
+            if (ev.t === "step") setStep((n) => { if (ev.i > n) play("tick"); return Math.max(n, ev.i); });
             if (ev.t === "done") j = ev.report;
             if (ev.t === "error") j = { error: ev.error };
           }
@@ -282,15 +288,26 @@ export default function SlopScan() {
               <label className="sx-label sx-anim" htmlFor="sx-mail">Where should I send your score?</label>
               <input id="sx-mail" className="sx-input sx-anim" type="email" autoComplete="email" placeholder="you@company.com" required value={mail.email} onChange={(e) => setMail((m) => ({ ...m, email: e.target.value }))} aria-describedby="sx-err" aria-invalid={code === "email" ? true : undefined} />
               <label className="sx-check sx-anim"><input type="checkbox" checked={mail.consent} onChange={(e) => setMail((m) => ({ ...m, consent: e.target.checked }))} /> Also send me 3 short emails with fixes for sites like mine. One click to stop.</label>
+              {/* What the scan gives, free first, then the $5 part with its refund line (owner, 2 Dec 2026: "show more free
+                  things and then premium, a no brainer for only $5"). Every free item is real: the result page shows it. */}
               <div className="sx-get sx-anim">
                 <p className="sx-get-h">What you get</p>
-                <ul className="sx-get-free">
-                  <li><b>Free</b> Your Slop Score from 0 to 100</li>
-                  <li><b>Free</b> A score for each of the 7 checks below</li>
-                  <li><b>Free</b> Your top 3 fixes, with exactly what to change</li>
-                  <li><b>{usd(SLOP_REPORT_PRICE)}</b> Every fix, plus copy-paste prompts for Lovable, Cursor and Claude Code, only if you want it</li>
+                <p className="sx-get-k"><b>Free</b><span>On screen in about a minute, and in your inbox</span></p>
+                <ul className="sx-get-list">
+                  <li><Tick />Your Slop Score from 0 to 100, and how it compares with hand-made sites</li>
+                  <li><Tick />A score for each of the 7 checks</li>
+                  <li><Tick />Your top 3 fixes, with exactly what to change</li>
+                  <li><Tick />Copy-paste prompts for your number one fix, for Lovable, Cursor and Claude Code</li>
                 </ul>
                 <ul className="sx-get-cats" aria-label="The 7 checks">{CATS.map((c) => <li key={c.k}>{c.name}</li>)}</ul>
+                <div className="sx-get-pro">
+                  <p className="sx-get-k"><b>{usd(SLOP_REPORT_PRICE)}</b><span>Only if you want the rest, one time</span></p>
+                  <ul className="sx-get-list">
+                    <li><Tick />Every other fix, ranked by impact, each with its prompts</li>
+                    <li><Tick />The full report emailed to you, yours to keep</li>
+                  </ul>
+                  <p className="sx-get-back">{SLOP_REFUND.lead} {SLOP_REFUND.link} {SLOP_REFUND.tail} {usd(SLOP_REPORT_PRICE)}.</p>
+                </div>
               </div>
               <div className="sx-ts" ref={ts.box} />
               <p id="sx-err" className="sx-err" role="alert">{err}</p>

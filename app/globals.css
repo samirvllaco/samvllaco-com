@@ -9520,3 +9520,19 @@ html.is-up:has(.sx-rpage) .site-header { translate: 0 0; }
 @media (max-width: 960px) { :root:root .sx-score.has-shot { grid-template-columns: auto minmax(0, 1fr); } :root:root .sx-thumb { grid-column: 1 / -1; } }
 @media (max-width: 720px) { :root:root .sx-score.has-shot { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .sx-thumb::before { animation: none; } }
+/* Slop Score step 2, polish (owner, 2 Dec 2026, /polish: "improve spacing and productize, show more free things and
+   then premium, a no brainer for $5"). Controls 52 tall in one column; the offer panel runs the column's full height:
+   free first with ticks, the 7 checks as 32px chips, then the $5 part with its refund line on a raised tile. */
+:root:root .sx-step-mail .sx-for { min-height: 52px; padding: 0 4px 0 16px; }
+:root:root .sx-step-mail .sx-back { min-height: 44px; }
+@media (min-width: 900px) { :root:root .sx-step-mail > .sx-get { align-self: stretch; grid-row: 1 / span 9; gap: 12px; padding: 24px; } }
+.sx-get-k { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: .875rem; line-height: 20px; color: var(--content-secondary); }
+.sx-get-k b { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-sm); font-size: .75rem; line-height: 16px; font-weight: 500; color: var(--gray-990); background: var(--blue-300); }
+.sx-get-pro .sx-get-k b { color: var(--white); background: var(--blue-500); }
+.sx-get-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: .9375rem; line-height: 20px; color: var(--content-primary); }
+.sx-get-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; }
+.sx-tick { width: 20px; height: 20px; fill: none; stroke: var(--blue-300); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+:root:root .sx-get-cats { gap: 8px; margin: 0; }
+:root:root .sx-get-cats li { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; font-size: .75rem; line-height: 16px; }
+.sx-get-pro { display: grid; gap: 12px; margin-top: auto; padding: 16px; border-radius: var(--r-sm); background: var(--alpha-white-04); box-shadow: inset 0 0 0 1px var(--alpha-blue-35); }
+.sx-get-back { margin: 0; font-size: .8125rem; line-height: 20px; color: var(--content-secondary); }
