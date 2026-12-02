@@ -132,7 +132,7 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Moving things move by transform, never by `left`, `top`, `width` or `margin` while the page is in use.** The floating header bar is anchored at `left: 50%` and pulled back with `translateX(-50%)`; the reading percent pill moves with `translate` in container units. Why: layout properties count as layout shift on every frame.
 - **The header's box keeps its load height (`--head-h`) at every scroll position.** Why: the top note folding back in moved the whole page 8px each time you scrolled to the top.
 - **A filter that swaps a list remounts the list (`key`)** instead of sliding old cards into new places; rows hidden for one choice keep their space hidden (cost calculator slider).
-- Check: `/tmp`-free audit scripts are kept in the commit message; re-run them after changing a header, form, tab panel or filter.
+- Check: `NODE_PATH=$(npm root -g) node scripts/cls.cjs /tmp/cls.json /page/` (slow 4G, cache off, 390 and 1440, every shift with its source, on load and during a slow scroll). Run it after changing a header, form, tab panel or filter.
 
 ## Floating parts never touch (owner, 2 Dec 2026, strict)
 
