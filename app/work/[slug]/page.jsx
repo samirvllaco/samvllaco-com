@@ -113,7 +113,7 @@ export default function CaseStudy({ params }) {
   // sections take a second and a third (a group of 2 is a pair, of 3 a wide screen and a pair). Any left over close the
   // case study. One .case-flow wrapper keeps every screen in one set for the screen viewer.
   const ms = st && w.moreScreens ? w.moreScreens : [];
-  const slots = st ? 5 + st.chapters.length : 0;
+  const slots = st ? 6 + st.chapters.length : 0; // about, problem, approach, trade-offs, chapters, motion, system
   const sizes = Array.from({ length: slots }, (_, k) => (k < ms.length ? 1 : 0));
   for (let left = ms.length - Math.min(slots, ms.length), k = 0; left > 0 && k < slots * 2; k++) {
     if (sizes[k % slots] < 3) { sizes[k % slots]++; left--; }
@@ -141,6 +141,7 @@ export default function CaseStudy({ params }) {
         { id: "about", label: "About the project" },
         { id: "problem", label: "The problem" },
         { id: "approach", label: "Approach" },
+        ...(st.tradeoffs ? [{ id: "tradeoffs", label: "Trade-offs" }] : []),
         ...st.chapters.map((c) => ({ id: c.id, label: c.title })),
         { id: "motion", label: "Motion" },
         { id: "system", label: "Visual system" },
@@ -181,11 +182,19 @@ export default function CaseStudy({ params }) {
             </div>
           ) : null}
           {st ? (
-            <dl className="case-facts">
-              {st.facts.map((f) => (
-                <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>
-              ))}
-            </dl>
+            st.glance ? (
+              // First screen: outcome, constraint, decision and role (owner, 2 Dec 2026, uxmagic.ai portfolio tips: "role,
+              // constraint and outcome clear in five seconds"); the numbers move under the hero.
+              <dl className="case-facts case-glance-head">
+                {st.glance.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.text}</dd></div>)}
+              </dl>
+            ) : (
+              <dl className="case-facts">
+                {st.facts.map((f) => (
+                  <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>
+                ))}
+              </dl>
+            )
           ) : (
             <dl className="case-meta">
               <div><dt>Role</dt><dd>{w.role}</dd></div>
@@ -200,6 +209,16 @@ export default function CaseStudy({ params }) {
         {st ? (
           <>
             <div className="case-flow">
+            {/* The numbers sit under the hero when the head carries the outcome (2 Dec 2026). */}
+            {st.glance ? (
+              <section className="case-section case-glance" aria-labelledby="glance-h">
+                <h2 id="glance-h" className="sr-only">In numbers</h2>
+                <dl className="case-glance-grid">
+                  {st.facts.map((f) => <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
+                </dl>
+              </section>
+            ) : null}
+
 
             <section className="case-section case-split" id="about">
               <h2>About the project</h2>
@@ -248,6 +267,25 @@ export default function CaseStudy({ params }) {
             </section>
             <Band i={2} />
 
+            {st.tradeoffs ? (
+              <section className="case-section" id="tradeoffs">
+                <div className="case-chapter-head">
+                  <h2>Trade-offs</h2>
+                  <p>What I chose, what I gave up for it, and why it was worth it.</p>
+                </div>
+                <div className="case-cards case-trade">
+                  {st.tradeoffs.map((x) => (
+                    <article key={x.title}>
+                      <h3>{x.title}</h3>
+                      <p>{x.why}</p>
+                      <p className="case-cost"><b>Cost</b> {x.cost}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            <Band i={3} />
+
             {st.chapters.map((c, ci) => (<Fragment key={c.id}>
               <section className="case-section" id={c.id}>
                 <div className="case-chapter-head">
@@ -263,7 +301,7 @@ export default function CaseStudy({ params }) {
                   ))}
                 </div> : null}
               </section>
-              <Band i={3 + ci} />
+              <Band i={4 + ci} />
             </Fragment>))}
 
             <section className="case-section case-split" id="motion">
@@ -275,7 +313,7 @@ export default function CaseStudy({ params }) {
                 </ul>
               </div>
             </section>
-            <Band i={3 + st.chapters.length} />
+            <Band i={4 + st.chapters.length} />
 
             <section className="case-section" id="system">
               <div className="case-chapter-head">
@@ -291,7 +329,7 @@ export default function CaseStudy({ params }) {
                 ))}
               </div>
             </section>
-            {chunks.slice(4 + st.chapters.length).map((_, k) => <Band key={k} i={4 + st.chapters.length + k} />)}
+            {chunks.slice(5 + st.chapters.length).map((_, k) => <Band key={k} i={5 + st.chapters.length + k} />)}
             </div>
 
             <EndMark kind="case study" live={w.live} />
