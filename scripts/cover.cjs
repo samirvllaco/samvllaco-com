@@ -25,6 +25,19 @@ const pick = (slug) => { const i = ORDER.indexOf(slug); return Object.keys(PAL)[
 // (near-black top, a brand-blue light rising from the bottom centre), shown full width and anchored to the foot, with the
 // chip, title, byline and address all on the dark top, so no words sit on the bright light. One look for every story, so pal is unused.
 const GLOW = 'data:image/png;base64,' + require('fs').readFileSync(path.join(__dirname, 'assets/cover-glow.png')).toString('base64');
+// Insights covers with a photo (owner, 2 Dec 2026): when scripts/assets/cover-src/<slug>.webp exists (a calm generated
+// photo, see scripts/TASK_COVERS.md), scripts/cover-photo.py turns it into the blue dithered background and the words sit
+// on its dark left side like a magazine cover: the topic in small caps, the title in two lines. No byline or address.
+const fs = require('fs'); const { execFileSync } = require('child_process');
+function photoPage(w, h, chip, title, bg) {
+  const s = w / 1400;
+  return `<html><head><style>*{margin:0;box-sizing:border-box}
+body{width:${w}px;height:${h}px;overflow:hidden;font-family:Inter,sans-serif;background:#03062a url(${bg}) center / cover no-repeat;color:#fff;position:relative}
+.t{position:absolute;left:${96 * s}px;top:50%;transform:translateY(-50%);width:${640 * s}px;display:flex;flex-direction:column;gap:${16 * s}px}
+.k{font-size:${20 * s}px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8fd3ff}
+h1{font-size:${68 * s}px;line-height:1.06;font-weight:600;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 ${2 * s}px ${24 * s}px rgba(3,6,36,.6)}</style></head><body>
+<div class="t"><p class="k">${chip}</p><h1>${title}</h1></div></body></html>`;
+}
 function page(w, h, chip, title) {
   const s = w / 1400;
   return `<html><head><style>*{margin:0;box-sizing:border-box}
@@ -49,7 +62,14 @@ h1{font-size:${68 * s}px;line-height:1.08;font-weight:600;letter-spacing:-.03em;
   const b = await chromium.launch();
   for (const [slug, chip, title] of items) {
     for (const [w, h, file, type] of [[1400, 788, path.join(ROOT, 'public/writing', `${slug}.png`), 'png'], [1200, 630, path.join(ROOT, 'public/og', `writing-${slug}.jpg`), 'jpeg']]) {
-      const p = await b.newPage({ viewport: { width: w, height: h } }); await p.setContent(page(w, h, chip, title)); await p.waitForTimeout(150);
+      const src = path.join(ROOT, 'scripts/assets/cover-src', `${slug}.webp`);
+      let html;
+      if (fs.existsSync(src)) {
+        const tmp = path.join(require('os').tmpdir(), `cover-${slug}-${w}.png`);
+        execFileSync('python3', [path.join(ROOT, 'scripts/cover-photo.py'), src, tmp, String(w), String(h)]);
+        html = photoPage(w, h, chip, title, 'data:image/png;base64,' + fs.readFileSync(tmp).toString('base64'));
+      } else html = page(w, h, chip, title);
+      const p = await b.newPage({ viewport: { width: w, height: h } }); await p.setContent(html); await p.waitForTimeout(150);
       await p.screenshot({ path: file, type, quality: type === 'jpeg' ? 85 : undefined }); await p.close();
     }
     console.log(slug);
