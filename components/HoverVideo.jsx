@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-/* A screen with its build-in animation (owner, 29 Nov 2026: "animations should play once on scroll, only if they hover
-   we can replay"): it plays once, from the start, the first time it is well in view, and rests on its last frame; with a
-   mouse, hovering plays it again from the start. The still is a lazy <img>, so screens below the fold cost nothing on
-   first load; the video loads only when it first plays and shows once frames are ready. Reduced motion keeps the still. */
+/* A screen with its build-in animation. 2 Dec 2026 (owner: "when you scroll the animation starts from zero and hurts
+   eyes ... remove"; replaces "plays once on scroll" of 29 Nov): scrolling never starts it, so the finished screen stays
+   put. With a mouse, hovering plays the build-in from the start, softly cross-faded in, and it rests on its last frame,
+   which matches the still. The video loads only when first hovered. Reduced motion keeps the still. */
 export default function HoverVideo({ src, poster, width, height, label }) {
   const ref = useRef(null);
   const [on, setOn] = useState(false);
@@ -18,9 +18,7 @@ export default function HoverVideo({ src, poster, width, height, label }) {
     const box = v.parentElement;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (fine) box.addEventListener("mouseenter", play);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.6 });
-    io.observe(v);
-    return () => { v.removeEventListener("playing", shown); if (fine) box.removeEventListener("mouseenter", play); io.disconnect(); };
+    return () => { v.removeEventListener("playing", shown); if (fine) box.removeEventListener("mouseenter", play); };
   }, []);
   return (
     <span className="hv">
