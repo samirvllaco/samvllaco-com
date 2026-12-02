@@ -336,33 +336,37 @@ export default function SlopResult() {
         ) : null}
       </section>
 
-      <section className="sv-sec" aria-labelledby="sx-up-h">
-        <h2 id="sx-up-h">Fix it <span className="t2">your way</span></h2>
-        <ul className="pr-plans sx-up">
-          <li className="pr-plan">
-            <p className="pr-k">Fix it yourself</p>
-            <p className="pr-price">$12.99<span>ebook</span></p>
-            <p className="pr-lead">27 copy-paste prompts and the rules behind every fix, for any AI builder. Use it on every page you make next.</p>
-            <a className="hero2-btn hero2-btn-light" href="/fix-ai-slop-ui/" onClick={() => track("book_click", r.id)}>See the book</a>
-          </li>
-          <li className="pr-plan">
-            <p className="pr-k">Designer review</p>
-            <p className="pr-price">$49 or $99</p>
-            <p className="pr-lead">I record a Loom going through your site and tell you what I'd change first. In your inbox in under 12 hours. Includes my book.</p>
-            <div className="sx-two">
-              <a className="hero2-btn hero2-btn-light" href={PERSONAL_REVIEW_URL} target="_blank" rel="noopener" onClick={() => track("review_click", r.id)}>$49 review<span className="sr-only"> (opens in a new tab)</span></a>
-              <a className="hero2-btn hero2-btn-light" href={REVIEW_URL} target="_blank" rel="noopener" onClick={() => track("review_click", r.id)}>$99 review<span className="sr-only"> (opens in a new tab)</span></a>
-            </div>
-            <p className="sx-order">Paste your site in the order note: <code>{r.url}</code> <CopyButton text={r.url} label="Copy" className="sx-copy" extra={<span className="sr-only"> your site address</span>} /></p>
-          </li>
-          <li className="pr-plan is-hot">
-            <p className="pr-k">Fix it for me</p>
-            <p className="pr-price">{usd(TRIAL_WEEK)}<span>trial week</span></p>
-            <p className="pr-lead">I redesign the problem screens in a one-week trial. Full projects start at {usd(PROJECT_FROM)}.</p>
-            <a className="hero2-btn hero2-btn-primary" href="/book/" onClick={() => track("sprint_click", r.id)}>Start a project<CallIcon /></a>
-          </li>
-        </ul>
-      </section>
+      {/* Hidden while the report is locked, so the page asks for one thing, the $5 unlock (owner, 2 Dec 2026: "hide this
+          so user only focuses on one thing"); after paying the other ways to fix it show again. */}
+      {r.unlocked ? (
+        <section className="sv-sec" aria-labelledby="sx-up-h">
+          <h2 id="sx-up-h">Fix it <span className="t2">your way</span></h2>
+          <ul className="pr-plans sx-up">
+            <li className="pr-plan">
+              <p className="pr-k">Fix it yourself</p>
+              <p className="pr-price">$12.99<span>ebook</span></p>
+              <p className="pr-lead">27 copy-paste prompts and the rules behind every fix, for any AI builder. Use it on every page you make next.</p>
+              <a className="hero2-btn hero2-btn-light" href="/fix-ai-slop-ui/" onClick={() => track("book_click", r.id)}>See the book</a>
+            </li>
+            <li className="pr-plan">
+              <p className="pr-k">Designer review</p>
+              <p className="pr-price">$49 or $99</p>
+              <p className="pr-lead">I record a Loom going through your site and tell you what I'd change first. In your inbox in under 12 hours. Includes my book.</p>
+              <div className="sx-two">
+                <a className="hero2-btn hero2-btn-light" href={PERSONAL_REVIEW_URL} target="_blank" rel="noopener" onClick={() => track("review_click", r.id)}>$49 review<span className="sr-only"> (opens in a new tab)</span></a>
+                <a className="hero2-btn hero2-btn-light" href={REVIEW_URL} target="_blank" rel="noopener" onClick={() => track("review_click", r.id)}>$99 review<span className="sr-only"> (opens in a new tab)</span></a>
+              </div>
+              <p className="sx-order">Paste your site in the order note: <code>{r.url}</code> <CopyButton text={r.url} label="Copy" className="sx-copy" extra={<span className="sr-only"> your site address</span>} /></p>
+            </li>
+            <li className="pr-plan is-hot">
+              <p className="pr-k">Fix it for me</p>
+              <p className="pr-price">{usd(TRIAL_WEEK)}<span>trial week</span></p>
+              <p className="pr-lead">I redesign the problem screens in a one-week trial. Full projects start at {usd(PROJECT_FROM)}.</p>
+              <a className="hero2-btn hero2-btn-primary" href="/book/" onClick={() => track("sprint_click", r.id)}>Start a project<CallIcon /></a>
+            </li>
+          </ul>
+        </section>
+      ) : null}
 
       {r.a11y?.nudge ? (
         <p className="ax-banner sx-eaa">Selling to customers in the EU? I found {r.a11y.issues} accessibility issues that could matter under the European Accessibility Act. <a href="/eaa-audit/" onClick={() => track("eaa_click", r.id)}>See the EAA audit</a></p>
