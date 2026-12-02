@@ -9536,3 +9536,23 @@ html.is-up:has(.sx-rpage) .site-header { translate: 0 0; }
 :root:root .sx-get-cats li { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; font-size: .75rem; line-height: 16px; }
 .sx-get-pro { display: grid; gap: 12px; margin-top: auto; padding: 16px; border-radius: var(--r-sm); background: var(--alpha-white-04); box-shadow: inset 0 0 0 1px var(--alpha-blue-35); }
 .sx-get-back { margin: 0; font-size: .8125rem; line-height: 20px; color: var(--content-secondary); }
+/* Scan view, polish (owner, 2 Dec 2026, /polish on the scan: spacing, gamification): the steps panel runs the full height
+   of the browser and its progress bar, 24 inside; the 7 checks light up as the scan reaches them with a running count;
+   the tip sits at the panel's foot; the browser dots 8 apart. */
+:root:root .sx-live .sx-steps { align-self: stretch; display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+:root:root .sx-live .sx-steps ol { gap: 8px; margin: 0; }
+:root:root .sx-live .sx-tip { margin-top: auto; }
+.sx-lights { gap: 8px; }
+.sx-checks { display: grid; gap: 12px; }
+.sx-checks-h { margin: 0; font-size: .875rem; line-height: 20px; color: var(--content-secondary); }
+.sx-checks-h b { font-weight: 500; color: var(--content-primary); font-variant-numeric: tabular-nums; }
+.sx-checks ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sx-checks li { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 8px; border-radius: var(--r-sm); font-size: .75rem; line-height: 16px; color: var(--content-secondary); background: var(--alpha-white-04); box-shadow: inset 0 0 0 1px var(--alpha-white-08); transition: color .35s var(--ease-out), background-color .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.sx-checks li .sx-tick { width: 12px; height: 12px; margin-left: -4px; opacity: 0; scale: .5; transition: opacity .25s var(--ease-out), scale .35s var(--spring); }
+.sx-checks li.is-done { color: var(--content-primary); background: color-mix(in srgb, var(--blue-300) 12%, transparent); box-shadow: inset 0 0 0 1px var(--alpha-blue-35); }
+.sx-checks li.is-done .sx-tick { opacity: 1; scale: 1; margin-left: -4px; }
+.sx-checks li:not(.is-done) .sx-tick { width: 0; margin-left: 0; }
+@media (prefers-reduced-motion: reduce) { .sx-checks li, .sx-checks li .sx-tick { transition: none; } }
+:root:root .sx-steps .sx-checks li { gap: 4px; color: var(--content-secondary); }
+:root:root .sx-steps .sx-checks li.is-done { color: var(--content-primary); }
+:root:root .sx-steps .sx-checks li::before, :root:root .sx-steps .sx-checks li::after { content: none; display: none; }

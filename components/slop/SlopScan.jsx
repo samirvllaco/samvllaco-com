@@ -86,6 +86,8 @@ function useReel(on) {
   return view;
 }
 
+// Which scan step finishes each check: measuring (spacing, type, colour), then accessibility, then the designer's look.
+const checkDone = (k, at) => (["spacing", "typography", "color"].includes(k) ? at > 1 : k === "accessibility" ? at > 2 : at > 3);
 const Tick = () => <svg className="sx-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
 
 function Live({ url, shot, long, step, secs }) {
@@ -120,6 +122,11 @@ function Live({ url, shot, long, step, secs }) {
         <ol>
           {STEPS.map((s, i) => <li key={s} className={i < at ? "is-done" : i === at ? "is-now" : ""}>{s}{i < at ? <span className="sr-only"> (done)</span> : null}</li>)}
         </ol>
+        {/* The 7 checks light up as the scan reaches them, with a running count (owner, 2 Dec 2026: "gamification"). */}
+        <div className="sx-checks">
+          <p className="sx-checks-h"><b>{CATS.filter((c) => checkDone(c.k, at)).length} of {CATS.length}</b> checks done</p>
+          <ul aria-label="The 7 checks">{CATS.map((c) => <li key={c.k} className={checkDone(c.k, at) ? "is-done" : ""}><Tick />{c.name}</li>)}</ul>
+        </div>
         <p className="sx-tip" key={tip}><b>While you wait</b>{tip}</p>
       </div>
     </div>
