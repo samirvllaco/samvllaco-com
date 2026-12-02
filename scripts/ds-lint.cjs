@@ -178,6 +178,18 @@ const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", 
           const bad = ["rowGap", "paddingTop", "paddingLeft", "paddingRight", "paddingBottom"].filter((k) => parseFloat(s[k]) !== 20);
           if (bad.length) out.push(["panel-gap", (e.className || e.tagName).toString().slice(0, 40), bad.map((k) => `${k} ${s[k]}`).join(", ")]);
         }
+        // disabled-plain (learn-taste, 2 Dec 2026: "disabled should not have stroke, it should be gray", "should not be
+        // animated on disabled"): a disabled control runs no animation (its own or a pseudo-element's) and has no ring.
+        const anims = document.getAnimations().filter((x) => x.playState === "running");
+        for (const e of document.querySelectorAll("button:disabled, input:disabled, [aria-disabled='true']")) {
+          if (!e.getClientRects().length) continue;
+          const s = getComputedStyle(e), why = [];
+          if (anims.some((x) => x.effect && x.effect.target === e)) why.push("animation running");
+          if (s.boxShadow !== "none") why.push(`box-shadow ${s.boxShadow.slice(0, 40)}`);
+          if (parseFloat(s.borderTopWidth) > 0 && !/rgba\(\d+, \d+, \d+, 0\)|transparent/.test(s.borderTopColor)) why.push(`border ${s.borderTopWidth}`);
+          for (const ps of ["::before", "::after"]) { const q = getComputedStyle(e, ps); if (q.content !== "none" && q.display !== "none" && q.animationName !== "none" && q.animationPlayState === "running") why.push(`${ps} animates`); }
+          if (why.length) out.push(["disabled-plain", (e.className || e.tagName).toString().slice(0, 40) || e.getAttribute("aria-label"), why.join(", ")]);
+        }
         return out;
       }, BTN_OK);
       for (const [rule, where, what] of r) found.push({ rule, u, w: vw.width, where, what });
