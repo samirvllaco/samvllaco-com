@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "npx serve out",
     "prebuild": "node scripts/llms-full.mjs && node scripts/ds-css.cjs && node scripts/icons-check.cjs",
-    "lint:ds": "node scripts/ds-css.cjs && node scripts/ds-lint.cjs"
+    "lint:ds": "node scripts/charts.test.cjs && node scripts/ds-css.cjs && node scripts/ds-lint.cjs"
   },
   "dependencies": {
     "locomotive-scroll": "^5.0.1",

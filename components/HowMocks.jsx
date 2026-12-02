@@ -61,7 +61,7 @@ export function Figma() {
               <img src={`/work/hw/${k}-l.webp?v=3`} width="1120" height="700" alt="" loading="lazy" decoding="async" />
             </span>
           ))}
-          <span className="hx-sel"><i /><i /><i /><i /><em>Screen 2 · 1440</em></span>
+          <span className="hx-sel" data-track=""><i /><i /><i /><i /><em>Screen 2 · 1440</em></span>
           <Cursor cls="hx-cur-sel" />
         </span>
       </span>

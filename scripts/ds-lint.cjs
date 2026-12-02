@@ -29,6 +29,9 @@ const WHY = {
   "step-click": "A list that a scroll animation steps through is also clickable: each item is a button or link, and a click plays on from the current step (DESIGN.md, Interaction).",
   "card-padding": "Cards and panels have the same space on all four sides, measured to the text; when the last row has its own bottom padding, the list takes it back (DESIGN.md, Spacing).",
   "round-button": "Every button is square-cornered at --r-sm 4, never a circle or full pill once it is 22px or larger (design-system.md, Radius: \"no round buttons\"). Hover fills count: set the radius on the button, not only on its hover.",
+  "row-center": "Parts in one row (number and title, icon and label, badge and name) share one vertical centre (DESIGN.md, Spacing). Measured from the browser; off by more than 1px reads as sloppy.",
+  "inset-grid": "Anything placed inside a card sits at a fixed px inset on the 4pt grid, never a % offset (DESIGN.md, Spacing). Use 4, 8, 12, 16, 20, 24, 32 or 40.",
+  "card-dim": "Every grid of link cards quiets the others when one is hovered: pictures grey and dim, words to --gray-500 (DESIGN.md, Cards).",
   "tile-radius": "Icon tiles of one size share one corner radius, --r-sm 4 (DESIGN.md, Surfaces). Two radii side by side read as two different parts.",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
@@ -102,6 +105,24 @@ const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", 
           if (e.hasAttribute("aria-expanded") || e.hasAttribute("aria-controls")) continue;
           if (e.querySelector("svg")) out.push(["nav-chevron", (e.className || e.tagName).toString().slice(0, 40), e.textContent.trim().slice(0, 24)]);
         }
+        // row-center: short single-line parts in one flex row share a vertical centre.
+        for (const row of document.querySelectorAll("main *")) {
+          const s = getComputedStyle(row); if (s.display !== "flex" && s.display !== "inline-flex") continue;
+          if (s.flexDirection !== "row" || /baseline|start|end/.test(s.alignItems) || s.flexWrap === "wrap" || !vis(row)) continue; /* top or bottom aligned on purpose */
+          if (Math.abs(row.getBoundingClientRect().height - row.offsetHeight) > 0.5) continue; /* tilted or scaled: rects skew */
+          const kids = [...row.children].filter((k) => vis(k) && getComputedStyle(k).position !== "absolute");
+          if (kids.length < 2 || kids.length > 4 || row.offsetHeight > 64) continue;
+          const c = kids.map((k) => { const r = k.getBoundingClientRect(); return [r.top + r.height / 2, r.height]; });
+          if (c.some(([, h]) => h < 12 || h > 48)) continue; /* superscript counts and dots excluded */
+          const spread = Math.max(...c.map((x) => x[0])) - Math.min(...c.map((x) => x[0]));
+          if (spread > 1.5) out.push(["row-center", (row.className || row.tagName).toString().slice(0, 40), `centres ${Math.round(spread * 10) / 10}px apart`]);
+        }
+        // inset-grid: absolutely placed parts inside a card sit on the 4pt grid.
+        for (const e of document.querySelectorAll("main :is([class*=card], .wd-vis, .work-media, .wc-media) *")) {
+          if (!vis(e) || e.offsetWidth < 40 || e.offsetHeight < 20 || e.closest("[data-track]")) continue; /* data-track: frames content, so it follows the content, not the grid */
+          const s = getComputedStyle(e); if (s.position !== "absolute" || s.translate !== "none" || s.transform !== "none") continue;
+          for (const k of ["left", "top"]) { const v = parseFloat(s[k]); if (!isNaN(v) && v > 0 && v < 200 && Math.abs(v - Math.round(v / 4) * 4) > 0.5) { out.push(["inset-grid", (e.className || e.tagName).toString().slice(0, 40), `${k} ${Math.round(v * 10) / 10}px`]); break; } }
+        }
         // tile-radius: same-size icon tiles in view share one radius.
         { const tiles = {}; for (const el of document.querySelectorAll(".tg-ico, .crumb-home > a, .pa-ico")) { if (!vis(el)) continue; const r = getComputedStyle(el).borderTopLeftRadius, w = Math.round(el.getBoundingClientRect().width); (tiles[w] = tiles[w] || {})[r] = (el.className || el.tagName).toString().slice(0, 30); }
           for (const [w, g] of Object.entries(tiles)) if (Object.keys(g).length > 1) out.push(["tile-radius", `${w}px tiles`, Object.entries(g).map(([r, c]) => `${c} ${r}`).join(" vs ")]); }
@@ -160,6 +181,16 @@ const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", 
         return out;
       }, BTN_OK);
       for (const [rule, where, what] of r) found.push({ rule, u, w: vw.width, where, what });
+      // card-dim: hover the first card of each grid of picture link cards; the second card must change.
+      if (vw.width >= 1024) {
+        const grids = await p.$$eval("main :is(ul, ol, div)", (els) => els.map((g, i) => { const kids = [...g.children].filter((k) => k.offsetWidth > 120 && (k.matches("a[href]") || k.querySelector(":scope > a[href]")) && k.querySelector("img, svg")); if (kids.length < 2 || kids.length !== g.children.length || g.closest(".hero-show, .hire-msg")) return null; /* a showcase and message choices, not card grids */ g.dataset.dimProbe = i; return i; }).filter((x) => x !== null));
+        for (const gi of grids.slice(0, 8)) {
+          const g = `[data-dim-probe="${gi}"]`;
+          const snap = () => p.$eval(g, (el) => { const k = el.children[1]; const t = k.querySelector("h3, [class*=title], [class*=-t]") || k; const im = k.querySelector("img, svg"); return [getComputedStyle(t).color, getComputedStyle(im).filter, getComputedStyle(k).opacity, getComputedStyle(im).opacity].join("|"); });
+          try { const before = await snap(); await p.hover(`${g} > :first-child`, { timeout: 3000 }); await p.waitForTimeout(900); const after = await snap(); await p.mouse.move(1, 1);
+            if (before === after) found.push({ rule: "card-dim", u, w: vw.width, where: await p.$eval(g, (el) => (el.className || el.tagName).toString().slice(0, 40)), what: "hovering a card leaves the others unchanged" }); } catch {}
+        }
+      }
       await p.close();
     }
     await ctx.close();
