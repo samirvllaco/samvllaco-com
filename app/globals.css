@@ -9406,3 +9406,5 @@ body:has(.sx-rpage) .site-header :is(.top-note, .head-nav, .head-end) { display:
 :root:root .sx-unlock, :root:root .sx-score { isolation: isolate; }
 .sx-glow { position: absolute; left: -240px; top: -240px; z-index: -1; width: 480px; height: 480px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--band, var(--blue-300)) 24%, transparent), transparent); }
 .sx-unlock .sx-glow { background: radial-gradient(closest-side, var(--alpha-blue-35), transparent); opacity: 0; }
+/* With the nav hidden, the floating header hugs the logo instead of a wide empty bar (owner, 2 Dec 2026). */
+html:root:has(.sx-rpage).is-scrolled .site-header .wrap.head-row { grid-template-columns: auto !important; max-width: fit-content !important; }
