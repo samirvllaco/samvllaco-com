@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import HoverVideo from "../../../components/HoverVideo";
 import EndMark from "../../../components/EndMark";
 import CaseMotion from "../../../components/CaseMotion";
@@ -107,10 +108,36 @@ export default function CaseStudy({ params }) {
     <span className="case-rel"> More work like this: {inds.map((x, i) => <span key={x.id}>{i ? ", " : ""}<Link prefetch={false} href={`/for/${x.id}/`}>design {x.tail}</Link></span>)}.</span>
   ) : null;
   const others = [...WORK.slice(i + 1), ...WORK.slice(0, i)].slice(0, 3);
+  // Text and screens take turns (owner, 2 Dec 2026: "we shouldn't spend all images then put text below, we should have
+  // text image mix"): every text section is followed by its share of the screens, in order: one each, then the earlier
+  // sections take a second and a third (a group of 2 is a pair, of 3 a wide screen and a pair). Any left over close the
+  // case study. One .case-flow wrapper keeps every screen in one set for the screen viewer.
+  const ms = st && w.moreScreens ? w.moreScreens : [];
+  const slots = st ? 5 + st.chapters.length : 0;
+  const sizes = Array.from({ length: slots }, (_, k) => (k < ms.length ? 1 : 0));
+  for (let left = ms.length - Math.min(slots, ms.length), k = 0; left > 0 && k < slots * 2; k++) {
+    if (sizes[k % slots] < 3) { sizes[k % slots]++; left--; }
+  }
+  const chunks = [];
+  for (let k = 0, at = 0; k < slots; at += sizes[k], k++) chunks.push(ms.slice(at, at + sizes[k]));
+  const rest = ms.slice(sizes.reduce((a, b) => a + b, 0));
+  for (let k = 0; k < rest.length; k += 3) chunks.push(rest.slice(k, k + 3));
+  const bandLayout = (g) => (g.length === 2 && STD(g[0]) && STD(g[1]) ? ["case-shot is-half", "case-shot is-half"] : shotLayout(g));
+  const Band = ({ i: n }) => (chunks[n] && chunks[n].length ? (
+    <div className="case-section case-band" id={n === 0 ? "case-study" : undefined}>
+      <div className="case-shots">
+        {(() => { const lay = bandLayout(chunks[n]); return chunks[n].map((s, j) => (
+          <figure className={lay[j]} key={s.src}>
+            <Shot s={s} />
+            <figcaption>{s.cap}</figcaption>
+          </figure>
+        )); })()}
+      </div>
+    </div>
+  ) : null);
   const toc = st
     ? [
         { id: "intro", label: "Intro" },
-        ...(w.moreScreens && w.moreScreens.length ? [{ id: "case-study", label: "The case study" }] : []),
         { id: "about", label: "About the project" },
         { id: "problem", label: "The problem" },
         { id: "approach", label: "Approach" },
@@ -172,19 +199,7 @@ export default function CaseStudy({ params }) {
 
         {st ? (
           <>
-            {w.moreScreens && w.moreScreens.length ? (
-              <section className="case-section" id="case-study">
-                <h2>The case study</h2>
-                <div className="case-shots">
-                  {(() => { const lay = shotLayout(w.moreScreens); return w.moreScreens.map((s, i) => (
-                    <figure className={lay[i]} key={s.src}>
-                      <Shot s={s} />
-                      <figcaption>{s.cap}</figcaption>
-                    </figure>
-                  )); })()}
-                </div>
-              </section>
-            ) : null}
+            <div className="case-flow">
 
             <section className="case-section case-split" id="about">
               <h2>About the project</h2>
@@ -201,6 +216,7 @@ export default function CaseStudy({ params }) {
                 </ul>
               </div>
             </section>
+            <Band i={0} />
 
             <section className="case-section case-split" id="problem">
               <h2>The problem</h2>
@@ -216,6 +232,7 @@ export default function CaseStudy({ params }) {
                 </ol>
               </div>
             </section>
+            <Band i={1} />
 
             <section className="case-section" id="approach">
               <h2>Approach</h2>
@@ -229,9 +246,10 @@ export default function CaseStudy({ params }) {
                 ))}
               </div>
             </section>
+            <Band i={2} />
 
-            {st.chapters.map((c) => (
-              <section className="case-section" id={c.id} key={c.id}>
+            {st.chapters.map((c, ci) => (<Fragment key={c.id}>
+              <section className="case-section" id={c.id}>
                 <div className="case-chapter-head">
                   <h2>{c.title}</h2>
                   <p>{c.text}</p>
@@ -245,7 +263,8 @@ export default function CaseStudy({ params }) {
                   ))}
                 </div> : null}
               </section>
-            ))}
+              <Band i={3 + ci} />
+            </Fragment>))}
 
             <section className="case-section case-split" id="motion">
               <h2>Motion</h2>
@@ -256,6 +275,7 @@ export default function CaseStudy({ params }) {
                 </ul>
               </div>
             </section>
+            <Band i={3 + st.chapters.length} />
 
             <section className="case-section" id="system">
               <div className="case-chapter-head">
@@ -271,8 +291,8 @@ export default function CaseStudy({ params }) {
                 ))}
               </div>
             </section>
-
-
+            {chunks.slice(4 + st.chapters.length).map((_, k) => <Band key={k} i={4 + st.chapters.length + k} />)}
+            </div>
 
             <EndMark kind="case study" live={w.live} />
 

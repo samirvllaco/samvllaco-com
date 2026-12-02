@@ -139,7 +139,8 @@ export default function ShotZoom() {
 
     const open = (el) => {
       if (dlg) return;
-      const root = el.closest(GROUP);
+      // .case-flow: a case study whose screens sit between its text sections, one set for the viewer (2 Dec 2026).
+      const root = el.closest(".case-flow") || el.closest(GROUP);
       set = root ? [...root.querySelectorAll("[data-zoom]")] : [el];
       if (!set.includes(el)) set = [el];
       cur = set.indexOf(el);
