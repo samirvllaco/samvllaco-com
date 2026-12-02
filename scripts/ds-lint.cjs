@@ -28,6 +28,7 @@ const WHY = {
   "panel-gap": "Panels use one gap, 20px, between every block and at the edges; empty boxes take no space (DESIGN.md, Spacing).",
   "step-click": "A list that a scroll animation steps through is also clickable: each item is a button or link, and a click plays on from the current step (DESIGN.md, Interaction).",
   "card-padding": "Cards and panels have the same space on all four sides, measured to the text; when the last row has its own bottom padding, the list takes it back (DESIGN.md, Spacing).",
+  "round-button": "Every button is square-cornered at --r-sm 4, never a circle or full pill once it is 22px or larger (design-system.md, Radius: \"no round buttons\"). Hover fills count: set the radius on the button, not only on its hover.",
   "tile-radius": "Icon tiles of one size share one corner radius, --r-sm 4 (DESIGN.md, Surfaces). Two radii side by side read as two different parts.",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
@@ -61,6 +62,12 @@ const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", 
           const s = getComputedStyle(e);
           if (s.backgroundColor === "rgba(0, 0, 0, 0)" && s.boxShadow === "none" && s.borderStyle === "none") continue; // text and icon buttons
           out.push(["raw-button", (e.className || "button").toString().slice(0, 50), e.textContent.trim().slice(0, 30)]);
+        }
+        // round-button: no button or link 22px or larger is a circle or full pill, on the page or in floating panels.
+        for (const e of document.querySelectorAll("button, a, [role=button]")) {
+          const r = e.getBoundingClientRect(); if (r.width < 22 || r.height < 22 || e.closest(".globe-tools, svg, .bd-you")) continue; // dots stay round
+          const v = getComputedStyle(e).borderTopLeftRadius, rad = parseFloat(v) || 0;
+          if (v.includes("%") ? rad >= 25 : rad >= Math.min(r.width, r.height) / 2 - 1) out.push(["round-button", (e.className || e.tagName).toString().slice(0, 40) || e.getAttribute("aria-label"), `${v} on ${Math.round(r.width)}x${Math.round(r.height)}`]);
         }
         // one-off-radius and off-grid on buttons and cards
         const ok = new Set([0, 4, 6, 8, 10]);
