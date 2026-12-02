@@ -140,7 +140,7 @@ export default function CaseStudy({ params }) {
       <div className="case">
         <SeenMarker slug={w.slug} />
         <JsonLd data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: `${w.title}: UI/UX case study`, headline: w.title, abstract: w.sub, description: w.overview || w.sub, url: `${SITE.url}/work/${w.slug}/`, image: `${SITE.url}/og/work-${w.slug}.jpg`, creator: { "@id": PERSON_ID }, author: { "@id": PERSON_ID }, keywords: (w.tags || []).join(", "), genre: "UI/UX case study" }} />
-        <Crumbs items={[{ name: "Work", href: "/#work" }, { name: w.title, href: `/work/${w.slug}/` }]} />
+        <Crumbs items={[{ name: "Work", href: "/work/" }, { name: w.title, href: `/work/${w.slug}/` }]} />
 
         <header className="case-head" id="intro">
           <p className="case-eyebrow">Case study{st ? ` · ${st.kind}` : ""}</p>

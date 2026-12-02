@@ -12,7 +12,6 @@ import { reduced } from "../lib/motion";
 const SECS = [
   { s: "section.wd", lead: ".wd-h", block: ".wl", cta: ".wd-all" },
   { s: "section.hw", sup: ".hw-head > p", block: ".hw-steps", cta: ".hw-go" },
-  { s: "section.work", sup: ".work-lede", block: ".wc", cta: ".wc-all" },
   { s: "section.fixes", block: ".fx-frame" },
   { s: "section.bx-sec:not(.bx2)", sup: ".bx-lede", block: ".tm-wrap" },
   { s: "section.bx2", items: ".bx2-grid > .bx2-c" },

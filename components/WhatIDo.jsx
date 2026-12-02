@@ -22,7 +22,7 @@ const ITEMS = WORK.map(({ slug, title, sub, alt, small, smallW, w, h }) => ({ sl
 
 export default function WhatIDo() {
   return (
-    <section className="wd" aria-labelledby="wd-h" data-bg="#0e0e10">
+    <section id="work" className="wd" aria-labelledby="wd-h" data-bg="#0e0e10">
       <header className="wd-head">
         {/* data-no-reveal: SplitText would cut the chips apart. */}
         <h2 id="wd-h" className="wd-h" data-no-reveal="">I <span className="wd-nw"><Chip i="research">research</Chip>,</span> <span className="wd-nw"><Chip i="design">design</Chip>,</span> <Chip i="develop">develop</Chip> <span className="t2">and <Chip i="seo">SEO</Chip> your site</span></h2>
