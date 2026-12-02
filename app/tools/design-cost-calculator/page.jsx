@@ -22,18 +22,23 @@ const SCHEMA = {
   creator: { "@id": PERSON_ID },
 };
 
+// "How it works" and the closing call are hidden on this page (owner, 2 Dec 2026: "hide those"); the code stays.
+const SHOW_MORE = false;
+
 export default function Page() {
   return (
     <div className="wrap page pg tl-page">
       <JsonLd data={SCHEMA} />
       <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Design cost" b="calculator." lede="Pick what you are building and get a price range and timeline in seconds, based on real rates." />
       <CostCalc />
+      {SHOW_MORE ? (<>
       <section className="tl-how" aria-labelledby="tl-how-h">
         <h2 id="tl-how-h">How it works</h2>
         <p>The estimate uses my real pricing: projects start at $5,000 and a week of design work is about $2,500. A marketing page takes about a day, an app screen a bit less once the system is set, a brand identity adds about a week and building the front end adds most of the design time again. You see a range, because every product is different. After a short call you get a fixed price in writing.</p>
         <p className="ax-also">For the reasoning behind the numbers, read <a href="/writing/product-designer-cost/">what a product designer costs</a>, <a href="/writing/dashboard-design-cost/">what dashboard design costs</a> and <a href="/writing/freelance-designer-vs-agency/">freelance designer or agency</a>.</p>
       </section>
       <ToolCta />
+      </>) : null}
     </div>
   );
 }
