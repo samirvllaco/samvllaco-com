@@ -9355,7 +9355,6 @@ a.ig-see { text-decoration: none; }
 
 /* Slop Score result: focus on paying (owner, 2 Dec 2026: "hide the navigation on this page so people focus only on
    paying"). Only the logo stays; :has() on the server-rendered page class, so nothing shows and then hides. */
-body:has(.sx-rpage) .site-header :is(.top-note, .head-nav, .head-end) { display: none; }
 
 /* Slop Score result, polish (owner, 2 Dec 2026: "the full page and fix spacings and use GSAP for smooth animations and
    premium effects"). One 1040 column with every title and line left in it (was 1040, 960 and 1280 with titles left or
@@ -9407,7 +9406,6 @@ body:has(.sx-rpage) .site-header :is(.top-note, .head-nav, .head-end) { display:
 .sx-glow { position: absolute; left: -240px; top: -240px; z-index: -1; width: 480px; height: 480px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--band, var(--blue-300)) 24%, transparent), transparent); }
 .sx-unlock .sx-glow { background: radial-gradient(closest-side, var(--alpha-blue-35), transparent); opacity: 0; }
 /* With the nav hidden, the floating header hugs the logo instead of a wide empty bar (owner, 2 Dec 2026). */
-html:root:has(.sx-rpage).is-scrolled .site-header .wrap.head-row { grid-template-columns: auto auto !important; column-gap: 12px !important; max-width: fit-content !important; }
 
 /* Slop Score result, productized (owner, 2 Dec 2026: "show more free things and then premium to be way more no brainer
    for only $5, show easy steps, sounds, animations, haptics, gamification, sales directions"). */
@@ -9457,8 +9455,6 @@ html:root:has(.sx-rpage).is-scrolled .site-header .wrap.head-row { grid-template
 @media (max-width: 640px) { .sx-peek li { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sev" "t" "lock"; } .sx-peek-lock { justify-self: start; } }
 .sx-refund a { color: var(--content-primary); text-decoration: underline; text-underline-offset: 3px; }
 /* The sound key stays in the header on the result page (sounds play here by default, this mutes them). */
-body:has(.sx-rpage) .site-header .head-end { display: flex !important; }
-body:has(.sx-rpage) .site-header .head-end > :not(.snd) { display: none !important; }
 /* Score explainer and standard (owner, 2 Dec 2026: "add score explainer and standard"): the five bands on a 0 to 100
    bar with "You" on it, the band names with their ranges, and where real sites land under it. */
 :root:root .sx-scale { grid-column: 1 / -1; display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--alpha-white-08); }
@@ -9504,9 +9500,6 @@ body:has(.sx-rpage) .site-header .head-end > :not(.snd) { display: none !importa
 /* Result page header (owner, 2 Dec 2026: "hide navigation on results page completely, only when they scroll up show"):
    the header leaves the flow and sits above the screen; scrolling up (html.is-up, HeaderScroll) slides it in, scrolling
    down or reaching the top sends it away again. Transform only, so nothing on the page moves. */
-html:has(.sx-rpage) .site-header { position: fixed; top: 0; left: 0; right: 0; translate: 0 calc(-100% - 24px); transition: translate .35s var(--ease-out); }
-html.is-up:has(.sx-rpage) .site-header { translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { html:has(.sx-rpage) .site-header { transition: none; } }
 /* Their screenshot on the result (owner, 2 Dec 2026): a small browser (dots and their domain) with the turning
    liquid-metal rim, right of the verdict; the three steps run full width under both. */
 :root:root .sx-score > .sx-path { grid-column: 1 / -1; margin: 0; }
@@ -9556,3 +9549,9 @@ html.is-up:has(.sx-rpage) .site-header { translate: 0 0; }
 :root:root .sx-steps .sx-checks li { gap: 4px; color: var(--content-secondary); }
 :root:root .sx-steps .sx-checks li.is-done { color: var(--content-primary); }
 :root:root .sx-steps .sx-checks li::before, :root:root .sx-steps .sx-checks li::after { content: none; display: none; }
+/* Result page header (owner, 2 Dec 2026: "on scroll up you can show all nav items, only on scroll down we hide"; replaces
+   the logo-only and hidden-until-scroll-up versions of the same day): the normal header with every nav item, in its
+   place at the top; while scrolling down it slides up out of view, scrolling up brings it back. Transform only. */
+html:has(.sx-rpage) .site-header { transition: translate .35s var(--ease-out); }
+html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
+@media (prefers-reduced-motion: reduce) { html:has(.sx-rpage) .site-header { transition: none; } }
