@@ -22,6 +22,20 @@ export default function BentoRun({ at }) {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const offs = [];
 
+    // three.js stages (owner, 2 Dec 2026): the clay characters and the glass ball load after the first interaction, once
+    // the bento is near, from one long-cached file (scripts/bento3d, about 140 kB gzipped). A stage that fails stays empty.
+    const stages = [...sec.querySelectorAll("[data-3d]")];
+    if (stages.length) {
+      const kills = [];
+      let gone = false;
+      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-1.js").then(({ mount }) => {
+        if (gone) return;
+        for (const el of stages) { try { kills.push(mount(el, el.dataset["3d"])); } catch { /* no WebGL: keep the card as it is */ } }
+      }).catch(() => {});
+      const offLive = onLive(go);
+      offs.push(() => { gone = true; offLive?.(); kills.forEach((k) => k()); });
+    }
+
     // In view: the gauge and the line draw (CSS on .is-in).
     const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add("is-in"); seen.disconnect(); } }, { threshold: 0.2 });
     seen.observe(sec);

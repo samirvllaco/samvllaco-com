@@ -7992,14 +7992,14 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 .hx-top > span:first-child { display: flex; flex-direction: column; }
 .hx-live { display: inline-flex; align-items: center; gap: 4px; color: var(--gray-500); font-size: .92em; }
 .hx-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
-.hx-chip { padding: 4px round(.6em, 4px); border-radius: var(--r-sm); background: var(--blue-500); color: var(--white); font-size: .92em; font-weight: 500; white-space: nowrap; }
+.hx-chip { padding: 4px round(.6em, 4px); border-radius: var(--r-sm); background: var(--blue-550); color: var(--white); font-size: .92em; font-weight: 500; white-space: nowrap; }
 .hx-frames { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: round(.8em, 4px); }
 .hx-frame { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--alpha-white-10); }
 .hx-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .hx-sel { position: absolute; top: -4px; bottom: -4px; left: calc((100% - 2 * round(.8em, 4px)) / 3 + round(.8em, 4px) - 4px); width: calc((100% - 2 * round(.8em, 4px)) / 3 + 8px); border: 1.5px solid var(--blue-300); border-radius: 2px; pointer-events: none; }
 .hx-sel i { position: absolute; width: 7px; height: 7px; background: var(--white); box-shadow: 0 0 0 1.5px var(--blue-300); }
 .hx-sel i:nth-child(1) { left: -4px; top: -4px; } .hx-sel i:nth-child(2) { right: -4px; top: -4px; } .hx-sel i:nth-child(3) { left: -4px; bottom: -4px; } .hx-sel i:nth-child(4) { right: -4px; bottom: -4px; }
-.hx-sel em { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; padding: 2px 6px; border-radius: var(--r-sm); background: var(--blue-500); color: var(--white); font-style: normal; font-size: .8em; white-space: nowrap; }
+.hx-sel em { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; padding: 2px 6px; border-radius: var(--r-sm); background: var(--blue-550); color: var(--white); font-style: normal; font-size: .8em; white-space: nowrap; }
 .hx-cur-sel { left: 30%; top: -14%; }
 /* Live motion: starts after the first interaction, off for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -9335,7 +9335,6 @@ a.ig-see { text-decoration: none; }
    phones and tablets; the focus ring has room inside the row's padding. */
 .wl { list-style: none; margin: 0; padding: 8px 0; display: flex; gap: var(--gap-grid); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .wl::-webkit-scrollbar { display: none; }
-@media (min-width: 641px) { .wl { -webkit-mask-image: linear-gradient(90deg, transparent, var(--black) 64px, var(--black) calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, transparent, var(--black) 64px, var(--black) calc(100% - 64px), transparent); } } /* cards slide in and out softly at the row edges */
 .wl > li { flex: 0 0 calc((100% - 2 * var(--gap-grid)) / 3); min-width: 0; }
 .wl .work-card img { -webkit-user-drag: none; user-select: none; }
 @media (max-width: 1023px) { .wl > li { flex-basis: calc((100% - var(--gap-grid)) / 2); } }
@@ -9673,3 +9672,38 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
    screens belongs to the text above it, so it sits one content gap under it; the next section keeps the section space. */
 .case-flow { display: contents; }
 :root:root:root .case-flow > .case-band { margin-top: var(--gap-content); }
+
+/* What I do head (owner, 2 Dec 2026, after grafit.agency: "add a title here and remove fades, copy this section, title +
+   paragraph"): a centred section title, then the verb sentence as its paragraph, smaller than the title, the chips sized
+   to the paragraph line (icon side = space above and below the icon, 8px icon to word, text side wider). */
+:root:root:root .wd-head { justify-items: center; text-align: center; max-width: none; gap: var(--gap-intro); }
+:root:root:root .wd-t { margin: 0; max-width: 920px; text-align: center; }
+:root:root:root .wd-h { max-width: 1040px; font-size: 20px; line-height: 40px; font-weight: 400; letter-spacing: -.015em; color: var(--content-secondary); }
+:root:root:root .wd-h { --ic: 16px; text-wrap: pretty; }
+/* the chip's baseline comes from its icon's foot; lower it so the chip's word sits on the sentence's baseline */
+:root:root:root .wd-h .wd-chip { height: 32px; padding: 0 12px 0 8px; gap: 8px; color: var(--content-primary); vertical-align: calc((1cap - var(--ic)) / 2); }
+:root:root:root .wd-h .wd-chip svg { width: var(--ic); height: var(--ic); }
+@media (min-width: 641px) {
+  :root:root:root .wd-h { font-size: 24px; line-height: 48px; --ic: 24px; }
+  :root:root:root .wd-h .wd-chip { height: 40px; }
+}
+@media (min-width: 1100px) {
+  :root:root:root .wd-h { font-size: 28px; line-height: 56px; --ic: 28px; }
+  :root:root:root .wd-h .wd-chip { height: 44px; padding: 0 16px 0 8px; }
+}
+
+/* Bento as cards with 3D (owner, 2 Dec 2026: "use three.js to craft more beautiful bentos and animations and materials
+   like reference, same colors, material, 3D effects, blob", after grok.com/enterprise). Each cell is its own card on
+   --card, 20 apart, no hairline grid or corner marks; the clay characters (Clients) and the glass ball (Design, code,
+   SEO and audit) are three.js stages drawn by BentoRun from /vendor/bento3d-1.js. Words and cards sit above them. */
+:root:root:root .bx2-grid { gap: var(--gap-grid); background: none; box-shadow: none; margin-inline: 0; }
+:root:root:root .bx2-grid::after, :root:root:root .bx2 .bx2-c::before { content: none; }
+:root:root:root .bx2 :is(.bx2-c.gk, .bx2-t) { background: var(--card); border-radius: var(--r-bento); box-shadow: inset 0 0 0 1px var(--alpha-white-06); isolation: isolate; }
+.bx2 .gk > :not(.b3d) { position: relative; z-index: 1; }
+.b3d { pointer-events: none; }
+.b3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s var(--ease-out); }
+.b3d.is-3d canvas { opacity: 1; }
+.b3d-blobs { height: 192px; margin: -8px -16px 0; }
+.b3d-orb { position: absolute; z-index: 0; top: 96px; right: -96px; width: 320px; height: 320px; }
+.bx2 .gk-rate { flex-wrap: wrap; row-gap: 4px; } .bx2 .gk-rate span:last-child { white-space: nowrap; }
+@media (max-width: 719px) { .b3d-orb { top: auto; bottom: -96px; right: -96px; width: 240px; height: 240px; } .b3d-blobs { height: 144px; } }

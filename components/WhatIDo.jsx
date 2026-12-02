@@ -24,8 +24,10 @@ export default function WhatIDo() {
   return (
     <section id="work" className="wd" aria-labelledby="wd-h" data-bg="#0e0e10">
       <header className="wd-head">
-        {/* data-no-reveal: SplitText would cut the chips apart. */}
-        <h2 id="wd-h" className="wd-h" data-no-reveal="">I <span className="wd-nw"><Chip i="research">research</Chip>,</span> <span className="wd-nw"><Chip i="design">design</Chip>,</span> <Chip i="develop">develop</Chip> <span className="t2">and <Chip i="seo">SEO</Chip> your site</span></h2>
+        {/* Title, then the verb line as its paragraph (owner, 2 Dec 2026: "add a title here ... copy this section", after
+            grafit.agency's "Your end-to-end web team." over its chip sentence). */}
+        <h2 id="wd-h" className="wd-t">Your end-to-end product designer</h2>
+        <p className="wd-h">I <span className="wd-nw"><Chip i="research">research</Chip></span> your users, <span className="wd-nw"><Chip i="design">design</Chip></span> the screens, <span className="wd-nw"><Chip i="develop">develop</Chip></span> the front end and <span className="wd-nw"><Chip i="seo">SEO</Chip></span> your site, so one person owns it from first click to sign‑up.</p>
       </header>
       <WorkLoop items={ITEMS} />
       <div className="wc-all wd-all"><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">View all work</Link></div>

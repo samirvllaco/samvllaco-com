@@ -38,6 +38,8 @@ const LOG = [
 export default function DesignDev() {
   return (
     <div className="bx2-c bx2-a gk gk-a">
+      {/* A three.js glass ball with stars inside (owner, 2 Dec 2026, after grok.com/enterprise), behind the cards. */}
+      <div className="b3d b3d-orb" data-3d="orb" aria-hidden="true" />
       <header className="gk-h"><h3>Design, code, SEO and audit</h3><span className="gk-k">End to end</span></header>
       <p className="gk-d">One senior designer from first call to handover. I build the front end too, set up SEO and audit what goes live.</p>
       <div className="gk-vis gk-prod" aria-hidden="true">
