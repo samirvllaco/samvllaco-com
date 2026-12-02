@@ -56,9 +56,16 @@ export default function FaProof({ items, logos, work = [] }) {
         ))}
       </div>
       <p className="fap-trust">Trusted by designers and engineers working at</p>
-      <ul className="fap-logos">
-        {logos.map(([id, name, svg]) => <li key={id} aria-label={name}><span dangerouslySetInnerHTML={{ __html: svg }} /></li>)}
-      </ul>
+      {/* The logos drift sideways in an endless row, faded at both edges (owner, 2 Dec 2026: "fade left right and make
+          it move"); two copies so it never ends. Waits for the first interaction, pauses on hover, still for reduced motion. */}
+      <div className="fap-marq">
+        <ul className="fap-logos">
+          {logos.map(([id, name, svg]) => <li key={id} aria-label={name}><span dangerouslySetInnerHTML={{ __html: svg }} /></li>)}
+        </ul>
+        <ul className="fap-logos" aria-hidden="true">
+          {logos.map(([id, name, svg]) => <li key={id}><span dangerouslySetInnerHTML={{ __html: svg }} /></li>)}
+        </ul>
+      </div>
     </aside>
   );
 }

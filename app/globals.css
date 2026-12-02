@@ -9634,3 +9634,12 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 @media (max-width: 719px) { :root:root .bx2 .gk-tb { padding: 24px; } }
 @media (max-width: 719px) { .gk-run { justify-items: start; padding-left: 50%; } .gk-run::before, .gk-run i { position: absolute; left: 50%; top: 0; } .gk-run b { margin-left: 12px; align-self: center; } }
 .gk-ok { padding-bottom: 12px; }
+/* Proof panel logos, endless and faded (owner, 2 Dec 2026: "fade left right and make it move"). */
+.fap-marq { display: flex; overflow: hidden; margin: 0 -40px; -webkit-mask-image: linear-gradient(90deg, transparent, var(--black) 20%, var(--black) 80%, transparent); mask-image: linear-gradient(90deg, transparent, var(--black) 20%, var(--black) 80%, transparent); }
+:root:root:root .fap-marq .fap-logos { flex: none; display: flex; margin: 0; animation: fap-marq 20s linear infinite; }
+:root:root:root .fap-marq .fap-logos li { width: 160px; }
+.fap-marq:hover .fap-logos { animation-play-state: paused; }
+@keyframes fap-marq { to { transform: translateX(-100%); } }
+@media (max-width: 640px) { .fap-marq { margin: 0 -24px; } :root:root:root .fap-marq .fap-logos li { width: 120px; } }
+:root:root .fa-split .fap-marq { margin: 0 -24px; }
+@media (prefers-reduced-motion: reduce) { :root:root:root .fap-marq .fap-logos { animation: none; } }
