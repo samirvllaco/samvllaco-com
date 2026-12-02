@@ -13,7 +13,7 @@ const TOOLS = [
 ];
 
 // Bento tools cell: the words and "See all" on the left, the tools drifting sideways on the right.
-export default function Toolbox() {
+export default function Toolbox({ cell = false }) {
   const svg = (id) => { try { return fs.readFileSync(path.join(process.cwd(), "public", "tools", `${id}.svg`), "utf8"); } catch { return ""; } };
   // Only tools with a real logo file are shown.
   const SHOWN = TOOLS.filter(([id]) => svg(id));
@@ -24,7 +24,7 @@ export default function Toolbox() {
     </li>
   );
   return (
-    <div className="bx2-c bx2-t tb">
+    <div className={cell ? "bx2-c bx2-t bx2-te tb" : "bx2-c bx2-t tb"}>
       <div className="bx2-txt">
         <p className="bx2-k">Toolbox</p>
         <h3>Everyday toolbox</h3>

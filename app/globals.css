@@ -8309,7 +8309,6 @@ svg path[d^="M0 0Z"] { fill: currentColor !important; stroke: none !important; f
 /* Phones and tablets keep the header on screen, so the pill rides just under it instead of on top of it. */
 @media (max-width: 1100px) { .dl-read .dl-pct { top: calc(var(--hb, 0px) + 8px); } }
 .dl-read { --p: 0; }
-.dl-read .dl-pct { left: clamp(28px, calc(var(--p) * 100%), calc(100% - 28px)); }
 /* Intro loader, columns and count (owner, 1 Dec 2026, after abdulqaharusman.com): ten dark columns cover the page and
    lift away left to right; a 0 to 100% count (tabular figures, a CSS counter on a registered property) runs under the
    name while the photo opens. GSAP lifts the columns; without it the same lift runs in CSS. */
@@ -9305,7 +9304,7 @@ a.ig-see { text-decoration: none; }
 /* Reading percent pill moves with a transform, not left (layout shift audit, 2 Dec 2026: it counted as a layout shift on
    every scroll tick). The line is a size container, so the pill can be placed in container units. */
 .dl-read { container-type: inline-size; }
-:root:root .dl-read .dl-pct { left: 0; translate: calc(clamp(28px, var(--p) * 100cqw, 100cqw - 28px) - 50%) 0; font-variant-numeric: tabular-nums; }
+:root:root .dl-read .dl-pct { left: 0; translate: none; will-change: transform; font-variant-numeric: tabular-nums; } /* moved by ReadLine on a transform every frame (2 Dec 2026: "feels laggy") */
 /* Fixes panel ghosts (layout shift audit, 2 Dec 2026): the live words and a hidden copy of every problem share one grid
    cell, so the panel and the outcome column always take the tallest problem's height. */
 .fx-copy, .fx-ocopy, .fx-role-w { display: grid; }
@@ -9726,3 +9725,10 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 .case-trade .case-cost { margin-top: 12px; color: var(--content-secondary); }
 .case-trade .case-cost b { margin-right: 8px; font-weight: 500; color: var(--content-primary); }
 @media (max-width: 560px) { :root:root .case-facts.case-glance-head { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+/* The toolbox in the Turnaround cell (owner, 2 Dec 2026: "instead of 48h add toolstack here"): it sits in area e across
+   two columns, words on top and the tools drifting along its foot; the toolbox row under the bento is gone. */
+.bx2-grid { grid-template-areas: "a a b c" "a a e e"; }
+@media (max-width: 1099px) { .bx2-grid { grid-template-areas: "a a" "b c" "e e"; } }
+@media (max-width: 719px) { .bx2-grid { grid-template-areas: "a" "b" "c" "e"; } }
+:root:root:root .bx2 .bx2-t.bx2-te { grid-area: e; grid-template-columns: minmax(0, 1fr); align-content: space-between; align-items: start; gap: 32px; }

@@ -124,19 +124,8 @@ export default function Bento() {
           </div>
           <p className="bx2-n"><CountUp to={573} ms={2200} curve="inout" /><span>Clients served, one dot each</span></p>
         </div>
-        <div className="bx2-c bx2-s bx2-e">
-          <p className="bx2-k">Turnaround</p>
-          <div className="bx2-vis" aria-hidden="true">
-            <div className="bt-time">
-              <span className="bt-track"><i className="bt-dot" /><b className="bt-head" /><b className="bt-end" /></span>
-              <span className="bt-ends"><span>Request</span><span>Back to you</span></span>
-            </div>
-          </div>
-          <p className="bx2-n"><CountUp to={48} suffix="h" ms={1000} /><span>Most requests come back in about two days</span></p>
-        </div>
-        {/* The work deck cell is gone (owner, 29 Nov 2026: "some bentos can be combined, we have too many"): the work has
-            its own carousel and page; Turnaround takes its place across both columns. */}
-        <Toolbox />
+        {/* The toolbox takes the Turnaround cell (owner, 2 Dec 2026: "instead of 48h add toolstack here"), one row less. */}
+        <Toolbox cell />
       </div>
       <BentoLazy />
     </section>
