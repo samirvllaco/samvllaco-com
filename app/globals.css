@@ -7040,7 +7040,7 @@ html.on-light:root:root .ask-pill { --sheen: rgba(255, 255, 255, .85); }
 .end-sub { display: grid; gap: 8px; margin-top: 12px; }
 .end-sub-h { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--text-2, var(--text)); }
 .end-sub-row { display: flex; gap: 12px; align-items: stretch; }
-.end-sub-in { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-inner); font: inherit; font-size: 1rem; color: var(--text); background: var(--gray-950); box-shadow: inset 0 0 0 1px var(--alpha-white-12); }
+.end-sub-in { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-inner); font: inherit; font-size: 1rem; color: var(--text); background: var(--gray-950); box-shadow: inset 0 0 0 1px var(--alpha-white-12); }
 .end-sub-in:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 1px; }
 .end-sub-row > .hero2-btn { flex: none; justify-content: center; }
 .end-sub-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -9798,52 +9798,88 @@ body {
 /* Insights hub, dense (owner, 2 Dec 2026: "more dense, searchable, and search follows on scroll"; a news front page as
    the reference): the search and topic chips stay under the floating header; a four-column top block; one column per
    topic with compact rows. 4pt grid, tokens only. */
-.ig2-bar { position: sticky; top: calc(var(--head-h, 72px) + 8px); z-index: 30; display: flex; align-items: center; gap: 12px; margin-top: var(--gap-content); padding: 8px 0; background: color-mix(in srgb, var(--page) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.ig2-bar .ig-search { flex: 0 0 auto; width: 320px; min-height: 44px; margin: 0; }
-.ig2-bar .ig-search input { min-height: 40px; font-size: .9375rem; }
-.ig2-chips { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); }
+/* Insights hub, 3 Dec 2026 Loom ("Polishing Layout, Spacing, and SEO"): the bar is a tinted panel with room on every
+   side (nothing touches its edge, so nothing reads clipped) and 40 under the lede; the search well is engraved (dark
+   top inner shadow, light foot); labels are small caps; one story large and four under it two by two between two side
+   lists of seven lines that end level; each topic is a full-width row with Show all. */
+.ig2 { --ig2-top: calc(var(--head-h, 72px) + 8px); }
+.ig2-bar { position: sticky; top: var(--ig2-top); z-index: 30; display: flex; align-items: center; gap: 12px; margin-top: var(--gap-content); padding: 8px; border-radius: var(--r-card); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: inset 0 0 0 1px var(--alpha-white-06); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.ig2-find { position: relative; flex: 0 0 auto; width: 360px; }
+.ig2-bar .ig-search { position: relative; width: 100%; min-height: 44px; margin: 0; background: var(--bg); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 -1px 0 var(--alpha-white-06), inset 0 0 0 1px var(--alpha-white-06); }
+.ig2-bar .ig-search:focus-within { box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 0 0 1px var(--blue-300); }
+.ig2-bar .ig-search input { min-height: 40px; font-size: .9375rem; background: none; }
+.ig2-ph { position: absolute; left: 48px; right: 16px; top: 50%; translate: 0 -50%; display: flex; gap: 4px; align-items: baseline; overflow: hidden; white-space: nowrap; font-size: .9375rem; line-height: 20px; color: var(--muted); pointer-events: none; }
+.ig2-ph-w { display: inline-block; height: 20px; overflow: hidden; }
+.ig2-ph-w em { display: block; font-style: normal; color: var(--text-2); animation: ig2-try .5s var(--ease-out) both; }
+@keyframes ig2-try { from { translate: 0 100%; } to { translate: 0 0; } }
+.ig2-sug { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: var(--r-card); background: var(--raised); box-shadow: inset 0 0 0 1px var(--alpha-white-08), 0 16px 32px -12px var(--alpha-black-60); animation: ig2-sug .2s var(--ease-out) both; }
+@keyframes ig2-sug { from { opacity: 0; translate: 0 -4px; } }
+.ig2-sug button { min-height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--alpha-white-06); color: var(--text); font: inherit; font-size: .8125rem; cursor: pointer; transition: background-color .2s var(--ease-out); }
+.ig2-sug button:hover, .ig2-sug button:focus-visible { background: var(--alpha-white-12); }
+.ig2-chips { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); }
 .ig2-chips::-webkit-scrollbar { display: none; }
 .ig2-chips button { position: relative; isolation: isolate; overflow: hidden; flex: none; white-space: nowrap; }
-.ig2-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, .9fr) minmax(0, 1fr); gap: 32px; margin-top: 32px; align-items: start; }
-.ig2-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
-:root:root .ig2-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; padding-bottom: 8px; box-shadow: inset 0 -1px 0 var(--line); }
-:root:root:root .ig2-h h3 { margin: 0; font-size: .875rem; line-height: 20px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
-.ig2-all { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: .875rem; cursor: pointer; }
+.ig2-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 32px; margin-top: var(--gap-content); align-items: stretch; }
+.ig2-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+:root:root .ig2-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding-bottom: 8px; box-shadow: inset 0 -1px 0 var(--line); }
+:root:root:root:root .ig2 .ig2-h h3 { margin: 0; font-size: .75rem; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+:root:root:root:root .ig2 .ig2-h h3 .t2 { color: var(--muted); opacity: .7; letter-spacing: 0; }
+.ig2-all { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: .8125rem; cursor: pointer; }
+.ig2-all svg { transition: rotate .25s var(--ease-out); }
+.ig2-all[aria-expanded="true"] svg { rotate: 180deg; }
 .ig2-all:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; border-radius: var(--r-sm); }
-.ig2-lines { display: grid; gap: 4px; }
-.ig2-line { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; color: var(--text); text-decoration: none; }
-.ig2-line i { flex: none; width: 32px; font-style: normal; font-size: 1.5rem; line-height: 28px; font-weight: 600; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ig2-lines { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.ig2-col .ig2-line + .ig2-line { box-shadow: inset 0 1px 0 var(--alpha-white-06); }
+.ig2-line { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; color: var(--text); text-decoration: none; }
+.ig2-line i { flex: none; width: 28px; font-style: normal; font-size: 1.25rem; line-height: 24px; font-weight: 500; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
 .ig2-line span { display: grid; gap: 4px; min-width: 0; }
 .ig2-line em, .ig2-row em { font-style: normal; font-size: .75rem; line-height: 16px; color: var(--muted); }
 .ig2-line b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9375rem; line-height: 20px; font-weight: 500; }
 .ig2-line:hover b, .ig2-row:hover b { color: var(--accent); }
 .ig2-line:focus-visible, .ig2-row:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; border-radius: var(--r-sm); }
-.ig2-feat .ig-card .blog-title { font-size: 1.75rem; line-height: 2.125rem; letter-spacing: -.02em; }
-.ig2-pair { display: grid; gap: 24px; }
-.ig2-pair .blog-title { font-size: .9375rem; line-height: 20px; }
-.ig2-topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; margin-top: 64px; }
-.ig2-rows { display: grid; gap: 16px; }
+.ig2-mid { display: grid; gap: 24px; align-content: start; min-width: 0; }
+.ig2-feat .ig-card .blog-title { font-size: 1.75rem; line-height: 2.25rem; letter-spacing: -.02em; }
+.ig2-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; padding-top: 24px; box-shadow: inset 0 1px 0 var(--line); }
 .ig2-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--text); text-decoration: none; }
 .ig2-row img { width: 112px; height: 64px; object-fit: cover; border-radius: var(--r-sm); }
 .ig2-row span { display: grid; gap: 4px; min-width: 0; }
 .ig2-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; line-height: 20px; font-weight: 500; }
+.ig2-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .75rem; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ig2-meta > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ig2-meta svg { flex: none; fill: currentColor; opacity: .8; }
+.ig-card .ig2-meta { margin-top: 8px; }
+.ig2-tsec { margin-top: 64px; }
+.ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; background: color-mix(in srgb, var(--page) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ig2-tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 24px; }
+.ig2-tgrid:not(.is-open) > :nth-child(n+5) { display: none; }
+.ig2-tgrid.is-open > :nth-child(n+5) { animation: ig2-open .35s var(--ease-out) both; }
+@keyframes ig2-open { from { opacity: 0; translate: 0 12px; } }
+.ig2-tgrid .blog-title { font-size: 1rem; line-height: 24px; }
 @media (max-width: 1199px) {
-  .ig2-top { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-  .ig2-top > .ig2-col:first-child { order: 3; } .ig2-top > .ig2-col:last-child { order: 4; }
-  .ig2-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig2-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig2-mid { grid-column: 1 / -1; order: -1; }
+  .ig2-tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ig2-tgrid:not(.is-open) > :nth-child(n+4) { display: none; }
 }
 @media (max-width: 720px) {
-  .ig2-bar { flex-direction: column; align-items: stretch; top: calc(var(--head-h, 64px) + 4px); }
-  .ig2-bar .ig-search { width: 100%; }
-  .ig2-top, .ig2-topics { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ig2-bar { flex-direction: column; align-items: stretch; --ig2-top: calc(var(--head-h, 64px) + 4px); }
+  .ig2 { --ig2-top: calc(var(--head-h, 64px) + 4px); }
+  .ig2-find { width: 100%; }
+  .ig2-top, .ig2-four { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ig2-four { gap: 16px; }
   .ig2-feat .ig-card .blog-title { font-size: 1.375rem; line-height: 1.75rem; }
+  .ig2-tsec { margin-top: 48px; }
+  .ig2-tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .ig2-tgrid:not(.is-open) > :nth-child(n+3) { display: none; }
 }
-@media (min-width: 1261px) { :root:root .ig2-bar { top: 92px; } } /* right under the floating header (16 + 64 + 12) */
+@media (max-width: 479px) { .ig2-tgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1261px) { :root:root .ig2 { --ig2-top: 92px; } } /* right under the floating header (16 + 64 + 12) */
+@media (prefers-reduced-motion: reduce) { .ig2-ph-w em, .ig2-sug, .ig2-tgrid.is-open > * { animation: none; } }
 /* Rows quiet each other on hover like every card grid (DESIGN.md, Cards); the chip row drags with a mouse. */
 @media (hover: hover) and (pointer: fine) {
-  :root:root :is(.ig2-rows, .ig2-pair, .ig2-lines):has(> a:hover) > a:not(:hover) { --text: var(--gray-500); color: var(--gray-500); }
-  :root:root :is(.ig2-rows, .ig2-pair):has(> a:hover) > a:not(:hover) img { filter: grayscale(1) brightness(.55); }
-  :root:root .ig2-rows > a img, :root:root .ig2-pair > a img { transition: filter .25s var(--ease-out); }
+  :root:root :is(.ig2-four, .ig2-lines, .ig2-tgrid):has(> a:hover) > a:not(:hover), :root:root .ig2-mid:has(a:hover) a:not(:hover) { --text: var(--gray-500); color: var(--gray-500); }
+  :root:root :is(.ig2-four, .ig2-tgrid):has(> a:hover) > a:not(:hover) img, :root:root .ig2-mid:has(a:hover) a:not(:hover) img { filter: grayscale(1) brightness(.55); }
+  :root:root .ig2-four > a img, :root:root .ig2-tgrid > a img { transition: filter .25s var(--ease-out); }
 }
 :root:root .ig2-found { margin-top: 32px; }
 /* Live method tips (owner, 2 Dec 2026: "interactive creative elements, not rectangle illustrations ... tokens, semantic,
@@ -10022,3 +10058,21 @@ body {
 .wl { scroll-snap-type: x proximity; } .wl > li { scroll-snap-align: start; } /* swiped by hand only, cards settle in place (owner, 2 Dec 2026: "don't make autoscroll") */
 
 .bdg-top { touch-action: none; cursor: grab; } /* the pass's handle on touch: push it up or swing it from the header bar (2 Dec 2026) */
+/* Newsletter with its value up front (owner, 3 Dec 2026 Loom): the words and what you get on the left, the form on the right;
+   after signing up the two free tools show as links. */
+:root:root .ig-news { align-items: center; }
+.ig-news-t { display: grid; gap: 12px; min-width: 0; }
+:root:root .ig-news-t h2 { margin: 0; }
+.ig-news-get { display: grid; gap: 12px; margin: calc(var(--gap-title, 32px) - 12px) 0 0; padding: 0; list-style: none; }
+.ig-news-get li, .end-sub-gifts a { display: flex; gap: 12px; align-items: flex-start; }
+.ig-news-get svg, .end-sub-gifts svg { flex: none; margin-top: 2px; fill: var(--blue-300); }
+.ig-news-get li > span, .end-sub-gifts a > span { display: grid; gap: 4px; }
+.ig-news-get b, .end-sub-gifts b { font-size: .9375rem; line-height: 20px; font-weight: 500; color: var(--text); }
+.ig-news-get li > span > span, .end-sub-gifts a > span > span { font-size: .875rem; line-height: 20px; color: var(--muted); }
+:root:root .ig-news .ig-news-get p { margin: 0; }
+.end-sub-ok p { margin: 0 0 12px; }
+.end-sub-gifts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.end-sub-gifts a { padding: 12px; border-radius: var(--r-sm); background: var(--alpha-white-06); text-decoration: none; transition: background-color .25s var(--ease-out); }
+.end-sub-gifts a:hover { background: var(--alpha-white-12); }
+@media (min-width: 561px) { .end-sub-row { align-items: center; } }
+.ig-news-get svg, .end-sub-gifts svg { color: var(--blue-300); }
