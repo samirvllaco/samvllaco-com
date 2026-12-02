@@ -2837,7 +2837,7 @@ html.is-end .vid { bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
 .head-nav .mx .mx-grid a { display: flex; align-items: center; gap: 16px; min-height: 0; margin: 0; padding: 12px; border-radius: var(--r-inner); white-space: normal; color: var(--text); text-decoration: none; background: none; transition: background .25s; }
 .head-nav .mx .mx-grid a:hover { background: var(--alpha-white-05); }
 @media (hover: hover) and (pointer: fine) { .head-nav .mx .mx-grid a:hover .mx-ico { transform: rotate(-8deg) scale(1); } }
-.mx-ico { width: 44px; height: 44px; border-radius: var(--r-inner); } .mx-ico svg { width: 20px; height: 20px; }
+.mx-ico { width: 44px; height: 44px; border-radius: var(--r-sm); } .mx-ico svg { width: 20px; height: 20px; }
 .mx-grid b { display: block; font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; }
 .mx-grid em { display: block; margin-top: 2px; font-style: normal; font-size: .8125rem; line-height: 1.4; color: var(--muted); }
 .mx-side { display: grid; align-content: start; gap: 12px; padding: 12px 12px 20px; border-radius: var(--r-card); background: var(--card); }
@@ -2876,7 +2876,7 @@ main p { font-size: 1.0625rem; line-height: 1.6; }
 .eb-ticks li, .eb-ico li { font-size: 1.0625rem; }
 
 /* One icon tile everywhere (owner, 14 Nov 2026): the graphite 3D tile from the mega menu. Glyph color may change (orange on the ebook), the tile does not. */
-.tg-ico { border-radius: var(--r-inner); }
+.tg-ico { border-radius: var(--r-sm); } /* icon tiles are 4 (owner, 2 Dec 2026: "border radiuses should match") */
 .pain-ico { width: 44px; height: 44px; border-radius: var(--r-inner); background: radial-gradient(120% 90% at 30% 15%, #8e8e96 0%, #4a4a52 45%, #1f1f24 100%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .45), inset 0 -2px 3px var(--alpha-black-55), 0 3px 6px -2px var(--alpha-black-60); }
 .pain-ico svg { width: 20px; height: 20px; }
 .pain-ico svg g { stroke: var(--white); filter: drop-shadow(0 1px 1px var(--alpha-black-55)); }
@@ -4120,7 +4120,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .tl-list a { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--r-card); text-decoration: none; color: inherit; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: background-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
 .tl-list a:hover { background: var(--card-2); box-shadow: inset 0 0 0 1px var(--alpha-blue-35); }
 .tl-list a:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
-.tl-list .tg-ico { width: 44px; height: 44px; border-radius: var(--r-inner); } .tl-list .tg-ico svg { width: 20px; height: 20px; }
+.tl-list .tg-ico { width: 44px; height: 44px; border-radius: var(--r-sm); } .tl-list .tg-ico svg { width: 20px; height: 20px; }
 .tl-list a > span:nth-child(2) { display: grid; gap: 4px; flex: 1; min-width: 0; }
 .tl-list b { font-size: 1.0625rem; color: var(--text); } .tl-list em { font-style: normal; font-size: .9375rem; color: var(--muted); }
 /* Contrast checker */
@@ -6096,7 +6096,8 @@ html.on-light .edge-blur { opacity: 0; }
    icon tiles use --r-inner. Only tiny dots, spinners and the globe stay round. */
 :root:root:root :is(.sd-btn, .to-top, .bw-tab, .bw-x, .fb-btn, .pa-arrow, .eb-vid-play, .pn-shield, .sub-steps > li > i, .eb-sys-l > li > span) { border-radius: var(--r-sm); }
 :root:root:root :is(.fx-me img, .fo-brand img, .ask-me img, .ask-panel img, .faq-who img) { border-radius: var(--r-sm); }
-:root:root:root :is(.h3-slot, .h3-slot img, .eb-ico-t, .pa-ico, .tg-ico, .mx-ico) { border-radius: var(--r-inner); }
+:root:root:root :is(.h3-slot, .h3-slot img) { border-radius: var(--r-inner); }
+:root:root:root :is(.eb-ico-t, .pa-ico, .tg-ico, .mx-ico) { border-radius: var(--r-sm); }
 :root:root:root :is(.eb-27, .fb-page, .eb-rv-chrome, .ab li.is-shown) { border-radius: var(--r-card); }
 :root:root:root :is(.pn-cards > li, .eb-pains > li) { border-radius: var(--r-card); }
 :root:root:root :is(.ba-line > i, .ht-av > i, .ht-av img) { border-radius: var(--r-sm); }

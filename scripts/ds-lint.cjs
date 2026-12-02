@@ -38,7 +38,7 @@ if (!pages.length) {
   (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/^(_next|fonts|og|work\/[^/]+\/|hero|me|vendor|tools\/thumb)/.test(path.relative(OUT, p) + "/")) walk(p); } else if (f === "index.html") all.push("/" + path.relative(OUT, d).replace(/\\/g, "/") + (d === OUT ? "" : "/")); } })(OUT);
   pages = [...new Set(all.map((p) => p.replace(/^\/\//, "/")))].filter((p) => !/404|slop-score\/r/.test(p));
 }
-const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".mm-x", ".ask-pill", ".ask-send", ".ask-x", ".ask-clear", ".ask-chips button", ".case-fab button", ".case-fab a", ".faq button", ".fx-tab", ".wf-chip", ".wf-toggle", ".to-top", ".copy-email", ".at-btn", ".bw-tab", ".cs-tab", ".hp-copy", ".hire-copy", ".tg-ico", ".bg-gauge", ".bd-you", ".sx-track", ".ph-badge", ".fx-tabs button", ".tg-btn", "[aria-pressed]", "[role=tab]", "[role=radio]", "[role=switch]", "[aria-checked]", ".fp-copy", ".fb-btn", ".pin", ".globe-tools button"];
+const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".mm-x", ".ask-pill", ".ask-send", ".ask-x", ".ask-clear", ".ask-chips button", ".case-fab button", ".case-fab a", ".faq button", ".fx-tab", ".wf-chip", ".wf-toggle", ".to-top", ".copy-email", ".at-btn", ".bw-tab", ".cs-tab", ".hp-copy", ".hire-copy", ".tg-ico", ".bg-gauge", ".bd-you", ".sx-track", ".ph-badge", ".fx-tabs button", ".fx-how button", ".tg-btn", "[aria-pressed]", "[role=tab]", "[role=radio]", "[role=switch]", "[aria-checked]", ".fp-copy", ".fb-btn", ".pin", ".globe-tools button"];
 (async () => {
   const b = await chromium.launch();
   const found = [];
