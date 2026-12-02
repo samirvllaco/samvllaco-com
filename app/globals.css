@@ -9830,3 +9830,12 @@ html.is-live:root:root:root:root:root:root .ask-pill::before { animation-play-st
 @media (prefers-reduced-motion: reduce) { :root:root:root:root :is(.ask-pill, .ask-send)::before { animation: none; } }
 /* The send key's chrome ring stands still until there is something to send (owner, 2 Dec 2026). */
 :root:root:root:root:root:root .ask-send:disabled::before { animation-play-state: paused; }
+
+/* Grain (owner, 2 Dec 2026: "can we use this pattern in bg ... good patterns make the other components look good, not
+   sure if this should go on the background or the cards", after the chrome tab reference): a fine, still film grain on
+   the page background only, so cards, panels and buttons stay clean and read as smooth objects on a textured ground.
+   One tiny SVG noise tile (no image request), fixed to the screen, about 5% strength; white bands get none. */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px; background-attachment: fixed;
+}
