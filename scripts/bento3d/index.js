@@ -1,129 +1,109 @@
-// 3D for the home bento (owner, 2 Dec 2026: "use three.js to craft more beautiful bentos and animations and materials
-// like reference, same colors, material, 3D effects, blob", after grok.com/enterprise). One small scene (the clay characters were removed the same day, owner: "who told you to add these mascots"):
-//  - "orb": a glass ball with stars inside, an iridescent rim and highlights from a small built-in studio, turning slowly
-//    and leaning toward the pointer.
+// 3D for the home bento (owner, 2 Dec 2026: "keep 3D material, make it liquid metal like my AI button and animated").
+// One scene: a liquid-metal ball in the big cell, the chrome of the Ask Sam's AI key (white, silver, graphite and a touch
+// of ice blue, with a faint rose and blue fringe). The surface flows slowly (vertex noise, normals rebuilt in the shader),
+// the studio it reflects turns, so light sweeps round it like the key's conic sweep, and it leans toward the pointer.
 // Built with `node scripts/bento3d/build.mjs` into public/vendor/bento3d-<n>.js (three is tree-shaken into it).
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Points, SphereGeometry,
-  BoxGeometry, BufferGeometry, Float32BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, PointsMaterial,
-  Color, PMREMGenerator, AdditiveBlending, SRGBColorSpace, NoToneMapping,
-  ACESFilmicToneMapping, CanvasTexture, Vector2, MathUtils, BackSide, ShaderMaterial,
+  WebGLRenderer, Scene, PerspectiveCamera, Mesh, SphereGeometry, BoxGeometry, MeshPhysicalMaterial, MeshBasicMaterial,
+  Color, PMREMGenerator, SRGBColorSpace, ACESFilmicToneMapping, Vector2, BackSide, Euler,
 } from "three";
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function makeRenderer(el, { tone } = {}) {
-  const r = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power", preserveDrawingBuffer: !!window.__b3dShot });
-  r.outputColorSpace = SRGBColorSpace;
-  r.toneMapping = tone ? ACESFilmicToneMapping : NoToneMapping;
-  r.toneMappingExposure = 1.05;
-  r.setClearColor(0x000000, 0);
-  r.domElement.setAttribute("aria-hidden", "true");
-  el.appendChild(r.domElement);
-  return r;
-}
-
-// A tiny studio for reflections: a dark room with a few soft light panels (like three's RoomEnvironment, trimmed).
+// The studio the metal reflects: a graphite room with soft white strips, a silver bank, one ice-blue and one rose panel.
 function studio(renderer) {
   const s = new Scene();
-  const room = new Mesh(new BoxGeometry(10, 10, 10), new MeshBasicMaterial({ color: 0x050507, side: BackSide }));
-  s.add(room);
+  s.add(new Mesh(new BoxGeometry(10, 10, 10), new MeshBasicMaterial({ color: new Color(0.07, 0.072, 0.08), side: BackSide })));
   const panel = (w, h, c, x, y, z, ry = 0, rx = 0) => {
     const m = new Mesh(new BoxGeometry(w, h, 0.05), new MeshBasicMaterial({ color: c }));
     m.position.set(x, y, z); m.rotation.set(rx, ry, 0); s.add(m);
   };
-  panel(4, 0.6, new Color(6, 6, 6), 0, 4.6, 0, 0, Math.PI / 2);       // top strip
-  panel(1.2, 3.2, new Color(3.2, 2.6, 1.6), -4.6, 0.6, 1, Math.PI / 2); // warm left
-  panel(1.0, 2.6, new Color(1.2, 2.2, 3.6), 4.6, -0.4, -1, -Math.PI / 2); // cool right
-  panel(2.2, 0.5, new Color(1.6, 3.2, 2.0), 1.2, -4.6, 2, 0, -Math.PI / 2); // green floor bounce
+  panel(9, 5, new Color(1.9, 1.9, 2), 0, 4.9, 0, 0, Math.PI / 2);          // bright ceiling: the silver face
+  panel(9, 2.2, new Color(1.0, 1.0, 1.05), 0, 0.6, -4.9);                    // silver horizon behind
+  panel(0.7, 7, new Color(6, 6, 6.3), -4.9, 0, 1.6, Math.PI / 2);            // white strip left
+  panel(0.4, 7, new Color(4, 4, 4.2), -4.9, 0, -1.6, Math.PI / 2);           // second strip
+  panel(3, 5, new Color(1.6, 1.62, 1.7), 4.9, 0.6, 1.0, -Math.PI / 2);      // silver bank right
+  panel(1.6, 4, new Color(1.2, 2.4, 4.4), 4.9, 0, -2.6, -Math.PI / 2);      // ice blue
+  panel(1.4, 3, new Color(3.4, 1.7, 2.4), -2.2, -0.4, 4.9, Math.PI);         // soft rose in front
+  panel(9, 9, new Color(0.05, 0.05, 0.06), 0, -4.9, 0, 0, -Math.PI / 2);     // graphite floor
   const pm = new PMREMGenerator(renderer);
-  const env = pm.fromScene(s, 0.035).texture;
+  const env = pm.fromScene(s, 0.02).texture;
   pm.dispose();
   return env;
 }
 
-function orb(el, renderer) {
+// Liquid surface: a smooth 3D noise (sum of sines) pushes each vertex along its direction; the normal is rebuilt from
+// two nearby points so the reflections flow with it.
+const NOISE = /* glsl */ `
+uniform float uT; uniform float uAmp;
+float nz(vec3 p){ return sin(p.x*1.9+uT)*sin(p.y*1.5-uT*.7)*.5 + sin(p.y*2.6+p.z*1.3+uT*1.1)*.3 + sin(p.z*3.1-p.x*2.2-uT*.5)*.2; }
+vec3 shape(vec3 p){ vec3 d = normalize(p); return d * (1.0 + uAmp * nz(d*1.6)); }
+`;
+function liquid(mat, u) {
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\n" + NOISE)
+      .replace("#include <beginnormal_vertex>", `
+        vec3 p0 = shape(position);
+        vec3 tA = normalize(abs(position.y) < .99 ? cross(position, vec3(0.,1.,0.)) : cross(position, vec3(1.,0.,0.)));
+        vec3 tB = normalize(cross(position, tA));
+        vec3 pA = shape(normalize(position + tA*.01)); vec3 pB = shape(normalize(position + tB*.01));
+        vec3 objectNormal = normalize(cross(pA - p0, pB - p0));
+        if (dot(objectNormal, p0) < 0.) objectNormal = -objectNormal;
+        #ifdef USE_TANGENT
+        vec3 objectTangent = vec3( tangent.xyz );
+        #endif`)
+      .replace("#include <begin_vertex>", "vec3 transformed = p0;");
+  };
+  return mat;
+}
+
+function metal(el, renderer) {
   const scene = new Scene();
-  const cam = new PerspectiveCamera(28, 1, 0.1, 50);
-  cam.position.set(0, 0, 6.2);
+  const cam = new PerspectiveCamera(26, 1, 0.1, 50);
+  cam.position.set(0, 0, 5.2);
   const env = studio(renderer);
   scene.environment = env;
-
-  const ball = new Group(); scene.add(ball);
-  // Stars inside: soft round sprites, brighter warm ones, a few clusters, additive.
-  const dot = (() => {
-    const c = document.createElement("canvas"); c.width = c.height = 64;
-    const x = c.getContext("2d"); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.25, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
-  })();
-  const starLayer = (n, rMax, size, tint) => {
-    const p = [], c = [];
-    const col = new Color();
-    for (let i = 0; i < n; i++) {
-      const clump = Math.random() < 0.35;
-      let x, y, z;
-      do { x = MathUtils.randFloatSpread(2); y = MathUtils.randFloatSpread(2); z = MathUtils.randFloatSpread(2); } while (x * x + y * y + z * z > 1);
-      const r = (clump ? 0.35 + Math.random() * 0.3 : 1) * rMax;
-      p.push(x * r, y * r * (clump ? 0.5 : 1), z * r);
-      col.set(tint[(Math.random() * tint.length) | 0]).multiplyScalar(0.55 + Math.random() * 0.45);
-      c.push(col.r, col.g, col.b);
-    }
-    const g = new BufferGeometry();
-    g.setAttribute("position", new Float32BufferAttribute(p, 3));
-    g.setAttribute("color", new Float32BufferAttribute(c, 3));
-    return new Points(g, new PointsMaterial({ size, map: dot, vertexColors: true, transparent: true, depthWrite: false, blending: AdditiveBlending, sizeAttenuation: true }));
-  };
-  const s1 = starLayer(1600, 0.95, 0.05, ["#ffffff", "#dfe7ff", "#ffe6c2"]);
-  const s2 = starLayer(80, 0.9, 0.28, ["#ffffff", "#ffd9a8", "#b9d2ff"]);       // soft bokeh
-  const s3 = starLayer(18, 0.75, 0.55, ["#8a7344", "#3e557d", "#4f6a52"]);     // faint nebula puffs
-  ball.add(s1, s2, s3);
-
-  // Order: a dark body, the stars, then the glass skin on top (reflections from the studio and an iridescent film),
-  // then a rim of light that turns gold, green and blue round the edge. No transmission pass: the stars are drawn
-  // inside on purpose, so the ball stays cheap.
-  const core = new Mesh(new SphereGeometry(0.985, 48, 32), new MeshBasicMaterial({ color: 0x060609 }));
-  core.renderOrder = 0; scene.add(core);
-  for (const l of [s1, s2, s3]) { l.renderOrder = 1; l.material.depthTest = false; }
-  const glass = new Mesh(new SphereGeometry(1, 96, 64), new MeshPhysicalMaterial({
-    color: 0x0a0a0e, metalness: 0, roughness: 0.05, transparent: true, opacity: 0.38, depthWrite: false,
-    iridescence: 1, iridescenceIOR: 1.4, iridescenceThicknessMinimum: 160, iridescenceThicknessMaximum: 640,
-    clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.7, specularIntensity: 1,
-  }));
-  glass.renderOrder = 2; scene.add(glass);
-  const rimMat = new ShaderMaterial({
-    transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uT: { value: 0 } },
-    vertexShader: "varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); vP = position; gl_Position = projectionMatrix*mv; }",
-    fragmentShader: "uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ float f = pow(1.-max(dot(vN,vV),0.), 3.2); float a = atan(vP.y, vP.x) + uT*.15; vec3 gold = vec3(1.,.78,.38), green = vec3(.45,.95,.6), blue = vec3(.45,.62,1.); vec3 c = mix(gold, green, .5+.5*sin(a*1.3)); c = mix(c, blue, smoothstep(.2,.9,vP.y*.5+.5)*.6); float low = smoothstep(.6,-.9,vP.y*.7 - vP.x*.5); gl_FragColor = vec4(c * f * (.35 + 1.1*low), 1.); }",
-  });
-  const rim = new Mesh(new SphereGeometry(1.002, 96, 64), rimMat);
-  rim.renderOrder = 3; scene.add(rim);
+  const u = { uT: { value: 0 }, uAmp: { value: 0.04 } };
+  const ball = new Mesh(new SphereGeometry(1, 160, 120), liquid(new MeshPhysicalMaterial({
+    color: new Color("#f2f3f6"), metalness: 1, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05,
+    iridescence: 0.45, iridescenceIOR: 1.6, iridescenceThicknessMinimum: 220, iridescenceThicknessMaximum: 520, envMapIntensity: 1.15,
+  }), u));
+  scene.add(ball);
 
   const ptr = new Vector2(), want = new Vector2();
-  const cell = el.closest(".gk") || el;
+  const cell = el.closest(".bx2-c") || el;
   const onMove = (e) => { const r = cell.getBoundingClientRect(); want.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)); };
   const onLeave = () => want.set(0, 0);
   cell.addEventListener("pointermove", onMove); cell.addEventListener("pointerleave", onLeave);
+  const rot = new Euler();
 
   const size = (w, h) => { cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const tick = (t, dt) => {
     ptr.lerp(want, 1 - Math.pow(0.004, dt));
-    ball.rotation.y = t * 0.12 + ptr.x * 0.5;
-    ball.rotation.x = Math.sin(t * 0.21) * 0.12 - ptr.y * 0.35;
-    s3.rotation.z = t * 0.05;
-    glass.rotation.y = t * 0.05 + ptr.x * 0.4; glass.rotation.x = -ptr.y * 0.3;
-    rimMat.uniforms.uT.value = t;
+    u.uT.value = t * 0.55;
+    // the studio turns, so the light sweeps round the metal like the AI key's chrome
+    rot.set(Math.sin(t * 0.23) * 0.35 - ptr.y * 0.4, t * 0.42 + ptr.x * 0.6, 0);
+    scene.environmentRotation.copy(rot);
+    ball.rotation.set(-ptr.y * 0.25, ptr.x * 0.35, 0);
     renderer.render(scene, cam);
   };
-  return { size, tick, dispose: () => { cell.removeEventListener("pointermove", onMove); cell.removeEventListener("pointerleave", onLeave); env.dispose(); dot.dispose(); } };
+  return { size, tick, dispose: () => { cell.removeEventListener("pointermove", onMove); cell.removeEventListener("pointerleave", onLeave); env.dispose(); ball.geometry.dispose(); } };
 }
 
-// mount(el, "orb"): fills el with a canvas; renders only while el is on screen and the tab is visible;
-// reduced motion renders one still frame. Returns a function that tears it all down.
-export function mount(el, kind) {
-  const renderer = makeRenderer(el, { tone: kind === "orb" });
-  const sc = orb(el, renderer);
-  let w = 0, h = 0;
+// mount(el): fills el with a canvas; renders only while el is on screen and the tab is visible; reduced motion renders
+// one still frame. Returns a function that tears it all down.
+export function mount(el) {
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power", preserveDrawingBuffer: !!window.__b3dShot });
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.setClearColor(0x000000, 0);
+  renderer.domElement.setAttribute("aria-hidden", "true");
+  el.appendChild(renderer.domElement);
+  const sc = metal(el, renderer);
+  let w = 0, h = 0, raf = 0, last = performance.now(), t = 0, run = false, seen = false;
   const fit = () => {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height || (r.width === w && r.height === h)) return;
@@ -135,7 +115,6 @@ export function mount(el, kind) {
   fit();
   const ro = new ResizeObserver(() => { fit(); if (!run) sc.tick(t, 0); });
   ro.observe(el);
-  let raf = 0, last = performance.now(), t = 0, run = false, seen = false;
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     sc.tick(t, dt);

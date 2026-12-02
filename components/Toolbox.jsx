@@ -24,11 +24,11 @@ export default function Toolbox() {
     </li>
   );
   return (
-    <div className="bx2-c bx2-t tb gk-tb">
+    <div className="bx2-c bx2-t tb">
       <div className="bx2-txt">
-        {/* Same head as the other cells (owner, 2 Dec 2026, Grok-style bento): title, small caps label, one line. */}
-        <header className="gk-h"><h3>Toolbox</h3><span className="gk-k">{SHOWN.length} tools</span></header>
-        <p className="gk-d">The tools I use on every project, from the first sketch to the handoff.</p>
+        <p className="bx2-k">Toolbox</p>
+        <h3>Everyday toolbox</h3>
+        <p>The tools I use on every project, from the first sketch to the handoff.</p>
         <ToolAll count={SHOWN.length}>
           <ul className="tb-grid">{SHOWN.map(([id, name]) => <li key={id}><span className="tb-ico" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg(id) }} /><span className="tb-name">{name}</span></li>)}</ul>
         </ToolAll>
