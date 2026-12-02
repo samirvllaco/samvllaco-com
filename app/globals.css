@@ -8822,12 +8822,22 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    the drawing's browser window set in from the top left and running off the right and bottom edges, like a cropped
    screen. The blue hover then shows round the thumbnail, not behind the drawing. */
 :root:root .wd-vis { overflow: hidden; background: var(--gray-850); box-shadow: 0 0 0 1px var(--alpha-white-06); }
-:root:root .wd-stage { left: 10%; top: 10%; width: 100%; }
+:root:root .wd-vis { --wd-in: 40px; }
+@media (max-width: 1200px) { :root:root .wd-vis { --wd-in: 32px; } }
+/* Same inset from the top and the left on the 4pt grid, the screen runs off the right and bottom (polish, 2 Dec 2026). */
+:root:root .wd-stage { left: var(--wd-in); top: var(--wd-in); width: 100%; }
 .wd-card .wa-win, .wd-card .wa-dots { display: revert; }
 .wd-card svg.wa { filter: none; }
-/* The audit's After label sits at the screen's right edge, so that screen ends at the thumbnail's edge instead of
-   running off it. */
-:root:root .wd-ba .wd-stage { width: 90%; }
+/* The audit screen runs off the edge like the other two; its After label moves in by the overflow so it stays in view. */
+:root:root .wd-ba .wd-tag-a { right: calc(var(--wd-in) + 12px); }
+/* Hovering one card quiets the others, like the work cards (owner, 2 Dec 2026: "when we highlight a card, I have a
+   pattern to dehighlight others"). Mouse only. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wd-card .wd-vis { transition: filter .45s var(--ease-out); }
+  .wd-card .wd-txt :is(h3, p, a) { transition: color .25s var(--ease-out); }
+  :root:root .wd-grid:has(.wd-card:hover) .wd-card:not(:hover) .wd-vis { filter: grayscale(1) brightness(.55); }
+  :root:root .wd-grid:has(.wd-card:hover) .wd-card:not(:hover) .wd-txt :is(h3, p, a) { color: var(--gray-500); }
+}
 
 /* Loops sleep off screen (owner, 1 Dec 2026, /find-animation-opportunities "do all"): a section scrolled out of view
    (WidgetLoops sets [data-off]) pauses every CSS animation inside it and picks up where it stopped when it comes back.
