@@ -10,7 +10,7 @@ import { reduced } from "../lib/motion";
 // their children. Words never fade: blocks rise out of a clip, so text keeps its contrast. Only sections still below
 // the screen take part, nothing on screen ever hides; reduced motion shows everything at once.
 const SECS = [
-  { s: "section.wd", lead: ".wd-h", items: ".wd-grid > li" },
+  { s: "section.wd", lead: ".wd-h", block: ".wl", cta: ".wd-all" },
   { s: "section.hw", sup: ".hw-head > p", block: ".hw-steps", cta: ".hw-go" },
   { s: "section.work", sup: ".work-lede", block: ".wc", cta: ".wc-all" },
   { s: "section.fixes", block: ".fx-frame" },

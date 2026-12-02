@@ -1,12 +1,11 @@
 import Link from "next/link";
-import FollowTag from "./FollowTag";
-import CardGo from "./CardGo";
-import WorkBadge from "./WorkBadge";
+import WorkLoop from "./WorkLoop";
 import { WORK } from "../lib/work";
 
 // Home page, after the hero: the verb line, then my work (owner, 2 Dec 2026: "here just put my work instead, so don't
 // show services but keep the title"; replaces the three service cards of 28 Nov). The cards are the same work cards as
-// a case study's More work, so they share its hover, follow tag and dimming. The first three projects in lib/work.js.
+// a case study's More work, so they share its hover, follow tag and dimming. Since 2 Dec 2026 (owner: "make unlimited
+// scroll and view all button") every project runs in an endless row (WorkLoop), then View all work.
 const Ico = ({ d }) => (
   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
 );
@@ -19,7 +18,7 @@ const ICONS = {
   seo: <path d="M0 0ZM15.22 6.268a.75.75 0 0 1 .968-.431l5.942 2.28a.75.75 0 0 1 .431.97l-2.28 5.94a.75.75 0 1 1-1.4-.537l1.63-4.251-1.086.484a11.2 11.2 0 0 0-5.45 5.173.75.75 0 0 1-1.199.19L9 12.312l-6.22 6.22a.75.75 0 0 1-1.06-1.061l6.75-6.75a.75.75 0 0 1 1.06 0l3.606 3.606a12.695 12.695 0 0 1 5.68-4.974l1.086-.483-4.251-1.632a.75.75 0 0 1-.432-.97Z" />,
 };
 const Chip = ({ i, children }) => <span className={`wd-chip wd-chip-${i}`}><Ico d={ICONS[i]} />{children}</span>;
-const PICKS = WORK.slice(0, 3);
+const ITEMS = WORK.map(({ slug, title, sub, alt, small, smallW, w, h }) => ({ slug, title, sub, alt, small, smallW, w, h }));
 
 export default function WhatIDo() {
   return (
@@ -28,25 +27,8 @@ export default function WhatIDo() {
         {/* data-no-reveal: SplitText would cut the chips apart. */}
         <h2 id="wd-h" className="wd-h" data-no-reveal="">I <span className="wd-nw"><Chip i="research">research</Chip>,</span> <span className="wd-nw"><Chip i="design">design</Chip>,</span> <Chip i="develop">develop</Chip> <span className="t2">and <Chip i="seo">SEO</Chip> your site</span></h2>
       </header>
-      <ul className="wd-grid">
-        {PICKS.map((o) => (
-          <li key={o.slug}>
-            <Link prefetch={false} href={`/work/${o.slug}/`} className="work-card">
-              <span className="work-media">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={o.small} width={o.smallW} height={Math.round((o.smallW * o.h) / o.w)} alt={o.alt} loading="lazy" />
-                <WorkBadge slug={o.slug} />
-                <FollowTag />
-              </span>
-              <span className="work-meta">
-                <span className="work-title">{o.title}</span>
-                <span className="work-sub">{o.sub}</span>
-                <CardGo>See the case study</CardGo>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <WorkLoop items={ITEMS} />
+      <div className="wc-all wd-all"><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">View all work</Link></div>
     </section>
   );
 }
