@@ -4,7 +4,6 @@ import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
 import PageHead from "./PageHead";
 import { ARTICLES, articleLink } from "../lib/site";
-import Swap from "./Swap";
 
 // Insights hub (owner, 30 Nov 2026: "insights can have search, number of articles, creative layout, tags, categories,
 // best performing blog practices"): a featured row (the newest story large, the next two stacked beside it), then a
@@ -42,81 +41,116 @@ function Card({ a, big = false, eager = false }) {
   );
 }
 
-// Divisions, not filters (owner, 1 Dec 2026: "i wanted divisions like this with title", "left align blogs and add
-// search"): the search sits under the page title; then the latest three, then one titled division per collection and
-// topic, each showing one row of three with "See all" to open the rest. A row skips stories already shown above it, so
-// the same card never shows twice in view; topics with fewer than three stories share one "More topics" division.
-// A search replaces the divisions with one result grid across every story.
-function Division({ id, title, list, row }) {
-  const [all, setAll] = useState(false);
-  // Opening the rest keeps the row you were looking at in place and adds the others after it (layout shift audit,
-  // 2 Dec 2026: the first row used to swap its cards).
-  const shown = all ? [...row, ...list.filter((a) => !row.includes(a))] : row;
+// Dense, searchable hub (owner, 2 Dec 2026: "layout on blog can look a bit like this ... more dense, searchable, and
+// search follows on scroll", a news portal front page as the reference, not a copy). A bar with the search and one
+// chip per topic stays under the header while you scroll. Without a search or topic: a top block of four columns
+// (Start here as a numbered list, the newest story large, the next two stacked, Top lists as plain lines), then one
+// column per topic with three compact rows each. A story shows once in view. A search or a topic chip swaps all of it
+// for one result grid.
+const keyOf = (a) => a.slug || a.url;
+function Row({ a, cat = true }) {
+  const l = articleLink(a);
   return (
-    <section className="ig-sec" aria-labelledby={`ig-${id}`}>
-      <div className="ig-sec-head">
-        <h2 id={`ig-${id}`}>{title} <span className="t2">{list.length}</span></h2>
-        {list.length > 3 ? <button type="button" className="ig-see" aria-expanded={all} onClick={() => setAll((v) => !v)}><Swap on={all} a={`See all ${list.length}`} b="Show fewer" /><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M0 0ZM3.75 12a.75.75 0 0 1 .75-.75h13.19l-5.47-5.47a.75.75 0 1 1 1.06-1.06l6.75 6.75a.75.75 0 0 1 0 1.06l-6.75 6.75a.75.75 0 1 1-1.06-1.06l5.47-5.47H4.5a.75.75 0 0 1-.75-.75Z" /></svg></button> : null}
-      </div>
-      <div className="ig-grid">{shown.map((a) => <Card key={a.url || a.slug} a={a} />)}</div>
-    </section>
+    <a className="ig2-row" href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={a.cover} width="1400" height="788" alt="" loading="lazy" decoding="async" />
+      <span>{cat ? <em>{a.category}</em> : null}<b>{a.short}</b></span>
+    </a>
+  );
+}
+function Line({ a, n }) {
+  const l = articleLink(a);
+  return (
+    <a className="ig2-line" href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {n ? <i aria-hidden="true">{String(n).padStart(2, "0")}</i> : null}
+      <span>{n ? null : <em>{a.category}</em>}<b>{a.short}</b></span>
+    </a>
+  );
+}
+function Head({ id, title, count, onAll }) {
+  return (
+    <div className="ig2-h">
+      <h3 id={id}>{title}{count ? <span className="t2"> {count}</span> : null}</h3>
+      {onAll ? <button type="button" className="ig2-all" onClick={onAll}>View all<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button> : null}
+    </div>
   );
 }
 
 export default function InsightsGrid({ head }) {
   const [q, setQ] = useState("");
+  const [cat, setCat] = useState("");
   useSearchLog(q, "insights");
-  // "Most read" leads the divisions once at least three stories have been read in the last 30 days (real counts,
-  // /api/ask/popular); until then it doesn't show.
+  // "Most read" replaces Start here once at least three stories have been read in the last 30 days (real counts).
   const [top, setTop] = useState([]);
   useEffect(() => {
     fetch("/api/ask/popular").then((r) => (r.ok ? r.json() : null)).then((j) => { const l = ((j && j.list) || []).map((x) => x.slug).filter((s) => ARTICLES.some((a) => a.slug === s)); if (l.length >= 3) setTop(l); }).catch(() => {});
   }, []);
   const s = q.trim().toLowerCase();
-  const found = useMemo(() => (s ? ARTICLES.filter((a) => `${a.title} ${a.short} ${a.summary || ""} ${a.category}`.toLowerCase().includes(s)) : []), [s]);
-  const cols = top.length ? [["top", "Most read", (a) => top.includes(a.slug), (l) => [...l].sort((x, y) => top.indexOf(x.slug) - top.indexOf(y.slug))], ...COLS.filter((c) => c[0] !== "new")] : COLS.filter((c) => c[0] !== "new");
-  const divs = [
-    ...cols.map(([k, label, f, sort]) => { const l = ARTICLES.filter(f); return [k, label, sort ? sort(l) : l]; }),
-    ...CATS.filter(([, n]) => n >= 3).map(([c]) => [c.toLowerCase().replace(/[^a-z0-9]+/g, "-"), c, ARTICLES.filter((a) => a.category === c)]),
-  ];
-  const small = CATS.filter(([, n]) => n < 3).map(([c]) => c);
-  if (small.length) divs.push(["more", "More topics", ARTICLES.filter((a) => small.includes(a.category))]);
-  const [first, second, third] = ARTICLES;
-  const key = (a) => a.slug || a.url;
-  const seen = new Set([first, second, third].map(key));
-  const rows = divs.map(([, , list]) => { const r = [...list.filter((a) => !seen.has(key(a))), ...list.filter((a) => seen.has(key(a)))].slice(0, 3); r.forEach((a) => seen.add(key(a))); return r; });
+  const found = useMemo(() => ARTICLES.filter((a) => (!cat || a.category === cat) && (!s || `${a.title} ${a.short} ${a.summary || ""} ${a.category}`.toLowerCase().includes(s))), [s, cat]);
+  const pick = (c) => { setCat(c); document.getElementById("ig2-bar")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+
+  // The top block, then the topic columns; each story once.
+  const seen = new Set();
+  const take = (list, n) => { const r = list.filter((a) => !seen.has(keyOf(a))).slice(0, n); r.forEach((a) => seen.add(keyOf(a))); return r; };
+  const [first, second, third] = take(ARTICLES, 3);
+  const leadIds = top.length ? top : START;
+  const lead = take(leadIds.map((id) => ARTICLES.find((a) => a.slug === id)).filter(Boolean), 6);
+  const lists = take(ARTICLES.filter(COLS[1][2]), 6);
+  const topics = CATS.filter(([, n]) => n >= 3).map(([c, n]) => [c, n, take(ARTICLES.filter((a) => a.category === c), 3)]).filter(([, , r]) => r.length);
+  const small = CATS.filter(([, n]) => n < 3);
+  const busy = s || cat;
   return (
     <>
-      <PageHead {...head}>
+      <PageHead {...head} />
+      <section className="ig2" aria-labelledby="ig2-h">
+      <h2 id="ig2-h" className="sr-only">Browse stories</h2>
+      <div className="ig2-bar" id="ig2-bar">
         <label className="dir-search ig-search">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.75" /><path d="M15.5 15.5 21 21" /></svg>
           <span className="sr-only">Search {ARTICLES.length} stories</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${ARTICLES.length} stories...`} />
         </label>
-      </PageHead>
-      {s ? (
-        <section className="ig-sec ig-found" aria-labelledby="ig-found" aria-live="polite">
-          <div className="ig-sec-head"><h2 id="ig-found">Search results <span className="t2">{found.length}</span></h2></div>
-          {found.length ? <div className="ig-grid">{found.map((a) => <Card key={a.url || a.slug} a={a} />)}</div> : <p className="dir-none">No story matches &ldquo;{q}&rdquo;. Try a shorter word.</p>}
-        </section>
+        <div className="dir-chips ig2-chips" role="group" aria-label="Topics" data-drag="">
+          <button type="button" aria-pressed={!cat} onClick={() => setCat("")}>All <span>{ARTICLES.length}</span></button>
+          {CATS.map(([c, n]) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(cat === c ? "" : c)}>{c} <span>{n}</span></button>)}
+        </div>
+      </div>
+      {busy ? (
+        <div className="ig-sec ig-found" aria-live="polite">
+          <div className="ig-sec-head"><h3 id="ig-found">{cat || "Search results"} <span className="t2">{found.length}</span></h3></div>
+          {found.length ? <div className="ig-grid">{found.map((a) => <Card key={keyOf(a)} a={a} />)}</div> : <p className="dir-none">No story matches &ldquo;{q}&rdquo;{cat ? ` in ${cat}` : ""}. Try a shorter word.</p>}
+        </div>
       ) : (
         <>
-          {/* The newest three carry a title like every division (owner, Loom 1 Dec 2026: "show most popular articles,
-              recent articles"); Most read follows as soon as reads are counted. */}
-          {/* The newest three carry a title like every division (owner, Loom 1 Dec 2026: "show most popular articles, recent articles"); Most read leads once reads are counted. */}
-          <section className="ig-sec ig-latest" aria-labelledby="ig-latest">
-            <div className="ig-sec-head"><h2 id="ig-latest">Newest</h2></div>
-            <div className="ig-feat">
-              <Card a={first} big eager />
-              <div className="ig-side">
-                <Card a={second} eager />
-                <Card a={third} eager />
-              </div>
+          <div className="ig2-top">
+            <div className="ig2-col" aria-labelledby="ig2-lead">
+              <Head id="ig2-lead" title={top.length ? "Most read" : "Start here"} />
+              <div className="ig2-lines">{lead.map((a, k) => <Line key={keyOf(a)} a={a} n={k + 1} />)}</div>
             </div>
-          </section>
-          {divs.map(([k, label, list], n) => <Division key={k} id={k} title={label} list={list} row={rows[n]} />)}
+            <div className="ig2-feat"><Card a={first} big eager /></div>
+            <div className="ig2-pair"><Card a={second} eager /><Card a={third} eager /></div>
+            <div className="ig2-col" aria-labelledby="ig2-lists">
+              <Head id="ig2-lists" title="Top lists" />
+              <div className="ig2-lines">{lists.map((a) => <Line key={keyOf(a)} a={a} />)}</div>
+            </div>
+          </div>
+          <div className="ig2-topics">
+            {topics.map(([c, n, r]) => (
+              <div className="ig2-col" key={c} aria-labelledby={`ig2-${c.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+                <Head id={`ig2-${c.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} title={c} count={n} onAll={n > r.length ? () => pick(c) : null} />
+                <div className="ig2-rows">{r.map((a) => <Row key={keyOf(a)} a={a} cat={false} />)}</div>
+              </div>
+            ))}
+            {small.length ? (
+              <div className="ig2-col" aria-labelledby="ig2-more">
+                <Head id="ig2-more" title="More topics" />
+                <div className="ig2-rows">{take(ARTICLES.filter((a) => small.some(([c]) => c === a.category)), 3).map((a) => <Row key={keyOf(a)} a={a} />)}</div>
+              </div>
+            ) : null}
+          </div>
         </>
       )}
+      </section>
     </>
   );
 }

@@ -9781,3 +9781,54 @@ body {
   :root:root:root .bx2-te .tb-all-panel { left: auto; right: 0; transform-origin: calc(100% - 24px) 100%; }
 }
 @media (min-width: 721px) { :root:root .tb-all-panel .tb-grid { grid-template-columns: repeat(var(--tb-cols, 6), 72px); } }
+/* Insights hub, dense (owner, 2 Dec 2026: "more dense, searchable, and search follows on scroll"; a news front page as
+   the reference): the search and topic chips stay under the floating header; a four-column top block; one column per
+   topic with compact rows. 4pt grid, tokens only. */
+.ig2-bar { position: sticky; top: calc(var(--head-h, 72px) + 8px); z-index: 30; display: flex; align-items: center; gap: 12px; margin-top: var(--gap-content); padding: 8px 0; background: color-mix(in srgb, var(--page) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.ig2-bar .ig-search { flex: 0 0 auto; width: 320px; min-height: 44px; margin: 0; }
+.ig2-bar .ig-search input { min-height: 40px; font-size: .9375rem; }
+.ig2-chips { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); }
+.ig2-chips::-webkit-scrollbar { display: none; }
+.ig2-chips button { position: relative; isolation: isolate; overflow: hidden; flex: none; white-space: nowrap; }
+.ig2-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, .9fr) minmax(0, 1fr); gap: 32px; margin-top: 32px; align-items: start; }
+.ig2-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
+:root:root .ig2-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; padding-bottom: 8px; box-shadow: inset 0 -1px 0 var(--line); }
+:root:root:root .ig2-h h3 { margin: 0; font-size: .875rem; line-height: 20px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
+.ig2-all { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: .875rem; cursor: pointer; }
+.ig2-all:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; border-radius: var(--r-sm); }
+.ig2-lines { display: grid; gap: 4px; }
+.ig2-line { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; color: var(--text); text-decoration: none; }
+.ig2-line i { flex: none; width: 32px; font-style: normal; font-size: 1.5rem; line-height: 28px; font-weight: 600; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ig2-line span { display: grid; gap: 4px; min-width: 0; }
+.ig2-line em, .ig2-row em { font-style: normal; font-size: .75rem; line-height: 16px; color: var(--muted); }
+.ig2-line b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9375rem; line-height: 20px; font-weight: 500; }
+.ig2-line:hover b, .ig2-row:hover b { color: var(--accent); }
+.ig2-line:focus-visible, .ig2-row:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; border-radius: var(--r-sm); }
+.ig2-feat .ig-card .blog-title { font-size: 1.75rem; line-height: 2.125rem; letter-spacing: -.02em; }
+.ig2-pair { display: grid; gap: 24px; }
+.ig2-pair .blog-title { font-size: .9375rem; line-height: 20px; }
+.ig2-topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; margin-top: 64px; }
+.ig2-rows { display: grid; gap: 16px; }
+.ig2-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--text); text-decoration: none; }
+.ig2-row img { width: 112px; height: 64px; object-fit: cover; border-radius: var(--r-sm); }
+.ig2-row span { display: grid; gap: 4px; min-width: 0; }
+.ig2-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; line-height: 20px; font-weight: 500; }
+@media (max-width: 1199px) {
+  .ig2-top { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .ig2-top > .ig2-col:first-child { order: 3; } .ig2-top > .ig2-col:last-child { order: 4; }
+  .ig2-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .ig2-bar { flex-direction: column; align-items: stretch; top: calc(var(--head-h, 64px) + 4px); }
+  .ig2-bar .ig-search { width: 100%; }
+  .ig2-top, .ig2-topics { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ig2-feat .ig-card .blog-title { font-size: 1.375rem; line-height: 1.75rem; }
+}
+@media (min-width: 1261px) { :root:root .ig2-bar { top: 92px; } } /* right under the floating header (16 + 64 + 12) */
+/* Rows quiet each other on hover like every card grid (DESIGN.md, Cards); the chip row drags with a mouse. */
+@media (hover: hover) and (pointer: fine) {
+  :root:root :is(.ig2-rows, .ig2-pair, .ig2-lines):has(> a:hover) > a:not(:hover) { --text: var(--gray-500); color: var(--gray-500); }
+  :root:root :is(.ig2-rows, .ig2-pair):has(> a:hover) > a:not(:hover) img { filter: grayscale(1) brightness(.55); }
+  :root:root .ig2-rows > a img, :root:root .ig2-pair > a img { transition: filter .25s var(--ease-out); }
+}
+:root:root .ig2-found { margin-top: 32px; }
