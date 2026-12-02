@@ -30,7 +30,7 @@ const OFFERS = [
 ];
 const FAQ = [
   { q: "What is an AI slop checker?", a: "A tool that looks at a live website and tells you how much it looks like untouched AI output: ==gradients, glow, uneven spacing, vague copy==, cards inside cards. Mine gives a score from 0 to 100 and the fixes." },
-  { q: "Is the AI slop checker free?", a: `**Yes.** The score, the seven check scores and the top three fixes are free, with no sign-up. The full report with every fix and copy-paste prompts is ${usd(SLOP_REPORT_PRICE)}.` },
+  { q: "Is the AI slop checker free?", a: `**Yes.** The score, the seven check scores and the top three fixes are free, with no sign-up. The full report with every fix and copy-paste prompts is ${usd(SLOP_REPORT_PRICE)}, paid in a tap with Apple Pay or Google Pay, or by card.` },
   { q: "Does it check text and images, or the design?", a: "The design of a web page. It does not judge whether an essay or a picture was made by AI. It measures how the page is built and how it looks to a visitor." },
   { q: "What is a good Slop Score?", a: "Lower is better. Clearly hand-made brand sites land **under 15**. A competent custom design sits between 15 and 35, a template look between 35 and 60, and the typical AI-builder look above 60." },
   { q: "My site was built with Lovable, v0 or Cursor. Will it score badly?", a: "Not if you made the design decisions. The checker measures the result, not the tool. An AI-built site with one accent color, a spacing scale and real content scores well." },

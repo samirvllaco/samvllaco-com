@@ -261,7 +261,7 @@ export default function SlopResult() {
               {status.payLink ? (
                 <button type="button" className="hero2-btn hero2-btn-primary" onClick={pay}>Unlock the full report<CallIcon /></button>
               ) : <p className="sx-note">Paid unlock opens shortly. Leave your email below and I'll send your score.</p>}
-              <p className="sx-note">One-time {usd(SLOP.reportPrice)} by card through Stripe, no account. You come straight back here with everything unlocked.</p>
+              <p className="sx-note">One-time {usd(SLOP.reportPrice)}: pay in a tap with Apple Pay or Google Pay on your phone, or by card. Secure through Stripe, no account. You come straight back here with everything unlocked.</p>
             </div>
             {!mail.sent ? (
               <form className="sx-form sx-gate" onSubmit={sendMail}>
