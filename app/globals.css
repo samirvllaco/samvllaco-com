@@ -9248,3 +9248,50 @@ a.ig-see { text-decoration: none; }
 .sz-th { position: relative; }
 .sz-k { position: absolute; top: 4px; left: 4px; display: grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--r-sm); font: 500 .625rem/1 var(--font-sans, inherit); font-variant-numeric: tabular-nums; color: var(--gray-50); background: var(--alpha-black-50); box-shadow: inset 0 0 0 1px var(--alpha-white-16); pointer-events: none; }
 @media (hover: none) { .sz-k { display: none; } }
+/* Swap: a label that changes keeps the width of its longer word (layout shift audit, 2 Dec 2026). */
+.swap { display: inline-grid; }
+.swap > * { grid-area: 1 / 1; text-align: center; }
+.swap > .is-off { visibility: hidden; }
+/* About year fact keeps two lines of room (layout shift audit, 2 Dec 2026): the longest fact wraps to two lines on
+   phones, so a one-line fact no longer pulls the story under it up and down as the year changes. */
+:root:root .ab-year-t { min-height: 2lh; line-height: 1.5rem; }
+/* The header's box keeps its load height at every scroll position (layout shift audit, 2 Dec 2026). */
+@media (min-width: 1261px) { html:not(.head-measure) .site-header { height: var(--head-h, auto); } }
+/* The floating bar morphs without moving the page or itself in layout terms (layout shift audit, 2 Dec 2026): it is
+   anchored at the middle of the header (left 50%) and pulled back by half its own width with a transform, so as its
+   width eases in and out its layout start never moves; and its parts never wrap to a second line on the way. */
+@media (min-width: 1261px) {
+  :root:root .site-header .wrap.head-row { position: relative; left: 50%; width: 100%; margin-inline: 0; transform: translateX(-50%); }
+  :root:root .site-header .wrap.head-row > *, :root:root .site-header .head-nav { flex-wrap: nowrap; }
+  :root:root .site-header :is(.head-nav > a, .mega-btn, .brand-word, .head-cta) { white-space: nowrap; }
+}
+/* Reading percent pill moves with a transform, not left (layout shift audit, 2 Dec 2026: it counted as a layout shift on
+   every scroll tick). The line is a size container, so the pill can be placed in container units. */
+.dl-read { container-type: inline-size; }
+:root:root .dl-read .dl-pct { left: 0; translate: calc(clamp(28px, var(--p) * 100cqw, 100cqw - 28px) - 50%) 0; font-variant-numeric: tabular-nums; }
+/* Fixes panel ghosts (layout shift audit, 2 Dec 2026): the live words and a hidden copy of every problem share one grid
+   cell, so the panel and the outcome column always take the tallest problem's height. */
+.fx-copy, .fx-ocopy, .fx-role-w { display: grid; }
+.fx-copy > *, .fx-ocopy > *, .fx-role-w > * { grid-area: 1 / 1; }
+.fx-copy > * { display: grid; gap: 32px; align-content: start; }
+.fx-ocopy { justify-items: center; }
+.fx-ocopy > * { display: grid; justify-items: center; gap: 8px; align-content: end; }
+.fx-ghost { visibility: hidden; pointer-events: none; }
+.fx-copy > *, .fx-ocopy > * { justify-self: stretch; align-self: stretch; }
+/* Form note cell (layout shift audit, 2 Dec 2026): the quiet line and any problem share one grid cell sized to the
+   longest message, so a problem never pushes the page. */
+.fa-note { display: grid; }
+.fa-note > * { grid-area: 1 / 1; }
+.fa-note > .is-off { visibility: hidden; }
+:root:root:root .fa-split .fa-note .fa-small { display: block; }
+/* Work filters (layout shift audit, 2 Dec 2026): the counts on each choice keep one width as they change, and the line
+   with the project count and the picked filters keeps the height of a chip, on its own row on phones. */
+.wf-c { display: inline-block; min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.wf-state { min-height: 36px; }
+.wf-state .af-count { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .wf-state { flex-basis: 100%; } }
+/* Cost calculator (layout shift audit, 2 Dec 2026): the slider row stays in place for a landing page, hidden; numbers that
+   change keep their width. */
+.cc2-range.is-off { visibility: hidden; }
+.cc2-price, .cc2-w, .cc2-range b { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .wf-state { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .wf-state::-webkit-scrollbar { display: none; } .wf-state > * { flex: none; } }

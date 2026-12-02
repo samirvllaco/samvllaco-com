@@ -91,8 +91,10 @@ export default function Fixes() {
       // order with shrinking gaps; the chart (line and the fade under it together) wipes in from the left; the dot lands
       // as the wipe passes its point; the "Measured with" pills only fade, with the outcome line.
       const c = CHARTS[i];
-      const words = r.querySelectorAll(".fx-said, .fx-big, .fx-o:not(.fx-stat), .fx-stat > span:not(.fx-v), .fx-stat small, .fx-oc");
-      const curve = r.querySelectorAll(".fx-curve, .fx-dots"), dot = r.querySelector(".fx-pt"), how = r.querySelectorAll(".fx-how button");
+      // Ghost copies that hold the tallest problem's height are never animated.
+      const live = (sel) => [...r.querySelectorAll(sel)].filter((el) => !el.closest(".fx-ghost"));
+      const words = live(".fx-said, .fx-big, .fx-o:not(.fx-stat), .fx-stat > span:not(.fx-v), .fx-stat small, .fx-oc");
+      const curve = r.querySelectorAll(".fx-curve, .fx-dots"), dot = r.querySelector(".fx-pt"), how = live(".fx-how button");
       const scale = r.querySelector(".fx-sc-a"), ticks = r.querySelectorAll(".fx-sc-t i"), marks = r.querySelectorAll(".fx-mark");
       tl = g.timeline()
         .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.14, ease: "power1.out" }, clearProps: "clipPath,transform" })
@@ -101,14 +103,14 @@ export default function Fixes() {
         .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.5)
         .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.25, clearProps: "opacity" }, 0.3)
         // The line under Sam's name names the new service: it fades in place with the support words (no movement).
-        .fromTo(r.querySelector(".fx-role"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.1);
+        .fromTo(live(".fx-role")[0], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.1);
       // Trusted: the ticks fill left to right and the After mark slides from where it stood before to where it lands.
       if (scale) {
         tl.fromTo(ticks, { opacity: 0.25 }, { opacity: 1, duration: 0.3, ease: "power2.out", stagger: { amount: 0.5 }, clearProps: "opacity" }, 0.1)
           .fromTo(scale, { left: `${c.from}%` }, { left: `${c.to}%`, duration: 0.9, ease: "power3.inOut" }, 0.2);
       }
       // The result number rolls its digits into place, right digit last, with a vertical blur while they move.
-      const cols = r.querySelectorAll(".fx-stat .fx-col"), blur = r.querySelector("#fx-vb feGaussianBlur"), num = r.querySelector(".fx-stat .fx-num");
+      const cols = live(".fx-stat .fx-col"), blur = r.querySelector("#fx-vb feGaussianBlur"), num = live(".fx-stat .fx-num")[0];
       if (cols.length && blur && num) {
         const b = { v: 0 }, set = () => blur.setAttribute("stdDeviation", `0 ${b.v.toFixed(2)}`);
         num.style.filter = "url(#fx-vb)";
@@ -203,37 +205,51 @@ export default function Fixes() {
           ))}
         </div>
         <div className="fx-panel" id="fx-panel" role="tabpanel" aria-labelledby={`fx-tab-${i}`} onPointerMove={(e) => lit(e)} onPointerEnter={(e) => lit(e, true)}>
-          <p className="fx-said">{x.p}</p>
-          <p className="fx-big">{x.f}</p>
+          {/* Layout shift audit (2 Dec 2026): every problem's words sit in one grid cell as hidden ghosts, so the panel always
+              has the tallest one's height and switching never moves Sam's line, the button or the page below. */}
+          <div className="fx-copy">
+            <div className="fx-live"><p className="fx-said">{x.p}</p><p className="fx-big">{x.f}</p></div>
+            {FIXES.map((f, k) => <div key={k} className="fx-ghost" aria-hidden="true"><p className="fx-said">{f.p}</p><p className="fx-big">{f.f}</p></div>)}
+          </div>
           <div className="fx-by">
             <span className="fx-me">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/sam-face-144.webp?v=1" width="40" height="40" alt="" loading="lazy" />
               {/* Name with the seal and a role line in business terms (Loom, 1 Dec 2026: "add my verified badge ... 'My fix'
                   is a bit too informal, sound more business and solution-oriented after the avatar"). */}
-              <span><span className="fx-nm"><b>Sam Vllaco</b><Verified size={16} /></span><span className="fx-role">Senior product designer · {x.link}</span></span>
+              <span><span className="fx-nm"><b>Sam Vllaco</b><Verified size={16} /></span><span className="fx-role-w"><span className="fx-role">Senior product designer · {x.link}</span>{FIXES.map((f, k) => <span key={k} className="fx-role fx-ghost" aria-hidden="true">Senior product designer · {f.link}</span>)}</span></span>
             </span>
             <a className="hero2-btn hero2-btn-light" href={x.href}>See the service<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
           </div>
         </div>
         <div className="fx-out" aria-live="off">
-          {x.stat ? <p className="fx-o fx-stat" key={i}><span className="fx-v"><Roll n={x.stat.n} />{x.stat.u ? <small>{x.stat.u}</small> : null}</span><span>{x.stat.l}</span></p> : <p className="fx-o">{x.o}</p>}
-          <p className="fx-oc">{x.oc}</p>
-          {/* The methods, each one opening a small real screen of it (Loom: "this label can be removed, just show the
-              tags, and they open a beautiful tooltip"). Hover or focus shows it; a tap toggles it on touch. */}
-          {x.how ? (
-            <p className="fx-how">
-              <span className="sr-only">Measured with </span>
-              {x.how.map((h) => (
-                <button key={h} type="button" aria-expanded={tip?.label === h} aria-describedby={tip?.label === h ? "fx-tip" : undefined}
-                  onPointerEnter={(e) => { if (e.pointerType === "mouse") showTip(e.currentTarget, h); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideTip(); }}
-                  onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) showTip(e.currentTarget, h); }} onBlur={hideTip}
-                  onClick={(e) => (tip?.label === h ? hideTip(true) : showTip(e.currentTarget, h))}>{h}</button>
-              ))}
-            </p>
-          ) : null}
+          <div className="fx-ocopy">
+            <div className="fx-live">
+            {x.stat ? <p className="fx-o fx-stat" key={i}><span className="fx-v"><Roll n={x.stat.n} />{x.stat.u ? <small>{x.stat.u}</small> : null}</span><span>{x.stat.l}</span></p> : <p className="fx-o">{x.o}</p>}
+            <p className="fx-oc">{x.oc}</p>
+            </div>
+            {FIXES.map((f, k) => (
+              <div key={k} className="fx-ghost" aria-hidden="true">
+                {f.stat ? <p className="fx-o fx-stat"><span className="fx-v"><b className="fx-num">{f.stat.n}</b>{f.stat.u ? <small>{f.stat.u}</small> : null}</span><span>{f.stat.l}</span></p> : <p className="fx-o">{f.o}</p>}
+                <p className="fx-oc">{f.oc}</p>
+              </div>
+            ))}
+          </div>
+        {/* The methods, each one opening a small real screen of it (Loom: "this label can be removed, just show the
+            tags, and they open a beautiful tooltip"). Hover or focus shows it; a tap toggles it on touch. */}
+        {x.how ? (
+          <p className="fx-how">
+            <span className="sr-only">Measured with </span>
+            {x.how.map((h) => (
+              <button key={h} type="button" aria-expanded={tip?.label === h} aria-describedby={tip?.label === h ? "fx-tip" : undefined}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") showTip(e.currentTarget, h); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideTip(); }}
+                onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) showTip(e.currentTarget, h); }} onBlur={hideTip}
+                onClick={(e) => (tip?.label === h ? hideTip(true) : showTip(e.currentTarget, h))}>{h}</button>
+            ))}
+          </p>
+        ) : null}
           {c.scale ? (
-            <div className="fx-chart fx-scale" aria-hidden="true">
+            <div className="fx-chart fx-scale" key="sc" aria-hidden="true">
               <span className="fx-sc-w">
                 <span className="fx-sc-m fx-sc-b" style={{ left: `${c.from}%` }}><em>Before</em></span>
                 <span className="fx-sc-m fx-sc-a" style={{ left: `${c.to}%` }}><em>After</em></span>
@@ -242,7 +258,7 @@ export default function Fixes() {
               <span className="fx-sc-l"><span>Looks cheap</span><span>Looks premium</span></span>
             </div>
           ) : (
-            <div className="fx-chart" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack} style={{ "--px": `${(c.pt[0] / 300) * 100}%`, "--py": `${(c.pt[1] / 140) * 100}%` }}>
+            <div className="fx-chart" key="ln" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack} style={{ "--px": `${(c.pt[0] / 300) * 100}%`, "--py": `${(c.pt[1] / 140) * 100}%` }}>
               <span className="fx-dots" style={{ "--area": maskOf(c) }} />
               <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none">
                 <defs>

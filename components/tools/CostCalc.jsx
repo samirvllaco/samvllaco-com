@@ -30,9 +30,9 @@ export default function CostCalc() {
         <fieldset><legend>What are you building?</legend>
           <div className="cc2-seg">{Object.entries(TYPES).map(([k, [l]]) => <button type="button" key={k} aria-pressed={type === k} onClick={() => setType(k)}>{l}</button>)}</div>
         </fieldset>
-        {type !== "landing" ? (
-          <label className="cc2-range"><span>{label}: <b>{pages}</b></span><input type="range" min="1" max={type === "app" ? 40 : 20} value={pages} onChange={(e) => setPages(+e.target.value)} /></label>
-        ) : null}
+        {/* Always in place: a landing page hides the slider but keeps its row, so the checkboxes and the picture never jump
+            (layout shift audit, 2 Dec 2026). */}
+        <label className={`cc2-range${type === "landing" ? " is-off" : ""}`} aria-hidden={type === "landing" || undefined}><span>{label}: <b>{pages}</b></span><input type="range" min="1" max={type === "app" ? 40 : 20} value={pages} disabled={type === "landing"} onChange={(e) => setPages(+e.target.value)} /></label>
         <label className="cc2-chk"><input type="checkbox" checked={brand} onChange={(e) => setBrand(e.target.checked)} /> Logo and brand identity</label>
         <label className="cc2-chk"><input type="checkbox" checked={build} onChange={(e) => setBuild(e.target.checked)} /> Build it too (front end)</label>
       </div>

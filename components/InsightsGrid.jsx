@@ -4,6 +4,7 @@ import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
 import PageHead from "./PageHead";
 import { ARTICLES, articleLink } from "../lib/site";
+import Swap from "./Swap";
 
 // Insights hub (owner, 30 Nov 2026: "insights can have search, number of articles, creative layout, tags, categories,
 // best performing blog practices"): a featured row (the newest story large, the next two stacked beside it), then a
@@ -48,12 +49,14 @@ function Card({ a, big = false, eager = false }) {
 // A search replaces the divisions with one result grid across every story.
 function Division({ id, title, list, row }) {
   const [all, setAll] = useState(false);
-  const shown = all ? list : row;
+  // Opening the rest keeps the row you were looking at in place and adds the others after it (layout shift audit,
+  // 2 Dec 2026: the first row used to swap its cards).
+  const shown = all ? [...row, ...list.filter((a) => !row.includes(a))] : row;
   return (
     <section className="ig-sec" aria-labelledby={`ig-${id}`}>
       <div className="ig-sec-head">
         <h2 id={`ig-${id}`}>{title} <span className="t2">{list.length}</span></h2>
-        {list.length > 3 ? <button type="button" className="ig-see" aria-expanded={all} onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `See all ${list.length}`}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M0 0ZM3.75 12a.75.75 0 0 1 .75-.75h13.19l-5.47-5.47a.75.75 0 1 1 1.06-1.06l6.75 6.75a.75.75 0 0 1 0 1.06l-6.75 6.75a.75.75 0 1 1-1.06-1.06l5.47-5.47H4.5a.75.75 0 0 1-.75-.75Z" /></svg></button> : null}
+        {list.length > 3 ? <button type="button" className="ig-see" aria-expanded={all} onClick={() => setAll((v) => !v)}><Swap on={all} a={`See all ${list.length}`} b="Show fewer" /><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M0 0ZM3.75 12a.75.75 0 0 1 .75-.75h13.19l-5.47-5.47a.75.75 0 1 1 1.06-1.06l6.75 6.75a.75.75 0 0 1 0 1.06l-6.75 6.75a.75.75 0 1 1-1.06-1.06l5.47-5.47H4.5a.75.75 0 0 1-.75-.75Z" /></svg></button> : null}
       </div>
       <div className="ig-grid">{shown.map((a) => <Card key={a.url || a.slug} a={a} />)}</div>
     </section>

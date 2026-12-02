@@ -9,6 +9,7 @@ import { PERSONAL_REVIEW_URL, REVIEW_URL, LEADS_ENDPOINT } from "../../lib/site"
 import { usd, TRIAL_WEEK, PROJECT_FROM } from "../../lib/plans";
 import { loadGsap } from "../../lib/gsapLoad";
 import { reduced, watch } from "../../lib/motion";
+import Swap from "../Swap";
 
 const NAME = Object.fromEntries(CATS.map((c) => [c.k, c.name]));
 // Lower is better, so colors tell the story at a glance: green is clean, coral is slop.
@@ -267,7 +268,7 @@ export default function SlopResult() {
                 <label className="sx-label" htmlFor="sx-mail">Not now? Get your score and top fixes by email, free.</label>
                 <div className="sx-row">
                   <input id="sx-mail" className="sx-input" type="email" autoComplete="email" placeholder="you@company.com" value={mail.email} onChange={(e) => setMail((m) => ({ ...m, email: e.target.value }))} required />
-                  <button className="hero2-btn hero2-btn-light" type="submit" disabled={mail.sending}>{mail.sending ? "Sending…" : "Email me"}</button>
+                  <button className="hero2-btn hero2-btn-light" type="submit" disabled={mail.sending}><Swap on={mail.sending} a="Email me" b="Sending…" /></button>
                 </div>
                 <label className="sx-check"><input type="checkbox" checked={mail.consent} onChange={(e) => setMail((m) => ({ ...m, consent: e.target.checked }))} /> Also send me 3 short emails with fixes and offers. Unsubscribe anytime.</label>
                 <div className="sx-ts" ref={ts.box} />

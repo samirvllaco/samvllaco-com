@@ -125,6 +125,15 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Never use a "+" as a pattern or decoration** (corner marks, crosses where lines meet, cross grids). Lines alone carry the structure. A "+" stays only where it means plus (an expand control, "Sam + the book"). `npm run build` fails on `content: "+"` in CSS (`scripts/ds-css.cjs`, plus-deco).
   <!-- 2026-12-01: "remove plus never use as pattern / decoration" -->
 
+## Nothing moves on its own (owner, 2 Dec 2026, layout shift audit, strict)
+
+- **Anything whose content changes keeps its size: a label that swaps words uses `Swap.jsx` (both words in one grid cell), a block that shows one of several texts holds the tallest one with hidden ghost copies in the same cell (Fixes panel), a message that may appear has its slot already (`.fa-note` under form buttons), and changing numbers use `font-variant-numeric: tabular-nums`.** Why: owner asked that content never jumps when fonts, data or a click arrive. <!-- 2026-12-02 layout shift audit -->
+- **A problem message shows under its button, never above it.** Why: a button must not move right before it is clicked.
+- **Moving things move by transform, never by `left`, `top`, `width` or `margin` while the page is in use.** The floating header bar is anchored at `left: 50%` and pulled back with `translateX(-50%)`; the reading percent pill moves with `translate` in container units. Why: layout properties count as layout shift on every frame.
+- **The header's box keeps its load height (`--head-h`) at every scroll position.** Why: the top note folding back in moved the whole page 8px each time you scrolled to the top.
+- **A filter that swaps a list remounts the list (`key`)** instead of sliding old cards into new places; rows hidden for one choice keep their space hidden (cost calculator slider).
+- Check: `/tmp`-free audit scripts are kept in the commit message; re-run them after changing a header, form, tab panel or filter.
+
 ## Floating parts never touch (owner, 2 Dec 2026, strict)
 
 - **Two floating parts on one picture (the cursor tag, the logo badge, chips, captions, tooltips) never touch or overlap: at least 12px of clear space between them, always.** When the pointer would push the cursor tag into the badge, the tag sits 12px above it (or beside it when there is no room above). Anything new that floats over a picture gets `data-avoid` so the tag keeps clear of it too (`FollowTag.jsx`). Why: a tag glued to the badge reads as one broken shape. <!-- 2026-12-02: "this can't connect together like this, make rule to never connect" -->

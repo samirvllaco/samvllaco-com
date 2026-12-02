@@ -39,10 +39,14 @@ export default function DirGrid({ cat = null, heading = true }) {
           </div>
         )}
       </div>
-      {heading && !cat && pick !== "all" ? (
-        <p className="dir-more">See the full list: <Link prefetch={false} href={`/resources/${pick}/`}>{DIR_CATS.find((c) => c.id === pick)?.title}</Link></p>
+      {/* The line under the chips is always there, so picking a category never pushes the grid (layout shift audit, 2 Dec 2026). */}
+      {heading && !cat ? (
+        pick !== "all"
+          ? <p className="dir-more">See the full list: <Link prefetch={false} href={`/resources/${pick}/`}>{DIR_CATS.find((c) => c.id === pick)?.title}</Link></p>
+          : <p className="dir-more">Pick a category to open its full numbered list.</p>
       ) : null}
-      <ul className="dir-grid" aria-live="polite">
+      {/* A new category is a new list, not the old cards sliding into place (layout shift audit, 2 Dec 2026). */}
+      <ul className="dir-grid" aria-live="polite" key={pick}>
         {cat || (pick !== "all") ? null : MINE.filter((m) => !q.trim() || `${m.name} ${m.text}`.toLowerCase().includes(q.trim().toLowerCase())).map((m) => (
           <li key={m.href}>
             <Link prefetch={false} className="dir-card is-mine" href={m.href}>

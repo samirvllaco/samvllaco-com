@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { LEADS_ENDPOINT, EMAIL } from "../lib/site";
+import Swap from "./Swap";
 
 const PLANS = { personal: "30-min UI/UX review + the book", complete: "All-inclusive UI/UX review + branding tips + the book" };
 
@@ -89,7 +90,7 @@ export function DetailsForm() {
       <label><span>What bugs you most, and which screens matter most? <em>Optional</em></span><textarea rows={3} placeholder="Onboarding feels long, the dashboard looks generic" value={f.notes} onChange={set("notes")} /></label>
       {/* Spam trap: hidden from people, bots fill it and FormSubmit drops the send */}
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
-      <button type="submit" className="hero2-btn hero2-btn-light" disabled={state === "busy"}>{state === "busy" ? "Sending..." : "Send to Sam"}</button>
+      <button type="submit" className="hero2-btn hero2-btn-light" disabled={state === "busy"}><Swap on={state === "busy"} a="Send to Sam" b="Sending..." /></button>
       {state === "error" ? <p className="rv-err" role="alert">That didn't go through. Email it to {EMAIL} instead.</p> : null}
     </form>
   );

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { EMAIL } from "../lib/site";
+import Swap from "./Swap";
 
 // Free audit form (owner, 27 Nov 2026). Posts to /api/audit, which emails Sam and keeps a copy in D1.
 // If the API is off, the visitor is offered the same note by email instead, so nothing is lost.
@@ -40,10 +41,15 @@ export default function FreeAuditForm() {
         <label className="fa-f fa-wide"><span>Anything I should know? <em>Optional</em></span><textarea className="sx-input fa-ta" name="details" rows={5} placeholder="Who it's for, what's not working, links to screenshots or a Figma file" maxLength={2000} /></label>
         <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      {err && err !== "fallback" ? <p className="fa-err" role="alert">{err}</p> : null}
-      {err === "fallback" ? <p className="fa-err" role="alert">That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</p> : null}
-      <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Get my free audit"}</button>
-      <p className="fa-small">No call needed. If you want the fixes done after, I&apos;ll tell you what it takes.</p>
+      {/* The button never moves: a problem shows under it, not above it, and its label keeps one width. */}
+      <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Get my free audit" b="Sending" /></button>
+      {/* One note cell under the button: the quiet line, or the problem in its place, in a box already as tall as the
+          longest message, so nothing under the form moves when a problem shows (layout shift audit, 2 Dec 2026). */}
+      <div className="fa-note">
+        <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. If you want the fixes done after, I&apos;ll tell you what it takes.</p>
+        <p className="fa-err" role="alert">{err === "fallback" ? <>That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</> : err}</p>
+        <p className="fa-err is-off" aria-hidden="true">That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</p>
+      </div>
     </form>
   );
 }

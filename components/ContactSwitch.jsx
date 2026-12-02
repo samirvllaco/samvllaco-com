@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { EMAIL } from "../lib/site";
 import { BUDGETS } from "../lib/plans";
+import Swap from "./Swap";
 
 // The same choices as the Cal.com booking form, so a message carries what a booking would.
 const NEEDS = ["UX audit", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Branding", "Conversion and growth", "Accessibility (EAA)", "Other"];
@@ -74,10 +75,12 @@ export default function ContactSwitch({ call, aside }) {
               <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} /></label>
               <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
             </div>
-            {err && err !== "fallback" ? <p className="fa-err" role="alert">{err}</p> : null}
-            {err === "fallback" ? <p className="fa-err" role="alert">That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</p> : null}
-            <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send message"}</button>
-            <p className="fa-small">No call needed. I read every message myself and reply by email.</p>
+            <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
+            <div className="fa-note">
+              <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I read every message myself and reply by email.</p>
+              <p className="fa-err" role="alert">{err === "fallback" ? <>That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</> : err}</p>
+              <p className="fa-err is-off" aria-hidden="true">That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</p>
+            </div>
           </form>
         )}
         </div>

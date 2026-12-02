@@ -10,15 +10,29 @@ export default function HeaderScroll() {
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     // The header keeps the height it had at load while it collapses into pills, so the page under it never moves
     // (CLS fix, 28 Nov 2026: the top note and the row shrinking by 43px counted as a layout shift on every page).
+    // Layout shift audit (2 Dec 2026): the header's box now keeps this height at the top of the page too, so the top note
+    // folding back in and the row widening when you return to the top no longer push the page (main moved 8px each time).
+    // Measured while the page is at the top, again once the fonts are in, and on resize.
     const hd = document.querySelector(".site-header");
-    if (hd) root.style.setProperty("--head-h", `${hd.offsetHeight}px`);
+    const measure = () => {
+      if (!hd || root.classList.contains("is-scrolled")) return;
+      root.style.removeProperty("--head-h");
+      root.classList.add("head-measure");
+      root.style.setProperty("--head-h", `${hd.offsetHeight}px`);
+      root.classList.remove("head-measure");
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    let rz = 0;
+    const onResize = () => { clearTimeout(rz); rz = setTimeout(measure, 150); };
+    window.addEventListener("resize", onResize);
     update();
     // Ambient motion (cycling icons, rotating badges, marquees) waits for the first interaction,
     // so the first screen stays still while it loads.
     const live = () => { root.classList.add("is-live"); ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.removeEventListener(e, live)); };
     if (window.scrollY > 0) live(); else ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.addEventListener(e, live, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down"); };
+    return () => { window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down"); };
   }, []);
   return null;
 }
