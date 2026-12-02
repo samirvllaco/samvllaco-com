@@ -28,7 +28,7 @@ export default function BentoRun({ at }) {
     if (stages.length) {
       const kills = [];
       let gone = false;
-      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-1.js").then(({ mount }) => {
+      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-2.js").then(({ mount }) => {
         if (gone) return;
         for (const el of stages) { try { kills.push(mount(el, el.dataset["3d"])); } catch { /* no WebGL: keep the card as it is */ } }
       }).catch(() => {});

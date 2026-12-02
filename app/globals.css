@@ -9694,8 +9694,7 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 
 /* Bento as cards with 3D (owner, 2 Dec 2026: "use three.js to craft more beautiful bentos and animations and materials
    like reference, same colors, material, 3D effects, blob", after grok.com/enterprise). Each cell is its own card on
-   --card, 20 apart, no hairline grid or corner marks; the clay characters (Clients) and the glass ball (Design, code,
-   SEO and audit) are three.js stages drawn by BentoRun from /vendor/bento3d-1.js. Words and cards sit above them. */
+   --card, 20 apart, no hairline grid or corner marks; the glass ball (Design, code, SEO and audit) is a three.js stage drawn by BentoRun from /vendor/bento3d-1.js. Words and cards sit above them. */
 :root:root:root .bx2-grid { gap: var(--gap-grid); background: none; box-shadow: none; margin-inline: 0; }
 :root:root:root .bx2-grid::after, :root:root:root .bx2 .bx2-c::before { content: none; }
 :root:root:root .bx2 :is(.bx2-c.gk, .bx2-t) { background: var(--card); border-radius: var(--r-bento); box-shadow: inset 0 0 0 1px var(--alpha-white-06); isolation: isolate; }
@@ -9703,7 +9702,6 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 .b3d { pointer-events: none; }
 .b3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s var(--ease-out); }
 .b3d.is-3d canvas { opacity: 1; }
-.b3d-blobs { height: 192px; margin: -8px -16px 0; }
 .b3d-orb { position: absolute; z-index: 0; top: 96px; right: -96px; width: 320px; height: 320px; }
 .bx2 .gk-rate { flex-wrap: wrap; row-gap: 4px; } .bx2 .gk-rate span:last-child { white-space: nowrap; }
-@media (max-width: 719px) { .b3d-orb { top: auto; bottom: -96px; right: -96px; width: 240px; height: 240px; } .b3d-blobs { height: 144px; } }
+@media (max-width: 719px) { .b3d-orb { top: auto; bottom: -96px; right: -96px; width: 240px; height: 240px; } }

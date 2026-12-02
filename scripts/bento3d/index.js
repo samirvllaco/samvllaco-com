@@ -1,14 +1,12 @@
 // 3D for the home bento (owner, 2 Dec 2026: "use three.js to craft more beautiful bentos and animations and materials
-// like reference, same colors, material, 3D effects, blob", after grok.com/enterprise). Two small scenes:
-//  - "blobs": three soft clay characters (orange egg, green cloud, purple ball) with eyes that follow the pointer,
-//    blink, breathe and hop when the cell is hovered. Shapes wobble in the vertex shader, normals are rebuilt there.
+// like reference, same colors, material, 3D effects, blob", after grok.com/enterprise). One small scene (the clay characters were removed the same day, owner: "who told you to add these mascots"):
 //  - "orb": a glass ball with stars inside, an iridescent rim and highlights from a small built-in studio, turning slowly
 //    and leaning toward the pointer.
 // Built with `node scripts/bento3d/build.mjs` into public/vendor/bento3d-<n>.js (three is tree-shaken into it).
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Points, SphereGeometry, CapsuleGeometry, TorusGeometry,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Points, SphereGeometry,
   BoxGeometry, BufferGeometry, Float32BufferAttribute, MeshPhysicalMaterial, MeshBasicMaterial, PointsMaterial,
-  AmbientLight, DirectionalLight, Color, PMREMGenerator, AdditiveBlending, SRGBColorSpace, NoToneMapping,
+  Color, PMREMGenerator, AdditiveBlending, SRGBColorSpace, NoToneMapping,
   ACESFilmicToneMapping, CanvasTexture, Vector2, MathUtils, BackSide, ShaderMaterial,
 } from "three";
 
@@ -42,130 +40,6 @@ function studio(renderer) {
   const env = pm.fromScene(s, 0.035).texture;
   pm.dispose();
   return env;
-}
-
-// Wobble: a cheap smooth 3D noise (sum of sines) pushes each vertex along its direction; the normal is rebuilt from two
-// nearby points, so the lighting follows the moving surface.
-const NOISE = /* glsl */ `
-uniform float uT; uniform float uAmp; uniform float uFreq; uniform vec3 uScale; uniform float uSquash; uniform float uLobe;
-float lobes(vec3 d){ return pow(max(dot(d, normalize(vec3(-.55,.6,.35))),0.),5.) + pow(max(dot(d, normalize(vec3(.5,.7,.3))),0.),5.)
-  + pow(max(dot(d, normalize(vec3(-.95,-.1,.3))),0.),6.) + pow(max(dot(d, normalize(vec3(.95,-.05,.25))),0.),6.)
-  + .7*pow(max(dot(d, normalize(vec3(.05,.95,-.1))),0.),6.) + .6*pow(max(dot(d, normalize(vec3(.2,-.35,.9))),0.),4.); }
-float nz(vec3 p){ return sin(p.x*1.7+uT)*sin(p.y*1.3-uT*.8)*.5 + sin(p.y*2.3+p.z*1.1+uT*1.3)*.3 + sin(p.z*2.9-p.x*1.9-uT*.6)*.2; }
-vec3 shape(vec3 p){ vec3 d = normalize(p); float k = 1.0 + uAmp * nz(d*uFreq) + uLobe * lobes(d); vec3 q = d * k * uScale;
-  q.y *= uSquash; q.xz *= 1.0 + (1.0 - uSquash) * .6; return q; }
-`;
-function wobbly(mat, u) {
-  mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, u);
-    sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\n" + NOISE)
-      .replace("#include <beginnormal_vertex>", `
-        vec3 p0 = shape(position);
-        vec3 tA = normalize(abs(position.y) < .99 ? cross(position, vec3(0.,1.,0.)) : cross(position, vec3(1.,0.,0.)));
-        vec3 tB = normalize(cross(position, tA));
-        vec3 pA = shape(normalize(position + tA*.01)); vec3 pB = shape(normalize(position + tB*.01));
-        vec3 objectNormal = normalize(cross(pA - p0, pB - p0));
-        if (dot(objectNormal, p0) < 0.) objectNormal = -objectNormal;
-        #ifdef USE_TANGENT
-        vec3 objectTangent = vec3( tangent.xyz );
-        #endif`)
-      .replace("#include <begin_vertex>", "vec3 transformed = p0;");
-  };
-  return mat;
-}
-
-function clay(hex, env) {
-  return new MeshPhysicalMaterial({
-    color: new Color(hex), roughness: 0.62, metalness: 0, clearcoat: 0.18, clearcoatRoughness: 0.45,
-    sheen: 1, sheenRoughness: 0.6, sheenColor: new Color(hex).offsetHSL(0, 0.05, 0.22), envMap: env, envMapIntensity: 0.32,
-  });
-}
-
-function blobs(el, renderer) {
-  const scene = new Scene();
-  const cam = new PerspectiveCamera(30, 2, 0.1, 50);
-  cam.position.set(0, 0.3, 8);
-  cam.lookAt(0, 0, 0);
-  const env = studio(renderer);
-  scene.add(new AmbientLight(0xffffff, 1.05));
-  const key = new DirectionalLight(0xffffff, 1.35); key.position.set(-3, 4, 5); scene.add(key);
-  const rim = new DirectionalLight(0xbfd4ff, 1.2); rim.position.set(3, 2, -4); scene.add(rim);
-
-  const ink = new MeshBasicMaterial({ color: 0x141416 });
-  const geo = new SphereGeometry(1, 96, 64);
-  const make = (hex, o) => {
-    const u = { uT: { value: o.seed }, uAmp: { value: o.amp }, uFreq: { value: o.freq }, uScale: { value: o.scale }, uSquash: { value: 1 }, uLobe: { value: o.lobe || 0 } };
-    const m = new Mesh(geo, wobbly(clay(hex, env), u));
-    const g = new Group(); g.add(m);
-    const eyes = new Group(); g.add(eyes);
-    g.position.set(o.x, o.y, 0); g.scale.setScalar(o.size);
-    return { g, m, u, eyes, o, hopAt: null, blink: 2 + Math.random() * 3 };
-  };
-  // Reference colours: a warm orange egg, a big green cloud, a violet ball.
-  const A = make("#ff5a1f", { x: -2.25, y: -0.5, size: 0.66, amp: 0.03, freq: 1.2, seed: 0, scale: { x: 0.82, y: 1.08, z: 0.82 }, speed: 0.9 });
-  const B = make("#13a24b", { x: -0.2, y: -0.1, size: 0.96, lobe: 0.34, amp: 0.04, freq: 2.2, seed: 2, scale: { x: 1.05, y: 0.9, z: 0.86 }, speed: 0.55 });
-  const C = make("#7a5cf5", { x: 2.15, y: -0.28, size: 0.86, amp: 0.025, freq: 1.4, seed: 4, scale: { x: 1, y: 0.96, z: 0.96 }, speed: 0.8 });
-  // Eyes: two dark pills, or two smiling arcs on the violet one. Each sits on the moving surface (same shape() as the
-  // shader, in JS), so the wobble never swallows or lifts it.
-  const pill = (r, h) => new Mesh(new CapsuleGeometry(r, h, 6, 12), ink);
-  const eye = (b, m, x, y) => { m.userData.dir = [x, y]; b.eyes.add(m); };
-  for (const s of [-1, 1]) eye(A, pill(0.11, 0.22), s * 0.27, 0.06);
-  for (const s of [-1, 1]) eye(B, pill(0.085, 0.24), s * 0.21 - 0.04, 0.26);
-  for (const s of [-1, 1]) { const arc = new Mesh(new TorusGeometry(0.16, 0.06, 10, 24, Math.PI), ink); eye(C, arc, s * 0.3, 0.14); }
-  const all = [A, B, C];
-  for (const b of all) scene.add(b.g);
-
-  const ptr = new Vector2(0, 0), want = new Vector2(0, 0);
-  const cell = el.closest(".gk") || el;
-  const onMove = (e) => { const r = el.getBoundingClientRect(); want.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)); };
-  let clock = 0;
-  const onEnter = () => { all.forEach((b, i) => { if (b.hopAt == null) b.hopAt = clock + i * 0.09; }); };
-  cell.addEventListener("pointermove", onMove);
-  cell.addEventListener("pointerenter", onEnter);
-
-  const nz = (x, y, z, T) => Math.sin(x * 1.7 + T) * Math.sin(y * 1.3 - T * 0.8) * 0.5 + Math.sin(y * 2.3 + z * 1.1 + T * 1.3) * 0.3 + Math.sin(z * 2.9 - x * 1.9 - T * 0.6) * 0.2;
-  const LOBES = [[-0.55, 0.6, 0.35, 5, 1], [0.5, 0.7, 0.3, 5, 1], [-0.95, -0.1, 0.3, 6, 1], [0.95, -0.05, 0.25, 6, 1], [0.05, 0.95, -0.1, 6, 0.7], [0.2, -0.35, 0.9, 4, 0.6]]
-    .map(([x, y, z, e, w]) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l, e, w]; });
-  const lobes = (x, y, z) => LOBES.reduce((a, [lx, ly, lz, e, w]) => a + w * Math.pow(Math.max(x * lx + y * ly + z * lz, 0), e), 0);
-  const onSurface = (b, x, y) => {
-    const L = Math.hypot(x, y, 1), dx = x / L, dy = y / L, dz = 1 / L, f = b.u.uFreq.value, sq = b.u.uSquash.value;
-    const k = 1 + b.u.uAmp.value * nz(dx * f, dy * f, dz * f, b.u.uT.value) + b.u.uLobe.value * lobes(dx, dy, dz), sc = b.u.uScale.value;
-    return [dx * k * sc.x * (1 + (1 - sq) * 0.6), dy * k * sc.y * sq, dz * k * sc.z * (1 + (1 - sq) * 0.6)];
-  };
-  // Keep the three in frame at any width: back the camera off until about 6.8 units fit across.
-  const size = (w, h) => { cam.aspect = w / h; cam.position.z = Math.max(7.2, 3.5 / (Math.tan(MathUtils.degToRad(cam.fov / 2)) * cam.aspect)); cam.updateProjectionMatrix(); };
-  const tick = (t, dt) => {
-    ptr.lerp(want, 1 - Math.pow(0.002, dt));
-    clock = t;
-    for (const b of all) {
-      const sp = b.o.speed;
-      b.u.uT.value = b.o.seed + t * sp;
-      // breathing, plus a hop with a squash on landing when the cell is first hovered
-      let y = Math.sin(t * 1.6 * sp + b.o.seed) * 0.05, sq = 1 + Math.sin(t * 1.6 * sp + b.o.seed + 1.2) * 0.025;
-      if (b.hopAt != null) {
-        const k = t - b.hopAt;
-        if (k > 0 && k < 0.7) { const s = k / 0.7; y += Math.sin(s * Math.PI) * 0.45; sq = s < 0.15 ? 1 - (0.15 - s) * 0.8 : s > 0.85 ? 1 - (s - 0.85) * 0.9 : 1.04; }
-        if (k >= 0.7) b.hopAt = null;
-      }
-      b.g.position.y = b.o.y + y;
-      b.u.uSquash.value = sq;
-      b.g.rotation.y = ptr.x * 0.22; b.g.rotation.x = -ptr.y * 0.12;
-      // blink
-      b.blink -= dt;
-      const bl = b.blink < 0 ? Math.max(0.08, Math.abs((b.blink + 0.07) / 0.07)) : 1;
-      if (b.blink < -0.14) b.blink = 2.5 + Math.random() * 3.5;
-      for (const e of b.eyes.children) {
-        const [x, y] = e.userData.dir;
-        const q = onSurface(b, x + ptr.x * 0.1, y + ptr.y * 0.06);
-        e.position.set(q[0], q[1], q[2] - 0.035);
-        e.rotation.set(-q[1] * 0.6, q[0] * 0.6, 0);
-        e.scale.y = bl;
-      }
-    }
-    renderer.render(scene, cam);
-  };
-  return { size, tick, dispose: () => { cell.removeEventListener("pointermove", onMove); cell.removeEventListener("pointerenter", onEnter); geo.dispose(); env.dispose(); } };
 }
 
 function orb(el, renderer) {
@@ -244,11 +118,11 @@ function orb(el, renderer) {
   return { size, tick, dispose: () => { cell.removeEventListener("pointermove", onMove); cell.removeEventListener("pointerleave", onLeave); env.dispose(); dot.dispose(); } };
 }
 
-// mount(el, "blobs" | "orb"): fills el with a canvas; renders only while el is on screen and the tab is visible;
+// mount(el, "orb"): fills el with a canvas; renders only while el is on screen and the tab is visible;
 // reduced motion renders one still frame. Returns a function that tears it all down.
 export function mount(el, kind) {
   const renderer = makeRenderer(el, { tone: kind === "orb" });
-  const sc = kind === "orb" ? orb(el, renderer) : blobs(el, renderer);
+  const sc = orb(el, renderer);
   let w = 0, h = 0;
   const fit = () => {
     const r = el.getBoundingClientRect();

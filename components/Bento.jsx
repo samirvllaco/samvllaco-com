@@ -87,8 +87,6 @@ export default function Bento() {
               <p className="gk-acts"><a className="gk-btn" href="/book/">Book a call</a><a className="gk-link" href="/work/">See work</a></p>
             </div>
             <p className="gk-rate"><span className="gk-stars" aria-hidden="true">★★★★★</span><b>5.0</b><span>from 200+ reviews</span></p>
-            {/* three.js clay characters (owner, 2 Dec 2026, after grok.com/enterprise); drawn by BentoRun. */}
-            <div className="b3d b3d-blobs" data-3d="blobs" aria-hidden="true" />
           </div>
         </div>
         <div className="bx2-c bx2-s bx2-e gk">
