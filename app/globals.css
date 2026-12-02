@@ -9732,3 +9732,27 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 @media (max-width: 1099px) { .bx2-grid { grid-template-areas: "a a" "b c" "e e"; } }
 @media (max-width: 719px) { .bx2-grid { grid-template-areas: "a" "b" "c" "e"; } }
 :root:root:root .bx2 .bx2-t.bx2-te { grid-area: e; grid-template-columns: minmax(0, 1fr); align-content: space-between; align-items: start; gap: 32px; }
+
+/* Compact bento (owner, 2 Dec 2026: "make this more compact and have less height"): stat cells keep the 184px picture
+   (the gauge and its year line need it) with 12px gaps, the toolbox cell as words left, "See all" right and the tools in one row under them, and a shorter
+   stage for the big cell (it fills the two rows, so it shrinks with them). */
+:root:root:root .bx2 .bx2-s { grid-template-rows: auto 184px auto; gap: 12px; min-height: 0; }
+:root:root:root .bx2 .bx2-t.bx2-te { grid-template-columns: minmax(0, 1fr) auto; align-items: end; align-content: start; gap: 8px 32px; padding: 24px; }
+:root:root:root .bx2 .bx2-te > .bx2-txt { display: contents; }
+.bx2-te > .bx2-txt > :is(.bx2-k, h3, p) { grid-column: 1; }
+.bx2-te > .bx2-txt > .bx2-k { grid-row: 1; margin: 0 0 4px; }
+.bx2-te > .bx2-txt > h3 { grid-row: 2; margin: 0; }
+.bx2-te > .bx2-txt > p { grid-row: 3; margin: 0; max-width: 44ch; }
+.bx2-te > .bx2-txt > :not(.bx2-k, h3, p) { grid-column: 2; grid-row: 3; margin: 0; }
+.bx2-te > :last-child:not(.bx2-txt) { grid-column: 1 / -1; grid-row: 4; margin-top: 12px; }
+:root:root:root .bx2 .bx2-te .tb-track li { padding: 8px; }
+.bs-stage { min-height: 280px; }
+@media (max-width: 719px) {
+  :root:root:root .bx2 .bx2-t.bx2-te { grid-template-columns: minmax(0, 1fr); }
+  .bx2-te > .bx2-txt > :not(.bx2-k, h3, p) { grid-column: 1; grid-row: 4; }
+  .bx2-te > :last-child:not(.bx2-txt) { grid-row: 5; }
+  .bs-stage { height: 260px; }
+}
+/* FAQ card: X and Gmail under the email, like the hire card (owner, 2 Dec 2026); on the white band the wipe is ink. */
+.faq-card .hire-msg { justify-self: stretch; margin-top: 12px; } /* 12 under the email, as the email sits under the button */
+.faq-card .hire-msg a::after { background: color-mix(in srgb, var(--text) 6%, transparent); }

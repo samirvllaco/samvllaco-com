@@ -167,7 +167,7 @@ const BTN_OK = [".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", 
           const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let top = Infinity, bot = -Infinity, n;
           while ((n = w.nextNode())) { if (!n.textContent.trim() || !vis(n.parentElement)) continue; const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) { if (!q.height) continue; top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } }
           // Controls at the foot (buttons, fields) count as content too.
-          for (const c of e.querySelectorAll("a.hero2-btn, button, input, textarea, select")) { if (!vis(c)) continue; const q = c.getBoundingClientRect(); top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); }
+          for (const c of e.querySelectorAll("a.hero2-btn, .hire-msg a, button, input, textarea, select")) { if (!vis(c)) continue; const q = c.getBoundingClientRect(); top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); }
           if (!isFinite(top)) continue;
           const r = e.getBoundingClientRect(), gt = top - r.top, gb = r.bottom - bot;
           if (Math.abs(gt - gb) > 6 && gb > gt) out.push(["card-padding", (e.className || e.tagName).toString().slice(0, 40), `top ${Math.round(gt)}px, bottom ${Math.round(gb)}px`]);

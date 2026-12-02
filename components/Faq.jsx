@@ -1,4 +1,5 @@
 import OnlineFace from "./OnlineFace";
+import MsgLinks from "./MsgLinks";
 import { SITE } from "../lib/site";
 import Verified from "./Verified";
 
@@ -43,6 +44,7 @@ export default function Faq({ items, children, a = "Questions", b = "founders as
             </div>
           </div>
           {children}
+          <MsgLinks />
         </div>
       </div>
       <div className="faq-list">
