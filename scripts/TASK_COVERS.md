@@ -5,10 +5,12 @@ Covers for Insights articles only (never Work). One calm photo per article, filt
 For a new article `<slug>`:
 1. Generate one photo with the Figma connector: `generate_image` in the file "samvllaco.com article cover photos"
    (fileKey `pu67WTFhi7EYrYB8DgywL0`), model `gpt-image-2.5-sunburst`, 2048x1152. Prompt pattern:
-   "Wide photograph at night/dusk: <a calm place that fits the topic> ... No people, no text, no logos, no readable
-   screens. Calm and quiet. The left third of the frame is darker and simple so a title can sit there. Photorealistic,
-   16:9." Calm places (coast, city at night, empty office, library, harbor, observatory), never literal UI or faces.
-   Pick a place no other article uses.
+   "Wide photograph, night, moody: <a scene that shows what the article is about> ... Screens show abstract app
+   interfaces with no readable text. No logos, no people. The left third of the frame is darker and simple so a title
+   can sit there. Photorealistic, 16:9." The photo must show the topic (owner, 2 Dec 2026: "your thumbnails don't
+   reflect what's in the text, you are showing mountains while we talk about AI"): a dashboard on a monitor for a
+   dashboard story, an AI app on a phone for AI UX, a braille display for accessibility, a calculator and invoice for
+   pricing. Never a landscape that has nothing to do with the story. Vary the scene from the other covers.
 2. Download `image.url` and save it as `scripts/assets/cover-src/<slug>.webp` (quality 86).
 3. `node scripts/cover.cjs '[["<slug>","<category>","<short cover title>"]]'` writes `public/writing/<slug>.png` and
    `public/og/writing-<slug>.jpg`; convert the PNG to WebP (quality 80) and delete the PNG.
