@@ -86,13 +86,15 @@ export function TimeStrip() {
   const [now, setNow] = useState(null);
   useEffect(() => {
     let mine = null; try { mine = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { mine = null; }
-    const list = mine ? [...CITIES, ["Your time", mine]] : CITIES;
+    const list = [...CITIES, ["Your time", mine || undefined]]; // undefined = the browser's own zone
     const f = () => setNow(list.map(([n, tz]) => ({ n, t: fmt(tz), h: hourIn(tz), you: n === "Your time" })));
     f(); const id = setInterval(f, 20000); return () => clearInterval(id);
   }, []);
   return (
     <span className="ts" aria-label="Current time in Tirana, New York, San Francisco and where you are">
-      {(now || CITIES.map(([n]) => ({ n, t: "", h: 12 }))).map((c) => (
+      {/* The server already draws the "Your time" row (empty), so the strip has its final height before the times arrive
+          (fix-layout-shift, 2 Dec 2026: the fourth row used to push the card 26px taller after load). */}
+      {(now || [...CITIES, ["Your time"]].map(([n]) => ({ n, t: "", h: 12, you: n === "Your time" }))).map((c) => (
         <span className={`ts-row${c.you ? " is-you" : ""}`} key={c.n}>
           <span className="ts-n"><Clock />{c.n}</span>
           <span className="ts-bar"><i style={{ left: `${(c.h / 24) * 100}%` }} className={c.h >= 9 && c.h < 18 ? "is-work" : undefined} /></span>

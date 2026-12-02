@@ -463,7 +463,7 @@ export default function SlopResult() {
         <h2 id="sx-keep-h">Share <span className="t2">this report</span></h2>
         <div className="sx-share">
           <a className="hero2-btn hero2-btn-light" href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener" onClick={() => track("share_click", r.id)}>Share on X<span className="sr-only"> (opens in a new tab)</span></a>
-          <button type="button" className="hero2-btn hero2-btn-light" onClick={() => copyText(pageUrl).then((ok) => { if (ok) { setCopied(true); setTimeout(() => setCopied(false), 2000); } })}>{copied ? "Link copied" : "Copy link"}</button>
+          <button type="button" className="hero2-btn hero2-btn-light" onClick={() => copyText(pageUrl).then((ok) => { if (ok) { setCopied(true); setTimeout(() => setCopied(false), 2000); } })}><span className="at-sw" aria-live="polite"><span aria-hidden={copied}>Copy link</span><span aria-hidden={!copied}>Link copied</span></span></button>
         </div>
         <p className="sr-only" role="status">{copied ? "Link copied" : ""}</p>
       <p className="sx-book">Want to know why these fixes work? <a href="/fix-ai-slop-ui/" onClick={() => track("book_click", r.id)}>My book teaches the system behind them.</a></p>
