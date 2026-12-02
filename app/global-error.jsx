@@ -4,8 +4,9 @@ import { useEffect } from "react";
 export default function GlobalError() {
   useEffect(() => {
     try {
-      if (!window.sessionStorage.getItem("sv:reloaded")) {
-        window.sessionStorage.setItem("sv:reloaded", "1");
+      const last = Number(window.sessionStorage.getItem("sv:reloaded")) || 0; // one automatic reload per 30 seconds (2 Dec 2026)
+      if (Date.now() - last > 30000) {
+        window.sessionStorage.setItem("sv:reloaded", String(Date.now()));
         window.location.reload();
       }
     } catch {}

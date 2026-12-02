@@ -6,8 +6,11 @@ import { useEffect } from "react";
 export default function Error({ reset }) {
   useEffect(() => {
     try {
-      if (!window.sessionStorage.getItem("sv:reloaded")) {
-        window.sessionStorage.setItem("sv:reloaded", "1");
+      // One automatic reload per 30 seconds, not one per visit: a file the CDN failed to send once (2 Dec 2026, a 500 on
+      // a script chunk on /writing/) must not leave the page on this screen for the rest of the session.
+      const last = Number(window.sessionStorage.getItem("sv:reloaded")) || 0;
+      if (Date.now() - last > 30000) {
+        window.sessionStorage.setItem("sv:reloaded", String(Date.now()));
         window.location.reload();
       }
     } catch {}
