@@ -62,7 +62,31 @@ function Track({ at }) {
   );
 }
 
-function Live({ url, shot, step, secs }) {
+// While the review runs the visitor's page keeps moving (owner, 2 Dec 2026: "use smoother animation and scroll the product
+// always to indicate the scan"): the full-page shot glides top to bottom and back with GSAP (sine ease, about 60px a
+// second); with only the first screen it drifts slowly instead. Reduced motion keeps it still.
+function useReel(on) {
+  const view = useRef(null);
+  useEffect(() => {
+    const v = view.current;
+    if (!on || !v || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let tw = null, dead = false;
+    const img = v.querySelector("img");
+    const start = () => loadGsap().then((g) => {
+      if (!g || dead || !img) return;
+      const travel = img.getBoundingClientRect().height - v.getBoundingClientRect().height;
+      tw = travel > 40
+        ? g.fromTo(img, { y: 0, scale: 1 }, { y: -travel, scale: 1, duration: Math.max(6, travel / 60), ease: "sine.inOut", yoyo: true, repeat: -1, repeatDelay: 0.8, delay: 0.6 })
+        : g.fromTo(img, { scale: 1, xPercent: 0 }, { scale: 1.08, xPercent: -2, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    });
+    if (img && !img.complete) img.addEventListener("load", start, { once: true }); else start();
+    return () => { dead = true; if (tw) tw.kill(); };
+  }, [on]);
+  return view;
+}
+
+function Live({ url, shot, long, step, secs }) {
+  const reel = useReel(Boolean(long || shot));
   const domain = url.replace(/^https?:\/\//, "").replace(/\/.*$/, "") || "your site";
   // The review is the long step; after 18 seconds in it, show the last step so the list keeps moving.
   const at = step >= 3 && secs > 30 ? 4 : step;
@@ -70,16 +94,17 @@ function Live({ url, shot, step, secs }) {
   const tip = TIPS[Math.floor(secs / 6) % TIPS.length];
   return (
     <div className="sx-live" aria-live="polite" aria-busy="true">
+      <span className="sx-aura" aria-hidden="true" />
       <div className="sx-browser">
         <div className="sx-chrome">
           <span className="sx-lights" aria-hidden="true"><i /><i /><i /></span>
           <span className="sx-addr">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`https://icons.duckduckgo.com/ip3/${encodeURIComponent(domain)}.ico`} width="14" height="14" alt="" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} />{domain}</span>
           <span className="sx-secs" aria-hidden="true">{secs}s</span>
         </div>
-        <div className={`sx-view${shot ? " has-shot" : ""}`}>
-          {shot ? (
+        <div ref={reel} key={long ? "long" : shot ? "shot" : "none"} className={`sx-view${shot ? " has-shot" : ""}${long ? " is-long" : ""}`}>
+          {long || shot ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={shot} alt={`${domain} as my checker sees it`} width="1440" height="900" />
+            <img src={long || shot} alt={`${domain} as my checker sees it`} width="1440" height="900" />
           ) : (
             <div className="sx-skel" aria-hidden="true"><i /><i /><i /><span><i /><i /><i /></span></div>
           )}
@@ -104,6 +129,7 @@ export default function SlopScan() {
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(0);
   const [shot, setShot] = useState("");
+  const [long, setLong] = useState("");
   const [secs, setSecs] = useState(0);
   const [owner, setOwner] = useState(false); // owner mode: no captcha, no limits (see the status effect)
   const [code, setCode] = useState("");
@@ -166,7 +192,7 @@ export default function SlopScan() {
     // The email is required now (owner, 30 Nov 2026: "get their emails", then "do all"): the score is sent to it too.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.email.trim())) { setErr("email"); return; }
     if (!ts.token && !owner) { setErr("turnstile"); return; }
-    setBusy(true); setStep(0); setShot(""); setSecs(0);
+    setBusy(true); setStep(0); setShot(""); setLong(""); setSecs(0);
     const t0 = Date.now();
     timers.current = [setInterval(() => setSecs(Math.round((Date.now() - t0) / 1000)), 1000)];
     const done = (j) => {
@@ -189,7 +215,7 @@ export default function SlopScan() {
           for (const line of lines) {
             if (!line.trim()) continue;
             let ev; try { ev = JSON.parse(line); } catch { continue; }
-            if (ev.t === "shot" && ev.img) { img = ev.img; setShot(ev.img); }
+            if (ev.t === "shot" && ev.img) { img = ev.img; setShot(ev.img); if (ev.full) setLong(ev.full); }
             if (ev.t === "step") setStep((n) => Math.max(n, ev.i));
             if (ev.t === "done") j = ev.report;
             if (ev.t === "error") j = { error: ev.error };
@@ -224,7 +250,7 @@ export default function SlopScan() {
     <div className="sx-tool" data-stage={busy ? "scan" : stage}>
       {status && !status.ready ? null : <Track at={busy ? 2 : stage === "mail" ? 1 : 0} />}
       {busy ? (
-        <Live url={url} shot={shot} step={step} secs={secs} />
+        <Live url={url} shot={shot} long={long} step={step} secs={secs} />
       ) : status && !status.ready ? (
         <form className="sx-form" onSubmit={notify}>
           <p className="sx-soon"><b>Slop Score opens soon.</b> Leave your site and email, and I'll send you your score myself the day it's live.</p>

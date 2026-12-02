@@ -9484,3 +9484,20 @@ body:has(.sx-rpage) .site-header .head-end > :not(.snd) { display: none !importa
   .sx-scale-bands { grid-template-columns: minmax(0, 1fr); } .sx-scale-bands li { grid-template-columns: 72px 1fr; } .sx-scale-bands li:not(.is-on) { display: none; }
   .sx-std { height: auto; display: grid; gap: 4px; } .sx-std li { position: static; width: auto; grid-template-columns: 1fr auto; padding: 4px 0; border-top: 0; } .sx-std li::before { content: none; }
 }
+
+/* Slop Score scan, AI glow (owner, 2 Dec 2026: "use smoother animation and scroll the product always to indicate the
+   scan and add AI gradient glow liquid metallic"): a 2px liquid-metal ring (the AI face's chrome sweep: white, ice blue,
+   graphite, silver, rose) turns round the browser, a soft blurred AI gradient breathes behind it, and the progress bar
+   runs on a metal sheen. The page shot glides in SlopScan.jsx (useReel). Reduced motion: still ring, no glow motion. */
+.sx-aura { grid-area: view; align-self: stretch; position: relative; z-index: 0; margin: -2px; border-radius: calc(var(--r-card) + 2px); pointer-events: none; }
+.sx-aura::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; background: conic-gradient(from var(--lm), var(--white), var(--metal-ice) 12%, var(--gray-600) 30%, var(--gray-300) 48%, var(--metal-ice) 66%, var(--metal-rose) 82%, var(--white)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); animation: ask-lm 6s linear infinite; }
+.sx-aura::after { content: ""; position: absolute; inset: -16px; z-index: -1; border-radius: inherit; background: conic-gradient(from var(--lm), var(--blue-500), var(--metal-ice), var(--metal-rose), var(--blue-300), var(--blue-500)); filter: blur(32px); opacity: .45; animation: ask-lm 6s linear infinite, sx-breathe 3.2s ease-in-out infinite alternate; }
+@keyframes sx-breathe { from { opacity: .3; } to { opacity: .6; } }
+:root:root .sx-live .sx-browser { position: relative; z-index: 1; }
+.sx-view.is-long > img { height: auto; object-fit: initial; will-change: transform; }
+.sx-view > img { will-change: transform; }
+:root:root .sx-prog span { transition: transform 1s linear; background: linear-gradient(90deg, var(--blue-500), var(--metal-ice), var(--blue-300), var(--metal-rose), var(--blue-500)) 0 0 / 200% 100%; animation: sx-sheen 2.4s linear infinite; }
+@keyframes sx-sheen { to { background-position: -200% 0; } }
+:root:root .sx-beam { animation-duration: 3.6s; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+:root:root .sx-marks i { animation-duration: 4s; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+@media (prefers-reduced-motion: reduce) { .sx-aura::before, .sx-aura::after, :root:root .sx-prog span { animation: none; } }
