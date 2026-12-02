@@ -37,7 +37,7 @@ export function paidSession(e) {
 // Form body for one embedded $price report checkout. Pure, so it is tested.
 export function sessionForm(reportId, price, email) {
   const f = {
-    ui_mode: "embedded",
+    ui_mode: "embedded_page", // Stripe API 2026-11-18 renamed "embedded"
     mode: "payment",
     redirect_on_completion: "never",
     client_reference_id: reportId,

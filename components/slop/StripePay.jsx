@@ -38,12 +38,12 @@ export default function StripePay({ open, pk, reportId, email, price, onClose, o
     let co = null, dead = false;
     setSt("loading");
     loadStripe()
-      .then((S) => S(pk).initEmbeddedCheckout({
+      .then((S) => { const st = S(pk); const make = (st.createEmbeddedCheckoutPage || st.initEmbeddedCheckout).bind(st); return make({ // newer stripe.js name first
         fetchClientSecret: () => fetch("/api/slop-score/stripe-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: reportId, email: email || undefined }) })
           .then((r) => r.json())
           .then((j) => { if (j.unlocked) { paid.current(); throw new Error("unlocked"); } if (!j.clientSecret) throw new Error(j.error || "session"); return j.clientSecret; }),
         onComplete: () => paid.current(),
-      }))
+      }); })
       .then((c) => { if (dead) { c.destroy(); return; } co = c; c.mount(box.current); setSt("ready"); })
       .catch(() => { if (!dead) setSt("error"); });
     return () => { dead = true; if (co) co.destroy(); };

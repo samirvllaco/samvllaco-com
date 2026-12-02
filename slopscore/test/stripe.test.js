@@ -27,7 +27,7 @@ test("paidSession reads the report id, email and consent from a paid session onl
 
 test("sessionForm builds one embedded $5 checkout for the report, email only when given", () => {
   const f = new URLSearchParams(sessionForm("Abc123XYZ0", 5, "a@b.co"));
-  assert.equal(f.get("ui_mode"), "embedded");
+  assert.equal(f.get("ui_mode"), "embedded_page");
   assert.equal(f.get("mode"), "payment");
   assert.equal(f.get("redirect_on_completion"), "never");
   assert.equal(f.get("client_reference_id"), "Abc123XYZ0");
