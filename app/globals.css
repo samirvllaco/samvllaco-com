@@ -10019,3 +10019,4 @@ body {
 @media (hover: none) { :root:root .ab-year-hint { display: inline-flex; } }
 @media (min-width: 1261px) { .ab-ruler { width: min(100%, 320px); } }
 .ab-year-n { order: 0; } .ab-ruler { order: 1; } .ab-year-t { order: 2; } .ab-year-hint { order: 3; } /* the ruler sits right under the number it moves */
+.wl { scroll-snap-type: x proximity; } .wl > li { scroll-snap-align: start; } /* swiped by hand only, cards settle in place (owner, 2 Dec 2026: "don't make autoscroll") */
