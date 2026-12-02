@@ -23,8 +23,12 @@ export default function AboutBadge({ children }) {
     // same at 60 and 120 frames a second, and everything it writes is a transform (the thickness is a real 3D layer, the
     // shadow and sheen move by translate), so no frame repaints. The loop sleeps once everything is at rest.
     let a = 0, v = 0, aT = 0, sv = 0, rx = 0, ry = 0, tx = 0, ty = 0, raf = 0, last = 0, lastY = window.scrollY, acc = 0, drag = null;
+    // Lift (owner, 2 Dec 2026: "people can push this up as well"): dragging also moves the pass up (or a little down),
+    // on its own spring, and it drops back with one soft bounce when let go. On touch the header bar is the handle.
+    let ly = 0, lv = 0, lyT = 0;
     const write = () => {
       el.style.setProperty("--a", `${a.toFixed(3)}deg`);
+      el.style.setProperty("--ly", `${ly.toFixed(2)}px`);
       el.style.setProperty("--sw", `${Math.max(-6, Math.min(6, v * 0.1)).toFixed(2)}deg`);
       const turn = Math.max(-16, Math.min(16, ry - v * 0.12));
       box3.style.setProperty("--rx", `${rx.toFixed(3)}deg`);
@@ -42,11 +46,12 @@ export default function AboutBadge({ children }) {
       if (!drag) aT = Math.max(-3.5, Math.min(3.5, sv * 0.0025));
       const K = drag ? 140 : 22, C = drag ? 22 : 6.6;
       acc += dt;
-      while (acc >= 0.004) { v += (-K * (a - aT) - C * v) * 0.004; a += v * 0.004; acc -= 0.004; }
+      const LK = drag ? 160 : 70, LC = drag ? 24 : 9;
+      while (acc >= 0.004) { v += (-K * (a - aT) - C * v) * 0.004; a += v * 0.004; lv += (-LK * (ly - lyT) - LC * lv) * 0.004; ly += lv * 0.004; acc -= 0.004; }
       const k = 1 - Math.exp(-dt * 6);
       rx += (tx - rx) * k; ry += (ty - ry) * k;
       write();
-      const rest = !drag && Math.abs(sv) < 2 && Math.abs(a - aT) < 0.01 && Math.abs(v) < 0.01 && Math.abs(rx - tx) < 0.01 && Math.abs(ry - ty) < 0.01;
+      const rest = !drag && Math.abs(sv) < 2 && Math.abs(a - aT) < 0.01 && Math.abs(v) < 0.01 && Math.abs(ly - lyT) < 0.05 && Math.abs(lv) < 0.05 && Math.abs(rx - tx) < 0.01 && Math.abs(ry - ty) < 0.01;
       if (rest) { raf = 0; last = 0; acc = 0; return; }
       raf = requestAnimationFrame(tick);
     };
@@ -62,9 +67,10 @@ export default function AboutBadge({ children }) {
     const onLeave = () => { tx = 0; ty = 0; go(); };
     const onDown = (e) => {
       if (e.button !== 0 || e.target.closest("button, a")) return;
+      if (e.pointerType !== "mouse" && !e.target.closest(".bdg-top")) return; // touch: the rest of the card still scrolls the page
       e.preventDefault();
       const r = el.getBoundingClientRect();
-      drag = { x: r.left + r.width / 2, y: r.top - 72, id: e.pointerId };
+      drag = { x: r.left + r.width / 2, y: r.top - 72, id: e.pointerId, sy: e.clientY - ly };
       card.setPointerCapture(e.pointerId);
       el.classList.add("is-drag");
       go();
@@ -72,11 +78,13 @@ export default function AboutBadge({ children }) {
     const onDrag = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       aT = Math.max(-12, Math.min(12, (Math.atan2(drag.x - e.clientX, e.clientY - drag.y) * 180) / Math.PI));
+      const d = e.clientY - drag.sy; // up is free to 160px then gives like rubber; down only stretches a little
+      lyT = d < 0 ? -(d < -160 ? 160 + (-d - 160) * 0.25 : -d) : Math.min(24, d * 0.3);
       go();
     };
     const onUp = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      drag = null; aT = 0;
+      drag = null; aT = 0; lyT = 0;
       el.classList.remove("is-drag");
       go();
     };

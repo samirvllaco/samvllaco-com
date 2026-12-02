@@ -8350,7 +8350,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
 /* About: the portrait as a 3D design pass on a lanyard (owner, 1 Dec 2026, after jagdishm.netlify.app; AboutBadge.jsx).
    The whole pass turns round the top of its strap (--a, a spring in JS); the card tilts toward a mouse in 3D (--rx, --ry).
    A white card on the dark page is this page's one pattern-breaker; its words keep 4.5:1 on white. */
-.bdg { --a: 0deg; position: relative; width: min(100%, 288px); margin: 72px auto 0; transform-origin: 50% -72px; transform: rotate(var(--a)); }
+.bdg { --a: 0deg; --ly: 0px; position: relative; width: min(100%, 288px); margin: 72px auto 0; transform-origin: 50% -72px; transform: translateY(var(--ly)) rotate(var(--a)); }
 .bdg-strap { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 44px; height: 300vh; translate: -50% 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 32px; background: var(--gray-900); box-shadow: inset 1px 0 0 var(--alpha-white-08), inset -1px 0 0 var(--alpha-white-08); overflow: hidden; }
 .bdg-strap span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-size: .75rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--gray-300); }
 .bdg-clip { position: absolute; z-index: 3; left: 50%; top: -28px; width: 68px; height: 48px; translate: -50% 0; border-radius: var(--r-card); background: var(--gray-950); box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 8px 16px -8px var(--alpha-black-60); }
@@ -10020,3 +10020,5 @@ body {
 @media (min-width: 1261px) { .ab-ruler { width: min(100%, 320px); } }
 .ab-year-n { order: 0; } .ab-ruler { order: 1; } .ab-year-t { order: 2; } .ab-year-hint { order: 3; } /* the ruler sits right under the number it moves */
 .wl { scroll-snap-type: x proximity; } .wl > li { scroll-snap-align: start; } /* swiped by hand only, cards settle in place (owner, 2 Dec 2026: "don't make autoscroll") */
+
+.bdg-top { touch-action: none; cursor: grab; } /* the pass's handle on touch: push it up or swing it from the header bar (2 Dec 2026) */
