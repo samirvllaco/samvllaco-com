@@ -5315,8 +5315,8 @@ html.intro-css .intro-tag { animation: intro-tag .35s cubic-bezier(.16, 1, .3, 1
 :root:root .wall-cell { background: var(--gray-950); }
 :root:root .wall-stats::before { display: none; }
 /* The wall is longer now: zoom out, then pan through 13 rows (owner, 27 Nov 2026) */
-:root:root .wall { height: 420vh; }
-@media (max-width: 800px) { :root:root .wall { height: 320vh; } :root:root .wall-cell:first-child { display: block; } }
+:root:root .wall { height: 210vh; } /* half the scroll (owner, 2 Dec 2026: "make this 50% height"; was 420vh, 320vh on phones) */
+@media (max-width: 800px) { :root:root .wall { height: 160vh; } :root:root .wall-cell:first-child { display: block; } }
 
 /* No pill buttons (owner, 27 Nov 2026): every call button takes the small radius */
 :root:root:root :is(.hero2-btn, .head-cta, .hero3 .hero2-btn) { border-radius: var(--r-sm) !important; }
