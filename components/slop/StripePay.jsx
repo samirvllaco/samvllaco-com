@@ -2,10 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 
 // In-page Stripe checkout for the full report (owner, 2 Dec 2026: "they ask for payment, the payment has iframed Stripe,
-// doesn't go to a new Stripe page, can we replicate"). Stripe's Embedded Checkout mounts inside a dialog on the result
-// page, so card, Apple Pay and Google Pay happen without leaving. stripe.js loads only when the dialog first opens.
-// The server makes one session per report (/api/slop-score/stripe-session); the same webhook unlocks it. If Stripe
-// cannot load, the dialog offers the Stripe payment page instead.
+// doesn't go to a new Stripe page, can we replicate"; then "it should not be modal, it should be immediately on the
+// same screen, not even a button to unlock, just add it"). Stripe's Embedded Checkout mounts right in the unlock card,
+// so card, Apple Pay and Google Pay happen without a click to open anything. stripe.js and the session load once the
+// card is near the screen, so visitors who never scroll that far don't make a session. The server makes one session
+// per report (/api/slop-score/stripe-session); the same webhook unlocks it. If Stripe cannot load, a link to the
+// Stripe payment page shows instead.
 let loading = null;
 const loadStripe = () => loading || (loading = new Promise((res, rej) => {
   if (window.Stripe) { res(window.Stripe); return; }
@@ -17,29 +19,31 @@ const loadStripe = () => loading || (loading = new Promise((res, rej) => {
   document.head.appendChild(s);
 }));
 
-const X = () => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>;
-
-export default function StripePay({ open, pk, reportId, email, price, onClose, onPaid, fallback }) {
-  const dlg = useRef(null);
+export default function StripePay({ pk, reportId, email, onPaid, fallback }) {
   const box = useRef(null);
-  const [st, setSt] = useState("loading"); // loading | ready | error
+  const [st, setSt] = useState("idle"); // idle | loading | ready | error
+  const [near, setNear] = useState(false);
   const paid = useRef(onPaid);
   paid.current = onPaid;
+  // Read once when the session starts: typing in the free email form below must not rebuild the checkout.
+  const mail = useRef(email);
+  mail.current = email;
 
   useEffect(() => {
-    const d = dlg.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
+    const el = box.current;
+    if (!el || near) return undefined;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!near) return undefined;
     let co = null, dead = false;
     setSt("loading");
     loadStripe()
-      .then((S) => { const st = S(pk); const make = (st.createEmbeddedCheckoutPage || st.initEmbeddedCheckout).bind(st); return make({ // newer stripe.js name first
-        fetchClientSecret: () => fetch("/api/slop-score/stripe-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: reportId, email: email || undefined }) })
+      .then((S) => { const s = S(pk); const make = (s.createEmbeddedCheckoutPage || s.initEmbeddedCheckout).bind(s); return make({ // newer stripe.js name first
+        fetchClientSecret: () => fetch("/api/slop-score/stripe-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: reportId, email: mail.current || undefined }) })
           .then((r) => r.json())
           .then((j) => { if (j.unlocked) { paid.current(); throw new Error("unlocked"); } if (!j.clientSecret) throw new Error(j.error || "session"); return j.clientSecret; }),
         onComplete: () => paid.current(),
@@ -47,26 +51,18 @@ export default function StripePay({ open, pk, reportId, email, price, onClose, o
       .then((c) => { if (dead) { c.destroy(); return; } co = c; c.mount(box.current); setSt("ready"); })
       .catch(() => { if (!dead) setSt("error"); });
     return () => { dead = true; if (co) co.destroy(); };
-  }, [open, pk, reportId, email]);
+  }, [near, pk, reportId]);
 
   return (
-    <dialog ref={dlg} className="sx-pay" aria-labelledby="sx-pay-h" onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="sx-pay-card">
-        <header className="sx-pay-head">
-          <p id="sx-pay-h"><b>Unlock the full report</b><span>{price} one time · Apple Pay, Google Pay or card</span></p>
-          <button type="button" className="sx-pay-x" onClick={onClose} aria-label="Close payment"><X /></button>
-        </header>
-        <div className="sx-pay-body">
-          {st === "loading" ? <p className="sx-pay-msg" role="status">Loading secure checkout…</p> : null}
-          {st === "error" ? (
-            <div className="sx-pay-msg" role="alert">
-              <p>The checkout didn't load here.</p>
-              {fallback ? <button type="button" className="hero2-btn hero2-btn-primary" onClick={fallback}>Pay on Stripe's page instead</button> : <p>Try again in a minute.</p>}
-            </div>
-          ) : null}
-          <div ref={box} className="sx-pay-mount" />
+    <div id="sx-pay" className="sx-pay" tabIndex={-1} aria-label="Secure checkout">
+      {st === "idle" || st === "loading" ? <p className="sx-pay-msg" role="status">Loading secure checkout…</p> : null}
+      {st === "error" ? (
+        <div className="sx-pay-msg" role="alert">
+          <p>The checkout didn't load here.</p>
+          {fallback ? <button type="button" className="hero2-btn hero2-btn-primary" onClick={fallback}>Pay on Stripe's page instead</button> : <p>Try again in a minute.</p>}
         </div>
-      </div>
-    </dialog>
+      ) : null}
+      <div ref={box} className="sx-pay-mount" />
+    </div>
   );
 }

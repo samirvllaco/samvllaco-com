@@ -76,7 +76,6 @@ export default function SlopResult() {
   const [r, setR] = useState(null);
   const [state, setState] = useState("loading"); // loading | ok | missing | error
   const [paying, setPaying] = useState(false);
-  const [payOpen, setPayOpen] = useState(false); // in-page Stripe checkout
   const pollRef = useRef(null);
   const [paidOk, setPaidOk] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -183,19 +182,22 @@ export default function SlopResult() {
   const doneCount = r.issues.filter((x) => done[x.id]).length;
   const total = r.issues.length + (r.locked || 0);
   // $5 unlock through the Stripe Payment Link; the report id rides along as client_reference_id.
-  // With the in-page checkout set up (status.embedKey), Stripe opens on this page; otherwise, or if it fails to load,
-  // the Payment Link page.
+  // With the in-page checkout set up (status.embedKey), the Stripe form sits right in the unlock card and every other
+  // unlock button glides to it; otherwise, or if it fails to load, the Payment Link page.
   const toLink = () => {
     try { localStorage.setItem("ss:pay", r.id); } catch { /* optional */ }
     location.assign(`${status.payLink}?client_reference_id=${r.id}`);
   };
   const pay = () => {
     track("unlock_click", r.id);
-    if (status.embedKey) { setPayOpen(true); return; }
+    if (status.embedKey) {
+      const f = document.getElementById("sx-pay");
+      if (f) { f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); f.focus({ preventScroll: true }); return; }
+    }
     toLink();
   };
   const canPay = Boolean(status.payLink || status.embedKey);
-  const paidHere = () => { setPayOpen(false); if (pollRef.current) pollRef.current(); };
+  const paidHere = () => { if (pollRef.current) pollRef.current(); };
   // Free: the score and top fixes by email, plus the follow-ups when the box is ticked.
   const sendMail = async (e) => {
     e.preventDefault();
@@ -260,7 +262,7 @@ export default function SlopResult() {
         {r.locked ? (
           <div className="sx-locked">
             <ol className="sx-blur" aria-hidden="true">{Array.from({ length: Math.min(5, r.locked) }, (_, i) => <li key={i}><span /><b>{["Fix the spacing scale across sections", "One primary button per task in the hero", "Raise contrast on the muted gray text", "Replace generic feature icons", "Tighten the type scale to 6 sizes"][i]}</b><i /><i /></li>)}</ol>
-            <div className="sx-unlock">
+            <div className={`sx-unlock${status.embedKey ? " has-pay" : ""}`}>
               {/* Exactly what the $5 buys, counted from this report (owner, 26 Nov 2026: make Stripe feel connected to the product). */}
               <span className="tg-ico sx-unlock-ico"><Lock /></span>
               <p className="sx-unlock-h">Unlock all {total} fixes and {total * 3} prompts</p>
@@ -270,7 +272,9 @@ export default function SlopResult() {
                 <li><b>{total * 3}</b> copy-paste prompts, one each for Lovable, Cursor and Claude Code on every fix</li>
                 <li><b>1</b> full report emailed to you, yours to keep</li>
               </ul>
-              {canPay ? (
+              {status.embedKey ? (
+                <StripePay pk={status.embedKey} reportId={r.id} email={mail.email} onPaid={paidHere} fallback={status.payLink ? toLink : null} />
+              ) : canPay ? (
                 <button type="button" className="hero2-btn hero2-btn-primary" onClick={pay}>Unlock the full report<CallIcon /></button>
               ) : <p className="sx-note">Paid unlock opens shortly. Leave your email below and I'll send your score.</p>}
               <p className="sx-note">One-time {usd(SLOP.reportPrice)}: pay in a tap with Apple Pay or Google Pay on your phone, or by card. Secure through Stripe, no account, {status.embedKey ? "right here on this page" : "and you come straight back here with everything unlocked"}.</p>
@@ -340,7 +344,6 @@ export default function SlopResult() {
         </div>
       ) : null}
 
-      {status.embedKey && r.locked && !r.unlocked ? <StripePay open={payOpen} pk={status.embedKey} reportId={r.id} email={mail.email} price={usd(SLOP.reportPrice)} onClose={() => setPayOpen(false)} onPaid={paidHere} fallback={status.payLink ? toLink : null} /> : null}
 
       <p className="sx-book">Want to know why these fixes work? <a href="/fix-ai-slop-ui/" onClick={() => track("book_click", r.id)}>My book teaches the system behind them.</a></p>
     </div>
