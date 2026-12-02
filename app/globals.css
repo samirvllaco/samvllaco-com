@@ -7652,6 +7652,10 @@ dialog.sz.is-zoomed .sz-stage { touch-action: none; }
 /* The More work section draws its rules with the shared border-image (top only); add the closing hairline at the bottom
    too, same colour and the same 80px reach to the sides (owner, 30 Nov 2026: "add stroke after more work ends"). */
 :root:root:root:root:root:root .case-section.case-more.case-more { border-bottom: 1px solid transparent; border-image: linear-gradient(var(--rule), var(--rule)) 1 0 / 1px 0 / 0 var(--rule-out); }
+/* 2 Dec 2026 (owner: "remove this line, footer line already serves the same purpose"): More work has no closing line;
+   the footer's top line follows it, 64px under the cards (48 on phones), as on articles. */
+:root:root:root:root:root:root:root .case-section.case-more.case-more { border-bottom: 0; border-image: none; padding-bottom: 0; margin-bottom: 64px; }
+@media (max-width: 640px) { :root:root:root:root:root:root:root .case-section.case-more.case-more { margin-bottom: 48px; } }
 /* Design resource directory (owner, 30 Nov 2026, after uxpeak.com/pages/resources; our look, not theirs). Search field,
    neutral category chips with counts, three-column cards with the site's own icon in a light tile, a suggest band. */
 .dir { display: grid; gap: 32px; margin-top: 24px; }
