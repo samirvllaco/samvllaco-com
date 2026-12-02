@@ -29,7 +29,7 @@ export default function ReadLine({ pct = false }) {
       t.textContent = `${n}%`;
       const h = document.querySelector(".site-header");
       t.parentElement.style.setProperty("--hb", `${h ? Math.max(0, Math.round(h.getBoundingClientRect().bottom)) : 0}px`);
-      t.parentElement.classList.toggle("is-pct", n > 0);
+      t.parentElement.classList.toggle("is-pct", n > 0 && n < 100); // hidden at 0 and once the read is complete (owner, 2 Dec 2026)
     };
     const plain = () => {
       const update = () => { raf = 0; const end = document.querySelector(".end-mark"); const max = end ? end.getBoundingClientRect().bottom + scrollY - innerHeight : document.documentElement.scrollHeight - innerHeight; const v = max > 0 ? Math.min(1, scrollY / max) : 0; el.style.transform = `scaleX(${v.toFixed(4)})`; say(v); };

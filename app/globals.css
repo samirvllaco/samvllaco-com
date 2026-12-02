@@ -9794,3 +9794,37 @@ html.head-measure .top-note { transition: none !important; }
    unnecessary complication", replaces the 27 Nov wipe for the top links): the label brightens and rolls, nothing else.
    Menu rows inside the big menus keep their wipe. */
 :root:root:root:root:root:root :is(.head-nav > a, .head-nav .mega-btn, .head-nav .mega-btn.is-open) { background: none; }
+
+/* Liquid chrome rim on the AI key and the send key (owner, 2 Dec 2026: "replicate this liquid chrome effect 100% on the
+   AI button and the AI send button", a Dribbble shot of a chrome-ringed tab). A thick polished ring: graphite to silver
+   with two bright white bands, each with a thin rainbow fringe where the light splits (rose, lilac, cyan, blue: the
+   reference's orange and yellow are swapped for rose and lilac, since the site has no orange),
+   shaded like a tube (lit top, darker foot) and turning round the key; it sits in a light groove, with a hairline gap
+   to the face. The faces stay as they are. */
+:root {
+  --chrome-liquid: #9da1ab 0deg, #e8eaef 14deg, #ffffff 30deg, #ffffff 35deg, #ff7ab8 36.5deg, #f4e3ff 38deg, #78dcff 39.5deg, #3d5cff 41deg, #2a2c33 43deg, #7c808a 55deg, #c7cad1 85deg, #f7f8fa 110deg, #8d919b 140deg, #3a3d45 160deg, #d9dce2 172deg, #ffffff 175deg, #ffffff 177deg, #6fd6ff 178.5deg, #4a64ff 180deg, #ff7ab8 181.5deg, #34363d 184deg, #a9adb6 200deg, #eceef2 235deg, #ffffff 255deg, #b8bcc4 285deg, #50545d 315deg, #c3c6cd 340deg, #9da1ab 360deg;
+}
+:root:root:root:root:root:root .ask-pill { box-shadow: inset 0 1px 0 var(--alpha-white-50), 0 0 0 3px var(--gray-200), 0 0 0 4px var(--alpha-black-35), 0 12px 28px -12px var(--alpha-black-60); }
+:root:root:root:root:root:root .ask-pill::before {
+  padding: 3px;
+  background:
+    linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)),
+    conic-gradient(from var(--ask-a), var(--chrome-liquid));
+  
+  animation: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite paused;
+}
+html.is-live:root:root:root .ask-pill::before { animation-play-state: running; }
+:root:root:root:root .ask-send {
+  position: relative; isolation: isolate; border: 0;
+  background: linear-gradient(180deg, var(--white) 0%, var(--gray-100) 46%, var(--gray-300) 100%);
+  box-shadow: 0 0 0 2px var(--gray-700), 0 6px 14px -6px var(--alpha-black-55);
+}
+:root:root:root:root .ask-send::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; padding: 2.5px; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)),
+    conic-gradient(from var(--ask-a), var(--chrome-liquid));
+  -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite;
+}
+@media (prefers-reduced-motion: reduce) { :root:root:root:root :is(.ask-pill, .ask-send)::before { animation: none; } }
