@@ -8222,18 +8222,16 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 .ask-mail-row button { flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-sm); background: var(--blue-500); color: var(--white); font: inherit; font-weight: 500; cursor: pointer; }
 .ask-mail-n { color: var(--text); font-size: .8125rem; }
 .ask-mail.is-done { color: var(--text); }
-/* B + C. Buttons: one height per size (44 on phones, 48 from tablet up; the header button 44 everywhere). A trailing
+/* B + C. Buttons: 44 high at every width (48 from tablet up until 2 Dec 2026). A trailing
    arrow sits as far from the edge as from the top and bottom (20 icon in 44 = 12; 24 icon in 48 = 12), 8px from the
    words; the text side is a touch wider (16 on phones, 20 from tablet up). Text-only buttons: the text side both ways. */
 :root:root:root .hero2-btn, :root:root:root .hero3 .hero2-btn, :root:root:root .head-nav a.hero2-btn, :root:root:root .mega a.hero2-btn, :root:root:root .site-footer a.hero2-btn, :root:root:root .eb-bar .hero2-btn { min-height: 44px; height: auto; padding: 0 16px; }
 :root:root:root :is(.hero2-btn, .head-cta):has(> svg:last-child):not(:has(.call-ico-lead)) { padding-right: 12px; }
 :root:root:root :is(.hero2-btn, .head-cta) > svg:last-child:not(.call-ico-lead) { flex: none; width: 20px; height: 20px; margin-left: 8px; margin-right: 0; }
 :root:root:root .head-cta, :root:root:root .head-end .head-cta { min-height: 44px; padding-left: 16px; }
-@media (min-width: 641px) {
-  :root:root:root .hero2-btn, :root:root:root .hero3 .hero2-btn, :root:root:root .head-nav a.hero2-btn, :root:root:root .mega a.hero2-btn, :root:root:root .site-footer a.hero2-btn, :root:root:root .eb-bar .hero2-btn { min-height: 48px; padding: 0 20px; }
-  :root:root:root .hero2-btn:has(> svg:last-child):not(:has(.call-ico-lead)) { padding-right: 12px; }
-  :root:root:root .hero2-btn > svg:last-child:not(.call-ico-lead) { width: 24px; height: 24px; }
-}
+/* One size everywhere since 2 Dec 2026 (owner: "buttons can be slightly more compact and a bit less tall, 44-48px"):
+   44 high, text side 16, arrow side 12 with a 20 icon, on phones and desktop alike; the 48 desktop step is gone. */
+@media (min-width: 641px) { :root:root:root .hero2-btn { font-size: 1rem; } }
 /* Leading icons: Work filters, the case study bar, search fields. Icon 20; edge = space above and below. */
 :root:root .wf-toggle { padding: 0 16px 0 12px; }
 :root:root .wf-toggle > svg { width: 20px; height: 20px; }
