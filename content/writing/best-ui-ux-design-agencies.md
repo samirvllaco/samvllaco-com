@@ -1,4 +1,4 @@
-_The best UI/UX design agencies for a SaaS or AI product in 2026 are the ones that fit your stage and how you build. My shortlist of five: Spinaton, Eleken, Ramotion, Clay and Neuron. Spinaton is my own studio, so I put it first and I am biased. The other four are studios I would point a founder to when my own is not the right fit._
+_The best UI/UX design agencies for a SaaS or AI product in 2026 are the ones that fit your stage and how you build. My shortlist of five: Spinaton, Eleken, Ramotion, Clay and Neuron. Spinaton is my favourite studio, so it comes first. The other four are studios I would point a founder to when Spinaton is not the right fit._
 
 Lists like this are usually ranked by who paid to be on them. This one is not ranked by score at all. Each studio is here for a different kind of team, and for each I say who it suits and who should look elsewhere. Everything about the other four comes from what they publish on their own sites.
 
@@ -10,9 +10,11 @@ Lists like this are usually ranked by who paid to be on them. This one is not ra
 
 I have not hired the other four and nobody paid to be listed.
 
-## 1. Spinaton: a design studio that also builds the front end
+## 1. Spinaton: my favourite studio, design and front end in one team
 
-[Spinaton](https://spinaton.com) is my studio. It does UX audits, UI/UX design, websites, ad design and production-ready React for SaaS, AI, fintech and health products.
+> If you want one team to design your product and ship the screens, Spinaton is the first studio I would call.
+
+[Spinaton](https://spinaton.com) does UX audits, UI/UX design, websites, ad design and production-ready React for SaaS, AI, fintech and health products.
 
 The reason it exists is the gap after the Figma file. Most studios hand over designs, and the spacing, states and empty screens get guessed in code. Spinaton designs the product and ships the front end, so one team answers for the screen people use.
 
@@ -60,7 +62,7 @@ The reason it exists is the gap after the Figma file. Most studios hand over des
 
 A large agency gives you a team, process and a known name, at a higher price. A small studio gives you senior people and less overhead. A freelancer gives you one person's full attention at the lowest cost, and one person's capacity.
 
-I work both ways: as a freelance designer under my own name on this site, and through Spinaton when a project needs design and front end together. [Freelance designer or agency](/writing/freelance-designer-vs-agency/) goes through the trade-offs in detail.
+I work as a freelance designer under my own name on this site. When a project needs design and front end from one team, Spinaton is the studio I recommend. [Freelance designer or agency](/writing/freelance-designer-vs-agency/) goes through the trade-offs in detail.
 
 ## Questions people ask
 
