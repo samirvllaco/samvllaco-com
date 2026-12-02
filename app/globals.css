@@ -9352,3 +9352,7 @@ a.ig-see { text-decoration: none; }
 .sx-pay-msg { display: grid; justify-items: center; gap: 16px; margin: 0; padding: 48px 24px; text-align: center; font-size: .9375rem; color: var(--content-secondary); }
 .sx-pay-msg p { margin: 0; }
 .sx-pay-mount:empty { display: none; }
+
+/* Slop Score result: focus on paying (owner, 2 Dec 2026: "hide the navigation on this page so people focus only on
+   paying"). Only the logo stays; :has() on the server-rendered page class, so nothing shows and then hides. */
+body:has(.sx-rpage) .site-header :is(.top-note, .head-nav, .head-end) { display: none; }
