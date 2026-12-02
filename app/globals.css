@@ -9813,7 +9813,7 @@ html.head-measure .top-note { transition: none !important; }
   
   animation: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite paused;
 }
-html.is-live:root:root:root .ask-pill::before { animation-play-state: running; }
+html.is-live:root:root:root:root:root:root .ask-pill::before { animation-play-state: running; } /* outranks the paused rule above, so the ring turns once the visitor is live */
 :root:root:root:root .ask-send {
   position: relative; isolation: isolate; border: 0;
   background: linear-gradient(180deg, var(--white) 0%, var(--gray-100) 46%, var(--gray-300) 100%);
