@@ -5864,6 +5864,13 @@ html.on-light .edge-blur { opacity: 0; }
   html.is-scrolled.is-down:not(.mega-open) .head-row:not(:hover) .head-nav { animation: nav-compact .35s var(--ease-out) both; }
 }
 @keyframes nav-compact { from { opacity: 0; } to { opacity: 1; } }
+/* Expanding back (scrolling up, or hovering the compact bar): the links wait until the bar has its width, so they never
+   sit over "Sam" or get cut at the edge while it grows (owner, 2 Dec 2026: "fix bug", Sam overlapping Insights). */
+@media (min-width: 1261px) {
+  html.is-scrolled:not(.is-down) .site-header .head-nav > :is(a, .mega-wrap), html.is-scrolled .site-header .head-row:hover .head-nav > :is(a, .mega-wrap) { animation: nav-expand .5s var(--ease-out) both; }
+}
+@keyframes nav-expand { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .site-header .head-nav > :is(a, .mega-wrap) { animation: none !important; } }
 
 /* How I work, right column (owner, 27 Nov 2026: "too much content, I want the design to do the talk", then "for each
    scroll show only one screen, animated, not multiple"): one screen per step. By default a row you swipe, one screen
