@@ -63,3 +63,9 @@ Selected text is white on the button blue #2f6bff everywhere (`::selection` at t
 - A fix for one page outranks the global polish rules: give it higher specificity and keep it after them in `globals.css`. After any global pass (polish, spacing, tokens), re-check the page fixes it touches. Why: a polish rule brought back the 96px band under the Resources intro (owner: "what is this space about?").
 - Keep a running list of every ask in the session (the task list). Before saying done, go through it and mark each one done or say what is missing. Why: asks were dropped through the day (owner: "plenty things from my prompts were not finished ... why you skipped").
 - Check to the size of the change: layout, contrast and ds-lint on the pages it touched; the full crawl (190 pages x 3 sizes, 10+ minutes) only after a global CSS or component change, and in the background while publishing. Why: owner: "what is taking so long".
+
+## Five background grays (owner, 2 Dec 2026, after grok.com/enterprise: "replace every background gray with these five and remove the rest ... we still use white bgs but introduce these grays as system, update all pages")
+- Backgrounds on dark use only `--bg` #0E0E10, `--card` #131316, `--card-2` #18181B, `--raised` #1C1C1F and `--line` #27272B (primitives: gray-950, gray-900, gray-850, gray-800, gray-750; gray-925 equals gray-900 now). `--surface-raised` is `--raised`; `--line` is the solid #27272B.
+- Overlay fills are white at 6% (`--fill`, `--alpha-white-06`), hovers white at 12% (`--fill-hover`, `--alpha-white-12`). Stronger whites (20% and up) are marks, not fills.
+- White bands keep their own light tokens; their dark state (`.is-dim`) uses the same five. Translucent glass (rgba darks for blurred bars) keeps its transparency.
+- Migration of 2 Dec 2026: 69 raw dark grays in backgrounds moved to the nearest of the five, 68 fills to 6%, 24 hovers to 12% (script in the commit message).
