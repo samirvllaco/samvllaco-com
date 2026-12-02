@@ -31,7 +31,7 @@ export default function DirGrid({ cat = null, heading = true }) {
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={cat ? `Search ${name(cat).toLowerCase()}...` : "Search for a tool, plugin or resource..."} />
         </label>
         {cat ? null : (
-          <div className="dir-chips" role="group" aria-label="Filter by category">
+          <div className="dir-chips" role="group" aria-label="Filter by category" data-drag="">
             <button type="button" aria-pressed={pick === "all"} onClick={() => setPick("all")}>All <span>{DIR.length + MINE.length}</span></button>
             {DIR_CATS.map((c) => (
               <button key={c.id} type="button" aria-pressed={pick === c.id} onClick={() => setPick(c.id)}>{c.name} <span>{DIR.filter((d) => d.cat === c.id).length}</span></button>
