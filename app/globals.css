@@ -9756,3 +9756,17 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 /* FAQ card: X and Gmail under the email, like the hire card (owner, 2 Dec 2026); on the white band the wipe is ink. */
 .faq-card .hire-msg { justify-self: stretch; margin-top: 12px; } /* 12 under the email, as the email sits under the button */
 .faq-card .hire-msg a::after { background: color-mix(in srgb, var(--text) 6%, transparent); }
+/* Floating bar spacing (owner, 2 Dec 2026: "navigation top should have less space, similar to the AI button, so top and
+   bottom look intentional"): once scrolled, the top note folds away completely (the 30 Nov darker top bar's min-height
+   had kept 40px of it), so the bar floats 16px under the top of the screen, as the AI key floats 16px above the bottom;
+   inside, 8px round the photo and the button, as round the AI key's face. */
+@media (min-width: 1261px) {
+  :root:root.is-scrolled .top-note { min-height: 0; max-height: 0; padding-block: 0; border-bottom-width: 0; }
+  html.is-scrolled .site-header { top: 16px; }
+  :root:root.is-scrolled .site-header .wrap.head-row { padding-block: 8px; padding-left: 8px; }
+  :root:root.is-scrolled .brand-me { padding-block: 0; padding-left: 0; }
+  :root:root.is-scrolled .brand-me img.brand-face { width: 48px; height: 48px; }
+}
+/* The kept header height is measured with the top note at its full size, not mid-way through unfolding (2 Dec 2026:
+   with the note folding to 0, a measure on the way back to the top caught it half open and drew the line through the nav). */
+html.head-measure .top-note { transition: none !important; }
