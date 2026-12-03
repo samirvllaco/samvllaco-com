@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { reduced } from "../lib/motion";
 import Verified from "./Verified";
 import { useQrZoom } from "./QrZoom";
+import { loadGsap } from "../lib/gsapLoad";
 
 // About: the portrait hangs as a 3D design pass on a lanyard (owner, 1 Dec 2026: "about left side should be a 3D badge",
 // after jagdishm.netlify.app). The pass swings from the top of its strap like a pendulum: scrolling gives it a push,
@@ -12,6 +13,38 @@ import { useQrZoom } from "./QrZoom";
 export default function AboutBadge({ children }) {
   const root = useRef(null);
   const qr = useQrZoom();
+  // QR hover (owner, 3 Dec 2026: "add a super cool hover effect here with gsap"): a camera viewfinder locks on. Four
+  // corner brackets close in from outside onto the code, a blue scan line sweeps down and back over it while the pointer
+  // stays, and the code lifts and leans toward the pointer in 3D. Mouse only; leaving opens the brackets out again and
+  // settles the code. Reduced motion: the brackets fade in place, nothing moves.
+  useEffect(() => {
+    const btn = qr.pic.current;
+    if (!btn || !matchMedia("(hover: hover) and (pointer: fine)").matches) return undefined;
+    let tl = null, scan = null, rx = null, ry = null, g = null, gone = false;
+    const still = reduced();
+    const enter = () => loadGsap().then((gs) => {
+      if (!gs || gone) return; g = gs;
+      const br = btn.querySelectorAll(".bdg-qr-fx b"), line = btn.querySelector(".bdg-qr-fx em"), img = btn.querySelector(".bdg-qr");
+      if (!rx) { rx = g.quickTo(img, "rotationX", { duration: 0.5, ease: "power3.out" }); ry = g.quickTo(img, "rotationY", { duration: 0.5, ease: "power3.out" }); }
+      tl?.kill(); scan?.kill();
+      if (still) { tl = g.to(br, { opacity: 1, duration: 0.2 }); return; }
+      tl = g.timeline()
+        .fromTo(br, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", stagger: 0 }, 0)
+        .to(img, { scale: 1.08, z: 12, duration: 0.35, ease: "power3.out" }, 0);
+      scan = g.fromTo(line, { yPercent: 0, opacity: 0 }, { yPercent: 1700, opacity: 1, duration: 0.9, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 0.15 });
+    });
+    const move = (e) => { if (!rx || still) return; const r = btn.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; ry(x * 24); rx(-y * 24); };
+    const leave = () => {
+      if (!g) return;
+      const br = btn.querySelectorAll(".bdg-qr-fx b"), line = btn.querySelector(".bdg-qr-fx em"), img = btn.querySelector(".bdg-qr");
+      tl?.kill(); scan?.kill();
+      g.to(br, { opacity: 0, scale: still ? 1 : 1.4, duration: 0.2, ease: "power2.in" });
+      g.to(line, { opacity: 0, duration: 0.15 });
+      g.to(img, { scale: 1, z: 0, rotationX: 0, rotationY: 0, duration: 0.4, ease: "power3.out" });
+    };
+    btn.addEventListener("pointerenter", enter); btn.addEventListener("pointermove", move); btn.addEventListener("pointerleave", leave);
+    return () => { gone = true; tl?.kill(); scan?.kill(); btn.removeEventListener("pointerenter", enter); btn.removeEventListener("pointermove", move); btn.removeEventListener("pointerleave", leave); };
+  }, [qr.pic]);
   // The photo follows the pointer (owner, 3 Dec 2026: "smooth frames looking left, middle to right following cursor";
   // then "make it smooth, bg stays the same, only the man changes"). 67 frames of one head turn from the two Higgsfield
   // clips, eyes open only, the man cut out and laid on one background plate (scripts/turn-frames.py), in a 9x8 sprite.
@@ -199,6 +232,7 @@ export default function AboutBadge({ children }) {
             <button type="button" className="bdg-qr-btn" ref={qr.pic} onClick={qr.open} aria-haspopup="dialog">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="bdg-qr" src="/cal-qr.svg?v=1" width="64" height="64" alt="" loading="lazy" draggable={false} />
+              <i className="bdg-qr-fx" aria-hidden="true"><b /><b /><b /><b /><em /></i>
               <span className="sr-only">Show the booking QR code larger</span>
             </button>
           </div>

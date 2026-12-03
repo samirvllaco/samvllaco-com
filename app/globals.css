@@ -10609,3 +10609,13 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 @media (max-width: 720px) { :root:root:root .dir-tools.ig2-bar .dir-search { width: 100%; } }
 :root:root:root:root .rs-dir .dir-tools.ig2-bar { margin-top: 0; }
 :root:root:root .rs-dir .dir-more { text-align: left; }
+/* QR viewfinder on hover (AboutBadge, GSAP): corner brackets in the brand blue, a soft scan line, the code in 3D. */
+.bdg-qr-btn { position: relative; perspective: 240px; }
+.bdg-qr { transform-style: preserve-3d; }
+.bdg-qr-fx { position: absolute; inset: -6px; pointer-events: none; }
+.bdg-qr-fx b { position: absolute; width: 12px; height: 12px; opacity: 0; border: 2px solid var(--blue-500); }
+.bdg-qr-fx b:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 4px; transform-origin: 100% 100%; }
+.bdg-qr-fx b:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 4px; transform-origin: 0 100%; }
+.bdg-qr-fx b:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 4px; transform-origin: 100% 0; }
+.bdg-qr-fx b:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 4px; transform-origin: 0 0; }
+.bdg-qr-fx em { position: absolute; left: 4px; right: 4px; top: 4px; height: 4px; opacity: 0; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--blue-500), transparent); box-shadow: 0 0 8px var(--alpha-blue-60); }
