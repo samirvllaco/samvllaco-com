@@ -10729,5 +10729,5 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
    own rounded alpha, with no box radius or ring round it (the ring sat outside the logo's own corners and read as a
    second frame). */
 :root:root:root:root .pa-meta { grid-template-columns: 40px minmax(0, 1fr) auto; }
-:root:root:root:root .pa-meta > .pa-logo { width: 40px; height: 40px; aspect-ratio: 1; border-radius: 0; box-shadow: none; object-fit: contain; }
+:root:root:root:root .pa-meta > .pa-logo { width: 40px; height: 40px; aspect-ratio: 1; border-radius: var(--r-sm); box-shadow: none; object-fit: contain; }
 :root:root:root:root .pa-meta > .pa-ico:not(.pa-logo) { width: 40px; height: 40px; font-size: 1.125rem; }
