@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { feel } from "../lib/feel";
 
 // "Send your requests" queue, live (owner, 3 Dec 2026: "on this card add all updates animation and all Emil skills we used
 // for tooltips"). One beat repeats while the card is on screen after the first interaction:
@@ -25,36 +26,39 @@ export default function BoardLive() {
   useEffect(() => {
     const el = root.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let on = false, live = document.documentElement.classList.contains("is-live"), t = 0, cur = 2, beat = 0;
-    const run = () => {
-      clearTimeout(t);
-      if (!on || !live) return;
+    let t = 0, cur = 2, beat = 0, stage = 0;
+    const on = () => el.hasAttribute("data-on") && document.documentElement.classList.contains("is-live");
+    // stage 0 working, 1 just finished, 2 moving up
+    const finish = () => {
+      clearTimeout(t); stage = 1; setPh(1); beat++;
+      const [name, d] = REQS[cur % L];
+      setLoom({ k: beat, t: `${name}, ready to review`, d });
       t = setTimeout(() => {
-        setPh(1); beat++;
-        const [name, d] = REQS[cur % L];
-        setLoom({ k: beat, t: `${name}, ready to review`, d });
-        t = setTimeout(() => {
-          setPh(2);
-          t = setTimeout(() => { cur++; setN(cur); setPh(0); run(); }, 560);
-        }, 1800);
-      }, 2600);
+        stage = 2; setPh(2);
+        t = setTimeout(() => { cur++; stage = 0; setN(cur); setPh(0); run(2600); }, 560);
+      }, 1800);
     };
-    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) run(); else clearTimeout(t); }, { threshold: 0.3 });
-    io.observe(el);
-    const wake = () => { live = true; run(); };
-    const mo = new MutationObserver(() => { if (!live && document.documentElement.classList.contains("is-live")) wake(); });
+    const run = (wait) => { clearTimeout(t); if (on() && stage === 0) t = setTimeout(finish, wait); };
+    // The scene comes on: the first request finishes soon, so the story starts while you look at it.
+    const mo = new MutationObserver(() => { if (on()) run(1400); else clearTimeout(t); });
+    mo.observe(el, { attributes: true, attributeFilter: ["data-on"] });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => { clearTimeout(t); io.disconnect(); mo.disconnect(); };
+    // A click on the queue finishes the request in progress now (owner: "more interactive").
+    const q = el.querySelector(".hx-q");
+    const click = (e) => { e.preventDefault(); e.stopPropagation(); if (stage === 0) { feel.tick(); finish(); } };
+    q?.addEventListener("click", click);
+    run(1400);
+    return () => { clearTimeout(t); mo.disconnect(); q?.removeEventListener("click", click); };
   }, []);
   // five rows: two done, the one in progress, one waiting, and one more below the window for the move up
   const rows = [-2, -1, 0, 1, 2].map((o) => REQS[(n + o + L) % L][0]);
   const state = (k) => (k < 2 || (k === 2 && ph > 0) ? "done" : (k === 2 && ph === 0) || (k === 3 && ph > 0) ? "now" : "wait");
   return (
     <span className="hx hx-board" ref={root} aria-hidden="true">
-      <span className="hx-msg"><Face /><span>On it. Here is the queue, one request at a time.</span></span>
+      <span className="hx-msg"><Face /><span>Send requests here. I take them one at a time, top to bottom.</span></span>
       <span className="hx-card hx-plan">
         <span className="hx-k">Requests · 4</span>
-        <span className={`hx-q${ph === 2 ? " is-up" : ""}`} data-now={ph === 0 ? 2 : 3}>
+        <span data-hx="queue" className={`hx-q${ph === 2 ? " is-up" : ""}`} data-now={ph === 0 ? 2 : 3}>
           <i className="hx-band" key={`b${n}`} />
           {rows.map((r, k) => {
             const s = state(k);

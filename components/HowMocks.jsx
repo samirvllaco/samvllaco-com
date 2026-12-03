@@ -26,17 +26,23 @@ const Steps = ({ title, items }) => (
   </span>
 );
 
+// One workflow told across the three How I work screens (owner, 3 Dec 2026: "all cards on scroll appear as story
+// telling ... it should feel like we are demonstrating the same workflow", "more interactive, easy to understand",
+// "use empirical data"): you book Tue 4:00 PM, "Onboarding flow" is the request in progress on the board, and the same
+// flow lands in your Figma 46 hours after it was sent (the promise is 48). Each scene plays its story once when it
+// comes on screen ([data-on], set by HowIWorkMotion on the pinned stage and by HxPlay elsewhere); its parts can be
+// clicked (data-hx): pick another day or time, move the queue, select another screen. Clicks stay inside the picture.
 export function Booking() {
   return (
     <span className="hx hx-book" aria-hidden="true">
       <span className="hx-msg"><Face /><span>Tell me about your product. Pick a time, it takes 30 minutes.</span></span>
       <span className="hx-card hx-cal">
         <span className="hx-k">Product strategy call · 30 min</span>
-        <span className="hx-days">{["Mon 1", "Tue 2", "Wed 3", "Thu 4"].map((d, k) => <span key={d} className={k === 1 ? "is-on" : undefined}>{d}</span>)}</span>
-        <span className="hx-slots"><span>3:00 PM</span><span className="hx-pick">4:00 PM</span><span>5:00 PM</span></span>
+        <span className="hx-days">{["Mon 1", "Tue 2", "Wed 3", "Thu 4"].map((d, k) => <span key={d} data-hx="day" className={k === 1 ? "is-on" : undefined}>{d}</span>)}</span>
+        <span className="hx-slots">{["3:00 PM", "4:00 PM", "5:00 PM"].map((t, k) => <span key={t} data-hx="slot" className={k === 1 ? "hx-pick is-on" : undefined}>{t}</span>)}</span>
         <Cursor cls="hx-cur-book" />
       </span>
-      <span className="hx-toast"><Check /><b>Booked: Tue 4:00 PM</b><span>Fixed price in writing after the call</span></span>
+      <span className="hx-toast"><Check /><b>Booked: <span data-hx-out="when">Tue 4:00 PM</span></b><span>Fixed price in writing after the call</span></span>
     </span>
   );
 }
@@ -49,18 +55,20 @@ export function Board() {
 export function Figma() {
   return (
     <span className="hx hx-canvas" aria-hidden="true">
+      <span className="hx-msg"><Face /><span>Onboarding flow is in your Figma, with a Loom.</span></span>
       <span className="hx-card hx-board-c">
-        <span className="hx-top"><span><b>Onboarding</b><span className="hx-live"><i />Live · 4/6</span></span><span className="hx-chip">Delivered in 46h</span></span>
+        <span className="hx-top"><span><b>Onboarding flow</b><span className="hx-live"><i />Your Figma · 3 screens</span></span><span className="hx-chip">Delivered in <b data-hx-out="hours">46</b>h</span></span>
         <span className="hx-frames">
           {["sprint", "redesign", "doc"].map((k) => (
-            <span key={k} className={`hx-frame hx-frame-${k}`}>
+            <span key={k} data-hx="frame" className={`hx-frame hx-frame-${k}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/work/hw/${k}-l.webp?v=3`} width="1120" height="700" alt="" loading="lazy" decoding="async" />
             </span>
           ))}
-          <span className="hx-sel" data-track=""><i /><i /><i /><i /><em>Screen 2 · 1440</em></span>
+          <span className="hx-sel" data-track=""><i /><i /><i /><i /><em>Screen <span data-hx-out="screen">2</span> · 1440</em></span>
           <Cursor cls="hx-cur-sel" />
         </span>
+        <span className="hx-sla"><span className="hx-sla-k">Request sent</span><span className="hx-sla-bar"><i /></span><span className="hx-sla-k">46h of 48h</span></span>
       </span>
     </span>
   );

@@ -42,6 +42,8 @@ export default function HowIWorkMotion() {
       if (!g || !cards.length || k === shown) return;
       const from = shown, fwd = k > from;
       shown = k;
+      // The scene shown plays its story (HowMocks, HxPlay): only one scene is on at a time.
+      cards.forEach((c, n) => c.querySelector(".hx")?.toggleAttribute("data-on", n === k));
       cards.forEach((c, n) => { c.style.zIndex = n === k ? 2 : n === from ? 1 : 0; });
       const inc = cards[k], out = from >= 0 ? cards[from] : null;
       if (from < 0) { cards.forEach((c, n) => g.set(c, { clipPath: n === k ? "inset(0% 0 0% 0 round 8px)" : "inset(100% 0 0% 0 round 8px)" })); return; }
@@ -57,7 +59,7 @@ export default function HowIWorkMotion() {
     };
     const takeOver = (on) => {
       hw.classList.toggle("hw-gs", on);
-      if (!on) { cards.forEach((c) => { c.style.removeProperty("clip-path"); c.style.removeProperty("z-index"); c.style.removeProperty("scale"); c.style.removeProperty("transform"); }); shown = -1; }
+      if (!on) { cards.forEach((c) => { c.querySelector(".hx")?.removeAttribute("data-on"); c.style.removeProperty("clip-path"); c.style.removeProperty("z-index"); c.style.removeProperty("scale"); c.style.removeProperty("transform"); }); shown = -1; }
     };
 
     const centre = () => {

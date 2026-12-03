@@ -17,10 +17,11 @@ const GradHover = dynamic(() => import("./GradHover"), { ssr: false });
 const FormFocus = dynamic(() => import("./FormFocus"), { ssr: false });
 const ShotZoom = dynamic(() => import("./ShotZoom"), { ssr: false });
 const FaqFit = dynamic(() => import("./FaqFit"), { ssr: false });
+const HxPlay = dynamic(() => import("./HxPlay"), { ssr: false });
 
 export default function LazyExtras() {
   // The service worker retries a page or file Cloudflare answers 5xx for, and shows the last good copy of a page that
   // still fails (public/sw.js; owner, 3 Dec 2026: "fix forever").
   useEffect(() => { if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {}); }, []);
-  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><AskSam /><DragScroll /><WidgetLoops /><HeadReveal /><CtaNudge /><GradHover /><FormFocus /><ShotZoom /><FaqFit /></>);
+  return (<><SmoothScroll /><ActiveNav /><ToTop />{/* The ebook bubble is off on every page (owner, 28 Nov 2026: "hide completely from all pages") */}<Delight /><AskSam /><DragScroll /><WidgetLoops /><HeadReveal /><CtaNudge /><GradHover /><FormFocus /><ShotZoom /><FaqFit /><HxPlay /></>);
 }
