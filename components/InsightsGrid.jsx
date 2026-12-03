@@ -1,4 +1,5 @@
 "use client";
+import { centerChip } from "../lib/motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
@@ -171,7 +172,7 @@ export default function InsightsGrid({ head, meta = {} }) {
             </div>
           ) : null}
         </div>
-        <div className="dir-chips ig2-chips" role="group" aria-label="Topics" data-drag="">
+        <div className="dir-chips ig2-chips" role="group" aria-label="Topics" data-drag="" onClick={centerChip}>
           <button type="button" aria-pressed={!cat} onClick={() => setCat("")}>All <span>{ARTICLES.length}</span></button>
           {CATS.map(([c, n]) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(cat === c ? "" : c)}>{c} <span>{n}</span></button>)}
         </div>
