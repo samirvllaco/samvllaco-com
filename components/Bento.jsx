@@ -148,7 +148,7 @@ export default function Bento() {
             <h3>A 30-min call</h3>
             <p>30 minutes, just you and me. You leave with a plan for your product and a fixed price.</p>
           </div>
-          <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/">Book a call</Link>
+          <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/book/">Book a call</Link>
         </div>
       </div>
       <BentoLazy />

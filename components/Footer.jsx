@@ -10,6 +10,7 @@ import RouteHide, { RouteOnly } from "./RouteHide";
 import ScreenWall from "./ScreenWall";
 import { INDUSTRIES } from "../lib/industries";
 import Verified from "./Verified";
+import FootRibbon from "./FootRibbon";
 
 // 16 point scalloped seal, drawn once and filled with a shared gold gradient
 function sealPath() {
@@ -115,6 +116,7 @@ export default function Footer() {
           </div>
         </>} />
       </RouteOnly>
+      <FootRibbon />
       <div className="wrap">
         {SHOW_CERTS ? (
         <div className="certs" role="group" aria-label="Certificates">

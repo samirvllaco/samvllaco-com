@@ -363,6 +363,7 @@ export default function AskSam() {
             </button>
           </header>
           <div ref={list} className="ask-list" aria-live="polite" onScroll={(e) => { if (performance.now() < auto.current) return; const el = e.currentTarget; follow.current = el.scrollHeight - el.clientHeight - el.scrollTop < 48; }}>
+            {msgs.length ? null : <div className="ask-orb" aria-hidden="true"><i /></div>}
             <p className="ask-msg is-ai">Hi. Ask me about Sam's services, prices, process or past work.</p>
             {msgs.map((m, i) => (
               <div key={i} className={`ask-turn ${m.role === "user" ? "is-me" : "is-ai"}`}>
