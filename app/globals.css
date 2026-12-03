@@ -10547,3 +10547,34 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 @keyframes hx-cur-in { from { opacity: 0; transform: translate(-60%, -30%); } }
 @keyframes hx-fill { from { transform: scaleX(0); } }
 @container (max-height: 300px) { .hx-canvas .hx-sla { display: none; } }
+
+/* Bento, compact with a pattern (owner, 3 Dec 2026: "make this smaller height more compact and add pattern", with a
+   reference card: a fine grain over a lit surface and the arch cut round the sphere). Every cell keeps its parts but
+   loses the air: the ball and its socket are smaller (208), the promise and the stat cells sit on 32 / 24 padding, the
+   stat number sits beside its label, Design and Build put the icon beside the title, the toolbox drops its line.
+   The pattern is the page's own grain tile, a little stronger, on the bento cells only, over a soft light from the top
+   (a brand-blue wash on the promise, white elsewhere); this one card set gets grain on purpose (the 2 Dec rule keeps
+   other cards clean). The ring in the well is the reference's lettered arch. 747 to about 550 tall at 1440. */
+.bx2 { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root:root .bx2 .bx2-c { background: var(--grain) 0 0 / 160px 160px, radial-gradient(120% 70% at 50% 0%, var(--alpha-white-04), transparent 70%), var(--page); }
+:root:root .bx2 .bx2-a { background: var(--grain) 0 0 / 160px 160px, radial-gradient(90% 80% at 50% 0%, color-mix(in srgb, var(--blue-500) 12%, transparent), transparent 70%), var(--page); }
+@media (min-width: 1100px) {
+  .bx2 { --sock: 208px; --moat: 12px; }
+  :root:root .bx2 .bx2-a { padding: 32px 32px calc(var(--sock) / 2 + var(--moat) + 16px); }
+  :root:root .bx2 .bx2-a .bx2-txt h3 { font-size: 1.75rem; line-height: 36px; }
+  :root:root .bx2 .bx2-s { padding: 24px; gap: 12px; }
+  :root:root .bx2 .bx2-s .bx2-vis { min-height: 0; }
+  :root:root .bx2 .bx2-n { display: flex; align-items: baseline; gap: 12px; }
+  :root:root .bx2 .bx2-n > b { font-size: 2rem; line-height: 40px; }
+  :root:root .bx2 .bg-gauge { width: min(100%, 200px); padding-bottom: 0; }
+  :root:root .bx2 .bx2-half { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 8px; min-height: 0; padding: calc(var(--sock) / 2 + var(--moat) + 16px) 24px 24px; }
+  :root:root .bx2 .bx2-half .bx2-txt { display: contents; }
+  :root:root .bx2 .bx2-half .bx2-txt h3 { grid-column: 2; }
+  :root:root .bx2 .bx2-half .bx2-txt p { grid-column: 1 / -1; }
+  :root:root .bx2 .bx2-nx { padding: 24px; gap: 16px; }
+  :root:root:root .bx2 .bx2-t.bx2-te { padding: 24px; gap: 8px 24px; }
+  :root:root:root .bx2 .bx2-te > .bx2-txt > p { display: none; }
+  :root:root:root .bx2 .bx2-te > .bx2-txt > :not(.bx2-k, h3, p) { grid-row: 3; margin-top: 4px; }
+  :root:root:root .bx2 .bx2-te > :last-child:not(.bx2-txt) { grid-row: 4; margin-top: 8px; }
+  .bx2-x .bx2-tr { left: 44px; } .bx2-y .bx2-tr { right: 44px; }
+}
