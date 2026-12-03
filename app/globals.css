@@ -10759,3 +10759,18 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
    follow same border radius"): it runs out to the bar's 8px page-coloured ring on both sides, its foot takes the ring's
    radius (--r-card + 8), and its hairline stays inside, level with the cards. Label still level with the search icon. */
 :root:root:root .ig2-tsec > .ig2-h::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 1px; background: var(--line); pointer-events: none; }
+
+/* Insights top block (owner, 4 Dec 2026): Top lists shows four, the newsletter takes the space of the other four and
+   fills the column so its foot meets the other two columns; the big card carries Sam's face and name over its date. */
+:root:root .ig2-sub { display: grid; align-content: space-between; gap: 16px; flex: 1 1 auto; margin-top: 8px; padding: 24px; overflow: visible; }
+:root:root .ig2-sub p { margin: 0; }
+.ig2-sub-h { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
+.ig2-sub-p { margin-top: 8px !important; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
+.ig2-sub .end-sub { margin: 0; }
+.ig2-sub .end-sub-row { flex-direction: column; gap: 8px; }
+.ig2-sub .end-sub-row > .hero2-btn { width: 100%; }
+.ig-card .ig-by { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.ig-card .ig-by > img { flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); object-fit: cover; }
+.ig-card .ig-by > span { display: grid; gap: 4px; }
+.ig-card .ig-by b { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; line-height: 1.25rem; font-weight: 500; color: var(--text); }
+:root:root .ig-card .ig-by .ig2-meta { margin: 0; }

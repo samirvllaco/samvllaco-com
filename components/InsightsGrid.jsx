@@ -3,6 +3,8 @@ import { centerChip } from "../lib/motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
+import Verified from "./Verified";
+import EndSubscribe from "./EndSubscribe";
 import PageHead from "./PageHead";
 import { ARTICLES, articleLink } from "../lib/site";
 
@@ -41,7 +43,9 @@ function Meta({ m, short = false }) {
   );
 }
 
-function Card({ a, big = false, eager = false, meta }) {
+// cat={false} in a topic row: the row head already names the topic (owner, 4 Dec 2026: it showed three times). The big
+// card carries Sam's face and name over its date (owner, same day: "add my picture on big thumbnails").
+function Card({ a, big = false, eager = false, meta, cat = true }) {
   const l = articleLink(a);
   return (
     <a className={`blog-card ig-card${big ? " is-big" : ""}`} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
@@ -50,10 +54,16 @@ function Card({ a, big = false, eager = false, meta }) {
         <img src={a.cover} width="1400" height="788" alt={a.coverAlt} loading={eager ? "eager" : "lazy"} fetchPriority={big ? "high" : undefined} decoding="async" />
         <FollowTag label={l.label} />
       </span>
-      <span className="blog-meta"><span>{a.category}</span></span>
+      {cat ? <span className="blog-meta"><span>{a.category}</span></span> : null}
       <span className="blog-title">{a.short}</span>
       {big && a.summary ? <span className="ig-sum">{a.summary}</span> : null}
-      <Meta m={meta} />
+      {big ? (
+        <span className="ig-by">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/sam-face-144.webp?v=1" width="32" height="32" alt="" decoding="async" />
+          <span><b>Sam Vllaco<Verified size={16} /></b><Meta m={meta} /></span>
+        </span>
+      ) : <Meta m={meta} />}
       {l.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
     </a>
   );
@@ -142,7 +152,8 @@ export default function InsightsGrid({ head, meta = {} }) {
   const [first, ...four] = take(ARTICLES, 5);
   const leadIds = top.length ? top : START;
   const lead = take(leadIds.map((id) => ARTICLES.find((a) => a.slug === id)).filter(Boolean), 8);
-  const lists = take(ARTICLES.filter(COLS[1][2]), 8);
+  // Top lists keeps four; the newsletter takes the space of the other four (owner, 4 Dec 2026).
+  const lists = take(ARTICLES.filter(COLS[1][2]), 4);
   // Every topic as a full-width row (same Loom: "horizontal full width ... expand or collapse"): stories not shown above
   // come first; the first row shows, Show all opens the rest in place.
   const fresh = (l) => [...l.filter((a) => !seen.has(keyOf(a))), ...l.filter((a) => seen.has(keyOf(a)))];
@@ -196,6 +207,13 @@ export default function InsightsGrid({ head, meta = {} }) {
             <div className="ig2-col" aria-labelledby="ig2-lists">
               <Head id="ig2-lists" title="Top lists" />
               <div className="ig2-lines">{lists.map((a) => <Line key={keyOf(a)} a={a} />)}</div>
+              <div className="ig2-sub lit-card">
+                <div>
+                  <p className="ig2-sub-h">Get the next story by email</p>
+                  <p className="ig2-sub-p">Plus two free tools when you join: the Anti AI Slop UI skill and the DESIGN.md generator.</p>
+                </div>
+                <EndSubscribe lead={false} uid="ig2" />
+              </div>
             </div>
           </div>
           {topics.map(([c, n, r]) => {
@@ -203,7 +221,7 @@ export default function InsightsGrid({ head, meta = {} }) {
             return (
               <section className="ig2-tsec" key={c} aria-labelledby={id}>
                 <Head id={id} title={c} count={n} open={on} ctl={`${id}-g`} onToggle={n > 4 ? () => setOpen((o) => ({ ...o, [c]: !o[c] })) : null} />
-                <div className={`ig2-tgrid${on ? " is-open" : ""}`} id={`${id}-g`}>{r.map((a) => <Card key={keyOf(a)} a={a} meta={meta[a.slug]} />)}</div>
+                <div className={`ig2-tgrid${on ? " is-open" : ""}`} id={`${id}-g`}>{r.map((a) => <Card key={keyOf(a)} a={a} meta={meta[a.slug]} cat={c === "More topics"} />)}</div>
               </section>
             );
           })}
