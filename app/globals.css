@@ -10710,3 +10710,17 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .bb-close-head p { max-width: var(--prose); font-size: var(--fs-lede); line-height: 1.556; color: var(--muted); }
 .bb-close-head a { color: var(--text); text-decoration: underline; text-decoration-color: var(--alpha-white-20); text-underline-offset: 3px; transition: text-decoration-color .25s var(--ease-out); }
 .bb-close-head a:hover { text-decoration-color: currentColor; }
+
+/* Reviews: score and arrows under the intro; project leads each card; arrows take the rows off the scroll timeline. */
+.tm-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 var(--gap-grid, 20px); }
+.tm-score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: .9375rem; line-height: 1.5rem; color: var(--muted); }
+.tm-score b { font-weight: 500; color: var(--text); }
+.tm-score .tm-stars { display: inline-flex; gap: 2px; }
+.tm-nav { display: flex; gap: 8px; }
+:root:root:root .tm-track > .tm-card .tm-top { order: -1; margin: 0; padding: 0 0 4px; border: 0; }
+:root:root:root .bx-sec.tm-manual .tm-track { animation: none; transform: none; }
+:root:root:root .bx-sec.tm-manual .tm-row { overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); }
+@media (max-width: 720px) { .tm-nav { display: none; } }
+:root:root:root .bx-sec > .bx-lede:has(+ .tm-bar) { margin-bottom: var(--gap-title, 32px); }
+@media (min-width: 721px) { :root:root:root .bx-sec > .tm-bar { margin-top: -10px; } } /* the 44px arrows centre the 24px score line: pull back the 10px so the score sits --gap-title under the lede */
+:root:root:root .tm-track > .tm-card .tm-tags { margin-top: auto; }
