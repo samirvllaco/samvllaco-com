@@ -6783,10 +6783,29 @@ a.wd-vis { display: block; color: inherit; text-decoration: none; }
 :root:root .bx2 .bx2-a { grid-area: a; display: flex; flex-direction: column; gap: 24px; padding: 32px; }
 .bx2-a .bx2-txt h3 { font-size: 1.75rem; line-height: 1.2857; }
 .bs-stage { position: relative; flex: 1; min-height: 340px; container-type: size; isolation: isolate; }
-.bs-ball { position: absolute; left: 50%; top: 50%; z-index: 2; display: block; width: min(66cqh, 52cqw); height: auto; aspect-ratio: 1; translate: -50% -50%; }
-.bs-chips { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.bs-chip { position: absolute; left: 0; top: 0; z-index: 3; padding: 4px 12px; min-height: 32px; display: inline-flex; align-items: center; border-radius: var(--r-sm); background: var(--gray-850); box-shadow: inset 0 0 0 1px var(--alpha-white-12); color: var(--text); font-size: .8125rem; line-height: 1.385; font-weight: 500; letter-spacing: -.011em; white-space: nowrap; will-change: transform; }
-.bs-chip.is-back { z-index: 1; }
+/* The ball in its socket (owner, 3 Dec 2026, after a bento reference: an orb seated in carved cards, a ring of text, traces
+   into it). The socket is a well cut into the cell: darker than the cell, an inner shadow at the top, a lit lip at the
+   foot and a fine chrome rim; the ring of words sits in the well round the ball. Traces from the four corner chips run
+   toward the middle and pass under the socket, and a light flows along them into the ball. */
+.bs-socket { position: absolute; left: 50%; top: 50%; z-index: 2; width: min(78cqh, 60cqw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--blue-500) 8%, transparent), transparent 70%), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--card) 40%, var(--black)) 55%, var(--bg) 100%); box-shadow: inset 0 8px 16px -4px var(--alpha-black-70), inset 0 -1px 0 var(--alpha-white-10), 0 0 0 1px var(--alpha-white-08), 0 0 0 8px color-mix(in srgb, var(--card) 70%, var(--black)), 0 0 0 9px var(--alpha-white-06), 0 24px 48px -16px var(--alpha-black-70); }
+.bs-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: bs-ring 90s linear infinite; }
+.bs-ring text { fill: var(--gray-500); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 7.5px; letter-spacing: .12em; }
+html:not(.is-live) .bs-ring, .bx2:not(.is-in) .bs-ring { animation-play-state: paused; }
+@keyframes bs-ring { to { rotate: 1turn; } }
+.bs-ball { position: absolute; left: 50%; top: 50%; z-index: 2; display: block; width: 74%; height: auto; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; cursor: pointer; }
+.bs-traces { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; }
+.bs-traces path { fill: none; stroke: var(--alpha-white-12); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.bs-traces .flow { stroke: var(--blue-300); stroke-dasharray: 4 96; stroke-dashoffset: 0; opacity: .8; filter: drop-shadow(0 0 3px var(--blue-500)); animation: bs-flow 3.2s cubic-bezier(.4, 0, .2, 1) infinite; }
+.bs-traces g:nth-child(2) .flow { animation-delay: -.8s; } .bs-traces g:nth-child(3) .flow { animation-delay: -1.6s; } .bs-traces g:nth-child(4) .flow { animation-delay: -2.4s; }
+html:not(.is-live) .bs-traces .flow, .bx2:not(.is-in) .bs-traces .flow { animation-play-state: paused; }
+@keyframes bs-flow { from { stroke-dashoffset: 4; } to { stroke-dashoffset: -60; } }
+.bs-chips { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+:root:root .bs-chip { translate: -50% -50%; background: linear-gradient(180deg, var(--gray-800), var(--gray-850)); box-shadow: inset 0 1px 0 var(--alpha-white-10), inset 0 0 0 1px var(--alpha-white-12), 0 4px 12px -4px var(--alpha-black-60); }
+:root:root .bs-chip::before { content: ""; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--blue-300); box-shadow: 0 0 6px color-mix(in srgb, var(--blue-500) 60%, transparent); }
+.bs-c0 { left: 14%; top: 22%; } .bs-c1 { left: 14%; top: 78%; } .bs-c2 { left: 86%; top: 22%; } .bs-c3 { left: 86%; top: 78%; }
+@media (prefers-reduced-motion: reduce) { .bs-ring, .bs-traces .flow { animation: none; } }
+@media (max-width: 719px) { .bs-socket { width: min(78cqh, 50cqw); } }
+.bs-chip { position: absolute; z-index: 3; padding: 4px 12px; min-height: 32px; display: inline-flex; align-items: center; border-radius: var(--r-sm); background: var(--gray-850); box-shadow: inset 0 0 0 1px var(--alpha-white-12); color: var(--text); font-size: .8125rem; line-height: 1.385; font-weight: 500; letter-spacing: -.011em; white-space: nowrap; will-change: transform; }
 /* Stat cells */
 :root:root .bx2 .bx2-s { display: flex; flex-direction: column; gap: 16px; min-height: 280px; }
 :root:root .bx2 .bx2-b { grid-area: b; } :root:root .bx2 .bx2-cl { grid-area: c; } :root:root .bx2 .bx2-d { grid-area: d; } :root:root .bx2 .bx2-e { grid-area: e; }

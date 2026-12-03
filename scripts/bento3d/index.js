@@ -2,9 +2,11 @@
 // One scene: a liquid-metal ball in the big cell, the chrome of the Ask Sam's AI key (white, silver, graphite and a touch
 // of ice blue, with a faint rose and blue fringe). The surface flows slowly (vertex noise, normals rebuilt in the shader),
 // the studio it reflects turns, so light sweeps round it like the key's conic sweep, and it leans toward the pointer.
+// Fluid and interactive (owner, 3 Dec 2026: "chrome metal liquid like the AI animation, interactive fluid"): the metal
+// swells toward the pointer like a drop drawn to a finger, and a click or tap sends a ripple across it from that point.
 // Built with `node scripts/bento3d/build.mjs` into public/vendor/bento3d-<n>.js (three is tree-shaken into it).
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Mesh, SphereGeometry, BoxGeometry, MeshPhysicalMaterial, MeshBasicMaterial,
+  Vector3, WebGLRenderer, Scene, PerspectiveCamera, Mesh, SphereGeometry, BoxGeometry, MeshPhysicalMaterial, MeshBasicMaterial,
   Color, PMREMGenerator, SRGBColorSpace, ACESFilmicToneMapping, Vector2, BackSide, Euler,
 } from "three";
 
@@ -35,9 +37,15 @@ function studio(renderer) {
 // Liquid surface: a smooth 3D noise (sum of sines) pushes each vertex along its direction; the normal is rebuilt from
 // two nearby points so the reflections flow with it.
 const NOISE = /* glsl */ `
-uniform float uT; uniform float uAmp;
+uniform float uT; uniform float uAmp; uniform vec3 uP; uniform float uPush; uniform vec3 uRP; uniform float uRip;
 float nz(vec3 p){ return sin(p.x*1.9+uT)*sin(p.y*1.5-uT*.7)*.5 + sin(p.y*2.6+p.z*1.3+uT*1.1)*.3 + sin(p.z*3.1-p.x*2.2-uT*.5)*.2; }
-vec3 shape(vec3 p){ vec3 d = normalize(p); return d * (1.0 + uAmp * nz(d*1.6)); }
+vec3 shape(vec3 p){
+  vec3 d = normalize(p);
+  float pull = uPush * .085 * pow(max(dot(d, uP), 0.), 7.);
+  float a = acos(clamp(dot(d, uRP), -1., 1.));
+  float rip = .045 * exp(-uRip * 2.4) * sin(a * 13. - uRip * 11.) * smoothstep(uRip * 1.4 + .25, 0., a) * step(0., uRip);
+  return d * (1.0 + uAmp * nz(d*1.6) + pull + rip);
+}
 `;
 function liquid(mat, u) {
   mat.onBeforeCompile = (sh) => {
@@ -65,7 +73,7 @@ function metal(el, renderer) {
   cam.position.set(0, 0, 5.2);
   const env = studio(renderer);
   scene.environment = env;
-  const u = { uT: { value: 0 }, uAmp: { value: 0.04 } };
+  const u = { uT: { value: 0 }, uAmp: { value: 0.04 }, uP: { value: new Vector3(0, 0, 1) }, uPush: { value: 0 }, uRP: { value: new Vector3(0, 0, 1) }, uRip: { value: -1 } };
   const ball = new Mesh(new SphereGeometry(1, 160, 120), liquid(new MeshPhysicalMaterial({
     color: new Color("#f2f3f6"), metalness: 1, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05,
     iridescence: 0.45, iridescenceIOR: 1.6, iridescenceThicknessMinimum: 220, iridescenceThicknessMaximum: 520, envMapIntensity: 1.15,
@@ -74,22 +82,31 @@ function metal(el, renderer) {
 
   const ptr = new Vector2(), want = new Vector2();
   const cell = el.closest(".bx2-c") || el;
-  const onMove = (e) => { const r = cell.getBoundingClientRect(); want.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)); };
-  const onLeave = () => want.set(0, 0);
-  cell.addEventListener("pointermove", onMove); cell.addEventListener("pointerleave", onLeave);
+  // where the pointer is, seen from the ball: x and y from its own box, so the swell sits under the pointer
+  const dir = new Vector3(), aim = new Vector3(0, 0, 1);
+  let push = 0, near = 0, rip = -1;
+  const toBall = (e, v) => { const r = el.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -(((e.clientY - r.top) / r.height) * 2 - 1); v.set(x * 1.3, y * 1.3, 1).normalize(); return Math.hypot(x, y); };
+  const onMove = (e) => { const r = cell.getBoundingClientRect(); want.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)); const dist = toBall(e, aim); near = dist < 1.6 ? 1 - Math.max(0, dist - 0.6) : 0; };
+  const onLeave = () => { want.set(0, 0); near = 0; };
+  const onDown = (e) => { const dist = toBall(e, u.uRP.value); if (dist < 1.25) { rip = 0; cell.dispatchEvent(new CustomEvent("b3d-splash")); } };
+  cell.addEventListener("pointermove", onMove); cell.addEventListener("pointerleave", onLeave); cell.addEventListener("pointerdown", onDown);
   const rot = new Euler();
 
   const size = (w, h) => { cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const tick = (t, dt) => {
     ptr.lerp(want, 1 - Math.pow(0.004, dt));
     u.uT.value = t * 0.55;
+    // the swell follows the pointer with a little lag (liquid, not glued) and fades in and out
+    dir.lerp(aim, 1 - Math.pow(0.02, dt)).normalize(); u.uP.value.copy(dir);
+    push += (near - push) * (1 - Math.pow(0.05, dt)); u.uPush.value = push;
+    if (rip >= 0) { rip += dt; if (rip > 2.2) rip = -1; } u.uRip.value = rip;
     // the studio turns, so the light sweeps round the metal like the AI key's chrome
     rot.set(Math.sin(t * 0.23) * 0.35 - ptr.y * 0.4, t * 0.42 + ptr.x * 0.6, 0);
     scene.environmentRotation.copy(rot);
     ball.rotation.set(-ptr.y * 0.25, ptr.x * 0.35, 0);
     renderer.render(scene, cam);
   };
-  return { size, tick, dispose: () => { cell.removeEventListener("pointermove", onMove); cell.removeEventListener("pointerleave", onLeave); env.dispose(); ball.geometry.dispose(); } };
+  return { size, tick, dispose: () => { cell.removeEventListener("pointermove", onMove); cell.removeEventListener("pointerleave", onLeave); cell.removeEventListener("pointerdown", onDown); env.dispose(); ball.geometry.dispose(); } };
 }
 
 // mount(el): fills el with a canvas; renders only while el is on screen and the tab is visible; reduced motion renders

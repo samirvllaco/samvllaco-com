@@ -1,6 +1,5 @@
 "use client";
 import { useEffect } from "react";
-import { orbitAt, orbitTf } from "../lib/orbit";
 import { onLive, loop as clock, watch } from "../lib/motion";
 import { loadGsap } from "../lib/gsapLoad";
 import { FIRST_YEAR, LAST_YEAR, factOf } from "../lib/years";
@@ -27,7 +26,7 @@ export default function BentoRun({ at }) {
     if (stages.length) {
       const kills = [];
       let gone = false;
-      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-3.js").then(({ mount }) => {
+      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-4.js").then(({ mount }) => {
         if (gone) return;
         for (const el of stages) { try { kills.push(mount(el)); } catch { /* no WebGL */ } }
       }).catch(() => {});
@@ -40,34 +39,13 @@ export default function BentoRun({ at }) {
     seen.observe(sec);
     offs.push(() => seen.disconnect());
 
-    // Sphere and orbit.
-    const stage = sec.querySelector(".bs-stage");
-    if (stage) {
-      const chips = [...stage.querySelectorAll(".bs-chip")];
-      // The dithered canvas sphere is gone (2 Dec 2026): the ball is the three.js liquid metal now; the chips still orbit.
-      let rot = 0;
-      const fit = () => {}, draw = () => {};
-      const place = (a) => chips.forEach((ch, i) => { const p = orbitAt(i, a); ch.style.transform = orbitTf(p); ch.classList.toggle("is-back", !p.front); });
-      fit(); draw();
-      const ro = new ResizeObserver(() => { fit(); draw(); });
-      ro.observe(stage);
-      // The orbit and the sphere run on the shared GSAP clock (lib/motion.js), only on screen (owner, 28 Nov 2026, "do all").
-      let stop = null, on = false, live = html.classList.contains("is-live"), last = 0, ang = 0, prev = 0;
-      const loop = (now) => {
-        const dt = prev ? Math.min(0.1, (now - prev) / 1000) : 0;
-        prev = now; ang += dt * 0.16; rot += dt * 0.35;
-        place(ang);
-        if (now - last > 33) { last = now; draw(); }
-      };
-      const sync = () => {
-        const go = on && live && !still;
-        if (go && !stop) { prev = 0; stop = clock(loop); }
-        if (!go && stop) { stop(); stop = null; }
-      };
-      const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; sync(); }, { threshold: 0.05 });
-      io.observe(stage);
-      const offLive = onLive(() => { live = true; sync(); });
-      offs.push(() => { if (stop) stop(); io.disconnect(); offLive(); ro.disconnect(); });
+    // The ball's socket: a click or tap on the metal (b3d-splash from the three.js scene) gives a soft tap sound and a
+    // short buzz on touch screens; the ring of words turns only while the bento is on screen after the first interaction.
+    const cellA = sec.querySelector(".bx2-a");
+    if (cellA) {
+      const splash = () => import("../lib/feel").then(({ feel }) => feel.tap()).catch(() => {});
+      cellA.addEventListener("b3d-splash", splash);
+      offs.push(() => cellA.removeEventListener("b3d-splash", splash));
     }
 
     // Stat cells (owner, 28 Nov 2026: "improve animation here + alignment + use GSAP to add effects, depth and make it

@@ -6,7 +6,7 @@ import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
 import fs from "node:fs";
 import path from "node:path";
-import { ORBIT_CHIPS, orbitAt, orbitTf } from "../lib/orbit";
+import { ORBIT_CHIPS } from "../lib/orbit";
 
 // Work deck cut-outs live in public/work/cut/ under the screen's base name. When the work list moves to new shots
 // ("-cs-800"), use the cut-out with the base name if there is one, otherwise the shot itself, so a deck card never shows
@@ -24,6 +24,7 @@ function cutOf(small) {
 // worldwide list (base, live time, the US overlap, where clients are). Motion is in code (owner, 27 Nov 2026): the
 // numbers count up once, and the Worldwide facts rise in one by one.
 const Go = ({ children }) => <span className="bx-go">{children} <span aria-hidden="true">→</span></span>;
+const CORNERS = ["UI design", "Design systems", "Front end", "UX research"]; // top left, bottom left, top right, bottom right
 const TOOLS = ["Figma", "FigJam", "Photoshop", "Illustrator", "After Effects", "Claude", "ChatGPT"];
 
 export function MainServices() {
@@ -75,11 +76,23 @@ export default function Bento() {
       <div className="bx2-grid">
         <div className="bx2-c bx2-a">
           <div className="bs-stage">
-            {/* A liquid-metal ball in three.js, the chrome of the AI key, drawn by BentoRun (owner, 2 Dec 2026: "keep 3D
-                material, make it liquid metal like my AI button and animated"). */}
-            <div className="bs-ball b3d" data-3d="metal" aria-hidden="true" />
+            {/* The liquid-metal ball sits in a socket cut into the cell (owner, 3 Dec 2026: "make this layout like the
+                material in the middle", a bento reference with an orb seated in carved cards, a ring of text round it and
+                traces running to it). The ring names every part of the work and turns slowly; four parts sit at the
+                corners on traces that carry light into the ball. The metal is three.js from BentoRun: it swells toward
+                the pointer and ripples where you click or tap. */}
+            <svg className="bs-traces" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {["M14 22 H28 L40 40", "M14 78 H28 L40 60", "M86 22 H72 L60 40", "M86 78 H72 L60 60"].map((d) => <g key={d}><path d={d} /><path className="flow" d={d} /></g>)}
+            </svg>
+            <div className="bs-socket" aria-hidden="true">
+              <svg className="bs-ring" viewBox="0 0 200 200">
+                <defs><path id="bs-ring-p" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
+                <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
+              </svg>
+              <div className="bs-ball b3d" data-3d="metal" />
+            </div>
             <ul className="bs-chips" aria-label="What I cover">
-              {ORBIT_CHIPS.map((t, i) => { const p = orbitAt(i, 0); return <li key={t} className={`bs-chip${p.front ? "" : " is-back"}`} style={{ transform: orbitTf(p) }}>{t}</li>; })}
+              {ORBIT_CHIPS.map((t) => { const c = CORNERS.indexOf(t); return <li key={t} className={c < 0 ? "sr-only" : `bs-chip bs-c${c}`}>{t}</li>; })}
             </ul>
           </div>
           <div className="bx2-txt">
