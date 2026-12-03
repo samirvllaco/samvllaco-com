@@ -24,14 +24,14 @@ export default function DirGrid({ cat = null, heading = true }) {
   const name = (id) => DIR_CATS.find((c) => c.id === id)?.name || id;
   return (
     <div className="dir">
-      <div className="dir-tools">
-        <label className="dir-search">
+      <div className={cat ? "dir-tools" : "dir-tools ig2-bar"}>
+        <label className={cat ? "dir-search" : "dir-search ig-search"}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
           <span className="sr-only">Search resources</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={cat ? `Search ${name(cat).toLowerCase()}...` : "Search for a tool, plugin or resource..."} />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={cat ? `Search ${name(cat).toLowerCase()}...` : `Search ${DIR.length + MINE.length} resources`} />
         </label>
         {cat ? null : (
-          <div className="dir-chips" role="group" aria-label="Filter by category" data-drag="">
+          <div className="dir-chips ig2-chips" role="group" aria-label="Filter by category" data-drag="">
             <button type="button" aria-pressed={pick === "all"} onClick={() => setPick("all")}>All <span>{DIR.length + MINE.length}</span></button>
             {DIR_CATS.map((c) => (
               <button key={c.id} type="button" aria-pressed={pick === c.id} onClick={() => setPick(c.id)}>{c.name} <span>{DIR.filter((d) => d.cat === c.id).length}</span></button>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Crumbs from "../../components/Crumbs";
+import PageHead from "../../components/PageHead";
 import CallIcon from "../../components/CallIcon";
 import JsonLd from "../../components/JsonLd";
 import { ARTICLES, SITE, articleLink } from "../../lib/site";
@@ -31,21 +31,13 @@ const schema = {
 export default function Resources() {
   return (
     <div className="wrap page svc sv rs">
-      <Crumbs items={[{ name: "Resources", href: "/resources/" }]} />
       <JsonLd data={schema} />
-
-      {/* Hero is the directory itself (owner, 30 Nov 2026: "resources should not have this", the book hero): a centred
-          title and the search right under it. The book stays in the list further down. */}
-      <header className="sv-hero dir-hero dir-hero-l">
-        <div className="sv-hero-copy">
-          <p className="case-eyebrow">Resources</p>
-          <h1>{DIR.length} free design resources <span className="t2">I actually use</span></h1>
-          <p className="sv-lede">Figma plugins, tools, icons, illustrations, design systems and inspiration. Picked by hand, grouped so you find the right one fast.</p>
-        </div>
-      </header>
+      {/* Same head and search panel as Insights (owner, 3 Dec 2026: "insights hero and search looks great, make sure
+          resources does the same, currently it clips things"): PageHead left, then the directory's bar as the panel. */}
+      <PageHead left crumb="Resources" href="/resources/" a={`${DIR.length} free design resources`} b="I actually use" lede="Figma plugins, tools, icons, illustrations, design systems and inspiration. Picked by hand, grouped so you find the right one fast." />
 
       {/* Design resource directory (owner, 30 Nov 2026: "resources can be like this so that we earn from SEO"). */}
-      <section className="sv-sec dir-sec" aria-label="Design resources">
+      <section className="sv-sec dir-sec rs-dir" aria-label="Design resources">
         <DirGrid />
         <DirSuggest />
       </section>

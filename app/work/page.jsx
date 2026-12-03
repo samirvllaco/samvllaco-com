@@ -10,7 +10,7 @@ export const metadata = {
 export default function Work() {
   return (
     <div className="wrap page pg pg-work">
-      <PageHead crumb="Work" href="/work/" a="Work" b="that shipped" lede="SaaS, law firms, fintech, health and mobile apps. Open a project to see the problem and how I solved it." />
+      <PageHead left crumb="Work" href="/work/" a="Work" b="that shipped" lede="SaaS, law firms, fintech, health and mobile apps. Open a project to see the problem and how I solved it." />
       <section className="work"><WorkGrid /></section>
     </div>
   );
