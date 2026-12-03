@@ -135,6 +135,15 @@ export default function InsightsGrid({ head, meta = {} }) {
     const set = () => b.parentElement.style.setProperty("--ig2-bar-h", `${b.offsetHeight}px`);
     set(); const ro = new ResizeObserver(set); ro.observe(b); return () => ro.disconnect();
   }, []);
+  // A topic head is painted only while it is stuck under the bar (owner, 4 Dec 2026: "at default this should not be
+  // highlighted"); at rest it sits on the page like any section label.
+  useEffect(() => {
+    let raf = 0;
+    const run = () => { raf = 0; document.querySelectorAll(".ig2-tsec > .ig2-h").forEach((h) => { const top = parseFloat(getComputedStyle(h).top) || 0; const r = h.getBoundingClientRect(), sec = h.parentElement.getBoundingClientRect(); h.classList.toggle("is-stuck", r.top <= top + 1 && sec.top < top - 1); }); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
+    run(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, []);
   useSearchLog(q, "insights");
   // "Most read" replaces Start here once at least three stories have been read in the last 30 days (real counts).
   const [top, setTop] = useState([]);

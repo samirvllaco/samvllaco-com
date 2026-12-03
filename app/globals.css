@@ -9874,7 +9874,8 @@ body {
 .ig2-meta svg { flex: none; fill: currentColor; opacity: .8; }
 .ig-card .ig2-meta { margin-top: 8px; }
 .ig2-tsec { margin-top: 64px; }
-:root:root:root .ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; margin-inline: -8px; padding-inline: 32px; border-radius: 0 0 calc(var(--r-card) + 8px) calc(var(--r-card) + 8px); background: var(--bg); box-shadow: 0 -12px 0 var(--bg); }
+:root:root:root .ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; margin-inline: -8px; padding-inline: 32px; border-radius: 0 0 calc(var(--r-card) + 8px) calc(var(--r-card) + 8px); background: transparent; box-shadow: none; }
+:root:root:root .ig2-tsec > .ig2-h.is-stuck { background: var(--bg); box-shadow: 0 -12px 0 var(--bg); } /* painted only while stuck (owner, 4 Dec 2026) */
 .ig2-tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 24px; }
 .ig2-tgrid:not(.is-open) > :nth-child(n+5) { display: none; }
 .ig2-tgrid.is-open > :nth-child(n+5) { animation: ig2-open .35s var(--ease-out) both; }
