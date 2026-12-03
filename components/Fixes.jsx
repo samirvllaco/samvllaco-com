@@ -167,7 +167,9 @@ export default function Fixes() {
   const showTip = (btn, label) => {
     clearTimeout(tipOff.current);
     const fr = root.current.querySelector(".fx-frame").getBoundingClientRect(), b = btn.getBoundingClientRect();
-    const bx = b.left - fr.left + b.width / 2, by = b.top - fr.top, el = tipEl.current;
+    // The tip always sits above the top row of tags, so if the tags ever wrap, a tip never covers the other tags.
+    const top = Math.min(...[...btn.parentElement.querySelectorAll("button")].map((n) => n.getBoundingClientRect().top));
+    const bx = b.left - fr.left + b.width / 2, by = top - fr.top, el = tipEl.current;
     // Already open (moving from one tag to the next): keep it open and glide it to the new tag instead of closing and
     // reopening it (owner, 3 Dec 2026, /choreograph). Every tip has the same size, so the new place is known now.
     if (tip?.measured && el) {

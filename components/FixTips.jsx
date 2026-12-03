@@ -1,5 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { feel } from "../lib/feel";
+
+// Sounds and haptics that belong to a moment inside a demo (B lands, the cursor taps Invite) are scheduled with the demo
+// and cancelled when it restarts or the tip closes, so a sound never plays for something no longer on screen.
+function useLater() {
+  const ts = useRef([]);
+  const clear = () => { ts.current.forEach(clearTimeout); ts.current = []; };
+  useEffect(() => clear, []);
+  return { at: (ms, fn) => ts.current.push(setTimeout(fn, ms)), clear };
+}
 
 // What each "measured with" tag on the Fixes panel means. Each tip holds a small, live piece of the method that you can
 // play with (owner, 2 Dec 2026: "on tooltips and bentos I need interactive creative elements, not rectangle
@@ -10,7 +20,7 @@ import { useEffect, useRef, useState } from "react";
 function Seg({ opts, v, set, label }) {
   return (
     <span className="ft2-seg" role="radiogroup" aria-label={label}>
-      {opts.map((o) => <button key={o} type="button" role="radio" aria-checked={v === o} onClick={() => set(o)}>{o}</button>)}
+      {opts.map((o) => <button key={o} type="button" role="radio" aria-checked={v === o} onClick={() => { if (v !== o) feel.tick(); set(o); }}>{o}</button>)}
     </span>
   );
 }
@@ -74,6 +84,7 @@ function Heat() {
 
 // Two versions run side by side; press Run and the one that wins pulls ahead.
 function AB() {
+  const later = useLater();
   const [run, setRun] = useState(false);
   return (
     <span className={`ft2 ft2-ab${run ? " is-run" : ""}`}>
@@ -82,7 +93,7 @@ function AB() {
           <span key={v} className={`v v-${v.toLowerCase()}`}><b>{v}</b>{v === "B" ? <span className="won"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" /></svg>{[1, 2, 3, 4, 5, 6].map((n) => <i key={n} className={`cf cf${n}`} />)}</span> : null}<span className="mini"><span className="m-l" /><span className="m-l s" /><span className="m-cta" /></span><span className="bar"><i /></span></span>
         ))}
       </span>
-      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setRun((r) => !r)}>{run ? "Reset" : "Run test"}</button><em className="win" role="status">{run ? "B wins, it ships" : ""}</em></span>
+      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => { later.clear(); feel.tick(); if (!run) later.at(950, feel.win); setRun((r) => !r); }}>{run ? "Reset" : "Run test"}</button><em className="win" role="status">{run ? "B wins, it ships" : ""}</em></span>
     </span>
   );
 }
@@ -106,6 +117,7 @@ function Funnel() {
 // A session replay: press play, the cursor tries the task, stalls in Settings, then finds Invite. The timeline under it
 // runs with the replay and marks the moment they got stuck.
 function Usability() {
+  const later = useLater();
   const [k, setK] = useState(0);
   return (
     <span className="ft2 ft2-use">
@@ -113,7 +125,7 @@ function Usability() {
         <span className="pg-bar"><i /><i /><i className="set" /></span><em className="task">Task: invite a teammate</em><span className="pg-h" /><span className="pg-field" /><span className="pg-inv">Invite</span>
         <i className="cur" /><i className="tap" /><em className="stuck">Stuck: looked in Settings</em><em className="done">Invited</em>
       </span>
-      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setK((n) => n + 1)}>{k ? "Replay" : "Play session"}</button><span className={`ft2-tl${k ? " is-play" : ""}`} key={k} aria-hidden="true"><i className="fill" /><i className="mark" /></span></span>
+      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => { later.clear(); feel.tick(); later.at(2850, feel.tap); later.at(3000, feel.win); setK((n) => n + 1); }}>{k ? "Replay" : "Play session"}</button><span className={`ft2-tl${k ? " is-play" : ""}`} key={k} aria-hidden="true"><i className="fill" /><i className="mark" /></span></span>
     </span>
   );
 }
@@ -141,8 +153,8 @@ function Five() {
     if (st !== 1) return;
     const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setLeft(5);
-    const tick = setInterval(() => setLeft((n) => Math.max(1, n - 1)), 1000);
-    const t = setTimeout(() => setSt(2), quick ? 400 : 5000);
+    const tick = setInterval(() => { feel.count(); setLeft((n) => Math.max(1, n - 1)); }, 1000);
+    const t = setTimeout(() => { setSt(2); feel.done(); }, quick ? 400 : 5000);
     return () => { clearTimeout(t); clearInterval(tick); };
   }, [st]);
   return (
@@ -151,12 +163,12 @@ function Five() {
       {st >= 2 ? (
         <span className="ft2-q">
           <b>What does this company do?</b>
-          <span className="ft2-ans">{["Design", "Hosting", "Not sure"].map((a) => <button key={a} type="button" onClick={() => setSt(3)}>{a}</button>)}</span>
+          <span className="ft2-ans">{["Design", "Hosting", "Not sure"].map((a) => <button key={a} type="button" onClick={() => { if (st !== 3) (a === "Design" ? feel.win : feel.tick)(); setSt(3); }}>{a}</button>)}</span>
           {st === 3 ? <em>Clear page: most get it right</em> : null}
         </span>
       ) : null}
       <span className="ft2-row">
-        <button type="button" className="ft2-go" onClick={() => setSt(st === 1 ? 1 : st ? 0 : 1)} disabled={st === 1}>{st === 0 ? "Start 5 s" : st === 1 ? "Look..." : "Again"}</button>
+        <button type="button" className="ft2-go" onClick={() => { feel.tick(); setSt(st === 1 ? 1 : st ? 0 : 1); }} disabled={st === 1}>{st === 0 ? "Start 5 s" : st === 1 ? "Look..." : "Again"}</button>
         <span className={`ft2-ring${st === 1 ? " is-on" : ""}`} aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" /><circle className="on" cx="14" cy="14" r="11" /></svg><b>{st === 1 ? left : 5}</b></span>
       </span>
     </span>
