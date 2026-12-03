@@ -5296,7 +5296,7 @@ html.intro-out .intro { opacity: 0; visibility: hidden; pointer-events: none; }
 .intro-frame rect { fill: none; stroke: var(--blue-300); stroke-width: 1.5; stroke-dasharray: 446; stroke-dashoffset: 446; }
 .intro-handle { position: absolute; width: 8px; height: 8px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--blue-300); transform: scale(0); }
 .intro-h1 { left: -12px; top: -12px; } .intro-h2 { right: -12px; top: -12px; } .intro-h3 { left: -12px; bottom: -12px; } .intro-h4 { right: -12px; bottom: -12px; }
-.intro-tag { position: absolute; z-index: 1; left: 50%; top: calc(50% + 68px); margin-left: -40px; width: 80px; padding: 3px 0; border-radius: 4px; text-align: center; font-size: .75rem; font-weight: 500; letter-spacing: -.005em; color: var(--white); background: var(--blue-500); opacity: 0; transform: translateY(6px); }
+.intro-tag { position: absolute; z-index: 1; left: 50%; top: calc(50% + 68px); margin-left: -40px; width: 80px; padding: 4px 0; border-radius: 4px; text-align: center; font-size: .75rem; line-height: 16px; font-weight: 500; letter-spacing: -.005em; color: var(--white); background: var(--blue-500); opacity: 0; transform: translateY(6px); }
 html.js:not(.is-live) .intro *, html.js:not(.is-live) .intro { animation-play-state: running !important; }
 /* CSS version (GSAP slow or blocked): same steps, then the whole screen fades */
 html.intro-css .intro-rail { animation: intro-rail .55s cubic-bezier(.65, 0, .35, 1) both; } html.intro-css .intro-r { animation-delay: .06s; }
@@ -9803,16 +9803,16 @@ body {
    top inner shadow, light foot); labels are small caps; one story large and four under it two by two between two side
    lists of seven lines that end level; each topic is a full-width row with Show all. */
 .ig2 { --ig2-top: calc(var(--head-h, 72px) + 8px); }
-.ig2-bar { position: sticky; top: var(--ig2-top); z-index: 30; display: flex; align-items: center; gap: 12px; margin-top: var(--gap-content); padding: 8px; border-radius: var(--r-card); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: inset 0 0 0 1px var(--alpha-white-06); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.ig2-bar { position: sticky; top: var(--ig2-top); z-index: 30; display: flex; align-items: center; gap: 12px; margin-top: var(--gap-content); padding: 8px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-06), 0 0 0 8px var(--bg); } /* the 8px page-coloured ring fills the gap down to the stuck topic head, so no cover shows between them (owner /polish, 3 Dec 2026) */
 .ig2-find { position: relative; flex: 0 0 auto; width: 360px; }
 .ig2-bar .ig-search { position: relative; width: 100%; min-height: 44px; margin: 0; background: var(--bg); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 -1px 0 var(--alpha-white-06), inset 0 0 0 1px var(--alpha-white-06); }
 .ig2-bar .ig-search:focus-within { box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 0 0 1px var(--blue-300); }
-.ig2-bar .ig-search input { min-height: 40px; font-size: .9375rem; background: none; }
-.ig2-ph { position: absolute; left: 48px; right: 16px; top: 50%; translate: 0 -50%; display: flex; gap: 4px; align-items: baseline; overflow: hidden; white-space: nowrap; font-size: .9375rem; line-height: 20px; color: var(--muted); pointer-events: none; }
+.ig2-bar .ig-search input { min-height: 44px; padding: 0; font-size: .9375rem; background: none; }
+.ig2-ph { position: absolute; left: 48px; right: 16px; top: 50%; translate: 0 -50%; display: flex; gap: 4px; align-items: center; overflow: hidden; white-space: nowrap; font-size: .9375rem; line-height: 20px; color: var(--muted); pointer-events: none; }
 /* Rolling suggestion (owner, 3 Dec 2026: "make animation slower"): one gesture, the old word leaves up (400ms) while the
    new one rises in after it has started (600ms from 120ms), every 4s; both stack in one cell so nothing jumps. */
 .ig2-ph-w { display: inline-grid; height: 20px; overflow: hidden; }
-.ig2-ph-w em { grid-area: 1 / 1; display: block; font-style: normal; color: var(--text-2); animation: ig2-try .6s .12s var(--ease-out) both; }
+.ig2-ph-w em { grid-area: 1 / 1; display: block; line-height: 20px; font-style: normal; color: var(--text-2); animation: ig2-try .6s .12s var(--ease-out) both; }
 .ig2-ph-w em.is-out { animation: ig2-out .4s var(--ease-out) both; }
 @keyframes ig2-try { from { translate: 0 100%; } to { translate: 0 0; } }
 @keyframes ig2-out { from { translate: 0 0; } to { translate: 0 -100%; } }
@@ -9820,7 +9820,7 @@ body {
 @keyframes ig2-sug { from { opacity: 0; translate: 0 -4px; } }
 .ig2-sug button { min-height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--alpha-white-06); color: var(--text); font: inherit; font-size: .8125rem; cursor: pointer; transition: background-color .2s var(--ease-out); }
 .ig2-sug button:hover, .ig2-sug button:focus-visible { background: var(--alpha-white-12); }
-.ig2-chips { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); }
+.ig2-chips { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 64px), transparent); }
 .ig2-chips::-webkit-scrollbar { display: none; }
 .ig2-chips button { position: relative; isolation: isolate; overflow: hidden; flex: none; white-space: nowrap; }
 .ig2-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 32px; margin-top: var(--gap-content); align-items: stretch; }
@@ -9853,7 +9853,7 @@ body {
 .ig2-meta svg { flex: none; fill: currentColor; opacity: .8; }
 .ig-card .ig2-meta { margin-top: 8px; }
 .ig2-tsec { margin-top: 64px; }
-.ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; background: color-mix(in srgb, var(--page) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+:root:root:root .ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; background: var(--bg); box-shadow: 0 -12px 0 var(--bg), inset 0 -1px 0 var(--line); }
 .ig2-tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 24px; }
 .ig2-tgrid:not(.is-open) > :nth-child(n+5) { display: none; }
 .ig2-tgrid.is-open > :nth-child(n+5) { animation: ig2-open .35s var(--ease-out) both; }
