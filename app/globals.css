@@ -8087,6 +8087,7 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 }
 @container (max-height: 220px) {
   .hx-row { min-height: round(1.8em, 4px); }
+  .hx-board { --rh: round(1.8em, 4px); }
   .hx-book .hx-toast { display: none; }
 }
 .hx-plan > .hx-row:last-child, .hx-cal > .hx-slots { margin-bottom: calc((1lh - round(2.2em, 4px)) / 2); } /* the last row takes back its own inner space, so the text sits as far from the foot as the label from the top */
@@ -10484,7 +10485,7 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .hx-board { --rh: round(2.2em, 4px); --rg: round(.4em, 4px); }
 .hx-board .hx-plan { background: linear-gradient(180deg, color-mix(in srgb, var(--white) 3%, var(--black)), color-mix(in srgb, var(--white) 6%, var(--black))); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-06), inset 0 -1px 0 var(--alpha-white-06); }
 .hx-q { position: relative; display: flex; flex-direction: column; gap: var(--rg); height: calc(var(--rh) * 4 + var(--rg) * 3); margin-inline: calc(-1 * round(.6em, 4px)); padding-inline: round(.6em, 4px); overflow: hidden; }
-.hx-q > .hx-row { flex: none; }
+.hx-q > .hx-row { flex: none; height: var(--rh); min-height: 0; } /* rows, band and window share one row height, so the band always sits on the row (owner /polish, 3 Dec 2026, iPhone: the band sat below its row) */
 :root:root .hx-q > .hx-row.is-now { background: none; animation: none; }
 .hx-band { position: absolute; left: 0; right: 0; top: 0; height: var(--rh); border-radius: var(--r-card); background: linear-gradient(180deg, var(--alpha-white-10), var(--alpha-white-06)); box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 4px 12px -6px var(--alpha-black-60); transform: translateY(calc(2 * (var(--rh) + var(--rg)))); transition: transform .4s var(--ease-out); }
 .hx-q[data-now="3"] .hx-band { transform: translateY(calc(3 * (var(--rh) + var(--rg)))); }
