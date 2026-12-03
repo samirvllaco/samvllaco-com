@@ -9893,7 +9893,10 @@ body {
    simple, colour dark light, interactive and smart"): each Fixes method tip holds a small working piece of the method.
    One 216-wide frame, 8px rhythm, 4px tiles, tokens only; motion waits for nothing (it only runs on a press). */
 :root:root .fx-tip.is-open { pointer-events: auto; }
-:root:root .fx-tip-ui { height: auto; min-height: 0; overflow: visible; padding: 8px; }
+/* one height for every tip (owner, 3 Dec 2026: "make sure things don't shift"): the nine tips were 96 to 172 px tall, so the
+   tooltip jumped every time the pointer moved from one tag to the next. Every tip now sits in the same 176 px box,
+   content centred, so the card never changes size or moves. */
+:root:root .fx-tip-ui { display: grid; align-content: center; height: 176px; min-height: 0; overflow: visible; padding: 8px; }
 .ft2 { display: grid; gap: 8px; font-size: .75rem; line-height: 16px; color: var(--content-secondary, var(--gray-300)); }
 .ft2 em { font-style: normal; color: var(--muted); }
 .ft2 button { font: inherit; cursor: pointer; }
@@ -9927,8 +9930,8 @@ body {
 .p-l { display: block; width: 90%; height: 4px; border-radius: 2px; background: var(--t-tx); transition: background-color .35s var(--ease-out); }
 .p-l.s { width: 60%; opacity: .5; }
 .p-btn { padding: 2px 6px; border-radius: 2px; background: var(--t-ac); color: var(--t-sf); font-size: .5625rem; line-height: 12px; transition: background-color .35s var(--ease-out), color .35s var(--ease-out); }
-.ft2-list { display: grid; gap: 2px; align-content: center; }
-.ft2-list button { display: flex; align-items: center; gap: 8px; min-height: 22px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--gray-300); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .625rem; text-align: left; transition: background-color .2s var(--ease-out); }
+.ft2-list { display: grid; gap: 4px; align-content: center; }
+.ft2-list button { display: flex; align-items: center; gap: 8px; min-height: 24px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--gray-300); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .625rem; text-align: left; transition: background-color .2s var(--ease-out); }
 .ft2-list button:hover, .ft2-list button:focus-visible { background: var(--alpha-white-06); color: var(--text); }
 .ft2-list i { flex: none; width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--alpha-white-20); transition: background-color .35s var(--ease-out); }
 .t-sf i { background: var(--t-sf); } .t-tx i { background: var(--t-tx); } .t-ac i { background: var(--t-ac); } .t-bd i { background: var(--t-bd); }
