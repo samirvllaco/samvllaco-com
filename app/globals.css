@@ -462,7 +462,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .work-grid .work-meta { padding: 0 2px; }
 @media (max-width: 900px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .work-grid .work-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.work-grid .work-sub { -webkit-line-clamp: 3; line-height: 1.4; padding-bottom: 2px; }
+.work-grid .work-sub { -webkit-line-clamp: 3; line-height: 1.4; padding-bottom: 4px; }
 .work-grid .work-meta { align-content: start; }
 .work-card:active { transform: none; opacity: 1; }
 
@@ -863,7 +863,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .head-row .thm:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
 .head-row .thm svg { transition: transform .5s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .head-row .thm:hover svg { transform: rotate(30deg); } }
-.head-end { gap: 2px; }
+.head-end { gap: 4px; }
 .head-end .head-cta { margin-left: 12px; }
 
 /* Case study: quick way back home and to the top once you have scrolled */
@@ -979,7 +979,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .hv video.is-on { opacity: 1; }
 
 /* Desktop / mobile switch beside the work filters */
-.device-switch { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--r-inner); background: var(--card); box-shadow: inset 0 0 0 1px var(--eng-dark), inset 0 0 0 2px var(--eng-light); }
+.device-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-inner); background: var(--card); box-shadow: inset 0 0 0 1px var(--eng-dark), inset 0 0 0 2px var(--eng-light); }
 .device-switch button { display: grid; place-items: center; width: 44px; height: 38px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
 .device-switch button:hover { color: var(--text); }
 .device-switch button[aria-pressed="true"] { background: var(--inv-bg); color: var(--inv-ink); }
