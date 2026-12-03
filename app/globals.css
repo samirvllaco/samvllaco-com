@@ -10128,3 +10128,70 @@ body {
   box-shadow: inset 0 2px 4px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-06), 0 1px 0 var(--alpha-white-08);
 }
 :root:root .fp-list article { box-shadow: inset 0 2px 4px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-10), 0 1px 0 var(--alpha-white-08); }
+
+/* Works with your design system (owner, 3 Dec 2026, after diagram-figma.webflow.io; DsPlay.jsx). One card on --card,
+   words top left, a working kit along its foot that runs off both sides (the modal on the left, the components list on
+   the right). Every control takes --dsp-acc, the accent token the shuffle field swaps, so one change recolours all. */
+.dsp { position: relative; overflow: hidden; height: 440px; border-radius: var(--r-bento); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-06); }
+.dsp-head { position: relative; z-index: 1; max-width: 440px; padding: 32px 32px 0; }
+:root:root:root .dsp-head h3 { margin: 0; font-size: 1.25rem; line-height: 28px; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
+.dsp-head p { margin: 8px 0 0; font-size: .9375rem; line-height: 24px; color: var(--muted); }
+.dsp-kit { position: absolute; left: -48px; right: -48px; bottom: -24px; display: flex; align-items: flex-end; gap: 40px; }
+.dsp-modal { flex: none; width: 272px; padding: 24px 24px 24px 72px; border-radius: var(--r-card); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--alpha-white-06), 0 16px 32px -16px var(--alpha-black-60); }
+.dsp-modal-ico svg { width: 40px; height: 40px; color: var(--text); }
+.dsp-modal b { display: block; margin-top: 16px; font-size: 1.0625rem; line-height: 24px; font-weight: 500; color: var(--text); }
+.dsp-modal p { margin: 4px 0 20px; font-size: .8125rem; line-height: 20px; color: var(--muted); min-height: 40px; }
+.dsp-col { flex: none; display: grid; gap: 12px; width: 200px; padding-bottom: 48px; }
+.dsp-mid { width: 316px; padding-bottom: 40px; }
+.dsp-row { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+.dsp-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-sm); font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background-color .25s var(--ease-out), color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.dsp-pri { color: var(--dsp-on); background: var(--dsp-acc); }
+.dsp-sec { width: 100%; color: var(--text); background: var(--raised); box-shadow: inset 0 0 0 1px var(--alpha-white-12); }
+.dsp-col .dsp-sec { width: auto; }
+@media (hover: hover) and (pointer: fine) { .dsp-sec:hover { background: var(--line); } .dsp-pri:hover { filter: brightness(1.08); } }
+.dsp-btn:active { scale: .97; }
+/* radio, checkbox and toggle: 44 tap targets, the drawn control inside */
+.dsp-radio, .dsp-check, .dsp-tog { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.dsp-tog { width: 56px; }
+.dsp-radio::before, .dsp-check::before, .dsp-tog::before { content: ""; box-sizing: border-box; background: var(--raised); box-shadow: inset 0 0 0 1px var(--alpha-white-20); transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.dsp-radio::before { width: 20px; height: 20px; border-radius: 50%; }
+.dsp-check::before { width: 20px; height: 20px; border-radius: var(--r-sm); }
+.dsp-tog::before { width: 48px; height: 28px; border-radius: var(--r-sm); }
+.dsp-radio::after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--dsp-on); scale: 0; transition: scale .2s var(--ease-out); }
+.dsp-check::after { content: ""; position: absolute; width: 10px; height: 6px; border: solid var(--dsp-on); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -1px; opacity: 0; transition: opacity .2s var(--ease-out); }
+.dsp-tog::after { content: ""; position: absolute; left: 8px; top: 12px; width: 20px; height: 20px; border-radius: var(--r-sm); background: var(--gray-400); transition: translate .25s var(--ease-out), background-color .25s var(--ease-out); }
+:is(.dsp-radio, .dsp-check, .dsp-tog)[aria-checked="true"]::before { background: var(--dsp-acc); box-shadow: none; }
+.dsp-radio[aria-checked="true"]::after { scale: 1; }
+.dsp-check[aria-checked="true"]::after { opacity: 1; }
+.dsp-tog[aria-checked="true"]::after { translate: 20px 0; background: var(--dsp-on); }
+:is(.dsp-radio, .dsp-check, .dsp-tog, .dsp-btn, .dsp-tabs button, .dsp-token):focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; border-radius: var(--r-sm); }
+.dsp-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: var(--r-card); background: var(--bg); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-06); }
+.dsp-tabs button { min-height: 36px; padding: 0 8px; border: 0; border-radius: var(--r-sm); font: inherit; font-size: .875rem; font-weight: 500; color: var(--muted); background: none; cursor: pointer; transition: color .25s var(--ease-out), background-color .25s var(--ease-out); }
+.dsp-tabs button[aria-selected="true"] { color: var(--text); background: var(--raised); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
+.dsp-card { overflow: hidden; border-radius: var(--r-card); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--alpha-white-06); }
+.dsp-card img { display: block; width: 100%; height: 112px; object-fit: cover; animation: dsp-in .35s var(--ease-out) both; }
+@keyframes dsp-in { from { opacity: 0; scale: 1.04; } }
+.dsp-card-t { display: flex; align-items: baseline; gap: 8px; margin: 12px 16px 0; }
+.dsp-card-t b { font-size: 1rem; line-height: 24px; font-weight: 500; color: var(--text); }
+.dsp-card-t span { font-size: .8125rem; line-height: 20px; color: var(--muted); }
+.dsp-card-l { margin: 4px 16px 16px; font-size: .8125rem; line-height: 20px; color: var(--muted); }
+.dsp-token { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px 0 12px; border: 0; border-radius: var(--r-card); font: inherit; font-size: .9375rem; color: var(--text); background: var(--raised); box-shadow: inset 0 0 0 1px var(--alpha-white-12); cursor: pointer; text-align: left; }
+.dsp-token i { flex: none; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--dsp-acc); box-shadow: inset 0 1px 0 var(--alpha-white-20); transition: background-color .25s var(--ease-out); }
+.dsp-token span { flex: 1; } .dsp-token em { font-style: normal; color: var(--muted); }
+.dsp-token svg { flex: none; color: var(--muted); transition: rotate .35s var(--ease-out); }
+.dsp-token:active svg { rotate: 180deg; }
+.dsp-list { flex: 1 1 300px; display: grid; gap: 20px; min-width: 300px; margin: 0; padding: 24px 24px 48px; list-style: none; border-radius: var(--r-card); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--alpha-white-06); }
+.dsp-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; }
+.dsp-list svg { color: var(--text); margin-top: 2px; }
+.dsp-list b { display: block; font-size: .9375rem; line-height: 24px; font-weight: 500; color: var(--text); }
+.dsp-list span { font-size: .8125rem; line-height: 20px; color: var(--muted); }
+@media (max-width: 1100px) { .dsp-list { display: none; } .dsp-kit { justify-content: flex-start; } }
+@media (max-width: 720px) {
+  .dsp { height: auto; }
+  .dsp-head { padding: 24px 24px 0; }
+  .dsp-kit { position: static; flex-direction: column; align-items: stretch; gap: 12px; padding: 24px; }
+  .dsp-modal { display: none; }
+  .dsp-col, .dsp-mid { width: auto; padding-bottom: 0; }
+  .dsp-col:not(.dsp-mid) { grid-template-columns: 1fr 1fr; } .dsp-col .dsp-row { grid-column: 1 / -1; justify-content: flex-start; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .dsp-card img { animation: none; } }

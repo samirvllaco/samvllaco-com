@@ -1,3 +1,4 @@
+import DsPlay from "../../../components/DsPlay";
 import CopyEmailInline from "../../../components/HirePanelCopy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -128,6 +129,12 @@ export default async function ServicePage({ params }) {
           <ul className="sv-get">
             {d.get.map((g, i) => <li key={g}><Ico d={GET_ICONS[i % GET_ICONS.length]} cls="tg-ico sv-ico" /><span className="sv-n">{String(i + 1).padStart(2, "0")}</span><b>{g}</b></li>)}
           </ul>
+        </section>
+      ) : null}
+
+      {id === "design-systems" ? (
+        <section className="sv-sec" aria-label="Works with your design system">
+          <DsPlay />
         </section>
       ) : null}
 
