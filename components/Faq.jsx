@@ -21,7 +21,7 @@ function Rich({ t }) {
   });
 }
 
-export default function Faq({ items, children, a = "Questions", b = "founders ask first", bg = "#0e0e10", light = true }) {
+export default function Faq({ items, children, a = "Questions", b = "founders ask first", bg = "#0e0e10", light = true, firstOpen = false }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -48,8 +48,10 @@ export default function Faq({ items, children, a = "Questions", b = "founders as
         </div>
       </div>
       <div className="faq-list">
-        {items.map((f) => (
-          <details key={f.q} name="faq">
+        {/* firstOpen (home, owner 3 Dec 2026: "apply all", after Fiasco and Lattice): the first answer shows open, so a
+            visitor sees how direct the answers are before clicking. */}
+        {items.map((f, k) => (
+          <details key={f.q} name="faq" open={(firstOpen && k === 0) || undefined}>
             <summary>
               <span className="faq-plus" aria-hidden="true" />
               <span>{f.q}</span>

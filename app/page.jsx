@@ -175,7 +175,7 @@ export default function Home() {
 
       <TrialWeek />
 
-      <Faq items={FAQ} light>
+      <Faq items={FAQ} light firstOpen>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <SkyPhoto className="faq-photo" />
         <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></p>
