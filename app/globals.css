@@ -10690,3 +10690,14 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .fx-res-foot p { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
 @media (max-width: 900px) { .fx-res-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .fx-res-foot { display: grid; } .fx-res-foot .hero2-btn { width: 100%; } }
+
+/* Hero facts strip (variation B): three labelled cells under the buttons, split by hairlines. */
+.hero3 .hero-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; margin: 32px 0 0; padding: 0; text-align: left; }
+.hero-facts > div { padding: 0 24px; box-shadow: inset 1px 0 0 var(--line); }
+.hero-facts > div:first-child { padding-left: 0; box-shadow: none; }
+.hero-facts dt { font-size: .75rem; line-height: 1rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.hero-facts dd { margin: 8px 0 0; font-size: .9375rem; line-height: 1.25rem; color: var(--text); }
+.hero-facts a { color: var(--text); text-decoration: underline; text-decoration-color: var(--alpha-white-20); text-underline-offset: 3px; transition: text-decoration-color .25s var(--ease-out); }
+.hero-facts a:hover { text-decoration-color: currentColor; }
+@media (min-width: 1100px) { :root:root:root .hero-split .hero-facts { justify-content: start; justify-self: start; } }
+@media (max-width: 640px) { .hero3 .hero-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; justify-content: stretch; width: 100%; text-align: center; } .hero-facts > div, .hero-facts > div:first-child { padding: 0; box-shadow: none; } .hero-facts dd { margin-top: 4px; } }

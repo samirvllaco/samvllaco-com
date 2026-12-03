@@ -109,10 +109,13 @@ export default function Home() {
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
           </div>
-          {/* What happens after the button (owner, 28 Nov 2026, buyer objections "do 4": "I don't know what happens after I click Start a project"). */}
-          <p className="hero-next">30-min call, fixed price in writing, start in 1 to 2 weeks.</p>
-          {/* The low-risk start (owner, 30 Nov 2026, after designjoy.co: "put the trial week in the hero as the low-risk start, next to the free audit"). */}
-          <p className="hero-low">Or start small: <a href="#trial">a {usd(TRIAL_WEEK)} trial week</a> or <a href="/free-audit/">a free UX audit</a>.</p>
+          {/* Start terms as a facts strip (owner, 3 Dec 2026: "apply all", hero variation B, after Cloudstudio, Humble and
+              Mintlify on Mobbin): replaces the two quiet lines (28 Nov next step, 30 Nov low-risk start), same words. */}
+          <dl className="hero-facts">
+            <div><dt>How it starts</dt><dd>30-min call, fixed price in writing</dd></div>
+            <div><dt>Start</dt><dd>In 1 to 2 weeks</dd></div>
+            <div><dt>Or start small</dt><dd><a href="#trial">{usd(TRIAL_WEEK)} trial week</a> or <a href="/free-audit/">free UX audit</a></dd></div>
+          </dl>
           <div className="hero-proof">
             <p className="hero-award"><i className="lr lr-l" aria-hidden="true" /><i className="lr lr-r" aria-hidden="true" /><span>Award-winning</span><span>UI/UX designer</span></p>
             <i className="hp-div" aria-hidden="true" />
