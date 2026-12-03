@@ -37,14 +37,17 @@ function studio(renderer) {
 // Liquid surface: a smooth 3D noise (sum of sines) pushes each vertex along its direction; the normal is rebuilt from
 // two nearby points so the reflections flow with it.
 const NOISE = /* glsl */ `
-uniform float uT; uniform float uAmp; uniform vec3 uP; uniform float uPush; uniform vec3 uRP; uniform float uRip;
+uniform float uT; uniform float uAmp; uniform vec3 uP; uniform float uPush; uniform vec3 uRP; uniform float uRip; uniform vec3 uJ; uniform float uHot;
 float nz(vec3 p){ return sin(p.x*1.9+uT)*sin(p.y*1.5-uT*.7)*.5 + sin(p.y*2.6+p.z*1.3+uT*1.1)*.3 + sin(p.z*3.1-p.x*2.2-uT*.5)*.2; }
 vec3 shape(vec3 p){
   vec3 d = normalize(p);
-  float pull = uPush * .085 * pow(max(dot(d, uP), 0.), 7.);
+  // hovered, the swell is bigger and broader (a drop reaching for the finger), and the jelly vector stretches the
+  // ball along the way the pointer moves, then springs back past rest (liquid wobble)
+  float pull = uPush * mix(.085, .16, uHot) * pow(max(dot(d, uP), 0.), mix(7., 3.5, uHot));
+  float jel = dot(d, uJ);
   float a = acos(clamp(dot(d, uRP), -1., 1.));
   float rip = .045 * exp(-uRip * 2.4) * sin(a * 13. - uRip * 11.) * smoothstep(uRip * 1.4 + .25, 0., a) * step(0., uRip);
-  return d * (1.0 + uAmp * nz(d*1.6) + pull + rip);
+  return d * (1.0 + uAmp * nz(d*1.6) + pull + rip + jel * abs(jel) * 2.4);
 }
 `;
 function liquid(mat, u) {
@@ -70,32 +73,54 @@ function liquid(mat, u) {
 function metal(el, renderer) {
   const scene = new Scene();
   const cam = new PerspectiveCamera(26, 1, 0.1, 50);
-  cam.position.set(0, 0, 5.2);
+  cam.position.set(0, 0, 6.4); // room round the ball for the hover swell and wobble (the element is drawn larger to match)
   const env = studio(renderer);
   scene.environment = env;
-  const u = { uT: { value: 0 }, uAmp: { value: 0.04 }, uP: { value: new Vector3(0, 0, 1) }, uPush: { value: 0 }, uRP: { value: new Vector3(0, 0, 1) }, uRip: { value: -1 } };
-  const ball = new Mesh(new SphereGeometry(1, 160, 120), liquid(new MeshPhysicalMaterial({
+  const u = { uT: { value: 0 }, uAmp: { value: 0.04 }, uP: { value: new Vector3(0, 0, 1) }, uPush: { value: 0 }, uRP: { value: new Vector3(0, 0, 1) }, uRip: { value: -1 }, uJ: { value: new Vector3() }, uHot: { value: 0 } };
+  const mat = liquid(new MeshPhysicalMaterial({
     color: new Color("#f2f3f6"), metalness: 1, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05,
     iridescence: 0.45, iridescenceIOR: 1.6, iridescenceThicknessMinimum: 220, iridescenceThicknessMaximum: 520, envMapIntensity: 1.15,
-  }), u));
+  }), u);
+  const ball = new Mesh(new SphereGeometry(1, 160, 120), mat);
   scene.add(ball);
 
   const ptr = new Vector2(), want = new Vector2();
   const cell = el.closest("[data-3d-zone]") || el.closest(".bx2-c") || el;
   // where the pointer is, seen from the ball: x and y from its own box, so the swell sits under the pointer
   const dir = new Vector3(), aim = new Vector3(0, 0, 1);
-  let push = 0, near = 0, rip = -1;
-  const toBall = (e, v) => { const r = el.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -(((e.clientY - r.top) / r.height) * 2 - 1); v.set(x * 1.3, y * 1.3, 1).normalize(); return Math.hypot(x, y); };
-  const onMove = (e) => { const r = cell.getBoundingClientRect(); want.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)); const dist = toBall(e, aim); near = dist < 1.6 ? 1 - Math.max(0, dist - 0.6) : 0; };
-  const onLeave = () => { want.set(0, 0); near = 0; };
-  const onDown = (e) => { const dist = toBall(e, u.uRP.value); if (dist < 1.25) { rip = 0; cell.dispatchEvent(new CustomEvent("b3d-splash")); } };
+  let push = 0, near = 0, rip = -1, hot = 0, over = 0, ts = 0;
+  // jelly: a damped spring driven by the pointer's speed over the ball (owner, 3 Dec 2026: "super interactive shiny and
+  // liquid on hover"); j is the stretch, jv its speed
+  const j = new Vector3(), jv = new Vector3(), last = new Vector2(), kick = new Vector3();
+  let had = false;
+  const toBall = (e, v) => { const r = el.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -(((e.clientY - r.top) / r.height) * 2 - 1); v.set(x * 1.8, y * 1.8, 1).normalize(); return Math.hypot(x, y); };
+  const onMove = (e) => {
+    const r = cell.getBoundingClientRect(); want.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+    const dist = toBall(e, aim); near = dist < 1.15 ? 1 - Math.max(0, dist - 0.43) : 0; over = dist < 0.83 ? 1 : 0;
+    const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    if (had && over) kick.x += (x - last.x) * 2.2, kick.y -= (y - last.y) * 2.2;
+    last.set(x, y); had = true;
+  };
+  const onLeave = () => { want.set(0, 0); near = 0; over = 0; had = false; };
+  const onDown = (e) => { const dist = toBall(e, u.uRP.value); if (dist < 0.9) { rip = 0; cell.dispatchEvent(new CustomEvent("b3d-splash")); } };
   cell.addEventListener("pointermove", onMove); cell.addEventListener("pointerleave", onLeave); cell.addEventListener("pointerdown", onDown);
   const rot = new Euler();
 
   const size = (w, h) => { cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const tick = (t, dt) => {
     ptr.lerp(want, 1 - Math.pow(0.004, dt));
-    u.uT.value = t * 0.55;
+    // hovered: the surface flows faster and deeper, the metal gets brighter and more iridescent
+    hot += (over - hot) * (1 - Math.pow(0.02, dt)); u.uHot.value = hot;
+    ts += dt * (0.55 + hot * 1.1); u.uT.value = ts;
+    u.uAmp.value = 0.04 + hot * 0.035;
+    mat.envMapIntensity = 1.15 + hot * 0.55; mat.iridescence = 0.45 + hot * 0.45;
+    el.classList.toggle("is-hot", hot > 0.35);
+    // jelly spring: kicked by pointer speed, pulled home, damped so it wobbles two or three times
+    kick.clampLength(0, 0.6);
+    jv.addScaledVector(kick, 1); kick.set(0, 0, 0);
+    // omega 13 rad/s, damping ratio .22: about three visible wobbles over a second
+    jv.addScaledVector(j, -169 * dt).multiplyScalar(1 - Math.min(1, 5.7 * dt)); j.addScaledVector(jv, dt);
+    if (j.length() > 0.32) j.setLength(0.32); u.uJ.value.copy(j);
     // the swell follows the pointer with a little lag (liquid, not glued) and fades in and out
     dir.lerp(aim, 1 - Math.pow(0.02, dt)).normalize(); u.uP.value.copy(dir);
     push += (near - push) * (1 - Math.pow(0.05, dt)); u.uPush.value = push;

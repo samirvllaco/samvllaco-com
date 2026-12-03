@@ -10578,3 +10578,10 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
   :root:root:root .bx2 .bx2-te > :last-child:not(.bx2-txt) { grid-row: 4; margin-top: 8px; }
   .bx2-x .bx2-tr { left: 44px; } .bx2-y .bx2-tr { right: 44px; }
 }
+/* The ball on hover (owner, 3 Dec 2026: "the middle material should be super interactive shiny and liquid on hover";
+   scripts/bento3d, /vendor/bento3d-6.js): over the ball the surface flows faster and deeper, the swell toward the pointer
+   grows broader, moving the pointer stretches the metal the way it moves and it wobbles back like a drop (a damped
+   spring), the reflections get brighter and more iridescent, and a soft blue light opens in the well behind it. */
+.bs-socket::after { content: ""; position: absolute; inset: 12%; z-index: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--blue-300) 22%, transparent), transparent); opacity: 0; scale: .9; transition: opacity .5s var(--ease-out), scale .5s var(--ease-out); }
+.bs-socket:has(.is-hot)::after { opacity: 1; scale: 1; }
+:root:root .bx2 .bs-ball { width: calc(72% * 6.4 / 5.2); }

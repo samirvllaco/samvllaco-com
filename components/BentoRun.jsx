@@ -26,7 +26,7 @@ export default function BentoRun({ at }) {
     if (stages.length) {
       const kills = [];
       let gone = false;
-      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-5.js").then(({ mount }) => {
+      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-6.js").then(({ mount }) => {
         if (gone) return;
         for (const el of stages) { try { kills.push(mount(el)); } catch { /* no WebGL */ } }
       }).catch(() => {});
