@@ -235,7 +235,7 @@ function check(vw) {
     if (hides(c) && c.textOverflow !== "ellipsis" && c.webkitLineClamp === "none" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) {
       const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t, cut = 0;
       while ((t = w.nextNode())) {
-        if (!t.textContent.trim() || getComputedStyle(t.parentElement).visibility === "hidden" || t.parentElement.closest("[aria-hidden=true]")) continue;
+        if (!t.textContent.trim() || getComputedStyle(t.parentElement).visibility === "hidden" || t.parentElement.closest("[aria-hidden=true], .sr-only")) continue; // screen-reader-only text is clipped on purpose
         const rg = document.createRange(); rg.selectNodeContents(t);
         for (const q of rg.getClientRects()) cut = Math.max(cut, r.left - q.left, q.right - r.right, r.top - q.top, q.bottom - r.bottom);
       }

@@ -10774,3 +10774,52 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .ig-card .ig-by > span { display: grid; gap: 4px; }
 .ig-card .ig-by b { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; line-height: 1.25rem; font-weight: 500; color: var(--text); }
 :root:root .ig-card .ig-by .ig2-meta { margin: 0; }
+
+/* Work page after version (owner, 4 Dec 2026: "do the after version", artifact https://claude.ai/artifact/6Jv4dcxFH1oPqgjGg7guF6).
+   1 The filter bar is the Insights / Resources bar: chips with counts, then two sunken switches (device, look). */
+.pg-work .work { --ig2-top: calc(var(--head-h, 72px) + 8px); }
+:root:root .wf2 { margin-top: 0; }
+.wf2 .dir-chips button span.is-0 { opacity: .5; }
+.wf2-sw { display: flex; flex: none; gap: 8px; }
+.wf2-seg { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-inner); background: var(--bg); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 -1px 0 var(--alpha-white-06), inset 0 0 0 1px var(--alpha-white-06); }
+.wf2-seg button { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
+.wf2-seg button svg { flex: none; fill: currentColor; }
+.wf2-seg button > span:not(.sr-only) { min-width: 24px; padding: 0 8px; border-radius: var(--r-sm); background: var(--alpha-white-06); font-size: .8125rem; line-height: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.wf2-seg button[aria-pressed="true"] { background: var(--line); color: var(--text); box-shadow: inset 0 1px 0 var(--alpha-white-08); }
+@media (hover: hover) and (pointer: fine) { .wf2-seg button:hover { color: var(--text); } }
+.wf2-seg button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
+@media (max-width: 720px) { .wf2-sw { justify-content: space-between; } .wf2-seg { flex: none; } .wf2-seg + .wf2-seg { flex: 1 1 auto; } .wf2-seg button { flex: 1 1 0; justify-content: center; min-height: 36px; padding: 0 8px; } }
+@media (pointer: coarse) { .wf2-seg button::after { content: ""; position: absolute; inset: -4px 0; } }
+/* 2 One featured case study first: device shot left, words right, Outcome / Constraint / My role, one blue button. */
+.wk-feat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: center; margin: var(--gap-content, 40px) 0 0; padding: 16px; border-radius: var(--r-card); background: linear-gradient(180deg, var(--card-2), var(--card)); box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-06), 0 24px 48px -24px var(--alpha-black-60); color: inherit; text-decoration: none; }
+.wk-feat-im { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-inner); }
+.wk-feat-im img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.wk-feat-tx { display: grid; gap: 16px; padding: 8px 24px 8px 0; min-width: 0; }
+.wk-feat-k { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .75rem; line-height: 1rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.wk-feat-k img { width: 24px; height: 24px; border-radius: var(--r-sm); }
+.wk-feat-k b { font-weight: 500; color: var(--blue-300); }
+.wk-feat-t { font-size: 2rem; line-height: 2.5rem; font-weight: 500; letter-spacing: -.03em; color: var(--text); }
+.wk-feat-s { font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
+.wk-feat-gl { display: grid; }
+.wk-feat-gl > span { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 12px 0; box-shadow: inset 0 1px 0 var(--alpha-white-06); font-size: .875rem; line-height: 1.25rem; color: var(--text); }
+.wk-feat-gl > span > span:first-child { font-size: .8125rem; color: var(--muted); }
+.wk-feat-gl > span:first-child > span:first-child { color: var(--blue-300); }
+.wk-feat-go { justify-self: start; }
+@media (max-width: 1023px) { .wk-feat { grid-template-columns: minmax(0, 1fr); gap: 24px; } .wk-feat-tx { padding: 0 8px 8px; } }
+@media (max-width: 640px) { .wk-feat-t { font-size: 1.5rem; line-height: 2rem; } .wk-feat-go { width: 100%; justify-content: center; } .wk-feat-gl > span { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+/* 3 Three across (two on tablets, one on phones), 20px apart. 4 Device shots fill the tile, never cropped. */
+:root:root .pg-work .work-panel { margin-top: var(--gap-content, 40px); }
+:root:root .pg-work .wk-feat + .work-panel { margin-top: var(--gap-grid, 20px); }
+:root:root .pg-work .work-grid:not(.is-single) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid, 20px); }
+@media (max-width: 1023px) { :root:root .pg-work .work-grid:not(.is-single) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { :root:root .pg-work .work-grid:not(.is-single) { grid-template-columns: minmax(0, 1fr); } }
+:root:root .pg-work .work-media > img.work-dev { object-fit: contain; }
+.pg-work .work > *, .pg-work .work-panel > * { min-width: 0; }
+:root:root .wf2 { max-width: 100%; }
+:root:root .wf2 .ig2-chips { flex: 1 1 0; min-width: 0; }
+/* The featured card and the grid quiet each other on hover, like any card grid (DESIGN.md, Cards). */
+@media (hover: hover) and (pointer: fine) {
+  :root:root .work:has(.wk-feat:hover) .work-card :is(img, video), :root:root .work:has(.work-card:hover) .wk-feat img { filter: grayscale(1) brightness(.55); transition: filter .25s var(--ease-out); }
+  :root:root .work:has(.wk-feat:hover) .work-card :is(.work-title, .work-sub, .card-go), :root:root .work:has(.work-card:hover) .wk-feat :is(.wk-feat-t, .wk-feat-gl > span) { color: var(--gray-500); }
+}
+@media (max-width: 720px) { .wf2-seg button { min-height: 44px; } }
