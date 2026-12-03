@@ -9874,7 +9874,7 @@ body {
 .ig2-meta svg { flex: none; fill: currentColor; opacity: .8; }
 .ig-card .ig2-meta { margin-top: 8px; }
 .ig2-tsec { margin-top: 64px; }
-:root:root:root .ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; background: var(--bg); box-shadow: 0 -12px 0 var(--bg), inset 0 -1px 0 var(--line); }
+:root:root:root .ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; margin-inline: -8px; padding-inline: 32px; border-radius: 0 0 calc(var(--r-card) + 8px) calc(var(--r-card) + 8px); background: var(--bg); box-shadow: 0 -12px 0 var(--bg); }
 .ig2-tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 24px; }
 .ig2-tgrid:not(.is-open) > :nth-child(n+5) { display: none; }
 .ig2-tgrid.is-open > :nth-child(n+5) { animation: ig2-open .35s var(--ease-out) both; }
@@ -10751,3 +10751,11 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 /* Free tools: the free audit card is lit (blue light rising from its foot, a lit top edge drawn in the background so the
    card's ::before stays free for the hover). */
 :root:root:root .hres-card.is-lit { background: linear-gradient(90deg, transparent 16%, var(--alpha-blue-60) 50%, transparent 84%) top / 100% 1px no-repeat, radial-gradient(90% 50% at 50% 112%, color-mix(in oklab, var(--blue-500) 30%, transparent), transparent 70%), var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08), 0 24px 48px -24px var(--alpha-black-60); }
+
+/* Insights and Resources bars (owner, 4 Dec 2026: "i dont like that they are black on default, no need to give bg when
+   not highlighted"): a chip at rest is only its hairline on the bar; the picked chip keeps its blue tint. */
+:root:root:root .ig2-bar .dir-chips button:not([aria-pressed="true"]) { background: transparent; }
+/* The stuck topic head is one piece with the bar (owner, same day: "less width than main search navigation and doesn't
+   follow same border radius"): it runs out to the bar's 8px page-coloured ring on both sides, its foot takes the ring's
+   radius (--r-card + 8), and its hairline stays inside, level with the cards. Label still level with the search icon. */
+:root:root:root .ig2-tsec > .ig2-h::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 1px; background: var(--line); pointer-events: none; }
