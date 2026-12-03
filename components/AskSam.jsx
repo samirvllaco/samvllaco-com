@@ -189,7 +189,10 @@ export default function AskSam() {
   const auto = useRef(0);
   const stick = () => { const el = list.current; if (el && follow.current) { auto.current = performance.now() + 120; el.scrollTop = el.scrollHeight; } };
   const [hint, setHint] = useState(0);
-  const ts = useTurnstile(open && on && !sid.current ? on.siteKey : null, { appearance: "interaction-only" });
+  // The check shows as soon as the panel opens (owner, 3 Dec 2026: "we should have the captcha immediately, because it
+  // hides at first"); it used to stay hidden until Cloudflare wanted a click, so an early send hit "finish the check".
+  const ts = useTurnstile(open && on && !sid.current ? on.siteKey : null, { appearance: "always" });
+  const tok = useRef(""); tok.current = ts.token;
 
   useEffect(() => {
     let gone = false;
@@ -293,13 +296,18 @@ export default function AskSam() {
   const send = async (q, src = "typed") => {
     q = q.trim();
     if (!q || busy) return;
-    if (!sid.current && !ts.token) { setNote(ERR.turnstile); return; }
+    // A send before the check has finished waits for it (up to 10s) instead of failing.
+    if (!sid.current && !tok.current) {
+      setNote("One moment, checking you're human…");
+      for (let i = 0; i < 40 && !tok.current; i++) await new Promise((r) => setTimeout(r, 250));
+      if (!tok.current) { setNote(ERR.turnstile); return; }
+    }
     setNote(""); setText(""); setBusy(true);
     const next = [...msgs, { role: "user", content: q }];
     fresh.current = next.length;
     setMsgs([...next, { role: "assistant", content: "" }]);
     try {
-      const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next, sid: sid.current, token: ts.token, page: path, src }) });
+      const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next, sid: sid.current, token: tok.current, page: path, src }) });
       // The session comes back on errors too, so a retry never resends a spent check.
       const s = r.headers.get("x-ask-sid");
       if (s) { sid.current = s; try { sessionStorage.setItem("ask:sid", s); } catch { /* optional */ } }
