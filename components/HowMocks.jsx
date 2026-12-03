@@ -6,6 +6,8 @@
 // files arriving. Decorative (aria-hidden); the step's own words say the same. Loops wait for the first interaction and
 // stop for reduced motion. Styles: the ".hx" block in globals.css.
 
+import BoardLive from "./BoardLive";
+
 const Check = () => <i className="hx-ok" />;
 const Spin = () => <i className="hx-spin" />;
 const Wait = () => <i className="hx-wait" />;
@@ -39,14 +41,9 @@ export function Booking() {
   );
 }
 
+// The request board is live: see BoardLive.jsx (the queue moves on, a new Loom update arrives).
 export function Board() {
-  return (
-    <span className="hx hx-board" aria-hidden="true">
-      <span className="hx-msg"><Face /><span>On it. Here is the queue, one request at a time.</span></span>
-      <Steps title="Requests · 4" items={[["Dashboard redesign", "done"], ["Pricing page", "done"], ["Onboarding flow", "now"], ["Empty states", "wait"]]} />
-      <span className="hx-card hx-loom"><Face /><span><b>Loom update</b><span>Onboarding, first pass · 2:14</span></span><i className="hx-play" /></span>
-    </span>
-  );
+  return <BoardLive />;
 }
 
 export function Figma() {

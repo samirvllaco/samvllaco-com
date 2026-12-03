@@ -10479,3 +10479,37 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
   :root:root:root .bx2 .bx2-te > .bx2-txt > :not(.bx2-k, h3, p) { grid-column: 1; grid-row: 4; justify-self: start; margin-top: 8px; }
   :root:root:root .bx2 .bx2-te > :last-child:not(.bx2-txt) { grid-row: 5; }
 }
+
+/* "Send your requests", live queue (owner, 3 Dec 2026: "add all updates animation and all Emil skills we used for
+   tooltips"; BoardLive.jsx). Depth as the tips: the queue card is engraved (darker top, inner shadow, light foot), the
+   current request sits on a raised, lit band that glides from row to row (transform, 400 ms ease-out) instead of each row
+   lighting on its own; one blue only, the play key (the spinner is white). One beat: finish (check springs in, band
+   glides, a new Loom update rises in, the play key breathes once) then the queue moves up one row as one movement (the
+   top row fades as it leaves). Transform and opacity only; reduced motion keeps the first frame. */
+.hx-board { --rh: round(2.2em, 4px); --rg: round(.4em, 4px); }
+.hx-board .hx-plan { background: linear-gradient(180deg, color-mix(in srgb, var(--white) 3%, var(--black)), color-mix(in srgb, var(--white) 6%, var(--black))); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-06), inset 0 -1px 0 var(--alpha-white-06); }
+.hx-q { position: relative; display: flex; flex-direction: column; gap: var(--rg); height: calc(var(--rh) * 4 + var(--rg) * 3); margin-inline: calc(-1 * round(.6em, 4px)); padding-inline: round(.6em, 4px); overflow: hidden; }
+.hx-q > .hx-row { flex: none; }
+:root:root .hx-q > .hx-row.is-now { background: none; animation: none; }
+.hx-band { position: absolute; left: 0; right: 0; top: 0; height: var(--rh); border-radius: var(--r-card); background: linear-gradient(180deg, var(--alpha-white-10), var(--alpha-white-06)); box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 4px 12px -6px var(--alpha-black-60); transform: translateY(calc(2 * (var(--rh) + var(--rg)))); transition: transform .4s var(--ease-out); }
+.hx-q[data-now="3"] .hx-band { transform: translateY(calc(3 * (var(--rh) + var(--rg)))); }
+.hx-q > * { position: relative; }
+.hx-q > .hx-band { position: absolute; }
+.hx-q.is-up > * { translate: 0 calc(-1 * (var(--rh) + var(--rg))); transition: translate .52s var(--ease-out), transform .4s var(--ease-out), opacity .3s var(--ease-out); }
+.hx-q > .hx-row.is-out { opacity: 0; }
+.hx-board .hx-spin { border-top-color: var(--white); border-right-color: var(--alpha-white-50); }
+.hx-ok.is-pop { animation: hx-pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes hx-pop { from { scale: .5; opacity: 0; } }
+.hx-board .hx-loom { background: linear-gradient(180deg, color-mix(in srgb, var(--white) 8%, var(--black)), color-mix(in srgb, var(--white) 5%, var(--black))); box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-08), 0 8px 16px -8px var(--alpha-black-60); }
+.hx-loom-t { display: flex; flex-direction: column; min-width: 0; }
+.hx-loom-t > span { color: var(--gray-500); font-size: .92em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hx-board .hx-play { position: relative; background-color: var(--blue-500); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 8l6 4-6 4z' fill='white'/%3E%3C/svg%3E"), linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 25%, var(--blue-500)), var(--blue-550)); background-size: 100%, 100%; background-position: center; background-repeat: no-repeat; box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 4px 8px -4px color-mix(in srgb, var(--blue-500) 40%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .hx-loom-t.is-new { animation: hx-loom .35s var(--ease-out) both; }
+  .hx-play.is-new::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue-500) 45%, transparent); animation: hx-breath .9s var(--ease-out) both; }
+}
+@keyframes hx-loom { from { opacity: 0; translate: 0 6px; } }
+@keyframes hx-breath { to { box-shadow: 0 0 0 8px transparent; } }
+@media (prefers-reduced-motion: reduce) { .hx-band, .hx-q.is-up > * { transition: none; } .hx-ok.is-pop { animation: none; } }
+.hx-q > .hx-row:last-child { opacity: 0; }
+.hx-q.is-up > .hx-row:last-child { opacity: 1; }
