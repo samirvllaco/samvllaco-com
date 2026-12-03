@@ -34,8 +34,12 @@ def tween(a, b, n):
 # left: far left -> front (clip A plays left -> front but drifts further left first, so its start is reversed)
 left = [rd("A", i) for i in range(58, 0, -1)]
 left += [rd("A", i) for i in list(range(100, 119)) + list(range(130, 143))]
-right = [rd("B", i) for i in range(1, 41)]
-right += [rd("B", i) for i in range(52, 143)]
+# right: front -> far right. The turn itself (B41-51) closes the eyes once, like a real blink while turning; it is kept
+# so the head travels through real frames instead of jumping, and marked so the pointer never rests on it (BLINK).
+# After B66 the eyes drift down, so the profile stops there (owner, 3 Dec 2026: "super smooth and realistic").
+RB = list(range(1, 67))
+right = [rd("B", i) for i in RB]
+BLINK = set(range(42, 50))
 
 sess = new_session("u2net_human_seg")
 def matte(f): return np.asarray(remove(Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)), session=sess, only_mask=True), dtype=np.float32)[..., None] / 255
@@ -64,16 +68,18 @@ def pick(seq, n):
         j = min(range(len(c)), key=lambda q: abs(c[q] - c[-1] * k / (n - 1)))
         if not js or j != js[-1]: js.append(j)
     gaps = [i for i in range(len(js) - 1) if sum(d[js[i]:js[i + 1]]) > med * 12]
-    return [seq[j] for j in js], gaps
+    return [seq[j] for j in js], gaps, js
 
 n = 5 if QUICK else int(os.environ.get("TURN_N", 60))
-fl, gl = pick(cl, n); fr, gr = pick(cr, n)
+fl, gl, _ = pick(cl, n); fr, gr, jr = pick(cr, n)
 frames = fl + fr[1:]
-gaps = gl + [len(fl) - 1 + i for i in gr]
+gaps = gl
+# frames the pointer never rests on: the blink in the right turn
+norest = [len(fl) - 1 + k for k, j in enumerate(jr) if k and RB[j] in BLINK] if not QUICK else []
 COLS, PER = 8, 64
 for sh in range((len(frames) + PER - 1) // PER):
     part = frames[sh * PER:(sh + 1) * PER]; rows = (len(part) + COLS - 1) // COLS
     sp = np.zeros((rows * S, COLS * S, 3), np.uint8)
     for k, f in enumerate(part): sp[(k // COLS) * S:(k // COLS + 1) * S, (k % COLS) * S:(k % COLS + 1) * S] = f
     Image.fromarray(cv2.cvtColor(sp, cv2.COLOR_BGR2RGB)).save(f"public/me/sam-turn-512-{sh}.webp", "WEBP", quality=70, method=6)
-print(json.dumps({"frames": len(frames), "cols": COLS, "per": PER, "size": S, "gaps": gaps}))
+print(json.dumps({"frames": len(frames), "front": len(fl) - 1, "cols": COLS, "per": PER, "size": S, "gaps": gaps, "norest": norest}))

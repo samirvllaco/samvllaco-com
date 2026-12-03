@@ -58,8 +58,14 @@ export default function AboutBadge({ children }) {
     const cv = el?.querySelector(".ap-turn");
     if (!el || !cv || reduced()) return undefined;
     const card = el.querySelector(".bdg-card");
-    const N = 116, COLS = 8, PER = 64, S = 512, GAPS = [35, 68], SHEETS = Math.ceil(N / PER);
-    let imgs = null, ok = false, t = 0.5, want = 0.5, raf = 0, last = 0, shown = false;
+    const N = 133, COLS = 8, PER = 64, S = 512, GAPS = [49], SHEETS = Math.ceil(N / PER);
+    // 133 real frames (owner, 3 Dec 2026: "use more frames, super smooth and realistic"; scripts/turn-frames.py): far left
+    // 0-48 (the head holds, the gaze settles), a jump at 48-50, the turn to the front 50-78, the front 78-106, the turn
+    // right 106-116 (a natural blink while turning: passed through, never rested on) and the right profile 116-132.
+    // The pointer maps by pose, not by frame count, so each stretch of the card moves the head a similar amount.
+    const KU = [0, 0.2, 0.24, 0.5, 0.62, 0.76, 1], KF = [0, 48, 50, 78, 106, 116, 132];
+    const toT = (u) => { let i = 0; while (i < KU.length - 2 && u > KU[i + 1]) i++; const f = KF[i] + (KF[i + 1] - KF[i]) * (u - KU[i]) / (KU[i + 1] - KU[i]); return f / (N - 1); };
+    let imgs = null, ok = false, t = toT(0.5), want = toT(0.5), raf = 0, last = 0, shown = false;
     const draw = () => {
       const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
       if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
@@ -72,7 +78,7 @@ export default function AboutBadge({ children }) {
       g.globalAlpha = 1;
       if (!shown) { shown = true; cv.classList.add("is-on"); }
     };
-    const snap = (v) => { const x = v * (N - 1), k = Math.min(N - 2, Math.floor(x)); return GAPS.includes(k) ? Math.round(x) / (N - 1) : v; };
+    const snap = (v) => { const x = v * (N - 1), k = Math.min(N - 2, Math.floor(x)); if (GAPS.includes(k)) return Math.round(x) / (N - 1); if (x > 106 && x < 118) return (x < 111 ? 106 : 118) / (N - 1); return v; };
     const tick = (now) => {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
       t += (want - t) * (1 - Math.pow(0.002, dt));
@@ -86,14 +92,14 @@ export default function AboutBadge({ children }) {
       imgs = Array.from({ length: SHEETS }, (_, i) => {
         const im = new Image(); im.decoding = "async";
         im.onload = () => { if (--left === 0) { ok = true; go(); } };
-        im.src = `/me/sam-turn-512-${i}.webp?v=2`;
+        im.src = `/me/sam-turn-512-${i}.webp?v=4`;
         return im;
       });
     };
     const move = (e) => {
       load();
       const r = card.getBoundingClientRect();
-      want = snap(Math.min(1, Math.max(0, 0.5 + (e.clientX - (r.left + r.width / 2)) / r.width)));
+      want = snap(toT(Math.min(1, Math.max(0, 0.5 + (e.clientX - (r.left + r.width / 2)) / r.width))));
       go();
     };
     addEventListener("pointermove", move, { passive: true });
@@ -104,7 +110,7 @@ export default function AboutBadge({ children }) {
         if (!e.isIntersecting) return;
         io.disconnect(); load();
         const steps = [[600, 0.12], [1700, 0.88], [2800, 0.5]];
-        steps.forEach(([ms, v]) => { tour = setTimeout(() => { want = v; go(); }, ms); });
+        steps.forEach(([ms, v]) => { tour = setTimeout(() => { want = snap(toT(v)); go(); }, ms); });
       }, { threshold: 0.5 });
       io.observe(card);
     }
