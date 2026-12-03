@@ -10724,3 +10724,10 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 :root:root:root .bx-sec > .bx-lede:has(+ .tm-bar) { margin-bottom: var(--gap-title, 32px); }
 @media (min-width: 721px) { :root:root:root .bx-sec > .tm-bar { margin-top: -10px; } } /* the 44px arrows centre the 24px score line: pull back the 10px so the score sits --gap-title under the lede */
 :root:root:root .tm-track > .tm-card .tm-tags { margin-top: auto; }
+
+/* Logo in the swipe card row (owner, 3 Dec 2026: "logos should be smaller and 1:1 ratio"): 40px square, drawn by its
+   own rounded alpha, with no box radius or ring round it (the ring sat outside the logo's own corners and read as a
+   second frame). */
+:root:root:root:root .pa-meta { grid-template-columns: 40px minmax(0, 1fr) auto; }
+:root:root:root:root .pa-meta > .pa-logo { width: 40px; height: 40px; aspect-ratio: 1; border-radius: 0; box-shadow: none; object-fit: contain; }
+:root:root:root:root .pa-meta > .pa-ico:not(.pa-logo) { width: 40px; height: 40px; font-size: 1.125rem; }

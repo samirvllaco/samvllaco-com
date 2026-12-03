@@ -110,7 +110,7 @@ function PhoneApp({ slug, title, a, desk }) {
         {BRANDS[slug] && BRANDS[slug].logo
           // The product's own logo from its case study (owner, 29 Nov 2026: "don't use the old logo"); the letter tile only when there is none.
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img className="pa-ico pa-logo" src={BRANDS[slug].logo} width="48" height="48" alt="" loading="lazy" />
+          ? <img className="pa-ico pa-logo" src={BRANDS[slug].logo} width="40" height="40" alt="" loading="lazy" />
           : <i className="pa-ico" aria-hidden="true" style={{ background: a.icon.bg, color: a.icon.fg }}>{a.icon.t}</i>}
         <span className="pa-txt"><b>{a.name}</b><span>{a.line}</span></span>
         <span className="pa-go">Case study<span aria-hidden="true"> →</span><span className="sr-only">: {title}</span></span>
