@@ -10620,3 +10620,14 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .bdg-qr-fx b:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 4px; transform-origin: 100% 0; }
 .bdg-qr-fx b:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 4px; transform-origin: 0 0; }
 .bdg-qr-fx em { position: absolute; left: 4px; right: 4px; top: 4px; height: 4px; opacity: 0; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--blue-500), transparent); box-shadow: 0 0 8px var(--alpha-blue-60); }
+
+/* Ask Sam's AI: the bento's liquid-metal ball greets you in the empty chat (owner, 3 Dec 2026: "this should be the liquid
+   metal we have in bento"). Same three.js scene (it swells toward the pointer, wobbles, ripples on a click, brightens on
+   hover); a soft floor shadow under it and a faint blue light behind it only while it is hot, like the bento socket. */
+.ask-orb { position: relative; display: grid; place-items: center; height: 96px; flex: none; cursor: pointer; }
+.ask-orb::before { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--alpha-blue-35), transparent); opacity: 0; transition: opacity .35s var(--ease-out); }
+.ask-orb:has(.is-hot)::before { opacity: 1; }
+.ask-orb::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 56px; height: 8px; translate: -50% 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--alpha-black-60), transparent); }
+.ask-orb .ask-ball { position: relative; width: 128px; aspect-ratio: 1; }
