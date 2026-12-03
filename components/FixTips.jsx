@@ -154,13 +154,13 @@ function Five() {
 
 // Before and after: drag the line to compare; the pins mark what changed.
 function Audit() {
-  const [x, setX] = useState(50);
+  const [x, setX] = useState(36);
   return (
     <span className="ft2 ft2-aud" style={{ "--x": `${x}%` }}>
       <span className="ft2-cmp" aria-hidden="true">
-        <span className="side before"><span className="pg-bar" /><span className="mess"><i /><i /><i /><i /></span><span className="b1" /><span className="b2" /><span className="b3" /></span>
-        <span className="side after"><span className="pg-bar" /><span className="pg-h" /><span className="pg-h s" /><span className="pg-cta" /><i className="pin p1">1</i><i className="pin p2">2</i></span>
-        <span className="handle" />
+        <span className="side before"><span className="pg-bar" /><i className="bh" /><span className="mess"><i /><i /><i /><i /></span><span className="bbtn"><i /><i /><i /></span><span className="bjunk"><i /><i /></span><i className="iss i1" /><i className="iss i2" /></span>
+        <span className="side after"><span className="pg-bar" /><i className="ah" /><i className="as" /><i className="ac" /><span className="acards"><i /><i /><i /></span><em className="mk m1"><b>1</b>Clear hierarchy</em><em className="mk m2"><b>2</b>One main action</em></span>
+        <span className="handle"><i /></span>
       </span>
       <input type="range" min="0" max="100" value={x} onChange={(e) => setX(+e.target.value)} aria-label="Compare before and after" />
       <span className="ft2-row ft2-lbl"><em>Before</em><em>After</em></span>
