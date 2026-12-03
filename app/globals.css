@@ -7910,13 +7910,6 @@ dialog.sz.is-zoomed .sz-stage { touch-action: none; }
 @media (min-width: 1100px) { :root:root:root .hero-split .hero-low { max-width: 44em; margin-inline: 0; text-align: left; } }
 /* Trial week promises (owner, 30 Nov 2026, after designjoy.co): two cards under the buttons, icon and title on one line,
    the line under them quieter. The site's card look (hairline, soft fill), not Designjoy's dashed one. */
-.tw-promise { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-grid, 20px); width: 100%; margin: calc(var(--gap-content, 40px) - var(--gap-intro, 12px)) 0 0; padding: 0; list-style: none; text-align: left; }
-.tw-promise li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px 12px; align-items: center; align-content: start; padding: 24px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
-.tw-promise i { display: grid; width: 24px; height: 24px; }
-.tw-promise svg { width: 24px; height: 24px; fill: none; stroke: var(--blue-300); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tw-promise b { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
-.tw-promise span { grid-column: 2; color: var(--muted); font-size: .9375rem; line-height: 1.5rem; }
-@media (max-width: 720px) { .tw-promise { grid-template-columns: minmax(0, 1fr); } }
 /* Side column never cropped (owner, 30 Nov 2026: "don't crop"; CaseAside.jsx sets --aside-h): a column taller than the
    screen sticks by its foot, 24px above the bottom edge. */
 @media (min-width: 1100px) { :root:root .case-aside { top: min(124px, calc(100vh - var(--aside-h, 0px) - 24px)); } }
@@ -10651,3 +10644,34 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 :root:root .bx2 .bx2-a .bx2-txt :is(.bx2-k, h3, p) { transition: color .25s var(--ease-out); }
 :root:root .bx2 .bx2-a:has(.bs-ball.is-hot) .bx2-txt h3 { color: var(--white); }
 :root:root .bx2 .bx2-a:has(.bs-ball.is-hot) .bx2-txt :is(.bx2-k, p) { color: color-mix(in oklab, var(--white) 86%, transparent); }
+
+/* Home conversion pass (owner, 3 Dec 2026: "apply all" from the section-by-section artifact).
+   Lit card: the one card per section a visitor should act on. Blue is light rising from the foot and a lit top edge,
+   never a flat fill (DESIGN.md › Color). Plain cards stay on the grays. */
+.lit-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card);
+  background: radial-gradient(90% 60% at 50% 115%, color-mix(in oklab, var(--blue-500) 34%, transparent), transparent 70%), linear-gradient(180deg, var(--card-2), var(--card));
+  box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-06), 0 24px 48px -24px var(--alpha-black-60); }
+.lit-card::before { content: ""; position: absolute; left: 16%; right: 16%; top: 0; height: 1px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, var(--alpha-blue-70), transparent); }
+
+/* Trial week as a price card (Dabbit, Quicken, HoneyBook on Mobbin): words left, the lit price card right. */
+:root:root .tw.tw-v2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 64px; row-gap: var(--gap-content, 40px); align-items: center; justify-items: stretch; text-align: left; }
+.tw-copy { display: grid; gap: var(--gap-intro, 12px); justify-items: start; }
+:root:root:root .tw-v2 .tw-copy > h2 { margin: 0 !important; max-width: none; }
+:root:root:root .tw-v2 .tw-copy > p:not(.tw-pause) { margin: 0 !important; max-width: 56ch; }
+.tw-v2 .tw-pause { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; margin: calc(var(--gap-title, 32px) - var(--gap-intro, 12px)) 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.5rem; }
+.tw-v2 .tw-pause b { font-weight: 500; color: var(--text); }
+.tw-v2 .tw-pause i, .tw-v2 .tw-pause svg { display: block; width: 24px; height: 24px; }
+.tw-v2 .tw-go { margin-top: calc(var(--gap-content, 40px) - var(--gap-intro, 12px)); justify-content: flex-start; }
+.tw-card { display: grid; gap: 0; padding: 32px; }
+:root:root .tw-card .tw-label { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
+.tw-price-row { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; }
+:root:root .tw-card .tw-price { padding: 0; background: none; font-size: 3.5rem; line-height: 3.75rem; font-weight: 500; letter-spacing: -.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+.tw-per { font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
+:root:root .tw-card .tw-back { display: flex; max-width: none; width: fit-content; gap: 8px; align-items: center; margin: 12px 0 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--alpha-white-06); font-size: .875rem; line-height: 1.25rem; color: var(--text); justify-self: start; }
+.tw-ticks { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.tw-ticks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.5rem; color: var(--text); }
+.tw-card svg { display: block; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--blue-300); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tw-back svg { width: 16px; height: 16px; margin: 0; }
+.tw-card > .hero2-btn { margin-top: 32px; width: 100%; justify-content: center; }
+@media (max-width: 640px) { :root:root .tw-v2 .tw-go { width: 100%; } :root:root .tw-v2 .tw-go .hero2-btn { width: 100%; } }
+@media (max-width: 900px) { :root:root .tw.tw-v2 { grid-template-columns: minmax(0, 1fr); } .tw-card { padding: 24px; } :root:root .tw-card .tw-price { font-size: 3rem; line-height: 3.5rem; } }

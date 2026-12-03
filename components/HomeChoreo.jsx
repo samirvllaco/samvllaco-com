@@ -16,7 +16,7 @@ const SECS = [
   { s: "section.bx-sec:not(.bx2)", sup: ".bx-lede", block: ".tm-wrap" },
   { s: "section.bx2", items: ".bx2-grid > .bx2-c" },
   { s: "section.hres", sup: ".hres-head > p", items: ".hres-grid > li" },
-  { s: "section.tw", sup: ":scope > p", cta: ".tw-go", items: ".tw-promise > li" },
+  { s: "section.tw", sup: ".tw-copy > p", cta: ".tw-go", block: ".tw-card" },
   { s: "section.faq", block: ".faq-card", items: ".faq-list" },
 ];
 // Item delays after the content beat: the gaps shrink (90, 70, 50, 30...), so the group reads as one wave.
