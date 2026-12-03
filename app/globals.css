@@ -707,7 +707,9 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
   .hero2 { grid-template-columns: minmax(0, 1fr); padding-block: 32px 8px; }
 }
 
-/* Signature 3D buttons: a raised key sitting in an engraved socket.
+/* Signature 3D buttons: a raised key sitting in an engraved socket. The socket is centred on the key with its 4px edge
+   (owner /polish, 3 Dec 2026: "distance bottom top"): 4px of socket above the key and 4px below its edge; pressed, the
+   socket stays put while the key sinks 3px.
    Layers, inside out: top highlight, inner stroke, bottom shade, outer stroke, side edge, dark socket, light rim, soft glow. */
 :is(.head-cta, .hero2-btn, .btn-primary, .btn-ghost, .hire-btn) {
   --k-top: #5b8cff; --k-mid: #2f6bff; --k-low: #2457e0; --k-edge: #1638a3; --k-line: #0c2470; --k-glow: rgba(47, 107, 255, .32); --k-hi: rgba(255, 255, 255, .5); --k-ink: #fff;
@@ -718,9 +720,9 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
     inset 0 0 0 1px var(--alpha-white-12),
     inset 0 -2px 0 rgba(0, 0, 0, .2),
     0 0 0 1px var(--k-line),
-    0 3px 0 1px var(--k-edge),
-    0 3px 0 4px var(--socket),
-    0 3px 0 5px var(--alpha-white-12),
+    0 4px 0 1px var(--k-edge),
+    0 2px 0 7px var(--socket),
+    0 2px 0 8px var(--alpha-white-12),
     0 12px 22px -6px var(--k-glow);
   text-shadow: 0 1px 0 rgba(0, 0, 0, .28);
   margin-bottom: 4px;
@@ -735,8 +737,8 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
     inset 0 2px 4px rgba(0, 0, 0, .28),
     0 0 0 1px var(--k-line),
     0 0 0 1px var(--k-edge),
-    0 0 0 4px var(--socket),
-    0 0 0 5px var(--alpha-white-12),
+    0 -1px 0 7px var(--socket),
+    0 -1px 0 8px var(--alpha-white-12),
     0 4px 10px -6px var(--k-glow);
 }
 /* Sky key: the site accent */
