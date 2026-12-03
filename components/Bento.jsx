@@ -106,6 +106,8 @@ export default function Bento() {
         </div>
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>
+          {/* Each stat links to its proof (owner, 3 Dec 2026: "apply all", after Threads and Linear on Mobbin). */}
+          <Link prefetch={false} className="bx2-more" href="/about/">My story<span aria-hidden="true"> →</span></Link>
           <div className="bx2-vis">
             {/* A year slider (owner, 28 Nov 2026: "make this interactive, show years like in About"): move over the gauge,
                 drag it or use the arrow keys; the needle snaps to the year and the line under it says what changed. */}
@@ -131,6 +133,7 @@ export default function Bento() {
         </div>
         <div className="bx2-c bx2-s bx2-cl">
           <p className="bx2-k">Clients</p>
+          <a className="bx2-more" href="#reviews">Reviews<span aria-hidden="true"> →</span></a>
           <div className="bx2-vis">
             {/* The next dot is you (owner, 28 Nov 2026: "next can be you, add a dot for them, interactive to book a call"). */}
             <div className="bd-wrap">
@@ -146,7 +149,9 @@ export default function Bento() {
           <div className="bx2-txt">
             <p className="bx2-k">Next step</p>
             <h3>A 30-min call</h3>
-            <p>30 minutes, just you and me. You leave with a plan for your product and a fixed price.</p>
+            <p>Just you and me. You leave with a plan and a fixed price.</p>
+            {/* One real review beside the call (owner, 3 Dec 2026: "apply all", after Chronicle on Mobbin), word for word. */}
+            <blockquote className="bx2-q"><p>&ldquo;&hellip;very detail oriented. Everything was perfect.&rdquo;</p><cite>Full website design · 4.9</cite></blockquote>
           </div>
           <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/">Book a call</Link>
         </div>
