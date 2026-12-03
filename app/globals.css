@@ -10195,3 +10195,50 @@ body {
   .dsp-col:not(.dsp-mid) { grid-template-columns: 1fr 1fr; } .dsp-col .dsp-row { grid-column: 1 / -1; justify-content: flex-start; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .dsp-card img { animation: none; } }
+
+/* Magic bento (owner, 3 Dec 2026, /reanimate diagram-figma.webflow.io with my content; MagicBento.jsx). --p (0 to 1) is
+   the wand's place across the card, eased toward the pointer in JS; everything else reads it. */
+.mg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.mg-card { position: relative; overflow: hidden; height: 400px; border-radius: var(--r-bento); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-06); --p: 0; container-type: inline-size; --tip: calc(var(--p) * 100cqw - 72px); } /* --tip: where the wand's white tip is (it leans left about 72px) */
+.mg-screens, .mg-copy { grid-column: span 2; }
+.mg-book { grid-column: span 1; }
+.mg-layers { grid-column: span 3; }
+.mg-head { position: relative; z-index: 3; max-width: 440px; padding: 32px 32px 0; }
+:root:root:root .mg-head h3 { margin: 0; font-size: 1.25rem; line-height: 28px; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
+.mg-head p { margin: 8px 0 0; font-size: .9375rem; line-height: 24px; color: var(--muted); }
+/* the wand: white tip, black shaft, tilting from -25 to -14 degrees as it crosses */
+.mg-wand { position: absolute; z-index: 2; left: calc(var(--p) * 100%); bottom: -40px; width: 36px; height: 280px; translate: -50% 0; rotate: calc(-25deg + var(--p) * 21deg); transform-origin: 50% 100%; pointer-events: none; }
+.mg-wand-tip { position: absolute; left: 0; right: 0; top: 0; height: 72px; border-radius: var(--r-card) var(--r-card) 2px 2px; background: linear-gradient(90deg, var(--gray-300), var(--white) 40%, var(--gray-100)); box-shadow: 0 0 24px var(--alpha-white-20); }
+.mg-wand-shaft { position: absolute; left: 2px; right: 2px; top: 72px; bottom: 0; background: linear-gradient(90deg, var(--gray-950), var(--gray-700) 45%, var(--gray-950)); box-shadow: 0 24px 48px -8px var(--alpha-black-60); }
+/* 1. sketch to screens: each tile shows its designed screen left of the wand */
+.mg-tiles { position: absolute; left: 32px; right: 32px; bottom: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.mg-tile { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-card); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--alpha-white-06), 0 16px 32px -16px var(--alpha-black-60); --tl: calc(32px + var(--i) * ((100cqw - 104px) / 3 + 20px)); }
+.mg-wire { position: absolute; inset: 16px; display: grid; grid-template-rows: 12px 1fr 12px 12px; gap: 8px; }
+.mg-wire i { border-radius: var(--r-sm); background: var(--raised); }
+.mg-wire i:nth-child(3) { width: 60%; } .mg-wire i:nth-child(4) { width: 40%; }
+.mg-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - clamp(0px, var(--tip) - var(--tl), 100%)) 0 0); }
+.mg-screens .mg-wand { bottom: -56px; }
+/* 2. lorem ipsum to real words */
+.mg-words { position: absolute; left: 0; right: 0; bottom: 96px; height: 96px; }
+.mg-words span { position: absolute; left: 32px; top: 0; white-space: nowrap; font-size: 4rem; line-height: 96px; font-weight: 500; letter-spacing: -.04em; }
+.mg-lorem { color: var(--line); clip-path: inset(0 0 0 calc(var(--tip) - 32px)); }
+.mg-real { color: var(--text); clip-path: inset(0 calc(100% - var(--tip) + 32px) 0 0); }
+/* 3. layer names: the wand lies across the panel and each row it passes gets its real name */
+.mg-panel { position: absolute; left: 32px; right: 0; bottom: 0; height: 236px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--r-card) 0 0 0; background: var(--card-2); box-shadow: inset 0 0 0 1px var(--alpha-white-06); }
+.mg-tree { overflow: hidden; margin: 0; padding: 16px 0; border-radius: var(--r-card) 0 0 0; list-style: none; box-shadow: inset -1px 0 0 var(--alpha-white-06); }
+.mg-tree li { --r: clamp(0, (var(--p) - .45 - var(--i) * .12) / .06, 1); display: flex; align-items: center; gap: 12px; height: 48px; padding-left: calc(24px + var(--d) * 24px); color: var(--muted); background: color-mix(in srgb, var(--raised) calc(var(--r) * 100%), transparent); }
+.mg-tree li:not(:first-child) { background: none; }
+.mg-name, .mg-frame-l { position: relative; display: grid; overflow: hidden; height: 24px; font-size: .9375rem; line-height: 24px; color: var(--text); }
+.mg-name > *, .mg-frame-l > * { grid-area: 1 / 1; white-space: nowrap; transition: none; }
+.mg-old { translate: 0 calc(var(--r) * -100%); }
+.mg-new { translate: 0 calc((1 - var(--r)) * 100%); }
+.mg-canvas { position: relative; padding: 32px 0 0 32px; --r: clamp(0, (var(--p) - .45) / .06, 1); }
+.mg-frame-l { font-size: .8125rem; height: 20px; line-height: 20px; color: var(--muted); }
+.mg-frame { position: absolute; left: 32px; top: 64px; right: 0; bottom: 0; border-radius: var(--r-card) 0 0 0; background: var(--raised); box-shadow: inset 0 0 0 1px var(--blue-300); }
+.mg-wand-c { left: auto; right: 24px; bottom: auto; top: calc(var(--p) * 100%); width: 28px; height: 220px; translate: 0 -50%; rotate: calc(-80deg + var(--p) * 6deg); transform-origin: 50% 50%; }
+/* 4. the playbook */
+.mg-book-a { position: absolute; left: 50%; bottom: -96px; width: 200px; translate: -50% 0; perspective: 800px; border-radius: var(--r-sm); }
+.mg-book-a img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); box-shadow: 0 24px 48px -12px var(--alpha-black-60); transform: rotateY(calc((var(--p) - .5) * 24deg)) rotateZ(-4deg); }
+.mg-book-a:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 4px; }
+@media (max-width: 1100px) { .mg { grid-template-columns: minmax(0, 1fr); } .mg-card { grid-column: auto; } .mg-words span { font-size: 3rem; } }
+@media (max-width: 640px) { .mg-card { height: 360px; } .mg-head { padding: 24px 24px 0; } .mg-tiles { left: 24px; right: 24px; bottom: 24px; gap: 12px; } .mg-words span { left: 24px; font-size: 2.5rem; } .mg-panel { left: 24px; grid-template-columns: minmax(0, 1fr); } .mg-canvas { display: none; } }
