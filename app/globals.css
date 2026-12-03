@@ -10731,3 +10731,9 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 :root:root:root:root .pa-meta { grid-template-columns: 40px minmax(0, 1fr) auto; }
 :root:root:root:root .pa-meta > .pa-logo { width: 40px; height: 40px; aspect-ratio: 1; border-radius: var(--r-sm); box-shadow: none; object-fit: contain; }
 :root:root:root:root .pa-meta > .pa-ico:not(.pa-logo) { width: 40px; height: 40px; font-size: 1.125rem; }
+
+/* How I work: what every step comes with, one row of ticks above the button. */
+.hw-gets { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hw-gets li { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; line-height: 1.25rem; color: var(--text); }
+.hw-gets svg { flex: none; fill: none; stroke: var(--blue-550); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hw.is-dim .hw-gets svg { stroke: var(--blue-300); }

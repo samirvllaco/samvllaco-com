@@ -45,6 +45,14 @@ export default function HowIWork() {
           ))}
         </ol>
 
+        {/* What every step comes with (owner, 3 Dec 2026: "apply all", after Function's tick lists on Mobbin): one row
+            of ticks above the button, so the steps keep their height while the pinned column scrolls. */}
+        <ul className="hw-gets" aria-label="Every step comes with">
+          {["Fixed price in writing", "Your own Figma from day one", "A Loom with every delivery"].map((t) => (
+            <li key={t}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>{t}</li>
+          ))}
+        </ul>
+
         <div className="hw-go">
           <span className="hw-btnw"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></span>
           <p>You get a plan and a fixed price before any work starts.</p>
