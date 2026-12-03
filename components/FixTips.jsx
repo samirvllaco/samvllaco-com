@@ -79,10 +79,10 @@ function AB() {
     <span className={`ft2 ft2-ab${run ? " is-run" : ""}`}>
       <span className="ft2-vs" aria-hidden="true">
         {["A", "B"].map((v) => (
-          <span key={v} className={`v v-${v.toLowerCase()}`}><b>{v}</b><span className="mini"><span className="m-l" /><span className="m-l s" /><span className="m-cta" /></span><span className="bar"><i /></span></span>
+          <span key={v} className={`v v-${v.toLowerCase()}`}><b>{v}</b>{v === "B" ? <span className="won"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" /></svg>{[1, 2, 3, 4, 5, 6].map((n) => <i key={n} className={`cf cf${n}`} />)}</span> : null}<span className="mini"><span className="m-l" /><span className="m-l s" /><span className="m-cta" /></span><span className="bar"><i /></span></span>
         ))}
       </span>
-      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setRun((r) => !r)}>{run ? "Reset" : "Run test"}</button><em className="win">B wins, it ships</em></span>
+      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setRun((r) => !r)}>{run ? "Reset" : "Run test"}</button><em className="win" role="status">{run ? "B wins, it ships" : ""}</em></span>
     </span>
   );
 }
