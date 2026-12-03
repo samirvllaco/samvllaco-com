@@ -26,7 +26,7 @@ export default function BentoRun({ at }) {
     if (stages.length) {
       const kills = [];
       let gone = false;
-      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-4.js").then(({ mount }) => {
+      const go = () => import(/* webpackIgnore: true */ "/vendor/bento3d-5.js").then(({ mount }) => {
         if (gone) return;
         for (const el of stages) { try { kills.push(mount(el)); } catch { /* no WebGL */ } }
       }).catch(() => {});
@@ -41,7 +41,16 @@ export default function BentoRun({ at }) {
 
     // The ball's socket: a click or tap on the metal (b3d-splash from the three.js scene) gives a soft tap sound and a
     // short buzz on touch screens; the ring of words turns only while the bento is on screen after the first interaction.
-    const cellA = sec.querySelector(".bx2-a");
+    // The lines in the Design and Build cells run from the moat down to each icon: their length is the icon's offset.
+    const halves = [...sec.querySelectorAll(".bx2-half")];
+    if (halves.length) {
+      const set = () => halves.forEach((c) => { const ic = c.querySelector(".bx2-ic"); if (ic) c.style.setProperty("--ic", `${ic.offsetTop}px`); });
+      set();
+      const ro2 = new ResizeObserver(set);
+      halves.forEach((c) => ro2.observe(c));
+      offs.push(() => ro2.disconnect());
+    }
+    const cellA = sec.querySelector("[data-3d-zone]");
     if (cellA) {
       const splash = () => import("../lib/feel").then(({ feel }) => feel.tap()).catch(() => {});
       cellA.addEventListener("b3d-splash", splash);

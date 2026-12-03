@@ -24,7 +24,6 @@ function cutOf(small) {
 // worldwide list (base, live time, the US overlap, where clients are). Motion is in code (owner, 27 Nov 2026): the
 // numbers count up once, and the Worldwide facts rise in one by one.
 const Go = ({ children }) => <span className="bx-go">{children} <span aria-hidden="true">→</span></span>;
-const CORNERS = ["UI design", "Design systems", "Front end", "UX research"]; // top left, bottom left, top right, bottom right
 const TOOLS = ["Figma", "FigJam", "Photoshop", "Illustrator", "After Effects", "Claude", "ChatGPT"];
 
 export function MainServices() {
@@ -73,33 +72,37 @@ export default function Bento() {
   return (
     <section className="bx-sec bx-soft bx2" aria-labelledby="bx-h" data-bg="#0e0e10">
       <h2 id="bx-h" className="bx-title">One designer <span className="t2">for the whole product</span></h2>
-      <div className="bx2-grid">
+      {/* Layout after the owner's bento template (3 Dec 2026: "for bento follow this layout but keep our lines and style so
+          material in middle"): the promise sits in the middle column with the liquid-metal ball seated on its foot, in a
+          socket cut into it and into the two cells under it (Design and Build); the stat cells stand at the sides, the
+          toolbox and the next step at the bottom corners. The grid keeps its hairlines and corner crosses. */}
+      <div className="bx2-grid" data-3d-zone="">
         <div className="bx2-c bx2-a">
-          <div className="bs-stage">
-            {/* The liquid-metal ball sits in a socket cut into the cell (owner, 3 Dec 2026: "make this layout like the
-                material in the middle", a bento reference with an orb seated in carved cards, a ring of text round it and
-                traces running to it). The ring names every part of the work and turns slowly; four parts sit at the
-                corners on traces that carry light into the ball. The metal is three.js from BentoRun: it swells toward
-                the pointer and ripples where you click or tap. */}
-            <svg className="bs-traces" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              {["M14 22 H28 L40 40", "M14 78 H28 L40 60", "M86 22 H72 L60 40", "M86 78 H72 L60 60"].map((d) => <g key={d}><path d={d} /><path className="flow" d={d} /></g>)}
-            </svg>
-            <div className="bs-socket" aria-hidden="true">
-              <svg className="bs-ring" viewBox="0 0 200 200">
-                <defs><path id="bs-ring-p" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
-                <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
-              </svg>
-              <div className="bs-ball b3d" data-3d="metal" />
-            </div>
-            <ul className="bs-chips" aria-label="What I cover">
-              {ORBIT_CHIPS.map((t) => { const c = CORNERS.indexOf(t); return <li key={t} className={c < 0 ? "sr-only" : `bs-chip bs-c${c}`}>{t}</li>; })}
-            </ul>
-          </div>
           <div className="bx2-txt">
             <p className="bx2-k">End to end</p>
             <h3>Design, code, SEO and audit</h3>
             <p>One senior designer from first call to handover. I build the front end too, set up SEO and audit what goes live.</p>
           </div>
+          {/* The ball: three.js liquid metal from BentoRun. It swells toward the pointer and ripples where you click or tap.
+              The ring in its well names every part of the work and turns slowly. */}
+          <div className="bs-socket" aria-hidden="true">
+            <svg className="bs-ring" viewBox="0 0 200 200">
+              <defs><path id="bs-ring-p" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
+              <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
+            </svg>
+            <div className="bs-ball b3d" data-3d="metal" />
+          </div>
+          <ul className="sr-only" aria-label="What I cover">{ORBIT_CHIPS.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+        <div className="bx2-c bx2-half bx2-x">
+          <i className="bx2-tr" aria-hidden="true" />
+          <span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span>
+          <div className="bx2-txt"><h3>Design</h3><p>UI design, design systems and UX research.</p></div>
+        </div>
+        <div className="bx2-c bx2-half bx2-y">
+          <i className="bx2-tr" aria-hidden="true" />
+          <span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span>
+          <div className="bx2-txt"><h3>Build</h3><p>Front end, SEO and a UX audit before it goes live.</p></div>
         </div>
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>
@@ -139,6 +142,14 @@ export default function Bento() {
         </div>
         {/* The toolbox takes the Turnaround cell (owner, 2 Dec 2026: "instead of 48h add toolstack here"), one row less. */}
         <Toolbox cell />
+        <div className="bx2-c bx2-nx">
+          <div className="bx2-txt">
+            <p className="bx2-k">Next step</p>
+            <h3>A 30-min call</h3>
+            <p>30 minutes, just you and me. You leave with a plan for your product and a fixed price.</p>
+          </div>
+          <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/">Book a call</Link>
+        </div>
       </div>
       <BentoLazy />
     </section>

@@ -10434,3 +10434,48 @@ html.no-intro .case-hero:not(.ch-done) .case-hero-sheen { animation: ch-sheen 1.
 :root:root .ft2-list i { width: 12px; height: 12px; box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-20); }
 @media (pointer: coarse) { :root:root .ft2-use .ft2-page { padding-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { .ft2-path .u { animation: none; opacity: 0; } .ft2-use .is-play .cur, .ft2-use .is-play .stuck, .ft2-use .is-play .task, .ft2-use .is-play .tap { animation: none; } .ft2-use .is-play .done { animation: none; opacity: 1; } .ft2-tl.is-play .fill { animation: none; width: 100%; } }
+
+/* Bento after the owner's template (3 Dec 2026: "for bento follow this layout but keep our lines and style so material in
+   middle"). The promise holds the middle column with the ball seated on its foot; the socket is cut into it and into the
+   Design and Build cells under it: a moat of the ground colour with one hairline round it (our grid lines, carried round
+   the circle), the well with its turning ring inside. Experience and Clients stand at the sides, the toolbox and the next
+   step at the bottom corners. Lines go from each lower cell's icon to the moat and carry light toward the ball. */
+.bx2 { --sock: 272px; --moat: 16px; }
+.bx2-grid { grid-template-areas: "b a a c" "e x y k"; }
+@media (max-width: 1099px) { .bx2 { --sock: 256px; } .bx2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "x y" "b c" "e k"; } }
+@media (max-width: 719px) { .bx2 { --sock: 224px; } .bx2-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "x" "y" "b" "c" "e" "k"; } }
+:root:root .bx2 .bx2-a { display: grid; align-content: start; justify-items: center; gap: 0; padding: 40px 32px calc(var(--sock) / 2 + var(--moat) + 24px); text-align: center; z-index: 4; }
+:root:root .bx2 .bx2-a .bx2-txt { justify-items: center; }
+:root:root .bx2 .bx2-a .bx2-txt h3 { font-size: 2rem; line-height: 40px; }
+:root:root .bx2 .bx2-a .bx2-txt p { max-width: 40ch; }
+:root:root .bx2 .bs-socket { left: 50%; top: auto; bottom: 0; width: var(--sock); translate: -50% 50%; z-index: 4;
+  box-shadow: inset 0 8px 16px -4px var(--alpha-black-70), inset 0 -1px 0 var(--alpha-white-10), 0 0 0 1px var(--alpha-white-08), 0 0 0 var(--moat) color-mix(in srgb, var(--page) 55%, var(--black)), 0 0 0 calc(var(--moat) + 1px) var(--alpha-white-12), 0 24px 48px -16px var(--alpha-black-70); }
+:root:root .bx2 .bs-ball { width: 72%; }
+:root:root .bx2 .bx2-half { display: grid; align-content: end; justify-items: start; gap: 16px; min-height: calc(var(--sock) / 2 + var(--moat) + 176px); padding: calc(var(--sock) / 2 + var(--moat) + 24px) 32px 32px; overflow: hidden; }
+:root:root .bx2 .bx2-x { grid-area: x; } :root:root .bx2 .bx2-y { grid-area: y; } :root:root .bx2 .bx2-nx { grid-area: k; display: grid; align-content: space-between; justify-items: start; gap: 24px; padding: 32px; }
+:root:root .bx2 .bx2-half .bx2-txt h3, :root:root .bx2 .bx2-nx .bx2-txt h3 { font-size: 1.25rem; line-height: 28px; }
+.bx2-ic { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); background: linear-gradient(180deg, var(--gray-800), var(--gray-850)); box-shadow: inset 0 1px 0 var(--alpha-white-10), inset 0 0 0 1px var(--alpha-white-12), 0 4px 12px -4px var(--alpha-black-60); }
+.bx2-ic svg { fill: var(--text); }
+.bx2-tr { position: absolute; top: calc(var(--sock) / 2 + var(--moat) + 12px); height: max(16px, calc(var(--ic, 220px) - var(--sock) / 2 - var(--moat) - 12px)); border-top: 1px solid var(--alpha-white-12); pointer-events: none; }
+.bx2-x .bx2-tr { left: 52px; right: 0; border-left: 1px solid var(--alpha-white-12); border-top-left-radius: 8px; }
+.bx2-y .bx2-tr { left: 0; right: 52px; border-right: 1px solid var(--alpha-white-12); border-top-right-radius: 8px; }
+.bx2-tr::after { content: ""; position: absolute; top: -1px; width: 24px; height: 1px; background: linear-gradient(90deg, transparent, var(--blue-300), transparent); filter: drop-shadow(0 0 3px var(--blue-500)); opacity: 0; }
+.bx2-x .bx2-tr::after { animation: bx2-flow-r 3.2s cubic-bezier(.4, 0, .2, 1) infinite; }
+.bx2-y .bx2-tr::after { animation: bx2-flow-l 3.2s cubic-bezier(.4, 0, .2, 1) -1.6s infinite; }
+@keyframes bx2-flow-r { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 24px); opacity: 0; } }
+@keyframes bx2-flow-l { 0% { right: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { right: calc(100% - 24px); opacity: 0; } }
+html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-play-state: paused; }
+@media (max-width: 719px) {
+  :root:root .bx2 .bx2-a { padding: 32px 24px calc(var(--sock) / 2 + var(--moat) + 24px); }
+  :root:root .bx2 .bx2-a .bx2-txt h3 { font-size: 1.5rem; line-height: 32px; }
+  :root:root .bx2 .bx2-half { padding: calc(var(--sock) / 2 + var(--moat) + 24px) 24px 24px; min-height: 0; }
+  :root:root .bx2 .bx2-y { padding-top: 24px; }
+  :root:root .bx2 .bx2-y .bx2-tr { display: none; }
+  :root:root .bx2 .bx2-nx { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .bx2-tr::after { animation: none; } }
+/* The toolbox in its corner cell: one column, the "See all" key under the words (it sat beside them and squeezed them). */
+@media (min-width: 1100px) {
+  :root:root:root .bx2 .bx2-te > .bx2-txt > :not(.bx2-k, h3, p) { grid-column: 1; grid-row: 4; justify-self: start; margin-top: 8px; }
+  :root:root:root .bx2 .bx2-te > :last-child:not(.bx2-txt) { grid-row: 5; }
+}

@@ -81,7 +81,7 @@ function metal(el, renderer) {
   scene.add(ball);
 
   const ptr = new Vector2(), want = new Vector2();
-  const cell = el.closest(".bx2-c") || el;
+  const cell = el.closest("[data-3d-zone]") || el.closest(".bx2-c") || el;
   // where the pointer is, seen from the ball: x and y from its own box, so the swell sits under the pointer
   const dir = new Vector3(), aim = new Vector3(0, 0, 1);
   let push = 0, near = 0, rip = -1;
