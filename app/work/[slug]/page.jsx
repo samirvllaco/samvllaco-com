@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import HoverVideo from "../../../components/HoverVideo";
 import EndMark from "../../../components/EndMark";
 import CaseMotion from "../../../components/CaseMotion";
+import CaseHero from "../../../components/CaseHero";
 import Link from "next/link";
 import FollowTag from "../../../components/FollowTag";
 import SeeAll from "../../../components/SeeAll";
@@ -155,12 +156,15 @@ export default function CaseStudy({ params }) {
   if (w.fullVideo) preload(w.big, { as: "image", fetchPriority: "high" });
   const hero = (
     <div className="case-hero">
+      <span className="case-hero-in">
       {w.fullVideo ? (
         <video src={w.fullVideo} poster={w.big} muted loop playsInline autoPlay preload="metadata" disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-label={`${w.title} animated preview`} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={w.big} width={w.w} height={w.h} alt={w.alt} />
+        <img src={w.big} width={w.w} height={w.h} alt={w.alt} fetchPriority="high" />
       )}
+      </span>
+      <i className="case-hero-sheen" aria-hidden="true" />
     </div>
   );
   return (
@@ -175,6 +179,10 @@ export default function CaseStudy({ params }) {
           <h1>{w.title}</h1>
           <p className="lede">{w.sub}</p>
           <p className="work-tags case-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p>
+          {/* The work comes first (owner, 3 Dec 2026: "first thing on single work shouldn't be CTA, it should be a creatively
+              animated GSAP hero image"): the hero sits right under the title, the call and the glance follow it. */}
+          {hero}
+          <CaseHero />
           {st ? (
             <div className="btn-row case-cta-row">
               <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
@@ -203,8 +211,6 @@ export default function CaseStudy({ params }) {
             </dl>
           )}
         </header>
-
-        {hero}
 
         {st ? (
           <>
