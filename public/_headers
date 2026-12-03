@@ -37,6 +37,9 @@
 /me/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000
+/foot/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
 /work/cut/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000
