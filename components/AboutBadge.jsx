@@ -12,10 +12,12 @@ import { useQrZoom } from "./QrZoom";
 export default function AboutBadge({ children }) {
   const root = useRef(null);
   const qr = useQrZoom();
-  // The photo follows the pointer (owner, 3 Dec 2026: "smooth frames looking left, middle to right following cursor"):
-  // 33 frames of one head turn (two Higgsfield clips that meet on the real front photo, blinks and closed eyes left out)
-  // in one 6x6 sprite. The pointer's place across the pass, half a card each side of its centre, picks a spot on the
-  // turn; the spot eases after it and the two nearest frames are blended, so the head turns smoothly with no steps.
+  // The photo follows the pointer (owner, 3 Dec 2026: "smooth frames looking left, middle to right following cursor";
+  // then "make it smooth, bg stays the same, only the man changes"). 67 frames of one head turn from the two Higgsfield
+  // clips, eyes open only, the man cut out and laid on one background plate (scripts/turn-frames.py), in a 9x8 sprite.
+  // The pointer's place across the pass, half a card each side of its centre, picks a spot on the turn; the spot eases
+  // after it and neighbouring frames cross-blend, so the head turns smoothly. Two steps are big (the clips closed their
+  // eyes there and those frames are out): the spot never rests inside them and they only blend around their middle.
   // The sprite loads on the first pointer move (or when the pass comes into view on a phone, where the head turns once
   // left and right on its own). Reduced motion: the still front photo.
   useEffect(() => {
@@ -23,36 +25,33 @@ export default function AboutBadge({ children }) {
     const cv = el?.querySelector(".ap-turn");
     if (!el || !cv || reduced()) return undefined;
     const card = el.querySelector(".bdg-card");
-    const N = 33, COLS = 6, S = 640;
-    const POS = [0, .029, .051, .063, .066, .076, .097, .13, .163, .207, .226, .314, .342, .373, .395, .421, .471, .487, .5, .522, .555, .686, .716, .738, .753, .757, .775, .82, .865, .896, .927, .965, 1];
+    const N = 67, COLS = 9, S = 512, GAPS = [19, 39];
     let img = null, ok = false, t = 0.5, want = 0.5, raf = 0, last = 0, shown = false;
     const draw = () => {
       const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
       if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       const g = cv.getContext("2d");
-      let k = 0; while (k < N - 2 && POS[k + 1] < t) k++;
-      // blend only around the middle of a step, so two poses never sit on top of each other for long (no ghost face)
-      const f0 = Math.min(1, Math.max(0, ((t - POS[k]) / (POS[k + 1] - POS[k]) - 0.35) / 0.3)), f = f0 * f0 * (3 - 2 * f0);
+      const x = t * (N - 1), k = Math.min(N - 2, Math.floor(x));
+      let f = x - k;
+      if (GAPS.includes(k)) { const u = Math.min(1, Math.max(0, (f - 0.35) / 0.3)); f = u * u * (3 - 2 * u); }
       const at = (n, a) => { g.globalAlpha = a; g.drawImage(img, (n % COLS) * S, Math.floor(n / COLS) * S, S, S, 0, 0, cv.width, cv.height); };
-      at(k, 1); if (f > 0.01) at(k + 1, f);
+      at(k, 1); if (f > 0.004) at(k + 1, f);
       g.globalAlpha = 1;
       if (!shown) { shown = true; cv.classList.add("is-on"); }
     };
+    const snap = (v) => { const x = v * (N - 1), k = Math.min(N - 2, Math.floor(x)); return GAPS.includes(k) ? Math.round(x) / (N - 1) : v; };
     const tick = (now) => {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
-      t += (want - t) * (1 - Math.pow(0.0008, dt));
+      t += (want - t) * (1 - Math.pow(0.002, dt));
       if (ok) draw();
       if (Math.abs(want - t) > 0.001) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
     };
-    // Where two frames are far apart (the turns the clips made with eyes closed are left out), the pointer's spot snaps to
-    // the nearer frame, so the head passes through the blend but never rests on a half-and-half face.
-    const snap = (v) => { let k = 0; while (k < N - 2 && POS[k + 1] < v) k++; return POS[k + 1] - POS[k] > 0.05 ? (v - POS[k] < POS[k + 1] - v ? POS[k] : POS[k + 1]) : v; };
     const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const load = () => {
       if (img) return;
       img = new Image(); img.decoding = "async";
       img.onload = () => { ok = true; go(); };
-      img.src = "/me/sam-turn-640.webp?v=2";
+      img.src = "/me/sam-turn-512.webp?v=1";
     };
     const move = (e) => {
       load();
