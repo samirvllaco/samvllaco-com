@@ -9912,9 +9912,12 @@ body {
 .ft2-seg { display: flex; gap: 2px; padding: 2px; border-radius: var(--r-sm); background: var(--alpha-white-06); }
 .ft2-seg button { flex: 1 1 0; min-height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--muted); font-size: .6875rem; white-space: nowrap; transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
 .ft2-seg button[aria-checked="true"] { background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--alpha-white-10); }
-.ft2-go { min-height: 28px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 55%, var(--blue-500)), var(--blue-500) 55%, var(--blue-550)); color: var(--white); font-size: .6875rem; white-space: nowrap; box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 1px 0 var(--blue-900), 0 4px 8px -4px color-mix(in srgb, var(--blue-500) 40%, transparent); transition: translate .2s var(--ease-out), filter .2s var(--ease-out), box-shadow .2s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .ft2-go:not(:disabled):hover { translate: 0 -1px; filter: brightness(1.1); box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 2px 0 var(--blue-900), 0 8px 20px -6px color-mix(in srgb, var(--blue-300) 70%, transparent); } }
-.ft2-go:not(:disabled):active { translate: 0 1px; filter: brightness(.95); box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 1px 2px var(--alpha-black-25); }
+/* One blue per tip (owner, 3 Dec 2026: "don't use repeating competing 2 blue CTAs"): the tip's own control (Run test,
+   Play session, Start 5 s) is a neutral raised key, so the only blue in a tip is the thing it demonstrates (the page's
+   CTA, B, the picked step). */
+.ft2-go { min-height: 28px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: linear-gradient(180deg, var(--gray-700), var(--gray-750) 55%, var(--gray-800)); color: var(--text); font-size: .6875rem; white-space: nowrap; box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-08), 0 1px 0 var(--alpha-black-50), 0 2px 6px -2px var(--alpha-black-60); transition: translate .16s var(--ease-out), filter .16s var(--ease-out), box-shadow .16s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .ft2-go:not(:disabled):hover { filter: brightness(1.12); } }
+.ft2-go:not(:disabled):active { translate: 0 1px; filter: brightness(.95); box-shadow: inset 0 1px 2px var(--alpha-black-50), inset 0 0 0 1px var(--alpha-white-08); }
 @media (pointer: coarse) { .ft2-go { min-height: 44px; padding: 0 16px; } }
 .ft2-go:disabled { background: linear-gradient(180deg, var(--gray-700), color-mix(in srgb, var(--gray-700) 80%, var(--black))); color: var(--gray-400); box-shadow: inset 0 1px 0 var(--alpha-white-06); cursor: default; }
 .ft2-note { min-height: 16px; }
@@ -9952,8 +9955,8 @@ body {
 .ft2-stage { position: relative; display: grid; place-items: center; height: 80px; border-radius: var(--r-sm); background: radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--blue-500) 16%, transparent), transparent 70%), radial-gradient(var(--alpha-white-10) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(180deg, var(--card), color-mix(in srgb, var(--card) 70%, var(--black))); box-shadow: inset 0 2px 4px var(--alpha-black-50), inset 0 0 0 1px var(--alpha-white-06), inset 0 -1px 0 var(--alpha-white-08); }
 .ft2-hit { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 8px; border-radius: var(--r-sm); outline: 1px dashed var(--alpha-blue-35); outline-offset: 0; }
 .ft2-hit-l { position: absolute; left: 50%; bottom: -16px; translate: -50% 0; font-size: .5625rem; line-height: 12px; white-space: nowrap; color: var(--blue-300); opacity: .8; }
-.ft2-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 16px; border-radius: var(--r-sm); background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 55%, var(--blue-500)), var(--blue-500) 55%, var(--blue-550)); color: var(--white); font-size: .75rem; box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 1px 0 var(--blue-900), 0 4px 12px -4px color-mix(in srgb, var(--blue-500) 70%, transparent); transition: translate .2s var(--ease-out), filter .2s var(--ease-out), box-shadow .2s var(--ease-out), background .2s var(--ease-out), color .2s var(--ease-out); }
-.ft2-btn.is-hover { translate: 0 -1px; filter: brightness(1.1); box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 2px 0 var(--blue-900), 0 8px 20px -6px color-mix(in srgb, var(--blue-300) 70%, transparent); }
+.ft2-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 16px; border-radius: var(--r-sm); background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 25%, var(--blue-500)), var(--blue-500) 55%, var(--blue-550)); color: var(--white); font-size: .75rem; box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 1px 0 var(--blue-900), 0 4px 8px -4px color-mix(in srgb, var(--blue-500) 40%, transparent); transition: translate .2s var(--ease-out), filter .2s var(--ease-out), box-shadow .2s var(--ease-out), background .2s var(--ease-out), color .2s var(--ease-out); }
+.ft2-btn.is-hover { translate: 0 -1px; filter: brightness(1.1); box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 2px 0 var(--blue-900), 0 6px 12px -6px color-mix(in srgb, var(--blue-500) 50%, transparent); }
 .ft2-btn.is-loading { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 40%, var(--blue-500)), var(--blue-550)); color: var(--gray-100); }
 .ft2-btn.is-disabled { background: linear-gradient(180deg, var(--gray-700), color-mix(in srgb, var(--gray-700) 80%, var(--black))); color: var(--gray-400); box-shadow: inset 0 1px 0 var(--alpha-white-06); }
 .ft2-cur { position: absolute; right: -4px; bottom: -4px; fill: var(--white); stroke: var(--gray-900); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 2px 2px var(--alpha-black-50)); }
@@ -9971,7 +9974,7 @@ body {
 .ft2-heat .pg-h, .ft2-heat .pg-h.s, .ft2-heat .pg-cards i, .ft2-heat .pg-bar i { background: color-mix(in srgb, var(--blue-300) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue-300) 28%, transparent); }
 .ft2-heat .pg-cta { background: color-mix(in srgb, var(--blue-300) 18%, transparent); box-shadow: inset 0 0 0 1px var(--alpha-blue-60); }
 .ft2-heat .hot { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; filter: blur(2px); transition: opacity .3s var(--ease-out); }
-.ft2-heat .h1 { left: -8px; top: 24px; width: 80px; height: 44px; background: radial-gradient(closest-side, var(--white), var(--h4) 22%, var(--h3) 44%, var(--h2) 64%, color-mix(in srgb, var(--h1) 55%, transparent) 82%, transparent); animation: ft2-heat 2.4s ease-in-out infinite alternate; }
+.ft2-heat .h1 { left: -8px; top: 24px; width: 80px; height: 44px; background: radial-gradient(closest-side, var(--white), var(--h4) 22%, var(--h3) 44%, var(--h2) 64%, color-mix(in srgb, var(--h1) 55%, transparent) 82%, transparent); }
 .ft2-heat .h2 { right: -12px; top: -14px; width: 56px; height: 40px; background: radial-gradient(closest-side, var(--h4), var(--h3) 30%, var(--h2) 58%, color-mix(in srgb, var(--h1) 50%, transparent) 80%, transparent); }
 .ft2-heat .h3 { left: calc(50% - 36px); top: 50px; width: 72px; height: 32px; background: radial-gradient(closest-side, var(--h3), var(--h2) 40%, color-mix(in srgb, var(--h1) 50%, transparent) 75%, transparent); }
 .ft2-heat .me { left: var(--hx, -100px); top: var(--hy, -100px); width: 40px; height: 40px; translate: -50% -50%; opacity: 0; background: radial-gradient(closest-side, var(--white), var(--h2) 35%, color-mix(in srgb, var(--h1) 50%, transparent) 70%, transparent); }
@@ -10055,7 +10058,7 @@ body {
 @keyframes ft2-done { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
 .ft2-tl { position: relative; flex: 1 1 auto; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--card) 60%, var(--black)); box-shadow: inset 0 1px 2px var(--alpha-black-60), 0 1px 0 var(--alpha-white-06); }
 .ft2-tl .mark { position: absolute; left: 25%; width: 25%; top: -2px; bottom: -2px; border-radius: 2px; background: color-mix(in srgb, var(--blue-300) 30%, transparent); }
-.ft2-tl .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--blue-550), var(--blue-500)); }
+.ft2-tl .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(180deg, var(--gray-300), var(--gray-400)); }
 .ft2-tl.is-play .fill { animation: ft2-tl 3.6s linear forwards; }
 @keyframes ft2-tl { to { width: 100%; } }
 /* drop-off (owner, 3 Dec 2026, /polish): one sunken well; the steps sit on the line people walk; at step 3 some slip
@@ -10087,7 +10090,7 @@ body {
 .ft2-ring { position: relative; display: grid; place-items: center; width: 28px; height: 28px; }
 .ft2-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .ft2-ring circle { fill: none; stroke: color-mix(in srgb, var(--card) 60%, var(--black)); stroke-width: 3; }
-.ft2-ring circle.on { stroke: var(--blue-500); stroke-dasharray: 69.12; stroke-dashoffset: 69.12; stroke-linecap: round; }
+.ft2-ring circle.on { stroke: var(--gray-300); stroke-dasharray: 69.12; stroke-dashoffset: 69.12; stroke-linecap: round; }
 .ft2-ring.is-on circle.on { animation: ft2-ring 5s linear forwards; }
 .ft2-ring b { position: relative; font-weight: 500; font-size: .625rem; line-height: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ft2-ring.is-on b { color: var(--text); }
@@ -10115,7 +10118,7 @@ body {
 .ft2-cmp .i1 { left: 8px; top: 16px; width: calc(30% + 8px); height: 12px; } .ft2-cmp .i2 { left: 8px; top: 48px; width: 112px; height: 20px; }
 .ft2-cmp .ah { left: 12px; top: 20px; width: 44%; height: 8px; border-radius: 2px; background: var(--alpha-white-50); outline: 1px dashed var(--alpha-blue-60); outline-offset: 2px; }
 .ft2-cmp .as { left: 12px; top: 36px; width: 32%; height: 4px; border-radius: 2px; background: var(--alpha-white-20); }
-.ft2-cmp .ac { left: 12px; top: 52px; width: 56px; height: 12px; border-radius: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 55%, var(--blue-500)), var(--blue-550)); box-shadow: inset 0 1px 0 var(--alpha-white-50), 0 2px 8px -2px color-mix(in srgb, var(--blue-500) 70%, transparent); outline: 1px dashed var(--alpha-blue-60); outline-offset: 2px; }
+.ft2-cmp .ac { left: 12px; top: 52px; width: 56px; height: 12px; border-radius: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 25%, var(--blue-500)), var(--blue-550)); box-shadow: inset 0 1px 0 var(--alpha-white-50), 0 2px 8px -2px color-mix(in srgb, var(--blue-500) 70%, transparent); outline: 1px dashed var(--alpha-blue-60); outline-offset: 2px; }
 .ft2-cmp .acards { left: 12px; right: 12px; top: 76px; bottom: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .ft2-cmp .acards i { height: 100%; border-radius: 2px; background: var(--alpha-white-06); box-shadow: inset 0 1px 0 var(--alpha-white-06); }
 .ft2-cmp .mk { right: 8px; display: inline-flex; align-items: center; gap: 4px; height: 16px; padding: 0 8px 0 2px; border-radius: 8px; background: color-mix(in srgb, var(--blue-500) 22%, var(--card)); box-shadow: inset 0 0 0 1px var(--alpha-blue-35), 0 2px 8px -2px var(--alpha-black-60); font-style: normal; font-size: .5625rem; line-height: 12px; color: var(--blue-300); white-space: nowrap; }
