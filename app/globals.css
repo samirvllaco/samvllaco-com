@@ -10241,9 +10241,9 @@ body {
 
 /* About pass photo turns toward the pointer (owner, 3 Dec 2026): left and right frames of the same shoot sit over the
    front one and crossfade in 200ms (AboutBadge sets data-look). */
-.ap-pic > img.ap-look { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .2s var(--ease-out); }
-.bdg[data-look="l"] .ap-look-l, .bdg[data-look="r"] .ap-look-r { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .ap-pic > img.ap-look { display: none; } }
+.ap-pic > .ap-turn { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; transition: opacity .2s var(--ease-out); pointer-events: none; }
+.ap-pic > .ap-turn.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ap-pic > .ap-turn { display: none; } }
 
 /* Sunken wells (owner, 3 Dec 2026: "sunken effect, apply to some cards where it makes sense, use your judgement"):
    only boxes you read or copy from, never cards you click. Code and prompt blocks (articles, DESIGN.md generator, Slop

@@ -12,24 +12,67 @@ import { useQrZoom } from "./QrZoom";
 export default function AboutBadge({ children }) {
   const root = useRef(null);
   const qr = useQrZoom();
-  // The photo turns toward the pointer (owner, 3 Dec 2026: "animate those pictures smoothly depending on where the cursor
-  // goes left or right"): three frames of one shoot (left, front, right), lined up on the head and neck, so a switch is
-  // only a 200ms crossfade of the face. A quarter of the card width left or right of its centre turns it; it comes back
-  // a little nearer the middle, so it never flickers on the line. Mouse and pen anywhere on the page, touch while dragging.
+  // The photo follows the pointer (owner, 3 Dec 2026: "smooth frames looking left, middle to right following cursor"):
+  // 33 frames of one head turn (two Higgsfield clips that meet on the real front photo, blinks and closed eyes left out)
+  // in one 6x6 sprite. The pointer's place across the pass, half a card each side of its centre, picks a spot on the
+  // turn; the spot eases after it and the two nearest frames are blended, so the head turns smoothly with no steps.
+  // The sprite loads on the first pointer move (or when the pass comes into view on a phone, where the head turns once
+  // left and right on its own). Reduced motion: the still front photo.
   useEffect(() => {
     const el = root.current;
-    if (!el || reduced()) return undefined;
-    let look = "c", raf = 0, px = null;
-    const pick = () => {
-      raf = 0; if (px === null) return;
-      const r = el.querySelector(".bdg-card").getBoundingClientRect();
-      const d = (px - (r.left + r.width / 2)) / r.width;
-      const next = look === "l" ? (d > -0.15 ? (d > 0.25 ? "r" : "c") : "l") : look === "r" ? (d < 0.15 ? (d < -0.25 ? "l" : "c") : "r") : d < -0.25 ? "l" : d > 0.25 ? "r" : "c";
-      if (next !== look) { look = next; el.dataset.look = look; }
+    const cv = el?.querySelector(".ap-turn");
+    if (!el || !cv || reduced()) return undefined;
+    const card = el.querySelector(".bdg-card");
+    const N = 33, COLS = 6, S = 640;
+    const POS = [0, .029, .051, .063, .066, .076, .097, .13, .163, .207, .226, .314, .342, .373, .395, .421, .471, .487, .5, .522, .555, .686, .716, .738, .753, .757, .775, .82, .865, .896, .927, .965, 1];
+    let img = null, ok = false, t = 0.5, want = 0.5, raf = 0, last = 0, shown = false;
+    const draw = () => {
+      const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      const g = cv.getContext("2d");
+      let k = 0; while (k < N - 2 && POS[k + 1] < t) k++;
+      // blend only around the middle of a step, so two poses never sit on top of each other for long (no ghost face)
+      const f0 = Math.min(1, Math.max(0, ((t - POS[k]) / (POS[k + 1] - POS[k]) - 0.35) / 0.3)), f = f0 * f0 * (3 - 2 * f0);
+      const at = (n, a) => { g.globalAlpha = a; g.drawImage(img, (n % COLS) * S, Math.floor(n / COLS) * S, S, S, 0, 0, cv.width, cv.height); };
+      at(k, 1); if (f > 0.01) at(k + 1, f);
+      g.globalAlpha = 1;
+      if (!shown) { shown = true; cv.classList.add("is-on"); }
     };
-    const move = (e) => { px = e.clientX; if (!raf) raf = requestAnimationFrame(pick); };
+    const tick = (now) => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+      t += (want - t) * (1 - Math.pow(0.0008, dt));
+      if (ok) draw();
+      if (Math.abs(want - t) > 0.001) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+    };
+    // Where two frames are far apart (the turns the clips made with eyes closed are left out), the pointer's spot snaps to
+    // the nearer frame, so the head passes through the blend but never rests on a half-and-half face.
+    const snap = (v) => { let k = 0; while (k < N - 2 && POS[k + 1] < v) k++; return POS[k + 1] - POS[k] > 0.05 ? (v - POS[k] < POS[k + 1] - v ? POS[k] : POS[k + 1]) : v; };
+    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const load = () => {
+      if (img) return;
+      img = new Image(); img.decoding = "async";
+      img.onload = () => { ok = true; go(); };
+      img.src = "/me/sam-turn-640.webp?v=2";
+    };
+    const move = (e) => {
+      load();
+      const r = card.getBoundingClientRect();
+      want = snap(Math.min(1, Math.max(0, 0.5 + (e.clientX - (r.left + r.width / 2)) / r.width)));
+      go();
+    };
     addEventListener("pointermove", move, { passive: true });
-    return () => { removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
+    // Phones: one slow look left, right and back when the pass comes into view.
+    let io = null, tour = 0;
+    if (matchMedia("(hover: none)").matches) {
+      io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect(); load();
+        const steps = [[600, 0.12], [1700, 0.88], [2800, 0.5]];
+        steps.forEach(([ms, v]) => { tour = setTimeout(() => { want = v; go(); }, ms); });
+      }, { threshold: 0.5 });
+      io.observe(card);
+    }
+    return () => { removeEventListener("pointermove", move); cancelAnimationFrame(raf); io?.disconnect(); clearTimeout(tour); };
   }, []);
   useEffect(() => {
     const el = root.current;
