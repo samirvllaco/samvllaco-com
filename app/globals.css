@@ -10116,3 +10116,15 @@ body {
 .ap-pic > img.ap-look { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .2s var(--ease-out); }
 .bdg[data-look="l"] .ap-look-l, .bdg[data-look="r"] .ap-look-r { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ap-pic > img.ap-look { display: none; } }
+
+/* Sunken wells (owner, 3 Dec 2026: "sunken effect, apply to some cards where it makes sense, use your judgement"):
+   only boxes you read or copy from, never cards you click. Code and prompt blocks (articles, DESIGN.md generator, Slop
+   Score prompts) take the TL;DR's engraved well: darker than the page, dark inner top, a light foot, the fine grain.
+   The ebook's free prompts keep their tint and get the same inset. */
+:root:root .art-code {
+  background-color: var(--card-low);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  box-shadow: inset 0 2px 4px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-06), 0 1px 0 var(--alpha-white-08);
+}
+:root:root .fp-list article { box-shadow: inset 0 2px 4px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-10), 0 1px 0 var(--alpha-white-08); }
