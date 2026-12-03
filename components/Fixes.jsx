@@ -178,10 +178,20 @@ export default function Fixes() {
     } else setTip({ label, bx, by, fw: fr.width, x: 0, y: 0, ax: 0, measured: false });
     hold.current.tip = true; play();
   };
+  // Hover intent (owner, 3 Dec 2026: "i can't interact with tooltip, moment i lift my cursor to interact it hides"): with a
+  // tip open, the pointer often crosses other tags on its way up into the tip. A tag only takes over once the pointer
+  // rests on it (160 ms); passing over keeps the open tip, and the tip stays open while the pointer travels.
+  const tipIntent = useRef(0);
+  const hoverTag = (btn, label) => {
+    clearTimeout(tipIntent.current);
+    if (!tip || tip.label === label) { showTip(btn, label); return; }
+    clearTimeout(tipOff.current);
+    tipIntent.current = setTimeout(() => showTip(btn, label), 160);
+  };
   const hideTip = (now) => {
     clearTimeout(tipOff.current);
     const off = () => { setTip(null); hold.current.tip = false; play(); };
-    if (now === true) off(); else tipOff.current = setTimeout(off, 220); // time to cross into the tip, which is live now
+    if (now === true) off(); else tipOff.current = setTimeout(off, 320); // time to cross into the tip, which is live now
   };
   useEffect(() => {
     if (!tip || tip.measured || !tipEl.current) return;
@@ -250,7 +260,7 @@ export default function Fixes() {
             <span className="sr-only">Measured with </span>
             {x.how.map((h) => (
               <button key={h} type="button" aria-expanded={tip?.label === h} aria-describedby={tip?.label === h ? "fx-tip" : undefined}
-                onPointerEnter={(e) => { if (e.pointerType === "mouse") showTip(e.currentTarget, h); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideTip(); }}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") hoverTag(e.currentTarget, h); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") { clearTimeout(tipIntent.current); hideTip(); } }}
                 onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) showTip(e.currentTarget, h); }} onBlur={hideTip}
                 onClick={(e) => (tip?.label === h ? hideTip(true) : showTip(e.currentTarget, h))}>{h}</button>
             ))}

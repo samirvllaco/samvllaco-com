@@ -9139,7 +9139,7 @@ a.ig-see { text-decoration: none; }
 :root:root .fx-how { position: relative; z-index: 2; }
 /* the three method tags sit on one line (owner, 3 Dec 2026: "when i hover on last one i cant go on top 2 because it hides
    them"): the 30ch cap wrapped the third tag under the first two, and its tip then covered them. */
-:root:root .fx-how { max-width: none; }
+:root:root .fx-how { max-width: none; margin-inline: -24px; }
 
 /* Title to content (--gap-title), the trim: the last line of a section intro ends at its baseline, so the eye sees the
    token, not the token plus the font's leading and descent. Browsers without text-box keep the box gap (a few px more). */
