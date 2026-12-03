@@ -4,7 +4,8 @@
 #    they ghost, so the gaps stay and the page passes through them quickly instead (AboutBadge snaps off them).
 # 3. The man is cut out of every frame (rembg, u2net_human_seg) and laid over ONE background plate (median of the
 #    background in all frames), so only he moves and the background never changes.
-# 4. 33 frames per side are picked evenly by measured motion (front shared) and packed into one 9x8 sprite.
+# 4. 60 frames per side are picked evenly by measured motion (front shared; owner, 3 Dec 2026: "fit more frames") and
+#    packed into 8x8 sheets of 64 frames each (public/me/sam-turn-512-<n>.webp), so no sheet passes 4096 px (iOS limit).
 # Run: python3 scripts/turn-frames.py <dir with FA/ and FB/ png frames of the two clips>
 import sys, os, json
 import numpy as np, cv2
@@ -65,12 +66,14 @@ def pick(seq, n):
     gaps = [i for i in range(len(js) - 1) if sum(d[js[i]:js[i + 1]]) > med * 12]
     return [seq[j] for j in js], gaps
 
-n = 5 if QUICK else 34
+n = 5 if QUICK else int(os.environ.get("TURN_N", 60))
 fl, gl = pick(cl, n); fr, gr = pick(cr, n)
 frames = fl + fr[1:]
 gaps = gl + [len(fl) - 1 + i for i in gr]
-COLS = 9; rows = (len(frames) + COLS - 1) // COLS
-sp = np.zeros((rows * S, COLS * S, 3), np.uint8)
-for k, f in enumerate(frames): sp[(k // COLS) * S:(k // COLS + 1) * S, (k % COLS) * S:(k % COLS + 1) * S] = f
-Image.fromarray(cv2.cvtColor(sp, cv2.COLOR_BGR2RGB)).save("public/me/sam-turn-512.webp", "WEBP", quality=72, method=6)
-print(json.dumps({"frames": len(frames), "cols": COLS, "size": S, "gaps": gaps}))
+COLS, PER = 8, 64
+for sh in range((len(frames) + PER - 1) // PER):
+    part = frames[sh * PER:(sh + 1) * PER]; rows = (len(part) + COLS - 1) // COLS
+    sp = np.zeros((rows * S, COLS * S, 3), np.uint8)
+    for k, f in enumerate(part): sp[(k // COLS) * S:(k // COLS + 1) * S, (k % COLS) * S:(k % COLS + 1) * S] = f
+    Image.fromarray(cv2.cvtColor(sp, cv2.COLOR_BGR2RGB)).save(f"public/me/sam-turn-512-{sh}.webp", "WEBP", quality=70, method=6)
+print(json.dumps({"frames": len(frames), "cols": COLS, "per": PER, "size": S, "gaps": gaps}))

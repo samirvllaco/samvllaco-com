@@ -25,8 +25,8 @@ export default function AboutBadge({ children }) {
     const cv = el?.querySelector(".ap-turn");
     if (!el || !cv || reduced()) return undefined;
     const card = el.querySelector(".bdg-card");
-    const N = 67, COLS = 9, S = 512, GAPS = [19, 39];
-    let img = null, ok = false, t = 0.5, want = 0.5, raf = 0, last = 0, shown = false;
+    const N = 116, COLS = 8, PER = 64, S = 512, GAPS = [35, 68], SHEETS = Math.ceil(N / PER);
+    let imgs = null, ok = false, t = 0.5, want = 0.5, raf = 0, last = 0, shown = false;
     const draw = () => {
       const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
       if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
@@ -34,7 +34,7 @@ export default function AboutBadge({ children }) {
       const x = t * (N - 1), k = Math.min(N - 2, Math.floor(x));
       let f = x - k;
       if (GAPS.includes(k)) { const u = Math.min(1, Math.max(0, (f - 0.35) / 0.3)); f = u * u * (3 - 2 * u); }
-      const at = (n, a) => { g.globalAlpha = a; g.drawImage(img, (n % COLS) * S, Math.floor(n / COLS) * S, S, S, 0, 0, cv.width, cv.height); };
+      const at = (n, a) => { const q = n % PER; g.globalAlpha = a; g.drawImage(imgs[Math.floor(n / PER)], (q % COLS) * S, Math.floor(q / COLS) * S, S, S, 0, 0, cv.width, cv.height); };
       at(k, 1); if (f > 0.004) at(k + 1, f);
       g.globalAlpha = 1;
       if (!shown) { shown = true; cv.classList.add("is-on"); }
@@ -48,10 +48,14 @@ export default function AboutBadge({ children }) {
     };
     const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const load = () => {
-      if (img) return;
-      img = new Image(); img.decoding = "async";
-      img.onload = () => { ok = true; go(); };
-      img.src = "/me/sam-turn-512.webp?v=1";
+      if (imgs) return;
+      let left = SHEETS;
+      imgs = Array.from({ length: SHEETS }, (_, i) => {
+        const im = new Image(); im.decoding = "async";
+        im.onload = () => { if (--left === 0) { ok = true; go(); } };
+        im.src = `/me/sam-turn-512-${i}.webp?v=2`;
+        return im;
+      });
     };
     const move = (e) => {
       load();
