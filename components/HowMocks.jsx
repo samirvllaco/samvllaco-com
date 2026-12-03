@@ -32,17 +32,19 @@ const Steps = ({ title, items }) => (
 // flow lands in your Figma 46 hours after it was sent (the promise is 48). Each scene plays its story once when it
 // comes on screen ([data-on], set by HowIWorkMotion on the pinned stage and by HxPlay elsewhere); its parts can be
 // clicked (data-hx): pick another day or time, move the queue, select another screen. Clicks stay inside the picture.
+// The booking scene shows Sam's real free times from Cal.com in the visitor's own time zone (HxPlay); the toast books
+// the time picked on /book/ (owner, 3 Dec 2026: "maybe even cal.com embed to make it real interactive").
 export function Booking() {
   return (
     <span className="hx hx-book" aria-hidden="true">
       <span className="hx-msg"><Face /><span>Tell me about your product. Pick a time, it takes 30 minutes.</span></span>
       <span className="hx-card hx-cal">
-        <span className="hx-k">Product strategy call · 30 min</span>
+        <span className="hx-k">Product strategy call · 30 min · <span data-hx-out="tz">your time</span></span>
         <span className="hx-days">{["Mon 1", "Tue 2", "Wed 3", "Thu 4"].map((d, k) => <span key={d} data-hx="day" className={k === 1 ? "is-on" : undefined}>{d}</span>)}</span>
         <span className="hx-slots">{["3:00 PM", "4:00 PM", "5:00 PM"].map((t, k) => <span key={t} data-hx="slot" className={k === 1 ? "hx-pick is-on" : undefined}>{t}</span>)}</span>
         <Cursor cls="hx-cur-book" />
       </span>
-      <span className="hx-toast"><Check /><b>Booked: <span data-hx-out="when">Tue 4:00 PM</span></b><span>Fixed price in writing after the call</span></span>
+      <span className="hx-toast" data-hx="book"><Check /><b><span data-hx-out="when">Tue 4:00 PM</span> is free</b><span>Click to book it · fixed price in writing after the call</span><i className="hx-go" /></span>
     </span>
   );
 }

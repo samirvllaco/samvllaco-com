@@ -41,6 +41,12 @@ export default function CalFrame({ src }) {
   // short note with the direct booking link and the email.
   const [ready, setReady] = useState(false);
   const [stuck, setStuck] = useState(false);
+  // A time picked on the How I work booking card comes as ?date=&slot= and opens straight on that time's form.
+  const [pre, setPre] = useState("");
+  useEffect(() => {
+    const q = new URLSearchParams(location.search), d = q.get("date"), t = q.get("slot");
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) setPre(`&date=${d}&month=${d.slice(0, 7)}` + (t && !isNaN(Date.parse(t)) ? `&slot=${encodeURIComponent(t)}` : ""));
+  }, []);
   useEffect(() => {
     if (!near || ready) return undefined;
     const t = setTimeout(() => setStuck(true), 8000);
@@ -87,7 +93,7 @@ export default function CalFrame({ src }) {
   const direct = src ? src.split("?")[0] : "";
   return (
     <div className="cal-clip">
-      <iframe ref={ref} src={near ? src : undefined} title="Booking calendar" loading="lazy" />
+      <iframe ref={ref} src={near ? src + pre : undefined} title="Booking calendar" loading="lazy" />
       {ready ? null : (
         <div className={`cal-wait${stuck ? " is-stuck" : ""}`} role="status">
           {stuck ? (

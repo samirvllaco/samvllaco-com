@@ -10591,3 +10591,12 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .hx-row.is-now .hx-meta { color: var(--gray-300); }
 .hx-qk { display: flex; justify-content: space-between; }
 @container (max-width: 360px) { .hx-meta, .hx-qk > span:last-child { display: none; } }
+/* The booking toast books for real (HxPlay): a quiet arrow on its right, a lift of its fill on hover. */
+.hx-toast { position: relative; }
+.hx-go { position: absolute; right: round(1em, 4px); top: 50%; width: 1.1em; height: 1.1em; translate: 0 -50%; background: var(--gray-400); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z'/%3E%3C/svg%3E") center / contain no-repeat; transition: translate .2s var(--ease-out), background-color .2s var(--ease-out); }
+.hx-days [hidden], .hx-slots [hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .hx [data-hx="book"] { cursor: pointer; transition: background-color .2s var(--ease-out); }
+  .hx [data-hx="book"]:hover { background-color: var(--gray-800); }
+  .hx [data-hx="book"]:hover .hx-go { background: var(--white); translate: 3px -50%; }
+}

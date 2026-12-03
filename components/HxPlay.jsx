@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { feel } from "../lib/feel";
 import { reduced, finePointer } from "../lib/motion";
+import { BOOKING_URL } from "../lib/site";
 
 // The How I work / How it works scenes as one story (owner, 3 Dec 2026; HowMocks.jsx):
 // 1) A scene plays its story once when it comes on: it gets [data-on]. On the pinned How I work stage HowIWorkMotion
@@ -36,6 +37,42 @@ export default function HxPlay() {
       };
       timers.set(sc, requestAnimationFrame(step));
     };
+    // Real free times (owner, 3 Dec 2026: "make it real interactive"): Cal.com's public slots API (CORS open, no key)
+    // for the next two weeks in the visitor's time zone, kept for 10 minutes in this tab. The first four days with
+    // free times and the first three times of the picked day replace the drawn ones; without an answer the drawing stays.
+    const [, user, slug] = new URL(BOOKING_URL).pathname.split("/");
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    let days = null;
+    const fmtT = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
+    const fmtD = (d) => { const x = new Date(d + "T12:00:00Z"); return x.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }) + " " + x.getUTCDate(); };
+    const paint = (sc, di = 1, si = 1) => {
+      if (!days) return;
+      const dEls = [...sc.querySelectorAll('.hx-days [data-hx="day"]')];
+      dEls.forEach((el, k) => { const d = days[k]; el.hidden = !d; if (d) { el.textContent = fmtD(d[0]); el.dataset.day = d[0]; } el.classList.toggle("is-on", k === di); });
+      const slots = (days[di] || days[0])[1];
+      [...sc.querySelectorAll('.hx-slots [data-hx="slot"]')].forEach((el, k) => { const t = slots[k]; el.hidden = !t; if (t) { el.textContent = fmtT(t); el.dataset.slot = t; } el.classList.toggle("is-on", k === Math.min(si, slots.length - 1)); });
+      const tzo = sc.querySelector('[data-hx-out="tz"]'); if (tzo) tzo.textContent = tz.split("/").pop().replace(/_/g, " ") + " time";
+      when(sc);
+    };
+    const when = (sc) => {
+      const day = sc.querySelector(".hx-days .is-on")?.textContent.split(" ")[0] || "Tue";
+      const time = sc.querySelector(".hx-slots .is-on")?.textContent || "4:00 PM";
+      const out = sc.querySelector('[data-hx-out="when"]'); if (out) out.textContent = `${day} ${time}`;
+    };
+    const books = all.filter((el) => el.classList.contains("hx-book"));
+    if (books.length && user && slug) {
+      const key = "sv:slots:" + tz;
+      let cached = null; try { cached = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) { cached = null; }
+      const use = (data) => { days = Object.entries(data || {}).filter(([, v]) => v && v.length).slice(0, 4).map(([d, v]) => [d, v.map((x) => x.start)]); if (days.length) books.forEach((sc) => paint(sc)); else days = null; };
+      if (cached && Date.now() - cached.t < 600000) use(cached.d);
+      else {
+        const d0 = new Date(), d1 = new Date(Date.now() + 14 * 864e5), iso = (d) => d.toISOString().slice(0, 10);
+        fetch(`https://api.cal.com/v2/slots?username=${user}&eventTypeSlug=${slug}&start=${iso(d0)}&end=${iso(d1)}&timeZone=${encodeURIComponent(tz)}`, { headers: { "cal-api-version": "2024-09-04" } })
+          .then((r) => (r.ok ? r.json() : null)).then((j) => { if (!j || !j.data) return; try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: j.data })); } catch (e) { /* private mode */ } use(j.data); })
+          .catch(() => {});
+      }
+    }
+
     const mo = new MutationObserver((ms) => ms.forEach((m) => { if (m.target.hasAttribute("data-on") && m.target.classList.contains("hx-canvas")) count(m.target); }));
     all.forEach((el) => mo.observe(el, { attributes: true, attributeFilter: ["data-on"] }));
 
@@ -54,12 +91,20 @@ export default function HxPlay() {
       if (kind === "queue") return; // BoardLive handles its own queue
       e.preventDefault(); e.stopPropagation();
       const sc = it.closest(".hx");
+      if (kind === "book") {
+        const t = sc.querySelector(".hx-slots .is-on")?.dataset.slot;
+        feel.tap();
+        location.href = t ? `/book/?date=${t.slice(0, 10)}&slot=${encodeURIComponent(new Date(t).toISOString())}` : "/book/";
+        return;
+      }
       if (kind === "day" || kind === "slot") {
-        it.parentElement.querySelectorAll(":scope > span").forEach((s) => s.classList.toggle("is-on", s === it));
         sc.classList.add("hx-user");
-        const day = sc.querySelector('.hx-days .is-on')?.textContent.split(" ")[0] || "Tue";
-        const time = sc.querySelector('.hx-slots .is-on')?.textContent || "4:00 PM";
-        const out = sc.querySelector('[data-hx-out="when"]'); if (out) out.textContent = `${day} ${time}`;
+        if (kind === "day" && days) {
+          paint(sc, [...it.parentElement.children].indexOf(it), 0);
+        } else {
+          it.parentElement.querySelectorAll(":scope > span").forEach((s) => s.classList.toggle("is-on", s === it));
+          when(sc);
+        }
         const toast = sc.querySelector(".hx-toast");
         if (toast) { toast.classList.remove("is-new"); void toast.offsetWidth; toast.classList.add("is-new"); }
         feel.tick();
