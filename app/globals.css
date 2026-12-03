@@ -10644,7 +10644,7 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
     var(--grain) 0 0 / 160px 160px,
     radial-gradient(140% 80% at 50% 0%, transparent 30%, color-mix(in oklab, var(--gray-950) 55%, transparent) 75%),
     linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--gray-950) 45%, transparent) 35%, color-mix(in oklab, var(--gray-950) 88%, transparent) 70%, var(--gray-950) 100%),
-    url(/work/bento-light.webp) 50% 0 / cover no-repeat;
+    url(/work/bento-light.webp?v=1) 50% 0 / cover no-repeat;
   box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-08);
 }
 :root:root .bx2 .bx2-a:has(.bs-ball.is-hot)::after { opacity: 1; }
