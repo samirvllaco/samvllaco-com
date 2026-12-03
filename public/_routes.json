@@ -1,5 +1,29 @@
 {
   "version": 1,
-  "include": ["/api/*", "/building", "/building/*", "/slop-score/r/*", "/index.txt", "/*index.txt"],
-  "exclude": []
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/_next/*",
+    "/work/*",
+    "/fonts/*",
+    "/vendor/*",
+    "/hero/*",
+    "/me/*",
+    "/og/*",
+    "/ebook/*",
+    "/flags/*",
+    "/footer-frames/*",
+    "/menu/*",
+    "/ocufuse/*",
+    "/people/*",
+    "/social/*",
+    "/skills/*",
+    "/ai/*",
+    "/email/*",
+    "/favicon.ico",
+    "/sw.js",
+    "/robots.txt",
+    "/sitemap.xml"
+  ]
 }

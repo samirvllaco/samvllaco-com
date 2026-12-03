@@ -70,3 +70,9 @@ Every new section, component or page must keep this. Check it before calling a c
 - `public/_headers` sets long caching for `/_next/static`, `/fonts`, `/hero`, `/work/*` image folders. New image folders get a rule there too. Never long-cache HTML.
 - The booking calendar loads only when its frame is about a screen away (`CalFrame.jsx`, IntersectionObserver 800px), never with the page: on throttled 3G it held the About page's load for 15 s (QA, 29 Nov 2026; now 1.9 s). The frame keeps its height before it loads.
 - Dead CSS goes (owner, 29 Nov 2026: "faster home page on slow phones"): `node scripts/css-unused.cjs` (after a build) lists rules in `app/globals.css` that can never match (classes found nowhere in the built HTML, JS or source; the old light theme); `--write` removes them. First run removed 1,473 rules (CSS 700 KB to 554 KB, 129 KB to 104 KB gzipped). Checked against every class actually present in the DOM of all pages at 1440 and 390.
+
+**Cloudflare 5xx never reaches a visitor (owner, 3 Dec 2026: "fix forever", Cloudflare's "Something went wrong" page on an article)**
+- Pages sometimes answers 500 for a moment (seen on a page and on a script chunk, around a new version going live). Two layers catch it:
+  1. `functions/_middleware.js` runs for every path except the asset folders listed in `public/_routes.json` `exclude` (`/_next/*`, `/work/*`, `/me/*`...): a GET that comes back 5xx is fetched again from the static files 200 and 400ms later. Functions (/api, /building, the Slop Score report) are not retried. A new asset-only folder goes in `exclude` (max 100 rules).
+  2. `public/sw.js` (registered in `LazyExtras.jsx`, never cached by `_headers`): every same-site GET that fails with 5xx or a network error is tried twice more, and a page that still fails shows the last good copy kept in this browser. It caches nothing else.
+- The error screens still reload themselves once every 30 seconds.
