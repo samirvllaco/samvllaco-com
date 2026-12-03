@@ -9573,11 +9573,14 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
 :root:root .fx-tip-h em { font-size: .75rem; line-height: 16px; color: var(--content-tertiary); }
 :root:root .fx-tip-t { color: var(--content-primary); }
 :root:root .fx-tip-ui { border-radius: var(--r-inner); background: var(--surface-card, var(--gray-925)); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
-@media (prefers-reduced-motion: no-preference) {
-  .fx-tip.is-open .fx-tip-in > * { animation: ft-rise .35s var(--ease-out) both; }
-  .fx-tip.is-open .fx-tip-in > :nth-child(2) { animation-delay: 40ms; }
-  .fx-tip.is-open .fx-tip-in > :nth-child(3) { animation-delay: 80ms; }
-}
+/* Choreography (owner, 3 Dec 2026, /choreograph): one entrance per container. The card lifts in; its content is
+   already there (the old 0/40/80 ms rise of its parts made a hover tip, opened many times, wait for itself). Moving to
+   another tag keeps the card open and glides it there in 250 ms while the content cross-fades in 150 ms. */
+@property --fxa { syntax: "<length>"; inherits: true; initial-value: 120px; }
+:root:root .fx-tip::after { left: var(--fxa); }
+:root:root .fx-tip.is-open.is-glide { transition: opacity .3s var(--ease-out), transform .3s var(--ease-out), left .25s var(--ease-out), top .25s var(--ease-out), --fxa .25s var(--ease-out), visibility 0s; }
+@media (prefers-reduced-motion: no-preference) { .fx-tip.is-glide .fx-tip-in { animation: ft-swap .15s var(--ease-out) both; } }
+@keyframes ft-swap { from { opacity: 0; } }
 @keyframes ft-rise { from { translate: 0 8px; clip-path: inset(0 0 100% 0); } }
 /* The simple "Home" tip: the same raised surface, a short lift and scale from its corner. */
 :root:root .brand-tip { background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--alpha-white-10), 0 12px 24px -8px var(--alpha-black-70); transform-origin: 0 0; scale: .96; transition: opacity .15s var(--ease-out), translate .15s var(--ease-out), scale .15s var(--ease-out); }
@@ -9950,7 +9953,7 @@ body {
 .ft2-btn.is-loading { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 40%, var(--blue-500)), var(--blue-550)); color: var(--gray-100); }
 .ft2-btn.is-disabled { background: linear-gradient(180deg, var(--gray-700), color-mix(in srgb, var(--gray-700) 80%, var(--black))); color: var(--gray-400); box-shadow: inset 0 1px 0 var(--alpha-white-06); }
 .ft2-cur { position: absolute; right: -4px; bottom: -4px; fill: var(--white); stroke: var(--gray-900); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 2px 2px var(--alpha-black-50)); }
-.ft2-cur.is-no { fill: none; stroke: var(--rose-400); stroke-width: 1.6; filter: none; }
+.ft2-cur.is-no { fill: none; stroke: var(--gray-400); stroke-width: 1.6; filter: none; }
 .ft2-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--alpha-white-20); border-top-color: var(--white); animation: ft2-spin .8s linear infinite; }
 @keyframes ft2-spin { to { transform: rotate(1turn); } }
 .ft2-lib .ft2-seg button { padding: 0 4px; }
@@ -10023,40 +10026,67 @@ body {
 .ft2-fun > button.is-on .kept { background: var(--blue-500); }
 .ft2-fun > button.is-on .lost { background: color-mix(in srgb, var(--blue-300) 25%, transparent); }
 .ft2-fun .ft2-note { margin-top: 4px; color: var(--blue-300); }
-/* usability */
+/* usability (owner, 3 Dec 2026, /polish): the replay fills the well; the task is a chip on the page. Play runs one 3.6 s
+   story: the cursor heads for Settings (0 to .9 s), stalls there while "Stuck" shows and the task chip steps aside
+   (1 to 1.8 s), finds Invite (2.8 s), taps it and "Invited" pops in (3 s). The timeline under it runs with the replay
+   and marks the stuck stretch. */
 .ft2-use .pg-bar .set { background: var(--alpha-white-20); }
+.ft2-use .ft2-page, .ft2-five .ft2-page { gap: 8px; }
+.ft2-use .task { justify-self: start; padding: 0 8px; border-radius: 8px; background: var(--alpha-white-06); box-shadow: inset 0 0 0 1px var(--alpha-white-08); font-size: .5625rem; line-height: 16px; color: var(--muted); }
 .ft2-use .pg-field { display: block; height: 12px; width: 80%; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--alpha-white-12); }
-.ft2-use .pg-inv { justify-self: start; padding: 0 6px; border-radius: 2px; background: var(--blue-500); color: var(--white); font-size: .5625rem; line-height: 14px; }
-.ft2-use .cur { position: absolute; left: 20px; top: 60px; width: 10px; height: 10px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-300) 40%, transparent); opacity: 0; }
-.ft2-use .stuck { position: absolute; right: 6px; top: 14px; padding: 2px 6px; border-radius: 2px; background: var(--raised); color: var(--blue-300); font-size: .5625rem; opacity: 0; }
-.ft2-use .is-play .cur { animation: ft2-cur 3.2s var(--ease-out) forwards; }
-.ft2-use .is-play .stuck { animation: ft2-stuck 3.2s linear forwards; }
-@keyframes ft2-cur { 0% { opacity: 1; left: 20px; top: 60px; } 30% { left: 188px; top: 2px; } 55% { left: 182px; top: 4px; } 85%, 100% { opacity: 1; left: 22px; top: 60px; } }
-@keyframes ft2-stuck { 0%, 28% { opacity: 0; } 34%, 62% { opacity: 1; } 70%, 100% { opacity: 0; } }
-/* drop-off */
-.ft2-path { position: relative; height: 40px; margin: 0 10px; border-bottom: 1px solid var(--alpha-white-12); }
-.ft2-path .u { position: absolute; left: 0; bottom: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-300); animation: ft2-walk 4s linear infinite; }
-.ft2-path .u1 { animation-delay: -.6s; } .ft2-path .u2 { animation-delay: -1.2s; animation-name: ft2-fall; } .ft2-path .u3 { animation-delay: -1.8s; } .ft2-path .u4 { animation-delay: -2.4s; animation-name: ft2-fall; } .ft2-path .u5 { animation-delay: -3s; animation-name: ft2-fall; } .ft2-path .u6 { animation-delay: -3.6s; }
-@keyframes ft2-walk { from { left: 0; } to { left: 100%; } }
-@keyframes ft2-fall { 0% { left: 0; bottom: 8px; opacity: 1; } 45% { left: 50%; bottom: 8px; opacity: 1; } 60% { left: 54%; bottom: -12px; opacity: 0; } 100% { left: 54%; bottom: -12px; opacity: 0; } }
-.ft2-nodes { display: flex; justify-content: space-between; margin-top: -12px; }
-.ft2-nodes button { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--raised); color: var(--muted); font-size: .625rem; box-shadow: inset 0 0 0 1px var(--alpha-white-10); }
-.ft2-nodes .is-drop { color: var(--blue-300); box-shadow: inset 0 0 0 1px var(--blue-300); }
-.ft2-nodes .is-on { background: var(--blue-500); color: var(--white); box-shadow: none; }
-/* 5-second test */
+.ft2-use .pg-inv { justify-self: start; padding: 0 8px; border-radius: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 30%, var(--blue-500)), var(--blue-550)); color: var(--white); font-size: .5625rem; line-height: 16px; box-shadow: inset 0 1px 0 var(--alpha-white-20); }
+.ft2-use .cur { position: absolute; left: 24px; top: 104px; width: 10px; height: 10px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-300) 35%, transparent), 0 2px 4px var(--alpha-black-50); opacity: 0; }
+.ft2-use .tap { position: absolute; left: 28px; top: 84px; width: 24px; height: 24px; margin: -12px; border-radius: 50%; box-shadow: 0 0 0 1px var(--blue-300); opacity: 0; }
+.ft2-use .stuck { position: absolute; right: 8px; top: 12px; padding: 0 8px; border-radius: 8px; background: var(--raised); box-shadow: 0 4px 8px -4px var(--alpha-black-60), inset 0 0 0 1px var(--alpha-white-08); color: var(--blue-300); font-size: .5625rem; line-height: 16px; opacity: 0; }
+.ft2-use .done { position: absolute; left: 72px; top: 74px; padding: 0 8px; border-radius: 8px; background: color-mix(in srgb, var(--blue-500) 22%, var(--card)); color: var(--blue-300); font-size: .5625rem; line-height: 16px; opacity: 0; }
+.ft2-use .is-play .cur { animation: ft2-cur 3.6s cubic-bezier(.45, 0, .2, 1) forwards; }
+.ft2-use .is-play .stuck { animation: ft2-stuck 3.6s linear forwards; }
+.ft2-use .is-play .task { animation: ft2-task 3.6s linear forwards; }
+.ft2-use .is-play .tap { animation: ft2-tap .5s var(--ease-out) 2.85s both; }
+.ft2-use .is-play .done { animation: ft2-done .3s cubic-bezier(.34, 1.4, .64, 1) 3s both; }
+@keyframes ft2-cur { 0% { opacity: 1; left: 24px; top: 104px; } 25% { left: 180px; top: 4px; } 33% { left: 174px; top: 6px; } 42% { left: 182px; top: 3px; } 50% { left: 178px; top: 5px; } 78%, 100% { opacity: 1; left: 28px; top: 84px; } }
+@keyframes ft2-stuck { 0%, 26% { opacity: 0; translate: 0 4px; } 30%, 52% { opacity: 1; translate: 0 0; } 58%, 100% { opacity: 0; } }
+@keyframes ft2-task { 0%, 26% { opacity: 1; } 30%, 52% { opacity: 0; } 58%, 100% { opacity: 1; } }
+@keyframes ft2-tap { from { opacity: 1; scale: .4; } to { opacity: 0; scale: 1.2; } }
+@keyframes ft2-done { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
+.ft2-tl { position: relative; flex: 1 1 auto; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--card) 60%, var(--black)); box-shadow: inset 0 1px 2px var(--alpha-black-60), 0 1px 0 var(--alpha-white-06); }
+.ft2-tl .mark { position: absolute; left: 25%; width: 25%; top: -2px; bottom: -2px; border-radius: 2px; background: color-mix(in srgb, var(--blue-300) 30%, transparent); }
+.ft2-tl .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--blue-550), var(--blue-500)); }
+.ft2-tl.is-play .fill { animation: ft2-tl 3.6s linear forwards; }
+@keyframes ft2-tl { to { width: 100%; } }
+/* drop-off (owner, 3 Dec 2026, /polish): one sunken well; the steps sit on the line people walk; at step 3 some slip
+   off it into a soft blue leak below. */
+.ft2-well { position: relative; border-radius: var(--r-sm); background: radial-gradient(40% 50% at 50% 100%, color-mix(in srgb, var(--blue-500) 14%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--card) 80%, var(--black)), var(--card)); box-shadow: inset 0 1px 2px var(--alpha-black-50), inset 0 0 0 1px var(--alpha-white-06), inset 0 -1px 0 var(--alpha-white-06); }
+.ft2-path { position: absolute; left: 24px; right: 24px; top: 50%; height: 1px; background: linear-gradient(90deg, var(--alpha-white-20), var(--alpha-white-20) 50%, var(--alpha-white-08)); }
+.ft2-path .leak { position: absolute; left: 50%; top: 0; width: 2px; height: 40px; margin-left: -1px; background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 50%, transparent), transparent); }
+.ft2-path .u { position: absolute; left: 0; top: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--blue-300); box-shadow: 0 0 6px color-mix(in srgb, var(--blue-300) 50%, transparent); animation: ft2-walk 5s linear infinite; }
+.ft2-path .u1 { animation-delay: -.7s; } .ft2-path .u2 { animation-delay: -1.4s; animation-name: ft2-fall; } .ft2-path .u3 { animation-delay: -2.1s; } .ft2-path .u4 { animation-delay: -2.8s; animation-name: ft2-fall; } .ft2-path .u5 { animation-delay: -3.5s; animation-name: ft2-fall; } .ft2-path .u6 { animation-delay: -4.2s; }
+@keyframes ft2-walk { 0% { left: 0; opacity: 0; } 6%, 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes ft2-fall { 0% { left: 0; top: -3px; opacity: 0; } 6% { opacity: 1; } 48% { left: 50%; top: -3px; opacity: 1; } 66% { left: 50%; top: 32px; opacity: 0; } 100% { left: 50%; top: 32px; opacity: 0; } }
+.ft2-nodes { position: absolute; left: 12px; right: 12px; top: 50%; translate: 0 -50%; display: flex; justify-content: space-between; }
+.ft2-nodes button { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: linear-gradient(180deg, var(--raised), var(--card)); color: var(--muted); font-size: .625rem; box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-10), 0 2px 4px var(--alpha-black-50); transition: background .2s var(--ease-out), color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.ft2-nodes .is-drop { color: var(--blue-300); box-shadow: inset 0 0 0 1px var(--alpha-blue-35), 0 2px 4px var(--alpha-black-50); }
+.ft2-nodes .is-on { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 30%, var(--blue-500)), var(--blue-550)); color: var(--white); box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 2px 8px -2px color-mix(in srgb, var(--blue-500) 50%, transparent); }
+.ft2-drop .ft2-note { color: var(--muted); } .ft2-drop .ft2-note b { font-weight: 400; color: var(--text); }
+/* 5-second test (owner, 3 Dec 2026, /polish): the page fills the well; the ring counts the real seconds down (5 to 1)
+   while it fills, then the page blurs away and the question sits over it. */
 .ft2-five { position: relative; }
 .ft2-five .ft2-page { transition: filter .4s var(--ease-out), opacity .4s var(--ease-out); }
+.ft2-five .pg-cards { margin-top: auto; }
+.ft2-five .pg-cards i { height: 20px; }
 .ft2-five.s2 .ft2-page, .ft2-five.s3 .ft2-page { filter: blur(6px); opacity: .35; }
-.ft2-q { position: absolute; left: 0; right: 0; top: 0; height: 84px; display: grid; align-content: center; gap: 6px; padding: 8px; }
+.ft2-q { position: absolute; left: 0; right: 0; top: 0; bottom: 36px; display: grid; align-content: center; gap: 8px; padding: 12px; }
 .ft2-q b { color: var(--text); font-weight: 500; font-size: .75rem; }
 .ft2-ans { display: flex; gap: 4px; }
-.ft2-ans button { min-height: 22px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: var(--raised); color: var(--text); font-size: .625rem; box-shadow: inset 0 0 0 1px var(--alpha-white-10); }
+.ft2-ans button { min-height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: linear-gradient(180deg, var(--raised), var(--card)); color: var(--text); font-size: .625rem; box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-10); }
 .ft2-q em { color: var(--blue-300); }
-.ft2-ring { width: 20px; height: 20px; }
-.ft2-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ft2-ring circle { fill: none; stroke: var(--alpha-white-12); stroke-width: 3; }
-.ft2-ring circle.on { stroke: var(--blue-300); stroke-dasharray: 56.55; stroke-dashoffset: 56.55; stroke-linecap: round; }
+.ft2-ring { position: relative; display: grid; place-items: center; width: 28px; height: 28px; }
+.ft2-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ft2-ring circle { fill: none; stroke: color-mix(in srgb, var(--card) 60%, var(--black)); stroke-width: 3; }
+.ft2-ring circle.on { stroke: var(--blue-500); stroke-dasharray: 69.12; stroke-dashoffset: 69.12; stroke-linecap: round; }
 .ft2-ring.is-on circle.on { animation: ft2-ring 5s linear forwards; }
+.ft2-ring b { position: relative; font-weight: 500; font-size: .625rem; line-height: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ft2-ring.is-on b { color: var(--text); }
 @keyframes ft2-ring { to { stroke-dashoffset: 0; } }
 /* audit compare */
 /* UI audit (owner, 3 Dec 2026, /polish): before is the cluttered page with its problems ringed in rose (a weak headline,
@@ -10075,15 +10105,15 @@ body {
 .ft2-cmp .mess i { height: 4px; border-radius: 2px; background: var(--alpha-white-10); }
 .ft2-cmp .bbtn { left: 12px; top: 52px; display: flex; gap: 4px; }
 .ft2-cmp .bbtn i { width: 32px; height: 12px; border-radius: 2px; background: var(--gray-600); }
-.ft2-cmp .bjunk { left: 12px; right: 12px; top: 76px; display: grid; grid-template-columns: 2fr 1fr; gap: 4px; }
-.ft2-cmp .bjunk i { height: 16px; border-radius: 2px; background: var(--alpha-white-06); }
+.ft2-cmp .bjunk { left: 12px; right: 12px; top: 76px; bottom: 12px; display: grid; grid-template-columns: 2fr 1fr; gap: 4px; }
+.ft2-cmp .bjunk i { height: 100%; border-radius: 2px; background: var(--alpha-white-06); }
 .ft2-cmp .iss { border-radius: var(--r-sm); outline: 1px dashed var(--rose-400); outline-offset: 0; background: color-mix(in srgb, var(--rose-400) 8%, transparent); }
 .ft2-cmp .i1 { left: 8px; top: 16px; width: calc(30% + 8px); height: 12px; } .ft2-cmp .i2 { left: 8px; top: 48px; width: 112px; height: 20px; }
 .ft2-cmp .ah { left: 12px; top: 20px; width: 44%; height: 8px; border-radius: 2px; background: var(--alpha-white-50); outline: 1px dashed var(--alpha-blue-60); outline-offset: 2px; }
 .ft2-cmp .as { left: 12px; top: 36px; width: 32%; height: 4px; border-radius: 2px; background: var(--alpha-white-20); }
 .ft2-cmp .ac { left: 12px; top: 52px; width: 56px; height: 12px; border-radius: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 55%, var(--blue-500)), var(--blue-550)); box-shadow: inset 0 1px 0 var(--alpha-white-50), 0 2px 8px -2px color-mix(in srgb, var(--blue-500) 70%, transparent); outline: 1px dashed var(--alpha-blue-60); outline-offset: 2px; }
-.ft2-cmp .acards { left: 12px; right: 12px; top: 76px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.ft2-cmp .acards i { height: 16px; border-radius: 2px; background: var(--alpha-white-06); box-shadow: inset 0 1px 0 var(--alpha-white-06); }
+.ft2-cmp .acards { left: 12px; right: 12px; top: 76px; bottom: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.ft2-cmp .acards i { height: 100%; border-radius: 2px; background: var(--alpha-white-06); box-shadow: inset 0 1px 0 var(--alpha-white-06); }
 .ft2-cmp .mk { right: 8px; display: inline-flex; align-items: center; gap: 4px; height: 16px; padding: 0 8px 0 2px; border-radius: 8px; background: color-mix(in srgb, var(--blue-500) 22%, var(--card)); box-shadow: inset 0 0 0 1px var(--alpha-blue-35), 0 2px 8px -2px var(--alpha-black-60); font-style: normal; font-size: .5625rem; line-height: 12px; color: var(--blue-300); white-space: nowrap; }
 .ft2-cmp .mk b { display: grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; background: var(--blue-500); color: var(--white); font-weight: 500; font-size: .5rem; }
 .ft2-cmp .m1 { top: 16px; } .ft2-cmp .m2 { top: 50px; }
@@ -10321,7 +10351,7 @@ body {
 }
 :root:root .ft2-fun .lost, :root:root .ft2-vs .bar { background: var(--bg); box-shadow: inset 0 1px 2px var(--alpha-black-60), 0 1px 0 var(--alpha-white-06); }
 :root:root .ft2-fun .kept { background: linear-gradient(180deg, var(--gray-400), var(--gray-600)); box-shadow: inset 0 1px 0 var(--alpha-white-20); }
-:root:root .ft2-fun > button.is-on .kept, :root:root .ft2-ab.is-run .v-b .bar i { background: linear-gradient(90deg, var(--blue-500), var(--blue-300)); box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 0 12px color-mix(in srgb, var(--blue-500) 50%, transparent); }
+:root:root .ft2-fun > button.is-on .kept { background: linear-gradient(90deg, var(--blue-500), var(--blue-300)); box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 0 12px color-mix(in srgb, var(--blue-500) 50%, transparent); }
 :root:root .ft2-fun > button.is-on .lost { background: color-mix(in srgb, var(--blue-500) 14%, var(--bg)); }
 :root:root .ft2-vs .bar i { background: linear-gradient(180deg, var(--gray-400), var(--gray-600)); }
 
@@ -10341,3 +10371,37 @@ html.no-intro .case-hero:not(.ch-done) .case-hero-sheen { animation: ch-sheen 1.
 @keyframes ch-zoom { from { transform: scale(1.12); } to { transform: none; } }
 @keyframes ch-sheen { from { background-position: 120% 0; } to { background-position: -20% 0; } }
 @media (prefers-reduced-motion: reduce) { html .case-head > .case-hero, html .case-hero .case-hero-in, html .case-hero .case-hero-sheen { animation: none !important; } .case-hero-sheen { display: none; } }
+
+/* Every method tip fills its 160 px well top to bottom (owner, 3 Dec 2026, /polish "all tooltips"): the visual takes the
+   space left after its controls, so no tip floats in an empty box. Small pages share one sunken, lit look. */
+:root:root .fx-tip-ui > .ft2 { height: 160px; min-height: 0; }
+:root:root .ft2-use, :root:root .ft2-five, :root:root .ft2-lib, :root:root .ft2-ab { grid-template-rows: minmax(0, 1fr) auto; }
+:root:root .ft2-drop, :root:root .ft2-aud { grid-template-rows: minmax(0, 1fr) auto; }
+:root:root .ft2-tok { grid-template-rows: auto minmax(0, 1fr); }
+:root:root .ft2-heat { grid-template-rows: minmax(0, 1fr) auto auto; }
+:root:root .ft2-use .ft2-page, :root:root .ft2-five .ft2-page, :root:root .ft2-heat .ft2-page { height: auto; min-height: 0; }
+:root:root .ft2-use .ft2-page, :root:root .ft2-five .ft2-page { padding: 16px 8px 8px; background: radial-gradient(90% 70% at 50% 0%, var(--alpha-white-04), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--card) 80%, var(--black)), var(--card)); box-shadow: inset 0 1px 2px var(--alpha-black-50), inset 0 0 0 1px var(--alpha-white-06), inset 0 -1px 0 var(--alpha-white-06); }
+:root:root .ft2-five .ft2-page { display: flex; flex-direction: column; align-items: flex-start; }
+:root:root .ft2-five .pg-h { width: 70%; } :root:root .ft2-five .pg-h.s { width: 45%; }
+:root:root .ft2-five .pg-cta { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 30%, var(--blue-500)), var(--blue-550)); box-shadow: inset 0 1px 0 var(--alpha-white-20); }
+:root:root .ft2-five .pg-cards { width: 100%; }
+:root:root .ft2-lib .ft2-stage { height: auto; min-height: 0; }
+:root:root .ft2-cmp { height: auto; min-height: 0; }
+:root:root .ft2-aud input[type="range"] { height: calc(100% - 24px); }
+:root:root .ft2-vs .v { grid-template-rows: auto minmax(0, 1fr) auto; }
+:root:root .ft2-vs .mini { align-content: start; }
+:root:root .ft2-fun { grid-template-rows: repeat(4, 28px) auto; gap: 8px; align-content: start; }
+:root:root .ft2-fun > button { min-height: 28px; }
+:root:root .ft2-fun .tr { height: 8px; border-radius: 4px; }
+:root:root .ft2-fun .lost, :root:root .ft2-fun .kept { border-radius: 4px; }
+:root:root .ft2-fun .kept { transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+:root:root .ft2-fun > button.is-on .kept { background: linear-gradient(90deg, var(--blue-550), var(--blue-500)); box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 0 6px color-mix(in srgb, var(--blue-500) 30%, transparent); }
+:root:root .ft2-fun .ft2-note { margin-top: 0; }
+:root:root .ft2-tokgrid { min-height: 0; }
+:root:root .ft2-prev { box-shadow: inset 0 1px 2px var(--alpha-black-50), inset 0 0 0 1px var(--alpha-white-06); }
+:root:root .p-card { gap: 8px; box-shadow: inset 0 0 0 1px var(--t-bd), 0 4px 8px -4px var(--alpha-black-50); }
+:root:root .ft2-list { grid-auto-rows: 28px; align-content: stretch; }
+:root:root .ft2-list button { min-height: 28px; }
+:root:root .ft2-list i { width: 12px; height: 12px; box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-20); }
+@media (pointer: coarse) { :root:root .ft2-use .ft2-page { padding-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .ft2-path .u { animation: none; opacity: 0; } .ft2-use .is-play .cur, .ft2-use .is-play .stuck, .ft2-use .is-play .task, .ft2-use .is-play .tap { animation: none; } .ft2-use .is-play .done { animation: none; opacity: 1; } .ft2-tl.is-play .fill { animation: none; width: 100%; } }

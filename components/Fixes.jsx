@@ -167,7 +167,13 @@ export default function Fixes() {
   const showTip = (btn, label) => {
     clearTimeout(tipOff.current);
     const fr = root.current.querySelector(".fx-frame").getBoundingClientRect(), b = btn.getBoundingClientRect();
-    setTip({ label, bx: b.left - fr.left + b.width / 2, by: b.top - fr.top, fw: fr.width, x: 0, y: 0, ax: 0, measured: false });
+    const bx = b.left - fr.left + b.width / 2, by = b.top - fr.top, el = tipEl.current;
+    // Already open (moving from one tag to the next): keep it open and glide it to the new tag instead of closing and
+    // reopening it (owner, 3 Dec 2026, /choreograph). Every tip has the same size, so the new place is known now.
+    if (tip?.measured && el) {
+      const w = el.offsetWidth, h = el.offsetHeight, x = Math.round(Math.max(8, Math.min(fr.width - w - 8, bx - w / 2)));
+      setTip({ label, bx, by, fw: fr.width, x, y: Math.round(by - h - 12), ax: Math.round(bx - x), measured: true, glide: true });
+    } else setTip({ label, bx, by, fw: fr.width, x: 0, y: 0, ax: 0, measured: false });
     hold.current.tip = true; play();
   };
   const hideTip = (now) => {
@@ -277,7 +283,7 @@ export default function Fixes() {
             </div>
           )}
         </div>
-        <span className={`fx-tip${tip?.measured ? " is-open" : ""}`} role="group" aria-label={tip ? `${tip.label}, try it` : undefined} id="fx-tip" ref={tipEl} onPointerEnter={() => clearTimeout(tipOff.current)} onFocus={() => clearTimeout(tipOff.current)} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideTip(); }} style={tip?.measured ? { left: tip.x, top: tip.y, "--ax": `${tip.ax}px` } : undefined}>
+        <span className={`fx-tip${tip?.measured ? " is-open" : ""}${tip?.glide ? " is-glide" : ""}`} role="group" aria-label={tip ? `${tip.label}, try it` : undefined} id="fx-tip" ref={tipEl} onPointerEnter={() => clearTimeout(tipOff.current)} onFocus={() => clearTimeout(tipOff.current)} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideTip(); }} style={tip?.measured ? { left: tip.x, top: tip.y, "--ax": `${tip.ax}px`, "--fxa": `${tip.ax}px` } : undefined}>
           {/* A message card after grok.com/product/grok (owner, 2 Dec 2026: "tooltips and rich tooltips should be like this,
               super smoothly animated"): who says it, the line, then the small screen; keyed by label so the parts rise
               in again when the pointer moves to another tag. */}

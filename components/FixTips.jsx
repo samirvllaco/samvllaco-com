@@ -103,29 +103,32 @@ function Funnel() {
   );
 }
 
-// A session replay: press play, the cursor tries the task, stalls, then finds the way.
+// A session replay: press play, the cursor tries the task, stalls in Settings, then finds Invite. The timeline under it
+// runs with the replay and marks the moment they got stuck.
 function Usability() {
   const [k, setK] = useState(0);
   return (
     <span className="ft2 ft2-use">
       <span className={`ft2-page${k ? " is-play" : ""}`} key={k} aria-hidden="true">
-        <span className="pg-bar"><i /><i /><i className="set" /></span><span className="pg-h" /><span className="pg-field" /><span className="pg-inv">Invite</span>
-        <i className="cur" /><em className="stuck">Stuck: looked in Settings</em>
+        <span className="pg-bar"><i /><i /><i className="set" /></span><em className="task">Task: invite a teammate</em><span className="pg-h" /><span className="pg-field" /><span className="pg-inv">Invite</span>
+        <i className="cur" /><i className="tap" /><em className="stuck">Stuck: looked in Settings</em><em className="done">Invited</em>
       </span>
-      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setK((n) => n + 1)}>{k ? "Replay" : "Play session"}</button><em>Task: invite a teammate</em></span>
+      <span className="ft2-row"><button type="button" className="ft2-go" onClick={() => setK((n) => n + 1)}>{k ? "Replay" : "Play session"}</button><span className={`ft2-tl${k ? " is-play" : ""}`} key={k} aria-hidden="true"><i className="fill" /><i className="mark" /></span></span>
     </span>
   );
 }
 
-// People walk the onboarding steps; some fall off at step 3. Hover a step for its name.
+// People walk the onboarding steps along one line; at step 3 some drop off the line. Hover a step for its name.
 const STEPS = ["Account", "Profile", "Connect data", "First report", "Invite"];
 function DropOff() {
   const [h, setH] = useState(2);
   return (
     <span className="ft2 ft2-drop">
-      <span className="ft2-path" aria-hidden="true">{Array.from({ length: 7 }, (_, n) => <i key={n} className={`u u${n}`} />)}</span>
-      <span className="ft2-nodes">{STEPS.map((s, n) => <button key={s} type="button" className={n === h ? "is-on" : n === 2 ? "is-drop" : undefined} onPointerEnter={() => setH(n)} onFocus={() => setH(n)} aria-label={`Step ${n + 1}: ${s}`}>{n + 1}</button>)}</span>
-      <em className="ft2-note">{STEPS[h]}{h === 2 ? ": most leave here" : ""}</em>
+      <span className="ft2-well">
+        <span className="ft2-path" aria-hidden="true"><i className="leak" />{Array.from({ length: 7 }, (_, n) => <i key={n} className={`u u${n}`} />)}</span>
+        <span className="ft2-nodes">{STEPS.map((s, n) => <button key={s} type="button" className={n === h ? "is-on" : n === 2 ? "is-drop" : undefined} onPointerEnter={() => setH(n)} onFocus={() => setH(n)} aria-label={`Step ${n + 1}: ${s}`}>{n + 1}</button>)}</span>
+      </span>
+      <em className="ft2-note"><b>{STEPS[h]}</b>{h === 2 ? ": most leave here" : h > 2 ? ": fewer reach this" : ": almost everyone"}</em>
     </span>
   );
 }
@@ -133,10 +136,18 @@ function DropOff() {
 // Five seconds on the page, then it hides and one question asks what stuck.
 function Five() {
   const [st, setSt] = useState(0); // 0 ready, 1 counting, 2 asked, 3 answered
-  useEffect(() => { if (st !== 1) return; const t = setTimeout(() => setSt(2), matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 5000); return () => clearTimeout(t); }, [st]);
+  const [left, setLeft] = useState(5);
+  useEffect(() => {
+    if (st !== 1) return;
+    const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setLeft(5);
+    const tick = setInterval(() => setLeft((n) => Math.max(1, n - 1)), 1000);
+    const t = setTimeout(() => setSt(2), quick ? 400 : 5000);
+    return () => { clearTimeout(t); clearInterval(tick); };
+  }, [st]);
   return (
     <span className={`ft2 ft2-five s${st}`}>
-      <span className="ft2-page" aria-hidden="true"><span className="pg-bar" /><span className="pg-h" /><span className="pg-h s" /><span className="pg-cta" /></span>
+      <span className="ft2-page" aria-hidden="true"><span className="pg-bar" /><span className="pg-h" /><span className="pg-h s" /><span className="pg-cta" /><span className="pg-cards"><i /><i /><i /></span></span>
       {st >= 2 ? (
         <span className="ft2-q">
           <b>What does this company do?</b>
@@ -146,7 +157,7 @@ function Five() {
       ) : null}
       <span className="ft2-row">
         <button type="button" className="ft2-go" onClick={() => setSt(st === 1 ? 1 : st ? 0 : 1)} disabled={st === 1}>{st === 0 ? "Start 5 s" : st === 1 ? "Look..." : "Again"}</button>
-        <span className={`ft2-ring${st === 1 ? " is-on" : ""}`} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle className="on" cx="12" cy="12" r="9" /></svg></span>
+        <span className={`ft2-ring${st === 1 ? " is-on" : ""}`} aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" /><circle className="on" cx="14" cy="14" r="11" /></svg><b>{st === 1 ? left : 5}</b></span>
       </span>
     </span>
   );
