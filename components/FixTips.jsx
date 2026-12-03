@@ -59,6 +59,7 @@ function Heat() {
         <i className="hot h1" /><i className="hot h2" /><i className="hot h3" /><i className="hot me" />
         <span className="fold"><em>Most stop here</em></span>
       </span>
+      <span className="ft2-leg" aria-hidden="true"><em>{m === "Clicks" ? "Fewer clicks" : "Fewer people"}</em><i /><em>{m === "Clicks" ? "More clicks" : "Everyone"}</em></span>
       <Seg opts={["Clicks", "Scroll"]} v={m} set={setM} label="Map" />
     </span>
   );

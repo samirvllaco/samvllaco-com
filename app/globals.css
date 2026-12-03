@@ -9939,16 +9939,32 @@ body {
 .ft2-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--alpha-white-20); border-top-color: var(--white); animation: ft2-spin .8s linear infinite; }
 @keyframes ft2-spin { to { transform: rotate(1turn); } }
 .ft2-lib .ft2-seg button { padding: 0 4px; }
-/* heatmap */
-.ft2-heat .hot { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--blue-300) 85%, transparent), color-mix(in srgb, var(--blue-500) 40%, transparent) 45%, transparent 70%); transition: opacity .3s var(--ease-out); }
-.ft2-heat .h1 { left: 0; top: 30px; width: 72px; height: 40px; } .ft2-heat .h2 { right: 28px; top: 10px; width: 48px; height: 32px; opacity: .7; } .ft2-heat .h3 { left: 70px; top: 56px; width: 56px; height: 28px; opacity: .5; }
-.ft2-heat .me { left: var(--hx, -100px); top: var(--hy, -100px); width: 40px; height: 40px; translate: -50% -50%; opacity: 0; }
+/* heatmap: an x-ray of the page (owner, 3 Dec 2026: "add x-ray colorful heat maps data ux depth, branding gradient"). The
+   page turns into a dark scan with its parts as faint blue outlines; heat runs on the brand ramp, cold blue to cyan to
+   violet to rose to a white-hot core (no orange, no green: green means live on this site). A legend under it reads the
+   ramp. Spots blend with screen so overlaps get hotter. */
+.ft2-heat { --h1: var(--blue-500); --h2: var(--blue-300); --h3: color-mix(in oklab, var(--blue-500) 50%, var(--rose-400)); --h4: var(--rose-400); }
+.ft2-heat .ft2-page { isolation: isolate; background: repeating-linear-gradient(0deg, var(--alpha-white-04) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--blue-900) 90%, var(--card)), color-mix(in srgb, var(--blue-900) 35%, var(--card)) 60%, var(--card)); box-shadow: inset 0 1px 0 var(--alpha-white-10), inset 0 0 0 1px var(--alpha-white-08), inset 0 -16px 24px -16px var(--alpha-black-60); }
+.ft2-heat .pg-bar { background: var(--alpha-blue-35); opacity: .35; }
+.ft2-heat .pg-h, .ft2-heat .pg-h.s, .ft2-heat .pg-cards i, .ft2-heat .pg-bar i { background: color-mix(in srgb, var(--blue-300) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue-300) 28%, transparent); }
+.ft2-heat .pg-cta { background: color-mix(in srgb, var(--blue-300) 18%, transparent); box-shadow: inset 0 0 0 1px var(--alpha-blue-60); }
+.ft2-heat .hot { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; filter: blur(2px); transition: opacity .3s var(--ease-out); }
+.ft2-heat .h1 { left: -8px; top: 24px; width: 80px; height: 44px; background: radial-gradient(closest-side, var(--white), var(--h4) 22%, var(--h3) 44%, var(--h2) 64%, color-mix(in srgb, var(--h1) 55%, transparent) 82%, transparent); animation: ft2-heat 2.4s ease-in-out infinite alternate; }
+.ft2-heat .h2 { right: -12px; top: -14px; width: 56px; height: 40px; background: radial-gradient(closest-side, var(--h4), var(--h3) 30%, var(--h2) 58%, color-mix(in srgb, var(--h1) 50%, transparent) 80%, transparent); }
+.ft2-heat .h3 { left: calc(50% - 36px); top: 50px; width: 72px; height: 32px; background: radial-gradient(closest-side, var(--h3), var(--h2) 40%, color-mix(in srgb, var(--h1) 50%, transparent) 75%, transparent); }
+.ft2-heat .me { left: var(--hx, -100px); top: var(--hy, -100px); width: 40px; height: 40px; translate: -50% -50%; opacity: 0; background: radial-gradient(closest-side, var(--white), var(--h2) 35%, color-mix(in srgb, var(--h1) 50%, transparent) 70%, transparent); }
 .ft2-heat .ft2-page:hover .me { opacity: .9; }
-.ft2-heat .fold { position: absolute; left: 0; right: 0; top: 58px; height: 26px; border-top: 1px dashed var(--blue-300); background: linear-gradient(var(--alpha-black-35), var(--alpha-black-70)); opacity: 0; transition: opacity .3s var(--ease-out); }
-.ft2-heat .fold em { position: absolute; right: 6px; top: 2px; font-size: .5625rem; color: var(--blue-300); }
+@keyframes ft2-heat { to { transform: scale(1.08); filter: blur(2px) brightness(1.15); } }
+.ft2-heat .ft2-page::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(180deg, var(--h4), var(--h3) 22%, var(--h2) 44%, color-mix(in srgb, var(--h1) 60%, transparent) 64%, transparent 92%); opacity: 0; transition: opacity .3s var(--ease-out); }
+.ft2-heat .fold { position: absolute; z-index: 2; left: 0; right: 0; top: 58px; height: 26px; border-top: 1px dashed var(--blue-300); background: linear-gradient(var(--alpha-black-35), var(--alpha-black-70)); opacity: 0; transition: opacity .3s var(--ease-out); }
+.ft2-heat .fold em { position: absolute; right: 8px; top: 4px; font-size: .5625rem; line-height: 12px; color: var(--blue-300); }
 .ft2-heat.is-scroll .hot:not(.me) { opacity: 0; }
 .ft2-heat.is-scroll .fold { opacity: 1; }
-.ft2-heat.is-scroll .ft2-page { background-image: linear-gradient(color-mix(in srgb, var(--blue-500) 30%, transparent), transparent 70%); }
+.ft2-heat.is-scroll .ft2-page::after { opacity: .55; }
+.ft2-leg { display: flex; align-items: center; gap: 8px; min-height: 16px; padding: 0 4px; }
+.ft2-leg em { font-size: .625rem; line-height: 16px; white-space: nowrap; }
+.ft2-leg i { flex: 1 1 auto; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--h1), var(--h2) 40%, var(--h3) 70%, var(--h4)); box-shadow: 0 0 8px color-mix(in srgb, var(--h3) 45%, transparent), inset 0 1px 0 var(--alpha-white-16); }
+@media (prefers-reduced-motion: reduce) { .ft2-heat .h1 { animation: none; } }
 /* A/B */
 .ft2-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ft2-vs .v { display: grid; gap: 6px; padding: 8px; border-radius: var(--r-sm); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-08); transition: box-shadow .4s var(--ease-out); }
