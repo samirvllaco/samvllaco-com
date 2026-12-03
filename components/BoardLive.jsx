@@ -11,7 +11,21 @@ import { feel } from "../lib/feel";
 //          one movement, never a stagger).
 // The highlight, the rows and the Loom card only animate transform and opacity. Reduced motion, no first interaction or
 // off screen: the first frame stays still. Decorative (the step's own words say the same), so aria-hidden.
-const REQS = [["Dashboard redesign", "3:02"], ["Pricing page", "2:40"], ["Onboarding flow", "2:14"], ["Empty states", "1:48"], ["Settings page", "2:26"], ["Mobile nav", "1:55"], ["Design tokens", "3:10"], ["Checkout", "2:31"]];
+// The queue is the real research and review work behind a design (owner, 3 Dec 2026: "use more complex terms: A/B
+// testing, heatmaps, user interviews, check against UX principles, does it match the real world, is it clear, 5-second
+// test ... super detailed"): each request names its method, a short detail sits on the right, and the Loom says what
+// came out of it. The one in progress at the start is the onboarding usability test, so the story still ends with the
+// onboarding flow in your Figma. Process counts only (5 calls, 2 versions), never invented results.
+const REQS = [
+  ["User interviews", "5 calls · jobs to be done", "3:02"],
+  ["Heatmaps: pricing page", "Click and scroll maps", "2:40"],
+  ["Usability test: onboarding", "5 tasks · think aloud", "2:14"],
+  ["5-second test: home hero", "Is the offer clear?", "1:48"],
+  ["Heuristic review", "Nielsen #2 · match the real world", "2:26"],
+  ["UX laws check", "Hick's, Fitts's, Jakob's law", "1:55"],
+  ["A/B test: signup button", "Copy and placement · 2 versions", "3:10"],
+  ["Accessibility audit", "WCAG 2.2 AA · contrast, focus", "2:31"],
+];
 const L = REQS.length;
 const Check = ({ pop }) => <i className={`hx-ok${pop ? " is-pop" : ""}`} />;
 const Spin = () => <i className="hx-spin" />;
@@ -22,7 +36,7 @@ export default function BoardLive() {
   const root = useRef(null);
   const [n, setN] = useState(2); // the request in progress (row 2 of the window)
   const [ph, setPh] = useState(0); // 0 working, 1 just finished, 2 moving up
-  const [loom, setLoom] = useState({ k: 0, t: "Onboarding flow, first pass", d: "2:14" });
+  const [loom, setLoom] = useState({ k: 0, t: "Usability test: onboarding, first pass", d: "2:14" });
   useEffect(() => {
     const el = root.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
@@ -31,7 +45,7 @@ export default function BoardLive() {
     // stage 0 working, 1 just finished, 2 moving up
     const finish = () => {
       clearTimeout(t); stage = 1; setPh(1); beat++;
-      const [name, d] = REQS[cur % L];
+      const [name, , d] = REQS[cur % L];
       setLoom({ k: beat, t: `${name}, ready to review`, d });
       t = setTimeout(() => {
         stage = 2; setPh(2);
@@ -51,20 +65,20 @@ export default function BoardLive() {
     return () => { clearTimeout(t); mo.disconnect(); q?.removeEventListener("click", click); };
   }, []);
   // five rows: two done, the one in progress, one waiting, and one more below the window for the move up
-  const rows = [-2, -1, 0, 1, 2].map((o) => REQS[(n + o + L) % L][0]);
+  const rows = [-2, -1, 0, 1, 2].map((o) => REQS[(n + o + L) % L]);
   const state = (k) => (k < 2 || (k === 2 && ph > 0) ? "done" : (k === 2 && ph === 0) || (k === 3 && ph > 0) ? "now" : "wait");
   return (
     <span className="hx hx-board" ref={root} aria-hidden="true">
-      <span className="hx-msg"><Face /><span>Send requests here. I take them one at a time, top to bottom.</span></span>
+      <span className="hx-msg"><Face /><span>Send requests here. I research, test and design them, one at a time.</span></span>
       <span className="hx-card hx-plan">
-        <span className="hx-k">Requests · 4</span>
+        <span className="hx-k hx-qk"><span>Requests · {L}</span><span>Method</span></span>
         <span data-hx="queue" className={`hx-q${ph === 2 ? " is-up" : ""}`} data-now={ph === 0 ? 2 : 3}>
           <i className="hx-band" key={`b${n}`} />
           {rows.map((r, k) => {
             const s = state(k);
             return (
               <span key={`${n}-${k}`} className={`hx-row${s === "now" ? " is-now" : ""}${s === "wait" ? " is-wait" : ""}${k === 0 && ph === 2 ? " is-out" : ""}`}>
-                {s === "done" ? <Check pop={k === 2 && ph > 0} /> : s === "now" ? <Spin /> : <Wait />}<b>{r}</b>
+                {s === "done" ? <Check pop={k === 2 && ph > 0} /> : s === "now" ? <Spin /> : <Wait />}<b>{r[0]}</b><em className="hx-meta">{r[1]}</em>
               </span>
             );
           })}

@@ -10585,3 +10585,9 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .bs-socket::after { content: ""; position: absolute; inset: 12%; z-index: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--blue-300) 22%, transparent), transparent); opacity: 0; scale: .9; transition: opacity .5s var(--ease-out), scale .5s var(--ease-out); }
 .bs-socket:has(.is-hot)::after { opacity: 1; scale: 1; }
 :root:root .bx2 .bs-ball { width: calc(72% * 6.4 / 5.2); }
+/* Request rows name the method and carry a quiet detail on the right (owner, 3 Dec 2026: "super detailed"). */
+.hx-board .hx-row > b { flex: none; }
+.hx-meta { margin-left: auto; padding-left: round(.8em, 4px); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gray-500); font-style: normal; font-size: .86em; }
+.hx-row.is-now .hx-meta { color: var(--gray-300); }
+.hx-qk { display: flex; justify-content: space-between; }
+@container (max-width: 360px) { .hx-meta, .hx-qk > span:last-child { display: none; } }
