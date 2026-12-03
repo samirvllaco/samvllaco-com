@@ -9932,10 +9932,19 @@ body {
 .ft2-tok[data-hi="sf"] .p-card, .ft2-tok[data-hi="bd"] .p-card { box-shadow: inset 0 0 0 1px var(--t-bd), 0 0 0 2px var(--blue-300); }
 .ft2-tok[data-hi="tx"] .p-l, .ft2-tok[data-hi="ac"] .p-btn { outline: 2px solid var(--blue-300); outline-offset: 2px; }
 /* component library */
-.ft2-stage { display: grid; place-items: center; height: 64px; border-radius: var(--r-sm); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-08); background-image: radial-gradient(var(--alpha-white-10) 1px, transparent 1px); background-size: 8px 8px; }
-.ft2-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; border-radius: var(--r-sm); background: var(--blue-500); color: var(--white); font-size: .75rem; transition: background-color .2s var(--ease-out), color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
-.ft2-btn.is-hover { background: var(--blue-550); box-shadow: inset 0 0 0 1px var(--alpha-white-20); }
-.ft2-btn.is-disabled { background: var(--gray-700); color: var(--gray-400); }
+/* component library: a lit, sunken stage; the button wears the brand gradient as a raised key, and every state shows how
+   it behaves for a person, not just how it looks (owner, 3 Dec 2026: "add depth, usability, branding gradient"): the
+   dashed box is its 44 px tap area, hover brings the pointer and a lift, loading keeps the size, disabled shows the
+   no-entry pointer. */
+.ft2-stage { position: relative; display: grid; place-items: center; height: 80px; border-radius: var(--r-sm); background: radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--blue-500) 16%, transparent), transparent 70%), radial-gradient(var(--alpha-white-10) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(180deg, var(--card), color-mix(in srgb, var(--card) 70%, var(--black))); box-shadow: inset 0 2px 4px var(--alpha-black-50), inset 0 0 0 1px var(--alpha-white-06), inset 0 -1px 0 var(--alpha-white-08); }
+.ft2-hit { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 8px; border-radius: var(--r-sm); outline: 1px dashed var(--alpha-blue-35); outline-offset: 0; }
+.ft2-hit-l { position: absolute; left: 50%; bottom: -16px; translate: -50% 0; font-size: .5625rem; line-height: 12px; white-space: nowrap; color: var(--blue-300); opacity: .8; }
+.ft2-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 16px; border-radius: var(--r-sm); background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 55%, var(--blue-500)), var(--blue-500) 55%, var(--blue-550)); color: var(--white); font-size: .75rem; box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 1px 0 var(--blue-900), 0 4px 12px -4px color-mix(in srgb, var(--blue-500) 70%, transparent); transition: translate .2s var(--ease-out), filter .2s var(--ease-out), box-shadow .2s var(--ease-out), background .2s var(--ease-out), color .2s var(--ease-out); }
+.ft2-btn.is-hover { translate: 0 -1px; filter: brightness(1.1); box-shadow: inset 0 1px 0 var(--alpha-white-50), inset 0 -1px 0 var(--alpha-black-25), 0 2px 0 var(--blue-900), 0 8px 20px -6px color-mix(in srgb, var(--blue-300) 70%, transparent); }
+.ft2-btn.is-loading { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-300) 40%, var(--blue-500)), var(--blue-550)); color: var(--gray-100); }
+.ft2-btn.is-disabled { background: linear-gradient(180deg, var(--gray-700), color-mix(in srgb, var(--gray-700) 80%, var(--black))); color: var(--gray-400); box-shadow: inset 0 1px 0 var(--alpha-white-06); }
+.ft2-cur { position: absolute; right: -4px; bottom: -4px; fill: var(--white); stroke: var(--gray-900); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 2px 2px var(--alpha-black-50)); }
+.ft2-cur.is-no { fill: none; stroke: var(--rose-400); stroke-width: 1.6; filter: none; }
 .ft2-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--alpha-white-20); border-top-color: var(--white); animation: ft2-spin .8s linear infinite; }
 @keyframes ft2-spin { to { transform: rotate(1turn); } }
 .ft2-lib .ft2-seg button { padding: 0 4px; }

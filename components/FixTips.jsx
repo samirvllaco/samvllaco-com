@@ -40,7 +40,14 @@ function Library() {
   const [s, setS] = useState("Default");
   return (
     <span className="ft2 ft2-lib">
-      <span className="ft2-stage" aria-hidden="true"><span className={`ft2-btn is-${s.toLowerCase()}`}>{s === "Loading" ? <i className="ft2-spin" /> : null}Book a call</span></span>
+      <span className="ft2-stage" aria-hidden="true">
+        <span className={`ft2-hit is-${s.toLowerCase()}`}>
+          <span className={`ft2-btn is-${s.toLowerCase()}`}>{s === "Loading" ? <i className="ft2-spin" /> : null}Book a call</span>
+          <em className="ft2-hit-l">44 px tap area</em>
+          {s === "Hover" ? <svg className="ft2-cur" viewBox="0 0 16 16" width="16" height="16"><path d="M3 2l10 6-4.5 1L7 13.5z" /></svg> : null}
+          {s === "Disabled" ? <svg className="ft2-cur is-no" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="5.5" /><path d="M4.2 11.8l7.6-7.6" /></svg> : null}
+        </span>
+      </span>
       <Seg opts={["Default", "Hover", "Loading", "Disabled"]} v={s} set={setS} label="State" />
     </span>
   );
