@@ -1,4 +1,5 @@
 "use client";
+import CallIcon from "./CallIcon";
 import { useEffect, useRef, useState } from "react";
 import { useLive, useInView, reduced } from "../lib/motion";
 import { loadGsap } from "../lib/gsapLoad";
@@ -308,6 +309,27 @@ export default function Fixes() {
             </span>
           ) : null}
         </span>
+      </div>
+      {/* All three real results at once (owner, 3 Dec 2026: "apply all", after Giga, Rox and Sprout Social on Mobbin):
+          the panel shows one number per tab, so a visitor who doesn't wait for the tabs saw only +23%. Numbers from
+          FIXES (Sam's own, 30 Nov 2026), one basis line (Amperos) and a call beside them. */}
+      <div className="fx-res">
+        <ul className="fx-res-grid">
+          {FIXES.filter((f) => f.stat).map((f) => {
+            const m = f.stat.n.match(/^(.*?)(%?)$/);
+            return (
+              <li key={f.t} className="fx-res-c">
+                <span className="fx-res-l">{f.stat.l}</span>
+                <b className="fx-res-n">{m[1]}{m[2] ? <span>{m[2]}</span> : null}{f.stat.u ? <span> {f.stat.u}</span> : null}</b>
+                <span className="fx-res-t">{f.oc}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="fx-res-foot">
+          <p>From client projects, measured with heatmaps, A/B tests and funnel data.</p>
+          <a className="hero2-btn hero2-btn-light" href="/book/">Book a call<CallIcon /></a>
+        </div>
       </div>
       {/* Vertical-only blur for the rolling digits. */}
       <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}><filter id="fx-vb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="0 0" /></filter></svg>
