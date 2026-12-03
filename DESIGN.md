@@ -58,6 +58,7 @@ One icon style everywhere: a filled glyph, Heroicons solid on the 24 grid (fille
 - **Shine and sparkle accents light up squares that are already there (a white or `--blue-300` core, a faint blue halo), never star shapes or loose dots.** Why: stars read as clip-art; dots belong with the square field (inferred, approved). <!-- 2026-12-01: "shines should not be stars but brighter glowing dots" -->
 - **A count next to a label (filter count, tab count) is always the neutral chip: 24 tall, 8px sides, `--surface-raised` with the `--border-subtle` edge, white tabular figures. Never a tinted or light-blue fill.** Why: one chip style everywhere, so a count never reads as a status or an accent (inferred). <!-- 2026-12-02: "this number is also not in our pattern + color looks off" (Work filter count) -->
 - **Every embedded third-party widget (Cal.com, forms) is set to the brand colours from the tokens at runtime** (`--blue-500` brand, `--blue-300` emphasis, `--white` text; see `components/CalFrame.jsx`), never left in the vendor's default colour. Why: a stranger's colour inside the page breaks one brand (inferred, approved). <!-- 2026-12-01: "use our brand color here" (Cal.com) -->
+- **One blue per card, tooltip or demo: blue marks the one thing it demonstrates (the winning version, the picked step, the main action); its own controls (Run, Play, Start) are a neutral gray key.** Blue gradients use at most 25% `--blue-300` at the top over `--blue-500` to `--blue-550`. Why: "don't use repeating, competing 2 blue CTAs". <!-- 2026-12-03 -->
 
 ## Content: promises (learn-taste, 30 Nov 2026)
 - **Every promise about money or time on the site (refunds, pausing, turnaround, prices) comes from `lib/plans.js`, set by Sam; never copy a reference site's terms.** Today only: `TRIAL_REFUND_PCT` (50% back after the trial week), pause or cancel the monthly plan from `MONTHLY_FROM` ($5,000), 48h turnaround. The ebook page keeps its own money-back line. Why: Sam picked 50%, not Designjoy's 75%; a promise on the site is one he must keep. Checked by `scripts/ds-css.cjs` (promise). <!-- 2026-11-30: "50% back after week one", "from $5,000/mo" -->
@@ -233,6 +234,7 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 10. **Exaggerated feedback.** Press is clearly visible, never subtle.
 11. **Solid drawing in 3D.** Keep one light direction. Hover is a straight lift, with no shadow change.
 12. **Overall appeal.** One personality: soft, springy, calm. No bounce on text blocks.
+13. **Demos play once and rest on their end.** An animated demo (How I work scenes, tip stories, case study build-ins) plays its story once when it comes on screen and then holds its finished state; it never loops on scroll and never starts from a blank screen. The first paint and reduced motion show the finished state. Why: replaying from zero "hurts eyes"; the end state is what tells the story. <!-- 2026-12-02: "when you scroll the animation starts from zero and hurts eyes"; 2026-12-03: "all cards on scroll appear as story telling" -->
 
 ### UX principles
 
@@ -294,3 +296,4 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 - **A progress indicator (the reading % pill) hides once it reaches 100%.** Why: at 100% there is nothing left to track and the pill is only noise (inferred, approved in learn-taste). <!-- 2026-12-02: "once 100% completes hide it" -->
 - **End-of-sequence prompts (the screen viewer's end, a carousel's end) show on the last item, never as an extra step.** Why: "the user should not slide again to see this". <!-- 2026-12-02 -->
 - **Opening an accordion item scrolls the page so the whole answer is in view** (`components/FaqFit.jsx`). Why: "make the FAQ smart". <!-- 2026-12-02 -->
+- **Any floating card you can click into (tooltip, popover, rich tip) waits 160ms before another trigger takes it over and 320ms before it closes,** so the pointer can travel into it across other triggers; while the pointer is inside it, it stays open. Why: "I can't interact with the tooltip, the moment I lift my cursor it hides". <!-- 2026-12-03 -->
