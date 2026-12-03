@@ -10701,3 +10701,12 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .hero-facts a:hover { text-decoration-color: currentColor; }
 @media (min-width: 1100px) { :root:root:root .hero-split .hero-facts { justify-content: start; justify-self: start; } }
 @media (max-width: 640px) { .hero3 .hero-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; justify-content: stretch; width: 100%; text-align: center; } .hero-facts > div, .hero-facts > div:first-child { padding: 0; box-shadow: none; } .hero-facts dd { margin-top: 4px; } }
+
+/* Closing call over the home calendar: intro left like every home section, a soft blue light rising behind it. */
+.bb-close { position: relative; isolation: isolate; }
+.bb-close::after { content: ""; position: absolute; inset: 0 0 auto; height: 640px; z-index: -1; pointer-events: none; background: radial-gradient(48% 40% at 50% 42%, color-mix(in oklab, var(--blue-500) 12%, transparent), transparent 100%); }
+.bb-close-head { display: grid; gap: var(--gap-intro, 12px); margin: 0 0 var(--gap-title, 32px); }
+:root:root:root .bb-close-head h2, :root:root:root .bb-close-head p { margin: 0; }
+.bb-close-head p { max-width: var(--prose); font-size: var(--fs-lede); line-height: 1.556; color: var(--muted); }
+.bb-close-head a { color: var(--text); text-decoration: underline; text-decoration-color: var(--alpha-white-20); text-underline-offset: 3px; transition: text-decoration-color .25s var(--ease-out); }
+.bb-close-head a:hover { text-decoration-color: currentColor; }

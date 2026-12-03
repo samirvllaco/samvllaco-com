@@ -4,6 +4,7 @@ import CopyEmailInline from "./HirePanelCopy";
 import { useQrZoom } from "./QrZoom";
 import { usePathname } from "next/navigation";
 import { BOOKING_URL, SITE } from "../lib/site";
+import { TRIAL_WEEK, usd } from "../lib/plans";
 
 /* Booking calendar shown above the footer on every page except /book, which has its own. */
 // The QR opens with GSAP (owner, 28 Nov 2026: "open qr code with gsap animation, smooth"): the small code flies from its
@@ -43,7 +44,13 @@ export default function BookBand() {
   // replaces the per-page list). /book/ has its own calendar.
   if (!BOOKING_URL || path !== "/") return null;
   return (
-    <section className="wrap book-band" id="book" aria-label="Book a call">
+    <section className="wrap book-band bb-close" id="book" aria-labelledby="bb-h">
+      {/* The closing call (owner, 3 Dec 2026: "apply all", after Notion, OpenTable and The Leap on Mobbin): one line over
+          the calendar, the trial week as the quiet second way in. The calendar is the action, so no extra button. */}
+      <header className="bb-close-head">
+        <h2 id="bb-h">Pick a time for a <span className="t2">30-min call</span></h2>
+        <p>You get a plan and a fixed price in writing before any work starts. Or start small with <a href="#trial">a {usd(TRIAL_WEEK)} trial week</a>.</p>
+      </header>
       <div className="book-cal">
         <CalFrame src={`${BOOKING_URL}?embed=true&theme=dark&layout=month_view&ui.color-scheme=dark`} />
       </div>
