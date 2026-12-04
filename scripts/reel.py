@@ -150,7 +150,7 @@ def main():
         cxm, cym = x + w / 2, y + h / 2
         inner = xform(content, k, cxm, cym, dx=0, dy=0, blur=6 * (1 - e))
         # the icon tile fades out as the window opens (or in as it closes)
-        ia = np.clip(1 - e * 5, 0, 1)
+        ia = float(np.clip(1 - e / 0.45, 0, 1)) ** 2  # a slow, eased crossfade, so the tile never pops (loop-check, 4 Dec 2026)
         if ia > 0:
             tile = xform(still, w / icon[2], icon[0] + icon[2] / 2, icon[1] + icon[3] / 2,
                          dx=cxm - (icon[0] + icon[2] / 2), dy=cym - (icon[1] + icon[3] / 2))

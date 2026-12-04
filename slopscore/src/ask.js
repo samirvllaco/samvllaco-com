@@ -51,7 +51,7 @@ export function facts() {
     `- Industry pages: ${INDUSTRIES.map((x) => `${x.name} (/for/${x.id}/)`).join(", ")}. Each shows the work, pains and FAQ for that industry.`,
     "- Insights (/writing/): Sam's articles, searchable, by topic (listed under ARTICLES).",
     `- Resources (/resources/): Sam's own resources plus a directory of 64 free outside design resources in 8 lists: ${DIR_CATS.map((c) => `${c.name} (/resources/${c.id}/)`).join(", ")}.`,
-    "- Free tools (/tools/): listed under FREE TOOLS. The Slop Score (/slop-score/) checks a site for AI slop.",
+    "- Free tools (/tools/): listed under FREE TOOLS. The Slop Score (/slop-score/) checks a site for AI slop; the AI slop checker page (/ai-slop-checker/) explains what it checks and how the score works.",
     "- Free UX audit (/free-audit/): send a link, Sam records a Loom audit himself.",
     "- Start a project or send a message (/book/): a 30-min call calendar, or a message form.",
     "- The book and Loom reviews (/fix-ai-slop-ui/), digital products (/products/).",

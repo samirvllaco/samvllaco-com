@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "prebuild": "node scripts/llms-full.mjs && node scripts/ds-css.cjs && node scripts/icons-check.cjs",
+    "prebuild": "node scripts/llms-full.mjs && node scripts/ds-css.cjs && node scripts/icons-check.cjs && node scripts/ask-pages.cjs",
     "lint:ds": "node scripts/charts.test.cjs && node scripts/ds-css.cjs && node scripts/ds-lint.cjs"
   },
   "dependencies": {
