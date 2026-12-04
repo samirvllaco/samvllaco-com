@@ -7,3 +7,4 @@ contrast-report.json
 .wrangler/
 /public/llms-full.txt
 .reanimate/
+scripts/__pycache__/
