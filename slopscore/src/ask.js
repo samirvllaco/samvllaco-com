@@ -32,7 +32,7 @@ export function facts() {
   const work = WORK.map((w) => `- ${w.title} (/work/${w.slug}/), ${w.tags.join(", ")}: ${w.sub}`).join("\n");
   // Everything below is read from the site's own data at bundle time, so the chat knows what the site says (owner, 25 Nov 2026).
   const reviews = REVIEWS_LIVE ? TESTIMONIALS.map((t) => `- "${t.quote}" (${t.project}, ${t.when}${t.tags && t.tags.length ? `; ${t.tags.join(", ")}` : ""})`).join("\n") : "";
-  const studies = Object.entries(STUDIES).map(([slug, st]) => `- /work/${slug}/ (${[st.kind, st.industry, st.year].filter(Boolean).join(", ")}): ${[].concat(st.about || []).join(" ")}${Array.isArray(st.facts) ? ` Facts: ${st.facts.map((f) => `${f.value} ${f.label}`).join("; ")}.` : ""}`).join("\n");
+  const studies = Object.entries(STUDIES).filter(([slug]) => WORK.some((w) => w.slug === slug)).map(([slug, st]) => `- /work/${slug}/ (${[st.kind, st.industry, st.year].filter(Boolean).join(", ")}): ${[].concat(st.about || []).join(" ")}${Array.isArray(st.facts) ? ` Facts: ${st.facts.map((f) => `${f.value} ${f.label}`).join("; ")}.` : ""}`).join("\n");
   const tools = TOOLS.map((t) => `- ${t.name} (${t.href || `/tools/${t.slug}/`}): ${t.text}`).join("\n");
   const articles = ARTICLES.filter((x) => x.slug).map((x) => `- ${x.title} (/writing/${x.slug}/)`).join("\n");
   return `ABOUT SAM

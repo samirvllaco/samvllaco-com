@@ -69,3 +69,7 @@
 /sw.js
   ! Cache-Control
   Cache-Control: no-cache
+
+# Samples shared by link only, never indexed (owner, 4 Dec 2026)
+/work/library-ux-audit/*
+  X-Robots-Tag: noindex, nofollow

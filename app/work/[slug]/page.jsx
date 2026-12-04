@@ -12,7 +12,7 @@ import { preload } from "react-dom";
 import CallIcon from "../../../components/CallIcon";
 import { notFound } from "next/navigation";
 import Crumbs from "../../../components/Crumbs";
-import { WORK } from "../../../lib/work";
+import { WORK, WORK_SAMPLES } from "../../../lib/work";
 import { SeenMarker } from "../../../components/Seen";
 import CaseAside from "../../../components/CaseAside";
 import CaseFab from "../../../components/CaseFab";
@@ -24,18 +24,22 @@ import { INDUSTRIES } from "../../../lib/industries";
 
 export const dynamicParams = false;
 
+// Samples (WORK_SAMPLES) get a page too, shared by link only: noindex, and on no list or sitemap (owner, 4 Dec 2026).
+const ALL_WORK = [...WORK, ...WORK_SAMPLES];
+
 export function generateStaticParams() {
-  return WORK.map((w) => ({ slug: w.slug }));
+  return ALL_WORK.map((w) => ({ slug: w.slug }));
 }
 
 export function generateMetadata({ params }) {
-  const w = WORK.find((x) => x.slug === params.slug);
+  const w = ALL_WORK.find((x) => x.slug === params.slug);
   if (!w) return {};
   const description = `${w.sub}. A UI/UX case study by product designer Sam Vllaco.`;
   return {
     title: `${w.title}: UI/UX case study`,
     description,
     alternates: { canonical: `/work/${w.slug}/` },
+    ...(w.noindex ? { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } } : {}),
     ...share({ title: `${w.title}: UI/UX case study by Sam Vllaco`, description, url: `/work/${w.slug}/`, image: `/og/work-${w.slug}.jpg`, alt: `${w.title} screens designed by Sam Vllaco` }),
   };
 }
@@ -100,8 +104,8 @@ function MoreWork({ others }) {
 
 export default function CaseStudy({ params }) {
   const i = WORK.findIndex((x) => x.slug === params.slug);
-  if (i < 0) notFound();
-  const w = WORK[i];
+  const w = i >= 0 ? WORK[i] : WORK_SAMPLES.find((x) => x.slug === params.slug);
+  if (!w) notFound();
   const st = STUDIES[w.slug];
   // Industry pages that list this case study (interlinking, 28 Nov 2026): only real matches from lib/industries.js.
   const inds = INDUSTRIES.filter((x) => x.work.includes(w.slug));
@@ -140,11 +144,11 @@ export default function CaseStudy({ params }) {
     ? [
         { id: "intro", label: "Intro" },
         { id: "about", label: "About the project" },
-        { id: "problem", label: "The problem" },
+        { id: "problem", label: st.problemTitle || "The problem" },
         { id: "approach", label: "Approach" },
         ...(st.tradeoffs ? [{ id: "tradeoffs", label: "Trade-offs" }] : []),
         ...st.chapters.map((c) => ({ id: c.id, label: c.title })),
-        { id: "motion", label: "Motion" },
+        ...(st.motion ? [{ id: "motion", label: "Motion" }] : []),
         { id: "system", label: "Visual system" },
       ]
     : [
@@ -244,7 +248,7 @@ export default function CaseStudy({ params }) {
             <Band i={0} />
 
             <section className="case-section case-split" id="problem">
-              <h2>The problem</h2>
+              <h2>{st.problemTitle || "The problem"}</h2>
               <div className="case-copy">
                 <p>{st.problem.intro}</p>
                 <ol className="case-list">
@@ -310,15 +314,17 @@ export default function CaseStudy({ params }) {
               <Band i={4 + ci} />
             </Fragment>))}
 
-            <section className="case-section case-split" id="motion">
-              <h2>Motion</h2>
-              <div className="case-copy">
-                <p>{st.motion.text}</p>
-                <ul className="case-ticks">
-                  {st.motion.points.map((x) => <li key={x}>{x}</li>)}
-                </ul>
-              </div>
-            </section>
+            {st.motion ? (
+              <section className="case-section case-split" id="motion">
+                <h2>Motion</h2>
+                <div className="case-copy">
+                  <p>{st.motion.text}</p>
+                  <ul className="case-ticks">
+                    {st.motion.points.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </div>
+              </section>
+            ) : null}
             <Band i={4 + st.chapters.length} />
 
             <section className="case-section" id="system">
