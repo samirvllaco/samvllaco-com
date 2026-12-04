@@ -18,9 +18,18 @@ export function DesignPlay() {
   const [sel, setSel] = useState("btn");
   const [box, setBox] = useState(null);
   const touched = useRef(false);
+  // The selection box plus the space above and below it to the next layer or the card edge, the way Figma shows
+  // distances in red when you hold Alt (owner /polish, 4 Dec 2026: "show more design things, this looks like dev").
   const measure = (id) => {
-    const el = root.current?.querySelector(`[data-part="${id}"]`);
-    if (el) setBox({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+    const card = root.current?.querySelector(".dp2-card");
+    const el = card?.querySelector(`[data-part="${id}"]`);
+    if (!el) return;
+    const k = PARTS.findIndex((p) => p.id === id);
+    const prev = k > 0 ? card.querySelector(`[data-part="${PARTS[k - 1].id}"]`) : null;
+    const next = k < PARTS.length - 1 ? card.querySelector(`[data-part="${PARTS[k + 1].id}"]`) : null;
+    const top = el.offsetTop, bot = top + el.offsetHeight;
+    const a = prev ? prev.offsetTop + prev.offsetHeight : 0, b = next ? next.offsetTop : card.clientHeight;
+    setBox({ x: el.offsetLeft, y: top, w: el.offsetWidth, h: el.offsetHeight, up: [a, top - a], down: [bot, b - bot] });
   };
   useLayoutEffect(() => { measure(sel); }, [sel]);
   useEffect(() => {
@@ -62,6 +71,15 @@ export function DesignPlay() {
             <i /><i /><i /><i /><b>{part.size}</b>
           </span>
         ) : null}
+        {box ? [["up", box.up], ["down", box.down]].map(([k, [y, h]]) => (
+          <span key={k} className="dp2-m" aria-hidden="true" style={{ "--mx": `${Math.round(box.x + box.w * 0.25)}px`, "--my": `${y}px`, "--mh": `${h}px` }}><b>{Math.round(h)}</b></span>
+        )) : null}
+        {box ? (
+          // A multiplayer cursor that follows the selection, as in a shared Figma file.
+          <span className="dp2-cur" aria-hidden="true" style={{ "--cx": `${Math.round(box.x + box.w * 0.72)}px`, "--cy": `${Math.round(box.y + box.h * 0.6)}px` }}>
+            <svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 1.5 13.5 7 8.2 8.4 6 13.8Z" /></svg><b>Sam</b>
+          </span>
+        ) : null}
       </div>
     </div>
   );
@@ -75,10 +93,15 @@ export function BuildPlay() {
   const [r, setR] = useState(20);
   const px = 16, side = Math.round((px + r * 0.215) / 4) * 4;
   return (
+    // In a card like Design's (owner /polish, 4 Dec 2026: "put it inside the card to better elaborate the radius rule"):
+    // a property row with the radius, the pill with the circle its round end follows drawn in, the ruler, and the sum
+    // under a hairline, since it is a calculated result.
     <div className="bp2">
+      <div className="bp2-card">
+      <p className="bp2-row"><span>Corner radius</span><b>r {r}</b></p>
       <div className="bp2-stage">
         <span className="bp2-pad" aria-hidden="true">{side}</span>
-        <span className="bp2-btn" style={{ "--r": `${r}px`, "--sx": `${side}px` }}><i aria-hidden="true" />Continue<i aria-hidden="true" /></span>
+        <span className="bp2-btn" style={{ "--r": `${r}px`, "--sx": `${side}px`, "--c": `${Math.min(r, 22) * 2}px` }}><i aria-hidden="true" />Continue<i aria-hidden="true" /><u aria-hidden="true" /></span>
         <span className="bp2-pad" aria-hidden="true">{side}</span>
       </div>
       <label className="bp2-ruler">
@@ -88,7 +111,8 @@ export function BuildPlay() {
         <input type="range" min="0" max="24" step="4" value={r} onChange={(e) => setR(+e.target.value)} aria-label="Button corner radius" aria-valuetext={`Radius ${r}, side padding ${side} pixels`} />
         <span className="bp2-scale" aria-hidden="true">{STEPS.map((s) => <em key={s} className={s === r ? "is-on" : ""}>{s}</em>)}</span>
       </label>
-      <output className="bp2-out">r {r} · 16 + {r} × .215 → {side}px</output>
+      <output className="bp2-out"><span>Side padding</span><b>{side}px</b><em>16 + {r} × .215 → 4px grid</em></output>
+      </div>
     </div>
   );
 }

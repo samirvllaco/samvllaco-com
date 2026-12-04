@@ -11257,3 +11257,29 @@ html.head-measure .site-header, html.head-measure .site-header * { transition: n
 .bx2-cap { margin: 0; font-size: .875rem; line-height: 1.25rem; letter-spacing: -.011em; color: var(--muted); }
 :root:root:root:root .bx2 .bx2-half :is(.dp2, .bp2) { margin: 0; padding: 0; align-self: center; }
 @media (max-width: 719px) { :root:root:root:root .bx2 .bx2-y > :is(.bx2-k, .bx2-cap) { text-align: left; } }
+/* Design shows design-tool thinking, Build sits in a card that explains the radius rule (owner /polish, 4 Dec 2026:
+   "put it inside the card to better elaborate the radius rule, same here show more design things, this looks like dev").
+   Design: fields at the 44 they are labelled, Figma's red spacing lines above and below the selected layer, and a
+   named multiplayer cursor that follows the selection. Build: the same card as Design, a property row, the circle
+   the round end follows, and the sum under a hairline. */
+:root:root .dp2-card { gap: 20px; }
+:root:root .dp2-card > :is(.dp2-input, .dp2-btn) { height: 44px; }
+.dp2-m { position: absolute; left: var(--mx); top: var(--my); width: 1px; height: var(--mh); background: var(--rose-400); pointer-events: none; transition: top .25s var(--ease-out), height .25s var(--ease-out), left .25s var(--ease-out); }
+.dp2-m::before, .dp2-m::after { content: ""; position: absolute; left: -4px; width: 9px; height: 1px; background: inherit; }
+.dp2-m::before { top: 0; } .dp2-m::after { bottom: 0; }
+.dp2-m > b { position: absolute; top: 50%; left: 4px; translate: 0 -50%; padding: 0 4px; border-radius: 2px; background: var(--rose-400); color: var(--white); font: 500 .625rem/1rem ui-monospace, Menlo, monospace; }
+.dp2-cur { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 0; translate: var(--cx) var(--cy); pointer-events: none; transition: translate .4s var(--ease-out); }
+.dp2-cur svg { fill: var(--bx-blue); stroke: var(--white); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 2px 4px var(--alpha-black-50)); }
+.dp2-cur b { margin: 12px 0 0 -4px; padding: 0 4px; border-radius: 4px; background: var(--bx-blue); color: var(--white); font-size: .625rem; line-height: 1rem; font-weight: 500; }
+.bp2-card { position: relative; display: grid; gap: 20px; width: min(100%, 256px); padding: 20px; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); background: color-mix(in srgb, var(--white) 2%, transparent); justify-items: center; }
+.bp2-row, .bp2-out { display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin: 0; font-size: .75rem; line-height: 1rem; color: var(--content-tertiary); }
+.bp2-row b, .bp2-out b { font: 500 .75rem/1rem ui-monospace, Menlo, monospace; color: var(--gray-100); font-variant-numeric: tabular-nums; }
+.bp2-out { flex-wrap: wrap; row-gap: 4px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line); }
+.bp2-out em { width: 100%; font: 400 .6875rem/1rem ui-monospace, Menlo, monospace; font-style: normal; color: var(--content-tertiary); font-variant-numeric: tabular-nums; }
+.bp2-btn > i:nth-of-type(2) { border-radius: 0 var(--r) var(--r) 0; }
+:root:root .bp2-ruler { width: 100%; }
+.bp2-btn > u { position: absolute; left: 0; top: 50%; width: var(--c); height: var(--c); translate: 0 -50%; border-radius: 50%; border: 1px dashed var(--alpha-white-50); pointer-events: none; transition: width .25s var(--ease-out), height .25s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .dp2-m, .dp2-cur, .bp2-btn > u { transition: none; } }
+@media (min-width: 720px) { :root:root:root:root .bx2 .bx2-y .bp2-card { width: 216px; } }
+.bp2-out > span { font-family: var(--font-body, inherit); font-weight: 400; }
+@media (max-width: 719px) { :root:root:root:root .bx2 .bx2-y .bp2 { justify-items: start; } }
