@@ -7915,7 +7915,7 @@ dialog.sz.is-zoomed .sz-stage { touch-action: none; }
    the line under them quieter. The site's card look (hairline, soft fill), not Designjoy's dashed one. */
 /* Side column never cropped (owner, 30 Nov 2026: "don't crop"; CaseAside.jsx sets --aside-h): a column taller than the
    screen sticks by its foot, 24px above the bottom edge. */
-@media (min-width: 1100px) { :root:root .case-aside { top: min(124px, calc(100vh - var(--aside-h, 0px) - 24px)); } }
+@media (min-width: 1100px) { :root:root .case-aside.is-tall { top: min(124px, calc(100vh - var(--aside-h, 0px) - 24px)); } }
 /* Service pages: How it works shows one coded screen per step (HowMocks.jsx), two by two on wide screens. */
 .sv-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sv-how-shot { display: block; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--r-inner); box-shadow: inset 0 0 0 1px var(--line); }
@@ -11459,3 +11459,17 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
    runs 48px past the panel on each side so the light blooms out; it fades to nothing at its own edges. */
 .ask-gl { position: absolute; left: -48px; top: -48px; width: calc(100% + 96px); height: calc(100% + 104px); pointer-events: none; }
 .ask-sun:has(> .ask-gl[data-on]) > b { display: none; }
+
+/* On this page fits the screen (owner, 4 Dec 2026: "this should be consistent on scroll, On this page title should be
+   visible and responsive, smart"; CaseAside.jsx): the column sticks at the top on every case study and article; a list
+   longer than the room scrolls inside .case-toc-box under the fixed title, fading at whichever end has more, and the
+   current section stays in its middle. The rail lives on the list, so it scrolls with the items. */
+.case-toc-box { position: relative; }
+.case-toc-box.is-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask: linear-gradient(to bottom, transparent, var(--black) 24px, var(--black) calc(100% - 24px), transparent); mask: linear-gradient(to bottom, transparent, var(--black) 24px, var(--black) calc(100% - 24px), transparent); }
+.case-toc-box.is-scroll::-webkit-scrollbar { display: none; }
+.case-toc-box.is-scroll.at-top { -webkit-mask: linear-gradient(to bottom, var(--black) calc(100% - 24px), transparent); mask: linear-gradient(to bottom, var(--black) calc(100% - 24px), transparent); }
+.case-toc-box.is-scroll.at-end { -webkit-mask: linear-gradient(to bottom, transparent, var(--black) 24px); mask: linear-gradient(to bottom, transparent, var(--black) 24px); }
+.case-toc-box.is-scroll.at-top.at-end { -webkit-mask: none; mask: none; }
+/* Short screens: the side column's hire card keeps only its photo, name, status and Start a project (CaseAside adds
+   .is-compact when the contents would otherwise have under 280px), so On this page always has room under its title. */
+.case-aside.is-compact .hire :is(.hire-text, .hire-copy, .hire-msg) { display: none; }

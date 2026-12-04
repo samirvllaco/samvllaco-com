@@ -12,16 +12,52 @@ export default function CaseAside({ items, hire = true }) {
   const [active, setActive] = useState(items[0]?.id);
   const list = useRef(null);
 
-  // Never cropped (owner, 30 Nov 2026: "don't crop"): when the column is taller than the screen it sticks by its foot,
-  // 24px above the bottom, so the hire card and its buttons always come fully into view; short columns stick at the top.
+  // The column always fits the screen and sticks at the top (owner, 4 Dec 2026: "this should be consistent on scroll,
+  // On this page title should be visible, responsive, smart"): when the contents are longer than the room left under
+  // the header and above the hire card, the list scrolls inside its own panel (title fixed above it, soft fades at the
+  // ends) and keeps the section being read in view. Only on screens too short for even 160px of list does the column
+  // fall back to sticking by its foot (30 Nov 2026: "don't crop"), so the hire card still comes fully into view.
   const side = useRef(null);
+  const box = useRef(null);
   useEffect(() => {
-    const el = side.current;
-    if (!el || !("ResizeObserver" in window)) return undefined;
-    const set = () => el.style.setProperty("--aside-h", `${el.offsetHeight}px`);
-    const ro = new ResizeObserver(set); ro.observe(el); set();
-    return () => ro.disconnect();
+    const el = side.current, sc = box.current, ol = list.current;
+    if (!el || !sc || !ol || !("ResizeObserver" in window)) return undefined;
+    const fit = () => {
+      sc.style.maxHeight = ""; el.classList.remove("is-compact");
+      const wide = matchMedia("(min-width: 1100px)").matches;
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      let room = window.innerHeight - (wide ? 124 : top) - 24 - (el.offsetHeight - sc.offsetHeight);
+      let tall = ol.offsetHeight > room;
+      let cramped = room < 160;
+      // short screens: the hire card drops to its photo, name and Start a project, so the list keeps its room
+      if (tall && room < 280) {
+        el.classList.add("is-compact");
+        room = window.innerHeight - (wide ? 124 : top) - 24 - (el.offsetHeight - sc.offsetHeight);
+        cramped = room < 160;
+      }
+      el.classList.toggle("is-tall", tall && cramped);
+      sc.classList.toggle("is-scroll", tall && !cramped);
+      if (tall && !cramped) sc.style.maxHeight = `${Math.floor(room)}px`;
+      el.style.setProperty("--aside-h", `${el.offsetHeight}px`);
+      edges();
+    };
+    const edges = () => {
+      sc.classList.toggle("at-top", sc.scrollTop < 2);
+      sc.classList.toggle("at-end", sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2);
+    };
+    const ro = new ResizeObserver(fit); ro.observe(ol); fit();
+    addEventListener("resize", fit); sc.addEventListener("scroll", edges, { passive: true });
+    return () => { ro.disconnect(); removeEventListener("resize", fit); sc.removeEventListener("scroll", edges); };
   }, []);
+  // keep the current section in the middle of the scrolling list (the list only, never the page)
+  useEffect(() => {
+    const sc = box.current, ol = list.current;
+    if (!sc || !ol || !sc.classList.contains("is-scroll")) return;
+    const k = items.findIndex((x) => x.id === active), li = ol.children[k];
+    if (!li) return;
+    const want = Math.max(0, li.offsetTop + li.offsetHeight / 2 - sc.clientHeight / 2);
+    if (Math.abs(sc.scrollTop - want) > 4) sc.scrollTo({ top: want, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [active, items]);
   useEffect(() => {
     const ol = list.current;
     if (!ol || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { ol?.style.setProperty("--p", "1"); return; }
@@ -81,6 +117,7 @@ export default function CaseAside({ items, hire = true }) {
     <aside className="case-aside" ref={side}>
       <nav className="case-toc" aria-label="On this page">
         <p className="case-toc-label">On this page</p>
+        <div className="case-toc-box at-top" ref={box}>
         <ol ref={list} onClick={jump}>
           {items.map((it, i) => {
             const [n, t] = split(it.label);
@@ -92,6 +129,7 @@ export default function CaseAside({ items, hire = true }) {
             );
           })}
         </ol>
+        </div>
       </nav>
       {hire ? <HireCard /> : null}
     </aside>
