@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HOVER_SLIDES } from "../lib/hoverSlides";
-import { WORK, WORK_TAGS } from "../lib/work";
+import { WORK, WORK_TAGS, WORK_SAMPLES } from "../lib/work";
 import { play } from "../lib/delight";
 import { useSeen } from "./Seen";
 import PhoneApps from "./PhoneApps";
@@ -61,14 +61,18 @@ function FeatCard({ w, feat }) {
     <Link prefetch={false} href={`/work/${w.slug}/`} className="wk-feat">
       <span className="wk-feat-im">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/work/${w.slug}-device.webp?v=1`} srcSet={`/work/${w.slug}-device-1080.webp?v=1 1080w, /work/${w.slug}-device.webp?v=1 1600w`} sizes="(max-width: 900px) 100vw, 720px" width="1600" height="1200" alt={w.alt} loading="eager" fetchPriority="high" />
+        {feat.img ? (
+          <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.bigW}w`} sizes="(max-width: 900px) 100vw, 720px" width={w.w} height={w.h} alt={w.alt} loading="eager" fetchPriority="high" />
+        ) : (
+          <img src={`/work/${w.slug}-device.webp?v=1`} srcSet={`/work/${w.slug}-device-1080.webp?v=1 1080w, /work/${w.slug}-device.webp?v=1 1600w`} sizes="(max-width: 900px) 100vw, 720px" width="1600" height="1200" alt={w.alt} loading="eager" fetchPriority="high" />
+        )}
         <FollowTag />
       </span>
       <span className="wk-feat-tx">
         <span className="wk-feat-k">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {b && b.logo ? <img src={b.logo} width="24" height="24" alt="" /> : null}
-          <b>Featured</b><span aria-hidden="true">·</span>{b ? b.name : null}<span aria-hidden="true">·</span>{w.title}
+          <b>Featured</b>{b ? <><span aria-hidden="true">·</span>{b.name}</> : null}<span aria-hidden="true">·</span>{w.title}
         </span>
         <span className="wk-feat-t">{feat.head}</span>
         <span className="wk-feat-s">{w.sub}</span>
@@ -122,7 +126,9 @@ export default function WorkGrid({ cap = false, feat = null }) {
     refs.current[TABS[n].id]?.focus();
   }
 
-  const featW = feat ? WORK.find((w) => w.slug === feat.slug) : null;
+  // The featured project can be a link-only sample (owner, 4 Dec 2026: "feature it on /work as main big one", the Library
+  // UX audit); it stays off the grid, the sitemap and Ask AI, and its page stays noindex.
+  const featW = feat ? [...WORK, ...WORK_SAMPLES].find((w) => w.slug === feat.slug) : null;
   const showFeat = !!featW && tab === "all" && device === "all" && look === "all";
   const ind = INDUSTRIES.find((x) => x.name === tab);
   // Filtering moves the cards instead of swapping the grid (owner, 28 Nov 2026, GSAP "do all"): GSAP Flip records where
