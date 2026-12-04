@@ -16,7 +16,7 @@ const TOOL_HREFS = TOOLS.map((t) => t.href || `/tools/${t.slug}/`);
 const BOOK = RESOURCE_MENU.find((r) => r.href === "/fix-ai-slop-ui/");
 const ITEMS = RESOURCE_MENU.filter((r) => r !== BOOK && r.href !== "/tools/" && !TOOL_HREFS.includes(r.href)).map((r) => [r.href, r.title, r.text, r.icon, r.tag]);
 const CARDS = [
-  ...TOOLS.filter((t) => t.menu !== false).map((t) => ({ key: t.slug, href: t.href || `/tools/${t.slug}/`, name: t.name, img: `/tools/thumb/${t.slug}.webp?v=2` })),
+  ...TOOLS.filter((t) => t.menu !== false).map((t) => ({ key: t.slug, href: t.href || `/tools/${t.slug}/`, name: t.name, img: `/tools/thumb/${t.slug}.webp?v=3` })),
   ...(BOOK ? [{ key: "ebook", href: BOOK.href, name: BOOK.title, img: "/tools/thumb/ebook.webp?v=1", tag: BOOK.tag }] : []),
 ];
 
