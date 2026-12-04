@@ -9,6 +9,9 @@
 /work/*.webp
   ! Cache-Control
   Cache-Control: public, max-age=86400
+/work/hover/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
 /work/*.mp4
   ! Cache-Control
   Cache-Control: public, max-age=86400

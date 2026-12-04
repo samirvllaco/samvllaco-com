@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { HOVER_SLIDES } from "../lib/hoverSlides";
 import { WORK, WORK_TAGS } from "../lib/work";
 import { play } from "../lib/delight";
 import { useSeen } from "./Seen";
@@ -14,41 +15,32 @@ import { centerChip, loadPlugins, onLive, reduced } from "../lib/motion";
 import { BRANDS } from "../lib/brands";
 
 const DARK = ["room-editor", "language-player", "mobile-banking"];
-// Projects with a whole device shot exported from Figma (owner, 4 Dec 2026: "do the after version"): the card shows it
-// instead of the slide with a small screen on a light mat, so the work fills the tile. Never cropped.
-const DEVICE = ["marketing-dashboard", "freelance-marketplace", "room-editor", "revenue-attribution", "mining-news-portal", "mobile-banking", "golf-swing-recorder"];
 const TABS = [{ id: "all", label: "All" }, ...WORK_TAGS.filter((t) => WORK.some((w) => w.tags.includes(t))).map((t) => ({ id: t, label: t }))];
 
 
 function WorkCard({ w, seen, first }) {
-  const vid = w.video;
-  const vref = useRef(null);
-  const [live, setLive] = useState(false);
-  function start() {
-    const v = vref.current;
-    if (!v) return;
-    try { v.currentTime = 0; } catch (e) {}
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});
-    setLive(true);
+  // One thumbnail style for every card: the first slide of its case study (Loom feedback, 4 Dec 2026: "use the first
+  // slide of each ... we have to pick one"); with a mouse, hovering plays the next slides (1.4s each, cross-fade) and
+  // leaving goes back to the first. Slides load on the first hover only.
+  const slides = HOVER_SLIDES[w.slug] || [];
+  const [on, setOn] = useState(false);
+  const [cur, setCur] = useState(-1);
+  const tick = useRef(0);
+  useEffect(() => () => { clearTimeout(tick.current); clearInterval(tick.current); }, []);
+  const fine = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function hoverOn() {
+    if (!slides.length || !fine()) return;
+    setOn(true); clearInterval(tick.current);
+    const step = () => setCur((c) => (c + 1 >= slides.length ? -1 : c + 1));
+    tick.current = setTimeout(() => { step(); tick.current = setInterval(step, 1400); }, 500);
   }
-  function stop() {
-    const v = vref.current;
-    setLive(false);
-    if (v) v.pause();
-  }
+  function hoverOff() { clearTimeout(tick.current); clearInterval(tick.current); setCur(-1); }
   return (
-    <Link prefetch={false} href={`/work/${w.slug}/`} className="work-card" onMouseEnter={vid ? start : undefined} onMouseLeave={vid ? stop : undefined} onFocus={vid ? start : undefined} onBlur={vid ? stop : undefined}>
+    <Link prefetch={false} href={`/work/${w.slug}/`} className="work-card" onMouseEnter={hoverOn} onMouseLeave={hoverOff}>
       <span className="work-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {DEVICE.includes(w.slug) ? (
-          <img className="work-dev" src={`/work/${w.slug}-device.webp?v=1`} srcSet={`/work/${w.slug}-device-1080.webp?v=1 1080w, /work/${w.slug}-device.webp?v=1 1600w`} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 420px" width="1600" height="1200" alt={w.alt} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
-        ) : (
-          <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.w}w`} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 420px" width={w.w} height={w.h} alt={w.alt} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
-        )}
-        {vid ? (
-          <video ref={vref} className={live ? "is-live" : undefined} src={vid} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
-        ) : null}
+        <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.w}w`} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 420px" width={w.w} height={w.h} alt={w.alt} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
+        {slides.length ? <span className="work-slides" aria-hidden="true">{slides.map((src, k) => <img key={src} src={on ? src : undefined} data-src={src} width="800" height="600" alt="" decoding="async" className={k === cur ? "is-on" : undefined} />)}</span> : null}
         {seen ? <span className="work-seen"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>Viewed</span> : null}
         <WorkBadge slug={w.slug} />
         <FollowTag />
