@@ -11003,3 +11003,32 @@ html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; b
 :root:root:root .ig2-sub .end-sub-in { width: 100%; }
 :root:root:root .ig2-sub .end-sub-msg:empty { display: none; }
 :root:root:root .ig2-sub .ig2-sub-note { margin: -4px 0 0; font-size: .75rem; line-height: 16px; color: var(--content-tertiary); }
+/* Hero, Loom feedback 4 Dec 2026: the work window is bigger (the columns split evenly, the window up to 640) and leans
+   toward the pointer with a soft light that follows it; the facts lead with the fact in full ink, the label quiet under
+   it, a filled icon tile beside them. */
+@media (min-width: 1100px) {
+  :root:root:root:root .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  :root:root:root:root .hero-split > .hero-show { max-width: 640px; }
+}
+.hero-show { --rx: 0deg; --ry: 0deg; transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--ease-out), box-shadow .35s var(--ease-out); }
+.hero-show .hs-canvas::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(320px circle at calc(var(--hx, 50) * 1%) calc(var(--hy, 30) * 1%), color-mix(in srgb, var(--blue-400) 14%, transparent), transparent 70%); opacity: 0; transition: opacity .35s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .hero-show:hover { box-shadow: inset 0 0 0 1px var(--alpha-white-12), 0 32px 64px -24px color-mix(in srgb, var(--blue-500) 45%, transparent); }
+  .hero-show:hover .hs-canvas::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-show { transform: none; transition: none; } }
+.hero-facts.hf-ico > div { display: grid; grid-template-columns: 32px minmax(0, auto); grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
+.hero-facts.hf-ico i { grid-row: 1 / span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--raised); box-shadow: inset 0 1px 0 var(--alpha-white-10), inset 0 0 0 1px var(--line); color: var(--blue-400); }
+.hero-facts.hf-ico dd { grid-row: 1; grid-column: 2; margin: 0; font-size: 1rem; line-height: 24px; color: var(--content-primary); }
+.hero-facts.hf-ico dt { grid-row: 2; grid-column: 2; font-size: .75rem; line-height: 16px; letter-spacing: .02em; text-transform: none; color: var(--content-tertiary); }
+@media (max-width: 640px) { .hero-facts.hf-ico > div { justify-content: start; text-align: left; } }
+:root:root:root .hero-facts.hf-ico { grid-template-columns: repeat(3, auto); justify-content: start; }
+:root:root:root .hero-facts.hf-ico > div { grid-template-columns: 32px minmax(0, max-content); column-gap: 8px; align-items: start; align-content: start; padding: 0 16px; }
+:root:root:root .hero-facts.hf-ico > div:first-child { padding-left: 0; }
+:root:root:root .hero-facts.hf-ico dd { max-width: 13em; font-size: .9375rem; line-height: 20px; text-wrap: balance; }
+:root:root:root .hero-facts.hf-ico dt { margin-top: 4px; }
+@media (max-width: 640px) {
+  :root:root:root:root .hero-facts.hf-ico { grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; justify-content: stretch; }
+  :root:root:root:root .hero-facts.hf-ico > div { padding: 0; box-shadow: none; grid-template-columns: 32px minmax(0, 1fr); }
+  :root:root:root:root .hero-facts.hf-ico dd { max-width: none; }
+}

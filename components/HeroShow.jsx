@@ -18,6 +18,25 @@ export default function HeroShow({ items: LIST }) {
   const [wait, setWait] = useState(false);
   const root = useRef(null);
 
+  // Hover (Loom feedback, 4 Dec 2026: "this card on the right can be a bit bigger and animate on hover"): the window
+  // leans toward the pointer (4 degrees at most) and a soft light follows it; mouse only, still for reduced motion.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const move = (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--hx", (x * 100).toFixed(1)); el.style.setProperty("--hy", (y * 100).toFixed(1));
+        el.style.setProperty("--ry", `${((x - 0.5) * 8).toFixed(2)}deg`); el.style.setProperty("--rx", `${((0.5 - y) * 6).toFixed(2)}deg`);
+      });
+    };
+    const leave = () => { cancelAnimationFrame(raf); el.style.setProperty("--ry", "0deg"); el.style.setProperty("--rx", "0deg"); };
+    el.addEventListener("pointermove", move); el.addEventListener("pointerleave", leave);
+    return () => { cancelAnimationFrame(raf); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); };
+  }, []);
+
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
