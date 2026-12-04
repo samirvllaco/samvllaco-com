@@ -11038,3 +11038,63 @@ html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; b
 .work-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s var(--ease-out); }
 .work-slides img.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .work-slides { display: none; } }
+
+/* ============ Work wall beside forms (owner, 4 Dec 2026; after motionsites.ai "Card Story") ============
+   WorkWall.jsx: a full-height panel left of the form. Real screens on a plane tilted back and turned, five columns
+   drifting up and down in turn (CSS, paused off screen and before the first interaction), a fly-in from a scatter on
+   first view (GSAP), a soft brand-blue light from the foot, and the rating and logos on a fade at the bottom. */
+.ww { position: relative; isolation: isolate; overflow: hidden; min-height: 560px; border-radius: var(--r-card); background: radial-gradient(120% 70% at 50% 110%, color-mix(in srgb, var(--blue-500) 28%, transparent), transparent 60%), var(--page); box-shadow: inset 0 0 0 1px var(--line); }
+.ww-stage { position: absolute; inset: 0; z-index: -1; perspective: 1400px; perspective-origin: 50% 20%; }
+.ww-plane { position: absolute; left: 50%; top: 50%; display: grid; grid-template-columns: repeat(6, 200px); gap: 16px; transform: translate(-50%, -58%) rotateX(48deg) rotateZ(-30deg); transform-style: preserve-3d; }
+.ww-col { display: flex; flex-direction: column; gap: 16px; animation: ww-up var(--ww-d, 50s) linear infinite var(--ww-dir, normal); will-change: transform; }
+.ww-run { display: grid; gap: 16px; }
+@keyframes ww-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 8px)); } }
+html:not(.is-live) .ww-col, .ww:not(.is-on) .ww-col { animation-play-state: paused; }
+.ww-card { display: block; overflow: hidden; border-radius: var(--r-card); background: var(--card-2); box-shadow: -2px 0 0 color-mix(in srgb, var(--blue-300) 30%, transparent), 2px 0 0 color-mix(in srgb, var(--rose-400) 22%, transparent), 0 32px 48px -24px var(--alpha-black-70); }
+.ww-card img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.ww::before { content: ""; position: absolute; inset: 0 0 auto; height: 22%; z-index: 0; pointer-events: none; background: linear-gradient(var(--page), transparent); }
+.ww-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 12px; padding: 128px 40px 32px; background: linear-gradient(to top, var(--page) 38%, color-mix(in srgb, var(--page) 78%, transparent) 66%, transparent); }
+.ww-foot p { margin: 0; }
+.ww-rate { display: flex; align-items: center; gap: 8px; font-size: .9375rem; line-height: 20px; color: var(--content-secondary); }
+.ww-rate b { font-weight: 500; color: var(--content-primary); }
+.ww-stars { letter-spacing: .1em; color: var(--star); }
+.ww-trust { margin-top: 8px !important; font-size: .75rem; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--content-tertiary); }
+.ww-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 24px; margin: 4px 0 0; padding: 0; list-style: none; }
+.ww-logos li { display: grid; place-items: center start; height: 32px; color: var(--gray-400); }
+.ww-logos svg { width: auto; height: 28px; max-width: 100%; fill: currentColor; }
+@media (prefers-reduced-motion: reduce) { .ww-col { animation: none; } }
+/* Free audit: the wall left, the form right, both full height on wide screens; phones read the form first. */
+:root:root .fa-split > .ww { order: -1; }
+@media (min-width: 1101px) { :root:root:root .fa-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; } :root:root:root .fa-split > .ww { position: sticky; top: calc(var(--head-h, 113px) + 16px); min-height: min(760px, calc(100vh - var(--head-h, 113px) - 48px)); } }
+@media (max-width: 1100px) { :root:root .fa-split > .ww { order: 1; min-height: 440px; } .ww-foot { padding: 96px 24px 24px; } }
+@media (max-width: 1100px) { .ww-plane { transform: translate(-50%, -58%) scale(.7) rotateX(48deg) rotateZ(-30deg); } }
+/* Slop Score: the wall left of the tool on wide screens, the tool centred in its column; the wall steps aside while
+   the scan runs (the live view needs the width) and on phones. */
+@media (min-width: 1101px) {
+  :root:root:root .sx-page.sx-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 48px; row-gap: 24px; align-items: stretch; }
+  :root:root:root .sx-split > :not(.ww, .ph, script) { grid-column: 1 / -1; grid-row: 1; }
+  :root:root:root .sx-split > .ww { grid-column: 1; grid-row: 2; order: 0; min-height: 0; height: calc(100svh - var(--head-h, 109px) - 136px); position: sticky; top: calc(var(--head-h, 109px) + 16px); }
+  :root:root:root .sx-split > .ph { grid-column: 2; grid-row: 2; align-self: center; }
+  :root:root:root .sx-split .ph h1 { font-size: 2.5rem; line-height: 48px; }
+  :root:root:root .sx-split:has(.sx-tool[data-stage="scan"]) { grid-template-columns: minmax(0, 1fr); }
+  :root:root:root .sx-split:has(.sx-tool[data-stage="scan"]) > .ww { display: none; }
+  :root:root:root .sx-split:has(.sx-tool[data-stage="scan"]) > .ph { grid-column: 1 / -1; }
+}
+@media (max-width: 1100px) { :root:root .sx-split > .ww { display: none; } }
+/* Free tools with more than one field (DESIGN.md generator, contrast checker): the wall left and sticky, the head and
+   the tool right, the rest of the page full width under them; phones and tablets keep the tool alone. */
+@media (min-width: 1101px) {
+  :root:root:root .tl-page.ww-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 0; align-items: start; }
+  :root:root:root .tl-page.ww-split > * { grid-column: 1 / -1; }
+  :root:root:root .tl-page.ww-split > .ww { grid-column: 1; grid-row: 2 / span 2; order: 0; position: sticky; top: calc(var(--head-h, 109px) + 16px); height: calc(100svh - var(--head-h, 109px) - 48px); min-height: 560px; }
+  :root:root:root .tl-page.ww-split > .ph { grid-column: 2; grid-row: 2; margin: 0; text-align: left; }
+  :root:root:root .tl-page.ww-split > .ph > * { margin-inline: 0; justify-self: start; }
+  :root:root:root .tl-page.ww-split > .ph + * { grid-column: 2; grid-row: 3; width: 100%; max-width: none; margin: 0; }
+}
+@media (max-width: 1100px) { :root:root .tl-page.ww-split > .ww { display: none; } }
+@media (min-width: 1101px) {
+  :root:root:root .tl-page.ww-split > .ph { justify-items: start; }
+  :root:root:root .tl-page.ww-split .tl-box :has(> input[type="color"]) { min-width: 0; width: 100%; }
+  :root:root:root .tl-page.ww-split .tl-box input[type="color"] + input { flex: 1 1 0; width: 0; min-width: 0; }
+}
+@media (min-width: 1101px) { :root:root:root .tl-page.ww-split > .ph + * { margin-top: 32px; } :root:root:root .tl-page.ww-split > .ww { margin-top: 0; } }

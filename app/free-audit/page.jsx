@@ -1,9 +1,10 @@
 import FreeAuditForm from "../../components/FreeAuditForm";
-import FaProof from "../../components/FaProof";
+import WorkWall from "../../components/WorkWall";
 import { share } from "../../lib/seo";
-import { PROOF, LOGOS, WORKSHOTS } from "../../lib/proof";
+import { LOGOS, WALL_SHOTS } from "../../lib/proof";
 
-// The proof panel on the right: three real reviews (short ones read best) and the logos the home page uses.
+// The work wall on the left (owner, 4 Dec 2026): real case study screens drifting on a tilted plane, the rating and the
+// logos at its foot. It replaces the proof panel (reviews, work and logos) of 1 Dec.
 
 const TITLE = "Free UX audit of your product";
 const DESC = "Send a link to your website, web app or mobile app. Sam records a short Loom showing what to fix first in your UX and conversion, and how he would fix it.";
@@ -33,7 +34,7 @@ export default function FreeAudit() {
         <li><b>3</b><span><strong>You get a Loom</strong><small>What to fix first, and how. Keep it and use it.</small></span></li>
       </ol>
     </div>
-    <FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} />
+    <WorkWall shots={WALL_SHOTS} logos={LOGOS} />
     </div>
   );
 }

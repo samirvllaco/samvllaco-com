@@ -1,6 +1,8 @@
 import PageHead from "../../components/PageHead";
 import JsonLd from "../../components/JsonLd";
 import SlopScan from "../../components/slop/SlopScan";
+import WorkWall from "../../components/WorkWall";
+import { LOGOS, WALL_SHOTS } from "../../lib/proof";
 import { SITE } from "../../lib/site";
 import { share, PERSON_ID } from "../../lib/seo";
 
@@ -28,8 +30,10 @@ export default function SlopScorePage() {
     creator: { "@id": PERSON_ID },
   };
   return (
-    <div className="wrap page pg sx-page">
+    <div className="wrap page pg sx-page sx-split">
       <JsonLd data={schema} />
+      {/* The work wall left of the tool (owner, 4 Dec 2026); it steps aside while the scan runs, so the live view has the width. */}
+      <WorkWall shots={WALL_SHOTS} logos={LOGOS} />
       <PageHead crumb="Slop Score" href="/slop-score/" badge="Free tool, no sign-up" a="Does your site" b="look AI-generated?" lede="A free AI slop checker. Paste your URL, and in under a minute you get a Slop Score, what's dragging it down, and how to fix it.">
         <SlopScan />
       </PageHead>

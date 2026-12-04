@@ -1,4 +1,6 @@
 import JsonLd from "../../../components/JsonLd";
+import WorkWall from "../../../components/WorkWall";
+import { LOGOS, WALL_SHOTS } from "../../../lib/proof";
 import { PERSON_ID } from "../../../lib/seo";
 import PageHead from "../../../components/PageHead";
 import ToolCta from "../../../components/tools/ToolCta";
@@ -24,7 +26,9 @@ const SCHEMA = {
 
 export default function Page() {
   return (
-    <div className="wrap page pg tl-page">
+    <div className="wrap page pg tl-page ww-split">
+      {/* The work wall left of the form (owner, 4 Dec 2026: every page with more than one field). */}
+      <WorkWall shots={WALL_SHOTS} logos={LOGOS} />
       <JsonLd data={SCHEMA} />
       <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Color contrast" b="checker." lede="Check if your text is readable for everyone, and get a passing color in one click." />
       <ContrastChecker />
