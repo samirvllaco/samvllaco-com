@@ -5180,7 +5180,7 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 :root { --r-bento: 10px; }
 /* --r-glass: the liquid glass follow tag only (owner, 4 Dec 2026: the voice-recorder capsule on thumbnails). A floating
    tag, not a button; every button stays --r-sm. */
-:root { --r-glass: 22px; }
+:root { --r-glass: 16px; }
 :root:root .bx-soft .bx-card {
   border-radius: var(--r-bento);
   background: radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, .07), transparent 70%), linear-gradient(180deg, var(--line), var(--gray-950));
@@ -11440,3 +11440,18 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   :root:root:root .ig2:has(> .ig2-bar.is-stuck) .ig2-tsec > .ig2-h { top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px - 24px); }
 }
 @media (prefers-reduced-motion: reduce) { .ig2-bar, .ig2-bar::before, .ig2-bar :is(.ig-search, .ig-search input, .dir-search, .dir-search input, .dir-chips button) { transition: none; } }
+/* Glass tag, clear and compact (owner, 4 Dec 2026: "more realistic, not purple gradient but more glassy white
+   transparent, just like the reference, way smaller and compact"): 32px of white frosted glass that brightens what is
+   behind it (so dark covers read as light glass too), a bright top specular and a soft lit lower rim, dark ink label;
+   a 24px clear key holds the arrow. No coloured glow. Keeps the jelly grow and liquid stretch. */
+:root:root:root:root .work-open.lg { height: 32px; border-radius: var(--r-glass); }
+:root:root .lg-body { height: 32px; gap: 8px; padding: 0 4px 0 12px; border-radius: var(--r-glass); color: var(--gray-950);
+  background: color-mix(in srgb, var(--white) 46%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.6) brightness(1.25); backdrop-filter: blur(12px) saturate(1.6) brightness(1.25);
+  box-shadow: inset 0 1px 0 var(--white), inset 0 -1px 1px var(--alpha-white-50), inset 0 0 0 1px var(--alpha-white-50), 0 0 0 1px var(--alpha-black-25), 0 2px 4px var(--alpha-black-10), 0 10px 24px -6px var(--alpha-black-50); }
+:root:root .lg-body::before { background: linear-gradient(180deg, var(--alpha-white-50), transparent 55%); opacity: .6; }
+:root:root .lg-glow { display: none; }
+:root:root .lg-t { font-size: .8125rem; line-height: 1rem; text-shadow: 0 1px 0 var(--alpha-white-50); }
+:root:root .lg-key { width: 24px; height: 24px; background: color-mix(in srgb, var(--white) 55%, transparent); box-shadow: inset 0 1px 0 var(--white), inset 0 -1px 1px var(--alpha-black-10), 0 1px 3px var(--alpha-black-25); }
+:root:root:root:root .work-open.lg svg { width: 12px; height: 12px; stroke-width: 3; }
+.work-open.lg.is-grow .lg-body { animation-name: lg-grow-s; }
+@keyframes lg-grow-s { 0% { clip-path: inset(4px 4px 4px calc(100% - 28px) round 12px); transform: scale(.8); } 45% { clip-path: inset(0 round 16px); transform: scale(1.06, .92); } 70% { transform: scale(.98, 1.03); } 86% { transform: scale(1.01, .99); } 100% { clip-path: inset(0 round 16px); transform: none; } }
