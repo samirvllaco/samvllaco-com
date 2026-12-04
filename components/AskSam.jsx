@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useTurnstile } from "./slop/useTurnstile";
 import { EMAIL } from "../lib/site";
 import { onLive } from "../lib/motion";
+import { loadGsap } from "../lib/gsapLoad";
 
 // "Ask Sam's AI" (owner, 25 Nov 2026): a small pill at the bottom of the page that opens a chat answering from the site's
 // own facts (slopscore/src/ask.js). Shows after the first scroll and only once the API is switched on.
@@ -296,6 +297,23 @@ export default function AskSam() {
   const last = msgs[msgs.length - 1];
   const thinking = busy && last && last.role === "assistant" && !last.content;
   const [sun, setSun] = useState("");
+  const sunEl = useRef(null);
+  // While the glow is in, GSAP drifts each light on its own slow random path and lets small sparks rise through it,
+  // so the light feels alive rather than looped (owner, 4 Dec 2026: "use GSAP as well to make it super realistic").
+  useEffect(() => {
+    const el = sunEl.current;
+    if (sun !== " is-in" || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let dead = false; const tws = [];
+    loadGsap().then((g) => {
+      if (!g || dead) return;
+      const r = g.utils.random;
+      const drift = (b) => { if (dead) return; tws.push(g.to(b, { xPercent: r(-18, 18), yPercent: r(-14, 6), scale: r(0.85, 1.2), duration: r(2.2, 3.6), ease: "sine.inOut", onComplete: () => drift(b) })); };
+      el.querySelectorAll("b").forEach(drift);
+      const spark = (s) => { if (dead) return; g.set(s, { left: `${r(8, 92)}%`, bottom: `${r(-4, 18)}%`, y: 0, x: 0, opacity: 0, scale: r(0.5, 1) }); tws.push(g.timeline({ delay: r(0, 1.2), onComplete: () => spark(s) }).to(s, { opacity: r(0.5, 1), duration: 0.4, ease: "power1.out" }).to(s, { y: r(-160, -90), x: r(-16, 16), duration: r(2, 3.2), ease: "sine.out" }, 0).to(s, { opacity: 0, duration: 0.6, ease: "power1.in" }, "-=0.6")); };
+      el.querySelectorAll("em").forEach(spark);
+    });
+    return () => { dead = true; tws.forEach((t) => t.kill()); };
+  }, [sun]);
   useEffect(() => {
     if (thinking) { setSun(" is-in"); return undefined; }
     if (!sun) return undefined;
@@ -368,7 +386,7 @@ export default function AskSam() {
       </button>
       {open ? (
         <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}${thinking ? " is-thinking" : ""}${msgs.length ? " has-msgs" : ""}`} role="dialog" aria-modal="false" aria-labelledby="ask-h" data-lenis-prevent="">
-          <i className={`ask-sun${sun}`} aria-hidden="true"><b /><b /><b /></i>
+          <i ref={sunEl} className={`ask-sun${sun}`} aria-hidden="true"><b /><b /><b /><b className="ask-core" />{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => <em key={k} />)}</i>
           <header className="ask-head" onPointerDown={grab} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop}>
             <i className="ask-handle" aria-hidden="true" />
             <span className="ask-badge" aria-hidden="true">

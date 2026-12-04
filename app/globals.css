@@ -11352,21 +11352,25 @@ html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-s
    fade upward when the answer lands. Older parts of the chat blur and dim while it thinks; the latest question and
    the thinking line stay sharp. Transform, opacity and a static blur only. */
 .px-think { flex: none; width: 36px; height: 36px; margin: -4px; }
-.ask-sun { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; opacity: 0; transform: translateY(40%); }
-.ask-sun b { position: absolute; bottom: -35%; width: 75%; aspect-ratio: 1; border-radius: 50%; filter: blur(48px); opacity: .5; }
-.ask-sun b:nth-child(1) { left: -20%; background: var(--blue-500); animation: sun-a 7s ease-in-out infinite alternate; }
-.ask-sun b:nth-child(2) { left: 15%; bottom: -45%; background: var(--rose-400); opacity: .35; animation: sun-b 9s ease-in-out infinite alternate; }
-.ask-sun b:nth-child(3) { right: -20%; background: var(--blue-300); opacity: .4; animation: sun-a 8s ease-in-out -3s infinite alternate-reverse; }
-.ask-sun.is-in { animation: sun-in .9s cubic-bezier(.23, 1, .32, 1) both; }
-.ask-sun.is-out { animation: sun-out .7s cubic-bezier(.55, 0, 1, .45) both; }
+/* Richer glow (owner, 4 Dec 2026: "gradient effect is clipped, doesn't have the same rich light; use GSAP to make it
+   super realistic"): no clip, so the light blooms past the panel edges onto the page; brighter blue, rose and ice
+   lights with a near-white core at the foot; nine small sparks rise through it. GSAP drifts every light on its own
+   slow random path (AskSam.jsx); the lights sit under the content (z -1 in the isolated panel). */
+.ask-sun { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transform: translateY(40%); }
+.ask-sun b { position: absolute; bottom: -42%; width: 78%; aspect-ratio: 1; border-radius: 50%; filter: blur(44px); opacity: .7; }
+.ask-sun b:nth-child(1) { left: -24%; background: var(--blue-500); }
+.ask-sun b:nth-child(2) { left: 14%; bottom: -50%; background: var(--rose-400); opacity: .55; }
+.ask-sun b:nth-child(3) { right: -24%; background: var(--blue-300); opacity: .6; }
+.ask-sun .ask-core { left: 30%; bottom: -18%; width: 40%; background: radial-gradient(circle, var(--white) 0, var(--blue-300) 45%, transparent 70%); filter: blur(22px); opacity: .55; }
+.ask-sun em { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--white); box-shadow: 0 0 6px var(--blue-300); opacity: 0; }
+.ask-sun.is-in { animation: sun-in 1.1s cubic-bezier(.23, 1, .32, 1) both; }
+.ask-sun.is-out { animation: sun-out .8s cubic-bezier(.55, 0, 1, .45) both; }
 @keyframes sun-in { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
 @keyframes sun-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-35%); } }
-@keyframes sun-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(12%, -8%) scale(1.12); } }
-@keyframes sun-b { from { transform: translate(0, 0) scale(1.05); } to { transform: translate(-10%, -12%) scale(.95); } }
 .ask-list > * { transition: filter .5s var(--ease-out), opacity .5s var(--ease-out); }
 .ask-panel.is-thinking .ask-list > :not(.ask-turn:nth-last-child(-n+2)) { filter: blur(6px); opacity: .3; }
 @media (prefers-reduced-motion: reduce) {
-  .ask-sun b { animation: none; }
+  .ask-sun em { display: none; }
   .ask-sun.is-in { animation: tb-fade .4s both; transform: none; }
   .ask-sun.is-out { animation: none; opacity: 0; }
   .ask-panel.is-thinking .ask-list > * { filter: none; }
@@ -11404,3 +11408,6 @@ html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-s
 @keyframes lg-grow { 0% { clip-path: inset(4px 4px 4px calc(100% - 40px) round var(--r-glass)); transform: scale(.8); } 45% { clip-path: inset(0 round var(--r-glass)); transform: scale(1.06, .92); } 70% { transform: scale(.98, 1.03); } 86% { transform: scale(1.01, .99); } 100% { clip-path: inset(0 round var(--r-glass)); transform: none; } }
 @keyframes lg-label { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lg-glow b, .work-open.lg.is-grow .lg-body, .work-open.lg.is-grow .lg-t { animation: none; } .lg-body { transform: none; } }
+/* the footer line stays readable over the bright glow */
+.ask-foot { transition: color .4s var(--ease-out), text-shadow .4s var(--ease-out); }
+:root:root .ask-panel.is-thinking .ask-foot { color: var(--gray-50); text-shadow: 0 1px 8px var(--alpha-black-70), 0 0 2px var(--alpha-black-60); }
