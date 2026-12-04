@@ -108,6 +108,24 @@ export default function BentoRun({ at }) {
         sec.classList.add("gs");
         const tls = [];
         offs.push(() => tls.forEach((t) => t.kill()));
+        // Edge light (owner, 4 Dec 2026: "add this effect on bento on hover", the UI Moments board): one soft light
+        // follows the pointer across the whole grid and lights the edges of every cell it passes (white core, rose, blue),
+        // eased with GSAP. Cell boxes are read on enter and on scroll, never per frame. Mouse only.
+        const grid = sec.querySelector(".bx2-grid");
+        if (grid && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          const cells = [...grid.querySelectorAll(".bx2-c")];
+          let rects = [];
+          const measure = () => { rects = cells.map((c) => c.getBoundingClientRect()); };
+          const pt = { x: 0, y: 0 };
+          const paint = () => cells.forEach((c, k) => { const r = rects[k]; if (!r) return; c.style.setProperty("--rx", `${Math.round(pt.x - r.left)}px`); c.style.setProperty("--ry", `${Math.round(pt.y - r.top)}px`); });
+          const qx = g.quickTo(pt, "x", { duration: 0.5, ease: "power3.out", onUpdate: paint }), qy = g.quickTo(pt, "y", { duration: 0.5, ease: "power3.out", onUpdate: paint });
+          const enter = (e) => { measure(); g.set(pt, { x: e.clientX, y: e.clientY }); paint(); };
+          const move = (e) => { qx(e.clientX); qy(e.clientY); };
+          const onScroll = () => { measure(); paint(); };
+          grid.addEventListener("pointerenter", enter); grid.addEventListener("pointermove", move);
+          addEventListener("scroll", onScroll, { passive: true });
+          offs.push(() => { grid.removeEventListener("pointerenter", enter); grid.removeEventListener("pointermove", move); removeEventListener("scroll", onScroll); });
+        }
         // A light that follows the pointer inside each stat cell.
         sec.querySelectorAll(".bx2-c:not(.bx2-a)").forEach((cell) => {
           const qx = g.quickTo(cell, "--mx", { duration: 0.6, ease: "power3.out" }), qy = g.quickTo(cell, "--my", { duration: 0.6, ease: "power3.out" });

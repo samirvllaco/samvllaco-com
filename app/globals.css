@@ -11368,3 +11368,10 @@ html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-s
   .ask-sun.is-out { animation: none; opacity: 0; }
   .ask-panel.is-thinking .ask-list > * { filter: none; }
 }
+/* Bento edge light (owner, 4 Dec 2026, after the UI Moments board: "add this effect on bento on hover"): while the
+   pointer is over the bento, the edges of each cell light where they are near it, a white core falling off through
+   rose to brand blue, on a 1px ring over the hairline. BentoRun.jsx eases --rx/--ry per cell. Opacity only. */
+:root:root .bx2 .bx2-c::after { content: ""; position: absolute; inset: -1px; z-index: 4; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease-out);
+  background: radial-gradient(240px circle at var(--rx, -999px) var(--ry, -999px), var(--white) 0, var(--rose-400) 22%, var(--blue-500) 48%, transparent 72%);
+  -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
+@media (hover: hover) and (pointer: fine) { :root:root .bx2 .bx2-grid:hover .bx2-c::after { opacity: .9; filter: drop-shadow(0 0 6px var(--alpha-blue-60)); } }
