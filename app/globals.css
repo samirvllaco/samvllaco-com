@@ -11473,3 +11473,10 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 /* Short screens: the side column's hire card keeps only its photo, name, status and Start a project (CaseAside adds
    .is-compact when the contents would otherwise have under 280px), so On this page always has room under its title. */
 .case-aside.is-compact .hire :is(.hire-text, .hire-copy, .hire-msg) { display: none; }
+/* Selected filter chip is neutral (owner, 4 Dec 2026, screenshot of "All 68": "color being wrong here"; follows the 2 Dec
+   rule that counts are the neutral chip, not a light blue fill): the picked chip lifts to the raised surface with a
+   lighter edge and white words; its count is the neutral chip (24 tall, 8px sides, white tabular figures). Blue stays
+   for the focus ring only. Applies everywhere .dir-chips is used (Resources, Insights, Work filters). */
+:root:root:root .dir-chips button[aria-pressed="true"], :root:root:root .dir-chips button[role="tab"][aria-selected="true"] { color: var(--text); background: var(--raised); box-shadow: inset 0 0 0 1px var(--alpha-white-20), inset 0 1px 0 var(--alpha-white-06); }
+:root:root:root .dir-chips button[aria-pressed="true"] span, :root:root:root .dir-chips button[role="tab"][aria-selected="true"] span { color: var(--white); background: var(--alpha-white-12); box-shadow: inset 0 0 0 1px var(--alpha-white-12); font-variant-numeric: tabular-nums; }
+:root:root:root .dir-chips button span { font-variant-numeric: tabular-nums; }
