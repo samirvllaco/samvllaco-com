@@ -11010,13 +11010,7 @@ html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; b
   :root:root:root:root .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   :root:root:root:root .hero-split > .hero-show { max-width: 640px; }
 }
-.hero-show { --rx: 0deg; --ry: 0deg; transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--ease-out), box-shadow .35s var(--ease-out); }
-.hero-show .hs-canvas::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(320px circle at calc(var(--hx, 50) * 1%) calc(var(--hy, 30) * 1%), color-mix(in srgb, var(--blue-400) 14%, transparent), transparent 70%); opacity: 0; transition: opacity .35s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) {
-  .hero-show:hover { box-shadow: inset 0 0 0 1px var(--alpha-white-12), 0 32px 64px -24px color-mix(in srgb, var(--blue-500) 45%, transparent); }
-  .hero-show:hover .hs-canvas::after { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-show { transform: none; transition: none; } }
+
 .hero-facts.hf-ico > div { display: grid; grid-template-columns: 32px minmax(0, auto); grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
 .hero-facts.hf-ico i { grid-row: 1 / span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--raised); box-shadow: inset 0 1px 0 var(--alpha-white-10), inset 0 0 0 1px var(--line); color: var(--blue-400); }
 .hero-facts.hf-ico dd { grid-row: 1; grid-column: 2; margin: 0; font-size: 1rem; line-height: 24px; color: var(--content-primary); }
@@ -11130,3 +11124,9 @@ html:not(.is-live) .ww-col, .ww:not(.is-on) .ww-col { animation-play-state: paus
   :root:root:root:root :is(.sx-split, .tl-page.ww-split) > .fap .fap-q blockquote { font-size: 1.25rem; line-height: 28px; }
   :root:root:root:root :is(.sx-split, .tl-page.ww-split) > .fap .fap-work { flex: 1 1 auto; min-height: 240px; }
 }
+
+/* No blue hover on cards (owner, 4 Dec 2026: "remove ugly hover effects", the blue square frame round a work
+   thumbnail and the hero window's glow): the gradient and square field of GradHover stay off on every card; cards
+   keep their quiet hover (dim-others on work cards, the arrow nudge). The hero work window has no hover. */
+:root:root:root :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap, .wk-feat)::before,
+:root:root:root :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap, .wk-feat)::after { content: none; display: none; }
