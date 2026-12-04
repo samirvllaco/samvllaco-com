@@ -1,97 +1,94 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { onLive, reduced, watch } from "../lib/motion";
 
-// Design and Build cells of the home bento (Loom feedback, 4 Dec 2026: "on design use real Figma layers ... build, we
-// show code, CSS, HTML, smart CSS calculations on how to make a button better, dark mode, light mode"). Small, real and
-// playable: the layers select parts of a sign-up card, the card switches light and dark, the button shows a toast; the
-// code computes a pill's padding from its radius, the way I set buttons on every project.
+// Design and Build cells of the home bento. Simplified on 4 Dec 2026 (owner /polish: "simplify, remove clutter, make sure
+// graphics are consistent like" the Experience gauge and the Clients dots): one quiet wireframe and one ruler, drawn in
+// the same language as those two, grey lines with the brand blue lit and glowing where something is picked or measured.
 
-const LAYERS = [
-  { id: "frame", name: "Sign up / Desktop", kind: "frame", depth: 0 },
-  { id: "card", name: "Card", kind: "auto", depth: 1 },
-  { id: "input", name: "Input / Email", kind: "comp", depth: 2 },
-  { id: "btn", name: "Button / Primary", kind: "comp", depth: 2 },
-  { id: "toast", name: "Toast / Success", kind: "comp", depth: 1 },
+const PARTS = [
+  { id: "title", name: "Heading", size: "Text · 20" },
+  { id: "input", name: "Input", size: "Input · 44" },
+  { id: "btn", name: "Button", size: "Button · 44" },
 ];
-const KIND = {
-  frame: "M4 9h16M4 15h16M9 4v16M15 4v16",
-  auto: "M5 5h14v14H5zM9 9h6v6H9z",
-  comp: "M12 3l4 4-4 4-4-4zM12 13l4 4-4 4-4-4z",
-};
 
+// A sign-up card as a wireframe; the blue selection with its handles glides to the layer you point at, like Figma.
 export function DesignPlay() {
+  const root = useRef(null);
   const [sel, setSel] = useState("btn");
-  const [dark, setDark] = useState(true);
-  const [toast, setToast] = useState(false);
-  const t = useRef(0);
-  useEffect(() => () => clearTimeout(t.current), []);
-  const ping = () => { setSel("toast"); setToast(true); clearTimeout(t.current); t.current = setTimeout(() => setToast(false), 2200); };
-  const pick = (id) => { setSel(id); if (id === "toast") ping(); };
-  const on = (id) => (sel === id ? " is-sel" : "");
+  const [box, setBox] = useState(null);
+  const touched = useRef(false);
+  const measure = (id) => {
+    const el = root.current?.querySelector(`[data-part="${id}"]`);
+    if (el) setBox({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+  };
+  useLayoutEffect(() => { measure(sel); }, [sel]);
+  useEffect(() => {
+    const r = root.current;
+    if (!r) return;
+    const ro = new ResizeObserver(() => measure(sel));
+    ro.observe(r);
+    return () => ro.disconnect();
+  }, [sel]);
+  // Once, when the cell is first on screen after the first interaction: the selection walks the card top to bottom and
+  // rests on the button (choreograph: one pass, no loop). Pointing at the card ends it.
+  useEffect(() => {
+    const r = root.current;
+    if (!r || reduced()) return;
+    const timers = [];
+    let seen = false, live = false, done = false;
+    const play = () => {
+      if (done || !seen || !live) return;
+      done = true;
+      [["title", 0], ["input", 700], ["btn", 1400]].forEach(([id, ms]) => timers.push(setTimeout(() => { if (!touched.current) setSel(id); }, ms + 300)));
+    };
+    const off1 = watch(r, (on) => { seen = on; play(); }, { threshold: 0.5 });
+    const off2 = onLive(() => { live = true; play(); });
+    return () => { off1(); off2?.(); timers.forEach(clearTimeout); };
+  }, []);
+  const pick = (id) => { touched.current = true; setSel(id); };
+  const part = PARTS.find((p) => p.id === sel);
   return (
-    <div className="dp" data-dark={dark ? "1" : "0"}>
-      <ul className="dp-layers" aria-label="Figma layers">
-        {LAYERS.map((l) => (
-          <li key={l.id}>
-            <button type="button" className={`dp-row${on(l.id)}`} style={{ "--d": l.depth }} onClick={() => pick(l.id)} aria-pressed={sel === l.id}>
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d={KIND[l.kind]} /></svg>
-              <span>{l.name}</span>
-            </button>
-          </li>
+    <div className="dp2" ref={root}>
+      <div className="dp2-card">
+        {PARTS.map((p) => (
+          <button key={p.id} type="button" className={`dp2-${p.id}${sel === p.id ? " is-sel" : ""}`} data-part={p.id} aria-pressed={sel === p.id}
+            aria-label={`Select the ${p.name.toLowerCase()} layer`} onPointerEnter={() => pick(p.id)} onFocus={() => pick(p.id)} onClick={() => pick(p.id)}>
+            {p.id === "title" ? <><i /><i /></> : p.id === "input" ? <span>you@company.com</span> : <span>Continue</span>}
+          </button>
         ))}
-      </ul>
-      <div className={`dp-stage${on("frame")}`}>
-        <button type="button" className="dp-theme" onClick={() => setDark((v) => !v)} aria-label={dark ? "Show the light theme" : "Show the dark theme"}>
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">{dark ? <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /> : <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />}</svg>
-        </button>
-        <div className={`dp-card${on("card")}`}>
-          <b>Create account</b>
-          <span className={`dp-in${on("input")}`}>you@company.com</span>
-          <button type="button" className={`dp-btn${on("btn")}`} onClick={ping}>Continue</button>
-        </div>
-        <div className={`dp-toast${toast ? " is-on" : ""}${on("toast")}`} role="status">{toast ? "Account created" : ""}</div>
+        {box ? (
+          <span className="dp2-sel" aria-hidden="true" style={{ "--x": `${box.x}px`, "--y": `${box.y}px`, "--w": `${box.w}px`, "--h": `${box.h}px` }}>
+            <i /><i /><i /><i /><b>{part.size}</b>
+          </span>
+        ) : null}
       </div>
     </div>
   );
 }
 
 // Pill padding: the curve of a round end eats into the text side, so the text side gets back r x (1 - pi / 4) x r / h,
-// about r x .215 on a full pill (DESIGN.md, nested corners and pills). Rounded to the 4px grid.
+// about r x .215 on a full pill (DESIGN.md, nested corners and pills). Rounded to the 4px grid. The radius is set on a
+// tick ruler like the Experience gauge: ticks up to the value are lit blue, the rest stay grey.
+const STEPS = [0, 4, 8, 12, 16, 20, 24];
 export function BuildPlay() {
   const [r, setR] = useState(20);
-  const [tab, setTab] = useState("css");
   const px = 16, side = Math.round((px + r * 0.215) / 4) * 4;
   return (
-    <div className="bp">
-      <div className="bp-tabs" role="tablist" aria-label="Code">
-        {["css", "html"].map((k) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "is-on" : ""} onClick={() => setTab(k)}>{k === "css" ? "button.css" : "index.html"}</button>)}
+    <div className="bp2">
+      <div className="bp2-stage">
+        <span className="bp2-pad" aria-hidden="true">{side}</span>
+        <span className="bp2-btn" style={{ "--r": `${r}px`, "--sx": `${side}px` }}><i aria-hidden="true" />Continue<i aria-hidden="true" /></span>
+        <span className="bp2-pad" aria-hidden="true">{side}</span>
       </div>
-      {tab === "css" ? (
-        <pre className="bp-code" aria-label="CSS for the button"><code>
-          <span className="s">.btn</span> {"{"}{"\n"}
-          {"  "}<span className="p">--r</span>: <span className="n">{r}px</span>;{"\n"}
-          {"  "}<span className="p">padding</span>: <span className="n">8px</span> <span className="f">calc</span>(<span className="n">16px</span> + <span className="f">var</span>(<span className="p">--r</span>) * <span className="n">.215</span>);{"\n"}
-          {"  "}<span className="p">border-radius</span>: <span className="f">var</span>(<span className="p">--r</span>);{"\n"}
-          {"  "}<span className="p">background</span>: <span className="f">light-dark</span>(<span className="n">#2f6bff</span>, <span className="n">#62c1fd</span>);{"\n"}
-          {"}"}
-        </code></pre>
-      ) : (
-        <pre className="bp-code" aria-label="HTML for the button"><code>
-          <span className="t">&lt;meta</span> <span className="p">name</span>=<span className="n">&quot;color-scheme&quot;</span>{"\n"}
-          {"      "}<span className="p">content</span>=<span className="n">&quot;light dark&quot;</span><span className="t">&gt;</span>{"\n"}
-          <span className="t">&lt;button</span> <span className="p">class</span>=<span className="n">&quot;btn&quot;</span><span className="t">&gt;</span>{"\n"}
-          {"  "}Continue{"\n"}
-          <span className="t">&lt;/button&gt;</span>
-        </code></pre>
-      )}
-      <div className="bp-run">
-        <span className="bp-pill" style={{ "--r": `${r}px`, "--sx": `${side}px` }}><i aria-hidden="true" />Continue<i aria-hidden="true" /></span>
-        <label className="bp-r">
-          <span>r = {r}</span>
-          <input type="range" min="0" max="24" step="4" value={r} onChange={(e) => setR(+e.target.value)} aria-label="Button corner radius" />
-        </label>
-        <output className="bp-out">16 + {r} × .215 → {side}px</output>
-      </div>
+      <label className="bp2-ruler">
+        <span className="bp2-ticks" aria-hidden="true">
+          {Array.from({ length: 25 }, (_, k) => <i key={k} className={`${k <= r ? "is-on" : ""}${k % 4 === 0 ? " is-major" : ""}`} />)}
+        </span>
+        <input type="range" min="0" max="24" step="4" value={r} onChange={(e) => setR(+e.target.value)} aria-label="Button corner radius" aria-valuetext={`Radius ${r}, side padding ${side} pixels`} />
+        <span className="bp2-scale" aria-hidden="true">{STEPS.map((s) => <em key={s} className={s === r ? "is-on" : ""}>{s}</em>)}</span>
+      </label>
+      <output className="bp2-out">r {r} · 16 + {r} × .215 → {side}px</output>
     </div>
   );
 }

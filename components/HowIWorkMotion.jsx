@@ -175,9 +175,16 @@ export default function HowIWorkMotion() {
     // section don't play with the navigation since it's buggy, hide it completely"): the snapping scroll flipped it
     // between full and compact. It comes back as soon as the section has scrolled past or the page goes back above it.
     const doc = document.documentElement;
-    const io = new IntersectionObserver(([e]) => doc.classList.toggle("hw-hide", e.isIntersecting), { rootMargin: "-20px 0px -85% 0px" });
-    io.observe(hw);
-    return () => { clicks.forEach((f) => f()); window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); cancelAnimationFrame(raf); clearTimeout(idle); ro?.disconnect(); takeOver(false); io.disconnect(); doc.classList.remove("hw-hide"); };
+    // Read from the section's box on every scroll frame and when scrolling ends, not from an IntersectionObserver alone:
+    // a jump (Home key, a fast fling to the top) could leave the last observer report "inside" and the header hidden at
+    // the top of the page (owner, 4 Dec 2026: "sometimes navigation gets stuck").
+    let hraf = 0;
+    const hide = () => { hraf = 0; const r = hw.getBoundingClientRect(); doc.classList.toggle("hw-hide", r.top < 20 && r.bottom > innerHeight * 0.15); };
+    const onHide = () => { if (!hraf) hraf = requestAnimationFrame(hide); };
+    window.addEventListener("scroll", onHide, { passive: true });
+    window.addEventListener("scrollend", onHide);
+    hide();
+    return () => { clicks.forEach((f) => f()); window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); window.removeEventListener("scroll", onHide); window.removeEventListener("scrollend", onHide); cancelAnimationFrame(raf); cancelAnimationFrame(hraf); clearTimeout(idle); ro?.disconnect(); takeOver(false); doc.classList.remove("hw-hide"); };
   }, []);
   return null;
 }

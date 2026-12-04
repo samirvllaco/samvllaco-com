@@ -29,7 +29,7 @@ export default function Toolbox({ cell = false }) {
         <p className="bx2-k">Toolbox</p>
         <h3>Everyday toolbox</h3>
         <p>The tools I use on every project, from the first sketch to the handoff.</p>
-        <ToolAll count={SHOWN.length}>
+        <ToolAll count={SHOWN.length} quiet={cell}>
           <ul className="tb-grid">{SHOWN.map(([id, name]) => <li key={id}><span className="tb-ico" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg(id) }} /><span className="tb-name">{name}</span></li>)}</ul>
         </ToolAll>
       </div>

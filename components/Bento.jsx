@@ -92,13 +92,13 @@ export default function Bento() {
               <defs><path id="bs-ring-p" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
               <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
             </svg>
-            <AiSphere className="bs-ball" />
+            <AiSphere className="bs-ball" liquid />
             <span className="bs-tip">Ask my AI</span>
           </div>
           <ul className="sr-only" aria-label="What I cover">{ORBIT_CHIPS.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
-        {/* Design and Build show the work itself (Loom feedback, 4 Dec 2026): real Figma layers on a card you can switch
-            light and dark, and the CSS that sizes a button, with a radius you can change. BentoPlay.jsx. */}
+        {/* Design and Build (owner /polish, 4 Dec 2026: "simplify, remove clutter", graphics like the gauge and the dots): a
+            wireframe card whose blue selection glides between layers, and a button sized on a tick ruler. BentoPlay.jsx. */}
         <div className="bx2-c bx2-half bx2-x">
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span><div className="bx2-txt"><h3>Design</h3><p>In real Figma files, named layer by layer.</p></div><i className="bx2-tr" aria-hidden="true" /></div>
           <DesignPlay />

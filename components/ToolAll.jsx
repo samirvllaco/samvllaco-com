@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useOnePop } from "../lib/onePop";
 
 // "See all" for the toolbox: hover (or tap, or keyboard) opens a panel with every tool at once.
-export default function ToolAll({ count, children }) {
+export default function ToolAll({ count, quiet = false, children }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useOnePop("tools-all", open, () => setOpen(false));
@@ -40,8 +40,9 @@ export default function ToolAll({ count, children }) {
   }, [open]);
   return (
     <div className={`tb-all${open ? " is-open" : ""}`} ref={ref} onPointerEnter={fit} onFocus={fit}>
-      <button type="button" className="hero2-btn hero2-btn-light" aria-expanded={open} aria-controls="tb-all-panel" onClick={() => setOpen((v) => !v)}>
-        See all {count} tools
+      {/* quiet: the bento's header link, like "My story" and "Reviews" (owner /polish, 4 Dec 2026: "remove clutter"). */}
+      <button type="button" className={quiet ? "tb-more" : "hero2-btn hero2-btn-light"} aria-expanded={open} aria-controls="tb-all-panel" onClick={() => setOpen((v) => !v)}>
+        {quiet ? <>All {count} tools<span aria-hidden="true"> →</span></> : <>See all {count} tools</>}
       </button>
       <div className="tb-all-panel" id="tb-all-panel" role="region" aria-label="All tools">{children}</div>
     </div>
