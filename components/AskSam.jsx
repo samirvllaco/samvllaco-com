@@ -1,6 +1,7 @@
 "use client";
 import AiSphere from "./AiSphere";
 import PixelThink from "./PixelThink";
+import RippleGlow from "./RippleGlow";
 import { useEffect, useRef, useState } from "react";
 import { useOnePop } from "../lib/onePop";
 import { usePathname } from "next/navigation";
@@ -386,7 +387,7 @@ export default function AskSam() {
       </button>
       {open ? (
         <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}${thinking ? " is-thinking" : ""}${msgs.length ? " has-msgs" : ""}`} role="dialog" aria-modal="false" aria-labelledby="ask-h" data-lenis-prevent="">
-          <i ref={sunEl} className={`ask-sun${sun}`} aria-hidden="true"><b /><b /><b /><b className="ask-core" />{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => <em key={k} />)}</i>
+          <i ref={sunEl} className={`ask-sun${sun}`} aria-hidden="true"><RippleGlow state={sun} /><b /><b /><b /><b className="ask-core" />{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => <em key={k} />)}</i>
           <header className="ask-head" onPointerDown={grab} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop}>
             <i className="ask-handle" aria-hidden="true" />
             <span className="ask-badge" aria-hidden="true">

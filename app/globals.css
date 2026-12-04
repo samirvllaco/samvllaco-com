@@ -11455,3 +11455,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root:root:root .work-open.lg svg { width: 12px; height: 12px; stroke-width: 3; }
 .work-open.lg.is-grow .lg-body { animation-name: lg-grow-s; }
 @keyframes lg-grow-s { 0% { clip-path: inset(4px 4px 4px calc(100% - 28px) round 12px); transform: scale(.8); } 45% { clip-path: inset(0 round 16px); transform: scale(1.06, .92); } 70% { transform: scale(.98, 1.03); } 86% { transform: scale(1.01, .99); } 100% { clip-path: inset(0 round 16px); transform: none; } }
+/* WebGL ripple light (RippleGlow.jsx) replaces the soft CSS lights when it runs; the sparks stay over it. The canvas
+   runs 48px past the panel on each side so the light blooms out; it fades to nothing at its own edges. */
+.ask-gl { position: absolute; left: -48px; top: -48px; width: calc(100% + 96px); height: calc(100% + 104px); pointer-events: none; }
+.ask-sun:has(> .ask-gl[data-on]) > b { display: none; }
