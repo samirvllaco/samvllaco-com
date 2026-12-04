@@ -5178,6 +5178,9 @@ html.is-live .ask-pill::before { animation-play-state: running; }
    until the first interaction like all ambient motion.
    ========================================================================== */
 :root { --r-bento: 10px; }
+/* --r-glass: the liquid glass follow tag only (owner, 4 Dec 2026: the voice-recorder capsule on thumbnails). A floating
+   tag, not a button; every button stays --r-sm. */
+:root { --r-glass: 22px; }
 :root:root .bx-soft .bx-card {
   border-radius: var(--r-bento);
   background: radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, .07), transparent 70%), linear-gradient(180deg, var(--line), var(--gray-950));
@@ -11375,3 +11378,29 @@ html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-s
   background: radial-gradient(240px circle at var(--rx, -999px) var(--ry, -999px), var(--white) 0, var(--rose-400) 22%, var(--blue-500) 48%, transparent 72%);
   -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
 @media (hover: hover) and (pointer: fine) { :root:root .bx2 .bx2-grid:hover .bx2-c::after { opacity: .9; filter: drop-shadow(0 0 6px var(--alpha-blue-60)); } }
+/* Liquid glass follow tag (owner, 4 Dec 2026, after the liquid-glass voice recorder clip: "use this on top of
+   thumbnails to read a case study or view work"; replaces the 36px arrow tile of 3 Dec). A capsule of tinted glass
+   (blurred and saturated backdrop, bright top specular, a soft lower rim) with the label and a round glass key holding
+   the arrow; a brand glow (blue, rose, ice) breathes inside. On entry it grows out of the key with a jelly spring;
+   moving makes it stretch toward the pointer and settle like liquid (FollowTag.jsx sets --ls and --la). A capsule
+   on purpose: it is a floating tag, not a button. The tint keeps the white label at 4.5:1 over light screens. */
+:root:root:root:root .work-open.lg { width: auto; height: 44px; padding: 0; gap: 0; border-radius: var(--r-glass); background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; }
+.lg-body { --ls: 0; --la: 0rad; position: relative; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px 0 16px; border-radius: var(--r-glass); overflow: hidden; isolation: isolate; color: var(--white);
+  background: color-mix(in srgb, var(--gray-950) 64%, transparent); -webkit-backdrop-filter: blur(10px) saturate(1.8); backdrop-filter: blur(10px) saturate(1.8);
+  box-shadow: inset 0 1px 1px var(--alpha-white-50), inset 0 -1px 1px var(--alpha-white-16), inset 0 0 0 1px var(--alpha-white-20), 0 12px 28px -8px var(--alpha-black-55);
+  transform: rotate(var(--la)) scale(calc(1 + var(--ls)), calc(1 - var(--ls) * .7)) rotate(calc(-1 * var(--la))); transform-origin: 50% 50%; }
+.lg-body::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; background: radial-gradient(60% 90% at 22% 0%, var(--alpha-white-20), transparent 60%); }
+.lg-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.lg-glow b { position: absolute; bottom: -60%; width: 60%; aspect-ratio: 1; border-radius: 50%; filter: blur(14px); opacity: .55; mix-blend-mode: screen; animation: lg-breathe 2.6s ease-in-out infinite alternate; }
+.lg-glow b:nth-child(1) { left: -10%; background: var(--blue-500); }
+.lg-glow b:nth-child(2) { left: 30%; background: var(--rose-400); opacity: .4; animation-delay: -.9s; }
+.lg-glow b:nth-child(3) { right: -10%; background: var(--blue-300); animation-delay: -1.7s; }
+@keyframes lg-breathe { from { transform: translateY(8%) scale(.9); } to { transform: translateY(-6%) scale(1.1); } }
+.lg-t { position: relative; z-index: 1; font-size: .875rem; line-height: 1.25rem; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; text-shadow: 0 1px 2px var(--alpha-black-50); }
+.lg-key { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--alpha-white-12); box-shadow: inset 0 1px 1px var(--alpha-white-50), inset 0 -1px 1px var(--alpha-white-10), 0 2px 6px var(--alpha-black-35); }
+:root:root:root .work-open.lg svg { width: 16px; height: 16px; }
+.work-open.lg.is-grow .lg-body { animation: lg-grow .62s cubic-bezier(.33, 1, .68, 1) both; }
+.work-open.lg.is-grow .lg-t { animation: lg-label .4s .12s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes lg-grow { 0% { clip-path: inset(4px 4px 4px calc(100% - 40px) round var(--r-glass)); transform: scale(.8); } 45% { clip-path: inset(0 round var(--r-glass)); transform: scale(1.06, .92); } 70% { transform: scale(.98, 1.03); } 86% { transform: scale(1.01, .99); } 100% { clip-path: inset(0 round var(--r-glass)); transform: none; } }
+@keyframes lg-label { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lg-glow b, .work-open.lg.is-grow .lg-body, .work-open.lg.is-grow .lg-t { animation: none; } .lg-body { transform: none; } }
