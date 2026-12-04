@@ -124,7 +124,8 @@ export default function Delight() {
         }
         return;
       }
-      if (e.target.closest && e.target.closest("a, button")) play("tick");
+      // A header menu button plays its own open or close sound (MegaShell), so it skips the tick.
+      if (e.target.closest && e.target.closest("a, button") && !e.target.closest(".mega-btn")) play("tick");
     }
     document.addEventListener("click", onClick);
 

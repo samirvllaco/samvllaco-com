@@ -4,6 +4,16 @@ import Roll from "./Roll";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { openPop } from "../lib/onePop";
+import { play } from "../lib/delight";
+
+// Menu sounds follow the header sound switch. Hover is not a gesture, so they wait for the first tap or key press
+// (browsers block audio before it), and two within 80ms (a fast sweep across the menus) play once.
+let lastSnd = 0;
+function menuSound(kind) {
+  const now = performance.now();
+  if (now - lastSnd < 80 || navigator.userActivation?.hasBeenActive === false) return;
+  lastSnd = now; play(kind);
+}
 
 // A header item that opens a wide panel on hover, click or keyboard. children(close) renders the panel content.
 // Pages that count as "inside" each menu, so its button shows as the current page.
@@ -24,8 +34,10 @@ export default function MegaShell({ id, label, href, children }) {
   const wrap = useRef(null);
   const timer = useRef(null);
   const path = usePathname();
+  const wasOpen = useRef(false);
+  const navigating = useRef(false);
 
-  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => { navigating.current = true; setOpen(false); }, [path]);
   // Build the panel as soon as the pointer reaches the header, so its pictures are in before it opens; a panel built on
   // the first hover showed empty thumbnails (Loom feedback, 4 Dec 2026).
   useEffect(() => {
@@ -36,6 +48,11 @@ export default function MegaShell({ id, label, href, children }) {
     return () => row.removeEventListener("pointerenter", warm);
   }, [built]);
   useEffect(() => {
+    // Sound on open and on a close the visitor made; a swap to the next menu (it plays its own open) and a page change
+    // (the link click already ticks) stay silent.
+    if (open && !wasOpen.current) menuSound("open");
+    else if (!open && wasOpen.current && !handoff.current && !navigating.current) menuSound("shut");
+    wasOpen.current = open; navigating.current = false;
     if (open) {
       clearTimeout(hideT.current); handoff.current = false;
       setBuilt(true); setShown(true);
