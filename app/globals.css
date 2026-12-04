@@ -1304,12 +1304,12 @@ a:hover .bx-go { color: var(--text); } @media (hover: hover) and (pointer: fine)
 .wall-stick { align-content: center; }
 /* Real reviews */
 .tm-card { gap: 16px; min-height: 0; }
-.tm-stars { display: inline-flex; align-items: center; gap: 2px; color: var(--star); }
+.tm-stars { display: inline-flex; align-items: center; gap: 4px; color: var(--star); }
 .tm-stars b { margin-left: 8px; font-size: .875rem; font-weight: 500; color: var(--text); }
 .tm-card blockquote { font-size: 1.0625rem; }
 .tm-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .tm-tags li { padding: 4px 12px; border-radius: var(--r-sm); font-size: .75rem; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
-.tm-card figcaption { display: grid; gap: 2px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.tm-card figcaption { display: grid; gap: 4px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
 
 /* Hero: less space on top, trust strip below */
 .hero3 { padding-top: clamp(16px, 3vw, 40px); }
@@ -7153,9 +7153,9 @@ html.intro-css .intro-rail, html.intro-css .intro-line { animation: intro-lines 
 .bx2 .bg-gauge:focus-visible { box-shadow: 0 0 0 3px var(--alpha-blue-60); }
 .bg-arc { position: relative; }
 :root:root .bg-gauge .bg-end { bottom: auto; top: 100%; margin-top: 8px; }
-.bg-cap { display: grid; justify-items: center; gap: 2px; margin: 6px 0 0; text-align: center; }
+.bg-cap { display: grid; justify-items: center; gap: 4px; margin: 8px 0 0; text-align: center; max-width: 100%; }
 .bg-year { font-size: 1.125rem; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
-.bg-fact { font-size: .8125rem; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+.bg-fact { font-size: .8125rem; line-height: 1.35; color: var(--muted); text-wrap: balance; max-width: 100%; } /* wraps instead of cutting "10,000+ screens" at the cell edge (polish, 4 Dec 2026) */
 .bd-wrap { position: relative; width: 100%; }
 .bd-you { position: absolute; z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; text-decoration: none; }
 .bd-you i { position: relative; display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 2px var(--blue-300), 0 0 12px var(--alpha-blue-90); }
@@ -10716,7 +10716,7 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .tm-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 var(--gap-grid, 20px); }
 .tm-score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: .9375rem; line-height: 1.5rem; color: var(--muted); }
 .tm-score b { font-weight: 500; color: var(--text); }
-.tm-score .tm-stars { display: inline-flex; gap: 2px; }
+.tm-score .tm-stars { display: inline-flex; gap: 4px; }
 .tm-nav { display: flex; gap: 8px; }
 :root:root:root .tm-track > .tm-card .tm-top { order: -1; margin: 0; padding: 0 0 4px; border: 0; }
 :root:root:root .bx-sec.tm-manual .tm-track { animation: none; transform: none; }
