@@ -64,7 +64,7 @@ export default async function Article({ params }) {
   // Second image per story (owner's Loom, 3 Dec 2026): one photo before the second section, never where the note sits;
   // stories that already carry their own pictures keep them instead.
   const pAt = INLINE_PHOTOS[slug] && !body.some((b) => b.t === "img") && h2s.length ? (h2s.length > 3 ? h2s[1] : h2s[0]) : -1;
-  const shown = body.flatMap((b, i) => [...(i === pAt ? [{ t: "photo", src: `/writing/${slug}-2.webp?v=1`, alt: INLINE_PHOTOS[slug] }] : []), ...(i === at ? [{ t: "note" }] : []), b]);
+  const shown = body.flatMap((b, i) => [...(i === pAt ? [{ t: "photo", src: `/writing/${slug}-2.webp?v=2`, alt: INLINE_PHOTOS[slug] }] : []), ...(i === at ? [{ t: "note" }] : []), b]);
   const toc = [{ id: "intro", label: "Intro" }, ...body.filter((b) => b.t === "h2").map((b) => ({ id: b.id, label: b.text.replace(/\*\*/g, "") }))];
   // Related articles (owner, 28 Nov 2026: "add other related articles"): the same category first, then the newest.
   const others = ARTICLES.filter((a) => a.slug && a.slug !== slug);

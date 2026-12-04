@@ -2,7 +2,8 @@
 # only, calm places): any photo -> the house look, so every generated photo reads as one series.
 #   python3 scripts/cover-photo.py <photo> <out.png> <width> <height> [nofade]
 # nofade: in-article photos (second image per story) have no words on top, so they skip the left fade.
-# Steps: cover-crop, levels, a brand-blue gradient map (deep navy -> #2f6bff -> sky -> ice), a fine ordered dither on a
+# Steps: cover-crop, levels, a brand-blue gradient map (Ground -> Deep -> Brand #2f6bff -> Sky -> Ice; 4 Dec 2026, owner's
+# Loom: the old map leaned violet, "not from our branding"), a fine ordered dither on a
 # 3px grid mixed in so the photo stays readable, a soft bloom on the lights, and a dark fade on the left third where the
 # words sit. No text here; scripts/cover.cjs sets the words on top.
 import sys, numpy as np
@@ -20,7 +21,8 @@ s = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((W // cell, H 
 th = np.tile(B, (s.shape[0] // 4 + 1, s.shape[1] // 4 + 1))[: s.shape[0], : s.shape[1]]
 d = np.asarray(Image.fromarray(((s > th) * 255).astype(np.uint8)).resize((W, H), Image.NEAREST), np.float32) / 255
 v = np.clip(0.62 * g + 0.38 * d * np.clip(g * 1.5 + 0.08, 0, 1), 0, 1)
-stops = [(0, (3, 6, 36)), (0.34, (11, 34, 150)), (0.68, (47, 107, 255)), (0.88, (143, 211, 255)), (1, (238, 246, 255))]
+import os, json as _j
+stops = _j.loads(os.environ["COVER_STOPS"]) if os.environ.get("COVER_STOPS") else [(0, (12, 13, 18)), (0.38, (14, 27, 70)), (0.66, (47, 107, 255)), (0.86, (150, 200, 250)), (1, (236, 245, 255))]
 rgb = np.zeros((H, W, 3), np.float32)
 for (a, ca), (b, cb) in zip(stops, stops[1:]):
     m = (v >= a) & (v <= b); u = ((v - a) / (b - a))[..., None]
@@ -33,5 +35,5 @@ base = np.maximum(np.asarray(img, np.float32), bloom * 0.9) * 0.3 + np.asarray(i
 zone = base[int(H * .3):int(H * .7), : int(W * .45)].mean() / 255
 x = np.linspace(0, 1, W)[None, :, None]; fade = np.clip(1 - x / 0.62, 0, 1) ** 1.4 * float(np.clip(0.55 + zone * 1.2, 0.62, 0.88))
 if len(sys.argv) > 5 and sys.argv[5] == "nofade": fade = fade * 0
-base = base * (1 - fade) + np.array([3, 6, 36], np.float32) * fade
+base = base * (1 - fade) + np.array(stops[0][1], np.float32) * fade
 Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).save(out)
