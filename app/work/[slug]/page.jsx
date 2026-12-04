@@ -193,7 +193,9 @@ export default function CaseStudy({ params }) {
           <p className="case-eyebrow">Case study{st ? ` · ${st.kind}` : ""}</p>
           {/* A 3D emblem of the product beside the title (owner, 4 Dec 2026: the Higgsfield objects, option (a)), recoloured
               to the brand blue and cut out (public/work/emblem/). Decorative. */}
-          <h1 className={EMBLEM[w.slug] ? "has-emblem" : undefined}>{EMBLEM[w.slug] ? <img className="case-emblem" src={`/work/emblem/${EMBLEM[w.slug]}-192.webp?v=1`} width="96" height="96" alt="" aria-hidden="true" fetchPriority="low" /> : null}{w.title}</h1>
+          {EMBLEM[w.slug] ? (
+            <div className="case-title"><img className="case-emblem" src={`/work/emblem/${EMBLEM[w.slug]}-192.webp?v=1`} width="96" height="96" alt="" aria-hidden="true" fetchPriority="low" /><h1>{w.title}</h1></div>
+          ) : <h1>{w.title}</h1>}
           <p className="lede">{w.sub}</p>
           <p className="work-tags case-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p>
           {/* The work comes first (owner, 3 Dec 2026: "first thing on single work shouldn't be CTA, it should be a creatively
