@@ -11343,3 +11343,28 @@ html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-s
 .sx-award b { font-size: 1rem; line-height: 1.5rem; font-weight: 500; color: var(--content-primary); }
 .sx-award span { font-size: .875rem; line-height: 1.25rem; color: var(--content-secondary); }
 .rv-ty .ph > .tb { margin: 0 0 32px -16px; }
+/* Ask Sam's AI: pixel Thinking matrix and sunrise glow (owner, 4 Dec 2026, after the kitesmotion pixel-indicator and
+   transfer-modal clips, "our branding"). PixelThink.jsx draws a 5x5 matrix in --blue-300; the glow is three soft
+   lights (blue, rose, ice; no gold) that rise from the panel foot while the AI prepares the answer, drift slowly, and
+   fade upward when the answer lands. Older parts of the chat blur and dim while it thinks; the latest question and
+   the thinking line stay sharp. Transform, opacity and a static blur only. */
+.px-think { flex: none; width: 36px; height: 36px; margin: -4px; }
+.ask-sun { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; opacity: 0; transform: translateY(40%); }
+.ask-sun b { position: absolute; bottom: -35%; width: 75%; aspect-ratio: 1; border-radius: 50%; filter: blur(48px); opacity: .5; }
+.ask-sun b:nth-child(1) { left: -20%; background: var(--blue-500); animation: sun-a 7s ease-in-out infinite alternate; }
+.ask-sun b:nth-child(2) { left: 15%; bottom: -45%; background: var(--rose-400); opacity: .35; animation: sun-b 9s ease-in-out infinite alternate; }
+.ask-sun b:nth-child(3) { right: -20%; background: var(--blue-300); opacity: .4; animation: sun-a 8s ease-in-out -3s infinite alternate-reverse; }
+.ask-sun.is-in { animation: sun-in .9s cubic-bezier(.23, 1, .32, 1) both; }
+.ask-sun.is-out { animation: sun-out .7s cubic-bezier(.55, 0, 1, .45) both; }
+@keyframes sun-in { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+@keyframes sun-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-35%); } }
+@keyframes sun-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(12%, -8%) scale(1.12); } }
+@keyframes sun-b { from { transform: translate(0, 0) scale(1.05); } to { transform: translate(-10%, -12%) scale(.95); } }
+.ask-list > * { transition: filter .5s var(--ease-out), opacity .5s var(--ease-out); }
+.ask-panel.is-thinking .ask-list > :not(.ask-turn:nth-last-child(-n+2)) { filter: blur(6px); opacity: .3; }
+@media (prefers-reduced-motion: reduce) {
+  .ask-sun b { animation: none; }
+  .ask-sun.is-in { animation: tb-fade .4s both; transform: none; }
+  .ask-sun.is-out { animation: none; opacity: 0; }
+  .ask-panel.is-thinking .ask-list > * { filter: none; }
+}

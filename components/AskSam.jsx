@@ -1,5 +1,6 @@
 "use client";
 import AiSphere from "./AiSphere";
+import PixelThink from "./PixelThink";
 import { useEffect, useRef, useState } from "react";
 import { useOnePop } from "../lib/onePop";
 import { usePathname } from "next/navigation";
@@ -37,7 +38,9 @@ function Thinking() {
   }, []);
   return (
     <span className="ask-think">
-      <span className="ask-grid" aria-hidden="true">{[0, 1, 2].map((k) => <i key={k} style={{ "--d": k }} />)}</span>
+      {/* Pixel matrix in the brand blue (owner, 4 Dec 2026), its pattern following the step: a ripple while reading, a
+          scan while checking, typing bursts while writing. */}
+      <PixelThink variant={["ripple", "scan", "typing"][i]} />
       <span className="ask-think-line"><span className="ask-think-size" aria-hidden="true">{STEPS.reduce((a, b) => (b.length > a.length ? b : a))}</span><span key={i} className="ask-think-t">{STEPS[i]}</span></span>
       <span className="sr-only">Writing</span>
     </span>
@@ -288,6 +291,19 @@ export default function AskSam() {
     return () => { vv.removeEventListener("resize", on); vv.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
   }, [open]);
 
+  // Sunrise glow while the answer is being prepared (owner, 4 Dec 2026, after the transfer-modal clip: "do this effect
+  // for AI chat when sending or receiving"): it rises from the panel foot on send and fades upward as the answer lands.
+  const last = msgs[msgs.length - 1];
+  const thinking = busy && last && last.role === "assistant" && !last.content;
+  const [sun, setSun] = useState("");
+  useEffect(() => {
+    if (thinking) { setSun(" is-in"); return undefined; }
+    if (!sun) return undefined;
+    setSun(" is-out");
+    const t = setTimeout(() => setSun(""), 800);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [thinking]);
   if (!show || HIDE.some((h) => path.startsWith(h))) return null;
   // In the middle by default; on a single case study or article it is a small key at the bottom left, beside the
   // ebook tab, labelled AI, that opens out on hover (owner, 28 Nov 2026: "Ask Sam's AI should be in the middle; only on
@@ -351,7 +367,8 @@ export default function AskSam() {
         <span className="ask-sheen" aria-hidden="true" />
       </button>
       {open ? (
-        <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}${msgs.length ? " has-msgs" : ""}`} role="dialog" aria-modal="false" aria-labelledby="ask-h" data-lenis-prevent="">
+        <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}${thinking ? " is-thinking" : ""}${msgs.length ? " has-msgs" : ""}`} role="dialog" aria-modal="false" aria-labelledby="ask-h" data-lenis-prevent="">
+          <i className={`ask-sun${sun}`} aria-hidden="true"><b /><b /><b /></i>
           <header className="ask-head" onPointerDown={grab} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop}>
             <i className="ask-handle" aria-hidden="true" />
             <span className="ask-badge" aria-hidden="true">
