@@ -26,7 +26,9 @@ for path in sys.argv[1:]:
         print(f"{path}: no frames"); bad += 1; continue
     seam = float(np.abs(first - prev).mean())
     p95 = float(np.percentile(steps, 95)) if steps else 0
-    cuts = [i + 1 for i, d in enumerate(steps) if d > max(12, 3 * p95)]
+    # a cut is a lone spike; a fast zoom ramps up and down over several frames (room-editor fold, 4 Dec 2026)
+    nb = lambda i: max(steps[i - 1] if i else 0, steps[i + 1] if i + 1 < len(steps) else 0)
+    cuts = [i + 1 for i, d in enumerate(steps) if d > max(12, 3 * p95) and d > 2 * nb(i)]
     ok = seam <= 0.5 and not cuts
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} {path}: seam {seam:.2f}, frames {len(steps) + 1}" + (f", hard cut at frames {cuts[:5]}" if cuts else ""))

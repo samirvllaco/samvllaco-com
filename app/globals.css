@@ -11485,3 +11485,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .case-title { display: flex; align-items: center; gap: 16px; font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .case-emblem { flex: none; width: 1.4em; height: 1.4em; margin: -.2em 0; filter: drop-shadow(0 12px 20px var(--alpha-black-50)); }
 @media (max-width: 640px) { .case-title { gap: 12px; font-size: 2rem; } }
+
+/* Design and Build headers keep the small label beside the restored icon tile; the label centres on the 40px tile
+   (owner, 4 Dec 2026: "had good icons bring them back"). */
+:root:root:root .bx2 .bx2-hd > .bx2-txt { display: grid; }
+:root:root:root .bx2 .bx2-hd .bx2-txt > .bx2-k { margin: 0; padding-top: 8px; line-height: 24px; }
