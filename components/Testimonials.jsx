@@ -12,7 +12,7 @@ export default function Testimonials() {
     <section className="bx-sec" id="reviews" aria-labelledby="tm-h" data-bg="#0e0e10">
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true"><defs><linearGradient id="tm-star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--star-hi)" }} /><stop offset=".55" style={{ stopColor: "var(--star)" }} /><stop offset="1" style={{ stopColor: "var(--star-lo)" }} /></linearGradient></defs></svg>
       <h2 id="tm-h">What clients say <span className="t2">after handover</span></h2>
-      <p className="bx-lede">Don't just take my word for it. A few of them, word for word.</p>
+      <p className="bx-lede">Don't just take my word for it. Here's what a few clients wrote, word for word.</p>
       {/* The score anchors the section (owner, 3 Dec 2026: "apply all", after Klarna, Glide and Zendesk on Mobbin), with
           arrows to move the rows (Klarna, Front). The globe card no longer repeats it (each fact shows once). */}
       <div className="tm-bar">

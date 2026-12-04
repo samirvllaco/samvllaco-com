@@ -238,7 +238,7 @@ export default function Fixes() {
                   is a bit too informal, sound more business and solution-oriented after the avatar"). */}
               <span><span className="fx-nm"><b>Sam Vllaco</b><Verified size={16} /></span><span className="fx-role-w"><span className="fx-role">Senior product designer · {x.link}</span>{FIXES.map((f, k) => <span key={k} className="fx-role fx-ghost" aria-hidden="true">Senior product designer · {f.link}</span>)}</span></span>
             </span>
-            <a className="hero2-btn hero2-btn-light" href={x.href}>See the service<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+            <a className="hero2-btn hero2-btn-light" href={x.href}>See {/^[A-Z][a-z]/.test(x.link) ? x.link[0].toLowerCase() + x.link.slice(1) : x.link}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
           </div>
         </div>
         <div className="fx-out" aria-live="off">
