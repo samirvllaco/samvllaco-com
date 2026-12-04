@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <div className="wrap page pg ax-page tp-page">
       <JsonLd data={schema} />
-      <PageHead crumb="Glossary" href="/glossary/" a="UI/UX design glossary," b="in plain words." lede={`${GLOSSARY.length} design terms, each with a definition, an example and the rule I use on real products.`} />
+      <PageHead crumb="Glossary" href="/glossary/" a="UI/UX design glossary," b="in plain words" lede={`${GLOSSARY.length} design terms, each with a definition, an example and the rule I use on real products.`} />
       <section className="sv-sec" aria-labelledby="gl-all-h">
         <h2 id="gl-all-h">All <span className="t2">terms</span></h2>
         <ul className="sv-get cb-3 tp-list">

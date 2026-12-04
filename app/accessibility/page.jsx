@@ -60,7 +60,7 @@ export default function Accessibility() {
   return (
     <div className="wrap page pg ax-page">
       <JsonLd data={schema} />
-      <PageHead crumb="Managed accessibility" href="/accessibility/" a="Accessibility that keeps up" b="with your releases." lede="You ship every week. New screens, new flows, new ways to break things. Every month I audit, fix and monitor your product against WCAG 2.2 AA and the European Accessibility Act, so it stays usable for everyone and your legal team has the paperwork.">
+      <PageHead crumb="Managed accessibility" href="/accessibility/" a="Accessibility that keeps up" b="with your releases" lede="You ship every week. New screens, new flows, new ways to break things. Every month I audit, fix and monitor your product against WCAG 2.2 AA and the European Accessibility Act, so it stays usable for everyone and your legal team has the paperwork.">
         <div className="btn-row">
           <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
           <a className="hero2-btn hero2-btn-light" href="/eaa-audit/">Start with a one-week audit</a>

@@ -52,7 +52,7 @@ export default function Page() {
   return (
     <div className="wrap page pg ax-page">
       <JsonLd data={schema} />
-      <PageHead crumb="AI slop checker" href="/ai-slop-checker/" a="AI slop checker" b="for websites." lede="This AI slop checker scores how AI-generated your website looks, from 0 to 100, and gives you the three fixes that matter most. Free, no sign-up, about a minute.">
+      <PageHead crumb="AI slop checker" href="/ai-slop-checker/" a="AI slop checker" b="for websites" lede="This AI slop checker scores how AI-generated your website looks, from 0 to 100, and gives you the three fixes that matter most. Free, no sign-up, about a minute.">
         <div className="btn-row">
           <a className="hero2-btn hero2-btn-primary" href="/slop-score/">Check my site for free</a>
           <a className="hero2-btn hero2-btn-light" href="/writing/does-my-website-look-ai-generated/">See the 10 signs</a>

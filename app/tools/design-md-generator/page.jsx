@@ -30,7 +30,7 @@ export default function Page() {
       {/* The work wall left of the form (owner, 4 Dec 2026: every page with more than one field). */}
       <FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} wall={WALL_SHOTS} />
       <JsonLd data={SCHEMA} />
-      <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="DESIGN.md" b="generator." lede="Answer five questions and copy a DESIGN.md that Claude Code, Cursor, Lovable or v0 follows on every screen." />
+      <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="DESIGN.md" b="generator" lede="Answer five questions and copy a DESIGN.md that Claude Code, Cursor, Lovable or v0 follows on every screen." />
       <DesignMdGen />
       <section className="tl-how" aria-labelledby="tl-how-h">
         <h2 id="tl-how-h">How it works</h2>

@@ -12,7 +12,7 @@ export const metadata = {
 export default function Tools() {
   return (
     <div className="wrap page pg tl-page">
-      <PageHead crumb="Free tools" href="/tools/" a="Free design tools." b="No sign-up." lede="Small tools I use on client work, free to use on yours." />
+      <PageHead crumb="Free tools" href="/tools/" a="Free design tools." b="No sign-up" lede="Small tools I use on client work, free to use on yours." />
       <ul className="tl-list">
         {TOOLS.map((t) => (
           <li key={t.slug}>

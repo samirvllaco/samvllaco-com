@@ -30,7 +30,7 @@ export default function Page() {
       {/* The work wall left of the form (owner, 4 Dec 2026: every page with more than one field). */}
       <FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} wall={WALL_SHOTS} />
       <JsonLd data={SCHEMA} />
-      <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Color contrast" b="checker." lede="Check if your text is readable for everyone, and get a passing color in one click." />
+      <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Color contrast" b="checker" lede="Check if your text is readable for everyone, and get a passing color in one click." />
       <ContrastChecker />
       <section className="tl-how" aria-labelledby="tl-how-h">
         <h2 id="tl-how-h">How it works</h2>

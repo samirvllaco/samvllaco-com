@@ -25,7 +25,7 @@ const FAQ = [
 export default function Page() {
   return (
     <div className="wrap page pg ax-page tp-page">
-      <PageHead crumb="Dashboards" href="/dashboards/" a="Dashboard design," b="by type." lede="Pick the dashboard you are building. Each page has the metrics to show, a three-row layout and a prompt you can paste into an AI tool." />
+      <PageHead crumb="Dashboards" href="/dashboards/" a="Dashboard design," b="by type" lede="Pick the dashboard you are building. Each page has the metrics to show, a three-row layout and a prompt you can paste into an AI tool." />
       <section className="sv-sec" aria-labelledby="db-all-h">
         <h2 id="db-all-h">By <span className="t2">type</span></h2>
         <ul className="sv-get cb-3 tp-list">

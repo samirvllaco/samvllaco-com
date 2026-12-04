@@ -63,7 +63,7 @@ export default function EaaAudit() {
   return (
     <div className="wrap page pg ax-page">
       <JsonLd data={schema} />
-      <PageHead crumb="EAA audit" href="/eaa-audit/" a="Find where your product fails the EAA." b="Fix it in a week." lede="I check your site or app against WCAG 2.2 AA, show you exactly what blocks people, and design the fixes with your team. A plain report, real fixes, no overlay widgets.">
+      <PageHead crumb="EAA audit" href="/eaa-audit/" a="Find where your product fails the EAA." b="Fix it in a week" lede="I check your site or app against WCAG 2.2 AA, show you exactly what blocks people, and design the fixes with your team. A plain report, real fixes, no overlay widgets.">
         <div className="btn-row">
           <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
           <a className="hero2-btn hero2-btn-light" href="/slop-score/">Check my site for free</a>

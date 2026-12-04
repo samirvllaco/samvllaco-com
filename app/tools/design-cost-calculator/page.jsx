@@ -29,7 +29,7 @@ export default function Page() {
   return (
     <div className="wrap page pg tl-page">
       <JsonLd data={SCHEMA} />
-      <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Design cost" b="calculator." lede="Pick what you are building and get a price range and timeline in seconds, based on real rates." />
+      <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Design cost" b="calculator" lede="Pick what you are building and get a price range and timeline in seconds, based on real rates." />
       <CostCalc />
       {SHOW_MORE ? (<>
       <section className="tl-how" aria-labelledby="tl-how-h">

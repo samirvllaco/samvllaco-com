@@ -27,7 +27,7 @@ export default function ReviewThanks() {
           <img src="/me/ai/ai5-112.webp?v=1" width="112" height="112" alt="Sam Vllaco" fetchPriority="high" />
           <span><b>Sam Vllaco</b>Senior product designer</span>
         </div>
-        <h1>Thank you. <span className="t2">I'm on it.</span></h1>
+        <h1>Thank you. <span className="t2">I'm on it</span></h1>
         <p>You built something real, and you trusted me to look at it with you. That means a lot. Here is what happens next.</p>
         <PlanLine />
       </header>

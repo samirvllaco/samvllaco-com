@@ -24,7 +24,7 @@ export default function FreeAudit() {
     <div className="fa">
       <header className="fa-head">
         <p className="fa-badge"><i aria-hidden="true" />Free, reviewed by me, not a bot</p>
-        <h1>I&apos;ll find what&apos;s holding your product back. <span className="t2">For free.</span></h1>
+        <h1>I&apos;ll find what&apos;s holding your product back. <span className="t2">For free</span></h1>
         <p className="fa-lede">Send a link to your website, web app or mobile app. I record a 2 to 3 minute Loom showing what to fix first in your UX and conversion, and how I would fix it.</p>
       </header>
       <FreeAuditForm />
