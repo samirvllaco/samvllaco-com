@@ -1,5 +1,6 @@
 import { TRIAL_WEEK, PROJECT_FROM, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from "../lib/plans";
 import CallIcon from "./CallIcon";
+import SilkLoop from "./SilkLoop";
 
 // Trial week (owner, 27 Nov 2026: "a good section to add on the home page before the FAQ"; $1,500 since 30 Nov 2026).
 // Price card (owner, 3 Dec 2026: "apply all" from the section-by-section artifact, after Dabbit, Quicken and HoneyBook on
@@ -21,9 +22,9 @@ export default function TrialWeek() {
           <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
         </div>
       </div>
-      {/* Sam's black sphere behind the price card like an eclipse (owner, 4 Dec 2026): its rim light circles once every 6 s
-          in CSS, so the loop has no seam. Decorative. */}
-      <div className="tw-orb" aria-hidden="true" />
+      {/* Sam's chrome silk flows behind the offer (owner, 4 Dec 2026), drawn live so its loop has no seam. The eclipse
+          sphere that sat here first is gone ("remove the sphere in price CTA, doesn't make sense"). */}
+      <SilkLoop className="tw-silk" min={901} />
       <div className="tw-card lit-card">
         <p className="tw-label">Trial week</p>
         <div className="tw-price-row">

@@ -24,7 +24,6 @@ import Fixes from "../components/Fixes";
 import TrialWeek from "../components/TrialWeek";
 import HeroReviews from "../components/HeroReviews";
 import HeroShow from "../components/HeroShow";
-import SilkLoop from "../components/SilkLoop";
 import { preload } from "react-dom";
 import { LocalTime, CountUp } from "../components/Greeting";
 
@@ -100,8 +99,6 @@ export default function Home() {
         <div className="hero3 hero-split">
           {/* Right side: Sam's work in a design file window (owner, 27 Nov 2026: "add my designs / animations", then "our own better version"). */}
           <HeroShow items={HERO_SHOW} />
-          {/* Sam's chrome silk flows behind the work window (owner, 4 Dec 2026), drawn live so its loop has no seam. */}
-          <SilkLoop />
           {/* The "Available for" badge is off (owner, 27 Nov 2026: "remove it looks weird"); HeroRole.jsx stays for later. */}
           {/* Plain headline (owner, 1 Dec 2026: "use normal title, remove logos and animations here"): no icon tiles, no word
               flip. Ico, W and H1_FLIP stay unused below. */}

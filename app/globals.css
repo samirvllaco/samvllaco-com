@@ -11136,32 +11136,20 @@ html:not(.is-live) .ww-col, .ww:not(.is-on) .ww-col { animation-play-state: paus
   .bs-socket:has(.bs-ball:hover)::after { opacity: 1; scale: 1; }
   :root:root .bx2 .bx2-a:has(.bs-ball:hover)::after { opacity: 1; }
 }
-.hero-silk { display: none; }
-@media (min-width: 1100px) {
-  :root:root:root .hero-split > .hero-silk { display: block; grid-column: 2; grid-row: 1 / span 6; align-self: center; justify-self: start; z-index: 0; width: 190%; aspect-ratio: 1600 / 914; translate: -24% 6%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); mix-blend-mode: screen;
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, var(--black) 60%, transparent 100%), linear-gradient(90deg, transparent 4%, var(--black) 24%); -webkit-mask-composite: source-in;
-    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, var(--black) 60%, transparent 100%), linear-gradient(90deg, transparent 4%, var(--black) 24%); mask-composite: intersect; }
-  :root:root:root .hero-split > .hero-silk.is-on { opacity: 1; }
-  .hero-silk canvas { display: block; width: 100%; height: 100%; }
-  :root:root:root .hero-split > .hero-show { position: relative; z-index: 1; }
-}
-/* Trial week eclipse: the black sphere sits behind the price card, its rim peeking round the card's edges; a light runs
-   round the rim once every 6 s (a rotating conic layer inside a ring mask, so frame 0 and the last frame match). */
-.tw-orb { display: none; }
+/* Trial week: Sam's silk flows behind the offer, edge to edge, darkest under the words on the left so they keep their
+   contrast; the price card sits on top. A full-width hairline closes the section, halfway to the FAQ band
+   (owner, 4 Dec 2026: "CTA is missing a stroke at the bottom"). */
+.silk { display: none; }
+.silk canvas { display: block; width: 100%; height: 100%; }
 @media (min-width: 901px) {
   :root:root .tw.tw-v2 { position: relative; }
-  :root:root .tw.tw-v2 > .tw-card { position: relative; z-index: 1; }
-  :root:root .tw.tw-v2 > .tw-orb { display: block; position: absolute; top: 50%; right: -100px; translate: 0 -50%; z-index: 0; width: 640px; aspect-ratio: 1; pointer-events: none; mix-blend-mode: screen;
-    background: url(/media/cta-sphere.webp?v=1) center / cover no-repeat;
-    -webkit-mask-image: radial-gradient(closest-side, var(--black) 78%, transparent 100%); mask-image: radial-gradient(closest-side, var(--black) 78%, transparent 100%); }
-  .tw-orb::before, .tw-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: tw-orb-turn 6s linear infinite; }
-  .tw-orb::after { background: conic-gradient(from 0deg, transparent 0deg 290deg, color-mix(in oklab, var(--blue-300) 60%, var(--white)) 340deg, transparent 360deg);
-    -webkit-mask-image: radial-gradient(closest-side, transparent 71%, var(--black) 73.5%, transparent 76%); mask-image: radial-gradient(closest-side, transparent 71%, var(--black) 73.5%, transparent 76%); }
-  .tw-orb::before { background: conic-gradient(from 0deg, transparent 0deg 270deg, var(--blue-500) 340deg, transparent 360deg); opacity: .55;
-    -webkit-mask-image: radial-gradient(closest-side, transparent 62%, var(--black) 73.5%, transparent 88%); mask-image: radial-gradient(closest-side, transparent 62%, var(--black) 73.5%, transparent 88%); }
+  :root:root .tw.tw-v2 > :is(.tw-copy, .tw-card) { position: relative; z-index: 1; }
+  :root:root .tw.tw-v2 > .tw-silk { display: block; position: absolute; top: 50%; left: 50%; z-index: 0; width: 100vw; height: auto; aspect-ratio: 1600 / 914; max-height: calc(100% + 2 * var(--rule-up)); translate: -50% -50%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, var(--black) 22%, var(--black) 78%, transparent 100%), linear-gradient(90deg, transparent 40%, var(--black) 68%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, transparent 0, var(--black) 22%, var(--black) 78%, transparent 100%), linear-gradient(90deg, transparent 40%, var(--black) 68%); mask-composite: intersect; }
+  :root:root .tw.tw-v2 > .tw-silk.is-on { opacity: 1; }
 }
-@keyframes tw-orb-turn { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .tw-orb::before, .tw-orb::after { animation: none; opacity: 0; } }
+:root:root:root:root :is(.wrap.page, .page) > section.tw { border-bottom: 1px solid transparent; border-image: linear-gradient(var(--rule), var(--rule)) 1 0 1 0 / 1px 0 1px 0 / var(--rule-up) var(--rule-out) var(--rule-up) var(--rule-out); }
 /* Services groups: a glass object under each group's title, floating slowly (6 s, up and back, so the loop never jumps).
    Sits in the sticky head on wide screens; phones skip it. */
 .svc-glass { display: none; }
@@ -11179,7 +11167,6 @@ html:not(.is-live) .ww-col, .ww:not(.is-on) .ww-col { animation-play-state: paus
   :root:root:root .hero-split { grid-template-rows: auto; align-items: center; }
   :root:root:root .hero-split > .hero-l { grid-column: 1; grid-row: 1; justify-items: start; align-self: center; }
   :root:root:root .hero-split > .hero-show { grid-column: 2; grid-row: 1; align-self: center; justify-self: end; }
-  :root:root:root .hero-split > .hero-silk { grid-row: 1; }
   :root:root:root .hero-split > .hero-l > h1 { margin-top: 0; }
 }
 @media (max-width: 1099px) { .hero-l { width: 100%; } }

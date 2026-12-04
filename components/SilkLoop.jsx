@@ -2,7 +2,8 @@
 import { useEffect, useRef } from "react";
 import { onLive, reduced, watch } from "../lib/motion";
 
-// Silk behind the hero work window (owner, 4 Dec 2026, his chrome silk image): drawn live, not a video, so the loop has
+// Silk behind the trial week offer (owner, 4 Dec 2026, his chrome silk image; moved from the hero the same night: "this
+// bg animation should not be in hero but in the CTA about pricing"): drawn live, not a video, so the loop has
 // no seam. Waves travel along the silk in one direction and the highlights glide; every value is a sine of
 // t = time / 8 s, so the frame at 8 s is the frame at 0 s exactly (the same math as the approved preview loop).
 // Wide screens only; it waits for the first interaction, runs only on screen, and stays away for reduced motion.
@@ -18,11 +19,11 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
 
-export default function SilkLoop() {
+export default function SilkLoop({ className = "", min = 1100 }) {
   const box = useRef(null);
   useEffect(() => {
     const el = box.current, cv = el?.querySelector("canvas");
-    if (!cv || reduced() || !matchMedia("(min-width: 1100px)").matches) return;
+    if (!cv || reduced() || !matchMedia(`(min-width: ${min}px)`).matches) return;
     let gl, prog, uT, raf = 0, seen = false, ready = false, gone = false;
     const t0 = performance.now();
     const frame = (now) => {
@@ -75,5 +76,5 @@ export default function SilkLoop() {
     const offLive = onLive(start);
     return () => { gone = true; offSeen(); offLive?.(); if (raf) cancelAnimationFrame(raf); };
   }, []);
-  return <div className="hero-silk" ref={box} aria-hidden="true"><canvas /></div>;
+  return <div className={`silk ${className}`.trim()} ref={box} aria-hidden="true"><canvas /></div>;
 }
