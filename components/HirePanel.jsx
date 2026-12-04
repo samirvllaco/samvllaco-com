@@ -17,7 +17,7 @@ export default function HirePanel({ photo = "/me/ai/ai1.webp?v=1" }) {
   return (
     <section className="hp" aria-labelledby="hp-h" data-bg="#1f1f22">
       <div className="hp-left">
-        <h2 id="hp-h">AI does the repetitive half.<br /><em>I do the half your users remember.</em></h2>
+        <h2 id="hp-h">AI does the repetitive half.<br /><em>I do the half your users remember</em></h2>
         <p className="hp-lede">AI handles the busywork: variants, states, consistency and accessibility checks, all run against rules I set. That buys time for the parts your users actually feel, the first screen, the core flows, onboarding and checkout, which I design by hand so it looks like your product and nobody else's.</p>
         <div className="hp-cols">
           <div>
@@ -39,7 +39,7 @@ export default function HirePanel({ photo = "/me/ai/ai1.webp?v=1" }) {
         <img className="hp-photo" src={photo} width="1000" height="1000" alt="" loading="lazy" decoding="async" />
         <div className="hp-shade" aria-hidden="true" />
         <div className="hp-body">
-          <h3>You found the designer,<br /><em>not another agency.</em></h3>
+          <h3>You found the designer,<br /><em>not another agency</em></h3>
           <p>No account managers and no junior handoffs. For 10 years I've taken every call, designed every screen and handed over the files myself, so what you hear on the call is what you get.</p>
           <div className="hp-cta">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>

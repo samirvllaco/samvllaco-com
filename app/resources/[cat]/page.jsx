@@ -17,7 +17,8 @@ export async function generateMetadata({ params }) {
   const { cat } = await params;
   const c = DIR_CATS.find((x) => x.id === cat);
   const title = `${c.title} (${year})`;
-  return { title, description: c.desc, alternates: { canonical: `/resources/${c.id}/` }, ...share({ title: `${title} | Sam Vllaco`, description: c.desc, url: `/resources/${c.id}/` }) };
+  const description = c.desc.length < 110 ? `${c.desc} Picked by Sam Vllaco, with what each one is good for.` : c.desc;
+  return { title, description, alternates: { canonical: `/resources/${c.id}/` }, ...share({ title: `${title} | Sam Vllaco`, description, url: `/resources/${c.id}/` }) };
 }
 
 export default async function DirCat({ params }) {

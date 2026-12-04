@@ -49,7 +49,7 @@ Work through it on your three most used flows first: sign up or log in, the main
 
 ### Color and contrast
 
-- Body text keeps 4.5:1 against its background. Large text and icons keep 3:1. [Check any pair here](/tools/contrast-checker/).
+- Body text keeps 4.5:1 against its background. Large text and icons keep 3:1. [Check any pair with the contrast checker](/tools/contrast-checker/).
 - Color is never the only signal. An error has an icon and words, not just a red border.
 - Text inside images, banners and buttons on photos still passes.
 

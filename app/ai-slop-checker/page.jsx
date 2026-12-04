@@ -21,8 +21,8 @@ export const metadata = {
 const CHECK = "M5 12.5l4.5 4.5L19 7.5";
 const STEPS = [
   { t: "Paste your URL", d: "Any live page works: a landing page, an app's home screen, a portfolio. No sign-up." },
-  { t: "The checker opens your site", d: "It loads the page like a visitor on desktop and phone, measures spacing, type, color, buttons, copy and accessibility, then a design review scores how original it looks." },
-  { t: "Read your score and fixes", d: "In under a minute you get a score from 0 to 100, where lower is better, a score for each of the seven checks and the three fixes that will move it most." },
+  { t: "The checker opens your site", d: "It loads the page like a visitor on desktop and phone and measures spacing, type, color, buttons, copy and accessibility. Then a design review scores how original it looks." },
+  { t: "Read your score and fixes", d: "In under a minute you get a score from 0 to 100, where lower is better. You also get a score for each of the seven checks and the three fixes that move it most." },
 ];
 const OFFERS = [
   { k: "Free check", price: "Free", per: "", lead: "See where your site stands.", items: ["Slop Score from 0 to 100", "A score for each of the seven checks", "Why your weakest check scored the way it did", "The top three fixes"], btn: "Check my site for free", hot: true },
@@ -102,9 +102,9 @@ export default function Page() {
       </div>
 
       <section className="sv-sec sv-end" aria-labelledby="ac-end-h">
-        <h2 id="ac-end-h">Want it fixed, <span className="t2">not just scored?</span></h2>
+        <h2 id="ac-end-h">Want it fixed, <span className="t2">not only scored?</span></h2>
         <p>Send me your site. I look at it myself and reply with a Loom of what I would change first.</p>
-        <p className="ax-also">Or fix it yourself: read <a href="/writing/ai-slop-statistics/">AI slop statistics from 100 new launches</a>, <a href="/writing/ai-slop-ui-examples/">12 AI slop UI examples</a>, <a href="/writing/ai-slop-ui-fixes/">the 25 AI slop UI fixes</a> and <a href="/writing/how-to-fix-ai-built-app-design/">how to fix the design of an AI-built app</a>, then save your rules with the free <a href="/tools/design-md-generator/">DESIGN.md generator</a> or the <a href="/writing/anti-ai-slop-ui-skill/">anti AI slop UI skill</a>.</p>
+        <p className="ax-also">Or fix it yourself. Read <a href="/writing/ai-slop-statistics/">AI slop statistics from 100 new launches</a>, <a href="/writing/ai-slop-ui-examples/">12 AI slop UI examples</a>, <a href="/writing/ai-slop-ui-fixes/">the 25 AI slop UI fixes</a> and <a href="/writing/how-to-fix-ai-built-app-design/">how to fix the design of an AI-built app</a>. Then save your rules with the free <a href="/tools/design-md-generator/">DESIGN.md generator</a> or the <a href="/writing/anti-ai-slop-ui-skill/">anti AI slop UI skill</a>.</p>
         <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/free-audit/">Get a free UX audit<CallIcon /></a></div>
       </section>
     </div>

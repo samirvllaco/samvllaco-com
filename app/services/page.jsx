@@ -7,9 +7,9 @@ import { WORK } from "../../lib/work";
 import WorkCarousel from "../../components/WorkCarousel";
 
 export const metadata = {
-  title: "UI/UX Design Services: Design, Development, SEO and Marketing",
+  title: { absolute: "UI/UX Design Services: Design, Development, SEO and Marketing" },
   description:
-    "UI/UX design services by Sam Vllaco, in the order the work happens: UI/UX design for apps, SaaS and dashboards, then front-end development, then SEO and UX audits, then marketing materials.",
+    "UI/UX design for apps, SaaS and dashboards, then the front end, SEO, UX audits and marketing, by one designer. Fixed price after a 30-minute call.",
   alternates: { canonical: "/services/" },
 };
 
@@ -27,7 +27,7 @@ export default function Services() {
       <header className="case-head ph-std">
         <p className="case-eyebrow">UI/UX design services</p>
         <h1>UI/UX design, <span className="t2">then built, found and marketed</span></h1>
-        <p className="lede">I design the UI/UX of your app or site first, then build the front end, then get it found with SEO and audits, then make the marketing materials around it. One person from the first screen to the launch.</p>
+        <p className="lede">I design the UI/UX of your app or site first, then build the front end. Then I get it found with SEO and audits, and make the marketing around it. One person from the first screen to the launch.</p>
         <div className="btn-row case-cta-row">
           <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
         </div>

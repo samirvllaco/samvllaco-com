@@ -141,7 +141,7 @@ export default function EaaAudit() {
       </div>
 
       <section className="sv-sec sv-end" aria-labelledby="ax-end-h">
-        <h2 id="ax-end-h">Know where you stand <span className="t2">in a week.</span></h2>
+        <h2 id="ax-end-h">Know where you stand <span className="t2">in a week</span></h2>
         <p>Book a short call. If an audit isn't what you need, I'll tell you.</p>
         <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></div>
       </section>

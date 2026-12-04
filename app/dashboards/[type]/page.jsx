@@ -29,7 +29,7 @@ export default async function DashPage({ params }) {
   return (
     <TopicPage
       crumbs={[{ name: "Dashboards", href: "/dashboards/" }, { name: d.name, href: url }]}
-      a={`${w1} ${rest.slice(0, -1).join(" ")}`.trim()} b="dashboard design." lede={d.lede} schema={schema}
+      a={`${w1} ${rest.slice(0, -1).join(" ")}`.trim()} b="dashboard design" lede={d.lede} schema={schema}
       primary={{ href: "/book/", label: "Start a project", call: true }} secondary={{ href: "/work/marketing-dashboard/", label: "See a dashboard I designed" }}
       points={{ a: "The six metrics", b: "to show", items: d.metrics }}
       steps={{ a: "The layout,", b: "row by row", items: d.layout }}

@@ -34,7 +34,7 @@ export default function Page() {
       <DesignMdGen />
       <section className="tl-how" aria-labelledby="tl-how-h">
         <h2 id="tl-how-h">How it works</h2>
-        <p>A DESIGN.md is a file of exact design rules your AI coding tool reads before it builds any screen: one spacing scale, seven type sizes, one accent color, one corner style, and the empty, loading and error states every screen needs. This generator fills in the template I set up on the AI-built apps I fix, with your values. It runs in your browser and nothing is sent anywhere. For what each rule does and where Claude Code, Cursor, Lovable and v0 read the file, see <a href="/writing/design-md-template/">the DESIGN.md guide</a>.</p>
+        <p>A DESIGN.md is a file of exact design rules your AI coding tool reads before it builds any screen. It sets one spacing scale, seven type sizes, one accent color, one corner style, and the empty, loading and error states every screen needs. This generator fills in the template I set up on the AI-built apps I fix, with your values. It runs in your browser and nothing is sent anywhere. For what each rule does and where Claude Code, Cursor, Lovable and v0 read the file, see <a href="/writing/design-md-template/">the DESIGN.md guide</a>.</p>
       </section>
       <ToolCta />
     </div>

@@ -70,7 +70,7 @@ During the project you get a shared Figma file, short written updates and a revi
 
 At the end you get organized Figma files, a component library, exported assets and notes for developers. You own all of it. For marketing sites and small web apps I can also build the front end.
 
-I've done this for 10 years and 570+ clients: SaaS products, dashboards, mobile apps, marketing sites and design systems. You can [see the work here](/work/).
+I've done this for 10 years and 570+ clients: SaaS products, dashboards, mobile apps, marketing sites and design systems. You can [see the work on my Work page](/work/).
 
 What I don't have is a team behind me.
 

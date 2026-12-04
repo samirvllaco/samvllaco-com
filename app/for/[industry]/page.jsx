@@ -29,7 +29,9 @@ export async function generateMetadata({ params }) {
   const x = industry(id);
   if (!x) return {};
   const title = `UI/UX Design ${x.tail}`;
-  const description = `${x.lede.split(". ")[0]}. Product and web design by Sam Vllaco, with a fixed price after a 30-minute call.`;
+  // 160 characters at most (docs/UX_WRITING.md rule 97): the lede's first sentence, then the longest tail that fits.
+  const first = `${x.lede.split(". ")[0].replace(/\.$/, "")}.`;
+  const description = [" Product and web design by Sam Vllaco, with a fixed price after a 30-minute call.", " Fixed price after a 30-minute call.", ""].map((t) => first + t).find((d) => d.length <= 160) || first;
   return { title, description, alternates: { canonical: `/for/${id}/` }, ...share({ title: `${title} | Sam Vllaco`, description, url: `/for/${id}/` }) };
 }
 

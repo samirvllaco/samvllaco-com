@@ -8,7 +8,7 @@ Then you open someone else's Lovable project and your stomach drops a little. Sa
 
 If you searched for why your Lovable app looks generic, that's the feeling. Lovable isn't broken, and neither is your idea. The cause is small. So are the fixes.
 
-## Why Every Lovable App Looks the Same
+## Why every Lovable app looks the same
 
 Lovable runs on an AI model, and a model answers with what it has seen most. Leave a design decision open and you get the most common answer.
 
@@ -26,7 +26,7 @@ The docs also say you can change the look at any time by describing the change i
 
 Before you start, bookmark the current version in version history so you can go back. Then send one fix at a time and check the preview after each.
 
-## 7 Fixes You Can Make in Lovable Today
+## 7 fixes you can make in Lovable today
 
 ### 1. Decide where color is allowed
 
@@ -103,7 +103,7 @@ Motion: 150 to 250ms, and only when something changed. No hover lift or glow. Ho
 
 Above the preview there's a device toggle. Switch to **Mobile view** and tap through the app. Every tap target should be at least 44px, and form text 16px or more. If something is off, choose **Draw annotation** (press D), circle it and tell Lovable what to change. More checks like these are in my [accessibility fixes for AI-built apps](/writing/vibe-coding-accessibility-wcag-22-aa/).
 
-## Where to Store the Rules So Lovable Keeps Following Them
+## Where to store the rules so Lovable keeps following them
 
 Fix a screen today and next week's prompt can undo it. Save the rules where Lovable reads them every time.
 
@@ -129,7 +129,7 @@ DESIGN RULES FOR LOVABLE. Follow them on every change. Last updated: [date].
 
 One caveat from Lovable's own docs: in very long conversations, instructions may not always be followed consistently. So keep checking the output against your rules.
 
-## Seven Down, Eighteen to Go
+## Seven down, eighteen to go
 
 These seven change the most for the least effort inside Lovable. The full list, with the UX law behind each fix, is in [AI Slop UI: 25 UX fixes](/writing/ai-slop-ui-fixes/).
 
@@ -153,7 +153,7 @@ Yes. Lovable's docs say you can change the look at any time by describing the ch
 
 In project instructions: open More, then Settings, then Instructions. This feature was previously called Knowledge. It holds up to 10,000 characters and is included on every message. Lovable also reads an AGENTS.md or CLAUDE.md file at the top level of your project.
 
-### What happened to Visual Edits in Lovable?
+### What happened to visual edits in Lovable?
 
 The preview toolbar replaced it. It has four modes: Select elements, Edit text inline, Draw annotation and Add a comment. You pick a mode, point at what you want to change and describe the update in plain language.
 

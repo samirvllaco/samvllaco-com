@@ -12,7 +12,7 @@ import { DIR, DIR_CATS } from "../../lib/directory";
 const description = `${DIR.length} free design resources picked by a product designer: Figma plugins, tools, icons, illustrations, design systems and inspiration, plus my own prompts and ebook.`;
 
 export const metadata = {
-  title: `Best Free UI/UX Design Resources (2026): ${DIR.length} Tools, Plugins and Kits`,
+  title: { absolute: `Best Free UI/UX Design Resources (2026): ${DIR.length} Tools, Plugins and Kits` },
   description,
   alternates: { canonical: "/resources/" },
   ...share({ title: "Resources | Sam Vllaco", description, url: "/resources/" }),
@@ -34,7 +34,7 @@ export default function Resources() {
       <JsonLd data={schema} />
       {/* Same head and search panel as Insights (owner, 3 Dec 2026: "insights hero and search looks great, make sure
           resources does the same, currently it clips things"): PageHead left, then the directory's bar as the panel. */}
-      <PageHead left crumb="Resources" href="/resources/" a={`${DIR.length} free design resources`} b="I actually use" lede="Figma plugins, tools, icons, illustrations, design systems and inspiration. Picked by hand, grouped so you find the right one fast." />
+      <PageHead left crumb="Resources" href="/resources/" a={`${DIR.length} free design resources`} b="I use on client work" lede="Figma plugins, tools, icons, illustrations, design systems and inspiration. Picked by hand, grouped so you find the right one fast." />
 
       {/* Design resource directory (owner, 30 Nov 2026: "resources can be like this so that we earn from SEO"). */}
       <section className="sv-sec dir-sec rs-dir" aria-label="Design resources">

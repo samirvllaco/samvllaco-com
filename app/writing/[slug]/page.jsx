@@ -32,7 +32,8 @@ export async function generateMetadata({ params }) {
   const p = POSTS[slug];
   if (!p) return {};
   return {
-    title: p.metaTitle,
+    // Long titles drop the "| Sam Vllaco" suffix so Google shows them whole (docs/UX_WRITING.md rule 98).
+    title: p.metaTitle.length > 56 ? { absolute: p.metaTitle } : p.metaTitle,
     description: p.description,
     alternates: { canonical: `/writing/${slug}/` },
     ...share({ title: `${p.metaTitle} | Sam Vllaco`, description: p.description, url: `/writing/${slug}/`, image: p.og, alt: p.cover.alt }),

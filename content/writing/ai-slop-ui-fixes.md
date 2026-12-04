@@ -18,7 +18,7 @@ Here’s the good news. The gap between “AI made this” and “someone cared 
 
 Let’s go.
 
-## What AI Slop UI Actually Is
+## What AI slop UI is
 
 ![Left, a flat pile of look-alike cards. Right, the same content rebuilt with clear hierarchy and one accent color](IMG3)
 
@@ -67,7 +67,7 @@ THE 25-FIX CHECKLIST
 
 ![A component kit: one accent color with neutral tints, buttons, toggle, checkbox, radio, search field, dropdown and a card](IMG4)
 
-### Fix 1: Give Every Color a Job
+### Fix 1: Give every color a job
 
 A screen can have five colors and feel organized, or two and feel confusing. What matters is whether each color helps people see what they can do, what is selected and what needs attention.
 
@@ -118,7 +118,7 @@ Data: a separate chart palette so series are easy to tell apart
 
 The goal is a screen where people can tell what matters, what happened, and what to do next.
 
-### Fix 2: Use One or Two Font Families, Never More
+### Fix 2: Use one or two font families, never more
 
 Most AI screens use three font families, five sizes and four weights, and they all look almost the same.
 
@@ -133,7 +133,7 @@ Use one font family, or two at most: one for headings and one for body text. A t
 
 **Tip:** contrast in size creates hierarchy. If your heading and body are close in size, no amount of color will fix it.
 
-### Fix 3: Use a Spacing Scale, Never Random Numbers
+### Fix 3: Use a spacing scale, never random numbers
 
 Look at AI output. 13px here. 18px there. 22px somewhere else.
 
@@ -162,7 +162,7 @@ SPACING SCALE (4pt grid, every value is a multiple of 4)
 
 Things that belong together sit 8px apart. Separate groups sit 24px or more apart. If both gaps are the same, the screen reads as one flat list.
 
-### Fix 4: Fewer Cards
+### Fix 4: Fewer cards
 
 AI puts everything in a box. Then puts a box in the box.
 
@@ -176,11 +176,11 @@ Boxes are for things the user acts on. Everything else can just sit on the page.
 
 ![A hand with a stylus adjusting a layout on a tablet, drawn over a grid](IMG6)
 
-## Part 2: Content and States
+## Part 2: Content and states
 
 ![Four designed states side by side: an empty state with an open box, an error, a success and a loading skeleton](IMG7)
 
-### Fix 5: Replace the Generic Hero with Proof
+### Fix 5: Replace the generic hero with proof
 
 “Supercharge your workflow” says nothing. Nobody has ever read that and understood what the product does.
 
@@ -192,7 +192,7 @@ Use this formula instead: **outcome + who it’s for + how fast.**
 
 Then show the real product under it. A real screenshot proves the product works. Use a diagram or illustration when it explains something a screenshot can’t.
 
-### Fix 6: Design the States AI Skips
+### Fix 6: Design the states AI skips
 
 AI builds the happy path. The one where data exists, the network works and nothing breaks.
 
@@ -209,7 +209,7 @@ The empty state is the first screen every new user sees. Make it tell them what 
 
 Don’t forget the 404 page. Say what happened, offer search or your main links, and add one button home. Never leave a dead end.
 
-### Fix 7: Test with Ugly, Real Data
+### Fix 7: Test with ugly, real data
 
 AI designs with “John Doe” and perfect round numbers. Your users have a customer named “Alexandra Papadopoulou-Richardson” and a total of $1,847.33.
 
@@ -224,9 +224,9 @@ Before you ship, try these:
 
 If the layout breaks, fix it now. Your users will find it in the first week.
 
-## Part 3: Consistency and Polish
+## Part 3: Consistency and polish
 
-### Fix 8: Make Borders, Shadows and Corners Consistent
+### Fix 8: Make borders, shadows and corners consistent
 
 Pick one border color at low contrast and use it everywhere. Pick a small radius system, like 8px for small elements and 12px for cards and panels, and stay inside it. Keep shadows soft, wide and faint.
 
@@ -236,7 +236,7 @@ Most “cheap” interfaces aren’t missing anything. They’re inconsistent. F
 
 **Tip:** skip decorative glows and colored strokes. Keep edges neutral, and use shadows only when they do a job.
 
-### Fix 9: Align Everything to a Grid
+### Fix 9: Align everything to a grid
 
 Misalign something by 2 pixels and the whole screen feels off, even if nobody can say why.
 
@@ -248,7 +248,7 @@ Use a 12-column grid for layout and snap everything to it. Left edges line up. T
 
 **Tip:** set a layout max width. Keep content around 1200px and centered, and reading text around 680px. AI stretches everything edge to edge on a wide monitor, and it looks cheap.
 
-### Fix 10: Fix the Optical Details
+### Fix 10: Fix the optical details
 
 Math and looking right are not the same thing. A circle the same size as a square looks smaller, so make it slightly bigger. An icon next to a label should sit on the text’s center line, not the box’s.
 
@@ -258,9 +258,9 @@ Check your buttons. If the label looks centered but the icon pulls it to one sid
 
 **Check it: zoom out to 50 percent.** Whatever looks off at 50 percent will look off to everyone.
 
-## Part 4: Components and Accessibility
+## Part 4: Components and accessibility
 
-### Fix 11: One Primary Button per Task
+### Fix 11: One primary button per task
 
 AI gives you five blue buttons. Users freeze.
 
@@ -276,7 +276,7 @@ Use three levels:
 
 **Tip:** the label is part of the button. “Send invoice” beats “Submit” every time, because the user knows what will happen before they click. Fix 25 has the full UX copy rules.
 
-### Fix 12: Design Every Button State
+### Fix 12: Design every button state
 
 A button has six common states: default, hover, pressed, focused, disabled and loading. Design all six.
 
@@ -288,7 +288,7 @@ Keep a visible focus ring for keyboard users. Never remove the outline without r
 
 **Check it:** navigate the screen using only your keyboard. Can you reach every action, see where focus is, and recover from an error?
 
-### Fix 13: Check Contrast Before You Ship
+### Fix 13: Check contrast before you ship
 
 Light grey on white looks elegant and is unreadable. Aim for at least 4.5 to 1 for body text, and 3 to 1 for large text, input borders and focus rings. That’s the WCAG AA standard, and your browser’s dev tools can check it in seconds.
 
@@ -296,7 +296,7 @@ Light grey on white looks elegant and is unreadable. Aim for at least 4.5 to 1 f
 
 **Tip:** never use color alone to show status. Add an icon or a word. Around 1 in 12 men have some form of color vision deficiency, so a red and green badge fails for them.
 
-### Fix 14: One Icon Set, One Stroke Weight
+### Fix 14: One icon set, one stroke weight
 
 AI mixes filled icons with outline icons, thin strokes with thick ones, 18px with 22px.
 
@@ -306,7 +306,7 @@ Pick one set (Lucide, Phosphor and Heroicons are all solid), one stroke weight a
 
 **Tip:** pair icons with words unless the meaning is universal. Search, close and home are fine alone. Everything else needs a label. Even then, icon-only buttons need an accessible name for screen readers.
 
-### Fix 15: Fix Your Forms
+### Fix 15: Fix your forms
 
 Forms are where AI slop costs you money, because this is where people leave.
 
@@ -319,7 +319,7 @@ Forms are where AI slop costs you money, because this is where people leave.
 
 **Tip:** set input text to at least 16px. Below that, iPhone Safari zooms the page in when someone taps the field.
 
-### Fix 16: Make Tables Easy to Scan
+### Fix 16: Make tables easy to scan
 
 Right-align numbers and left-align text. Turn on tabular figures (`font-variant-numeric: tabular-nums`) so digits line up in a column. Keep rows 40 to 48px tall and the header sticky.
 
@@ -329,7 +329,7 @@ Put the most important column first, and skip zebra stripes if thin dividers alr
 
 **Tip: show one clear action on a row, not three icons on every row. If you reveal it on hover, reveal it on keyboard focus and on touch too, because a phone has no hover.**
 
-### Fix 17: Keep Navigation Short and Honest
+### Fix 17: Keep navigation short and honest
 
 Start with 5 to 7 top-level items, then organize around real tasks. Use words, not only icons. Show where the user is with a filled state or bold label, and keep the navigation in the same place on every screen.
 
@@ -337,9 +337,9 @@ Start with 5 to 7 top-level items, then organize around real tasks. Use words, n
 
 **Tip:** name things the way your users say them, not the way your database does. A clear label like “Team settings” beats a forced single word.
 
-## Part 5: Motion, Mobile and Speed
+## Part 5: Motion, mobile and speed
 
-### Fix 18: Use Motion to Explain, Not Decorate
+### Fix 18: Use motion to explain, not decorate
 
 Keep most UI transitions between 150 and 250 milliseconds. Use ease-out for things entering and ease-in for things leaving. Animate what changed so the eye can follow it: a deleted row collapses, a new item slides in.
 
@@ -351,7 +351,7 @@ Respect `prefers-reduced-motion` for people who get sick from movement.
 
 **Tip:** animate real events, like a save that finished, never decoration. Keep hover quiet: a small contrast change, no lifting, tilting or glowing.
 
-### Fix 19: Design Dark Mode, Don’t Invert It
+### Fix 19: Design dark mode, don’t invert it
 
 Inverting colors gives you harsh contrast and muddy accents. Use a dark grey background instead of pure black, off-white text instead of pure white, and slightly softer accent colors.
 
@@ -361,7 +361,7 @@ In dark mode, raise elevation with lighter surfaces, not heavier shadows.
 
 **Tip:** build with color tokens from day one (background, surface, text, accent). Then dark mode is a swap, not a rewrite.
 
-### Fix 20: Design for Thumbs First
+### Fix 20: Design for thumbs first
 
 Make tap targets at least 44px. Put the main action at the bottom of the screen where a thumb reaches. Leave at least 8px between tappable things so people don’t hit the wrong one.
 
@@ -369,7 +369,7 @@ Make tap targets at least 44px. Put the main action at the bottom of the screen 
 
 **Check it: test on a real phone,** in one hand, outdoors. The desktop preview lies to you.
 
-### Fix 21: Use Skeletons When the Layout Is Predictable
+### Fix 21: Use skeletons when the layout is predictable
 
 A spinner says “wait.” A skeleton shows the shape of what’s coming, so the page feels faster than it is.
 
@@ -379,7 +379,7 @@ Use spinners only for short actions. For long tasks, show real progress. When an
 
 **Tip:** never block the whole page because one widget is slow.
 
-### Fix 22: Cut the Onboarding Tour
+### Fix 22: Cut the onboarding tour
 
 Most people skip a long product tour. Ask one question, show one result and let them in.
 
@@ -389,9 +389,9 @@ Teach in context, at the moment the user needs it. And fill the product with sam
 
 **Tip:** track time to first value. If it takes more than a few minutes, you have a design problem, not a user problem.
 
-## Part 6: Imagery, Testing and Copy
+## Part 6: Imagery, testing and copy
 
-### Fix 23: Use Real Imagery, Not AI Blobs
+### Fix 23: Use real imagery, not AI blobs
 
 3D blobs, gradient orbs and generic stock illustrations scream template.
 
@@ -401,7 +401,7 @@ Use real product screenshots, real photos of real people, a diagram that explain
 
 **Tip:** a well-cropped real screenshot with a soft shadow usually does more work than a custom illustration.
 
-### Fix 24: Run the Squint Test
+### Fix 24: Run the squint test
 
 Blur the screen in Figma by 10px, or squint. What do you see first? It should be the most important thing on the page. If it’s a gradient or a logo, fix the hierarchy.
 
@@ -413,7 +413,7 @@ Then run the 5-second test. Show someone the screen for 5 seconds and ask what t
 
 **Check it:** before anything ships, look at it the way a person will. Screenshot every screen on phone and desktop, in light and dark mode.
 
-### Fix 25: Write the UX Copy Like a Human
+### Fix 25: Write the UX copy like a human
 
 This is the one almost everybody skips, and it’s the highest return of all 25.
 
@@ -443,7 +443,7 @@ Before and after:
 
 Three more rules for the whole product. Use plain words, with no sales talk like “unlock your potential” or “supercharge.” Use only real numbers, with no invented reviews, ratings or user counts. And never invent urgency or rewards to push people.
 
-## One Screen, Five Fixes: A Worked Example
+## One screen, five fixes: A worked example
 
 Here is how the fixes stack on a typical AI first draft of an invoice dashboard.
 
@@ -455,7 +455,7 @@ Here is how the fixes stack on a typical AI first draft of an invoice dashboard.
 
 For every change, ask three things: what changed, why it helps, and how can I check it. That repeatable check is worth more than any single rule.
 
-## No Single Prompt Removes Slop
+## No single prompt removes slop
 
 There is no magic line like “make it less generic”. Slop goes away when you do three things.
 
@@ -470,7 +470,7 @@ If it conflicts with an older rule, keep the newer one and tell me.
 From now on, read DESIGN.md before you change any UI.
 ```
 
-## Step 1: Save Your Rules So the AI Can Follow Them
+## Step 1: Save your rules so the AI can follow them
 
 Without shared rules, every new prompt starts from zero, so screen 12 drifts away from screen 3.
 
@@ -527,7 +527,7 @@ When I make a new design decision, add it to DESIGN.md with today's date.
 
 Rules reduce drift, but they don’t remove it. Keep checking the output against DESIGN.md, and your product stops looking like everyone else’s.
 
-## Steps 2 to 4: Build, Audit, Fix the Copy
+## Steps 2 to 4: Build, audit, fix the copy
 
 Don’t tell an AI to “make it modern.” Give it a brief. Copy any box below into Cursor, Lovable, v0, ChatGPT or Claude, and swap the [brackets] for your own details.
 
@@ -583,7 +583,7 @@ Give me 3 options for each line, shortest first, and tell me which one you'd shi
 
 Do Step 1 once. Run Steps 2 to 4 on every new screen and the output changes completely.
 
-## Switch Models on Purpose, Then Go Back
+## Switch models on purpose, then go back
 
 Most of us pick one model and stay on it. It is quick, it is cheap and we know how it behaves. That is a sensible default.
 
@@ -595,7 +595,7 @@ Then go back to your base model. Once the decisions are written down, the cheape
 
 One warning: a stronger model is not a guarantee. Check its output the same way you check any other.
 
-## Tools and Further Reading for the 25 Fixes
+## Tools and further reading for the 25 fixes
 
 - [Refactoring UI](https://refactoringui.com): a short paid book on visual design for developers, with free sample chapters
 - [Laws of UX](https://lawsofux.com): the psychology behind hierarchy, choice and speed

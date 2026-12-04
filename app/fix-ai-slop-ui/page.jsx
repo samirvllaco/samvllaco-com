@@ -89,7 +89,7 @@ const STEPS = [
   ["Keep it fixed", "The bonus that makes the fixes stick", [
     ["Fill in DESIGN.md", "Ten clear rules your AI reads at the start of every session, so it stops forgetting."],
     ["Rate it, fix it, rate it again", "A scorecard loop you repeat until the page earns a 10 out of 10."],
-    ["Add motion and UX rules", "Two bonus prompts for subtle motion and easy-to-use controls, saved into DESIGN.md."],
+    ["Add motion and UX rules", "Two bonus prompts for subtle motion and clear controls, saved into DESIGN.md."],
   ]],
 ];
 
@@ -138,10 +138,10 @@ const FAQ = [
   ["Do I need design skills?", "**Nope.** Each step tells you ==what to do, why it matters and what to check== before you say yes to the AI's change."],
   ["How long does it take?", "Two speeds. The **30-minute quick start** covers color, type, spacing and the hero, where you see ==the biggest jump==. The **full 27 steps** take about an hour per page."],
   ["Why not just ask the AI to make it look better?", "You can, and you usually get _another gradient_. Vague asks get average results. These prompts give your AI ==exact values and rules==, and **the scorecard** shows what still looks off."],
-  ["Why is it only $12.99?", "It is priced to be ==an easy yes==. Inside are **the same rules I use on client projects**."],
+  ["Why is it only $12.99?", "It is ==priced low on purpose==. Inside are **the same rules I use on client projects**."],
   ["My app already looks okay. Do I need this?", "**Run the scorecard first.** If your page already scores a 10, you know it is ready. If not, you know ==exactly what to fix==. Want a quick outside check? Paste your URL into the free [Slop Score](/slop-score/)."],
   ["Will it work on my next project?", "**Yes.** That is the point of the system: ==rules, fix, rate, re-run==, on any page you build."],
-  ["Can it break something in my app?", "Every prompt asks your AI to ==keep your content and features and change only the design==. AI tools still make mistakes, so **work on a copy or a new branch**, review each change before you accept it and click through the page after. Each step tells you what to check."],
+  ["Can it break something in my app?", "Every prompt asks your AI to ==keep your content and features and change only the design==. AI tools still make mistakes. **Work on a copy or a new branch**, review each change before you accept it, and click through the page after. Each step tells you what to check."],
   ["What if the AI changes something important?", "**Undo it** and run the step again with the part to leave alone named in the prompt. Commit or save a backup before each step, so ==going back is one click==. The checks in each step help you catch it _before_ you accept the change."],
   ["Do I get updates?", "**Yes.** I update the book every week, and ==every new version is yours for free==. Download it again from your **Whop library**."],
 ];
@@ -428,7 +428,7 @@ export default function Ebook() {
           <img className="ef-book" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" decoding="async" aria-hidden="true" />
           <div className="ef-one-copy">
             <p className="pn-k">One fix for all three</p>
-            <h3>Different fears. <span className="t2">Same cause.</span></h3>
+            <h3>Different fears. <span className="t2">Same cause</span></h3>
             <MarkerText as="p">Your AI was <Mark color="var(--gray-500)">never given design rules</Mark>, so it guesses. Every time. This book gives it the rules in <Mark type="circle" color="var(--blue-300)">one evening</Mark>, and the scorecard keeps them there on every page you build next.</MarkerText>
             <ul className="ef-ticks">
               <li><i className="ef-dot ef-f" aria-hidden="true" /><span><b>Founders</b> stop apologising for the design.</span></li>
@@ -565,7 +565,7 @@ export default function Ebook() {
       <section className="hp eb-hp" aria-labelledby="eb-author-h" data-bg="#0e0e10">
         <div className="hp-left">
           <p className="hp-label hp-kick">About the author</p>
-          <h2 id="eb-author-h">Sam Vllaco, <em>product designer.</em></h2>
+          <h2 id="eb-author-h">Sam Vllaco, <em>product designer</em></h2>
           <p className="hp-lede">I design SaaS products, dashboards and mobile apps, and I build my own products with the same AI tools you use. This book is the set of rules and prompts I use on them.</p>
           <ul className="hp-proof">
             <li><div><b>10,000+</b><span>screens</span></div></li>
@@ -588,7 +588,7 @@ export default function Ebook() {
           <img className="hp-photo" src="/me/ai/ai3.webp?v=1" width="1000" height="1000" alt="" loading="lazy" style={{ objectPosition: "60% 20%" }} />
           <div className="hp-shade" aria-hidden="true" />
           <div className="hp-body">
-            <h3>10 years of product design,<br /><em>now in 59 pages you can copy and paste.</em></h3>
+            <h3>10 years of product design,<br /><em>now in 59 pages you can copy and paste</em></h3>
             <p>Every prompt asks your AI to keep your content and features and change only the design.</p>
             <div className="hp-cta"><Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} /></div>
           </div>
@@ -606,7 +606,7 @@ export default function Ebook() {
 
       <section className="eb-sec eb-end">
         <p className="eb-end-k">Built with AI. Finished with taste.</p>
-        <h2>You built it. <span className="t2">Now make it look like you meant it.</span></h2>
+        <h2>You built it. <span className="t2">Now make it look like you meant it</span></h2>
         <MarkerText as="p" className="eb-end-sub">Picture tomorrow morning. You open your link next to the products you admire, and <em className="scr">it holds up.</em> No more <Mark type="strike" color="var(--blue-300)">&ldquo;it&rsquo;s just an MVP&rdquo;</Mark> in the post.</MarkerText>
         <ol className="eb-end-path">
           <li><b>Tonight</b><span>Open the book and run prompt 1 on your app.</span></li>

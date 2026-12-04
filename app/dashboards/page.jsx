@@ -30,7 +30,7 @@ export default function Page() {
         <h2 id="db-all-h">By <span className="t2">type</span></h2>
         <ul className="sv-get cb-3 tp-list">
           {DASHBOARDS.map((d) => (
-            <li key={d.id}><b><Link prefetch={false} href={`/dashboards/${d.id}/`}>{d.name}</Link></b><p>For {d.reader}: {d.metrics.slice(0, 3).map((m) => m[0].toLowerCase()).join(", ")} and more.</p></li>
+            <li key={d.id}><b><Link prefetch={false} href={`/dashboards/${d.id}/`}>{d.name}</Link></b><p>For {d.reader}: {d.metrics.slice(0, 2).map((m) => m[0].toLowerCase()).join(", ")} and {d.metrics[2][0].toLowerCase()}{d.metrics.length > 3 ? `, plus ${d.metrics.length - 3} more metrics` : ""}.</p></li>
           ))}
         </ul>
       </section>

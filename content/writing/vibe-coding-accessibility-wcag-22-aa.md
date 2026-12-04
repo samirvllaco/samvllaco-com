@@ -14,7 +14,7 @@ The fix is not a new tool. It is 12 small decisions, written down once, and chec
 
 I have designed products for 10 years. These are the checks I run before anything ships. Copy the blocks, paste them into your tool, and test the result.
 
-## Why This Matters Before You Launch
+## Why this matters before you launch
 
 Three reasons, in order of how fast they hit you.
 
@@ -26,7 +26,7 @@ Third, rules. In the EU, the European Accessibility Act covers e-commerce among 
 
 The standard behind all of this is WCAG 2.2, level AA. It is the version most guidelines and laws point to. You do not need to read the whole spec. You need the 12 items below.
 
-## Step 0: Write the Rules Once
+## Step 0: Write the rules once
 
 AI forgets. Rules in a file do not.
 
@@ -67,11 +67,11 @@ Gem: the last line matters most. It makes the AI report what it checked, so you 
 
 Check it: ask your tool, “Which rules from ACCESSIBILITY.md apply to the screen you just built, and which did you check?” A good answer names specific rules. A vague answer means it did not read the file.
 
-## Part 1: Keyboard and Structure
+## Part 1: Keyboard and structure
 
 ![A browser window with a clearly focused button, beside keyboard, hearing and vision icons and an Enter key](IMG1)
 
-### Fix 1: Use Real Buttons and Links
+### Fix 1: Use real buttons and links
 
 AI loves a div with an onClick. It looks like a button. It is not one.
 
@@ -95,7 +95,7 @@ For each one:
 Give me a list of every file you changed and what you replaced.
 ```
 
-### Fix 2: Make Focus Impossible to Miss
+### Fix 2: Make focus impossible to miss
 
 Keyboard users need to see where they are. AI often removes the outline because it looks “cleaner”, then forgets to replace it.
 
@@ -125,7 +125,7 @@ Exception: if your page has a dark background next to a light one, a single outl
 
 Check it: tab through your busiest screen. Put a finger on the screen where focus is at each press. Can you always find it in under a second?
 
-### Fix 3: Build Modals with the Native Dialog
+### Fix 3: Build modals with the native dialog
 
 Modals are where AI-built apps break most. Focus stays behind the modal. Esc does nothing. After closing, focus jumps to the top of the page.
 
@@ -147,7 +147,7 @@ If you use a UI library, keep it only if it manages focus the same way. Tell me 
 
 Check it: open a modal with the keyboard. Press Tab ten times. Focus should stay inside. Press Esc. You should land back on the button you started from.
 
-### Fix 4: Give the Page a Skeleton Screen Readers Can Use
+### Fix 4: Give the page a skeleton screen readers can use
 
 Most AI pages are a pile of divs. A screen reader user cannot jump to the navigation or the main content.
 
@@ -165,11 +165,11 @@ Gem: you can add a skip link as the first element on the page, “Skip to main c
 
 Check it: open the page with your browser’s accessibility tree view in DevTools. Do you see a clear outline of landmarks and headings, or a wall of generic groups?
 
-## Part 2: Forms and Errors
+## Part 2: Forms and errors
 
 ![A sign-up form with a labelled password field highlighted by a focus ring, next to a Tab key](IMG2)
 
-### Fix 5: Label Every Field
+### Fix 5: Label every field
 
 A placeholder is not a label. It disappears when you type, and it is an unreliable label for assistive technology. Yet AI loves the clean look of a form with placeholders only. The WebAIM scan found missing form labels on 51% of home pages.
 
@@ -190,7 +190,7 @@ List each field you changed.
 
 Check it: click any label. The cursor should jump into the field. If it does not, the label is not linked.
 
-### Fix 6: Write Errors That Help
+### Fix 6: Write errors that help
 
 A red border and the words “Invalid input” is not an error message. It tells nobody what is wrong, and it fails anyone who cannot see red.
 
@@ -218,7 +218,7 @@ Gem: keeping what the user typed matters more than it sounds. WCAG 3.3.7, Redund
 
 Check it: submit your form empty. Using only the keyboard, can you tell what is wrong and reach the first broken field in one move?
 
-### Fix 7: Stop Blocking Passwords
+### Fix 7: Stop blocking passwords
 
 AI sometimes adds onPaste handlers that block paste in password fields, or custom keyboards that fight password managers.
 
@@ -238,11 +238,11 @@ Exception: this is about the login step itself. Security checks that need a real
 
 Check it: log in using only your password manager. If you have to type anything by hand, fix it.
 
-## Part 3: Color, Size and Zoom
+## Part 3: Color, size and zoom
 
 ![A form where valid fields carry a check mark and one field shows an error icon, beside a contrast swatch panel](IMG3)
 
-### Fix 8: Check Contrast Where AI Cheats
+### Fix 8: Check contrast where AI cheats
 
 AI loves light grey on white. It also loves grey placeholder text, pale borders and a brand color on a brand-tinted background.
 
@@ -277,7 +277,7 @@ Never use color alone for status. Pair every status color with an icon or a word
 
 Check it: open my free [contrast checker](/tools/contrast-checker/), the WebAIM Contrast Checker, or the color picker in Chrome DevTools, and test your three most-used text colors. It takes two minutes.
 
-### Fix 9: Make Targets Easy to Hit
+### Fix 9: Make targets easy to hit
 
 WCAG 2.2 added 2.5.8, Target Size (Minimum), level AA. The size of a pointer target must be at least 24 by 24 CSS pixels, unless there is enough space around it. The spacing exception works like this: imagine a 24 pixel circle centered on each small target. The circles must not overlap another target.
 
@@ -303,7 +303,7 @@ input[type="radio"] + label {
 
 Check it: use your thumb on a real phone. Tap the smallest button on the screen ten times. If you miss twice, so will your users.
 
-### Fix 10: Let People Zoom
+### Fix 10: Let people zoom
 
 Two AI habits hurt here. One is a viewport tag with user-scalable=no. The other is a layout that breaks when text gets bigger.
 
@@ -326,11 +326,11 @@ Exception: data tables, maps and some complex tools are allowed to scroll sidewa
 
 Check it: press Ctrl and plus until you reach 400%, or set your browser width to 320px. Can you still read and use everything without scrolling sideways?
 
-## Part 4: Motion and Meaning
+## Part 4: Motion and meaning
 
 ![A row of icon-only buttons where the focused one is read aloud, shown as a speech bubble with a sound wave](IMG4)
 
-### Fix 11: Respect Reduced Motion
+### Fix 11: Respect reduced motion
 
 Parallax, big slide-ins and auto-playing loops can make some people feel sick. Every major browser lets users turn motion down in their system settings. Your CSS can listen.
 
@@ -351,7 +351,7 @@ Gem: this is a safe default, not a design. For important animations, like a load
 
 Check it: turn on Reduce Motion in your system settings, reload, and use your app. Nothing should slide, spin or bounce.
 
-### Fix 12: Name Every Icon and Image
+### Fix 12: Name every icon and image
 
 AI generates icon-only buttons all day. A screen reader reads them as “button” with no name. The WebAIM scan found empty links on 46.3% of home pages. Empty buttons were also common.
 
@@ -373,7 +373,7 @@ List every change.
 
 Check it: use your browser’s accessibility tree or a screen reader and visit your main screen. Every control should have a name that makes sense on its own.
 
-## One Screen, Fixed: A Worked Example
+## One screen, fixed: A worked example
 
 This is an illustrative example, not real data. Say your AI tool generated a sign-up form like this:
 
@@ -405,7 +405,7 @@ After:
 
 In a real build, the error shows only after validation, with an icon next to it, and aria-invalid is set when something is wrong. The button label is verb plus object. Everything is reachable with Tab, and the CSS from Fix 2 shows where you are.
 
-## Your 10-Minute Accessibility Check
+## Your 10-minute accessibility check
 
 You can run this before every release.
 
@@ -432,11 +432,11 @@ Do not claim the app is accessible. Say what you checked and what you did not.
 
 Gem: the last line is there for a reason. AI will happily say “your app is fully accessible”. It cannot know that. Make it say what it checked.
 
-## What This Does Not Cover
+## What this does not cover
 
 This is a practical starter set, not a full audit and not legal advice. WCAG 2.2 AA has more criteria than these 12. If you serve regulated markets, public bodies or large customers, hire a specialist to test with real assistive technology. Disabled users are the best testers you can find, so ask them.
 
-## The Other Half: How It Looks
+## The other half: How it looks
 
 Accessibility is one half of an app that feels finished. The other half is how it looks. A form can pass every check above and still look like every other AI-built product.
 
@@ -460,7 +460,7 @@ So write the rules once. Make the AI show its work. Then check it with your own 
 
 It costs you an afternoon. It opens your product to more people.
 
-## Sources I Opened
+## Sources I opened
 
 - [W3C: Understanding SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - [W3C: Understanding SC 2.4.11 Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)

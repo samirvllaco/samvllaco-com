@@ -36,7 +36,7 @@ The file has five parts:
 
 If your project already has a [DESIGN.md](/writing/design-md-template/) (the free [DESIGN.md generator](/tools/design-md-generator/) writes one), the skill uses your values instead of its defaults.
 
-## How to install it in Claude Code
+## How to install it in Claude code
 
 1. In your project, create the folder `.claude/skills/anti-ai-slop-ui/`.
 2. Save [SKILL.md](/skills/anti-ai-slop-ui/SKILL.md) into it.

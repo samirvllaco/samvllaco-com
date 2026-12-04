@@ -6,7 +6,7 @@ import CopyEmailInline from "../../../components/HirePanelCopy";
 
 export const metadata = {
   title: "Thank you, your review is booked",
-  description: "What happens next after you order a UI/UX review from Sam Vllaco.",
+  description: "What happens next after you order a UI/UX review from Sam Vllaco, and how to reach him with questions before your review arrives.",
   alternates: { canonical: "/review/thanks/" },
   robots: { index: false, follow: false },
 };
@@ -51,7 +51,7 @@ export default function ReviewThanks() {
       </section>
 
       <section className="rv-box rv-contact dark-island" aria-labelledby="rv-contact-h">
-        <h2 id="rv-contact-h">Questions? <span className="t2">Write to me directly.</span></h2>
+        <h2 id="rv-contact-h">Questions? <span className="t2">Write to me directly</span></h2>
         <p>Anything at all, before or after your Loom. I answer every email myself.</p>
         <CopyEmailInline />
       </section>

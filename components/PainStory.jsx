@@ -22,7 +22,7 @@ export default function PainStory({ light = false }) {
       <div className="pn-fix">
         <div className="pn-fix-copy">
           <p className="pn-k">The fix for all three</p>
-          <h3>The product is almost never the problem. <span className="t2">It just isn't clear yet.</span></h3>
+          <h3>The product is almost never the problem. <span className="t2">It just isn't clear yet</span></h3>
           <p>I've sat on both sides of that. For 10 years I've designed products in SaaS, fintech, health and AI, and I build my own with the same AI tools you use.</p>
           <ol className="pn-steps">
             <li><b>Find</b> what confuses people on your key screens.</li>

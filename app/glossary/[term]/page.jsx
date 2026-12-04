@@ -32,7 +32,7 @@ export default async function TermPage({ params }) {
   return (
     <TopicPage
       crumbs={[{ name: "Glossary", href: "/glossary/" }, { name: t.term, href: url }]}
-      a={t.term} b="in UI/UX design." lede={t.def} schema={schema}
+      a={t.term} b="in UI/UX design" lede={t.def} schema={schema}
       primary={{ href: "/free-audit/", label: "Get a free UX audit", call: true }} secondary={{ href: "/glossary/", label: "All terms" }}
       points={{ a: "What it is", b: "and how to use it", items: [["Why it matters", t.why], ["An example", t.example], ["The rule I use", t.rule]] }}
       faq={[
