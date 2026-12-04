@@ -5,6 +5,7 @@ import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
 import Verified from "./Verified";
 import EndSubscribe from "./EndSubscribe";
+import { GIFTS } from "../lib/gifts";
 import PageHead from "./PageHead";
 import { ARTICLES, articleLink } from "../lib/site";
 
@@ -216,12 +217,17 @@ export default function InsightsGrid({ head, meta = {} }) {
             <div className="ig2-col" aria-labelledby="ig2-lists">
               <Head id="ig2-lists" title="Top lists" />
               <div className="ig2-lines">{lists.map((a) => <Line key={keyOf(a)} a={a} />)}</div>
-              <div className="ig2-sub lit-card">
-                <div>
-                  <p className="ig2-sub-h">Get the next story by email</p>
-                  <p className="ig2-sub-p">Plus two free tools when you join: the Anti AI Slop UI skill and the DESIGN.md generator.</p>
-                </div>
+              {/* Newsletter, value first (Loom feedback, 4 Dec 2026: "show value ... if you subscribe you get this ... make
+                  this more compact ... it looks highlighted and hovered but it's not"): a plain card that runs to the
+                  foot of the column, the two free tools as rows, then the field and the key. */}
+              <div className="ig2-sub">
+                <p className="ig2-sub-k">Newsletter</p>
+                <p className="ig2-sub-h">New stories, plus 2 free tools</p>
+                <ul className="ig2-sub-gifts" aria-label="Free when you join">
+                  {GIFTS.map(([n, , d]) => <li key={n}><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M0 0ZM2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></i><span><b>{n}</b>{d}</span></li>)}
+                </ul>
                 <EndSubscribe lead={false} uid="ig2" />
+                <p className="ig2-sub-note">One email per new story. Leave anytime.</p>
               </div>
             </div>
           </div>
