@@ -18,7 +18,7 @@ export default function FreeAuditForm() {
       const r = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { setSentTo(String(body.email || "")); setState("done"); return; }
-      setErr(j.error === "email" ? "Check your email address." : j.error === "url" ? "Add your product's address, like yoursite.com." : j.error === "limit" ? "You've sent a few today. Email me instead." : "fallback");
+      setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "url" ? "Add your product's address, like yoursite.com." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
       setState("error");
     } catch { setErr("fallback"); setState("error"); }
   }
@@ -47,8 +47,8 @@ export default function FreeAuditForm() {
           longest message, so nothing under the form moves when a problem shows (layout shift audit, 2 Dec 2026). */}
       <div className="fa-note">
         <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. If you want the fixes done after, I&apos;ll tell you what it takes.</p>
-        <p className="fa-err" role="alert">{err === "fallback" ? <>That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</> : err}</p>
-        <p className="fa-err is-off" aria-hidden="true">That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</p>
+        <p className="fa-err" role="alert">{err === "fallback" ? <>Your request didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</> : err}</p>
+        <p className="fa-err is-off" aria-hidden="true">Your request didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</p>
       </div>
     </form>
   );

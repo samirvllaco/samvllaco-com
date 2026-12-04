@@ -17,8 +17,8 @@ export default function EndSubscribe({ lead = true, uid = "end-sub" }) {
       const r = await fetch("/api/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, source: location.pathname, website2: e.target.website2.value }) });
       const j = await r.json().catch(() => ({}));
       if (j.ok) { setSt({ busy: false, done: true, msg: j.already ? "You're already on the list. Thanks." : "You're in. The next one comes to your inbox." }); return; }
-      setSt({ busy: false, done: false, msg: j.error === "email" ? "That email doesn't look right. Check it and try again." : j.error === "limit" ? "Too many tries from here today. Try again tomorrow." : "That didn't work. Try again in a minute." });
-    } catch { setSt({ busy: false, done: false, msg: "That didn't work. Try again in a minute." }); }
+      setSt({ busy: false, done: false, msg: j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "limit" ? "Too many tries from here today. Try again tomorrow." : "Couldn't sign you up. Try again in a minute." });
+    } catch { setSt({ busy: false, done: false, msg: "Couldn't sign you up. Try again in a minute." }); }
   };
   if (st.done) {
     return (

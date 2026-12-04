@@ -28,7 +28,7 @@ export default function ContactSwitch({ call, aside }) {
       const r = await fetch("/api/message", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { setSentTo(String(body.email || "")); setState("done"); return; }
-      setErr(j.error === "email" ? "Check your email address." : j.error === "message" ? "Tell me a little more, a sentence or two." : j.error === "limit" ? "You've sent a few today. Email me instead." : "fallback");
+      setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "message" ? "Tell me a little more, a sentence or two." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
       setState("error");
     } catch { setErr("fallback"); setState("error"); }
   }
@@ -80,8 +80,8 @@ export default function ContactSwitch({ call, aside }) {
             <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
             <div className="fa-note">
               <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I read every message myself and reply by email.</p>
-              <p className="fa-err" role="alert">{err === "fallback" ? <>That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</> : err}</p>
-              <p className="fa-err is-off" aria-hidden="true">That didn&apos;t go through. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</p>
+              <p className="fa-err" role="alert">{err === "fallback" ? <>Your message didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</> : err}</p>
+              <p className="fa-err is-off" aria-hidden="true">Your message didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</p>
             </div>
           </form>
         )}
