@@ -105,6 +105,9 @@ export default function Home() {
           {/* The "Available for" badge is off (owner, 27 Nov 2026: "remove it looks weird"); HeroRole.jsx stays for later. */}
           {/* Plain headline (owner, 1 Dec 2026: "use normal title, remove logos and animations here"): no icon tiles, no word
               flip. Ico, W and H1_FLIP stay unused below. */}
+          {/* The words sit in one column block, so they centre on the work window as one group (owner, 4 Dec 2026: "these
+              don't look horizontally and vertically aligned"). */}
+          <div className="hero-l">
           <h1 className="h3-plain">Your end-to-end<br /> <span className="t2">UI/UX designer</span></h1>
           <p className="hero2-sub">I find the gaps in your app and fix them, or design it from zero.</p>
           <div className="hero2-cta btn-row">
@@ -128,6 +131,7 @@ export default function Home() {
           </figure>
           <script dangerouslySetInnerHTML={{ __html: QUOTE_DAY }} />
           <HeroQuote />
+          </div>
           {/* The hero is complete: phones may now show the work window under the words (see the hero-show rule in globals.css). */}
           <script dangerouslySetInnerHTML={{ __html: "document.currentScript.parentNode.classList.add('hero-done')" }} />
         </div>

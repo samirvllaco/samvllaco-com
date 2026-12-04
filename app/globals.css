@@ -11171,3 +11171,15 @@ html:not(.is-live) .ww-col, .ww:not(.is-on) .ww-col { animation-play-state: paus
 }
 @keyframes svc-float { from { translate: 0 -6px; rotate: -1.5deg; } to { translate: 0 6px; rotate: 1.5deg; } }
 @media (prefers-reduced-motion: reduce) { .svc-head .svc-glass { animation: none; } }
+/* Hero alignment (owner, 4 Dec 2026: "these don't look horizontally and vertically aligned"): the words are one block
+   (.hero-l) and the work window its partner in a two-column row: both centre on the same line, the words start on the
+   content edge and the window ends on it. */
+.hero-l { display: grid; justify-items: center; min-width: 0; }
+@media (min-width: 1100px) {
+  :root:root:root .hero-split { grid-template-rows: auto; align-items: center; }
+  :root:root:root .hero-split > .hero-l { grid-column: 1; grid-row: 1; justify-items: start; align-self: center; }
+  :root:root:root .hero-split > .hero-show { grid-column: 2; grid-row: 1; align-self: center; justify-self: end; }
+  :root:root:root .hero-split > .hero-silk { grid-row: 1; }
+  :root:root:root .hero-split > .hero-l > h1 { margin-top: 0; }
+}
+@media (max-width: 1099px) { .hero-l { width: 100%; } }
