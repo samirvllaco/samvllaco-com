@@ -99,13 +99,18 @@ export default function Bento() {
         </div>
         {/* Design and Build (owner /polish, 4 Dec 2026: "simplify, remove clutter", graphics like the gauge and the dots): a
             wireframe card whose blue selection glides between layers, and a button sized on a tick ruler. BentoPlay.jsx. */}
+        {/* Same frame as the stat cells (owner /polish, 4 Dec 2026: "simplify, remove what's not needed, keep consistent with
+            other titles"): the small label on top, the picture, one quiet line at the foot. The icon tiles and the traces
+            to the ball are gone. */}
         <div className="bx2-c bx2-half bx2-x">
-          <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span><div className="bx2-txt"><h3>Design</h3><p>In real Figma files, named layer by layer.</p></div><i className="bx2-tr" aria-hidden="true" /></div>
+          <p className="bx2-k">Design</p>
           <DesignPlay />
+          <p className="bx2-cap">In real Figma files, named layer by layer.</p>
         </div>
         <div className="bx2-c bx2-half bx2-y">
-          <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span><div className="bx2-txt"><h3>Build</h3><p>Front end code, measured to the pixel.</p></div><i className="bx2-tr" aria-hidden="true" /></div>
+          <p className="bx2-k">Build</p>
           <BuildPlay />
+          <p className="bx2-cap">Front end code, measured to the pixel.</p>
         </div>
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>

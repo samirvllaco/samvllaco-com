@@ -11241,3 +11241,19 @@ html.js [data-choreo] [data-ch-go] .bx2 .bx2-a[data-ch], html.js [data-choreo] .
    is read (owner, 4 Dec 2026: "navigation ... has no correct bottom rule"; after a fast scroll to the top the row was
    still growing back, so the header kept 105px instead of 113 and its bottom line sat off the rails). */
 html.head-measure .site-header, html.head-measure .site-header * { transition: none !important; }
+/* Design and Build in the stat cells' frame (owner /polish, 4 Dec 2026): label on top (Build mirrored to its outer
+   corner, away from the ball), the picture in the middle, one quiet line at the foot. */
+:root:root:root:root .bx2 .bx2-half { grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; padding: 24px; }
+/* The ball's socket sits over the inner top corners of Design and Build: each picture rests on the cell's foot at its
+   outer side, clear of the socket. Phones stack the cells, so Design keeps room under the ball. */
+@media (min-width: 720px) {
+  :root:root:root:root .bx2 .bx2-x .dp2 { align-self: end; justify-self: start; }
+  :root:root:root:root .bx2 .bx2-x .dp2-card { width: 216px; }
+  :root:root:root:root .bx2 .bx2-y .bp2 { align-self: end; justify-self: end; justify-items: end; }
+}
+@media (max-width: 719px) { :root:root:root:root .bx2 .bx2-x { padding-top: calc(var(--sock) / 2 + var(--moat) + 24px); } }
+:root:root:root:root .bx2 .bx2-half > .bx2-k { margin: 0; }
+:root:root:root:root .bx2 .bx2-y > .bx2-k, :root:root:root:root .bx2 .bx2-y > .bx2-cap { text-align: right; }
+.bx2-cap { margin: 0; font-size: .875rem; line-height: 1.25rem; letter-spacing: -.011em; color: var(--muted); }
+:root:root:root:root .bx2 .bx2-half :is(.dp2, .bp2) { margin: 0; padding: 0; align-self: center; }
+@media (max-width: 719px) { :root:root:root:root .bx2 .bx2-y > :is(.bx2-k, .bx2-cap) { text-align: left; } }
