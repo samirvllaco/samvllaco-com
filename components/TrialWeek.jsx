@@ -21,6 +21,9 @@ export default function TrialWeek() {
           <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
         </div>
       </div>
+      {/* Sam's black sphere behind the price card like an eclipse (owner, 4 Dec 2026): its rim light circles once every 6 s
+          in CSS, so the loop has no seam. Decorative. */}
+      <div className="tw-orb" aria-hidden="true" />
       <div className="tw-card lit-card">
         <p className="tw-label">Trial week</p>
         <div className="tw-price-row">

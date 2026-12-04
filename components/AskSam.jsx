@@ -1,4 +1,5 @@
 "use client";
+import AiSphere from "./AiSphere";
 import { useEffect, useRef, useState } from "react";
 import { useOnePop } from "../lib/onePop";
 import { usePathname } from "next/navigation";
@@ -161,19 +162,8 @@ export default function AskSam() {
   const pill = useRef(null);
   const list = useRef(null);
   const panel = useRef(null);
-  // The bento's liquid-metal ball greets you in the empty chat (owner, 3 Dec 2026: "this should be the liquid metal we
-  // have in bento"): the same three.js file, so it is already cached when the bento loaded it. Gone once the chat starts.
+  // The AI sphere greets you in the empty chat, the same loop as the bento ball (owner, 4 Dec 2026). Gone once the chat starts.
   const orb = useRef(null);
-  const empty = !msgs.length;
-  useEffect(() => {
-    const wrap = orb.current, el = wrap?.querySelector(".ask-ball");
-    if (!open || !empty || !el) return;
-    let kill = null, gone = false;
-    import(/* webpackIgnore: true */ "/vendor/bento3d-6.js").then(({ mount }) => { if (!gone) { try { kill = mount(el); } catch { /* no WebGL */ } } }).catch(() => {});
-    const splash = () => import("../lib/feel").then(({ feel }) => feel.tap()).catch(() => {});
-    wrap.addEventListener("b3d-splash", splash);
-    return () => { gone = true; kill?.(); wrap.removeEventListener("b3d-splash", splash); };
-  }, [open, empty]);
   const drag = useRef(null);
   // One peek per visit: a moment after the pill appears and the visitor has moved, it opens to "Ask Sam's AI" for a few
   // seconds, then folds back to "AI".
@@ -378,7 +368,7 @@ export default function AskSam() {
             </button>
           </header>
           <div ref={list} className="ask-list" aria-live="polite" onScroll={(e) => { if (performance.now() < auto.current) return; const el = e.currentTarget; follow.current = el.scrollHeight - el.clientHeight - el.scrollTop < 48; }}>
-            {msgs.length ? null : <div ref={orb} className="ask-orb" data-3d-zone="" aria-hidden="true"><div className="b3d ask-ball" /></div>}
+            {msgs.length ? null : <div ref={orb} className="ask-orb" data-3d-zone="" aria-hidden="true"><AiSphere className="ask-ball" /></div>}
             <p className="ask-msg is-ai ask-hello">Hi. Ask me about Sam's services, prices, process or past work.</p>
             {msgs.map((m, i) => (
               <div key={i} className={`ask-turn ${m.role === "user" ? "is-me" : "is-ai"}`}>

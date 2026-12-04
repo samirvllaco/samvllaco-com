@@ -11130,3 +11130,49 @@ html:not(.is-live) .ww-col, .ww:not(.is-on) .ww-col { animation-play-state: paus
    keep their quiet hover (dim-others on work cards, the arrow nudge). The hero work window has no hover. */
 :root:root:root :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap, .wk-feat)::before,
 :root:root:root :is(.hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-grid a, .ig-news, .wc-link, .work-card, .dir-card, .fap, .wk-feat)::after { content: none; display: none; }
+
+/* Generated media in use (owner, 4 Dec 2026: "now use them creatively"; his own images). Every loop is seamless: the AI
+   sphere is the Higgsfield clip he picked, the silk is drawn live (SilkLoop.jsx), the eclipse rim turns in CSS. */
+.ai-sphere { position: relative; display: block; overflow: hidden; border-radius: 50%; background: var(--gray-950) url(/media/ai-sphere.webp?v=1) center / cover no-repeat; }
+.ai-sphere video { display: block; width: 100%; height: 100%; object-fit: cover; }
+:root:root:root .bx2 .bs-ball.ai-sphere { width: 76%; box-shadow: 0 0 0 1px var(--alpha-white-10), 0 16px 40px -16px var(--alpha-black-80); }
+.ask-orb .ask-ball.ai-sphere { width: 88px; }
+@media (hover: hover) and (pointer: fine) {
+  .bs-socket:has(.bs-ball:hover)::after { opacity: 1; scale: 1; }
+  :root:root .bx2 .bx2-a:has(.bs-ball:hover)::after { opacity: 1; }
+}
+.hero-silk { display: none; }
+@media (min-width: 1100px) {
+  :root:root:root .hero-split > .hero-silk { display: block; grid-column: 2; grid-row: 1 / span 6; align-self: center; justify-self: start; z-index: 0; width: 190%; aspect-ratio: 1600 / 914; translate: -24% 6%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, var(--black) 60%, transparent 100%), linear-gradient(90deg, transparent 4%, var(--black) 24%); -webkit-mask-composite: source-in;
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, var(--black) 60%, transparent 100%), linear-gradient(90deg, transparent 4%, var(--black) 24%); mask-composite: intersect; }
+  :root:root:root .hero-split > .hero-silk.is-on { opacity: 1; }
+  .hero-silk canvas { display: block; width: 100%; height: 100%; }
+  :root:root:root .hero-split > .hero-show { position: relative; z-index: 1; }
+}
+/* Trial week eclipse: the black sphere sits behind the price card, its rim peeking round the card's edges; a light runs
+   round the rim once every 6 s (a rotating conic layer inside a ring mask, so frame 0 and the last frame match). */
+.tw-orb { display: none; }
+@media (min-width: 901px) {
+  :root:root .tw.tw-v2 { position: relative; }
+  :root:root .tw.tw-v2 > .tw-card { position: relative; z-index: 1; }
+  :root:root .tw.tw-v2 > .tw-orb { display: block; position: absolute; top: 50%; right: -100px; translate: 0 -50%; z-index: 0; width: 640px; aspect-ratio: 1; pointer-events: none; mix-blend-mode: screen;
+    background: url(/media/cta-sphere.webp?v=1) center / cover no-repeat;
+    -webkit-mask-image: radial-gradient(closest-side, var(--black) 78%, transparent 100%); mask-image: radial-gradient(closest-side, var(--black) 78%, transparent 100%); }
+  .tw-orb::before, .tw-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: tw-orb-turn 6s linear infinite; }
+  .tw-orb::after { background: conic-gradient(from 0deg, transparent 0deg 290deg, color-mix(in oklab, var(--blue-300) 60%, var(--white)) 340deg, transparent 360deg);
+    -webkit-mask-image: radial-gradient(closest-side, transparent 71%, var(--black) 73.5%, transparent 76%); mask-image: radial-gradient(closest-side, transparent 71%, var(--black) 73.5%, transparent 76%); }
+  .tw-orb::before { background: conic-gradient(from 0deg, transparent 0deg 270deg, var(--blue-500) 340deg, transparent 360deg); opacity: .55;
+    -webkit-mask-image: radial-gradient(closest-side, transparent 62%, var(--black) 73.5%, transparent 88%); mask-image: radial-gradient(closest-side, transparent 62%, var(--black) 73.5%, transparent 88%); }
+}
+@keyframes tw-orb-turn { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .tw-orb::before, .tw-orb::after { animation: none; opacity: 0; } }
+/* Services groups: a glass object under each group's title, floating slowly (6 s, up and back, so the loop never jumps).
+   Sits in the sticky head on wide screens; phones skip it. */
+.svc-glass { display: none; }
+@media (min-width: 861px) {
+  .svc-head .svc-glass { display: block; width: min(100%, 240px); height: auto; margin-top: 32px; animation: svc-float 6s ease-in-out infinite alternate; }
+  .svc-group:nth-of-type(even) .svc-head .svc-glass { animation-delay: -3s; }
+}
+@keyframes svc-float { from { translate: 0 -6px; rotate: -1.5deg; } to { translate: 0 6px; rotate: 1.5deg; } }
+@media (prefers-reduced-motion: reduce) { .svc-head .svc-glass { animation: none; } }

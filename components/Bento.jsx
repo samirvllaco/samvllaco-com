@@ -5,6 +5,7 @@ import CountUp from "./CountUp";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
 import { DesignPlay, BuildPlay } from "./BentoPlay";
+import AiSphere from "./AiSphere";
 import fs from "node:fs";
 import path from "node:path";
 import { ORBIT_CHIPS } from "../lib/orbit";
@@ -84,14 +85,14 @@ export default function Bento() {
             <h3>Design, code, SEO and audit</h3>
             <p>One senior designer from first call to handover. I build the front end too, set up SEO and audit what goes live.</p>
           </div>
-          {/* The ball: three.js liquid metal from BentoRun. It swells toward the pointer and ripples where you click or tap.
-              The ring in its well names every part of the work and turns slowly. */}
+          {/* The ball is the AI sphere (owner, 4 Dec 2026: Sam's glass sphere loop from Higgsfield replaces the three.js
+              liquid metal); a click opens Ask Sam's AI. The ring in its well names every part of the work and turns slowly. */}
           <div className="bs-socket" aria-hidden="true">
             <svg className="bs-ring" viewBox="0 0 200 200">
               <defs><path id="bs-ring-p" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
               <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
             </svg>
-            <div className="bs-ball b3d" data-3d="metal" />
+            <AiSphere className="bs-ball" />
             <span className="bs-tip">Ask my AI</span>
           </div>
           <ul className="sr-only" aria-label="What I cover">{ORBIT_CHIPS.map((t) => <li key={t}>{t}</li>)}</ul>

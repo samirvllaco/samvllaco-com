@@ -13,6 +13,10 @@ export const metadata = {
   alternates: { canonical: "/services/" },
 };
 
+// One glass object per group (owner, 4 Dec 2026), made from Sam's glass ring image: panes for design, a slab for
+// development, a lens for SEO and audits, cards for marketing. Clear backgrounds, so they sit on dark and white bands.
+const GLASS = { design: ["glass-panes", 440, 344], development: ["glass-slab", 440, 321], seo: ["glass-lens", 440, 372], marketing: ["glass-cards", 440, 288] };
+
 export default function Services() {
   return (
     <div className="wrap page svc">
@@ -55,6 +59,8 @@ export default function Services() {
             <span className="sv-n" aria-hidden="true">{String(gi + 1).padStart(2, "0")}</span>
             <h2 id={`svc-${g.id}`}>{g.title}</h2>
             <p>{g.blurb}</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {GLASS[g.id] ? <img className="svc-glass" src={`/media/${GLASS[g.id][0]}.webp?v=1`} width={GLASS[g.id][1]} height={GLASS[g.id][2]} alt="" loading="lazy" decoding="async" /> : null}
           </div>
           <ul className="svc-list">
             {g.items.map((it) => (
