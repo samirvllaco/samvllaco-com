@@ -5863,17 +5863,17 @@ html.on-light .edge-blur { opacity: 0; }
    and active page; when they scroll up show full navigation again"). Desktop floating bar only; phones already show
    just the photo, the call and the menu. */
 @media (min-width: 1261px) {
-  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:hover) { max-width: 560px; }
-  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:hover):not(:has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current)) { max-width: 340px; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:hover) .head-nav > a:not([aria-current]),
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:hover) .head-nav > .mega-wrap:not(:has(.mega-btn.is-current)) { display: none; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:hover) .head-nav { animation: nav-compact .35s var(--ease-out) both; }
+  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:has(:focus-visible)) { max-width: 560px; }
+  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:has(:focus-visible)):not(:has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current)) { max-width: 340px; }
+  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav > a:not([aria-current]),
+  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav > .mega-wrap:not(:has(.mega-btn.is-current)) { display: none; }
+  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav { animation: nav-compact .35s var(--ease-out) both; }
 }
 @keyframes nav-compact { from { opacity: 0; } to { opacity: 1; } }
 /* Expanding back (scrolling up, or hovering the compact bar): the links wait until the bar has its width, so they never
    sit over "Sam" or get cut at the edge while it grows (owner, 2 Dec 2026: "fix bug", Sam overlapping Insights). */
 @media (min-width: 1261px) {
-  html.is-scrolled:not(.is-down) .site-header .head-nav > :is(a, .mega-wrap), html.is-scrolled .site-header .head-row:hover .head-nav > :is(a, .mega-wrap) { animation: nav-expand .5s var(--ease-out) both; }
+  html.is-scrolled:not(.is-down) .site-header .head-nav > :is(a, .mega-wrap), html.is-scrolled .site-header .head-row:has(:focus-visible) .head-nav > :is(a, .mega-wrap) { animation: nav-expand .5s var(--ease-out) both; }
 }
 @keyframes nav-expand { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .site-header .head-nav > :is(a, .mega-wrap) { animation: none !important; } }
@@ -6217,9 +6217,9 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
 /* Compact header: the page you are on sits right next to the name with a hairline between them, "Sam | Work"
    (owner, 28 Nov 2026: "put Work closer to Sam and add | to make the UI better and more compact"). */
 @media (min-width: 1261px) {
-  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:hover):has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current) { grid-template-columns: auto auto 1fr; max-width: 460px; column-gap: 12px; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:hover) .head-nav { background: none; padding: 0; gap: 0; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:hover) .head-nav:has(> a[aria-current], .mega-btn.is-current)::before { content: ""; flex: none; width: 1px; height: 20px; margin-right: 4px; background: rgba(245, 245, 247, .2); }
+  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current) { grid-template-columns: auto auto 1fr; max-width: 460px; column-gap: 12px; }
+  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav { background: none; padding: 0; gap: 0; }
+  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav:has(> a[aria-current], .mega-btn.is-current)::before { content: ""; flex: none; width: 1px; height: 20px; margin-right: 4px; background: rgba(245, 245, 247, .2); }
 }
 
 /* Footer parallax (owner, 28 Nov 2026, like digitalmakers.nl/about-us). FootParallax.jsx sets --fp while the footer
@@ -10844,3 +10844,12 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 @media (max-width: 1023px) { .sv-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sv-steps > li:nth-child(2)::after { display: none; } }
 @media (max-width: 560px) { .sv-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; } .sv-steps > li::after { display: none; } .svc-head .sv-n { font-size: 3rem; line-height: 3rem; margin-bottom: 12px; } }
 @media (hover: hover) and (pointer: fine) { :root:root .sv-steps:has(.sv-step:hover) .sv-step:not(:hover) :is(.sv-step-t, .sv-step-p, .sv-step-c, .sv-step-n) { color: var(--gray-500); transition: color .25s var(--ease-out); } }
+/* Loom feedback, 4 Dec 2026 ("all the models have an index of 999 so they are on top always and nothing gets broken"):
+   one overlay layer for every menu, popover and panel that opens over the page. */
+:root { --z-overlay: 999; }
+html.mega-open .site-header, .crumbs:has(.crumb-home:hover, .crumb-home:focus-within) { z-index: var(--z-overlay); }
+.crumb-pop, .tb-all-panel, .at-menu, .fx-tip { z-index: var(--z-overlay); }
+/* An open menu dims the page under it, so no heading shows through the gap between the floating bar and the panel. */
+html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; bottom: 0; width: auto; height: auto; opacity: 1; z-index: calc(var(--z-overlay) - 1); background: color-mix(in srgb, var(--bg) 64%, transparent); pointer-events: none; animation: mx-dim .2s var(--ease-out) both; }
+@keyframes mx-dim { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html.mega-open body::after { animation: none; } }

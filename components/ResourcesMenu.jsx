@@ -48,7 +48,7 @@ export default function ResourcesMenu() {
                 <li key={c.key}>
                   <Link prefetch={false} href={c.href} aria-current={path === c.href ? "page" : undefined} onClick={close}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <span className="mx-thumb"><img src={c.img} width="800" height="500" alt="" loading="lazy" decoding="async" /></span>
+                    <span className="mx-thumb"><img src={c.img} width="800" height="500" alt="" loading="eager" decoding="async" /></span>
                     <span><b>{c.name}{c.tag ? <span className="mega-pdf mega-gold">{c.tag}</span> : null}</b></span>
                   </Link>
                 </li>

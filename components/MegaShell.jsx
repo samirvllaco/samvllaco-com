@@ -26,6 +26,15 @@ export default function MegaShell({ id, label, href, children }) {
   const path = usePathname();
 
   useEffect(() => { setOpen(false); }, [path]);
+  // Build the panel as soon as the pointer reaches the header, so its pictures are in before it opens; a panel built on
+  // the first hover showed empty thumbnails (Loom feedback, 4 Dec 2026).
+  useEffect(() => {
+    const row = wrap.current?.closest(".head-row");
+    if (!row || built) return;
+    const warm = () => setBuilt(true);
+    row.addEventListener("pointerenter", warm, { once: true });
+    return () => row.removeEventListener("pointerenter", warm);
+  }, [built]);
   useEffect(() => {
     if (open) {
       clearTimeout(hideT.current); handoff.current = false;
