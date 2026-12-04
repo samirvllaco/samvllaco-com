@@ -70,7 +70,7 @@ const Shot = ({ s }) => (s.video ? (
   <span className="case-tall" tabIndex={0} aria-label={`${s.alt}, a long page you can scroll`}><img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" /></span>
 ) : (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
+  <img src={s.src} srcSet={s.m ? `${s.m} 1000w, ${s.src} ${s.fw}w` : undefined} sizes={s.m ? "(max-width: 1100px) 100vw, 928px" : undefined} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
 ));
 
 function MoreWork({ others }) {
@@ -124,9 +124,18 @@ export default function CaseStudy({ params }) {
     if (sizes[k % slots] < 3) { sizes[k % slots]++; left--; }
   }
   const chunks = [];
+  if (ms.some((m) => m.after)) {
+    // Screens that name the section they belong to (`after`) sit right under it (owner, 4 Dec 2026: the mockups follow
+    // the text they illustrate).
+    const ids = ["about", "problem", "approach", "tradeoffs", ...st.chapters.map((c) => c.id), "motion", "system"];
+    ids.forEach((id) => chunks.push(ms.filter((m) => m.after === id)));
+    const rest = ms.filter((m) => !ids.includes(m.after));
+    for (let k = 0; k < rest.length; k += 3) chunks.push(rest.slice(k, k + 3));
+  } else {
   for (let k = 0, at = 0; k < slots; at += sizes[k], k++) chunks.push(ms.slice(at, at + sizes[k]));
   const rest = ms.slice(sizes.reduce((a, b) => a + b, 0));
   for (let k = 0; k < rest.length; k += 3) chunks.push(rest.slice(k, k + 3));
+  }
   const bandLayout = (g) => (g.length === 2 && STD(g[0]) && STD(g[1]) ? ["case-shot is-half", "case-shot is-half"] : shotLayout(g));
   const Band = ({ i: n }) => (chunks[n] && chunks[n].length ? (
     <div className="case-section case-band" id={n === 0 ? "case-study" : undefined}>
@@ -165,7 +174,7 @@ export default function CaseStudy({ params }) {
         <video src={w.fullVideo} poster={w.big} muted loop playsInline autoPlay preload="metadata" disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-label={`${w.title} animated preview`} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={w.big} width={w.w} height={w.h} alt={w.alt} fetchPriority="high" />
+        <img src={w.big} srcSet={w.bigW ? `${w.small} ${w.smallW}w, ${w.big} ${w.bigW}w` : undefined} sizes={w.bigW ? "(max-width: 1100px) 100vw, 928px" : undefined} width={w.w} height={w.h} alt={w.alt} fetchPriority="high" />
       )}
       </span>
       <i className="case-hero-sheen" aria-hidden="true" />
@@ -308,6 +317,16 @@ export default function CaseStudy({ params }) {
                       <h3>{pt.title}</h3>
                       <p>{pt.text}</p>
                     </article>
+                  ))}
+                </div> : null}
+                {/* The original annotated slides, exactly as they are in the design file (owner, 4 Dec 2026: "original
+                    screens with annotations should be added 1:1 ... people should see my way of thinking"). */}
+                {c.shots && c.shots.length ? <div className="case-shots">
+                  {c.shots.map((sh) => (
+                    <figure className="case-shot is-full" key={sh.src}>
+                      <Shot s={sh} />
+                      <figcaption>{sh.cap}</figcaption>
+                    </figure>
                   ))}
                 </div> : null}
               </section>
