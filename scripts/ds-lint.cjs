@@ -168,6 +168,8 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
           while ((n = w.nextNode())) { if (!n.textContent.trim() || !vis(n.parentElement)) continue; const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) { if (!q.height) continue; top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } }
           // Controls at the foot (buttons, fields) count as content too.
           for (const c of e.querySelectorAll("a.hero2-btn, .hire-msg a, button, input, textarea, select")) { if (!vis(c)) continue; const q = c.getBoundingClientRect(); top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); }
+          /* filled panels inside the card (rows with their own background) are the visible edge, not their text (contrast checker rows, 4 Dec 2026) */
+          for (const c of e.querySelectorAll(":scope > * > li, :scope > ul > li, :scope > ol > li")) { if (!vis(c) || getComputedStyle(c).backgroundColor === "rgba(0, 0, 0, 0)") continue; const q = c.getBoundingClientRect(); top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); }
           if (!isFinite(top)) continue;
           const r = e.getBoundingClientRect(), gt = top - r.top, gb = r.bottom - bot;
           if (Math.abs(gt - gb) > 6 && gb > gt) out.push(["card-padding", (e.className || e.tagName).toString().slice(0, 40), `top ${Math.round(gt)}px, bottom ${Math.round(gb)}px`]);
@@ -195,7 +197,7 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
       for (const [rule, where, what] of r) found.push({ rule, u, w: vw.width, where, what });
       // card-dim: hover the first card of each grid of picture link cards; the second card must change.
       if (vw.width >= 1024) {
-        const grids = await p.$$eval("main :is(ul, ol, div)", (els) => els.map((g, i) => { const kids = [...g.children].filter((k) => k.offsetWidth > 120 && (k.matches("a[href]") || k.querySelector(":scope > a[href]")) && k.querySelector("img, svg")); if (kids.length < 2 || kids.length !== g.children.length || g.closest(".hero-show, .hire-msg")) return null; /* a showcase and message choices, not card grids */ g.dataset.dimProbe = i; return i; }).filter((x) => x !== null));
+        const grids = await p.$$eval("main :is(ul, ol, div)", (els) => els.map((g, i) => { const kids = [...g.children].filter((k) => k.offsetWidth > 120 && (k.matches("a[href]") || k.querySelector(":scope > a[href]:not(.hero2-btn)")) && k.querySelector("img, svg:not(.hero2-btn svg)") /* offer cards with their own button are not link cards (EAA plans, 4 Dec 2026) */); if (kids.length < 2 || kids.length !== g.children.length || g.closest(".hero-show, .hire-msg")) return null; /* a showcase and message choices, not card grids */ g.dataset.dimProbe = i; return i; }).filter((x) => x !== null));
         for (const gi of grids.slice(0, 8)) {
           const g = `[data-dim-probe="${gi}"]`;
           const snap = () => p.$eval(g, (el) => { const k = el.children[1]; const t = k.querySelector("h3, [class*=title], [class*=-t]") || k; const im = k.querySelector("img, svg"); return [getComputedStyle(t).color, getComputedStyle(im).filter, getComputedStyle(k).opacity, getComputedStyle(im).opacity].join("|"); });

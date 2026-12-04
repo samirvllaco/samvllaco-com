@@ -41,7 +41,7 @@ export default function RvWindow({ src, height, alt, label, frames, at }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} width="720" height={height} alt={alt} loading="lazy" decoding="async" />
         {frames ? (
-          <div className="eb-rv-steps" style={{ top: `${at[0]}%`, height: `${at[1]}%` }} aria-hidden="true">
+          <div className="eb-rv-steps" data-track="" style={{ top: `${at[0]}%`, height: `${at[1]}%` }} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {frames.map((f) => <img key={f} src={f} width="720" height="320" alt="" loading="lazy" decoding="async" />)}
           </div>
