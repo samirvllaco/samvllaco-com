@@ -436,7 +436,7 @@ export default function Ebook() {
               <li><i className="ef-dot ef-s" aria-hidden="true" /><span><b>Designers</b> stop fixing the same habits by hand.</span></li>
             </ul>
             <div className="ef-cta">
-              <Buy label={<>Get the book <span className="eb-pill">{PRICE}</span></>} />
+              <Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} />
               <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Not happy? Full refund.</span></p>
             </div>
           </div>
@@ -504,7 +504,7 @@ export default function Ebook() {
               <li data-i="file">DESIGN.md, SCORECARD.md, PROMPTS.md, UX-LAWS.md</li>
               <li data-i="repeat">Lifetime updates, every week</li>
             </ul>
-            <Buy label={<>Get the book <span className="eb-pill">{PRICE}</span></>} />
+            <Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} />
             <p className="eb-pk-small">One-time purchase. Downloadable files you can keep and reuse.</p>
           </article>
           <article className="eb-pk-card dark-island">
@@ -599,7 +599,7 @@ export default function Ebook() {
         <Faq items={FAQ.map(([q, a]) => ({ q, a }))} a="Questions" b="before you buy" bg="#0e0e10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="faq-photo eb-faq-cov" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" />
-          <p className="faq-go"><Buy label={<>Get the book <span className="eb-pill">{PRICE}</span></>} /></p>
+          <p className="faq-go"><Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} /></p>
           <p className="faq-mail">Or email me at <b>{EMAIL}</b></p>
         </Faq>
       </div>
