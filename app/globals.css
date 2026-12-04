@@ -11411,3 +11411,16 @@ html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-s
 /* the footer line stays readable over the bright glow */
 .ask-foot { transition: color .4s var(--ease-out), text-shadow .4s var(--ease-out); }
 :root:root .ask-panel.is-thinking .ask-foot { color: var(--gray-50); text-shadow: 0 1px 8px var(--alpha-black-70), 0 0 2px var(--alpha-black-60); }
+/* Mega menu veil (owner, 4 Dec 2026: "when mega menu opens blur the hero creatively"): while Services or Resources is
+   open, the page under the header goes out of focus progressively, four backdrop blurs (2, 6, 14, 24px) stacked
+   with masks so the blur is deepest right under the menu and eases off down the screen, with a soft dim and a faint
+   brand-blue light falling from the menu. Opacity only, 250ms in step with the menu; never takes clicks. */
+.mega-veil { position: fixed; inset: 0; z-index: 94; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s var(--ease-out), visibility 0s linear .25s;
+  background: radial-gradient(70% 45% at 50% 0%, var(--alpha-blue-20), transparent 70%), linear-gradient(to bottom, color-mix(in srgb, var(--gray-950) 55%, transparent), color-mix(in srgb, var(--gray-950) 25%, transparent) 70%); }
+html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity .25s var(--ease-out), visibility 0s; }
+.mega-veil i { position: absolute; inset: 0; }
+.mega-veil i:nth-child(1) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.mega-veil i:nth-child(2) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask: linear-gradient(to bottom, var(--black) 0 45%, transparent 85%); mask: linear-gradient(to bottom, var(--black) 0 45%, transparent 85%); }
+.mega-veil i:nth-child(3) { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask: linear-gradient(to bottom, var(--black) 0 30%, transparent 65%); mask: linear-gradient(to bottom, var(--black) 0 30%, transparent 65%); }
+.mega-veil i:nth-child(4) { -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); -webkit-mask: linear-gradient(to bottom, var(--black) 0 18%, transparent 45%); mask: linear-gradient(to bottom, var(--black) 0 18%, transparent 45%); }
+@media (prefers-reduced-transparency: reduce) { .mega-veil i { display: none; } }

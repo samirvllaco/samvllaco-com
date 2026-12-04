@@ -18,6 +18,9 @@ const NAV = MAIN_NAV.filter((n) => !n.menu);
 
 export default function Header() {
   return (
+    <>
+    {/* Progressive blur under an open big menu (owner, 4 Dec 2026: "when mega menu opens blur the hero creatively"). */}
+    <div className="mega-veil" aria-hidden="true"><i /><i /><i /><i /></div>
     <header className="site-header">
       <HeaderScroll />
       {/* Top bar (senior designer's Loom, 30 Nov 2026: "a shorter title and an action button that is low-opacity white,
@@ -54,5 +57,6 @@ export default function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }
