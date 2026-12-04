@@ -23,6 +23,11 @@ export default function ToolAll({ count, children }) {
     const left = ref.current.getBoundingClientRect().left + pn.offsetLeft, right = left + pn.offsetWidth;
     const dx = left < lo ? lo - left : right > hi ? hi - right : 0;
     pn.style.translate = dx ? `${Math.round(dx)}px 0` : "none";
+    // Open downward when the space above (under the floating header) is too short, so the header never covers the top
+    // rows (polish, 4 Dec 2026: Photoshop and Illustrator sat under the header bar).
+    const hd = document.querySelector(".site-header .head-row")?.getBoundingClientRect().bottom || 0;
+    const room = ref.current.getBoundingClientRect().top - Math.max(hd, 0) - 24;
+    ref.current.classList.toggle("is-down", pn.offsetHeight > room);
   };
   useEffect(() => {
     if (!open) return;
