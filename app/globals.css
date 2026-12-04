@@ -10853,3 +10853,11 @@ html.mega-open .site-header, .crumbs:has(.crumb-home:hover, .crumb-home:focus-wi
 html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; bottom: 0; width: auto; height: auto; opacity: 1; z-index: calc(var(--z-overlay) - 1); background: color-mix(in srgb, var(--bg) 64%, transparent); pointer-events: none; animation: mx-dim .2s var(--ease-out) both; }
 @keyframes mx-dim { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html.mega-open body::after { animation: none; } }
+/* Centred heads (Loom feedback, 4 Dec 2026: "center the review ... one designer for the whole product, center it as well"):
+   the reviews head (title, lede, score) and the bento title sit on the page centre; the review arrows keep the right edge. */
+:root:root:root:root .bx2 .bx-title { text-align: center; }
+#reviews > h2, #reviews > .bx-lede { text-align: center; margin-inline: auto; }
+#reviews > .tm-bar { display: grid; grid-template-columns: 1fr auto 1fr; }
+#reviews > .tm-bar > .tm-score { grid-column: 2; }
+#reviews > .tm-bar > :last-child:not(.tm-score) { grid-column: 3; justify-self: end; }
+@media (max-width: 720px) { #reviews > .tm-bar { grid-template-columns: 1fr; justify-items: center; } #reviews > .tm-bar > :is(.tm-score, :last-child) { grid-column: 1; justify-self: center; } }
