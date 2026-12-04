@@ -10685,7 +10685,7 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .fx-res-l { font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
 .fx-res-l::first-letter { text-transform: uppercase; }
 .fx-res-n { font-size: 2.5rem; line-height: 3rem; font-weight: 500; letter-spacing: -.035em; color: var(--text); font-variant-numeric: tabular-nums; }
-.fx-res-n span { color: var(--blue-300); }
+.fx-res-n span { color: inherit; } /* no blue on the unit (owner, 4 Dec 2026: "dont highlight with blue") */
 .fx-res-t { font-size: .9375rem; line-height: 1.5rem; color: var(--muted); }
 .fx-res-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
 .fx-res-foot p { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
