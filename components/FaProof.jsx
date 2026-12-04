@@ -9,7 +9,9 @@ import { reduced } from "../lib/motion";
 // should auto-move by itself"); a click on a tab opens it and restarts its timer; reduced motion never rotates.
 const MS = 7000;
 
-export default function FaProof({ items, logos, work = [] }) {
+export default function FaProof({ items, logos, work = [], wall = [] }) {
+  // wall: the panel sits left of the form (owner, 4 Dec 2026). The screen wall behind it is gone ("don't use this image
+  // in bg"); the panel keeps its own review, work shot, tabs and logos.
   const [i, setI] = useState(0);
   const [run, setRun] = useState(0);
   const hold = false;
@@ -22,7 +24,7 @@ export default function FaProof({ items, logos, work = [] }) {
   }, [i, run, hold, items.length]);
   const it = items[i];
   return (
-    <aside className="fap" aria-label="What clients say">
+    <aside className={`fap${wall.length ? " has-wall" : ""}`} aria-label="What clients say">
       <p className="fap-k"><span>What clients say</span><span className="fap-k-r"><b>5.0</b> from 200+ reviews</span></p>
       <div className="fap-qs">
         {items.map((t) => (

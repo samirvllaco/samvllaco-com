@@ -1,7 +1,7 @@
 import FreeAuditForm from "../../components/FreeAuditForm";
-import WorkWall from "../../components/WorkWall";
+import FaProof from "../../components/FaProof";
 import { share } from "../../lib/seo";
-import { LOGOS, WALL_SHOTS } from "../../lib/proof";
+import { PROOF, LOGOS, WORKSHOTS, WALL_SHOTS } from "../../lib/proof";
 
 // The work wall on the left (owner, 4 Dec 2026): real case study screens drifting on a tilted plane, the rating and the
 // logos at its foot. It replaces the proof panel (reviews, work and logos) of 1 Dec.
@@ -34,7 +34,7 @@ export default function FreeAudit() {
         <li><b>3</b><span><strong>You get a Loom</strong><small>What to fix first, and how. Keep it and use it.</small></span></li>
       </ol>
     </div>
-    <WorkWall shots={WALL_SHOTS} logos={LOGOS} />
+    <FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} wall={WALL_SHOTS} />
     </div>
   );
 }
