@@ -89,7 +89,8 @@ const WALL_OFF = ["/tools/", "/slop-score/", "/book/", "/free-audit/", "/work/",
 // Two footers (owner, 28 Nov 2026: "be consistent, have 2 types of footer, long and short; all shorts should look the
 // same, balanced left and right, easy on the eyes"). Long: the wall, the top line, the site map, the bottom line.
 // Short (these pages): only the top line (Sam left, availability and the call right) and the bottom line.
-const SHORT = WALL_OFF;
+// About takes the short footer too (owner, 4 Dec 2026: "use minimal footer in about").
+const SHORT = [...WALL_OFF, "/about/"];
 // Single articles get the short footer and no closing call either (owner, 28 Nov 2026: "use the short version of the
 // footer and no CTA on single blog").
 const SHORT_SUB = ["/writing/"];
