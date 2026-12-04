@@ -1,7 +1,8 @@
 // Where Whop sends buyers after paying for a review (?plan=personal or ?plan=complete).
 // The plan line and confetti run in the browser; the rest is static, so the first frame never moves.
 import Link from "next/link";
-import { PlanLine, Confetti, DetailsForm } from "../../../components/ReviewThanks";
+import { PlanLine, DetailsForm } from "../../../components/ReviewThanks";
+import TrophyBurst from "../../../components/TrophyBurst";
 import CopyEmailInline from "../../../components/HirePanelCopy";
 
 export const metadata = {
@@ -20,8 +21,9 @@ const STEPS = [
 export default function ReviewThanks() {
   return (
     <div className="wrap page pg rv-ty">
-      <Confetti />
+      {/* The trophy burst replaces the side confetti here (owner, 4 Dec 2026: "use it on 3"); one celebration, not two. */}
       <header className="ph">
+        <TrophyBurst size={160} label="Review booked" />
         <div className="rv-me">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/me/ai/ai5-112.webp?v=1" width="112" height="112" alt="Sam Vllaco" fetchPriority="high" />

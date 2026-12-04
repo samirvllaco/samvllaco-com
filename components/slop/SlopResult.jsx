@@ -5,6 +5,7 @@ import CopyBlock, { CopyButton } from "../CopyBlock";
 import { copyText } from "../../lib/copy";
 import { useTurnstile, track } from "./useTurnstile";
 import { CATS, SLOP, LABELS } from "../../slopscore/config";
+import TrophyBurst from "../TrophyBurst";
 import { PERSONAL_REVIEW_URL, REVIEW_URL, LEADS_ENDPOINT, EMAIL } from "../../lib/site";
 import { play, buzz } from "../../lib/delight";
 import { confetti } from "../../lib/confetti";
@@ -316,6 +317,13 @@ export default function SlopResult() {
           <p className="sx-lab">{r.label}</p>
         </div>
         <div className="sx-ver">
+          {/* A site that scores Designed (20 or under) earns the trophy burst (owner, 4 Dec 2026: "use it on 1"). */}
+          {r.score <= LABELS[0][0] ? (
+            <div className="sx-award">
+              <TrophyBurst size={128} label={`${LABELS[0][1]} badge`} />
+              <p><b>{LABELS[0][1]} badge</b><span>Score {LABELS[0][0]} or under: this site reads as designed, not generated.</span></p>
+            </div>
+          ) : null}
           <p className="sx-verdict">{r.verdict}</p>
           <p className="sx-meta">{r.domain} · scanned {when(r.created_at)} · lower is better · <a href={`/slop-score/?url=${encodeURIComponent(r.url)}`}>Rescan</a></p>
 

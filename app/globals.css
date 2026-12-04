@@ -11283,3 +11283,63 @@ html.head-measure .site-header, html.head-measure .site-header * { transition: n
 @media (min-width: 720px) { :root:root:root:root .bx2 .bx2-y .bp2-card { width: 216px; } }
 .bp2-out > span { font-family: var(--font-body, inherit); font-weight: 400; }
 @media (max-width: 719px) { :root:root:root:root .bx2 .bx2-y .bp2 { justify-items: start; } }
+/* Trophy badge burst (owner, 4 Dec 2026, after Adrian Kuleszo's kitesmotion clip; TrophyBurst.jsx): Slop Score
+   "Designed" result and the review thank-you page. Site blues instead of the clip's violet, pink and gold, a silver
+   trophy. Transform and opacity only; the hidden start state needs JS (html.js), so without JS the badge just shows. */
+:root .tb.tb { overflow: visible; }
+.tb { position: relative; display: inline-grid; place-items: center; width: var(--tb); height: var(--tb); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.tb:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 4px; border-radius: var(--r-sm); }
+.tb > span, .tb-float > span { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.tb-badge { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 24px var(--alpha-black-50)) drop-shadow(0 0 24px var(--alpha-blue-35)); }
+.tb-s-sky { stop-color: var(--blue-300); } .tb-s-blue { stop-color: var(--blue-500); } .tb-s-blue4 { stop-color: var(--blue-400); }
+.tb-s-deep { stop-color: var(--blue-900); } .tb-s-white { stop-color: var(--white); } .tb-s-silver { stop-color: var(--gray-300); } .tb-s-steel { stop-color: var(--gray-600); }
+.tb-fan { opacity: .5; }
+.tb-line { fill: none; stroke: var(--alpha-white-50); stroke-width: 1.5; }
+.tb-shield { fill: var(--blue-300); }
+.tb-hi { fill: var(--white); opacity: .7; }
+.tb-star { fill: var(--white); }
+.tb-cup, .tb-back, .tb-star { transform-box: fill-box; transform-origin: center; }
+.tb-rays { inset: -28% !important; opacity: 0; }
+.tb-rays svg { width: 100%; height: 100%; fill: var(--blue-300); filter: blur(1px); }
+.tb-ring { inset: 6% !important; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--blue-300), 0 0 24px var(--alpha-blue-45); opacity: 0; }
+.tb-dark { inset: 4% !important; border-radius: 50%; background: radial-gradient(circle, transparent 0 22%, var(--gray-950) 46%); filter: blur(8px); opacity: 0; }
+.tb-shine, .tb-dark { position: absolute; }
+.tb-shine { inset: 16% !important; overflow: hidden; border-radius: 50%; }
+.tb-shine::before { content: ""; position: absolute; inset: -20% auto -20% 0; width: 40%; background: linear-gradient(105deg, transparent, var(--alpha-white-50), transparent); transform: translateX(-160%) rotate(12deg); }
+.tb-conf i { position: absolute; left: 50%; top: 50%; width: 6px; height: 10px; border-radius: 1px; opacity: 0; }
+.tb-conf .c0 { background: var(--blue-300); } .tb-conf .c1 { background: var(--blue-550); } .tb-conf .c2 { background: var(--white); } .tb-conf .c3 { background: var(--blue-400); }
+.tb-sparks i { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; background: var(--white); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+/* waiting to play: a dark blurred silhouette at .6 */
+html.js .tb:not(.is-on):not(.is-done) .tb-pop { opacity: 0; transform: scale(.6); }
+/* the burst, timed to the footage */
+.tb.is-on .tb-pop { animation: tb-pop 1.1s cubic-bezier(.33, 1, .68, 1) both; }
+.tb.is-on .tb-dark { animation: tb-dark 1.1s cubic-bezier(.33, 1, .68, 1) both; }
+.tb.is-on .tb-back { animation: tb-back .8s .2s cubic-bezier(.23, 1, .32, 1) both; }
+.tb.is-on .tb-cup { animation: tb-cup .55s .35s cubic-bezier(.34, 1.4, .64, 1) both; }
+.tb.is-on .tb-star { animation: tb-twinkle .6s 1s cubic-bezier(.23, 1, .32, 1) both; }
+.tb.is-on .tb-ring { animation: tb-ring .8s .8s cubic-bezier(.23, 1, .32, 1) both; }
+.tb.is-on .tb-shine::before { animation: tb-shine .7s 1.2s cubic-bezier(.65, 0, .35, 1) both; }
+.tb:is(.is-on, .is-done) .tb-rays { opacity: .4; transition: opacity .6s .8s var(--ease-out); animation: tb-spin 20s linear infinite; }
+.tb.is-done .tb-float { animation: tb-float 3s ease-in-out infinite; }
+.tb.is-done .tb-sparks i { animation: tb-spark 2.4s var(--d) ease-in-out infinite; }
+html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-state: paused; }
+@keyframes tb-pop { 0% { opacity: 0; transform: scale(.6) rotate(-40deg); } 18% { opacity: 1; transform: scale(.6) rotate(-40deg); } 50% { transform: scale(1.08) rotate(4deg); } 70% { transform: scale(.97) rotate(-1deg); } 86% { transform: scale(1.01) rotate(0deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes tb-dark { 0%, 18% { opacity: 1; transform: scale(.9); } 70%, 100% { opacity: 0; transform: scale(3); } }
+@keyframes tb-back { from { transform: rotate(35deg) scale(.9); } to { transform: none; } }
+@keyframes tb-cup { from { opacity: 0; transform: translateY(40px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes tb-twinkle { 0% { transform: scale(0) rotate(-90deg); } 70% { transform: scale(1.3); } 100% { transform: none; } }
+@keyframes tb-ring { from { opacity: .9; transform: scale(.85); } to { opacity: 0; transform: scale(1.6); } }
+@keyframes tb-shine { from { transform: translateX(-160%) rotate(12deg); } to { transform: translateX(360%) rotate(12deg); } }
+@keyframes tb-spin { to { transform: rotate(360deg); } }
+@keyframes tb-float { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+@keyframes tb-spark { 0%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0); } 40% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); } 70% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.4) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tb :is(.tb-pop, .tb-dark, .tb-back, .tb-cup, .tb-star, .tb-ring, .tb-shine::before, .tb-rays, .tb-float, .tb-sparks i) { animation: none !important; }
+  .tb.is-done .tb-pop { opacity: 1; transform: none; animation: tb-fade .4s both !important; }
+}
+@keyframes tb-fade { from { opacity: 0; } to { opacity: 1; } }
+.sx-award { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.sx-award p { display: grid; gap: 4px; margin: 0; }
+.sx-award b { font-size: 1rem; line-height: 1.5rem; font-weight: 500; color: var(--content-primary); }
+.sx-award span { font-size: .875rem; line-height: 1.25rem; color: var(--content-secondary); }
+.rv-ty .ph > .tb { margin: 0 0 32px -16px; }
