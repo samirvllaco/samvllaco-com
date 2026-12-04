@@ -162,7 +162,6 @@ export default function WorkGrid({ cap = false, feat = null }) {
               role="tab"
               type="button"
               aria-selected={tab === t.id}
-              aria-pressed={tab === t.id}
               aria-controls="work-panel"
               tabIndex={tab === t.id ? 0 : -1}
               onClick={() => pick(() => setTab(tab === t.id ? "all" : t.id))}
