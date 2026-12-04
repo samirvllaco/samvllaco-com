@@ -11483,7 +11483,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 /* Case study emblem (owner, 4 Dec 2026, Higgsfield 3D objects): a cut-out 3D object of the product sits before the
    title, one cap-height and a half tall, on the title's centre line. Banking (card), room editor (sofa), golf (ball). */
 .case-title { display: flex; align-items: center; gap: 16px; font-size: clamp(2.25rem, 5vw, 3.5rem); }
-.case-emblem { flex: none; width: 1.4em; height: 1.4em; margin: -.2em 0; filter: drop-shadow(0 12px 20px var(--alpha-black-50)); }
+.case-emblem { flex: none; width: 1.6em; height: 1.6em; margin: -.2em -.1em -.2em -.25em; } /* dark glass reads on its own; a shadow only muddies it (owner, 4 Dec 2026) */
 @media (max-width: 640px) { .case-title { gap: 12px; font-size: 2rem; } }
 
 /* Design and Build headers keep the small label beside the restored icon tile; the label centres on the 40px tile

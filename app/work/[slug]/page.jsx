@@ -192,9 +192,9 @@ export default function CaseStudy({ params }) {
         <header className="case-head" id="intro">
           <p className="case-eyebrow">Case study{st ? ` · ${st.kind}` : ""}</p>
           {/* A 3D emblem of the product beside the title (owner, 4 Dec 2026: the Higgsfield objects, option (a)), recoloured
-              to the brand blue and cut out (public/work/emblem/). Decorative. */}
+              to the brand blue and cut out (public/work/emblem/); clear iridescent glass since 4 Dec 2026 (scripts/glass-assets.py). Decorative. */}
           {EMBLEM[w.slug] ? (
-            <div className="case-title"><img className="case-emblem" src={`/work/emblem/${EMBLEM[w.slug]}-192.webp?v=1`} width="96" height="96" alt="" aria-hidden="true" fetchPriority="low" /><h1>{w.title}</h1></div>
+            <div className="case-title"><img className="case-emblem" src={`/work/emblem/${EMBLEM[w.slug]}-192.webp?v=2`} width="96" height="96" alt="" aria-hidden="true" fetchPriority="low" /><h1>{w.title}</h1></div>
           ) : <h1>{w.title}</h1>}
           <p className="lede">{w.sub}</p>
           <p className="work-tags case-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p>
