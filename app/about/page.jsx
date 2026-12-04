@@ -91,7 +91,7 @@ export default function About() {
           <div className="ab-work-all">
             <p className="ab-work-all-k">{WORK.length} projects</p>
             <p className="ab-work-all-t">SaaS, dashboards, fintech, marketplaces, law firms and mobile apps, each with the problem and how I solved it.</p>
-            <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">See all work</Link>
+            <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">View all work</Link>
           </div>
         </div>
       </section>

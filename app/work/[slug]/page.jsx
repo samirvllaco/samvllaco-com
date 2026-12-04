@@ -74,7 +74,7 @@ function MoreWork({ others }) {
     <section className="case-section case-more" id="more" aria-labelledby="more-work">
       <div className="case-more-head">
         <h2 id="more-work">More work</h2>
-        <SeeAll href="/work/">See all work</SeeAll>
+        <SeeAll href="/work/">View all work</SeeAll>
       </div>
       <div className="case-more-grid">
         {others.map((o) => (

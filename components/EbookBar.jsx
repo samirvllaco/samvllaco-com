@@ -28,7 +28,7 @@ export default function EbookBar() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" />
       <p><b>27 Copy-Paste Prompts to Fix AI Slop UI</b><span><s>$17.32</s> 25% off</span></p>
-      <a className="hero2-btn hero2-btn-primary" href={BOOK_URL} target="_blank" rel="noopener" tabIndex={on ? 0 : -1}>Get it, $12.99</a>
+      <a className="hero2-btn hero2-btn-primary" href={BOOK_URL} target="_blank" rel="noopener" tabIndex={on ? 0 : -1}>Get the book for $12.99</a>
     </div>
   );
 }

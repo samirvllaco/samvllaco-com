@@ -96,7 +96,7 @@ export default function EaaAudit() {
               <p className="pr-price">{p.price}<span>{p.per}</span></p>
               <p className="pr-lead">{p.lead}</p>
               <ul className="pr-items">{p.items.map((t) => <li key={t}>{t}</li>)}</ul>
-              <a className={`hero2-btn ${p.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href="/book/">Start a project<span className="sr-only"> about the {p.k.toLowerCase()}</span><CallIcon /></a>
+              <a className={`hero2-btn ${p.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href="/book/">Start a project<span className="sr-only"> about the {p.k.replace("Audit", "audit").replace("Sprint", "sprint")}</span><CallIcon /></a>
             </li>
           ))}
         </ul>

@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="lede">The link may be old or mistyped. These pages are a good place to start.</p>
       <div className="btn-row">
         <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/">Go to home page</Link>
-        <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">See the work</Link>
+        <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">See my work</Link>
       </div>
     </div>
   );

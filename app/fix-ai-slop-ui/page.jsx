@@ -169,7 +169,7 @@ export default function Ebook() {
           <h1 className="eb-h1"><span className="eb-27">27 copy-paste prompts</span> to fix <span className="t2">AI slop UI</span></h1>
           <p className="eb-sub">You built it fast. It works. Then you open it next to a real product and something feels off: the purple gradient, the three little cards, the glow. Visitors notice it <em className="scr">before they read a word.</em> These prompts fix that, one step at a time, without rebuilding anything.</p>
           <div className="btn-row">
-            <Buy label={<>Buy now for <span className="eb-pill"><s aria-label={`was ${WAS}`}>{WAS}</s> {PRICE}</span></>} />
+            <Buy label={<>Get the book for <span className="eb-pill"><s aria-label={`was ${WAS}`}>{WAS}</s> {PRICE}</span></>} />
             <a className="hero2-btn hero2-btn-light" href="#inside">Peek inside</a>
           </div>
           <HeroReviews className="hr-left" />
@@ -230,7 +230,7 @@ export default function Ebook() {
         </FlipBook>
         <div className="eb-more">
           <p><b>4 of 59 pages shown</b><span>55 more pages inside: all 27 prompts, 100 UX laws, DESIGN.md and the bonus motion and UX prompts.</span></p>
-          <Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} />
+          <Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} />
         </div>
       </section>
 
@@ -314,7 +314,7 @@ export default function Ebook() {
           </article>
         </div>
         <div className="eb-bn-cta">
-          <Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} />
+          <Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} />
           <p>Two prompts, one rules file, no extra cost.</p>
         </div>
       </section>
@@ -392,7 +392,7 @@ export default function Ebook() {
           <p>So I wrote down the rules I use with clients, turned each one into a copy-paste prompt, and explained why it works. <em className="scr">That's this book.</em></p>
           <p className="eb-story-sign scr">Sam</p>
         </MarkerText>
-        <p className="pain-cta"><Buy label={<>Get the prompts <span className="eb-pill">{PRICE}</span></>} /><span>27 prompts, one evening. Yours to keep.</span></p>
+        <p className="pain-cta"><Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} /><span>27 prompts, one evening. Yours to keep.</span></p>
       </section>
 
       <section className="eb-sec eb-for2 dark-island" aria-labelledby="eb-for-h">
@@ -482,7 +482,7 @@ export default function Ebook() {
           <Book3D className="eo-b3" alt="The book cover" sizes="160px" />
           <p className="eb-was"><s aria-label={`was ${WAS}`}>{WAS}</s><b>Save 25%</b></p>
           <p className="eb-price">{PRICE}<span>one-time</span></p>
-          <Buy label="Get your copy" />
+          <Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} />
           <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Full refund, no questions.</span></p>
           <p className="eb-note">PDF and four .md files open in your Whop library right after checkout.</p>
         </aside>
@@ -590,7 +590,7 @@ export default function Ebook() {
           <div className="hp-body">
             <h3>10 years of product design,<br /><em>now in 59 pages you can copy and paste</em></h3>
             <p>Every prompt asks your AI to keep your content and features and change only the design.</p>
-            <div className="hp-cta"><Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} /></div>
+            <div className="hp-cta"><Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} /></div>
           </div>
         </div>
       </section>
@@ -613,7 +613,7 @@ export default function Ebook() {
           <li><b>One hour later</b><span>Colors, type, spacing and the hero are fixed.</span></li>
           <li><b>Tomorrow</b><span>You share the link without a disclaimer.</span></li>
         </ol>
-        <div className="btn-row"><Buy label={<>Buy now for <span className="eb-pill">{PRICE}</span></>} /></div>
+        <div className="btn-row"><Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} /></div>
         <MarkerText as="p" className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? <Mark type="box" color="var(--blue-300)">Full refund</Mark>, no questions.</span></MarkerText>
       </section>
 
