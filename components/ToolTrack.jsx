@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { loop } from "../lib/motion";
 
 // Keeps the tools row drifting left to right, and lets you swipe, drag or scroll it by hand.
-export default function ToolTrack({ children }) {
+export default function ToolTrack({ children, reverse = false }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -19,7 +19,7 @@ export default function ToolTrack({ children }) {
       const dt = Math.min(50, now - last); last = now;
       if (!held && now > resume && on && !reduce && live()) {
         if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
-        pos -= dt * 0.04;
+        pos += (reverse ? 1 : -1) * dt * 0.04;
         const h = half();
         if (pos <= 1) pos += h; else if (pos >= h + 1) pos -= h;
         el.scrollLeft = pos;
@@ -37,6 +37,6 @@ export default function ToolTrack({ children }) {
     const io = new IntersectionObserver(([en]) => { on = en.isIntersecting; run(on); });
     io.observe(el);
     return () => { run(false); io.disconnect(); el.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", free); window.removeEventListener("pointercancel", free); el.removeEventListener("touchstart", hold); el.removeEventListener("touchend", free); el.removeEventListener("wheel", wheel); };
-  }, []);
+  }, [reverse]);
   return <div className="tb-view tb-swipe" data-drag-own="" ref={ref}>{children}</div>;
 }

@@ -16,7 +16,7 @@ export default function HomeResources() {
         {TOOLS.filter((t) => t.menu !== false).map((t) => (
           <li key={t.slug}>
             {/* The free audit is the one tool that ends in a talk with me, so it is the section's lit card (owner, 3 Dec 2026: "apply all"). */}
-            <Link prefetch={false} className={`hres-card${t.slug === "free-audit" ? " is-lit" : ""}`} href={t.href || `/tools/${t.slug}/`}>
+            <Link prefetch={false} className="hres-card" href={t.href || `/tools/${t.slug}/`}>
               <span className="hres-thumb">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/tools/thumb/${t.slug}.webp?v=2`} width="800" height="500" alt="" loading="lazy" decoding="async" />

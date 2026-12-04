@@ -4,6 +4,7 @@ import Toolbox from "./Toolbox";
 import CountUp from "./CountUp";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
+import { DesignPlay, BuildPlay } from "./BentoPlay";
 import fs from "node:fs";
 import path from "node:path";
 import { ORBIT_CHIPS } from "../lib/orbit";
@@ -91,18 +92,19 @@ export default function Bento() {
               <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
             </svg>
             <div className="bs-ball b3d" data-3d="metal" />
+            <span className="bs-tip">Ask my AI</span>
           </div>
           <ul className="sr-only" aria-label="What I cover">{ORBIT_CHIPS.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
+        {/* Design and Build show the work itself (Loom feedback, 4 Dec 2026): real Figma layers on a card you can switch
+            light and dark, and the CSS that sizes a button, with a radius you can change. BentoPlay.jsx. */}
         <div className="bx2-c bx2-half bx2-x">
-          <i className="bx2-tr" aria-hidden="true" />
-          <span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span>
-          <div className="bx2-txt"><h3>Design</h3><p>UI design, design systems and UX research.</p></div>
+          <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span><div className="bx2-txt"><h3>Design</h3><p>In real Figma files, named layer by layer.</p></div><i className="bx2-tr" aria-hidden="true" /></div>
+          <DesignPlay />
         </div>
         <div className="bx2-c bx2-half bx2-y">
-          <i className="bx2-tr" aria-hidden="true" />
-          <span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span>
-          <div className="bx2-txt"><h3>Build</h3><p>Front end, SEO and a UX audit before it goes live.</p></div>
+          <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span><div className="bx2-txt"><h3>Build</h3><p>Front end code, measured to the pixel.</p></div><i className="bx2-tr" aria-hidden="true" /></div>
+          <BuildPlay />
         </div>
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>
@@ -115,7 +117,7 @@ export default function Bento() {
               <div className="bg-arc">
               <svg viewBox="0 0 220 112" width="220" height="112" aria-hidden="true">
                 <defs>
-                  <radialGradient id="bg-glow" cx="50%" cy="100%" r="70%"><stop offset="0" style={{ stopColor: "var(--blue-300)" }} stopOpacity=".22" /><stop offset="1" style={{ stopColor: "var(--blue-300)" }} stopOpacity="0" /></radialGradient>
+                  <radialGradient id="bg-glow" cx="50%" cy="100%" r="70%"><stop offset="0" style={{ stopColor: "var(--bx-blue)" }} stopOpacity=".22" /><stop offset="1" style={{ stopColor: "var(--bx-blue)" }} stopOpacity="0" /></radialGradient>
                   <filter id="bg-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
                 </defs>
                 <path className="bg-halo" d="M10 108a100 100 0 0 1 200 0Z" fill="url(#bg-glow)" />
@@ -145,15 +147,26 @@ export default function Bento() {
         </div>
         {/* The toolbox takes the Turnaround cell (owner, 2 Dec 2026: "instead of 48h add toolstack here"), one row less. */}
         <Toolbox cell />
+        {/* Next step is about them (Loom feedback, 4 Dec 2026: "show some of my design screens here, swipable ... get your
+            design or get your audit ... I have two free spots"): a row of real screens to swipe, then the two ways in. */}
         <div className="bx2-c bx2-nx">
           <div className="bx2-txt">
             <p className="bx2-k">Next step</p>
-            <h3>A 30-min call</h3>
-            <p>Just you and me. You leave with a plan and a fixed price.</p>
-            {/* One real review beside the call (owner, 3 Dec 2026: "apply all", after Chronicle on Mobbin), word for word. */}
-            <blockquote className="bx2-q"><p>&ldquo;&hellip;very detail oriented. Everything was perfect.&rdquo;</p><cite>Full website design · 4.9</cite></blockquote>
+            <h3>Get your product designed</h3>
           </div>
-          <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/">Book a call</Link>
+          <ul className="bx2-shots" data-drag="" aria-label="Recent screens">
+            {WORK.slice(0, 6).map((w) => (
+              <li key={w.slug}><Link prefetch={false} href={`/work/${w.slug}/`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={w.small} width="800" height="600" alt={w.title} loading="lazy" decoding="async" draggable="false" />
+              </Link></li>
+            ))}
+          </ul>
+          <p className="bx2-spots"><i aria-hidden="true" />2 project spots open</p>
+          <div className="bx2-go">
+            <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/book/">Book a call</Link>
+            <Link prefetch={false} className="bx2-alt" href="/free-audit/">Or get a free UX audit<span aria-hidden="true"> →</span></Link>
+          </div>
         </div>
       </div>
       <BentoLazy />

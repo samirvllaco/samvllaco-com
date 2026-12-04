@@ -7537,7 +7537,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
   --gray-50: #f5f5f7; --gray-100: #ebebef; --gray-200: #dcdce2; --gray-300: #d4d4d8; --gray-350: #c7c7cc; --gray-400: #a1a1a6;
   --gray-500: #8e8e93; --gray-600: #5c5c63; --gray-700: #424245; --gray-750: #27272b; --gray-800: #1c1c1f; --gray-850: #18181b;
   --gray-900: #131316; --gray-925: #131316; --gray-950: #0e0e10; --gray-990: #111112;
-  --blue-300: #62c1fd; --blue-500: #2f6bff; --blue-550: #2b66fa; --blue-900: #06213a;
+  --blue-300: #62c1fd; --blue-400: #6d97ff; --blue-500: #2f6bff; --blue-550: #2b66fa; --blue-900: #06213a;
   --green-500: #30d158; --green-450: #3ecf7a; --green-700: #1a8a4a;
   --star-hi: #ffd35c; --star: #ff9f0a; --star-lo: #f26a00; --star-glow: rgba(255, 149, 0, .35); --star-glow-hi: rgba(255, 149, 0, .7); --star-shade: rgba(120, 50, 0, .6); /* rating stars, golden (owner, 30 Nov 2026) */
   --orange-400: #ff9d2e; --orange-300: #ffb35c; --rose-400: #ff6b8a;
@@ -10861,3 +10861,130 @@ html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; b
 #reviews > .tm-bar > .tm-score { grid-column: 2; }
 #reviews > .tm-bar > :last-child:not(.tm-score) { grid-column: 3; justify-self: end; }
 @media (max-width: 720px) { #reviews > .tm-bar { grid-template-columns: 1fr; justify-items: center; } #reviews > .tm-bar > :is(.tm-score, :last-child) { grid-column: 1; justify-self: center; } }
+
+/* ============ Bento, Loom feedback 4 Dec 2026 ("Polishing AI UX Landing Page Design") ============
+   One blue for every lit mark (the button blue, lifted for dark ground), one gray, the same pointer light on every
+   cell; the promise lit in a rich brand-blue gradient with a square field; a thicker black moat with bigger words;
+   Design and Build show real layers and real code; Next step shows screens and the two ways in; smaller tools;
+   bento keys one style, 40 tall. */
+.bx2 { --bx-blue: var(--blue-400); --bx-blue-deep: var(--blue-500); }
+@media (min-width: 1100px) { .bx2 { --sock: 208px; --moat: 20px; } }
+/* F10 one blue: gauge ticks and glow, client dots' lit colour, flow lights */
+:root:root .bx2.is-in .bg-gauge line, .bx2.gs .bt-track::after { stroke: var(--bx-blue); }
+.bx2 .bx2-tr::after { background: linear-gradient(90deg, transparent, var(--bx-blue), transparent); filter: drop-shadow(0 0 3px var(--bx-blue-deep)); }
+/* F10 the same pointer light in every cell but the promise (it has the ball's light) */
+:root:root .bx2 .bx2-c:not(.bx2-a) { isolation: isolate; }
+.bx2 .bx2-c:not(.bx2-a, .bx2-s)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(240px circle at calc(var(--mx, 50) * 1%) calc(var(--my, 40) * 1%), color-mix(in srgb, var(--bx-blue) 8%, transparent), transparent 70%); opacity: 0; transition: opacity .4s var(--ease-out); }
+:root:root .bx2 .bx2-s::after { background: radial-gradient(240px circle at calc(var(--mx, 50) * 1%) calc(var(--my, 40) * 1%), color-mix(in srgb, var(--bx-blue) 8%, transparent), transparent 70%); }
+@media (hover: hover) and (pointer: fine) { .bx2 .bx2-c:not(.bx2-a):hover::after { opacity: 1; } }
+
+/* F7 the promise: a rich brand-blue light from the top that fades to the ground before the socket, and a field of
+   2px squares in the lit band (squares, never dots: 1 Dec rule). */
+:root:root:root .bx2 .bx2-a { background: radial-gradient(130% 92% at 50% 0%, color-mix(in oklab, var(--blue-500) 62%, var(--page)) 0%, color-mix(in oklab, var(--blue-500) 30%, var(--page)) 34%, color-mix(in oklab, var(--blue-500) 8%, var(--page)) 62%, var(--page) 84%); }
+:root:root:root .bx2 .bx2-a::before { content: ""; display: block; position: absolute; inset: 0; left: 0; top: 0; width: auto; height: auto; z-index: 0; pointer-events: none; background: conic-gradient(at 2px 2px, transparent 75%, color-mix(in srgb, var(--white) 22%, transparent) 0) 0 0 / 8px 8px; -webkit-mask-image: radial-gradient(90% 70% at 50% 0%, var(--black), transparent 72%); mask-image: radial-gradient(90% 70% at 50% 0%, var(--black), transparent 72%); }
+:root:root .bx2 .bx2-a > .bx2-txt { position: relative; z-index: 1; }
+:root:root:root .bx2 .bx2-a .bx2-k { color: color-mix(in srgb, var(--white) 78%, transparent); }
+:root:root:root .bx2 .bx2-a .bx2-txt p { color: color-mix(in srgb, var(--white) 82%, transparent); }
+
+/* F8 the socket: a thicker black moat and bigger, brighter words on the ring (ref: the Cosmoe sphere well) */
+:root:root .bx2 .bs-socket { box-shadow: inset 0 8px 16px -4px var(--alpha-black-70), inset 0 -1px 0 var(--alpha-white-10), 0 0 0 1px var(--alpha-white-08), 0 0 0 var(--moat) color-mix(in srgb, var(--black) 88%, var(--page)), 0 0 0 calc(var(--moat) + 1px) var(--alpha-white-12), 0 24px 48px -16px var(--alpha-black-70); }
+:root:root .bs-ring text { font-size: 9.5px; letter-spacing: .1em; fill: var(--gray-300); }
+.bs-tip { position: absolute; left: 50%; bottom: calc(50% + var(--sock) * .37 + 8px); z-index: 5; translate: -50% 4px; padding: 4px 8px; border-radius: var(--r-sm); background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); font-size: .75rem; line-height: 16px; color: var(--content-primary); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .bs-socket:has(.bs-ball:hover) .bs-tip, .bs-socket:has(.bs-ball.is-hot) .bs-tip { opacity: 1; translate: -50% 0; } }
+
+/* F9 Design and Build: the words sit beside the socket, the working piece fills the foot */
+@media (min-width: 720px) {
+  :root:root:root .bx2 .bx2-half { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: stretch; justify-items: stretch; gap: 16px; min-height: calc(var(--sock) / 2 + var(--moat) + 216px); padding: 24px; }
+}
+.bx2-hd { position: relative; display: grid; grid-template-columns: 40px minmax(0, auto) minmax(0, 1fr); grid-template-areas: "i t l"; align-items: start; column-gap: 12px; max-width: calc(100% - var(--sock) / 2 - var(--moat) + 24px); }
+.bx2-hd > .bx2-ic { grid-area: i; }
+.bx2-hd > .bx2-txt { grid-area: t; gap: 4px; }
+:root:root:root .bx2 .bx2-hd .bx2-txt h3 { font-size: 1.25rem; line-height: 28px; }
+:root:root:root .bx2 .bx2-hd .bx2-txt p { font-size: .8125rem; line-height: 20px; max-width: 22ch; }
+:root:root:root .bx2 .bx2-hd > .bx2-tr { grid-area: l; position: relative; top: 20px; left: 0; right: auto; height: 1px; margin-right: -200px; border: 0; background: var(--alpha-white-12); border-radius: 0; }
+.bx2-y .bx2-hd { margin-left: auto; grid-template-columns: minmax(0, 1fr) minmax(0, auto) 40px; grid-template-areas: "l t i"; text-align: right; }
+.bx2-y .bx2-hd > .bx2-txt { justify-items: end; }
+:root:root:root .bx2 .bx2-y .bx2-hd > .bx2-tr { margin-right: 0; margin-left: -200px; }
+:root:root:root .bx2 .bx2-x .bx2-hd > .bx2-tr::after { animation-name: bx2-flow-r; }
+:root:root:root .bx2 .bx2-y .bx2-hd > .bx2-tr::after { animation-name: bx2-flow-l; }
+@media (max-width: 719px) {
+  .bx2-hd, .bx2-y .bx2-hd { max-width: none; margin-left: 0; grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "i t"; text-align: left; }
+  .bx2-y .bx2-hd > .bx2-txt { justify-items: start; }
+  :root:root:root .bx2 .bx2-hd > .bx2-tr { display: none; }
+  :root:root:root .bx2 .bx2-half { display: grid; gap: 16px; }
+}
+/* Design: Figma layers and a card that switches light and dark */
+.dp { --dp-bg: var(--card); --dp-card: var(--raised); --dp-ink: var(--content-primary); --dp-mute: var(--content-tertiary); --dp-line: var(--line);
+  display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 8px; min-height: 168px; align-self: end; padding: 8px; border-radius: var(--r-card); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--alpha-white-06) inset; }
+.dp[data-dark="0"] { --dp-bg: var(--gray-50); --dp-card: var(--white); --dp-ink: var(--gray-950); --dp-mute: var(--gray-600); --dp-line: var(--gray-200); }
+.dp-layers { display: grid; align-content: start; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.dp-row { display: flex; align-items: center; gap: 4px; width: 100%; height: 24px; padding: 0 4px 0 calc(4px + var(--d) * 8px); border: 0; border-radius: var(--r-sm); background: transparent; color: var(--content-secondary); font: inherit; font-size: .6875rem; line-height: 16px; text-align: left; white-space: nowrap; cursor: pointer; transition: background-color .15s var(--ease-out), color .15s var(--ease-out); }
+.dp-row span { overflow: hidden; text-overflow: ellipsis; }
+.dp-row svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .dp-row:hover { background: var(--fill); color: var(--content-primary); } }
+.dp-row.is-sel { background: color-mix(in srgb, var(--blue-500) 24%, transparent); color: var(--content-primary); }
+.dp-row:focus-visible, .dp-theme:focus-visible, .dp-btn:focus-visible, .bp-tabs button:focus-visible { outline: 2px solid var(--bx-blue); outline-offset: 1px; }
+.dp-stage { position: relative; display: grid; place-items: center; min-height: 152px; border-radius: var(--r-inner); background: var(--dp-bg); box-shadow: inset 0 0 0 1px var(--dp-line); transition: background-color .25s var(--ease-out); overflow: hidden; }
+.dp-stage.is-sel { box-shadow: inset 0 0 0 1px var(--blue-500); }
+.dp-theme { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: var(--r-sm); background: var(--dp-card); color: var(--dp-ink); box-shadow: inset 0 0 0 1px var(--dp-line); cursor: pointer; }
+.dp-theme svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.dp-card { display: grid; gap: 8px; width: min(132px, 86%); padding: 12px; border-radius: var(--r-inner); background: var(--dp-card); color: var(--dp-ink); box-shadow: inset 0 0 0 1px var(--dp-line), 0 8px 16px -12px var(--alpha-black-70); transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
+.dp-card b { font-weight: 500; font-size: .75rem; line-height: 16px; }
+.dp-in { display: block; height: 24px; padding: 0 8px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--dp-line); color: var(--dp-mute); font-size: .625rem; line-height: 24px; overflow: hidden; white-space: nowrap; }
+.dp-btn { height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: var(--blue-550); color: var(--white); font: inherit; font-size: .6875rem; font-weight: 500; cursor: pointer; transition: transform .1s var(--ease-out); }
+.dp-btn:active { transform: scale(.97); }
+:is(.dp-card, .dp-in, .dp-btn).is-sel { outline: 1px solid var(--blue-500); outline-offset: 2px; }
+.dp-toast { position: absolute; left: 50%; bottom: 8px; translate: -50% 8px; padding: 4px 8px; border-radius: var(--r-sm); background: var(--gray-950); color: var(--white); box-shadow: inset 0 0 0 1px var(--alpha-white-12); font-size: .625rem; line-height: 16px; white-space: nowrap; opacity: 0; transition: opacity .2s var(--ease-out), translate .25s var(--ease-out); }
+.dp-toast.is-on { opacity: 1; translate: -50% 0; }
+.dp-toast.is-sel:not(.is-on) { opacity: .5; translate: -50% 0; }
+.dp-toast.is-sel:not(.is-on)::before { content: "Toast / Success"; }
+/* Build: code with the pill padding maths, a radius to change */
+.bp { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-height: 168px; align-self: end; padding: 8px; border-radius: var(--r-card); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--alpha-white-06) inset; }
+.bp-tabs { display: flex; gap: 4px; }
+.bp-tabs button { height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--content-tertiary); font: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .625rem; cursor: pointer; }
+.bp-tabs button.is-on { background: var(--raised); color: var(--content-primary); box-shadow: inset 0 0 0 1px var(--line); }
+.bp-code { margin: 0; padding: 8px; border-radius: var(--r-inner); background: var(--page); box-shadow: inset 0 2px 4px var(--alpha-black-35), inset 0 -1px 0 var(--alpha-white-06); color: var(--content-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .625rem; line-height: 16px; white-space: pre; overflow: hidden; }
+.bp-code .s, .bp-code .t { color: var(--content-primary); }
+.bp-code .p { color: var(--bx-blue); }
+.bp-code .n { color: var(--gray-300); }
+.bp-code .f { color: var(--rose-400); }
+.bp-run { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bp-pill { position: relative; display: inline-flex; align-items: center; height: 28px; padding: 0 var(--sx); border-radius: min(var(--r), 14px); background: var(--blue-550); color: var(--white); font-size: .6875rem; font-weight: 500; white-space: nowrap; transition: border-radius .25s var(--ease-out), padding .25s var(--ease-out); }
+.bp-pill i { position: absolute; top: 0; bottom: 0; width: var(--sx); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--white) 22%, transparent) 0 2px, transparent 2px 4px); transition: width .25s var(--ease-out); }
+.bp-pill i:first-child { left: 0; border-radius: inherit; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.bp-pill i:last-child { right: 0; border-radius: inherit; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.bp-r { display: grid; gap: 0; flex: 1; min-width: 0; font-size: .625rem; line-height: 12px; color: var(--content-tertiary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.bp-r input { width: 100%; height: 16px; margin: 0; accent-color: var(--blue-500); }
+.bp-out { flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .625rem; line-height: 16px; color: var(--content-primary); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .dp-toast, .bp-pill, .bp-pill i, .dp-row { transition: none; } }
+
+/* F11 toolbox: smaller tiles, closer together, so more of the 18 show */
+:root:root:root .bx2 .tb .tb-track { gap: 8px; padding: 0 8px 0 0; }
+:root:root:root .bx2 .tb .tb-track li { width: 64px; padding: 8px 0; gap: 4px; }
+:root:root:root .bx2 .tb .tb-track .tb-ico { width: 40px; height: 40px; }
+:root:root:root .bx2 .tb .tb-track .tb-ico svg { width: 20px; height: 20px; }
+:root:root:root .bx2 .tb .tb-track .tb-name { font-size: .5625rem; letter-spacing: .04em; }
+
+/* F12 Next step: screens to swipe, spots, the two ways in */
+.bx2-shots { display: flex; gap: 8px; min-width: 0; max-width: calc(100% + 48px); margin: 0 -24px; padding: 0 24px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; cursor: grab; }
+.bx2-shots::-webkit-scrollbar { display: none; }
+.bx2-shots li { flex: none; width: 128px; scroll-snap-align: start; }
+.bx2-shots a { display: block; border-radius: var(--r-inner); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.bx2-shots img { display: block; width: 100%; height: 96px; object-fit: cover; object-position: top; pointer-events: none; user-select: none; transition: transform .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .bx2-shots a { transition: box-shadow .25s var(--ease-out); } .bx2-shots a:hover { box-shadow: inset 0 0 0 1px var(--bx-blue); } .bx2-shots:has(a:hover) a:not(:hover) img { filter: grayscale(1); opacity: .5; } .bx2-shots img { transition: filter .25s var(--ease-out), opacity .25s var(--ease-out); } }
+.bx2-spots { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .8125rem; line-height: 20px; color: var(--content-secondary); }
+.bx2-spots i { width: 8px; height: 8px; border-radius: 50%; background: var(--bx-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bx-blue) 20%, transparent); }
+.bx2-go { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
+.bx2-alt { font-size: .8125rem; line-height: 20px; color: var(--content-secondary); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .bx2-alt:hover { color: var(--content-primary); } }
+:root:root:root .bx2 .bx2-nx { align-content: start; gap: 16px; }
+
+/* F5 bento keys: one style (the neutral key) and 40 tall on screens with a pointer, so they never compete */
+@media (min-width: 720px) { :root:root:root:root .bx2 .hero2-btn { min-height: 40px; height: 40px; font-size: .875rem; } }
+/* F10 one blue, cont.: gauge ticks, their glow and the Client 574 ring use the bento blue too */
+:root:root:root .bx2 .bg-gauge .bg-ticks line, :root:root:root .bx2 .bg-gauge .bg-ticks-glow line { stroke: var(--bx-blue); }
+:root:root:root .bx2 .bd-you i { box-shadow: 0 0 0 2px var(--bx-blue), 0 0 12px color-mix(in srgb, var(--blue-500) 90%, transparent); }
+:root:root:root .bx2 .bd-you i::after { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bx-blue) 80%, transparent); }
+/* F11 cont.: the tools in two rows drifting opposite ways, edge to edge in the cell */
+.bx2 .tb-rows { display: grid; gap: 4px; min-width: 0; margin-inline: -24px; }
+.bx2 .tb-rows .tb-view { width: 100%; }

@@ -194,6 +194,8 @@ export default function AskSam() {
     setTimeout(done, 200);
   };
   useOnePop("ask", open, () => { if (open) shut(false); });
+  // Anything on the page can open the chat (the bento ball, Loom feedback 4 Dec 2026: "if I click this ... AI opens").
+  useEffect(() => { const go = () => setOpen(true); window.addEventListener("ask:open", go); return () => window.removeEventListener("ask:open", go); }, []);
 
   const asked = useRef(0);
   const fresh = useRef(-1);

@@ -50,10 +50,17 @@ export default function BentoRun({ at }) {
       halves.forEach((c) => ro2.observe(c));
       offs.push(() => ro2.disconnect());
     }
+    let askT = 0; offs.push(() => clearTimeout(askT));
     const cellA = sec.querySelector("[data-3d-zone]");
     if (cellA) {
-      const splash = () => import("../lib/feel").then(({ feel }) => feel.tap()).catch(() => {});
+      const splash = () => {
+        import("../lib/feel").then(({ feel }) => feel.tap()).catch(() => {});
+        // The ball opens Ask Sam's AI once its ripple has shown (Loom feedback, 4 Dec 2026).
+        clearTimeout(askT); askT = setTimeout(() => window.dispatchEvent(new Event("ask:open")), 380);
+      };
       cellA.addEventListener("b3d-splash", splash);
+      const ball = sec.querySelector(".bs-ball");
+      if (ball) { ball.addEventListener("click", splash); offs.push(() => ball.removeEventListener("click", splash)); }
       offs.push(() => cellA.removeEventListener("b3d-splash", splash));
     }
 
@@ -68,7 +75,7 @@ export default function BentoRun({ at }) {
     // and unique"): the grid starts zoomed in on the first few clients as big dots and zooms out to all 573 while the
     // number counts; every dot has its own shade of the blue. Dot 574 is "you", a link to book a call (Bento.jsx).
     const dot = { w: 0, h: 0, dpr: 1, ctx: dc ? dc.getContext("2d") : null, p: 1, wave: -1, z: 1 };
-    const shade = (n) => { const u = ((n * 2654435761) >>> 0) % 1000 / 1000; return `hsl(203 96% ${(60 + u * 16).toFixed(1)}%)`; };
+    const shade = (n) => { const u = ((n * 2654435761) >>> 0) % 1000 / 1000; return `hsl(223 100% ${(64 + u * 14).toFixed(1)}%)`; };
     const fitDots = () => { if (!dc) return; dot.dpr = Math.min(2, window.devicePixelRatio || 1); dot.w = dc.clientWidth; dot.h = dc.clientHeight; dc.width = Math.round(dot.w * dot.dpr); dc.height = Math.round(dot.h * dot.dpr); };
     const paintDots = () => {
       const { ctx, w, h, dpr } = dot;
@@ -102,7 +109,7 @@ export default function BentoRun({ at }) {
         const tls = [];
         offs.push(() => tls.forEach((t) => t.kill()));
         // A light that follows the pointer inside each stat cell.
-        sec.querySelectorAll(".bx2-s").forEach((cell) => {
+        sec.querySelectorAll(".bx2-c:not(.bx2-a)").forEach((cell) => {
           const qx = g.quickTo(cell, "--mx", { duration: 0.6, ease: "power3.out" }), qy = g.quickTo(cell, "--my", { duration: 0.6, ease: "power3.out" });
           const mv = (e) => { const r = cell.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width) * 100); qy(((e.clientY - r.top) / r.height) * 100); };
           cell.addEventListener("pointermove", mv);
@@ -135,7 +142,7 @@ export default function BentoRun({ at }) {
               const s2 = k === act ? "hot" : (k / 26) * 180 - 90 <= a + 0.5 ? "on" : "off";
               if (s2 === state[k]) return;
               state[k] = s2;
-              g.to(tk, { stroke: s2 === "hot" ? "#ffffff" : s2 === "on" ? "#62c1fd" : DIM, duration: 0.25, overwrite: true });
+              g.to(tk, { stroke: s2 === "hot" ? "#ffffff" : s2 === "on" ? "#6d97ff" : DIM, duration: 0.25, overwrite: true });
               g.to(glows[k], { opacity: s2 === "hot" ? 1 : s2 === "on" ? 0.55 : 0, duration: 0.3, overwrite: true });
             });
             if (grad) grad.setAttribute("cx", `${(8 + t * 84).toFixed(1)}%`);
