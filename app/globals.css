@@ -10878,13 +10878,8 @@ html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; b
 :root:root .bx2 .bx2-s::after { background: radial-gradient(240px circle at calc(var(--mx, 50) * 1%) calc(var(--my, 40) * 1%), color-mix(in srgb, var(--bx-blue) 8%, transparent), transparent 70%); }
 @media (hover: hover) and (pointer: fine) { .bx2 .bx2-c:not(.bx2-a):hover::after { opacity: 1; } }
 
-/* F7 the promise: a rich brand-blue light from the top that fades to the ground before the socket, and a field of
-   2px squares in the lit band (squares, never dots: 1 Dec rule). */
-:root:root:root .bx2 .bx2-a { background: radial-gradient(130% 92% at 50% 0%, color-mix(in oklab, var(--blue-500) 62%, var(--page)) 0%, color-mix(in oklab, var(--blue-500) 30%, var(--page)) 34%, color-mix(in oklab, var(--blue-500) 8%, var(--page)) 62%, var(--page) 84%); }
-:root:root:root .bx2 .bx2-a::before { content: ""; display: block; position: absolute; inset: 0; left: 0; top: 0; width: auto; height: auto; z-index: 0; pointer-events: none; background: conic-gradient(at 2px 2px, transparent 75%, color-mix(in srgb, var(--white) 22%, transparent) 0) 0 0 / 8px 8px; -webkit-mask-image: radial-gradient(90% 70% at 50% 0%, var(--black), transparent 72%); mask-image: radial-gradient(90% 70% at 50% 0%, var(--black), transparent 72%); }
+/* F7 the promise: back to the black grain ground (owner, 4 Dec 2026: "dont use this effect on default, we had a good black pattern before"). */
 :root:root .bx2 .bx2-a > .bx2-txt { position: relative; z-index: 1; }
-:root:root:root .bx2 .bx2-a .bx2-k { color: color-mix(in srgb, var(--white) 78%, transparent); }
-:root:root:root .bx2 .bx2-a .bx2-txt p { color: color-mix(in srgb, var(--white) 82%, transparent); }
 
 /* F8 the socket: a thicker black moat and bigger, brighter words on the ring (ref: the Cosmoe sphere well) */
 :root:root .bx2 .bs-socket { box-shadow: inset 0 8px 16px -4px var(--alpha-black-70), inset 0 -1px 0 var(--alpha-white-10), 0 0 0 1px var(--alpha-white-08), 0 0 0 var(--moat) color-mix(in srgb, var(--black) 88%, var(--page)), 0 0 0 calc(var(--moat) + 1px) var(--alpha-white-12), 0 24px 48px -16px var(--alpha-black-70); }

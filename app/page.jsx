@@ -25,7 +25,6 @@ import TrialWeek from "../components/TrialWeek";
 import HeroReviews from "../components/HeroReviews";
 import HeroShow from "../components/HeroShow";
 import SilkLoop from "../components/SilkLoop";
-import { TRIAL_WEEK, usd } from "../lib/plans";
 import { preload } from "react-dom";
 import { LocalTime, CountUp } from "../components/Greeting";
 
@@ -116,11 +115,7 @@ export default function Home() {
               Mintlify on Mobbin): replaces the two quiet lines (28 Nov next step, 30 Nov low-risk start), same words. */}
           {/* Facts with icons and one clear order (Loom feedback, 4 Dec 2026: "better icons and better hierarchy"): a filled
               icon tile, the fact in full ink, its label quiet under it. */}
-          <dl className="hero-facts hf-ico">
-            <div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M0 0ZM1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z" /></svg></i><dt>How it starts</dt><dd>30-min call, fixed price in writing</dd></div>
-            <div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M0 0ZM12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" /></svg></i><dt>Start</dt><dd>In 1 to 2 weeks</dd></div>
-            <div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M0 0ZM9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5Z" /></svg></i><dt>Or start small</dt><dd><a href="#trial">{usd(TRIAL_WEEK)} trial week</a> or <a href="/free-audit/">free UX audit</a></dd></div>
-          </dl>
+          {/* The facts strip under the buttons is gone (owner, 4 Dec 2026: "remove this, it's too cluttered"). */}
           <div className="hero-proof">
             <p className="hero-award"><i className="lr lr-l" aria-hidden="true" /><i className="lr lr-r" aria-hidden="true" /><span>Award-winning</span><span>UI/UX designer</span></p>
             <i className="hp-div" aria-hidden="true" />
