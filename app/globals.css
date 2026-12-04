@@ -11480,3 +11480,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root:root .dir-chips button[aria-pressed="true"], :root:root:root .dir-chips button[role="tab"][aria-selected="true"] { color: var(--text); background: var(--raised); box-shadow: inset 0 0 0 1px var(--alpha-white-20), inset 0 1px 0 var(--alpha-white-06); }
 :root:root:root .dir-chips button[aria-pressed="true"] span, :root:root:root .dir-chips button[role="tab"][aria-selected="true"] span { color: var(--white); background: var(--alpha-white-12); box-shadow: inset 0 0 0 1px var(--alpha-white-12); font-variant-numeric: tabular-nums; }
 :root:root:root .dir-chips button span { font-variant-numeric: tabular-nums; }
+/* Case study emblem (owner, 4 Dec 2026, Higgsfield 3D objects): a cut-out 3D object of the product sits before the
+   title, one cap-height and a half tall, on the title's centre line. Banking (card), room editor (sofa), golf (ball). */
+.case-head h1.has-emblem { display: flex; align-items: center; gap: 16px; }
+.case-emblem { flex: none; width: 1.4em; height: 1.4em; margin: -.2em 0; filter: drop-shadow(0 12px 20px var(--alpha-black-50)); }
+@media (max-width: 640px) { .case-head h1.has-emblem { gap: 12px; } }
