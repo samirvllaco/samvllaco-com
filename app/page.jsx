@@ -120,7 +120,7 @@ export default function Home() {
           {/* The facts strip under the buttons is gone (owner, 4 Dec 2026: "remove this, it's too cluttered"). */}
           <p className="hero-price-note">Projects from {usd(PROJECT_FROM)} · <Link href="/pricing/" prefetch={false}>Compare ways to work together</Link></p>
           <div className="hero-proof">
-            <p className="hero-award"><i className="lr lr-l" aria-hidden="true" /><i className="lr lr-r" aria-hidden="true" /><span>Award-winning</span><span>UI/UX designer</span></p>
+            <p className="hero-award"><span>Independent</span><span>Senior product designer</span></p>
             <i className="hp-div" aria-hidden="true" />
             <HeroReviews />
             {/* Client avatars and "Trusted by" row hidden until real client photos are added. */}
@@ -136,16 +136,9 @@ export default function Home() {
           <script dangerouslySetInnerHTML={{ __html: "document.currentScript.parentNode.classList.add('hero-done')" }} />
         </div>
         <div className="trust trust-on" aria-labelledby="trust-h">
-          <p id="trust-h">Trusted by designers and engineers working at</p>
-          <div className="trust-run">
-            {[0, 1].map((k) => (
-              <ul key={k} aria-hidden={k === 1 ? "true" : undefined}>
-                {[["netflix", "Netflix"], ["uber", "Uber"], ["google", "Google"], ["youtube", "YouTube"], ["x", "X"], ["dribbble", "Dribbble"], ["behance", "Behance"], ["linkedin", "LinkedIn"]].map(([id, name]) => (
-                  <li key={id} aria-label={name}>{id === "uber" ? null : <span dangerouslySetInnerHTML={{ __html: fs.readFileSync(path.join(process.cwd(), "public", "social", `${id}.svg`), "utf8") }} />}{id === "x" ? null : name}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
+          <p id="trust-h">Work directly with the designer</p>
+          <p className="trust-facts">Fixed scope in writing · Shared Figma files · Direct communication · Developer handover</p>
+          <Link prefetch={false} href="/#reviews">Read selected client reviews</Link>
         </div>
       </section>
 
