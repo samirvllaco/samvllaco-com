@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { svcHref } from "../lib/services";
-import CardGo from "./CardGo";
 
 const SOLUTIONS = [
   { title: "Fix confusing UX", problem: "Users get stuck before they see the value.", deliver: "Prioritized findings, redesigned flows and a clear action plan.", id: "ux-audit", offer: "audit", art: "/tools/thumb/free-audit-spectral.svg?v=1" },
@@ -14,7 +13,7 @@ export default function Solutions() {
     <header className="hres-head"><h2 id="solutions-h">What do you need <span className="t2">to solve?</span></h2><p>Start with the problem. We can agree the right scope and price before you commit.</p></header>
     <ul className="solutions-grid">
       {SOLUTIONS.map(s => <li className="engagement-card" key={s.id}>
-        <Link className="solution-art" href={svcHref(s.id)} prefetch={false} tabIndex={-1} aria-hidden="true"><img src={s.art} width="800" height="500" alt="" loading="lazy" decoding="async" /></Link>
+        <span className="solution-art" aria-hidden="true"><img src={s.art} width="800" height="500" alt="" loading="lazy" decoding="async" /></span>
         <h3><Link href={svcHref(s.id)} prefetch={false}>{s.title}</Link></h3><p className="engagement-fit">{s.problem}</p><p>{s.deliver}</p>
         <Link className="hero2-btn hero2-btn-light" href={`/book/?offer=${s.offer}`} prefetch={false}>Discuss scope</Link>
       </li>)}
