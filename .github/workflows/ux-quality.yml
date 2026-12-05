@@ -30,22 +30,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Dependency security evidence and candidate lockfile
+      - name: Dependency security audit
         run: |
           mkdir -p artifacts/ux/security
-          npm audit --json > artifacts/ux/security/npm-audit.json || true
-          # Generate a reviewable candidate without touching the working install or the published branch.
-          mkdir -p /tmp/ux-dependency-candidate
-          cp package.json package-lock.json /tmp/ux-dependency-candidate/
-          cd /tmp/ux-dependency-candidate
-          # The audit identifies Next's pinned PostCSS as the source of both advisories.
-          # Test a compatible PostCSS 8 override rather than forcing a Next major upgrade.
-          npm pkg set 'overrides.next.postcss=^8.5.23'
-          npm install --package-lock-only --ignore-scripts --json > "$GITHUB_WORKSPACE/artifacts/ux/security/npm-audit-fix.json" || true
-          cp package.json "$GITHUB_WORKSPACE/artifacts/ux/security/package.candidate.json"
-          cp package-lock.json "$GITHUB_WORKSPACE/artifacts/ux/security/package-lock.candidate.json"
-          npm audit --json > "$GITHUB_WORKSPACE/artifacts/ux/security/npm-audit-after.json" || true
-          node -e 'const a=require(process.argv[1]); if (!a.metadata || a.metadata.vulnerabilities.total) { console.error("Candidate still has vulnerabilities or no audit evidence"); process.exitCode=1; } else console.log("Candidate has zero reported vulnerabilities");' "$GITHUB_WORKSPACE/artifacts/ux/security/npm-audit-after.json" || true
+          npm audit --json > artifacts/ux/security/npm-audit.json
       - run: npm run test:ux
       - run: node --test slopscore/test/*.test.js
       - run: npm run build
