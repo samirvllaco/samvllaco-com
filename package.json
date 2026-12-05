@@ -9,7 +9,8 @@
     "prebuild": "node slopscore/build.mjs && node scripts/llms-full.mjs && node scripts/ds-css.cjs && node scripts/icons-check.cjs && node scripts/ask-pages.cjs",
     "lint:ds": "node scripts/charts.test.cjs && node scripts/ds-css.cjs && node scripts/ds-lint.cjs",
     "lint:ds:strict": "node scripts/charts.test.cjs && node scripts/ds-css.cjs && node scripts/ds-lint.cjs --strict",
-    "test:ux": "node --test scripts/ux-consistency.test.cjs"
+    "test:ux": "node --test scripts/ux-consistency.test.cjs",
+    "audit:ux": "node scripts/ux-browser.cjs"
   },
   "dependencies": {
     "locomotive-scroll": "^5.0.1",

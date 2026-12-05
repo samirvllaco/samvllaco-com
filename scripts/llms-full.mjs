@@ -21,7 +21,7 @@ const parts = [head, "", "---", ""];
 // answered from these, not from the articles. Read straight from lib/, so this never goes stale.
 const clean = (t) => String(t || "").replace(/\*\*|==/g, "").trim();
 const lib = (f) => import(path.join(root, "lib", f));
-const [{ SERVICES, svcHref }, { SEO }, { WORK }, { STUDIES }, { TESTIMONIALS, LIVE }, { FAQ }, { LADDER }] = await Promise.all(
+const [{ PUBLIC_SERVICES: SERVICES, svcHref }, { SEO }, { WORK }, { STUDIES }, { TESTIMONIALS, LIVE }, { FAQ }, { LADDER }] = await Promise.all(
   ["services.js", "service-pages.js", "work.js", "work-studies.js", "testimonials.js", "faq.js", "plans.js"].map(lib));
 parts.push("# Services", "");
 for (const g of SERVICES) {

@@ -50,3 +50,6 @@ Hover: shared wipe timing (`--interaction-duration`, `--interaction-ease`), with
 
 ## Strict verification
 Run `npm run lint:ds:strict` with the exported site served at port 4173 and Playwright/Chromium installed. It checks page-load success, computed weights, prose sizing, all four padding sides and applicable row/column gaps at six viewport sizes; any reported issue fails strict mode. `npm run lint:ds` remains the legacy report during remediation. Use `npm run test:ux` for source-level contract checks. See DESIGN.md for the authoritative rules.
+
+### Browser QA evidence
+Run `npm run audit:ux` with the built site served on localhost:4173, Playwright, Chromium and `@axe-core/playwright` installed. It saves full-page desktop/tablet/mobile screenshots and a JSON report in `artifacts/ux/` for representative routes. It checks accessibility, viewport overflow, keyboard focus and page errors. Use `UX_STRICT=1` to exit nonzero on findings. Screenshots are evidence, not approval; inspect them before accepting a new visual baseline.

@@ -346,3 +346,6 @@ Before merging, compare desktop, tablet and phone screenshots, default/hover/foc
 
 ### Semantic surface and hover consistency (5 Dec 2026)
 Resolve semantic aliases inside `.band-light` so text and surfaces follow the current theme, including its scroll-driven transition. Keep fixed chrome/key inks separate from adaptive surface colors. Reuse `--interaction-wipe-*`, `--interaction-rim-hover`, `--interaction-rim-focus`, and shared duration/ease tokens. Do not replace product artwork, illustrations, or meaningful data colors merely to reduce a static count. Compact CTA padding uses multiples of 4; portfolio playback controls have a 44px target.
+
+### Motion and status accessibility (5 Dec 2026)
+Sound is opt-in, including Slop Score. Only run the existing homepage introduction for a first visit on an ordinary connection; deep links, reduced motion, data saver and slow connections bypass it. A keyboard or pointer interaction dismisses the intro. Scan progress is based on actual completed server milestones, not time-based fake completion. Announce the current stage once when it changes; do not announce the timer or decorative tips every second.

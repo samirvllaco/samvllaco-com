@@ -19,7 +19,6 @@ const TIPS = [
   "Button labels are a verb plus an object: Start free trial, never Submit.",
   "Touch targets of 44px with 8px between them.",
 ];
-const EXPECT = 50; // seconds a full scan usually takes
 
 export const ERRORS = {
   invalid: "That doesn't look like a web address. Try something like yoursite.com.",
@@ -91,12 +90,12 @@ const Tick = () => <svg className="sx-tick" viewBox="0 0 24 24" aria-hidden="tru
 function Live({ url, shot, long, step, secs }) {
   const reel = useReel(Boolean(long || shot));
   const domain = url.replace(/^https?:\/\//, "").replace(/\/.*$/, "") || "your site";
-  // The review is the long step; after 18 seconds in it, show the last step so the list keeps moving.
-  const at = step >= 3 && secs > 30 ? 4 : step;
-  const pct = Math.min(96, Math.max(((at + (shot ? 1 : 0.4)) / (STEPS.length + 1)) * 100, (secs / EXPECT) * 100));
+  // Progress represents completed server milestones, never elapsed time or simulated check completion.
+  const at = Math.max(0, Math.min(STEPS.length, step));
+  const pct = at === STEPS.length ? 100 : Math.round(at / STEPS.length * 100);
   const tip = TIPS[Math.floor(secs / 6) % TIPS.length];
   return (
-    <div className="sx-live" aria-live="polite" aria-busy="true">
+    <div className="sx-live">
       <span className="sx-aura" aria-hidden="true" />
       <div className="sx-browser">
         <div className="sx-chrome">
@@ -115,10 +114,10 @@ function Live({ url, shot, long, step, secs }) {
           {shot ? <span className="sx-marks" aria-hidden="true"><i /><i /><i /><i /></span> : null}
         </div>
       </div>
-      <div className="sx-prog" role="progressbar" aria-label="Scan progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}><span style={{ transform: `scaleX(${pct / 100})` }} /></div>
-      <div className="sx-steps">
+      <div className="sx-prog" role="progressbar" aria-label="Scan progress by completed stage" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}><span style={{ transform: `scaleX(${pct / 100})` }} /></div>
+      <div className="sx-steps"><p className="sr-only" role="status">{at === STEPS.length ? "Scan complete" : STEPS[at]}</p>
         <ol>
-          {STEPS.map((s, i) => <li key={s} className={i < at ? "is-done" : i === at ? "is-now" : ""}>{s}{i < at ? <span className="sr-only"> (done)</span> : null}</li>)}
+          {STEPS.map((s, i) => <li key={s} className={i < at ? "is-done" : i === at ? "is-now" : ""} aria-current={i === at ? "step" : undefined}>{s}{i < at ? <span className="sr-only"> (done)</span> : null}</li>)}
         </ol>
         {/* The 7 checks light up as the scan reaches them, with a running count (owner, 2 Dec 2026: "gamification"). */}
         <div className="sx-checks">
