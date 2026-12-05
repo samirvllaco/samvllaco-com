@@ -22,13 +22,7 @@ export default function HeroQuote() {
       if (gone || !all.length) return;
       const [q, by] = all[(((d - +f) % all.length) + all.length) % all.length];
       try { localStorage.setItem("sv-qd", JSON.stringify({ d, q, by })); } catch {}
-      const t = el.querySelector(".hq-t"), b = el.querySelector(".hq-by");
-      t.textContent = `“${q}”`; b.textContent = by;
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && t.animate) {
-        const o = { duration: 700, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" };
-        t.animate([{ transform: "translateY(110%)" }, { transform: "none" }], o);
-        b.animate([{ transform: "translateY(110%)" }, { transform: "none" }], { ...o, delay: 90 });
-      }
+      // Cache for the next navigation. Do not reflow the current hero after first paint.
     }).catch(() => {});
     return () => { gone = true; };
   }, []);

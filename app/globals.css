@@ -6194,7 +6194,7 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
 /* Phones paint the hero while the page is still arriving. The work window comes first in the markup but sits under the
    words, so until the words are all in (hero-done, set by a script at the end of the hero) it stays out of the layout;
    otherwise it showed above them and was pushed down, a 0.32 layout shift. Desktop keeps it from the first frame. */
-@media (max-width: 1099px) { html.js .hero-split:not(.hero-done) > .hero-show { display: none; } }
+/* The hero preview reserves its layout from the first paint, including on mobile. */
 @media (max-width: 640px) { .pr-price { font-size: 2.25rem; } }
 
 /* Bent edge (owner, 28 Nov 2026: "using gsap, on scroll the section above bends over the next one, then goes straight
@@ -11744,3 +11744,9 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root:root .hw-side .hw-steps li.hw-hl { position: absolute; z-index: 0; display: block; padding: 0; margin: 0; box-shadow: none; }
 @media (max-width: 1099px), (max-height: 799px), (prefers-reduced-motion: reduce) { :root:root:root .hw-side .hw-steps li.hw-hl { display: none; } }
 .tb-swipe:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -2px; mask-image: none; -webkit-mask-image: none; }
+
+/* Phase 13: stable portfolio metadata and readable content. */
+.hero-show .hs-meta-stack { display: grid; min-width: 0; }
+.hero-show .hs-meta-stack > .hs-meta { grid-area: 1 / 1; }
+.hero-show .hs-meta-ghost { visibility: hidden; pointer-events: none; }
+@media (max-width: 560px) { .hero-show .hs-meta-stack { grid-column: 1 / -1; grid-row: 1; } }

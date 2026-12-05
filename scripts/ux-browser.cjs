@@ -7,7 +7,7 @@ const origin = process.env.UX_ORIGIN || "http://localhost:4173";
 const out = process.env.UX_OUT || "artifacts/ux";
 const routes = process.argv.slice(2);
 const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
-const widths = [320, 390, 768, 1440];
+const widths = [320, 390, 768, 1024, 1440, 1920];
 const report = { origin, date: new Date().toISOString(), pages: [], findings: [] };
 const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home";
 (async () => {
@@ -16,6 +16,10 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
   try {
     for (const width of widths) {
       const context = await browser.newContext({ viewport: { width, height: width <= 390 ? 844 : 960 }, reducedMotion: "reduce", isMobile: width <= 390, hasTouch: width <= 390, deviceScaleFactor: 1 });
+      await context.addInitScript(() => {
+        window.__uxShifts = [];
+        try { new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__uxShifts.push({ value: e.value, time: e.startTime, sources: (e.sources || []).map(s => s.node?.className?.toString().slice(0,120) || s.node?.nodeName || "") }); }).observe({ type: "layout-shift", buffered: true }); } catch {}
+      });
       for (const route of pages) {
         const page = await context.newPage(), issues = [], errors = [];
         page.on("pageerror", error => errors.push(error.message));
@@ -29,6 +33,21 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           await page.screenshot({ path: path.join(out, file), fullPage: true, animations: "disabled", timeout: 45000 });
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
+          // Session-window CLS, not a sum of unrelated shifts over the visit.
+          const shifts = await page.evaluate(() => window.__uxShifts || []);
+          let cls = 0, sum = 0, first = 0, last = 0;
+          for (const s of shifts) { if (s.time - last > 1000 || s.time - first > 5000) { sum = 0; first = s.time; } sum += s.value; last = s.time; cls = Math.max(cls, sum); }
+          metrics.cls = cls;
+          if (cls > .1) add("layout-shift", { cls, shifts });
+          // Catch unexpected overlap among adjacent, non-positioned visible text blocks. Intentional overlays and hidden reserve nodes are excluded.
+          const overlaps = await page.evaluate(() => {
+            const out = [], seen = new Set();
+            const visible = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && s.visibility === "visible" && s.display !== "none" && Number(s.opacity) > .01 && !e.closest("[aria-hidden=true],[inert],[data-ds-demo],.hw-gs,.hs-meta-stack"); };
+            const nodes = [...document.querySelectorAll("main h1,main h2,main h3,main p,main label")].filter(visible);
+            for (const a of nodes) { const b = a.nextElementSibling; if (!b || !nodes.includes(b) || seen.has(a)) continue; seen.add(a); const sa = getComputedStyle(a), sb = getComputedStyle(b); if (["absolute","fixed","sticky"].includes(sa.position) || ["absolute","fixed","sticky"].includes(sb.position) || sa.transform !== "none" || sb.transform !== "none") continue; const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); const w = Math.min(x.right,y.right)-Math.max(x.left,y.left), h = Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top); if (w > 8 && h > 4) out.push({ a: a.textContent.trim().slice(0,80), b: b.textContent.trim().slice(0,80), w: Math.round(w), h: Math.round(h) }); }
+            return out;
+          });
+          for (const overlap of overlaps) add("text-overlap", overlap);
           const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
           for (const v of axe.violations) add("axe:" + v.id, { impact: v.impact, help: v.help, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) });
           const focus = [];
