@@ -11729,3 +11729,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .solutions-grid .hero2-btn { margin-top: auto; }
 @media(max-width: 1100px) { .solutions-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 540px) { .solutions-grid { grid-template-columns: 1fr; } }
+
+:root:root .hero-l .hero-proof .hero-award { display: grid; grid-template-columns: 1fr; text-align: left; }
+:root:root .hero-l .hero-proof .hero-award span { grid-column: 1; }
+:root:root .trust .trust-facts { text-transform: none; letter-spacing: normal; color: var(--content-secondary); font-size: .875rem; text-wrap: balance; }
+:root:root .trust > a, .fap-trust { font-size: .8125rem; text-decoration: underline; text-underline-offset: 3px; }
