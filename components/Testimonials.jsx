@@ -29,8 +29,8 @@ export default function Testimonials() {
             <div className="tm-track">
               {row.map((t, k) => { const i = r ? Math.ceil(TESTIMONIALS.length / 2) + k : k; return (
                 <figure className="bx-card tm-card dark-island" key={i}>
-                  <figcaption className="tm-top"><b>{t.project}</b><i><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#3b9bff" d="M12 1.800l2.500 1.800 3.100-.100 1 2.900 2.500 1.800-1 2.900 1 2.900-2.500 1.800-1 2.900-3.100-.100L12 21.400l-2.500-1.800-3.100.100-1-2.900L2.900 15l1-2.900-1-2.900 2.500-1.800 1-2.900 3.100.100L12 1.800Z" /><path fill="none" stroke="#fff" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" d="m8.300 12.200 2.500 2.500 4.900-5.200" /></svg>Verified review</i></figcaption>
-                  <span className="tm-stars" role="img" aria-label={`Rated ${t.rating || "5.0"} out of 5`}><Star /><Star /><Star /><Star /><Star /><b>{t.rating || "5.0"}</b></span>
+                  <figcaption className="tm-top"><b>{t.project}</b><i><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#3b9bff" d="M12 1.800l2.500 1.800 3.100-.100 1 2.900 2.500 1.800-1 2.900 1 2.900-2.500 1.800-1 2.900-3.100-.100L12 21.400l-2.500-1.800-3.100.100-1-2.900L2.900 15l1-2.900-1-2.900 2.500-1.800 1-2.900 3.100.100L12 1.800Z" /><path fill="none" stroke="#fff" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" d="m8.300 12.200 2.500 2.500 4.900-5.200" /></svg>Client review</i></figcaption>
+                  {t.rating ? <span className="tm-stars" role="img" aria-label={`Rated ${t.rating} out of 5`}><Star /><Star /><Star /><Star /><Star /><b>{t.rating}</b></span> : null}
                   <blockquote>“{t.quote}”</blockquote>
                   <ul className="tm-tags" aria-label="Endorsed by the client">{t.tags.map((g, j) => <TagTip key={g} label={g} id={`tg-${i}-${j}`} />)}</ul>
                 </figure>
