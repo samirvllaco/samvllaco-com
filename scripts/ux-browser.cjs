@@ -43,7 +43,7 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           const overlaps = await page.evaluate(() => {
             const out = [], seen = new Set();
             const visible = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && s.visibility === "visible" && s.display !== "none" && Number(s.opacity) > .01 && !e.closest("[aria-hidden=true],[inert],[data-ds-demo],.hw-gs,.hs-meta-stack"); };
-            const nodes = [...document.querySelectorAll("main h1,main h2,main h3,main p,main label")].filter(visible);
+            const nodes = [...document.querySelectorAll("main h1,main h2,main h3,main p,main label")].filter(e => visible(e) && e.textContent.trim().length > 0);
             for (const a of nodes) { const b = a.nextElementSibling; if (!b || !nodes.includes(b) || seen.has(a)) continue; seen.add(a); const sa = getComputedStyle(a), sb = getComputedStyle(b); if (["absolute","fixed","sticky"].includes(sa.position) || ["absolute","fixed","sticky"].includes(sb.position) || sa.transform !== "none" || sb.transform !== "none") continue; const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); const w = Math.min(x.right,y.right)-Math.max(x.left,y.left), h = Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top); if (w > 8 && h > 4) out.push({ a: a.textContent.trim().slice(0,80), b: b.textContent.trim().slice(0,80), w: Math.round(w), h: Math.round(h) }); }
             return out;
           });

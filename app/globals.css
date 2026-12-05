@@ -9381,7 +9381,9 @@ a.ig-see { text-decoration: none; }
 /* Form note cell (layout shift audit, 2 Dec 2026): the quiet line and any problem share one grid cell sized to the
    longest message, so a problem never pushes the page. */
 .fa-note { display: grid; }
-.fa-note > * { grid-area: 1 / 1; }
+.fa-note > * { grid-area: 1 / 1; align-self: start; }
+/* Keep the empty live region mounted, but do not stretch it across the help text. */
+.fa-note > .fa-err:empty { min-height: 0; height: 0; }
 .fa-note > .is-off { visibility: hidden; }
 :root:root:root .fa-split .fa-note .fa-small { display: block; }
 /* Work filters (layout shift audit, 2 Dec 2026): the counts on each choice keep one width as they change, and the line

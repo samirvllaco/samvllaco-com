@@ -107,3 +107,15 @@ test("embedded booking success is counted once, without forwarding booking data"
   for (const file of ["lib/conversion.js", "slopscore/src/api.js"]) assert.match(read(file), /"booking_submitted"/);
   assert.match(read("components/CalFrame.jsx"), /conversion\("booking_submitted"\)/);
 });
+
+
+test("form help and errors reserve stable space without an empty overlapping alert", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /\.fa-note > \* \{ grid-area: 1 \/ 1; align-self: start; \}/);
+  assert.match(css, /\.fa-note > \.fa-err:empty \{ min-height: 0; height: 0; \}/);
+  for (const file of ["components/FreeAuditForm.jsx", "components/ContactSwitch.jsx"]) {
+    const source = read(file);
+    assert.match(source, /className="fa-err" role="alert"/);
+    assert.match(source, /className="fa-err is-off" aria-hidden="true"/);
+  }
+});
