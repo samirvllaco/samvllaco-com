@@ -12016,3 +12016,36 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   background: var(--bg); z-index: -1; pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) { html.js .site-footer.fp-on:has(.wall) > .wrap { translate: none; } }
+
+/* Wordmark: outline to chrome sweep to solid white. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .site-header .brand-word {
+    color: var(--white);
+    background-image: linear-gradient(105deg, transparent 0%, transparent 33.333%, var(--white) 38%, #9da1ab 43%, var(--white) 48%, #50545d 52%, #c7cad1 57%, var(--white) 65%, var(--white) 100%);
+    background-size: 300% 100%;
+    background-position: 100% 50%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html.no-intro .site-header .brand-word { animation: brand-chrome-load .95s var(--ease-out) both; }
+    .site-header .brand-me:focus-visible .brand-word { animation: brand-chrome-hover .85s var(--ease-out) both; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html .site-header .brand-me:hover .brand-word { animation: brand-chrome-hover .85s var(--ease-out) both; }
+  }
+}
+@keyframes brand-chrome-load {
+  0%, 12% { color: transparent; -webkit-text-stroke: .65px var(--white); background-position: 0% 50%; }
+  60% { color: transparent; -webkit-text-stroke: .35px var(--white); background-position: 58% 50%; }
+  100% { color: var(--white); -webkit-text-stroke: 0 transparent; background-position: 100% 50%; }
+}
+@keyframes brand-chrome-hover {
+  0%, 12% { color: transparent; -webkit-text-stroke: .65px var(--white); background-position: 0% 50%; }
+  60% { color: transparent; -webkit-text-stroke: .35px var(--white); background-position: 58% 50%; }
+  100% { color: var(--white); -webkit-text-stroke: 0 transparent; background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand-word { animation: none !important; color: var(--white); -webkit-text-stroke: 0; }
+}
