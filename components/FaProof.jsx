@@ -14,7 +14,7 @@ export default function FaProof({ items, logos, work = [], wall = [] }) {
   // in bg"); the panel keeps its own review, work shot, tabs and logos.
   const [i, setI] = useState(0);
   const [run, setRun] = useState(0);
-  const hold = false;
+  const [hold, setHold] = useState(true);
   const still = useRef(false);
   useEffect(() => { still.current = reduced(); }, []);
   useEffect(() => {
@@ -25,17 +25,17 @@ export default function FaProof({ items, logos, work = [], wall = [] }) {
   const it = items[i];
   return (
     <aside className={`fap${wall.length ? " has-wall" : ""}`} aria-label="What clients say">
-      <p className="fap-k"><span>What clients say</span><span className="fap-k-r"><b>5.0</b> from 200+ reviews</span></p>
+      <p className="fap-k"><span>What clients say</span><span className="fap-k-r"><b>5.0</b> from 200+ client reviews</span></p>
       <div className="fap-qs">
         {items.map((t) => (
           <div key={`g-${t.project}`} className="fap-q fap-ghost" aria-hidden="true">
             <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-            <p className="fap-cap"><span className="fap-stars">★★★★★</span>{t.project}, {t.when}</p>
+            <p className="fap-cap"><span className="fap-stars">{t.rating ? "★★★★★" : ""}</span>{t.project}, {t.when}</p>
           </div>
         ))}
         <figure className={`fap-q${run || i ? " is-swap" : ""}`} key={i}>
           <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
-          <figcaption><span className="fap-stars" aria-label={`Rated ${it.rating || "5.0"} out of 5`}>★★★★★</span>{it.project}, {it.when}</figcaption>
+          <figcaption><span className="fap-stars" aria-label={it.rating ? `Rated ${it.rating} out of 5` : "Client review"}>{it.rating ? "★★★★★" : ""}</span>{it.project}, {it.when}</figcaption>
         </figure>
       </div>
       {/* The work under the reviews: one project per tab, it changes with the review (owner, 1 Dec 2026). All three sit in
@@ -49,25 +49,15 @@ export default function FaProof({ items, logos, work = [], wall = [] }) {
           <span className="fap-work-cap"><b>{work[i % work.length].title}</b>See the case study</span>
         </a>
       ) : null}
-      <div className="fap-tabs" role="tablist" aria-label="Reviews">
+      <div className="fap-tabs" role="group" aria-label="Choose a client review">
         {items.map((t, k) => (
-          <button key={t.project} type="button" role="tab" aria-selected={k === i} className={k === i ? "is-on" : undefined} style={{ "--ms": `${MS}ms` }} onClick={() => { setI(k); setRun((n) => n + 1); }}>
+          <button key={t.project} type="button" aria-pressed={k === i} className={k === i ? "is-on" : undefined} style={{ "--ms": `${MS}ms` }} onClick={() => { setHold(true); setI(k); setRun((n) => n + 1); }}>
             <i aria-hidden="true"><s key={`${k}-${i}-${run}`} className={k === i && !hold ? "is-run" : k === i ? "is-full" : undefined} /></i>
             {t.project}
           </button>
         ))}
       </div>
-      <p className="fap-trust">Trusted by designers and engineers working at</p>
-      {/* The logos drift sideways in an endless row, faded at both edges (owner, 2 Dec 2026: "fade left right and make
-          it move"); two copies so it never ends. Waits for the first interaction, pauses on hover, still for reduced motion. */}
-      <div className="fap-marq">
-        <ul className="fap-logos">
-          {logos.map(([id, name, svg]) => <li key={id} aria-label={name}><span dangerouslySetInnerHTML={{ __html: svg }} /></li>)}
-        </ul>
-        <ul className="fap-logos" aria-hidden="true">
-          {logos.map(([id, name, svg]) => <li key={id}><span dangerouslySetInnerHTML={{ __html: svg }} /></li>)}
-        </ul>
-      </div>
+      <a className="fap-trust" href="/#reviews">Read more client reviews</a>
     </aside>
   );
 }
