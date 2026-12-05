@@ -32,8 +32,30 @@ export default function HeadReveal() {
             charsClass: "hr-c",
             onSplit: (self) => {
               const chars = self.chars;
-              const tl = g.timeline({ scrollTrigger: { trigger: h, start: "top 92%", end: "clamp(top 52%)", scrub: 0.6 } });
               const step = 1 / Math.max(chars.length, 1);
+              const lit = new Set();
+              // The same scroll position reveals the same letters, but their metallic highlights
+              // continue to sweep while the reader pauses. Animate only the few letters at the front.
+              const tl = g.timeline({
+                scrollTrigger: { trigger: h, start: "top 92%", end: "clamp(top 52%)", scrub: 0.6 },
+                onUpdate: function () {
+                  const pos = this.time() / step;
+                  const first = Math.max(0, Math.floor(pos - 7) + 1);
+                  const last = Math.min(chars.length - 1, Math.floor(pos - 0.45));
+                  for (const i of lit) {
+                    if (i < first || i > last) {
+                      chars[i].classList.remove("hr-chrome-live");
+                      lit.delete(i);
+                    }
+                  }
+                  for (let i = first; i <= last; i++) {
+                    if (!lit.has(i)) {
+                      chars[i].classList.add("hr-chrome-live");
+                      lit.add(i);
+                    }
+                  }
+                },
+              });
               // Each letter fades in (--hr-a), then its spectral chrome reflection drains into the letter's own colour (--hr-b).
               // The own colour is never read or written here: CSS mixes with currentColor, so a band that turns from
               // dark to light on the way in still ends with readable letters (owner, 1 Dec 2026: "text not readable").
