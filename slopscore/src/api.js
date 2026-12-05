@@ -123,8 +123,8 @@ async function scan(ctx) {
   // 2026: "track each query someone writes on the AI slop free tool and get their emails").
   try { await ensureSchema(env); await env.DB.prepare("INSERT INTO scan_tries (id, input, ok, email, created_at) VALUES (?, ?, ?, ?, ?)").bind(newId(), clip(body.url, 300), u.ok ? 1 : 0, EMAIL.test(String(body.email || "")) ? clip(body.email, 200).toLowerCase() : null, new Date().toISOString()).run(); } catch { /* never blocks the scan */ }
   if (!u.ok) return fail(u.reason);
-  // An email is required for a visitor's scan (owner, 30 Nov 2026); Sam's own test scans need none.
-  if (!owner && !EMAIL.test(String(body.email || ""))) return fail("email");
+  // Email is optional for free scans; rate limits and Turnstile still apply.
+  if (body.email && !EMAIL.test(String(body.email))) return fail("email");
   const hash = await sha(u.url);
   const cached = await env.CACHE.get(`u2:${hash}`);
   if (cached) {

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { BOOK_URL } from "../lib/site";
 import CallIcon from "./CallIcon";
 import { FEATURED } from "./ServicesMenu";
-import { SERVICES, svcHref } from "../lib/services";
+import { PUBLIC_SERVICES as SERVICES, svcHref } from "../lib/services";
 import { RESOURCE_MENU } from "../lib/resources";
 import { TOOLS } from "../lib/tools";
 import { INDUSTRIES } from "../lib/industries";

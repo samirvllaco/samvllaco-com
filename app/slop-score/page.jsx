@@ -34,7 +34,7 @@ export default function SlopScorePage() {
       <JsonLd data={schema} />
       {/* The work wall left of the tool (owner, 4 Dec 2026); it steps aside while the scan runs, so the live view has the width. */}
       <FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} wall={WALL_SHOTS} />
-      <PageHead crumb="Slop Score" href="/slop-score/" badge="Free tool, no sign-up" a="Does your site" b="look AI-generated?" lede="A free AI slop checker. Paste your URL, and in under a minute you get a Slop Score, what's dragging it down, and how to fix it.">
+      <PageHead crumb="Slop Score" href="/slop-score/" badge="Free tool, no email required" a="Does your site" b="look AI-generated?" lede="A free AI slop checker. Paste your URL to see your score and top fixes in about a minute. Email is optional.">
         <SlopScan />
       </PageHead>
 
