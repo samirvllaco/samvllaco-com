@@ -21,7 +21,8 @@ import HowIWork from "../components/HowIWork";
 import WhatIDo from "../components/WhatIDo";
 import HomeResources from "../components/HomeResources";
 import Fixes from "../components/Fixes";
-import TrialWeek from "../components/TrialWeek";
+import Engagements from "../components/Engagements";
+import { PROJECT_FROM, usd } from "../lib/plans";
 import HeroReviews from "../components/HeroReviews";
 import HeroShow from "../components/HeroShow";
 import { preload } from "react-dom";
@@ -105,17 +106,18 @@ export default function Home() {
           {/* The words sit in one column block, so they centre on the work window as one group (owner, 4 Dec 2026: "these
               don't look horizontally and vertically aligned"). */}
           <div className="hero-l">
-          <h1 className="h3-plain">Your end-to-end<br /> <span className="t2">UI/UX designer</span></h1>
-          <p className="hero2-sub">Get clearer user flows, finished UI and a working front end. One senior designer, from scope to handover.</p>
+          <h1 className="h3-plain">Senior UI/UX design.<br /> <span className="t2">Better products.</span></h1>
+          <p className="hero2-sub">I help SaaS founders and product teams simplify confusing flows, design better interfaces and ship polished digital products. Work directly with me, from scope to handover.</p>
           <div className="hero2-cta btn-row">
-            <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
-            <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
+            <a className="hero2-btn hero2-btn-primary" href="/book/">Book a discovery call<CallIcon /></a>
+            <a className="hero2-btn hero2-btn-light" href="/work/">Explore case studies</a>
           </div>
           {/* Start terms as a facts strip (owner, 3 Dec 2026: "apply all", hero variation B, after Cloudstudio, Humble and
               Mintlify on Mobbin): replaces the two quiet lines (28 Nov next step, 30 Nov low-risk start), same words. */}
           {/* Facts with icons and one clear order (Loom feedback, 4 Dec 2026: "better icons and better hierarchy"): a filled
               icon tile, the fact in full ink, its label quiet under it. */}
           {/* The facts strip under the buttons is gone (owner, 4 Dec 2026: "remove this, it's too cluttered"). */}
+          <p className="hero-price-note">Projects from {usd(PROJECT_FROM)} · <Link href="/pricing/" prefetch={false}>Compare ways to work together</Link></p>
           <div className="hero-proof">
             <p className="hero-award"><i className="lr lr-l" aria-hidden="true" /><i className="lr lr-r" aria-hidden="true" /><span>Award-winning</span><span>UI/UX designer</span></p>
             <i className="hp-div" aria-hidden="true" />
@@ -172,9 +174,9 @@ export default function Home() {
 
       <Bento />
 
-      <HomeResources />
+      <Engagements />
 
-      <TrialWeek />
+      <HomeResources />
 
       <Faq items={FAQ} light firstOpen>
         {/* eslint-disable-next-line @next/next/no-img-element */}
