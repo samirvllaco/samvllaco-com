@@ -707,10 +707,8 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
   .hero2 { grid-template-columns: minmax(0, 1fr); padding-block: 32px 8px; }
 }
 
-/* Signature 3D buttons: a raised key sitting in an engraved socket. The socket is centred on the key with its 4px edge
-   (owner /polish, 3 Dec 2026: "distance bottom top"): 4px of socket above the key and 4px below its edge; pressed, the
-   socket stays put while the key sinks 3px.
-   Layers, inside out: top highlight, inner stroke, bottom shade, outer stroke, side edge, dark socket, light rim, soft glow. */
+/* Compact key buttons (owner, 5 Dec 2026): remove the separate engraved outer socket.
+   Keep one face, a fine bevel, a shallow 2px edge and a subtle shadow; press travel is 1px. */
 :is(.head-cta, .hero2-btn, .btn-primary, .btn-ghost, .hire-btn) {
   /* the socket is a recess: always a little darker than whatever it sits on (owner, 3 Dec 2026: "why button looks
      different?"; a fixed socket colour read as a lighter plate on the darker Fixes ground and vanished on the header) */
@@ -723,26 +721,22 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
     inset 0 0 0 1px var(--alpha-white-12),
     inset 0 -2px 0 rgba(0, 0, 0, .2),
     0 0 0 1px var(--k-line),
-    0 4px 0 1px var(--k-edge),
-    0 2px 0 7px var(--key-socket),
-    0 2px 0 8px var(--alpha-white-12),
-    0 12px 22px -6px var(--k-glow);
+    0 2px 0 1px var(--k-edge),
+    0 5px 12px -6px var(--k-glow);
   text-shadow: 0 1px 0 rgba(0, 0, 0, .28);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   transition: transform .15s var(--ease-out), box-shadow .15s var(--ease-out), filter .25s var(--ease-out);
 }
 :is(.head-cta, .hero2-btn, .btn-primary, .btn-ghost, .hire-btn):hover { filter: brightness(1.08); text-decoration: none; background: linear-gradient(180deg, var(--k-top) 0%, var(--k-mid) 52%, var(--k-low) 100%); }
 :is(.head-cta, .hero2-btn, .btn-primary, .btn-ghost, .hire-btn):active {
-  transform: translateY(3px); filter: brightness(.97); opacity: 1;
+  transform: translateY(1px); filter: brightness(.97); opacity: 1;
   box-shadow:
     inset 0 1px 0 var(--alpha-white-20),
     inset 0 0 0 1px var(--alpha-white-12),
     inset 0 2px 4px rgba(0, 0, 0, .28),
     0 0 0 1px var(--k-line),
     0 0 0 1px var(--k-edge),
-    0 -1px 0 7px var(--key-socket),
-    0 -1px 0 8px var(--alpha-white-12),
-    0 4px 10px -6px var(--k-glow);
+    0 2px 6px -4px var(--k-glow);
 }
 /* Sky key: the site accent */
 .hire-btn { --k-top: #a3dcff; --k-mid: #62c1fd; --k-low: #45adf0; --k-edge: #1c79b8; --k-line: #0d4f80; --k-glow: rgba(98, 193, 253, .28); --k-hi: rgba(255, 255, 255, .75); --k-ink: #06213a; text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
@@ -753,7 +747,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .hero2-btn { border-radius: var(--r-sm); font-weight: 500; }
 .head-cta { border-radius: var(--r-sm); min-height: 42px; }
 .hero2-cta, .btn-row { gap: 20px; }
-:is(.head-cta, .hero2-btn, .btn-primary, .btn-ghost, .hire-btn):focus-visible { outline: 3px solid var(--alpha-blue-70); outline-offset: 7px; }
+:is(.head-cta, .hero2-btn, .btn-primary, .btn-ghost, .hire-btn):focus-visible { outline: 3px solid var(--alpha-blue-70); outline-offset: 3px; }
 
 .call-ico { flex: none; margin-left: 8px; margin-right: -2px; filter: drop-shadow(0 1px 0 var(--alpha-black-25)); }
 .hire-btn .call-ico { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .4)); }
@@ -7292,7 +7286,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    animated stroke running through, lighter, smooth"): a 2px ring masked out of a conic light whose angle eases
    all the way round just outside the button, fading in and out at the ends. The button itself never scales or moves. */
 @property --cta-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.cta-run { position: absolute; inset: -4px; z-index: 2; padding: 1.5px; border-radius: calc(var(--r-sm) + 4px) !important; pointer-events: none; opacity: 0;
+.cta-run { position: absolute; inset: 0; z-index: 2; padding: 1px; border-radius: inherit !important; pointer-events: none; opacity: 0;
   background: conic-gradient(from var(--cta-a), rgba(98, 193, 253, 0) 0deg, rgba(98, 193, 253, 0) 150deg, var(--alpha-blue-45) 300deg, rgba(200, 230, 255, .7) 350deg, rgba(200, 230, 255, 0) 360deg);
   -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
 /* 30 Nov 2026 (owner: "stroke should animate only when people stop, do nothing"): the light circles only while the visitor is idle. It
@@ -9784,10 +9778,10 @@ html.head-measure .top-note { transition: none !important; }
   --spectral-spot: var(--white) 0%, var(--gray-200) 9%, var(--spectral-cyan) 10%, var(--spectral-blue) 11%, var(--spectral-pink) 12%, var(--gray-400) 14%, var(--gray-600) 25%, transparent 65%;
   --chrome-liquid: #9da1ab 0deg, #e8eaef 14deg, var(--white) 30deg, var(--white) 35deg, var(--spectral-pink) 36deg, var(--spectral-blue) 37deg, var(--spectral-cyan) 38deg, var(--white) 39deg, #2a2c33 41deg, #7c808a 55deg, #c7cad1 85deg, #f7f8fa 110deg, #8d919b 140deg, #3a3d45 160deg, #d9dce2 172deg, var(--white) 177deg, var(--spectral-cyan) 178deg, var(--spectral-blue) 179deg, var(--spectral-pink) 180deg, var(--white) 181deg, #34363d 183deg, #a9adb6 200deg, #eceef2 235deg, var(--white) 255deg, #b8bcc4 285deg, #50545d 315deg, #c3c6cd 340deg, #9da1ab 360deg;
 }
-:root:root:root:root:root:root .ask-pill { box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 0 0 3px var(--gray-800), 0 0 0 4px var(--alpha-white-10), 0 12px 28px -12px var(--alpha-black-60); }
-html.on-light:root:root:root:root:root:root .ask-pill { box-shadow: inset 0 1px 0 var(--alpha-white-50), 0 0 0 3px var(--gray-200), 0 0 0 4px var(--alpha-black-35), 0 12px 28px -12px var(--alpha-black-60); }
+:root:root:root:root:root:root .ask-pill { box-shadow: inset 0 1px 0 var(--alpha-white-10), 0 6px 14px -8px var(--alpha-black-60); }
+html.on-light:root:root:root:root:root:root .ask-pill { box-shadow: inset 0 1px 0 var(--alpha-white-50), 0 6px 14px -8px var(--alpha-black-60); }
 :root:root:root:root:root:root .ask-pill::before {
-  padding: 3px;
+  padding: 2px;
   background:
     linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)),
     conic-gradient(from var(--ask-a), var(--chrome-liquid));
@@ -9798,10 +9792,10 @@ html.is-live:root:root:root:root:root:root .ask-pill::before { animation-play-st
 :root:root:root:root .ask-send {
   position: relative; isolation: isolate; border: 0;
   background: linear-gradient(180deg, var(--white) 0%, var(--gray-100) 46%, var(--gray-300) 100%);
-  box-shadow: 0 0 0 2px var(--gray-700), 0 6px 14px -6px var(--alpha-black-55);
+  box-shadow: 0 4px 8px -5px var(--alpha-black-55);
 }
 :root:root:root:root .ask-send::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; padding: 2.5px; border-radius: inherit; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: 1; padding: 1.5px; border-radius: inherit; pointer-events: none;
   background:
     linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)),
     conic-gradient(from var(--ask-a), var(--chrome-liquid));
@@ -11546,3 +11540,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 @media (hover: hover) and (pointer: fine) { :hover > .spectral-card-rim { opacity: .7; animation-play-state: running; } }
 :focus-visible > .spectral-card-rim { opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .spectral-card-rim, .fx-res-c::before, .site-header .head-row::after, .bx2 .bx2-c::after { transition: none; } .spectral-card-rim, .fx-res-c::before { animation: none; } :root:root:root:root:root:root .ask-pill::before, :root:root:root:root .ask-send::before, .bx2 .bx2-tr::after { animation: none; } }
+
+/* Compact shared CTA face: preserve the 44px target, tighten horizontal space and remove the external socket. */
+:root:root:root:root :is(.hero2-btn, .head-cta) { font-size: .9375rem; }
+:root:root:root:root :is(.hero2-btn, .head-cta):not(:has(> svg)) { padding-inline: 12px; }
+:root:root:root:root :is(.hero2-btn, .head-cta):has(> svg:last-child):not(:has(.call-ico-lead)) { padding-inline: 12px 10px; }
