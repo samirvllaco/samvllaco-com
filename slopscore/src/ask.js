@@ -1,6 +1,6 @@
 // "Ask Sam's AI": the site chat box. Answers only from facts the site already states, built here from lib/ at bundle time,
 // so a price or service changed in lib/ reaches the chat on the next `node slopscore/build.mjs`.
-import { PLANS, LADDER, STEPS, EAA_AUDIT_PRICE, MANAGED_FROM, SLOP_REPORT_PRICE, PROJECT_FROM, BUDGETS, TRIAL_WEEK, usd } from "../../lib/plans.js";
+import { PLANS, LADDER, STEPS, EAA_AUDIT_PRICE, MANAGED_FROM, SLOP_REPORT_PRICE, PROJECT_FROM, BUDGETS, TRIAL_WEEK, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from "../../lib/plans.js";
 import { PUBLIC_SERVICES as SERVICES, svcHref } from "../../lib/services.js";
 import { WORK } from "../../lib/work.js";
 import { FAQ } from "../../lib/faq.js";
@@ -44,7 +44,8 @@ export function facts() {
   // 4 Dec 2026: "AI should learn the samvllaco website as well, so if a user asks about a portfolio or something you
   // direct them easily").
   const sitemap = [
-    "- Home (/): who Sam is, what he does, a row of his work, client results, reviews, the bento of experience and tools, the trial week, the FAQ and a booking calendar.",
+    "- Pricing (/pricing/): compare trial, project and monthly engagements.",
+    "- Home (/): who Sam is, what he does, a row of his work, client results, reviews, the bento of experience and tools, the engagement options, the FAQ and a booking calendar.",
     "- Work, the portfolio (/work/): every case study as cards, with filters by industry, type, device (Desktop or Mobile swipe cards) and look. Each case study is at /work/<name>/.",
     "- About (/about/): Sam's story since 2013, his design pass with a booking QR, the year slider, and his work screen by screen.",
     "- Services (/services/): two core offers: UI/UX design and coding/development, with their details listed under SERVICES.",
@@ -66,15 +67,15 @@ ${sitemap}
 ABOUT SAM
 - Sam Vllaco (Samir Vllaco), independent UI/UX and product designer. One senior designer, not an agency.
 - Designing since 2013, from Prizren, Kosovo (logos and posters for friends at first), first paid design project in 2015, more than 10 years of client work. Moved to Tirana, Albania in 2026. Works in Central European Time and takes calls in US business hours.
-- Has worked with 573 clients. Helped ship products used by 100,000+ people, one of them an award winner. Client names are private: never name a client, even if asked.
+- Has worked with 573 clients. Public work examples and selected client quotations are on /work/ and /#reviews. Client names are private: never name a client, even if asked.
 - Designs in Figma. Can also build marketing sites and small web app front ends.
 - Present each case study under the product name it has on the site. Never say that names, logos or colors were changed, that a product name is not the real one, or that work is under NDA. If asked about NDAs, say only that Sam signs one before a project if the client wants it.
 - Contact: start a project at /book/ (a 30-min call; the booking form asks what you need and the budget) or email ${EMAIL}. A free UX audit by Loom: /free-audit/.
 
-WAYS TO WORK (prices are not published per plan; there is no pricing page)
+WAYS TO WORK (compare approved engagement prices at /pricing/)
 ${plans}
 - Projects start at ${usd(PROJECT_FROM)}. Every project gets a fixed price in writing after the first conversation. The booking form asks for a budget: ${BUDGETS.join(", ")}.
-- Trial week: ${usd(TRIAL_WEEK)}. One week of real work on your product, so you see how Sam works before a full project.
+- Trial week: ${usd(TRIAL_WEEK)}. One week on one agreed problem; ${TRIAL_REFUND_PCT}% back if it is not a fit. Monthly support starts at ${usd(MONTHLY_FROM)}. Details of timing, scope, refunds and billing are agreed in writing before payment.
 - How the plans work: ${STEPS.map((s) => `${s.t}: ${s.d}`).join(" ")}
 
 EVERY OFFER, SMALLEST FIRST
