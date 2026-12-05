@@ -11985,3 +11985,12 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 /* The decorative rim is inset, so neighboring cell highlights do not stack
    outside their track. Preserve the deliberately shared sphere socket. */
 :root:root:root:root .home-rhythm .bx2 .bx2-c::after { inset: 0; }
+
+/* Phase 29: resources-to-light-band closing seam. */
+:root:root:root:root .home-rhythm > .hres:has(+ .band-light) {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(var(--rule), var(--rule)) 1 0 1 0 / 1px 0 1px 0 / var(--rule-up) var(--rule-out) calc(var(--home-section-space) / 2) var(--rule-out);
+}
+:root:root:root:root .home-rhythm > .hres > .engagement-note {
+  margin-block: var(--home-card-gap) 0;
+}
