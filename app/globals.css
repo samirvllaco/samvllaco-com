@@ -12155,3 +12155,35 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 @media (prefers-reduced-motion: reduce) {
   :root:root:root:root .home-rhythm .bx2 .bx2-c::after { animation: none !important; transition: none; }
 }
+
+/* Restore historical GSAP rail independently of native scroll-timeline support. */
+:root {
+  --hw-rail-light: #0a6fd6;
+  --hw-rail-light-hi: #7cc4ff;
+  --hw-rail-dark-hi: #d6efff;
+}
+@media (min-width: 1100px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root:root .hw.hw-gs .hw-side .hw-steps::after {
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 6px; border-radius: 3px; z-index: 0;
+    --rail: var(--blue-300); --rail-hi: var(--hw-rail-dark-hi);
+    background: linear-gradient(180deg, var(--rail) 0%, var(--rail) 40%, var(--rail-hi) 50%, var(--rail) 60%, var(--rail) 100%) 0 0 / 100% 240% no-repeat, var(--rail);
+    animation: hw-shine 2.6s linear infinite !important;
+    animation-timeline: auto !important; animation-range: normal !important;
+    transform: scaleY(var(--railp, 0)); transform-origin: 50% 0;
+    pointer-events: none;
+  }
+  :root:root:root:root .hw.hw-gs.band-light:not(.is-dim) .hw-side .hw-steps::after {
+    --rail: var(--hw-rail-light);
+    --rail-hi: var(--hw-rail-light-hi);
+  }
+  :root:root:root:root .hw.hw-gs .hw-steps li .hw-n { animation: none !important; color: var(--muted); transition: color .45s var(--ease-out); }
+  :root:root:root:root .hw.hw-gs .hw-steps li.is-on .hw-n { color: var(--blue-300); }
+  :root:root:root:root .hw.hw-gs.band-light:not(.is-dim) .hw-steps li.is-on .hw-n { color: var(--action-light-ink); }
+  :root:root:root:root .hw.hw-gs .hw-steps li.hw-hl {
+    position: absolute; z-index: 0; left: 16px; right: 0; top: 0; height: 0; border-radius: var(--r-inner);
+    background: color-mix(in srgb, var(--text) 7%, transparent); pointer-events: none; opacity: 0; will-change: transform;
+  }
+  :root:root:root:root .hw.hw-gs .hw-steps li:not(.hw-hl) { position: relative; z-index: 1; }
+  :root:root:root:root .hw.hw-gs .hw-steps li:not(.is-on):not(.hw-hl) b { color: var(--muted); transition: color .45s var(--ease-out); }
+  :root:root:root:root .hw.hw-gs .hw-steps li.is-on b, :root:root:root:root .hw.hw-gs .hw-steps li.is-cur > span:not(.hw-n) { color: var(--text); transition: color .45s var(--ease-out); }
+}
