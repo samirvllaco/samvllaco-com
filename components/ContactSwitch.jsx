@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { EMAIL } from "../lib/site";
 import { BUDGETS } from "../lib/plans";
 import Swap from "./Swap";
@@ -13,6 +13,14 @@ const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Jus
 // emails Sam with the visitor as reply-to and keeps a copy.
 export default function ContactSwitch({ call, aside }) {
   const [tab, setTab] = useState("call");
+  const [offer, setOffer] = useState("");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Monthly design partnership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
+    const picked = choices[q.get("offer")];
+    if (picked) { setOffer(picked); setTab("message"); }
+    if (q.get("contact") === "message") setTab("message");
+  }, []);
   const [moved, setMoved] = useState(false); // the slide plays only after a switch, never on load
   const go = (t) => { setMoved(true); setTab(t); };
   const [state, setState] = useState("idle");
@@ -23,6 +31,7 @@ export default function ContactSwitch({ call, aside }) {
     const fd = new FormData(e.currentTarget);
     const body = Object.fromEntries(fd.entries());
     body.needs = fd.getAll("needs");
+    if (offer) body.message = `Interested in: ${offer}\n\n${body.message}`;
     setState("sending"); setErr("");
     try {
       const r = await fetch("/api/message", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -57,11 +66,13 @@ export default function ContactSwitch({ call, aside }) {
             <p>I read every message myself and reply to <b>{sentTo}</b>, usually within a day.</p>
           </div>
         ) : (
-          <form className="fa-form" onSubmit={submit} noValidate>
+          <form className="fa-form" onSubmit={submit}>
+            {offer ? <p className="fa-small">Interested in: <b>{offer}</b></p> : null}
             <div className="fa-grid">
-              <label className="fa-f"><span>Name</span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
-              <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Check your email") || undefined} /></label>
+              <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
+              <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
               <label className="fa-f fa-wide"><span>Company or product <em>Optional</em></span><input className="sx-input" name="company" placeholder="Company name or yoursite.com" maxLength={200} /></label>
+              <details className="fa-wide contact-options"><summary>Add project details (optional)</summary>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>What do you need? <em>Optional</em></legend>
                 <div className="cs-chips">{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>)}</div>
@@ -74,13 +85,14 @@ export default function ContactSwitch({ call, aside }) {
                 <legend>Timeline <em>Optional</em></legend>
                 <div className="cs-chips">{TIMES.map((n) => <label key={n} className="cs-chip"><input type="radio" name="timeline" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
-              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} /></label>
+              </details>
+              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
               <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
             </div>
             <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
             <div className="fa-note">
-              <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I read every message myself and reply by email.</p>
-              <p className="fa-err" role="alert">{err === "fallback" ? <>Your message didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</> : err}</p>
+              <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I reply by email. Please don’t include passwords or confidential information.</p>
+              <p className="fa-err" role="alert" id="contact-error">{err === "fallback" ? <>Your message didn&apos;t send. Email the same to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I&apos;ll reply from there.</> : err}</p>
               <p className="fa-err is-off" aria-hidden="true">Your message didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</p>
             </div>
           </form>
