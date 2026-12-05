@@ -16,6 +16,12 @@ const PARTS = [
 export function DesignPlay() {
   const root = useRef(null);
   const [sel, setSel] = useState("btn");
+  const [radius, setRadius] = useState(20);
+  useEffect(() => {
+    const sync = e => setRadius(e.detail.radius);
+    window.addEventListener("sv:bento-radius", sync);
+    return () => window.removeEventListener("sv:bento-radius", sync);
+  }, []);
   const [box, setBox] = useState(null);
   const touched = useRef(false);
   // The selection box plus the space above and below it to the next layer or the card edge, the way Figma shows
@@ -31,10 +37,12 @@ export function DesignPlay() {
     const a = prev ? prev.offsetTop + prev.offsetHeight : 0, b = next ? next.offsetTop : card.clientHeight;
     setBox({ x: el.offsetLeft, y: top, w: el.offsetWidth, h: el.offsetHeight, up: [a, top - a], down: [bot, b - bot] });
   };
-  useLayoutEffect(() => { measure(sel); }, [sel]);
+  useLayoutEffect(() => { measure(sel); }, [sel, radius]);
+  useEffect(() => { window.dispatchEvent(new CustomEvent("sv:bento-layer", { detail: { layer: sel } })); }, [sel]);
   useEffect(() => {
     const r = root.current;
     if (!r) return;
+    if (!("ResizeObserver" in window)) return;
     const ro = new ResizeObserver(() => measure(sel));
     ro.observe(r);
     return () => ro.disconnect();
@@ -61,14 +69,14 @@ export function DesignPlay() {
     <div className="dp2" ref={root}>
       <div className="dp2-card">
         {PARTS.map((p) => (
-          <button key={p.id} type="button" className={`dp2-${p.id}${sel === p.id ? " is-sel" : ""}`} data-part={p.id} aria-pressed={sel === p.id}
+          <button key={p.id} type="button" className={`dp2-${p.id}${sel === p.id ? " is-sel" : ""}`} data-part={p.id} style={p.id === "btn" ? { borderRadius: radius } : undefined} aria-pressed={sel === p.id}
             aria-label={p.id === "input" ? "you@company.com, select input layer" : p.id === "btn" ? "Continue, select button layer" : "Select heading layer"} onPointerEnter={() => pick(p.id)} onFocus={() => pick(p.id)} onClick={() => pick(p.id)}>
             {p.id === "title" ? <><i /><i /></> : p.id === "input" ? <span>you@company.com</span> : <span>Continue</span>}
           </button>
         ))}
         {box ? (
           <span className="dp2-sel" aria-hidden="true" style={{ "--x": `${box.x}px`, "--y": `${box.y}px`, "--w": `${box.w}px`, "--h": `${box.h}px` }}>
-            <i /><i /><i /><i /><b>{part.size}</b>
+            <i /><i /><i /><i /><b>{part.id === "btn" ? `44px · r${radius}` : part.size}</b>
           </span>
         ) : null}
         {box ? [["up", box.up], ["down", box.down]].map(([k, [y, h]]) => (
@@ -91,6 +99,13 @@ export function DesignPlay() {
 const STEPS = [0, 4, 8, 12, 16, 20, 24];
 export function BuildPlay() {
   const [r, setR] = useState(20);
+  const [layer, setLayer] = useState("btn");
+  useEffect(() => {
+    const sync = e => setLayer(e.detail.layer);
+    window.addEventListener("sv:bento-layer", sync);
+    return () => window.removeEventListener("sv:bento-layer", sync);
+  }, []);
+  const changeRadius = value => { setR(value); window.dispatchEvent(new CustomEvent("sv:bento-radius", { detail: { radius: value } })); };
   const px = 16, side = Math.round((px + r * 0.215) / 4) * 4;
   return (
     // In a card like Design's (owner /polish, 4 Dec 2026: "put it inside the card to better elaborate the radius rule"):
@@ -98,7 +113,7 @@ export function BuildPlay() {
     // under a hairline, since it is a calculated result.
     <div className="bp2">
       <div className="bp2-card">
-      <p className="bp2-row"><span>Corner radius</span><b>r {r}</b></p>
+      <p className="bp2-row"><span>{layer === "title" ? "Heading selected" : layer === "input" ? "Input selected" : "Button radius"}</span><b>r {r}</b></p>
       <div className="bp2-stage">
         <span className="bp2-pad" aria-hidden="true">{side}</span>
         <span className="bp2-btn" style={{ "--r": `${r}px`, "--sx": `${side}px`, "--c": `${Math.min(r, 22) * 2}px` }}><i aria-hidden="true" />Continue<i aria-hidden="true" /><u aria-hidden="true" /></span>
@@ -108,7 +123,7 @@ export function BuildPlay() {
         <span className="bp2-ticks" aria-hidden="true">
           {Array.from({ length: 25 }, (_, k) => <i key={k} className={`${k <= r ? "is-on" : ""}${k % 4 === 0 ? " is-major" : ""}`} />)}
         </span>
-        <input type="range" min="0" max="24" step="4" value={r} onChange={(e) => setR(+e.target.value)} aria-label="Button corner radius" aria-valuetext={`Radius ${r}, side padding ${side} pixels`} />
+        <input type="range" min="0" max="24" step="4" value={r} onChange={(e) => changeRadius(+e.target.value)} aria-label="Button corner radius" aria-valuetext={`Radius ${r}, side padding ${side} pixels`} />
         <span className="bp2-scale" aria-hidden="true">{STEPS.map((s) => <em key={s} className={s === r ? "is-on" : ""}>{s}</em>)}</span>
       </label>
       <output className="bp2-out"><span>Side padding</span><b>{side}px</b><em>16 + {r} × .215 → 4px grid</em></output>
