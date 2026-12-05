@@ -33,6 +33,7 @@ const SUB = {
 const LINKS = [
   { href: "/services/", label: "Services", menu: true },
   { href: "/work/", label: "Work" },
+  { href: "/pricing/", label: "Pricing" },
   { href: "/writing/", label: "Insights" },
   { href: "/resources/", label: "Resources", menu: true },
   { href: "/about/", label: "About" },
@@ -150,7 +151,7 @@ export default function MobileMenu() {
           <div className="mm-cta">
             {onBook
               ? <a className="hero2-btn hero2-btn-primary" href={BOOK_URL} target="_blank" rel="noopener">Buy the e-book for $12.99</a>
-              : <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>}
+              : <a className="hero2-btn hero2-btn-primary" href="/book/" onClick={() => setOpen(false)}>Discuss your project<CallIcon /></a>}
           </div>
         </div>
       </div>, document.body) : null}
