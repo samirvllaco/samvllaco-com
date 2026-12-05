@@ -47,8 +47,7 @@ export default function WorkWall({ shots = [], logos = [] }) {
       </div>
       <div className="ww-foot">
         <p className="ww-rate"><span className="ww-stars" aria-hidden="true">★★★★★</span><b>5.0</b> from 200+ client reviews</p>
-        <p className="ww-trust">Trusted by designers and engineers working at</p>
-        <ul className="ww-logos">{logos.map(([id, name, svg]) => <li key={id} aria-label={name}><span dangerouslySetInnerHTML={{ __html: svg }} /></li>)}</ul>
+        <a className="ww-trust" href="/#reviews">Read selected client reviews</a>
       </div>
     </aside>
   );
