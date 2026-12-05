@@ -30,6 +30,17 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Dependency security evidence and candidate lockfile
+        run: |
+          mkdir -p artifacts/ux/security
+          npm audit --json > artifacts/ux/security/npm-audit.json || true
+          # Generate a reviewable candidate without touching the working install or the published branch.
+          mkdir -p /tmp/ux-dependency-candidate
+          cp package.json package-lock.json /tmp/ux-dependency-candidate/
+          cd /tmp/ux-dependency-candidate
+          npm audit fix --package-lock-only --ignore-scripts --json > "$GITHUB_WORKSPACE/artifacts/ux/security/npm-audit-fix.json" || true
+          cp package-lock.json "$GITHUB_WORKSPACE/artifacts/ux/security/package-lock.candidate.json"
+          npm audit --json > "$GITHUB_WORKSPACE/artifacts/ux/security/npm-audit-after.json" || true
       - run: npm run test:ux
       - run: node --test slopscore/test/*.test.js
       - run: npm run build

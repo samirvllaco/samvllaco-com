@@ -4258,7 +4258,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 /* Card title: every card, tile and list heading */
 :root:root:root :is(h3, h4, .pr-proj h2):not(.hp-body h3, .faq-card h3, .pn-fix-copy h3, .ef-one-copy h3, .eb-grp-h h3) { font-size: var(--fs-card); line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
 /* Lede: the line under a title, always 12px below it */
-:root:root:root :is(.bx-lede, .pn-head > p, .hp-lede, .ph > p, .ph .lede, .case-head .lede, .sv-sec > h2 + p, .eb-why-lede, .book-band-head p:not(.bb-sub):not(.case-eyebrow)) { font-size: var(--fs-lede); line-height: 1.556; max-width: var(--prose); }
+:root:root:root :is(.bx-lede, .pn-head > p, .hp-lede, .ph > p, .ph .lede, .case-head .lede, .sv-sec > h2 + p, .eb-why-lede, .book-band-head p:not(.bb-sub):not(.case-eyebrow)) { font-size: var(--fs-lede); line-height: 1.6; max-width: var(--prose); }
 :root:root:root :is(h2 + .bx-lede, .pn-head > h2 + p, .sv-sec > h2 + p, .ph h1 + p, .book-band-head h2 + p, .eb-sec > h2 + p) { margin-top: var(--gap-intro) !important; }
 :root:root .pn-head { gap: var(--gap-intro); }
 /* Eyebrow, headline and lede group: 12px apart */
