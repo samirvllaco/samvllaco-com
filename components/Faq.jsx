@@ -2,6 +2,9 @@ import OnlineFace from "./OnlineFace";
 import MsgLinks from "./MsgLinks";
 import { SITE } from "../lib/site";
 import Verified from "./Verified";
+import ContactWorkPreview from "./ContactWorkPreview";
+import { WORK } from "../lib/work";
+const PREVIEWS = WORK.slice(0, 12).map(({slug,title,small,smallW,w,h}) => ({slug,title,small,smallW,w,h}));
 
 // FAQ section: sticky intro card on the left, questions on the right.
 // The card shows who answers: photo, name, role and LinkedIn, then the call button (owner, 27 Nov 2026: no extra text).
@@ -43,6 +46,7 @@ export default function Faq({ items, children, a = "Questions", b = "founders as
               </a>
             </div>
           </div>
+          <ContactWorkPreview items={PREVIEWS} />
           {children}
           <MsgLinks />
         </div>

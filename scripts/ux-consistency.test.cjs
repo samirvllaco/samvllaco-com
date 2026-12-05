@@ -138,3 +138,13 @@ test("menu current location and hover use distinct shared states", () => {
   assert.match(read("components/ServicesMenu.jsx"), /href="\/pricing\/" aria-current=/);
   assert.match(read("components/MegaShell.jsx"), /"mega-services": \["\/services\/", "\/pricing\/"\]/);
 });
+
+test("client proof keeps full quotes and separates the globe from reviews", () => {
+  const s = read("components/Testimonials.jsx");
+  assert.match(s, /<blockquote>“\{item.quote\}”<\/blockquote>/);
+  assert.doesNotMatch(s, /tm-track|tm-rows|TmNav/);
+  assert.match(s, /<details className="proof-more">/);
+  assert.match(s, /className="proof-world"/);
+  assert.match(read("components/Faq.jsx"), /<ContactWorkPreview items=\{PREVIEWS\} \/>[\s\S]*\{children\}/);
+  assert.match(read("components/ContactWorkPreview.jsx"), /prefers-reduced-motion/);
+});
