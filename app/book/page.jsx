@@ -26,7 +26,7 @@ export default function Book() {
       <header className="case-head ph-std">
         <h1>Let’s talk about your <span className="t2">product</span></h1>
         <p className="lede">Book a free 30-minute call or send a message. We’ll discuss your goals, scope and next steps. Fixed-scope projects start at {usd(PROJECT_FROM)}.</p>
-        <p className="fa-small">Prefer email? <a href={`mailto:${EMAIL}`}>{EMAIL}</a>{BOOKING_URL ? <> · <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open calendar directly</a></> : null}</p>
+        <p className="fa-small">Prefer not to use the calendar? <a href="/book/?contact=message">Send a message instead</a> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>{BOOKING_URL ? <> · <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open calendar directly</a></> : null}</p>
       </header>
       <div className="book-split is-full">
       {BOOKING_URL ? (

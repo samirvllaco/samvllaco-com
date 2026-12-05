@@ -8,7 +8,7 @@ const out = process.env.UX_OUT || "artifacts/ux";
 const routes = process.argv.slice(2);
 const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
 const widths = [320, 390, 768, 1024, 1440, 1920];
-const report = { origin, date: new Date().toISOString(), pages: [], findings: [] };
+const report = { origin, date: new Date().toISOString(), pages: [], findings: [], providerFindings: [] };
 const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home";
 (async () => {
   await fs.mkdir(out, { recursive: true });
@@ -49,7 +49,25 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           });
           for (const overlap of overlaps) add("text-overlap", overlap);
           const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-          for (const v of axe.violations) add("axe:" + v.id, { impact: v.impact, help: v.help, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) });
+          for (const v of axe.violations) {
+            const local = [], provider = [];
+            for (const n of v.nodes) {
+              const detail = { target: n.target, summary: n.failureSummary };
+              // Identify findings inside the external booking frame; never exempt the iframe element itself.
+              const selector = n.target?.[0];
+              let external = false;
+              if (n.target?.length > 1 && typeof selector === "string") {
+                try { const frame = page.locator(selector).first(); const src = await frame.getAttribute("src", { timeout: 1500 }); external = !!src && ["https://cal.com", "https://app.cal.com"].includes(new URL(src, origin).origin); } catch {}
+              }
+              (external ? provider : local).push(detail);
+            }
+            if (local.length) add("axe:" + v.id, { impact: v.impact, help: v.help, nodes: local });
+            if (provider.length) {
+              const finding = { route, width, rule: "axe:" + v.id, provider: "Cal.com", detail: { impact: v.impact, help: v.help, nodes: provider } };
+              report.providerFindings.push(finding);
+              issues.push(finding); // provider findings remain in the strict audit gate
+            }
+          }
           const focus = [];
           for (let i = 0; i < 16; i++) {
             await page.keyboard.press("Tab");
@@ -69,7 +87,7 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
       await context.close();
     }
   } finally { await browser.close(); }
-  console.log(JSON.stringify({ pages: report.pages.length, findings: report.findings.length, report: path.join(out,"report.json") },null,2));
+  console.log(JSON.stringify({ pages: report.pages.length, findings: report.findings.length, providerFindings: report.providerFindings.length, report: path.join(out,"report.json") },null,2));
   for (const f of report.findings) console.log(JSON.stringify({ route: f.route, width: f.width, rule: f.rule, detail: f.detail }));
   if (process.env.UX_STRICT === "1" && report.findings.length) process.exitCode = 1;
 })().catch(e => { console.error(e); process.exitCode = 1; });
