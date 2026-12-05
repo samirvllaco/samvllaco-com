@@ -106,7 +106,7 @@ export default function Home() {
               don't look horizontally and vertically aligned"). */}
           <div className="hero-l">
           <h1 className="h3-plain">Your end-to-end<br /> <span className="t2">UI/UX designer</span></h1>
-          <p className="hero2-sub">I design and build apps and websites, from the first user flow to working code.</p>
+          <p className="hero2-sub">Get clearer user flows, finished UI and a working front end. One senior designer, from scope to handover.</p>
           <div className="hero2-cta btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
