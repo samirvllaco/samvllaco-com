@@ -12091,3 +12091,17 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 }
 .home-rhythm > .hw .hw-shot { aspect-ratio: 4 / 3; }
 .home-rhythm > .hw .hw-stage > li { min-width: 0; }
+
+/* Review cards: rating, quotation, attribution and client-endorsed qualities. */
+.proof-stars { display: flex; align-items: center; gap: 4px; color: var(--star); min-height: 24px; }
+.proof-stars svg { flex: none; filter: drop-shadow(0 0 4px var(--star-glow)); }
+.proof-stars b { color: var(--content-primary); font-size: .875rem; font-weight: 500; margin-inline-start: 4px; line-height: 20px; }
+.proof-review blockquote { flex: 1; line-height: 1.6; }
+.proof-review figcaption { gap: 4px; }
+.proof-review figcaption strong { line-height: 24px; }
+.proof-review figcaption span { line-height: 20px; }
+.proof-review ul { margin: 0; }
+.proof-featured { background: var(--surface-card); }
+.proof-featured blockquote { line-height: 1.4; }
+.proof-reasons { align-content: center; }
+@media (min-width: 801px) { .proof-main { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
