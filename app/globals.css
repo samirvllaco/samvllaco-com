@@ -12183,3 +12183,37 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   :root:root:root:root .hw.hw-gs .hw-steps li:not(.is-on):not(.hw-hl) b { color: var(--muted); transition: color .45s var(--ease-out); }
   :root:root:root:root .hw.hw-gs .hw-steps li.is-on b, :root:root:root:root .hw.hw-gs .hw-steps li.is-cur > span:not(.hw-n) { color: var(--text); transition: color .45s var(--ease-out); }
 }
+
+/* Bento refinement: quiet neutral instruments, one blue accent and a clear next action. */
+:root:root:root:root .home-rhythm .bx2 .bx2-a > .bx2-txt { gap: 12px; }
+:root:root:root:root .home-rhythm .bx2 .bx2-a .bx2-txt > p:not(.bx2-k) { max-width: 42ch; line-height: 24px; text-wrap: pretty; }
+:root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a) {
+  background: var(--grain) 0 0 / 160px 160px, linear-gradient(180deg, var(--alpha-white-04), transparent 70%), var(--surface-card);
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2-card,.bp2-card) {
+  background: linear-gradient(180deg, var(--alpha-white-04), transparent), var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--border-subtle), 0 12px 24px -16px var(--alpha-black-60);
+}
+.bx2 .bg-ticks-glow { opacity: .55; }
+.bx2 .dp2-m { background: var(--blue-300); }
+.bx2 .dp2-m > b { color: var(--blue-300); background: var(--surface-raised); }
+.bx2 .bp2-ticks i.is-on { box-shadow: 0 0 4px color-mix(in srgb, var(--bx-blue) 45%, transparent); }
+.bx2 .bx2-next-note { margin: 0; font-size: .875rem; line-height: 20px; color: var(--content-secondary); text-wrap: pretty; }
+:root:root:root:root .home-rhythm .bx2 .bx2-nx .bx2-txt { gap: 8px; }
+:root:root:root:root .home-rhythm .bx2 .bx2-nx .bx2-txt h3 { margin: 0; line-height: 28px; }
+:root:root:root:root .home-rhythm .bx2 .bx2-nx > .bx2-shots { margin-top: auto; }
+:root:root:root:root .home-rhythm .bx2 .bx2-go { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; justify-items: stretch; }
+:root:root:root:root .home-rhythm .bx2 .bx2-book { justify-content: space-between; min-height: 44px; height: auto; padding: 12px; }
+.bx2 .bx2-alt { display: flex; justify-content: center; align-items: center; min-height: 44px; gap: 4px; }
+:root:root:root:root .home-rhythm .bx2 .bx2-shots { mask-image: linear-gradient(90deg, transparent, var(--black) var(--bento-pad), var(--black) calc(100% - var(--bento-pad)), transparent); }
+:root:root:root:root .home-rhythm .bx2 .bx2-shots:focus-within { mask-image: none; -webkit-mask-image: none; }
+:root:root:root:root .home-rhythm .bx2 .bx2-shots a { box-shadow: inset 0 0 0 1px var(--border-subtle); background: var(--surface-raised); }
+@media (hover: hover) and (pointer: fine) {
+  .bx2 .bx2-book > span { transition: translate .25s var(--ease-out); }
+  .bx2 .bx2-book:hover > span { translate: 4px 0; }
+  .bx2 .bx2-shots:has(a:hover) a:not(:hover) img { filter: none; opacity: .8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx2 .bx2-book > span { transition: none; }
+  .bx2 .bx2-book:hover > span { translate: none; }
+}
