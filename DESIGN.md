@@ -4,23 +4,23 @@ Read this before any UI work on the site. If a request would break a rule here, 
 
 ## Buttons
 
-Two button styles only. Both are fully rounded pills with the raised "key" look.
+Two button styles only. Both use the existing 4px `--r-sm` radius with the raised key look. Full pills are reserved for explicitly approved non-action status indicators.
 
 - **Primary:** `hero2-btn hero2-btn-primary`. Blue key, white text. One per screen.
-- **Secondary:** `hero2-btn hero2-btn-light`. Graphite key (`--gray-700` to `--gray-800`) with white text, in both modes; never white. Its hover is the same left-to-right wipe and brighten as the primary, visible on the grey. Optional leading icon. <!-- 2026-12-01: "secondary button should be gray not white and should have the hover effect" -->
+- **Secondary:** `hero2-btn hero2-btn-light`. Graphite key (`--gray-700` to `--gray-800`) with white text, in both modes; never white. Its hover uses the same shared left-to-right wipe as the primary, visible on the grey. Optional leading icon. <!-- 2026-12-01: "secondary button should be gray not white and should have the hover effect" -->
 
 Do not use `btn-ghost` (blue text on graphite) for page actions. It is not the secondary button.
 Two buttons side by side are the same width.
 **Buttons follow the text above them (owner, 25 Nov 2026).** Under a centered heading or lede, the button or button row is centered; under left-aligned text it starts at the left edge. A row made only of `hero2-btn` buttons is an `inline-grid`, so it takes the alignment of its parent: give the parent `text-align: center` (or use a centered flex/grid parent) and the row follows. Never leave a row left-aligned under centered text. Buttons never overflow their container on phones. Check: `node scripts/btn-align.cjs` (with `npx serve out -l 4173` running) must report no rows.
 
 **Hover and states (locked, 13 Nov 2026).** A button looks and behaves the same everywhere: in the header, mega menu, cards, footer and popups.
-- Hover: the key lifts slightly brighter (`filter: brightness(1.08)`), same color family. Never a flat grey or `--hl` fill.
+- Hover: the shared left-to-right wipe behind the label, without lifting, zooming or replacing the base fill. The icon nudges 3px on fine pointers.
 - Press: the key sinks (`translateY` 1 to 2px) and the ledge shrinks.
 - Focus: 3px blue ring, offset 2px.
 - Container link styles (`.head-nav a`, `.mega li a`, `.foot-map a`, `.socials a`) must exclude buttons with `:not(.hero2-btn)`. When adding any new link style for a container, add that exclusion.
 - Never use `btn btn-primary` or `btn-ghost` in new markup. Use the two classes above.
 - **One primary button per screen; the end-of-page CTA block owns Start a project.** Never add a second Start a project to a block that sits beside or just above that CTA block (a sign-off, a card, a summary). Why: two identical buttons close together compete and read as filler (inferred, confirmed in learn-taste). Checked by `scripts/ds-lint.cjs` (limit-per-view). <!-- 2026-11-30: "this button not needed since we have this cta" -->
-- **Two hovers, one split.** The two key buttons (`hero2-btn-primary`, `hero2-btn-light`) brighten on hover as above; every other clickable surface (cards, rows, bar buttons, arrows, chips, message buttons) uses the left-to-right wipe in Interaction. <!-- 2026-11-30: learn-taste conflict resolved -->
+- **Two hovers, one split.** Key buttons and interactive surfaces share the wipe timing and easing tokens. Cards additionally use the shared spectral chrome rim. Top navigation keeps its distinct rolling text and spectral accent, not a fill wipe. <!-- 2026-11-30: learn-taste conflict resolved -->
 
 ## Page hero position (owner, 25 Nov 2026)
 
@@ -105,7 +105,7 @@ Anything rounded inside something rounded (a button in a card, a thumbnail in a 
 - On this site (card 8, inner 6, small 4): a card with 24 or 32 padding is past 2 × 8, so its buttons and images keep their own radius. Tight insets are where it bites: a 4px inset in a 8px box → 4; a 4px inset in a 10px bento cell → 6; a 2px ring round a 4px button → its outer edge is 6.
 - Checked by `npm run lint:ds` (nested-radius), within 1px.
 
-## Pill buttons: icon and text padding (owner, 30 Nov 2026, strict, after Diego Haz on pill buttons)
+## Rounded controls and approved pill indicators: icon and text padding (owner, 30 Nov 2026, strict, after Diego Haz on pill buttons)
 A round end eats space. Equal padding on both sides looks wrong in two ways: the icon sits off-centre in its half circle, and the text side looks tighter than it is (the curve cuts the corners, so a 16px inset reads as about 12). Fix both with these numbers, never by eye.
 
 - **Base.** `--py: 0.5em; --px: 1em;` `padding: var(--py) var(--px);` `--pill: calc(var(--py) + 0.5lh)` (half the button height). `--r` is the radius in use: `var(--pill)` for a full pill, smaller for a rounded button.
@@ -116,7 +116,7 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 - **Icon only.** A circle: same padding all round, icon `1lh`, width = height.
 - **Rounded, not pill.** The same formulas hold with the smaller `--r`; the extras shrink towards 0 as the corner gets squarer. Square buttons use plain padding.
 - **Figma.** Same maths in px: icon-side padding = vertical padding (for example 8 all round), text-side padding = horizontal padding + r × 0.215, rounded to the 4px grid only after the sum.
-- **Check.** At 400% zoom the icon is centred in its round end (equal space top, bottom and outer edge) and the space from the text to the curve looks equal to the space at the start. Any pill button that fails is a bug, not taste.
+- **Check.** At 400% zoom the icon is centred in its round end (equal space top, bottom and outer edge) and the space from the text to the curve looks equal to the space at the start. This optical rule applies only to explicitly approved rounded indicators; standard action buttons use the 4px radius.
 
 ## Surfaces
 
@@ -335,3 +335,11 @@ Shared tokens in app/globals.css: `--chrome-liquid` (conic metallic stops), `--c
 Review the resource illustrations (UX audit, Slop Score, cost calculator, contrast checker, DESIGN.md generator) and the four service illustrations side by side with the approved metallic key reference. Regenerate or edit the source material, never use blanket CSS hue/saturation filters as a substitute. Preserve asset dimensions/aspect ratio, alpha, lazy loading and WebP; bump the cache version on replacement. Validate the glass against both dark and white service bands. Keep the current assets until replacements are visually approved.
 
 Before merging, compare desktop, tablet and phone screenshots, default/hover/focus/disabled states, sticky nav and bento pointer movement, and reduced motion. Run the existing build, design-system, layout and contrast checks and compare Lighthouse. See also docs/COMPONENTS.md.
+
+## Consistency gate (5 Dec 2026)
+- This file is authoritative; update the CSS and validation in the same commit. Standard action keys are 4px, not pills.
+- Semantic UI colors use role tokens; preserve artwork, product screenshots, and purposeful data visualization colors. Spectral chrome uses the existing silver material, with a shared thin rim gradient, duration and focus treatment. Never use a decorative rim instead of visible focus.
+- Use the 400/500 weights and inspect computed styles rather than guessing from class names. Prose is at least 17px with 1.6 line height; compact metadata and embedded product demonstrations are exceptions.
+- Check all four padding sides and both flex/grid gaps at 1440, 1024 and 390 (plus 320, 768 and 1920 in strict mode). Do not blindly round artwork or native control internals.
+- When a focusable or selected control is clipped in a horizontal scroll row, reveal only the minimum necessary amount; preserve the vertical page position, existing FAQ behavior and reduced-motion preference.
+- Run `npm run lint:ds:strict` against a built site served at port 4173 before merging. Fix reported defects or document a narrow, intentional exception. The normal report remains available during legacy migration.

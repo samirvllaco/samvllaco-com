@@ -4,7 +4,7 @@ import AskAI from "./AskAI";
 import CopyEmail from "./CopyEmail";
 import { SecretCount } from "./Seen";
 import { SITE, CERTS } from "../lib/site";
-import { SERVICES, svcHref } from "../lib/services";
+import { PUBLIC_SERVICES as SERVICES, svcHref } from "../lib/services";
 import CallIcon from "./CallIcon";
 import RouteHide, { RouteOnly } from "./RouteHide";
 import ScreenWall from "./ScreenWall";
@@ -39,7 +39,7 @@ function Seal() {
 
 // Link map: main pages one click from every page. Clean columns like v0: white headings, quiet links,
 // an arrow on links that leave the site, icons on the social links.
-const svc = (ids) => SERVICES.flatMap((g) => g.items).filter((it) => ids.includes(it.id)).map((it) => [{ "dashboard-design": "Dashboard design", "ux-audit": "UX audit" }[it.id] || it.name, `/services/${it.id}/`]);
+const svc = (ids) => SERVICES.flatMap((g) => g.items).filter((it) => ids.includes(it.id)).map((it) => [{ "dashboard-design": "Dashboard design", "ux-audit": "UX audit" }[it.id] || it.name, svcHref(it.id)]);
 const ICON = {
   x: "M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78zm-1.08 16.2h1.7L7.4 4.73H5.58z",
   medium: "M7 7a5 5 0 1 1 0 10A5 5 0 0 1 7 7zm8 .5c1.4 0 2.5 2 2.5 4.5s-1.1 4.5-2.5 4.5-2.5-2-2.5-4.5 1.1-4.5 2.5-4.5zm4.5.8c.6 0 1 1.7 1 3.7s-.4 3.7-1 3.7-1-1.7-1-3.7.4-3.7 1-3.7z",
@@ -49,8 +49,8 @@ const ICON = {
 // One footer map (owner, 25 Nov 2026: "combine, it looks like 2x footer"): the brand column holds company and social links,
 // then services grouped the way buyers search, work by industry and resources, and one closing call line.
 const MAP = [
-  { h: "Product design", links: [...svc(["saas-product-design", "dashboard-design", "mobile-app-design", "ai-product-ux"]), ["AI-built app design fix", svcHref("ai-app-design-fix")], ["Design systems", svcHref("design-systems")], ["UX audit", svcHref("ux-audit")], ["All services", "/services/"]] },
-  { h: "Websites and growth", links: [["Website design", svcHref("website-design")], ["Landing pages", svcHref("landing-pages")], ["Conversion optimization", svcHref("conversion-optimization")], ["Website development", svcHref("website-development")], ["SEO audit", svcHref("seo-audit")], ["AI search visibility", svcHref("ai-search")]] },
+  { h: "UI/UX design", links: [...svc(["saas-product-design", "mobile-app-design", "website-design", "ux-audit", "design-systems"]), ["All services", "/services/"]] },
+  { h: "Development", links: svc(["website-development", "web-app-frontend", "mvp-build"]) },
   { h: "Accessibility and brand", links: [["EAA accessibility audit", "/eaa-audit/"], ["Managed accessibility", "/accessibility/"], ["Brand identity", svcHref("brand-identity")], ["Logo design", svcHref("logo-design")], ["Pitch deck design", svcHref("pitch-decks")]] },
   { h: "Work", links: [["B2B SaaS", "/work/marketing-dashboard/"], ["Marketplaces", "/work/freelance-marketplace/"], ["Fintech", "/work/mobile-banking/"], ["EdTech", "/work/language-player/"], ["Legal", "/work/law-firm-website/"], ["All case studies", "/work/"]] },
   { h: "Resources", links: [["Free UX audit", "/free-audit/", null, "Free"], ["Insights", "/writing/"], ["AI slop UI ebook", "/fix-ai-slop-ui/", null, "New"], ["UI/UX review", "/fix-ai-slop-ui/#options"], ["Slop Score", "/slop-score/", null, "New"], ["Free tools", "/tools/"], ["FAQs", "/#faq"], ["All resources", "/resources/"]] },
@@ -59,7 +59,7 @@ const COMPANY = [["About Sam", "/about/"], ["Start a project", "/book/"]];
 const SOCIAL = [["X", SITE.links.x, "x", "@samvllaco", "https://x.com/intent/follow?screen_name=samvllaco"], ["Medium", SITE.links.medium, "medium", "@samvllaco", SITE.links.medium], ["Dribbble", SITE.links.dribbble, "dribbble", "samirvllaco", SITE.links.dribbble]];
 // Five columns: services, who I work with, work, resources, and Sam with his social links.
 const COLS = [
-  { h: "Services", links: [...MAP[0].links.slice(0, 5), ["Website design", svcHref("website-design")], ["Landing pages", svcHref("landing-pages")], ["Conversion optimization", svcHref("conversion-optimization")], ["EAA accessibility audit", "/eaa-audit/"]] },
+  { h: "Services", links: [...MAP[0].links, ...MAP[1].links] },
   { h: "Who I work with", links: INDUSTRIES.map((x) => [x.name, `/for/${x.id}/`]) },
   MAP[3],
   MAP[4],

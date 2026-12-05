@@ -1,0 +1,28 @@
+// Source contracts; browser and API integration tests remain separate.
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const read = p => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
+test("free scan does not require email on client or server", () => {
+  const ui = read("components/slop/SlopScan.jsx"), api = read("slopscore/src/api.js");
+  assert.match(ui, /onSubmit=\{scan\}/);
+  assert.match(ui, /JSON\.stringify\(\{ url, token: ts\.token, stream: true \}\)/);
+  assert.doesNotMatch(api, /!owner && !EMAIL\.test\(String\(body\.email/);
+  assert.match(api, /if \(body\.email && !EMAIL\.test/);
+  assert.match(api, /if \(!owner\) \{ const bad = await turnstile/);
+  assert.match(read("components/slop/SlopResult.jsx"), /Email me/);
+});
+test("public offer is shared, existing route catalog retained", () => {
+  const services = read("lib/services.js");
+  assert.match(services, /export const PUBLIC_SERVICES/);
+  assert.match(services, /export const SERVICE_PATHS/);
+  for (const f of ["app/services/page.jsx","components/ServicesMenu.jsx","components/MobileMenu.jsx","components/Footer.jsx","slopscore/src/ask.js"]) assert.match(read(f), /PUBLIC_SERVICES as SERVICES/);
+});
+test("portfolio labels and design contracts agree", () => {
+  for (const f of ["lib/work.js","lib/work-studies.js"]) assert.doesNotMatch(read(f), /\bconcept\b/i);
+  assert.match(read("DESIGN.md"), /4px `--r-sm` radius/);
+  assert.match(read("app/globals.css"), /--interaction-rim:/);
+  assert.match(read("scripts/ds-lint.cjs"), /if \(strict && groups.size\) process.exitCode = 1/);
+  assert.match(JSON.parse(read("package.json")).scripts.prebuild, /node slopscore\/build\.mjs/);
+});

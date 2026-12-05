@@ -34,7 +34,7 @@ White bands swap the roles behind the scenes, so a component never needs a light
 | `sd-btn` | arrows that step a carousel or deck | 44 x 44, icon only, with an aria-label |
 | chip (`button` with `aria-pressed`, `role="tab"` or `role="radio"`) | filters, options, tabs | never a call to action |
 | `fp-copy` | copy a prompt or code block | dark secondary; copied state fills blue |
-Hover: a layer wipes in from the left and the icon nudges 3px; never a zoom, rise or glow. Press: scale .97 for 100ms. Mouse only for hover looks.
+Hover: shared wipe timing (`--interaction-duration`, `--interaction-ease`), with a 3px icon nudge. Cards use `--interaction-rim` for the thin spectral chrome edge; top navigation keeps its rolling text and spectral accent. Never obscure text. Keyboard focus is independently visible; reduced motion disables nonessential animation. Press: scale .97 for 100ms. Standard action keys use 4px corners.
 
 ## Cards and layout
 - `--gap-title` (32, 24 on phones): a section intro to its content, measured from the last line's baseline. `--gap-content` (40, 32): between content groups and from content to its button row. Exceptions: DESIGN.md › Section title to content.
@@ -47,3 +47,6 @@ Hover: a layer wipes in from the left and the icon nudges 3px; never a zoom, ris
 - Ease-out (`--ease-out`) for entering and leaving; under 300ms for UI; never from scale(0).
 - Anything opened by a trigger (menus, popovers, the AI panel, sheets) grows from its trigger, not its centre.
 - Reduced motion keeps fades, drops movement.
+
+## Strict verification
+Run `npm run lint:ds:strict` with the exported site served at port 4173 and Playwright/Chromium installed. It checks page-load success, computed weights, prose sizing, all four padding sides and applicable row/column gaps at six viewport sizes; any reported issue fails strict mode. `npm run lint:ds` remains the legacy report during remediation. Use `npm run test:ux` for source-level contract checks. See DESIGN.md for the authoritative rules.

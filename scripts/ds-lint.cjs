@@ -18,6 +18,10 @@ const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const OUT = path.join(__dirname, "..", "out");
 const WHY = {
+  "type-weight": "Use only the approved computed font weights 400 and 500.",
+  "type-prose": "Prose uses at least 17px and 1.6 line height.",
+  "component-grid": "All four padding sides and applicable layout gaps follow the 4pt grid.",
+  "page-load": "The route did not load; it cannot be considered verified.",
   "limit-per-view": "Two primary buttons compete and the reader can't tell which one moves them forward. Keep one hero2-btn-primary per section; make the other the secondary button.",
   "raw-button": "A one-off button looks almost like ours but not quite, and it drifts. Use hero2-btn (primary or secondary), sd-btn for arrows, or a listed component class.",
   "one-off-radius": "Corners off the scale read as a different product. Use --r-sm 4, --r-inner 6, --r-card 8 or --r-bento 10.",
@@ -35,21 +39,23 @@ const WHY = {
   "tile-radius": "Icon tiles of one size share one corner radius, --r-sm 4 (DESIGN.md, Surfaces). Two radii side by side read as two different parts.",
   "nested-radius": "Nested corners must share a centre: inner radius = outer radius - border - padding, never below half the outer radius, back to the inner element's own radius once the gap reaches 2x the outer radius (DESIGN.md, Nested corners). Same radius inside and out leaves a fat gap in the corner.",
 };
-let pages = process.argv.slice(2);
+const strict = process.argv.includes("--strict");
+let pages = process.argv.slice(2).filter(x => x !== "--strict");
 if (!pages.length) {
   const all = [];
-  (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/^(_next|fonts|og|work\/[^/]+\/|hero|me|vendor|tools\/thumb)/.test(path.relative(OUT, p) + "/")) walk(p); } else if (f === "index.html") all.push("/" + path.relative(OUT, d).replace(/\\/g, "/") + (d === OUT ? "" : "/")); } })(OUT);
+  (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/^(_next|fonts|og|hero|me|vendor|tools\/thumb)/.test(path.relative(OUT, p) + "/")) walk(p); } else if (f === "index.html") all.push("/" + path.relative(OUT, d).replace(/\\/g, "/") + (d === OUT ? "" : "/")); } })(OUT);
   pages = [...new Set(all.map((p) => p.replace(/^\/\//, "/")))].filter((p) => !/404|slop-score\/r/.test(p));
 }
 const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the demo (3 Dec 2026) */, ".dp", ".bp", ".dp2", ".bp2", ".tb-more" /* bento Design and Build demos and the toolbox header link (4 Dec 2026) */, ".hero2-btn", ".pa-arrow", ".head-cta", ".sd-btn", ".mega-btn", ".mm-btn", ".mm-x", ".ask-pill", ".ask-send", ".ask-x", ".ask-clear", ".ask-chips button", ".case-fab button", ".case-fab a", ".faq button", ".fx-tab", ".wf-chip", ".wf-toggle", ".to-top", ".copy-email", ".at-btn", ".bw-tab", ".cs-tab", ".hp-copy", ".hire-copy", ".tg-ico", ".bg-gauge", ".gk-bar", ".bd-you", ".sx-track", ".ph-badge", ".fx-tabs button", ".fx-how button", ".tg-btn", "[aria-pressed]", "[role=tab]", "[role=radio]", "[role=switch]", "[aria-checked]", ".fp-copy", ".fb-btn", ".pin", ".globe-tools button"];
 (async () => {
   const b = await chromium.launch();
   const found = [];
-  for (const vw of [{ width: 1440, height: 900 }, { width: 1024, height: 800 }, { width: 390, height: 844 }]) {
+  const widths = [{ width: 1440, height: 900 }, { width: 1024, height: 800 }, { width: 390, height: 844 }, ...(strict ? [{ width: 320, height: 720 }, { width: 768, height: 1024 }, { width: 1920, height: 1080 }] : [])];
+  for (const vw of widths) {
     const ctx = await b.newContext({ viewport: vw });
     for (const u of pages) {
       const p = await ctx.newPage();
-      try { await p.goto("http://localhost:4173" + u, { waitUntil: "load", timeout: 30000 }); } catch { await p.close(); continue; }
+      try { const response = await p.goto("http://localhost:4173" + u, { waitUntil: "load", timeout: 30000 }); if (!response || !response.ok()) throw new Error(`HTTP ${response?.status() || "no response"}`); } catch (err) { found.push({ rule: "page-load", u, w: vw.width, where: u, what: String(err.message).slice(0, 160) }); await p.close(); continue; }
       await p.waitForTimeout(300);
       const r = await p.evaluate((BTN_OK) => {
         const out = [];
@@ -80,7 +86,7 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
           const isBox = s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.boxShadow !== "none" || s.borderStyle !== "none";
           if (!isBox) continue;
           if (rad && Number.isInteger(rad) && !ok.has(rad) && !(rad >= h / 2 - 1 && h < 22) && !s.borderTopLeftRadius.includes("%") && rad < 9999) out.push(["one-off-radius", (e.className || e.tagName).toString().slice(0, 50), `${rad}px`]);
-          if (Math.abs(e.offsetWidth - e.offsetHeight) > 1) for (const k of ["paddingTop", "paddingLeft", "rowGap"]) { const v = parseFloat(s[k]); if (v > 2 && v % 4 !== 0 && (e.matches("a, button") || e.matches("[class*=card]"))) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${v}px`]); break; } }
+          if (Math.abs(e.offsetWidth - e.offsetHeight) > 1) for (const k of ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "rowGap", "columnGap"]) { const v = parseFloat(s[k]); if (v > 2 && Math.abs(v - Math.round(v / 4) * 4) > 0.05 && (e.matches("a, button") || e.matches("[class*=card]"))) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${v}px`]); break; } }
         }
         // off-grid on chips, pills, badges and tags (spans included): padding and gap must land on the 4px grid,
         // including sizes written in em that scale with the screen (DESIGN.md, Spacing).
@@ -89,7 +95,7 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
           const s = getComputedStyle(e);
           const isBox = s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.boxShadow !== "none" || s.borderStyle !== "none";
           if (!isBox) continue;
-          for (const k of ["paddingTop", "paddingLeft", "paddingRight", "columnGap"]) { if (k === "columnGap" && !/flex|grid/.test(s.display)) continue; const v = parseFloat(s[k]); if (v > 2 && Math.abs(v - Math.round(v / 4) * 4) > 0.05) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${Math.round(v * 10) / 10}px`]); break; } }
+          for (const k of ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "rowGap", "columnGap"]) { if (/Gap$/.test(k) && !/flex|grid/.test(s.display)) continue; const v = parseFloat(s[k]); if (v > 2 && Math.abs(v - Math.round(v / 4) * 4) > 0.05) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${Math.round(v * 10) / 10}px`]); break; } }
         }
         // bento-light: no light pane inside the dark bento (logos and photos are images and are skipped).
         for (const e of document.querySelectorAll(".bx2 *:not(img, svg, svg *, picture, video)")) {
@@ -192,6 +198,25 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
           for (const ps of ["::before", "::after"]) { const q = getComputedStyle(e, ps); if (q.content !== "none" && q.display !== "none" && q.animationName !== "none" && q.animationPlayState === "running") why.push(`${ps} animates`); }
           if (why.length) out.push(["disabled-plain", (e.className || e.tagName).toString().slice(0, 40) || e.getAttribute("aria-label"), why.join(", ")]);
         }
+        // Check computed typography and component spacing in real rendered UI, not just declared CSS.
+        for (const e of document.querySelectorAll("main :is(h1,h2,h3,h4,p,button,a,label,summary), .site-header :is(a,button), .site-footer :is(a,p), .ask-panel :is(p,button,label)")) {
+          if (!e.getClientRects().length || e.closest("[hidden],[inert],dialog:not([open]),.sr-only,svg,[data-ds-demo],.dsp-kit,.wd-vis,.bx2-canvas")) continue;
+          if (!Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+          const s = getComputedStyle(e);
+          if (s.visibility === "hidden" || s.display === "none") continue;
+          if (!["400","500"].includes(s.fontWeight)) out.push(["type-weight", (e.className || e.tagName).toString().slice(0,50), s.fontWeight]);
+          if (e.matches("p.lede, p.hero2-sub, .case-body > p") && (parseFloat(s.fontSize) < 17 || (parseFloat(s.lineHeight) && parseFloat(s.lineHeight)/parseFloat(s.fontSize) < 1.59))) out.push(["type-prose", (e.className || e.tagName).toString().slice(0,50), s.fontSize + " / " + s.lineHeight]);
+        }
+        for (const e of document.querySelectorAll("main :is([class*=card],[class*=panel],[class*=group],[class*=chip],button,input,select,textarea,summary), .site-header :is(a,button), .site-footer :is(a,button)")) {
+          if (!e.getClientRects().length || e.closest("[hidden],[inert],svg,[data-ds-demo],.dsp-kit,.wd-vis,.bx2-canvas")) continue;
+          const s = getComputedStyle(e);
+          if (s.visibility === "hidden" || s.display === "none") continue;
+          for (const k of ["paddingTop","paddingRight","paddingBottom","paddingLeft","rowGap","columnGap"]) {
+            if (/Gap$/.test(k) && !/flex|grid/.test(s.display)) continue;
+            const v = parseFloat(s[k]);
+            if (v > 2 && Math.abs(v - Math.round(v / 4) * 4) > .05) out.push(["component-grid",(e.className || e.tagName).toString().slice(0,50),k + " " + s[k]]);
+          }
+        }
         return out;
       }, BTN_OK);
       for (const [rule, where, what] of r) found.push({ rule, u, w: vw.width, where, what });
@@ -219,5 +244,6 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
     console.log(`\n✖ ${rule} (${list.length})\n  ${WHY[rule]}`);
     for (const g of list.slice(0, 40)) console.log(`  - ${g.where}: ${g.what}  [${[...g.pages].slice(0, 3).join(", ")}${g.pages.size > 3 ? ` +${g.pages.size - 3}` : ""}]`);
   }
-  console.log(`\n${groups.size} design system problems, ${pages.length} pages x 3 sizes`);
+  console.log(`\n${groups.size} design system problems, ${pages.length} pages x ${widths.length} sizes`);
+  if (strict && groups.size) process.exitCode = 1;
 })();

@@ -27,7 +27,7 @@ export default function WhatIDo() {
         {/* Title, then the verb line as its paragraph (owner, 2 Dec 2026: "add a title here ... copy this section", after
             grafit.agency's "Your end-to-end web team." over its chip sentence). */}
         <h2 id="wd-h" className="wd-t">From first click to sign-up</h2>
-        <p className="wd-h">I <span className="wd-nw"><Chip i="research">research</Chip></span> your users, <span className="wd-nw"><Chip i="design">design</Chip></span> the screens, <span className="wd-nw"><Chip i="develop">develop</Chip></span> the front end and <span className="wd-nw"><Chip i="seo">SEO</Chip></span> your site, so one person owns it from first click to sign‑up.</p>
+        <p className="wd-h">I <span className="wd-nw"><Chip i="research">research</Chip></span> your users, <span className="wd-nw"><Chip i="design">design</Chip></span> the screens and <span className="wd-nw"><Chip i="develop">develop</Chip></span> the front end, so one person owns it from first flow to launch.</p>
       </header>
       <WorkLoop items={ITEMS} />
       <div className="wc-all wd-all"><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">View all work</Link></div>

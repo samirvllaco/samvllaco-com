@@ -1,15 +1,15 @@
 import Link from "next/link";
 import Crumbs from "../../components/Crumbs";
 import CallIcon from "../../components/CallIcon";
-import { SERVICES, svcHref } from "../../lib/services";
+import { PUBLIC_SERVICES as SERVICES, svcHref } from "../../lib/services";
 import { EMAIL } from "../../lib/site";
 import { WORK } from "../../lib/work";
 import WorkCarousel from "../../components/WorkCarousel";
 
 export const metadata = {
-  title: { absolute: "UI/UX Design Services: Design, Development, SEO and Marketing" },
+  title: { absolute: "UI/UX Design and Development Services" },
   description:
-    "UI/UX design for apps, SaaS and dashboards, then the front end, SEO, UX audits and marketing, by one designer. Fixed price after a 30-minute call.",
+    "UI/UX design and development for apps, SaaS and websites, from research and design systems to responsive code.",
   alternates: { canonical: "/services/" },
 };
 
@@ -26,8 +26,8 @@ export default function Services() {
           then SEO and audits, then marketing materials, as four numbered steps that jump to their group. */}
       <header className="case-head ph-std">
         <p className="case-eyebrow">UI/UX design services</p>
-        <h1>UI/UX design, <span className="t2">then built, found and marketed</span></h1>
-        <p className="lede">I design the UI/UX of your app or site first, then build the front end. Then I get it found with SEO and audits, and make the marketing around it. One person from the first screen to the launch.</p>
+        <h1>UI/UX design, <span className="t2">then built in code</span></h1>
+        <p className="lede">I design clear, consistent apps and websites, then build them into responsive, working products. One designer from the first flow to launch.</p>
         <div className="btn-row case-cta-row">
           <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
         </div>
@@ -47,8 +47,8 @@ export default function Services() {
       {/* The work right under the promise (owner, Loom 1 Dec 2026: "we should have more of the work here, only work, work,
           work"): the same carousel as the home page, every project, then the service groups. */}
       <section id="work" className="stack work svc-work" aria-labelledby="svc-work-h">
-        <h2 id="svc-work-h">Work <span className="t2">that shipped</span></h2>
-        <p className="work-lede">Real products with real users, across every service below.</p>
+        <h2 id="svc-work-h">Selected <span className="t2">work</span></h2>
+        <p className="work-lede">Explore my product design, interfaces and development work.</p>
         <WorkCarousel items={WORK.map((w) => ({ slug: w.slug, title: w.title, sub: w.sub, alt: w.alt, small: w.small }))} />
         <div className="wc-all"><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">View all work</Link></div>
       </section>

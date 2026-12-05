@@ -11,7 +11,7 @@ export const metadata = {
 export default function Work() {
   return (
     <div className="wrap page pg pg-work">
-      <PageHead left crumb="Work" href="/work/" a="Work" b="that shipped" lede="SaaS, law firms, fintech, health and mobile apps. Open a project to see the problem and how I solved it." />
+      <PageHead left crumb="Work" href="/work/" a="Selected" b="work" lede="SaaS, law firms, fintech, health and mobile apps. Open a project to see the problem and how I solved it." />
       {/* One featured case study first (owner, 4 Dec 2026: "do the after version", after Mews, Handshake and Kajabi on
           Mobbin): the headline is the case study's key decision; Outcome, Constraint and My role come from its glance.
           Featured: the Library UX audit (owner, 4 Dec 2026: "feature it on /work as main big one"); was Marketing dashboard. */}
