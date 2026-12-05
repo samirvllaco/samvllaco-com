@@ -62,3 +62,31 @@ test("mobile services and keyboard menu behavior follow shared contracts", () =>
   assert.match(menu, /focusFirst\.current/);
   assert.match(read("app/globals.css"), /\.fx-res-c::before, \.spectral-card-rim, \.sv-step::before/);
 });
+
+test("approved engagement options are public and share the existing price source", () => {
+  const card = read("components/Engagements.jsx"), pricing = read("app/pricing/page.jsx");
+  for (const token of ["TRIAL_WEEK", "PROJECT_FROM", "MONTHLY_FROM", "TRIAL_REFUND_PCT"]) assert.ok(card.includes(token));
+  assert.match(pricing, /<Engagements standalone/);
+  assert.doesNotMatch(read("public/_redirects"), /^\/pricing\/?\s+\/book\//m);
+  assert.match(read("app/sitemap.js"), /"\/pricing\/"/);
+  assert.match(read("app/page.jsx"), /<Engagements \/>/);
+});
+test("inquiries preserve context, accessible errors and confirmed success", () => {
+  const contact = read("components/ContactSwitch.jsx"), audit = read("components/FreeAuditForm.jsx");
+  assert.match(contact, /q\.get\("offer"\)/);
+  assert.match(contact, /Interested in:/);
+  for (const [ui, event] of [[contact, "contact_submitted"], [audit, "free_review_requested"]]) {
+    assert.match(ui, /err\.startsWith\("Email needs"\)/);
+    assert.match(ui, /aria-describedby/);
+    assert.ok(ui.includes('if (r.ok && j.ok) { conversion("' + event + '")'));
+    assert.match(ui, /href="\/privacy\/"/);
+  }
+});
+test("aggregate conversion payloads exclude personal information and honor privacy signals", () => {
+  const helper = read("lib/conversion.js"), api = read("slopscore/src/api.js");
+  assert.match(helper, /JSON\.stringify\(\{ type \}\)/);
+  assert.match(helper, /globalPrivacyControl/);
+  assert.match(helper, /doNotTrack/);
+  assert.match(api, /CONVERSION_TYPES\.includes\(b\.type\)/);
+  assert.match(api, /b\.id = null/);
+});
