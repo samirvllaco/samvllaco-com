@@ -66,6 +66,16 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               return { gap:parseFloat(style.gap), shadow:style.boxShadow, top:parseFloat(style.borderTopWidth), bottom:parseFloat(style.borderBottomWidth), nextBorder:ns?.borderImageSource, cellBorders:cells.filter(c=>c.borders.some(v=>v>0)), overlaps, left:rect.left, right:rect.right };
             });
             metrics.bentoSeams = seams;
+            const resourcesSeam = await page.evaluate(() => {
+              const el = document.querySelector(".home-rhythm > .hres");
+              if (!el?.nextElementSibling?.classList.contains("band-light")) return null;
+              const s = getComputedStyle(el);
+              const note = el.querySelector(".engagement-note"), grid = el.querySelector(".hres-grid");
+              return { bottom: parseFloat(s.borderBottomWidth), image: s.borderImageSource, linkGap: note && grid ? note.getBoundingClientRect().top - grid.getBoundingClientRect().bottom : null, expectedGap: parseFloat(s.getPropertyValue("--home-card-gap")) };
+            });
+            metrics.resourcesSeam = resourcesSeam;
+            if (resourcesSeam && (resourcesSeam.bottom !== 1 || resourcesSeam.image === "none" || resourcesSeam.linkGap === null || Math.abs(resourcesSeam.linkGap - resourcesSeam.expectedGap) > 1)) add("resources-closing-seam", resourcesSeam);
+
             if (seams && (seams.gap !== 1 || seams.shadow !== "none" || seams.top !== 1 || seams.bottom !== 1 || (seams.nextBorder != null && seams.nextBorder !== "none") || seams.cellBorders.length || seams.overlaps.length)) add("bento-seams", seams);
 
             if (!rhythm) add("section-rhythm", { reason: "missing homepage rhythm root" });
