@@ -109,7 +109,7 @@ export default function Home() {
               don't look horizontally and vertically aligned"). */}
           <div className="hero-l">
           <h1 className="h3-plain">Your senior product<br /> <span className="t2">design partner.</span></h1>
-          <p className="hero2-sub">I help SaaS founders and product teams simplify complex products, improve conversion and ship better digital experiences. Work directly with a senior UI/UX designer, from strategy to developer handover.</p>
+          <p className="hero2-sub">I help SaaS and product teams turn complex workflows into intuitive interfaces that convert, retain and scale. From strategy to production, work directly with me.</p>
           <div className="hero2-cta btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">Explore case studies</a>
@@ -119,9 +119,9 @@ export default function Home() {
           {/* Facts with icons and one clear order (Loom feedback, 4 Dec 2026: "better icons and better hierarchy"): a filled
               icon tile, the fact in full ink, its label quiet under it. */}
           {/* The facts strip under the buttons is gone (owner, 4 Dec 2026: "remove this, it's too cluttered"). */}
-          <p className="hero-price-note">Projects from {usd(PROJECT_FROM)} · <Link href="/pricing/" prefetch={false}>Compare ways to work together</Link></p>
+          <p className="hero-price-note">Projects from {usd(PROJECT_FROM)} · <Link href="/pricing/" prefetch={false}>View pricing</Link></p>
           <div className="hero-proof">
-            <p className="hero-award"><span>Independent</span><span>Senior product designer</span></p>
+            <p className="hero-award"><span>Independent</span><span>Design and development</span></p>
             <i className="hp-div" aria-hidden="true" />
             <HeroReviews />
             {/* Client avatars and "Trusted by" row hidden until real client photos are added. */}
