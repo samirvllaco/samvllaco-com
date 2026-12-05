@@ -148,3 +148,13 @@ test("client proof keeps full quotes and separates the globe from reviews", () =
   assert.match(read("components/Faq.jsx"), /<ContactWorkPreview items=\{PREVIEWS\} \/>[\s\S]*\{children\}/);
   assert.match(read("components/ContactWorkPreview.jsx"), /prefers-reduced-motion/);
 });
+
+test("homepage section rhythm has one responsive spacing owner", () => {
+  assert.match(read("app/page.jsx"), /home-rhythm/);
+  const css = read("app/globals.css");
+  assert.match(css, /--home-section-space: 128px/);
+  assert.match(css, /--home-section-space: 96px/);
+  assert.match(css, /--home-section-space: 64px/);
+  assert.match(css, /\.home-rhythm > section:not\(\.hero2\)/);
+  assert.match(read("scripts/ux-browser.cjs"), /sectionRhythm/);
+});

@@ -33,6 +33,27 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           await page.screenshot({ path: path.join(out, file), fullPage: true, animations: "disabled", timeout: 45000 });
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
+          if (route === "/") {
+            const rhythm = await page.evaluate(() => {
+              const root = document.querySelector(".home-rhythm");
+              if (!root) return null;
+              const spacing = parseFloat(getComputedStyle(root).getPropertyValue("--home-section-space"));
+              const sections = [...root.querySelectorAll(":scope > section")].filter(el => el.getBoundingClientRect().height > 0);
+              return { spacing, sections: sections.map((el, i) => {
+                const prev = sections[i-1], s = getComputedStyle(el), r = el.getBoundingClientRect(), p = prev?.getBoundingClientRect();
+                const band = el.classList.contains("band-light"), previousBand = !!prev?.classList.contains("band-light");
+                return { name: el.getAttribute("aria-labelledby") || el.className, top: Math.round(r.top + scrollY), height: Math.round(r.height), marginTop: parseFloat(s.marginTop), paddingTop: parseFloat(s.paddingTop), paddingBottom: parseFloat(s.paddingBottom), expectedMargin: i ? spacing / (band || previousBand ? 2 : 1) : null, actualGap: p ? Math.round(r.top - p.bottom) : null, band };
+              }) };
+            });
+            metrics.sectionRhythm = rhythm;
+            if (!rhythm) add("section-rhythm", { reason: "missing homepage rhythm root" });
+            else for (const s of rhythm.sections) {
+              if (s.expectedMargin !== null && Math.abs(s.marginTop - s.expectedMargin) > 1) add("section-rhythm", s);
+              if (s.band && (Math.abs(s.paddingTop - rhythm.spacing / 2) > 1 || Math.abs(s.paddingBottom - rhythm.spacing / 2) > 1)) add("section-band-padding", s);
+              if (s.actualGap !== null && s.actualGap < -2) add("section-overlap", s);
+            }
+          }
+
           // Session-window CLS, not a sum of unrelated shifts over the visit.
           const shifts = await page.evaluate(() => window.__uxShifts || []);
           let cls = 0, sum = 0, first = 0, last = 0;

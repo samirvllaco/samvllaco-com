@@ -11896,3 +11896,48 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .contact-reel-shot video.is-playing { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .contact-reel-shot video { transition: none; } }
 @media (max-width: 480px) { :root:root:root:root .faq-card { padding: 16px; } }
+
+/* Phase 26: homepage vertical rhythm. One owner for each section boundary.
+   Light bands get half the interval outside and half inside; their content
+   receives the same breathing room as adjacent dark sections. */
+.home-rhythm {
+  --home-section-space: 128px;
+  --home-heading-space: 8px;
+  --home-content-space: 32px;
+  --home-card-gap: 16px;
+  --home-card-pad: 24px;
+}
+@media (max-width: 1099px) { .home-rhythm { --home-section-space: 96px; } }
+@media (max-width: 767px) { .home-rhythm { --home-section-space: 64px; --home-content-space: 24px; --home-card-pad: 16px; } }
+:root:root:root:root .home-rhythm > section:not(.hero2) {
+  margin-block: var(--home-section-space) 0 !important;
+  padding-block: 0;
+  min-width: 0;
+  --gap-intro: var(--home-heading-space);
+  --gap-title: var(--home-content-space);
+  --gap-grid: var(--home-card-gap);
+}
+:root:root:root:root .home-rhythm > section.hero2 { margin-block-end: 0; padding-block-end: 0; }
+:root:root:root:root .home-rhythm > section.band-light {
+  margin-block-start: calc(var(--home-section-space) / 2) !important;
+  padding-block: calc(var(--home-section-space) / 2);
+}
+:root:root:root:root .home-rhythm > section.band-light + section {
+  margin-block-start: calc(var(--home-section-space) / 2) !important;
+}
+:root:root:root:root .home-rhythm > section:last-of-type { margin-block-end: 0 !important; }
+:root:root:root:root .home-rhythm { padding-block-end: calc(var(--home-section-space) / 2); }
+:root:root:root:root .home-rhythm :is(.hres-head,.wd-head,.fx-head,.hw-head) { gap: var(--home-heading-space); margin-block-end: var(--home-content-space); }
+:root:root:root:root .home-rhythm :is(.hres-head,.wd-head,.fx-head,.hw-head) > * { margin-block: 0 !important; }
+:root:root:root:root .home-rhythm .client-proof { gap: var(--home-card-gap); }
+:root:root:root:root .home-rhythm .proof-heading { gap: var(--home-heading-space); margin-block-end: calc(var(--home-content-space) - var(--home-card-gap)); }
+:root:root:root:root .home-rhythm .bx2 > .bx-title { margin-block: 0 var(--home-content-space) !important; }
+:root:root:root:root .home-rhythm .bx2 > .bx2-grid { margin-block: 0; }
+:root:root:root:root .home-rhythm .engagements { display: grid; gap: var(--home-card-gap); }
+:root:root:root:root .home-rhythm .engagements > * { margin-block: 0; }
+:root:root:root:root .home-rhythm .engagements > header { display: grid; gap: var(--home-heading-space); margin-block-end: calc(var(--home-content-space) - var(--home-card-gap)); }
+:root:root:root:root .home-rhythm .engagements > header > * { margin: 0 !important; }
+:root:root:root:root .home-rhythm :is(.engagement-grid,.solutions-grid,.hres-grid,.proof-grid,.proof-main,.proof-close) { gap: var(--home-card-gap); }
+:root:root:root:root .home-rhythm :is(.engagement-card,.proof-review,.proof-reasons,.proof-contact,.proof-world) { padding: var(--home-card-pad); }
+:root:root:root:root .home-rhythm .proof-featured { padding: calc(var(--home-card-pad) + 8px); }
+:root:root:root:root .home-rhythm .faq-side > h2 { margin-block: 0 var(--home-content-space); }

@@ -94,7 +94,7 @@ export default function Home() {
   // The hero shot is the LCP image; it sits last in the hero markup, so ask for it early.
   if (HERO_SHOW[0]?.small) preload(HERO_SHOW[0].small, { as: "image", fetchPriority: "high" });
   return (
-    <div className="wrap page stack-lg" data-choreo="">
+    <div className="wrap page stack-lg home-rhythm" data-choreo="">
         <HomeChoreo />
       <SectionColors />
       <section className="hero2" data-bg="#0e0e10">
