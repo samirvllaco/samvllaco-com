@@ -41,3 +41,24 @@ test("theme aliases and shared interaction tokens are scoped", () => {
   assert.match(css, /--interaction-rim-hover:/);
   assert.match(css, /--chrome-motion:/);
 });
+
+test("tool routes and spectral thumbnails share one configuration", () => {
+  const config = read("lib/tools.js");
+  assert.match(config, /export const toolHref/);
+  assert.match(config, /export const toolThumb/);
+  const slugs = [...config.matchAll(/\bslug:\s*"([^"]+)"/g)].map(m => m[1]);
+  assert.ok(slugs.length > 0);
+  for (const slug of slugs) assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "tools", "thumb", slug + "-spectral.svg")), slug + " missing spectral artwork");
+  for (const f of ["app/tools/page.jsx", "components/HomeResources.jsx", "components/ResourcesMenu.jsx", "components/ToolsMenu.jsx"]) {
+    assert.match(read(f), /toolThumb\(t\)/);
+    assert.match(read(f), /toolHref\(t\)/);
+  }
+});
+test("mobile services and keyboard menu behavior follow shared contracts", () => {
+  assert.match(read("components/MobileMenu.jsx"), /SERVICES\.flatMap\(\(g\) => \[\{ head: g\.title \}/);
+  const menu = read("components/MegaShell.jsx");
+  assert.match(menu, /inert=\{!open \|\| !shown \|\| !on\}/);
+  assert.match(menu, /onKeyDown=\{handleKey\}/);
+  assert.match(menu, /focusFirst\.current/);
+  assert.match(read("app/globals.css"), /\.fx-res-c::before, \.spectral-card-rim, \.sv-step::before/);
+});
