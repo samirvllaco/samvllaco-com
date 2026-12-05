@@ -12017,58 +12017,54 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 }
 @media (prefers-reduced-motion: reduce) { html.js .site-footer.fp-on:has(.wall) > .wrap { translate: none; } }
 
-/* Brand signature: outline, shared Ask AI chrome, then rest. */
+/* Brand signature: smooth outline, shared AI chrome and white resting mark. */
+@property --brand-white { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
 .site-header .brand-word { color: var(--white); }
 .site-header .brand-word::after {
-  content: "";
-  display: inline-block;
-  box-sizing: border-box;
-  width: 8px;
-  height: 8px;
-  margin-inline-start: 4px;
-  vertical-align: .04em;
-  border-radius: 2px;
-  border: 1px solid transparent;
-  background: conic-gradient(from var(--ask-a), var(--chrome-liquid)) border-box;
+  content: ""; display: inline-block; box-sizing: border-box;
+  width: 8px; height: 8px; margin-inline-start: 4px;
+  vertical-align: .04em; border-radius: 2px; border: 1px solid var(--white);
+  background: var(--white);
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .site-header .brand-word {
-    background-image: conic-gradient(from var(--ask-a), var(--chrome-liquid));
-    -webkit-background-clip: text;
-    background-clip: text;
+  .site-header .brand-word, .site-header .brand-word::after {
+    background-image: linear-gradient(color-mix(in srgb, var(--white) var(--brand-white), transparent), color-mix(in srgb, var(--white) var(--brand-white), transparent)), conic-gradient(from var(--ask-a), var(--chrome-liquid));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
+  .site-header .brand-word { -webkit-background-clip: text; background-clip: text; }
   @media (prefers-reduced-motion: no-preference) {
-    .site-header .brand-word { animation: brand-chrome-load 1.2s var(--ease-out) 1 both; }
-    .site-header .brand-word::after { animation: brand-square-load 1.2s var(--ease-out) 1 both; }
-    .site-header .brand-me:focus-visible .brand-word { animation-name: brand-chrome-hover; }
-    .site-header .brand-me:focus-visible .brand-word::after { animation-name: brand-square-hover; }
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .site-header .brand-me:hover .brand-word { animation-name: brand-chrome-hover; }
-    .site-header .brand-me:hover .brand-word::after { animation-name: brand-square-hover; }
+    .site-header .brand-word { animation: brand-chrome-load 1.8s cubic-bezier(.45,.05,.55,.95) 1 both; }
+    .site-header .brand-word::after { animation: brand-square-load 1.8s cubic-bezier(.45,.05,.55,.95) 1 both; }
+    .site-header .brand-me[data-brand-play="a"] .brand-word { animation-name: brand-chrome-hover; }
+    .site-header .brand-me[data-brand-play="a"] .brand-word::after { animation-name: brand-square-hover; }
+    .site-header .brand-me[data-brand-play="b"] .brand-word { animation-name: brand-chrome-load; }
+    .site-header .brand-me[data-brand-play="b"] .brand-word::after { animation-name: brand-square-load; }
   }
 }
 @keyframes brand-chrome-load {
-  0%, 18% { color: transparent; -webkit-text-stroke: .65px var(--white); background-image: none; --ask-a: 0deg; }
-  30% { color: transparent; -webkit-text-stroke: .35px var(--white); background-image: conic-gradient(from var(--ask-a), var(--chrome-liquid)); --ask-a: 0deg; }
-  80% { color: transparent; -webkit-text-stroke: 0 transparent; --ask-a: 360deg; }
-  100% { color: var(--white); -webkit-text-stroke: 0 transparent; --ask-a: 360deg; }
-}
-@keyframes brand-chrome-hover {
-  0%, 18% { color: transparent; -webkit-text-stroke: .65px var(--white); background-image: none; --ask-a: 0deg; }
-  30% { color: transparent; -webkit-text-stroke: .35px var(--white); background-image: conic-gradient(from var(--ask-a), var(--chrome-liquid)); --ask-a: 0deg; }
-  80% { color: transparent; -webkit-text-stroke: 0 transparent; --ask-a: 360deg; }
-  100% { color: var(--white); -webkit-text-stroke: 0 transparent; --ask-a: 360deg; }
+  0%, 10% { color: transparent; -webkit-text-stroke: .65px var(--white); background-size: 0% 100%; --brand-white: 0%; --ask-a: 0deg; }
+  38% { color: transparent; -webkit-text-stroke: .3px var(--white); background-size: 100% 100%; --brand-white: 0%; --ask-a: 120deg; }
+  72% { color: transparent; -webkit-text-stroke: 0 transparent; background-size: 100% 100%; --brand-white: 0%; --ask-a: 340deg; }
+  100% { color: var(--white); -webkit-text-stroke: 0 transparent; background-size: 100% 100%; --brand-white: 100%; --ask-a: 420deg; }
 }
 @keyframes brand-square-load {
-  0%, 18% { border-color: var(--white); background-image: none; --ask-a: 0deg; }
-  30% { border-color: transparent; background-image: conic-gradient(from var(--ask-a), var(--chrome-liquid)); --ask-a: 0deg; }
-  100% { border-color: transparent; --ask-a: 360deg; }
+  0%, 10% { border-color: var(--white); background-size: 0% 100%; --brand-white: 0%; --ask-a: 0deg; }
+  38% { border-color: transparent; background-size: 100% 100%; --brand-white: 0%; --ask-a: 120deg; }
+  72% { border-color: transparent; background-size: 100% 100%; --brand-white: 0%; --ask-a: 340deg; }
+  100% { border-color: var(--white); background-size: 100% 100%; --brand-white: 100%; --ask-a: 420deg; }
+}
+@keyframes brand-chrome-hover {
+  0%, 10% { color: transparent; -webkit-text-stroke: .65px var(--white); background-size: 0% 100%; --brand-white: 0%; --ask-a: 0deg; }
+  38% { color: transparent; -webkit-text-stroke: .3px var(--white); background-size: 100% 100%; --brand-white: 0%; --ask-a: 120deg; }
+  72% { color: transparent; -webkit-text-stroke: 0 transparent; background-size: 100% 100%; --brand-white: 0%; --ask-a: 340deg; }
+  100% { color: var(--white); -webkit-text-stroke: 0 transparent; background-size: 100% 100%; --brand-white: 100%; --ask-a: 420deg; }
 }
 @keyframes brand-square-hover {
-  0%, 18% { border-color: var(--white); background-image: none; --ask-a: 0deg; }
-  30% { border-color: transparent; background-image: conic-gradient(from var(--ask-a), var(--chrome-liquid)); --ask-a: 0deg; }
-  100% { border-color: transparent; --ask-a: 360deg; }
+  0%, 10% { border-color: var(--white); background-size: 0% 100%; --brand-white: 0%; --ask-a: 0deg; }
+  38% { border-color: transparent; background-size: 100% 100%; --brand-white: 0%; --ask-a: 120deg; }
+  72% { border-color: transparent; background-size: 100% 100%; --brand-white: 0%; --ask-a: 340deg; }
+  100% { border-color: var(--white); background-size: 100% 100%; --brand-white: 100%; --ask-a: 420deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header .brand-word, .site-header .brand-word::after { animation: none !important; }
