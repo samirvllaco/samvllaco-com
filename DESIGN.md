@@ -361,3 +361,5 @@ Test legibility on dark and white bands, card height consistency, keyboard and h
 
 ### Navigation and reusable assets
 Mobile and desktop service navigation must derive from `PUBLIC_SERVICES`. Group service links consistently and keep existing destination URLs. Tool artwork and URLs come from `toolThumb` and `toolHref` in `lib/tools.js`; do not construct thumbnail paths in individual components. Mega menus focus their first link only after opening and make closing panels inert. Service selection, result cards and spectral card rims share the same border treatment and motion tokens.
+
+- **Hero portfolio preview (5 Dec 2026):** source all public projects from `WORK`, never hidden or link-only samples. Load only the current and adjacent previews; group the project title and secondary tags between playback controls and the case-study link. Preserve the 44px control targets and responsive footer; use compact canvas padding (12px desktop, 8px mobile).
