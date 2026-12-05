@@ -15,6 +15,7 @@ export default function HeroShow({ items: LIST }) {
   const [i, setI] = useState(0);
   const live = useLive();
   const [seen, setSeen] = useState(true);
+  const [visible, setVisible] = useState(true);
   const [wait, setWait] = useState(false);
   const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -23,32 +24,41 @@ export default function HeroShow({ items: LIST }) {
 
 
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
     if (root.current) io.observe(root.current);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
+    const sync = () => setVisible(!document.hidden);
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+
+  useEffect(() => {
     if (!live) return;
-    if (paused || focused || !seen) setWait(false);
+    if (paused || focused || !seen || !visible) setWait(false);
     root.current?.querySelectorAll("video").forEach((v) => {
-      if (Number(v.dataset.index) === i && seen && !paused && !focused) {
+      if (Number(v.dataset.index) === i && seen && visible && !paused && !focused) {
         if (!v.dataset.src) { setWait(false); return; } // a still project: no clip, no spinner
         if (!v.getAttribute("src") && v.dataset.src) v.setAttribute("src", v.dataset.src); // a project with no video never asks for "/undefined" (break-ui, 30 Nov 2026)
         // Spinner until the clip actually plays; a cached clip starts at once and never shows it.
         if (v.readyState < 3) setWait(true);
         v.onplaying = () => setWait(false);
         v.onwaiting = () => setWait(true);
+        v.onerror = () => setWait(false);
         v.play().catch(() => setWait(false));
-      } else { v.pause(); v.onplaying = v.onwaiting = null; }
+      } else { v.pause(); v.onplaying = v.onwaiting = v.onerror = null; }
     });
-  }, [i, live, seen, paused, focused]);
+  }, [i, live, seen, visible, paused, focused]);
 
   const w = LIST[i];
-  const next = () => { if (!paused && !focused) setI(v => (v + 1) % LIST.length); };
+  const next = () => { if (seen && visible && !paused && !focused) setI(v => (v + 1) % LIST.length); };
   const move = delta => { setPaused(true); setWait(false); setI(v => (v + delta + LIST.length) % LIST.length); };
   return (
-    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && !paused && !focused ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
+    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && visible && !paused && !focused ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
       <div className="hs-canvas">
         <Link prefetch={false} className="hs-frame" href={`/work/${w.slug}/`} tabIndex={-1} aria-hidden="true">
           {LIST.map((x, k) => {
