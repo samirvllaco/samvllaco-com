@@ -199,9 +199,9 @@ export default function AskSam() {
   const auto = useRef(0);
   const stick = () => { const el = list.current; if (el && follow.current) { auto.current = performance.now() + 120; el.scrollTop = el.scrollHeight; } };
   const [hint, setHint] = useState(0);
-  // The check shows as soon as the panel opens (owner, 3 Dec 2026: "we should have the captcha immediately, because it
-  // hides at first"); it used to stay hidden until Cloudflare wanted a click, so an early send hit "finish the check".
-  const ts = useTurnstile(open && on && !sid.current ? on.siteKey : null, { appearance: "always" });
+  // Run the check as soon as the chat opens, but only show the widget if a visitor
+  // actually needs to interact. The existing send wait and server verification stay intact.
+  const ts = useTurnstile(open && on && !sid.current ? on.siteKey : null, { appearance: "interaction-only" });
   const tok = useRef(""); tok.current = ts.token;
 
   useEffect(() => {
@@ -433,7 +433,7 @@ export default function AskSam() {
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
             </button>
           </form>
-          <div className="ask-ts" ref={ts.box} />
+          <div className="ask-ts" ref={ts.box} hidden={!!ts.token || !!sid.current} />
           <p className="ask-note" role="status">{note}</p>
           {answered ? (
             <div className="ask-cta">
