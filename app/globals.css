@@ -12018,10 +12018,15 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 @media (prefers-reduced-motion: reduce) { html.js .site-footer.fp-on:has(.wall) > .wrap { translate: none; } }
 
 /* Wordmark: outline to chrome sweep to solid white. */
+:root {
+  --brand-chrome-mid: #9da1ab;
+  --brand-chrome-shadow: #50545d;
+  --brand-chrome-light: #c7cad1;
+}
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .site-header .brand-word {
     color: var(--white);
-    background-image: linear-gradient(105deg, transparent 0%, transparent 33.333%, var(--white) 38%, #9da1ab 43%, var(--white) 48%, #50545d 52%, #c7cad1 57%, var(--white) 65%, var(--white) 100%);
+    background-image: linear-gradient(105deg, transparent 0%, transparent 33.333%, var(--white) 38%, var(--brand-chrome-mid) 43%, var(--white) 48%, var(--brand-chrome-shadow) 52%, var(--brand-chrome-light) 57%, var(--white) 65%, var(--white) 100%);
     background-size: 300% 100%;
     background-position: 100% 50%;
     background-repeat: no-repeat;
