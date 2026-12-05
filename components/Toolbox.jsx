@@ -17,9 +17,13 @@ export default function Toolbox({ cell = false }) {
   const svg = (id) => { try { return fs.readFileSync(path.join(process.cwd(), "public", "tools", `${id}.svg`), "utf8"); } catch { return ""; } };
   // Only tools with a real logo file are shown.
   const SHOWN = TOOLS.filter(([id]) => svg(id));
+  const groups = [
+    { label: "Design and research tools", ids: ["figma","figjam","photoshop","illustrator","after-effects","spline","blender","lottie","miro","maze","hotjar"] },
+    { label: "Development, AI and collaboration tools", ids: ["framer","webflow","github","tailwind","storybook","claude","chatgpt","cursor","notion"] },
+  ];
   const tile = ([id, name], k) => (
     <li key={k}>
-      <span className="tb-ico" dangerouslySetInnerHTML={{ __html: svg(id) }} />
+      <span className="tb-ico" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg(id) }} />
       <span className="tb-name">{name}</span>
     </li>
   );
@@ -28,7 +32,7 @@ export default function Toolbox({ cell = false }) {
       <div className="bx2-txt">
         <p className="bx2-k">Toolbox</p>
         <h3>Everyday toolbox</h3>
-        <p>The tools I use on every project, from the first sketch to the handoff.</p>
+        <p>My toolkit for design, research, development and AI.</p>
         <ToolAll count={SHOWN.length} quiet={cell}>
           <ul className="tb-grid">{SHOWN.map(([id, name]) => <li key={id}><span className="tb-ico" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg(id) }} /><span className="tb-name">{name}</span></li>)}</ul>
         </ToolAll>
@@ -37,9 +41,9 @@ export default function Toolbox({ cell = false }) {
       {cell ? (
         // Two rows that drift opposite ways in the bento cell (Loom feedback, 4 Dec 2026: "smaller, so more fit").
         <div className="tb-rows">
-          {[SHOWN.slice(0, Math.ceil(SHOWN.length / 2)), SHOWN.slice(Math.ceil(SHOWN.length / 2))].map((row, k) => (
-            <ToolTrack key={k} reverse={k === 1} label={k === 0 ? "Design tools" : "Collaboration and development tools"}>
-              <ul className="tb-track" aria-label={k === 0 ? "Design tools" : "Collaboration and development tools"}>{row.map((t) => tile(t, t[0]))}</ul>
+          {groups.map(({ label, ids }, k) => ({ label, row: ids.map(id => SHOWN.find(t => t[0] === id)).filter(Boolean), k })).filter(g => g.row.length).map(({ label, row, k }) => (
+            <ToolTrack key={k} reverse={k === 1} label={label}>
+              <ul className="tb-track" aria-label={label}>{row.map((t) => tile(t, t[0]))}</ul>
               <ul className="tb-track" aria-hidden="true">{row.map((t) => tile(t, `${t[0]}-2`))}</ul>
             </ToolTrack>
           ))}
