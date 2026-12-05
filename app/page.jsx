@@ -22,6 +22,7 @@ import WhatIDo from "../components/WhatIDo";
 import HomeResources from "../components/HomeResources";
 import Fixes from "../components/Fixes";
 import Engagements from "../components/Engagements";
+import Solutions from "../components/Solutions";
 import { PROJECT_FROM, usd } from "../lib/plans";
 import HeroReviews from "../components/HeroReviews";
 import HeroShow from "../components/HeroShow";
@@ -151,6 +152,8 @@ export default function Home() {
       {/* The wall of screens moved to the top of the footer, behind the closing call (owner, 27 Nov 2026). */}
 
       {/* GrowthSystem ("One designer, end to end") is off (owner, 27 Nov 2026: "hide"); the component stays in components/. */}
+      <Solutions />
+
       <WhatIDo />
 
       <HowIWork />
