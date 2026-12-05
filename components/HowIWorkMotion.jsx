@@ -21,11 +21,11 @@ export default function HowIWorkMotion() {
   useEffect(() => {
     const hw = document.querySelector(".hw");
     if (!hw) return;
-    const mq = window.matchMedia("(min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)");
+    const mq = window.matchMedia("(min-width: 1100px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)");
     const steps = [...hw.querySelectorAll(".hw-steps li:has(.hw-step-trigger)")];
     const go = hw.querySelector(".hw-go");
     const side = hw.querySelector(".hw-side"), list = hw.querySelector(".hw-steps"), stage = hw.querySelector(".hw-stage");
-    let g = null, cur = -2, lit = false, raf = 0;
+    let g = null, cur = -2, lit = false, raf = 0, disposed = false;
     const cards = stage ? [...stage.children] : [];
     const rail = { v: 0 };
     const paintRail = () => list && list.style.setProperty("--railp", rail.v.toFixed(4));
@@ -47,12 +47,12 @@ export default function HowIWorkMotion() {
       cards.forEach((c, n) => { c.style.zIndex = n === k ? 2 : n === from ? 1 : 0; });
       const inc = cards[k], out = from >= 0 ? cards[from] : null;
       if (from < 0) { cards.forEach((c, n) => g.set(c, { clipPath: n === k ? "inset(0% 0 0% 0 round 8px)" : "inset(100% 0 0% 0 round 8px)" })); return; }
-      const img = inc.querySelector("img"), cap = inc.querySelectorAll(".hw-tt, .hw-td");
+      const img = inc.querySelector(".hw-shot > .hx"), cap = inc.querySelectorAll(".hw-tt, .hw-td");
       g.fromTo(inc, { clipPath: fwd ? "inset(100% 0 0% 0 round 8px)" : "inset(0% 0 100% 0 round 8px)" }, { clipPath: "inset(0% 0 0% 0 round 8px)", duration: 0.85, ease: "expo.inOut", overwrite: "auto" });
       if (img) g.fromTo(img, { scale: 1.1, y: fwd ? 24 : -24 }, { scale: 1, y: 0, duration: 1.1, ease: "expo.out", overwrite: "auto" });
       if (cap.length) g.fromTo(cap, { y: 14 }, { y: 0, duration: 0.6, ease: "power3.out", stagger: 0.06, delay: 0.35, overwrite: "auto" });
       if (out) {
-        const oi = out.querySelector("img");
+        const oi = out.querySelector(".hw-shot > .hx");
         g.to(out, { scale: 0.96, duration: 0.85, ease: "expo.inOut", overwrite: "auto", onComplete: () => { g.set(out, { scale: 1, clipPath: "inset(100% 0 0% 0 round 8px)" }); } });
         if (oi) g.to(oi, { y: fwd ? -30 : 30, duration: 0.85, ease: "expo.inOut", overwrite: "auto", onComplete: () => g.set(oi, { y: 0 }) });
       }
@@ -109,7 +109,7 @@ export default function HowIWorkMotion() {
     const update = () => {
       raf = 0;
       takeOver(mq.matches && !!g);
-      if (!mq.matches) { set(-1); light(false); steps.forEach((li) => li.classList.remove("is-on", "is-cur")); return; }
+      if (!mq.matches || !g) { set(-1); light(false); steps.forEach((li) => li.classList.remove("is-on", "is-cur")); return; }
       const r = hw.getBoundingClientRect(), vh = window.innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
       let i = -1;
@@ -121,7 +121,7 @@ export default function HowIWorkMotion() {
     const MID = AT.map((t, k) => (t + (AT[k + 1] ?? 1)) / 2);
     let idle = 0, snapping = 0;
     const snap = () => {
-      if (!mq.matches || Date.now() < snapping) return;
+      if (!mq.matches || !g || Date.now() < snapping) return;
       const r = hw.getBoundingClientRect(), vh = window.innerHeight, span = r.height - vh;
       if (span <= 0) return;
       const p = -r.top / span;
@@ -144,7 +144,7 @@ export default function HowIWorkMotion() {
     // from the step you were on to the one picked, and scrolling carries on from there. On narrower screens it brings
     // that step's screen into the swipe row.
     const goTo = (k) => {
-      if (mq.matches) {
+      if (mq.matches && g) {
         const r = hw.getBoundingClientRect(), span = r.height - window.innerHeight;
         if (span <= 0) return;
         const y = Math.round(window.scrollY + r.top + MID[k] * span);
@@ -162,7 +162,7 @@ export default function HowIWorkMotion() {
       return () => button.removeEventListener("click", c);
     });
     const resize = () => { centre(); on(); };
-    loadGsap().then((gs) => { g = gs; cur = -2; update(); });
+    loadGsap().then((gs) => { if (disposed || !gs) return; g = gs; cur = -2; update(); centre(); }).catch(() => {});
     centre();
     update();
     window.addEventListener("scroll", on, { passive: true });
@@ -182,7 +182,7 @@ export default function HowIWorkMotion() {
     window.addEventListener("scroll", onHide, { passive: true });
     window.addEventListener("scrollend", onHide);
     hide();
-    return () => { clicks.forEach((f) => f()); window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); window.removeEventListener("scroll", onHide); window.removeEventListener("scrollend", onHide); cancelAnimationFrame(raf); cancelAnimationFrame(hraf); clearTimeout(idle); ro?.disconnect(); takeOver(false); doc.classList.remove("hw-hide"); };
+    return () => { disposed = true; if (g) { g.killTweensOf([rail, hl, ...cards, ...hw.querySelectorAll(".hw-shot > .hx, .hw-tt, .hw-td, .hw-steps li > b, .hw-steps li > span, .hw-btnw")].filter(Boolean)); } clicks.forEach((f) => f()); window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); window.removeEventListener("scroll", onHide); window.removeEventListener("scrollend", onHide); cancelAnimationFrame(raf); cancelAnimationFrame(hraf); clearTimeout(idle); ro?.disconnect(); takeOver(false); doc.classList.remove("hw-hide"); };
   }, []);
   return null;
 }
