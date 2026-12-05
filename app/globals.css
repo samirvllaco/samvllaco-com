@@ -12077,7 +12077,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 
 /* Restore the original single-screen workflow layout independently of scroll-timeline support. */
 .home-rhythm > .hw .hw-stage { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(100%, 520px); min-width: 0; }
-@media (min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1100px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   :root:root:root .home-rhythm > .hw:not(.hw-gs) .hw-main { min-height: 0; }
   :root:root:root .home-rhythm > .hw:not(.hw-gs) .hw-stage { position: relative; top: auto; overflow-x: auto; }
   :root:root:root .home-rhythm > .hw:not(.hw-gs) .hw-stage > li { grid-area: auto; animation: none; visibility: visible; }
@@ -12092,6 +12092,15 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .home-rhythm > .hw .hw-shot { aspect-ratio: 4 / 3; }
 .home-rhythm > .hw .hw-stage > li { min-width: 0; }
 
+
+@media (min-width: 1100px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-side { position: sticky; top: 96px; }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-stage { width: min(100%, 520px); }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-stage > li { animation: none !important; visibility: visible; clip-path: inset(100% 0 0 0 round 8px); }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-stage > li:first-child { clip-path: inset(0 round 8px); }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-stage > li > a { animation: none !important; }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-steps li.hw-hl { display: block; }
+}
 /* Review cards: rating, quotation, attribution and client-endorsed qualities. */
 .proof-stars { display: flex; align-items: center; gap: 4px; color: var(--star); min-height: 24px; }
 .proof-stars svg { flex: none; filter: drop-shadow(0 0 4px var(--star-glow)); }
