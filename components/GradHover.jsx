@@ -89,7 +89,7 @@ export default function GradHover() {
     };
     // The 3D glass picture's own blurred copy (see the 3D glass hover block in globals.css), made on first hover.
     const bloomOf = (card) => {
-      const th = card.querySelector(".hres-thumb, .mx-thumb, .tl-thumb");
+      const th = card.querySelector(".hres-thumb, .mx-thumb, .tl-thumb, .solution-art");
       if (!th) return null;
       let bl = th.querySelector(":scope > .glass-bloom");
       if (!bl) {
@@ -100,6 +100,26 @@ export default function GradHover() {
       }
       return bl;
     };
+    const bloomIn = (x, bl) => {
+      if (!bl) return;
+      x.killTweensOf(bl);
+      x.to(bl, { opacity: 0.75, duration: 0.15, ease: "power2.out" });
+      if (!still) x.fromTo(bl, { x: -6, y: 4, rotation: -1.5, scale: 1.04 }, { x: 6, y: -4, rotation: 1.5, scale: 1.1, duration: 2.6, ease: "sine.inOut", repeat: -1, yoyo: true });
+    };
+    // Cards outside the gradient-hover list that carry a 3D glass picture (the "What do you need to solve?" cards): the same
+    // push and bloom, driven by their own --gh-o.
+    const glassOver = (e) => {
+      const card = e.target.closest && e.target.closest(".engagement-card");
+      if (!card || card.dataset.gl || !card.querySelector(".solution-art")) return;
+      card.dataset.gl = "1";
+      card.addEventListener("pointerleave", () => {
+        delete card.dataset.gl;
+        const bl = card.querySelector(".glass-bloom");
+        if (g) { g.killTweensOf(card); g.to(card, { "--gh-o": 0, duration: 0.15, ease: "power2.out" }); if (bl) g.to(bl, { opacity: 0, duration: 0.15, ease: "power2.in", overwrite: true }); } else card.style.setProperty("--gh-o", "0");
+      }, { once: true });
+      ready.then((x) => { if (!x || !card.dataset.gl) return; x.to(card, { "--gh-o": 1, duration: 0.15, ease: "power2.out" }); bloomIn(x, bloomOf(card)); });
+    };
+    document.addEventListener("pointerover", glassOver);
     // The emblem beside a case study title floats slowly while the pointer is on the title row.
     const emblemOver = (e) => {
       const row = e.target.closest && e.target.closest(".case-title");
@@ -123,12 +143,7 @@ export default function GradHover() {
         x.to(card, { "--gh-o": 1, duration: 0.15, ease: "power2.out" });
         // 3D glass (owner, 6 Dec 2026: "same colors as default, just exaggerate them, slightly animated with GSAP"): a blurred
         // copy of the card's own picture glows on top of it and drifts slowly. No colour is added.
-        const bl = bloomOf(card);
-        if (bl) {
-          x.killTweensOf(bl);
-          x.to(bl, { opacity: 0.75, duration: 0.15, ease: "power2.out" });
-          if (!still) x.fromTo(bl, { x: -6, y: 4, rotation: -1.5, scale: 1.04 }, { x: 6, y: -4, rotation: 1.5, scale: 1.1, duration: 2.6, ease: "sine.inOut", repeat: -1, yoyo: true });
-        }
+        bloomIn(x, bloomOf(card));
         if (still) return;
         x.fromTo(card, { "--gh-w": 0 }, { "--gh-w": 1, duration: 0.15, ease: "power2.out" });
         x.fromTo(card, { "--gh-s": 1.16, "--gh-r": -6 }, { "--gh-s": 1, "--gh-r": 0, duration: 0.15, ease: "power2.out" });
@@ -157,6 +172,7 @@ export default function GradHover() {
       clearRims();
       document.removeEventListener("pointerover", over);
       document.removeEventListener("pointerover", emblemOver);
+      document.removeEventListener("pointerover", glassOver);
       removeEventListener("scroll", sweep); document.documentElement.removeEventListener("pointerleave", all); removeEventListener("blur", all);
       document.removeEventListener("pointermove", move);
     };

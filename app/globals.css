@@ -12218,17 +12218,18 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   .bx2 .bx2-book:hover > span { translate: none; }
 }
 
-/* 3D glass hover (owner, 6 Dec 2026: "3d illustrations on hover a bit blurry and glowy like this reference", then "dont
-   change color, we should use same colors that are in default, just exaggerate them and make them slightly animated with
-   gsap"). Only the 3D glass illustrations: the tool thumbnails and the case study emblems. At rest they stay dark clear
-   glass. On hover the glass softens (1px blur) and its own colours are pushed (brighter, more saturated, a little more
-   contrast); GradHover.jsx adds a blurred copy of the same picture on top (.glass-bloom, screen blend) and GSAP drifts it
-   and floats the emblem. No colour is added: everything comes from the picture. Same --gh-o fade (150ms) and pointer lean
-   as the card; no zoom. Mouse only; reduced motion gets the push without the drift. */
+/* 3D glass hover (owner, 6 Dec 2026: "3d illustrations on hover ... glowy like this reference", then "dont change color, use
+   the same colors that are in default, just exaggerate them and slightly animate with gsap", then "same effect on all other
+   places, but dont add blur, just exaggerate colors and add a bit of bg effect"). Every 3D glass illustration: the tool
+   thumbnails, the "What do you need to solve?" cards, the glass pictures in the services group heads and the case study
+   emblems. At rest they stay dark clear glass. On hover the picture is sharp, its own colours are pushed (brighter,
+   more saturated, a little more contrast) and a soft light sits behind it: a blurred copy of the same picture (.glass-bloom,
+   screen blend, made by GradHover.jsx) that GSAP drifts slowly, or a neutral white halo where there is no card. No colour
+   is added. Same --gh-o fade (150ms); no zoom, no blur on the picture. Mouse only; reduced motion keeps the push. */
 @media (hover: hover) and (pointer: fine) {
-  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb) { position: relative; isolation: isolate; }
-  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb) img:not(.glass-bloom) { filter: blur(calc(var(--gh-o, 0) * 1px)) brightness(calc(1 + var(--gh-o, 0) * .25)) saturate(calc(1 + var(--gh-o, 0) * 1.2)) contrast(calc(1 + var(--gh-o, 0) * .12)); translate: calc(var(--gh-x, 0) * .5px) calc(var(--gh-y, 0) * .5px); }
-  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb) .glass-bloom { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; mix-blend-mode: screen; opacity: 0; filter: blur(24px) brightness(1.5) saturate(2.4); }
-  :root:root:root .case-emblem { transition: filter .15s var(--ease-out); }
-  :root:root:root .case-title:hover .case-emblem { filter: blur(.75px) brightness(1.25) saturate(1.9) contrast(1.12); }
+  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) { position: relative; isolation: isolate; }
+  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) img:not(.glass-bloom) { filter: brightness(calc(1 + var(--gh-o, 0) * .25)) saturate(calc(1 + var(--gh-o, 0) * 1.2)) contrast(calc(1 + var(--gh-o, 0) * .12)); translate: calc(var(--gh-x, 0) * .5px) calc(var(--gh-y, 0) * .5px); }
+  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) .glass-bloom { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; mix-blend-mode: screen; opacity: 0; filter: blur(24px) brightness(1.5) saturate(2.4); -webkit-mask-image: radial-gradient(closest-side, var(--black) 55%, transparent 100%); mask-image: radial-gradient(closest-side, var(--black) 55%, transparent 100%); }
+  :root:root:root .case-emblem, :root:root:root .svc-head .svc-glass { transition: filter .15s var(--ease-out), background-color .15s var(--ease-out); }
+  :root:root:root .case-title:hover .case-emblem, :root:root:root .svc-head .svc-glass:hover { filter: brightness(1.25) saturate(1.9) contrast(1.12); background: radial-gradient(closest-side, var(--alpha-white-12), transparent); }
 }
