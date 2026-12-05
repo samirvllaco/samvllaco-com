@@ -4,7 +4,7 @@ import { SITE } from "../lib/site";
 import Verified from "./Verified";
 import ContactWorkPreview from "./ContactWorkPreview";
 import { WORK } from "../lib/work";
-const PREVIEWS = WORK.slice(0, 12).map(({slug,title,small,smallW,w,h}) => ({slug,title,small,smallW,w,h}));
+const PREVIEWS = WORK.map(({slug,title,small,smallW,w,h,video}) => ({slug,title,small,smallW,w,h,video}));
 
 // FAQ section: sticky intro card on the left, questions on the right.
 // The card shows who answers: photo, name, role and LinkedIn, then the call button (owner, 27 Nov 2026: no extra text).
