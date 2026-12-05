@@ -82,8 +82,8 @@ export default function Bento() {
         <div className="bx2-c bx2-a">
           <div className="bx2-txt">
             <p className="bx2-k">End to end</p>
-            <h3>Design, code, SEO and audit</h3>
-            <p>One senior designer from first call to handover. I build the front end too, set up SEO and audit what goes live.</p>
+            <h3>Design and development</h3>
+            <p>One senior designer from first call to handover. You get organized design files, clear decisions and a front end that follows the design.</p>
           </div>
           {/* The ball is the AI sphere (owner, 4 Dec 2026: Sam's glass sphere loop from Higgsfield replaces the three.js
               liquid metal); a click opens Ask Sam's AI. The ring in its well names every part of the work and turns slowly. */}
@@ -105,12 +105,12 @@ export default function Bento() {
         <div className="bx2-c bx2-half bx2-x">
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Design</p></div><i className="bx2-tr" aria-hidden="true" /></div>
           <DesignPlay />
-          <p className="bx2-cap">In real Figma files, named layer by layer.</p>
+          <p className="bx2-cap">Your own Figma files, with reusable components.</p>
         </div>
         <div className="bx2-c bx2-half bx2-y">
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Build</p></div><i className="bx2-tr" aria-hidden="true" /></div>
           <BuildPlay />
-          <p className="bx2-cap">Front end code, measured to the pixel.</p>
+          <p className="bx2-cap">Responsive front end code built from your design.</p>
         </div>
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>
