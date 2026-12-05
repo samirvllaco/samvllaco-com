@@ -47,7 +47,7 @@ export default function FreeAuditForm() {
       {/* One note cell under the button: the quiet line, or the problem in its place, in a box already as tall as the
           longest message, so nothing under the form moves when a problem shows (layout shift audit, 2 Dec 2026). */}
       <div className="fa-note">
-        <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. If you want the fixes done after, I&apos;ll tell you what it takes.</p>
+        <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. If you want the fixes done after, I&apos;ll tell you what it takes. <a href="/privacy/">How your information is used</a>.</p>
         <p className="fa-err" role="alert" id="audit-error">{err === "fallback" ? <>Your request didn&apos;t send. Email the same to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I&apos;ll do the audit from there.</> : err}</p>
         <p className="fa-err is-off" aria-hidden="true">Your request didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</p>
       </div>
