@@ -150,8 +150,6 @@ export default function Home() {
 
       <WhatIDo />
 
-      <HowIWork />
-
 
       {/* "Work that shipped" (the WorkCarousel) is gone from home (owner, 2 Dec 2026: "do all", it repeated the endless row under the verb title, which now carries #work). */}
 
@@ -169,9 +167,11 @@ export default function Home() {
 
       {SHOW_TESTIMONIALS ? <Testimonials /> : null}
 
-      <Bento />
-
       <Engagements />
+
+      <HowIWork />
+
+      <Bento />
 
       <HomeResources />
 
