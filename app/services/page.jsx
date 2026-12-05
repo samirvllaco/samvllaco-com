@@ -15,7 +15,23 @@ export const metadata = {
 
 // One glass object per group (owner, 4 Dec 2026), made from Sam's glass ring image: panes for design, a slab for
 // development, a lens for SEO and audits, cards for marketing. Clear backgrounds, so they sit on dark and white bands.
-const GLASS = { design: ["glass-panes", 440, 344], development: ["glass-slab", 440, 321], seo: ["glass-lens", 440, 372], marketing: ["glass-cards", 440, 288] };
+const GLASS = { design: "glass-panes", development: "glass-slab", seo: "glass-lens", marketing: "glass-cards" };
+
+// Deliverables describe the existing services, not new pricing or guaranteed results.
+const OFFER = {
+  design: { fit: "You have an idea, or a product that needs to work better.", outcome: "Clear flows, finished UI and organized Figma files." },
+  development: { fit: "You have a design and want to turn it into a working product.", outcome: "Responsive implementation, reusable components and a handover." },
+};
+const DELIVERABLES = {
+  "saas-product-design": "User flows, UI screens and a clickable prototype",
+  "mobile-app-design": "Native app flows, screens and interaction states",
+  "website-design": "Responsive page designs and reusable sections",
+  "ux-audit": "Prioritized findings and proposed screen improvements",
+  "design-systems": "Design tokens, reusable components and usage guidelines",
+  "website-development": "A responsive site built from the approved design",
+  "web-app-frontend": "Working React screens, components and interface states",
+  "mvp-build": "A scoped, working first version of your product",
+};
 
 export default function Services() {
   return (
@@ -27,9 +43,10 @@ export default function Services() {
       <header className="case-head ph-std">
         <p className="case-eyebrow">UI/UX design services</p>
         <h1>UI/UX design, <span className="t2">then built in code</span></h1>
-        <p className="lede">I design clear, consistent apps and websites, then build them into responsive, working products. One designer from the first flow to launch.</p>
+        <p className="lede">Start with what your product needs today: better UI/UX or a working build. Get a clear scope and fixed price in writing before work begins.</p>
         <div className="btn-row case-cta-row">
           <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
+          <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Get a free UX review</Link>
         </div>
       </header>
       <ol className="sv-steps" aria-label="How the work runs">
@@ -38,7 +55,8 @@ export default function Services() {
             <a className="sv-step" href={`#${g.id}`}>
               <span className="sv-step-n">{String(gi + 1).padStart(2, "0")}</span>
               <span className="sv-step-t">{g.title}</span>
-              <span className="sv-step-p">{g.blurb}</span>
+              <span className="sv-step-p">{OFFER[g.id]?.fit || g.blurb}</span>
+              {OFFER[g.id] ? <span className="sv-step-outcome"><b>What you get</b>{OFFER[g.id].outcome}</span> : null}
               <span className="sv-step-c">{g.items.length} services<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
             </a>
           </li>
@@ -60,7 +78,7 @@ export default function Services() {
             <h2 id={`svc-${g.id}`}>{g.title}</h2>
             <p>{g.blurb}</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {GLASS[g.id] ? <img className="svc-glass" src={`/media/${GLASS[g.id][0]}.webp?v=1`} width={GLASS[g.id][1]} height={GLASS[g.id][2]} alt="" loading="lazy" decoding="async" /> : null}
+            {GLASS[g.id] ? <img className="svc-glass" src={`/media/${GLASS[g.id]}-spectral.svg?v=1`} width="800" height="500" alt="" loading="lazy" decoding="async" /> : null}
           </div>
           <ul className="svc-list">
             {g.items.map((it) => (
@@ -68,13 +86,24 @@ export default function Services() {
                 <Link prefetch={false} href={svcHref(it.id)} className="svc-card">
                   <h3>{it.name}<span className="svc-arr" aria-hidden="true">→</span></h3>
                   <p>{it.text}</p>
-                  {it.ex ? <p className="svc-ex"><span>Example</span>{it.ex}</p> : null}
+                  {DELIVERABLES[it.id] ? <p className="svc-deliver"><span>What you get</span>{DELIVERABLES[it.id]}</p> : null}
+                  {it.ex ? <p className="svc-ex"><span>Example scope</span>{it.ex}</p> : null}
                 </Link>
               </li>
             ))}
           </ul>
         </section>
       ))}
+      <section className="svc-start" aria-labelledby="svc-start-h">
+        <div>
+          <h2 id="svc-start-h">Not sure what to start with?</h2>
+          <p>Show me where your product feels stuck. We can identify the first problem to solve before you commit to a full project.</p>
+        </div>
+        <div className="btn-row">
+          <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/free-audit/">Get a free UX review</Link>
+          <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/book/">Discuss your project</Link>
+        </div>
+      </section>
     </div>
   );
 }
