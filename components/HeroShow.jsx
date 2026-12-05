@@ -30,6 +30,7 @@ export default function HeroShow({ items: LIST }) {
 
   useEffect(() => {
     if (!live) return;
+    if (paused || focused || !seen) setWait(false);
     root.current?.querySelectorAll("video").forEach((v, k) => {
       if (k === i && seen && !paused && !focused) {
         if (!v.dataset.src) { setWait(false); return; } // a still project: no clip, no spinner
@@ -62,7 +63,7 @@ export default function HeroShow({ items: LIST }) {
         </Link>
       </div>
       <div className="hs-status">
-        <div className="hs-controls" aria-label="Portfolio preview controls"><button type="button" className="sd-btn" aria-label="Previous project" onClick={() => move(-1)}>‹</button><button type="button" className="sd-btn" aria-label={paused ? "Resume project rotation" : "Pause project rotation"} onClick={() => setPaused(v => !v)}>{paused ? "▶" : "Ⅱ"}</button><button type="button" className="sd-btn" aria-label="Next project" onClick={() => move(1)}>›</button></div>
+        <div className="hs-controls" role="group" aria-label="Portfolio preview controls"><button type="button" className="sd-btn" aria-label="Previous project" onClick={() => move(-1)}>‹</button><button type="button" className="sd-btn" aria-label={paused ? "Resume project rotation" : "Pause project rotation"} onClick={() => setPaused(v => !v)}>{paused ? "▶" : "Ⅱ"}</button><button type="button" className="sd-btn" aria-label="Next project" onClick={() => move(1)}>›</button></div>
         <p className="hs-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p>
         <Link prefetch={false} className="hs-link" href={`/work/${w.slug}/`}>Case study<span className="sr-only">: {w.title}</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
       </div>

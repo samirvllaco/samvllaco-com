@@ -33,7 +33,7 @@ export default function DragScroll() {
     };
     const focus = e => reveal(e, false);
     const click = (e) => {
-      if (moved && e.target.closest?.(SEL)) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+      if (moved && e.detail !== 0 && e.target.closest?.(SEL)) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
       if (e.target.closest?.("button,[role=tab],[role=radio]")) reveal(e, true);
     };
     document.addEventListener("pointerdown", down);

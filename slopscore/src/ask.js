@@ -1,7 +1,7 @@
 // "Ask Sam's AI": the site chat box. Answers only from facts the site already states, built here from lib/ at bundle time,
 // so a price or service changed in lib/ reaches the chat on the next `node slopscore/build.mjs`.
 import { PLANS, LADDER, STEPS, EAA_AUDIT_PRICE, MANAGED_FROM, SLOP_REPORT_PRICE, PROJECT_FROM, BUDGETS, TRIAL_WEEK, usd } from "../../lib/plans.js";
-import { SERVICES, svcHref } from "../../lib/services.js";
+import { PUBLIC_SERVICES as SERVICES, svcHref } from "../../lib/services.js";
 import { WORK } from "../../lib/work.js";
 import { FAQ } from "../../lib/faq.js";
 import { EAA_FAQ, MANAGED_FAQ } from "../../lib/accessibility.js";
@@ -47,7 +47,7 @@ export function facts() {
     "- Home (/): who Sam is, what he does, a row of his work, client results, reviews, the bento of experience and tools, the trial week, the FAQ and a booking calendar.",
     "- Work, the portfolio (/work/): every case study as cards, with filters by industry, type, device (Desktop or Mobile swipe cards) and look. Each case study is at /work/<name>/.",
     "- About (/about/): Sam's story since 2013, his design pass with a booking QR, the year slider, and his work screen by screen.",
-    "- Services (/services/): every service in groups, each with its own page (listed under SERVICES).",
+    "- Services (/services/): two core offers: UI/UX design and coding/development, with their details listed under SERVICES.",
     `- Industry pages: ${INDUSTRIES.map((x) => `${x.name} (/for/${x.id}/)`).join(", ")}. Each shows the work, pains and FAQ for that industry.`,
     "- Insights (/writing/): Sam's articles, searchable, by topic (listed under ARTICLES).",
     `- Resources (/resources/): Sam's own resources plus a directory of 64 free outside design resources in 8 lists: ${DIR_CATS.map((c) => `${c.name} (/resources/${c.id}/)`).join(", ")}.`,

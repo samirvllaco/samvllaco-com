@@ -201,6 +201,7 @@ export default function SlopScan() {
       } else j = await r.json().catch(() => ({ error: "server" }));
       if (j && j.id) {
         if (img) { try { sessionStorage.setItem(`ss:shot:${j.id}`, img); } catch { /* optional */ } }
+        timers.current.forEach(clearInterval);
         setStep(STEPS.length);
         setTimeout(() => done(j), img ? 500 : 0);
         return;
@@ -217,7 +218,8 @@ export default function SlopScan() {
     e.preventDefault();
     setWait((w) => ({ ...w, sending: true }));
     try {
-      await fetch(LEADS_ENDPOINT, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ _subject: "Slop Score request", email: wait.email, site: url, _template: "table" }) });
+      const response = await fetch(LEADS_ENDPOINT, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ _subject: "Slop Score request", email: wait.email, site: url, _template: "table" }) });
+      if (!response.ok) throw new Error("Request failed");
       setWait((w) => ({ ...w, sent: true, sending: false }));
     } catch { setWait((w) => ({ ...w, sending: false })); setErr("server"); }
   };

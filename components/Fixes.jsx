@@ -26,8 +26,8 @@ const FIXES = [
 // from Month 1 to Month 12); Trusted has no number, so it is a first-impression scale, Looks cheap to Looks premium, with
 // where it stood before and where it lands after. Shapes only: no axis values. viewBox 300 x 140, y down.
 const CHARTS = [
-  { d: "M0 100 L272 91 L300 90", base: 100, pt: [272, 91], b: "100 baseline", a: "123 index" },
-  { d: "M0 100 L268 20 L300 16", base: 100, pt: [268, 20], b: "100 baseline", a: "300 index" },
+  { d: "M0 100 L272 90.8 L300 90.8", base: 100, pt: [272, 90.8], b: "100 baseline", a: "123 index" },
+  { d: "M0 100 L268 20 L300 20", base: 100, pt: [268, 20], b: "100 baseline", a: "300 index" },
   { scale: true, from: 22, to: 88 },
   { d: "M0 70 L300 70", base: 70, pt: [268, 70], b: "Month 1", a: "Month 12" },
 ];
