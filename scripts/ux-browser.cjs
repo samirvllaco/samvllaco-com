@@ -70,5 +70,6 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
     }
   } finally { await browser.close(); }
   console.log(JSON.stringify({ pages: report.pages.length, findings: report.findings.length, report: path.join(out,"report.json") },null,2));
+  for (const f of report.findings) console.log(JSON.stringify({ route: f.route, width: f.width, rule: f.rule, detail: f.detail }));
   if (process.env.UX_STRICT === "1" && report.findings.length) process.exitCode = 1;
 })().catch(e => { console.error(e); process.exitCode = 1; });
