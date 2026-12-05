@@ -8664,17 +8664,32 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :is(a, button):hover > .roll > span { transform: translateY(-100%); }
   :is(a, button):hover > .roll::after { transform: none; }
 }
-/* The light runs along the whole nav bar, not around the links (owner, 1 Dec 2026: "dont add stroke animation on nav
-   items but on nav as whole"); it shows once the bar floats (scrolled), when the bar has an edge. */
+/* One Spectral Chrome reflection follows the mouse along the whole floating nav rim, not individual links.
+   Reuse the AI key's chrome rotation. A soft mask keeps the moving metal localized at the pointer. */
 @media (hover: hover) and (pointer: fine) {
   html.is-scrolled .site-header .wrap.head-row { position: relative; isolation: isolate; }
-  html.is-scrolled .site-header .wrap.head-row::before, html.is-scrolled .site-header .wrap.head-row::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease-out); }
-  html.is-scrolled .site-header .wrap.head-row::after { z-index: 2; padding: 1px; background: radial-gradient(130px circle at var(--nx, 50%) var(--ny, 0), var(--spectral-spot));
+  html.is-scrolled .site-header .wrap.head-row::before, html.is-scrolled .site-header .wrap.head-row::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s var(--ease-out); }
+  html.is-scrolled .site-header .wrap.head-row::after { z-index: 2; padding: 1px; background: radial-gradient(150px circle at var(--nx, 50%) var(--ny, 50%), var(--spectral-spot));
     -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor;
     mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); }
-  html.is-scrolled .site-header .wrap.head-row::before { z-index: -1; background: radial-gradient(160px circle at var(--nx, 50%) var(--ny, 0), var(--gray-400), transparent 70%); }
-  html.is-scrolled .site-header .wrap.head-row:hover::after { opacity: 1; }
-  html.is-scrolled .site-header .wrap.head-row:hover::before { opacity: .12; }
+  html.is-scrolled .site-header .wrap.head-row::before { z-index: -1; background: radial-gradient(180px circle at var(--nx, 50%) var(--ny, 50%), var(--gray-400), transparent 75%); }
+  html.is-scrolled .site-header .wrap.head-row.nav-chrome-live::after { opacity: 1; }
+  html.is-scrolled .site-header .wrap.head-row.nav-chrome-live::before { opacity: .12; }
+  @supports (mask-composite: intersect) {
+    html.is-scrolled .site-header .wrap.head-row::after {
+      background: conic-gradient(from var(--ask-a) at var(--nx, 50%) var(--ny, 50%), var(--chrome-liquid));
+      mask: radial-gradient(ellipse 185px 100px at var(--nx, 50%) var(--ny, 50%), var(--black) 0%, var(--black) 28%, transparent 100%) intersect, linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0);
+      animation: var(--chrome-motion) paused;
+    }
+    html.is-scrolled .site-header .wrap.head-row.nav-chrome-live::after { animation-play-state: running; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.is-scrolled .site-header .wrap.head-row:hover::after { opacity: .7; animation: none; transition: none; }
+    html.is-scrolled .site-header .wrap.head-row::before { display: none; }
+  }
+}
+@media (forced-colors: active) {
+  html.is-scrolled .site-header .wrap.head-row::before, html.is-scrolled .site-header .wrap.head-row::after { display: none; }
 }
 
 /* Square hover, third pass (owner, 1 Dec 2026: "dots should be super small pattern and animated moving and more on top"):
