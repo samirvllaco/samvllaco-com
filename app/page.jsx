@@ -30,7 +30,8 @@ import { preload } from "react-dom";
 import { LocalTime, CountUp } from "../components/Greeting";
 
 export const metadata = {
-  title: { absolute: "Sam Vllaco: App UI/UX Designer for SaaS and AI Products" },
+  title: { absolute: "Senior Product & UI/UX Designer for SaaS | Sam Vllaco" },
+  description: "Independent senior product designer for SaaS and AI teams. Product redesign, conversion-focused UX, design systems and developer-ready interfaces.",
   alternates: { canonical: "/" },
 };
 
@@ -107,10 +108,10 @@ export default function Home() {
           {/* The words sit in one column block, so they centre on the work window as one group (owner, 4 Dec 2026: "these
               don't look horizontally and vertically aligned"). */}
           <div className="hero-l">
-          <h1 className="h3-plain">Senior UI/UX design.<br /> <span className="t2">Better products.</span></h1>
-          <p className="hero2-sub">I help SaaS founders and product teams simplify confusing flows, design better interfaces and ship polished digital products. Work directly with me, from scope to handover.</p>
+          <h1 className="h3-plain">Your senior product<br /> <span className="t2">design partner.</span></h1>
+          <p className="hero2-sub">I help SaaS founders and product teams simplify complex products, improve conversion and ship better digital experiences. Work directly with a senior UI/UX designer, from strategy to developer handover.</p>
           <div className="hero2-cta btn-row">
-            <a className="hero2-btn hero2-btn-primary" href="/book/">Book a discovery call<CallIcon /></a>
+            <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">Explore case studies</a>
           </div>
           {/* Start terms as a facts strip (owner, 3 Dec 2026: "apply all", hero variation B, after Cloudstudio, Humble and
@@ -177,7 +178,7 @@ export default function Home() {
       <Faq items={FAQ} light firstOpen>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <SkyPhoto className="faq-photo" />
-        <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></p>
+        <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
         <div className="faq-mail"><CopyEmailInline icon /></div>
       </Faq>
     </div>
