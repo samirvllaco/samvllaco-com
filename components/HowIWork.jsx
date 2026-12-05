@@ -35,8 +35,8 @@ export default function HowIWork() {
       {/* Desktop: this column stays pinned while the cards on the right scroll past (owner, 26 Nov 2026). */}
       <div className="hw-side">
         <header className="hw-head">
-          <h2 id="hw-h">UX audits, sprints and redesigns <span className="t2">for product teams</span></h2>
-          <p>I find the gaps in your product&apos;s UI and UX and fix them, whether you have an app already or are starting from zero. You get the process of a design agency, with one senior designer doing every part of it.</p>
+          <h2 id="hw-h">From your first request <span className="t2">to finished screens</span></h2>
+          <p>Whether users get stuck in your existing app or you&apos;re starting from an idea, we agree on the problem, the scope and the next deliverable before work begins. You work directly with me.</p>
         </header>
 
         <ol className="hw-steps" aria-label="How working with me runs">
