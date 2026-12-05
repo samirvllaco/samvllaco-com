@@ -204,7 +204,7 @@ export default function CaseStudy({ params }) {
           <CaseHero />
           {st ? (
             <div className="btn-row case-cta-row">
-              <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
+              <a className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></a>
               <a className="hero2-btn hero2-btn-light" href={w.moreScreens && w.moreScreens.length ? "#case-study" : `#${st.chapters[0].id}`}>See the screens</a>
             </div>
           ) : null}
@@ -213,7 +213,7 @@ export default function CaseStudy({ params }) {
               // First screen: outcome, constraint, decision and role (owner, 2 Dec 2026, uxmagic.ai portfolio tips: "role,
               // constraint and outcome clear in five seconds"); the numbers move under the hero.
               <dl className="case-facts case-glance-head">
-                {st.glance.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.text}</dd></div>)}
+                {st.glance.map((g) => <div key={g.label}><dt>{g.label === "Outcome" ? "Design outcome" : g.label}</dt><dd>{g.text}</dd></div>)}
               </dl>
             ) : (
               <dl className="case-facts">
@@ -375,7 +375,7 @@ export default function CaseStudy({ params }) {
               <h2>{st.cta.title}</h2>
               <p>{st.cta.text}{indLine}</p>
               <div className="btn-row">
-                <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
+                <a className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></a>
                 <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/services/">See services</Link>
               </div>
             </section>
@@ -415,6 +415,7 @@ export default function CaseStudy({ params }) {
             ) : null}
             {indLine ? <p className="ax-also">{indLine}</p> : null}
             <EndMark kind="case study" live={w.live} />
+            <section className="case-section case-close"><h2>Working on a similar product?</h2><p>Tell me what your users need and what you want to improve. I’ll help scope the next step.</p><div className="btn-row"><Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></Link><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/pricing/">Compare engagement options</Link></div></section>
           </>
         )}
 
