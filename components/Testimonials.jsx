@@ -3,16 +3,23 @@ import DotGlobe, { TimeStrip } from "./DotGlobe";
 import CallIcon from "./CallIcon";
 import { TESTIMONIALS } from "../lib/testimonials";
 
+function Stars({ rating }) {
+  if (!rating) return null;
+  return <span className="proof-stars" role="img" aria-label={`Rated ${rating} out of 5`}>
+    {Array.from({length:5}, (_,i) => <svg key={i} viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></svg>)}<b>{rating}</b>
+  </span>;
+}
 function Review({ item, featured = false }) {
   return <figure className={`proof-review${featured ? " proof-featured" : ""}`}>
-    <figcaption><span>{featured ? "Featured client feedback" : "Client feedback"}</span><strong>{item.project}</strong><span>{item.when}{item.rating ? ` · Rated ${item.rating}/5` : ""}</span></figcaption>
+    <Stars rating={item.rating} />
     <blockquote>“{item.quote}”</blockquote>
+    <figcaption><strong>{item.project}</strong><span>Client review · {item.when}</span></figcaption>
     <ul aria-label="Qualities highlighted by the client">{item.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
   </figure>;
 }
 export default function Testimonials() {
   const featured = TESTIMONIALS[2];
-  const selected = [0, 3, 5, 6].map(i => TESTIMONIALS[i]);
+  const selected = [0, 3, 5, 4].map(i => TESTIMONIALS[i]);
   const remaining = TESTIMONIALS.filter(t => t !== featured && !selected.includes(t));
   return <section className="bx-sec client-proof" id="reviews" aria-labelledby="tm-h" data-bg="#0e0e10">
     <header className="proof-heading">
