@@ -19,7 +19,7 @@ export default function HomeResources() {
             <Link prefetch={false} className="hres-card" href={t.href || `/tools/${t.slug}/`}>
               <span className="hres-thumb">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/tools/thumb/${t.slug}.webp?v=3`} width="800" height="500" alt="" loading="lazy" decoding="async" />
+                <img src={`/tools/thumb/${t.slug}-spectral.svg?v=1`} width="800" height="500" alt="" loading="lazy" decoding="async" />
               </span>
               <span className="hres-body">
                 <span className="hres-t">{t.name}<span className="hres-free">Free</span></span>
