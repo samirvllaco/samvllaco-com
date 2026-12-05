@@ -1,0 +1,30 @@
+import Link from "next/link";
+import CallIcon from "./CallIcon";
+import { PROJECT_FROM, TRIAL_WEEK, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from "../lib/plans";
+
+// The three engagement models are distinct from the service catalog. Prices come
+// from the existing approved offer, not from speculative package pricing.
+const OPTIONS = [
+  { id: "trial", title: "Trial week", price: usd(TRIAL_WEEK), unit: "for one week", fit: "You want to see how we work together before committing.", items: ["One agreed product problem", "Visible progress in Figma", "Keep the work from the week"], terms: `${TRIAL_REFUND_PCT}% back if it is not a fit.`, cta: "Discuss a trial week" },
+  { id: "project", title: "Fixed-scope project", price: `From ${usd(PROJECT_FROM)}`, unit: "per project", fit: "You have a defined launch, redesign or product milestone.", items: ["Scope and timeline agreed in writing", "Design and delivery for the agreed scope", "Organized files and handover"], terms: "A fixed quote before work begins.", cta: "Discuss your project" },
+  { id: "monthly", title: "Monthly design partnership", price: `From ${usd(MONTHLY_FROM)}`, unit: "per month", fit: "Your product needs ongoing senior design support.", items: ["One active design request at a time", "Shared request board and regular updates", "Iterate on your product each month"], terms: "Pause or cancel monthly, as agreed in writing.", cta: "Discuss monthly support" },
+];
+
+export default function Engagements({ standalone = false }) {
+  return (
+    <section className="engagements stack" id="engagements" aria-labelledby="engagement-h">
+      {standalone ? null : <header><h2 id="engagement-h">Choose how we <span className="t2">work together</span></h2><p className="work-lede">Start small, get a fixed quote for a project, or keep a senior designer on your team.</p></header>}
+      <div className="engagement-grid">
+        {OPTIONS.map(o => <article key={o.id} className="engagement-card">
+          <h3>{o.title}</h3>
+          <p className="engagement-fit">{o.fit}</p>
+          <div className="engagement-price"><b>{o.price}</b><span>{o.unit}</span></div>
+          <ul>{o.items.map(item => <li key={item}>{item}</li>)}</ul>
+          <p className="engagement-terms">{o.terms}</p>
+          <Link prefetch={false} href={`/book/?offer=${o.id}`} className={`hero2-btn ${o.id === "project" ? "hero2-btn-primary" : "hero2-btn-light"}`}>{o.cta}<CallIcon /></Link>
+        </article>)}
+      </div>
+      <p className="engagement-note">Not ready for a project? <Link href="/free-audit/" prefetch={false}>Get a free UX review</Link> or <Link href="/fix-ai-slop-ui/#options" prefetch={false}>book a paid Loom review from $49</Link>.{standalone ? null : <> <Link href="/pricing/" prefetch={false}>Compare all options.</Link></>}</p>
+    </section>
+  );
+}
