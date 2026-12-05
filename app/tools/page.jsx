@@ -24,6 +24,7 @@ export default function Tools() {
           </li>
         ))}
       </ul>
+      <section className="stack"><h2>Want help applying the fixes?</h2><p>Get a personal review of your product or use the book to improve it yourself.</p><div className="btn-row"><Link prefetch={false} href="/free-audit/" className="hero2-btn hero2-btn-primary">Request a free UX review</Link><Link prefetch={false} href="/products/" className="hero2-btn hero2-btn-light">Explore paid resources</Link></div></section>
     </div>
   );
 }
