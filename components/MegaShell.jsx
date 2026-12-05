@@ -33,6 +33,7 @@ export default function MegaShell({ id, label, href, children }) {
   const handoff = useRef(false);
   const wrap = useRef(null);
   const timer = useRef(null);
+  const focusFirst = useRef(false);
   const path = usePathname();
   const wasOpen = useRef(false);
   const navigating = useRef(false);
@@ -59,6 +60,7 @@ export default function MegaShell({ id, label, href, children }) {
       openPop(id);
       return;
     }
+    focusFirst.current = false;
     setOn(false);
     if (handoff.current) { handoff.current = false; clearTimeout(hideT.current); setShown(false); return; }
     clearTimeout(hideT.current);
@@ -74,7 +76,12 @@ export default function MegaShell({ id, label, href, children }) {
     }
     setOn(true);
   }, [open, shown, on, id]);
-  useEffect(() => () => clearTimeout(hideT.current), []);
+  useLayoutEffect(() => {
+    if (!open || !shown || !on || !focusFirst.current) return;
+    focusFirst.current = false;
+    document.getElementById(id)?.querySelector("a[href], button:not([disabled])")?.focus();
+  }, [open, shown, on, id]);
+  useEffect(() => () => { clearTimeout(hideT.current); clearTimeout(timer.current); }, []);
   // While a big menu is out, the floating extras (avatar bubble, book widget, buy bar, back to top) step aside.
   useEffect(() => {
     if (!shown) return;
@@ -101,28 +108,43 @@ export default function MegaShell({ id, label, href, children }) {
 
   const hoverable = () => window.matchMedia && window.matchMedia("(hover: hover) and (min-width: 1261px)").matches;
   function enter() { if (hoverable()) { clearTimeout(timer.current); setOpen(true); } }
-  function leave() { if (hoverable()) { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 180); } }
+  function leave() {
+    if (hoverable()) {
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => {
+        if (document.getElementById(id)?.contains(document.activeElement) && document.activeElement?.matches(":focus-visible")) return;
+        setOpen(false);
+      }, 180);
+    }
+  }
+  function handleKey(e) {
+    if (e.key !== "ArrowDown") return;
+    e.preventDefault();
+    clearTimeout(timer.current);
+    if (open && shown && on) document.getElementById(id)?.querySelector("a[href], button:not([disabled])")?.focus();
+    else { focusFirst.current = true; setOpen(true); }
+  }
   const close = () => setOpen(false);
 
   return (
-    <span className="mega-wrap" ref={wrap} onMouseEnter={enter} onMouseLeave={leave}>
+    <span className="mega-wrap" ref={wrap} onMouseEnter={enter} onMouseLeave={leave} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) { clearTimeout(timer.current); setOpen(false); } }}>
       {href ? (
         // A real link to the section page; hover (or ArrowDown on the keyboard) opens the panel.
-        <Link prefetch={false} href={href} className={`mega-btn${open ? " is-open" : ""}${cur}`} aria-expanded={open} aria-controls={id}
-          onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); requestAnimationFrame(() => wrap.current?.querySelector(`#${id} a`)?.focus()); } }}
+        <Link prefetch={false} href={href} className={`mega-btn${open ? " is-open" : ""}${cur}`} aria-expanded={open} aria-controls={built ? id : undefined}
+          onKeyDown={handleKey}
           onClick={(e) => { if (!hoverable() && !open) { e.preventDefault(); setOpen(true); } else setOpen(false); }}>
           <Roll>{label}</Roll>
           {/* Only items that open a panel carry a chevron (owner, 29 Nov 2026: "no dropdown no chevron"). */}
           <svg className="mega-chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
         </Link>
       ) : (
-        <button type="button" className={`mega-btn${open ? " is-open" : ""}${cur}`} aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+        <button type="button" className={`mega-btn${open ? " is-open" : ""}${cur}`} aria-expanded={open} aria-controls={built ? id : undefined} onKeyDown={handleKey} onClick={() => setOpen((v) => !v)}>
           {label}
           <svg className="mega-chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
         </button>
       )}
       {built ? (
-        <div id={id} className={`mega mx${on ? " is-on" : ""}`} hidden={!shown}>
+        <div id={id} className={`mega mx${on ? " is-on" : ""}`} hidden={!shown} inert={!open || !shown || !on} aria-hidden={!open || !shown || !on}>
           {children(close)}
         </div>
       ) : null}

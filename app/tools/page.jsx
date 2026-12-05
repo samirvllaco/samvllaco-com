@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CardGo from "../../components/CardGo";
 import PageHead from "../../components/PageHead";
-import { TOOLS } from "../../lib/tools";
+import { TOOLS, toolHref, toolThumb } from "../../lib/tools";
 
 export const metadata = {
   title: "Free UI/UX Design Tools",
@@ -16,9 +16,9 @@ export default function Tools() {
       <ul className="tl-list">
         {TOOLS.map((t) => (
           <li key={t.slug}>
-            <Link prefetch={false} href={t.href || `/tools/${t.slug}/`}>
+            <Link prefetch={false} href={toolHref(t)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <span className="tl-thumb"><img src={`/tools/thumb/${t.slug}-spectral.svg?v=1`} width="800" height="500" alt="" loading="lazy" decoding="async" /></span>
+              <span className="tl-thumb"><img src={toolThumb(t)} width="800" height="500" alt="" loading="lazy" decoding="async" /></span>
               <span className="tl-body"><b>{t.name}</b><em>{t.text}</em><CardGo>Open the tool</CardGo></span>
             </Link>
           </li>

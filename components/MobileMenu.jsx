@@ -8,16 +8,17 @@ import CallIcon from "./CallIcon";
 import { FEATURED } from "./ServicesMenu";
 import { PUBLIC_SERVICES as SERVICES, svcHref } from "../lib/services";
 import { RESOURCE_MENU } from "../lib/resources";
-import { TOOLS } from "../lib/tools";
+import { TOOLS, toolHref } from "../lib/tools";
 import { INDUSTRIES } from "../lib/industries";
 
-const ALL_SERVICES = SERVICES.flatMap((g) => g.items);
+const SERVICE_ICONS = Object.fromEntries(FEATURED);
+const SERVICE_FALLBACK_ICON = SERVICE_ICONS["website-development"];
 // Nested pages for the two menus that open a big panel on desktop.
 const SUB = {
   "/services/": {
     items: [
       { href: "/services/", label: "All services", icon: "M0 0ZM3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z" },
-      ...FEATURED.map(([id, d]) => ({ href: svcHref(id), label: ALL_SERVICES.find((x) => x.id === id)?.name || id, icon: d })),
+      ...SERVICES.flatMap((g) => [{ head: g.title }, ...g.items.map((item) => ({ href: svcHref(item.id), label: item.name, icon: SERVICE_ICONS[item.id] || SERVICE_FALLBACK_ICON }))]),
       { head: "Who I work with" },
       ...INDUSTRIES.map((x) => ({ href: `/for/${x.id}/`, label: x.name, icon: x.icon })),
     ],
@@ -25,7 +26,7 @@ const SUB = {
   // Services (owner, 27 Nov 2026), Resources and Free tools only open their list here; they no longer link to a hub page (owner, 25 Nov 2026).
   // Resources has its own page again (owner, 30 Nov 2026: "where is resources single page, it should be clickable").
   "/resources/": { items: [{ href: "/resources/", label: "All resources", icon: "M0 0ZM3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z" }, ...RESOURCE_MENU.filter((r) => r.href !== "/resources/").map((r) => ({ href: r.href, label: r.title, icon: r.icon, tag: r.tag }))] },
-  "/tools/": { items: TOOLS.map((t) => ({ href: t.href || `/tools/${t.slug}/`, label: t.name, icon: t.icon })) },
+  "/tools/": { items: TOOLS.map((t) => ({ href: toolHref(t), label: t.name, icon: t.icon })) },
 };
 
 const LINKS = [
