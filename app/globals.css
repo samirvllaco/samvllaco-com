@@ -8539,7 +8539,7 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    under "Design pass" is the same metal with a light that runs along it. A held pass swings at most 12 degrees, so it
    stays in its column. */
 :root { --metal-ice: rgba(143, 211, 255, .75); --metal-rose: rgba(255, 160, 210, .55); }
-.bdg-rim { position: absolute; inset: -8px; z-index: 2; pointer-events: none; border-radius: calc(var(--r-bento) + 8px); padding: 4px; background: linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)), conic-gradient(from var(--ask-a), var(--chrome-liquid)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); transform: translateZ(1px); animation: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite paused; } /* owner, 3 Dec 2026: "animate the colorful stroke here, a bit thicker, like the AI animation border": the AI key's liquid chrome ring, 4px, tube-shaded, turning on the same loop once the visitor is live */ .bdg .bdg-photo::before { animation-play-state: paused; } /* owner, 3 Dec 2026: "animate only on hover": the chrome rim and the metal line rest until the pointer is on the pass (or it is held) */ .bdg-3d:hover .bdg-rim, .bdg-3d:hover .bdg-photo::before, .bdg.is-drag .bdg-rim, .bdg.is-drag .bdg-photo::before { animation-play-state: running; }
+.bdg-rim { position: absolute; inset: -8px; z-index: 2; pointer-events: none; border-radius: calc(var(--r-bento) + 8px); padding: 4px; background: linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)), conic-gradient(from var(--ask-a), var(--chrome-liquid)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); transform: translateZ(1px); animation: var(--chrome-motion) paused; } /* owner, 3 Dec 2026: "animate the colorful stroke here, a bit thicker, like the AI animation border": the AI key's liquid chrome ring, 4px, tube-shaded, turning on the same loop once the visitor is live */ .bdg .bdg-photo::before { animation-play-state: paused; } /* owner, 3 Dec 2026: "animate only on hover": the chrome rim and the metal line rest until the pointer is on the pass (or it is held) */ .bdg-3d:hover .bdg-rim, .bdg-3d:hover .bdg-photo::before, .bdg.is-drag .bdg-rim, .bdg.is-drag .bdg-photo::before { animation-play-state: running; }
 .bdg-photo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 3; height: 2px; background: linear-gradient(90deg, var(--gray-500), var(--white) 20%, var(--metal-ice) 35%, var(--gray-400) 50%, var(--metal-rose) 65%, var(--white) 80%, var(--gray-500)) 0 0 / 200% 100%; animation: bdg-line 4s linear infinite; }
 @keyframes bdg-line { to { background-position: 200% 0; } }
 @media (prefers-reduced-motion: reduce) { .bdg-rim, .bdg-photo::before { animation: none; } }
@@ -9735,6 +9735,7 @@ html.head-measure .top-note { transition: none !important; }
    shaded like a tube (lit top, darker foot) and turning round the key; it sits in a light groove, with a hairline gap
    to the face. The faces stay as they are. */
 :root {
+  --chrome-motion: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite;
   --spectral-cyan: #78dcff;
   --spectral-blue: #3d5cff;
   --spectral-pink: #ff7ab8;
@@ -9750,7 +9751,7 @@ html.on-light:root:root:root:root:root:root .ask-pill { box-shadow: inset 0 1px 
     linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)),
     conic-gradient(from var(--ask-a), var(--chrome-liquid));
   
-  animation: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite paused;
+  animation: var(--chrome-motion) paused;
 }
 html.is-live:root:root:root:root:root:root .ask-pill::before { animation-play-state: running; } /* outranks the paused rule above, so the ring turns once the visitor is live */
 :root:root:root:root .ask-send {
@@ -9764,7 +9765,7 @@ html.is-live:root:root:root:root:root:root .ask-pill::before { animation-play-st
     linear-gradient(180deg, var(--alpha-white-20), transparent 45%, var(--alpha-black-25)),
     conic-gradient(from var(--ask-a), var(--chrome-liquid));
   -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: ask-spin 5s cubic-bezier(.45, .05, .55, .95) infinite;
+  animation: var(--chrome-motion);
 }
 @media (prefers-reduced-motion: reduce) { :root:root:root:root :is(.ask-pill, .ask-send)::before { animation: none; } }
 /* Disabled send key (owner, 2 Dec 2026: "disabled should not have stroke, it should be gray"): no chrome ring, no groove,
@@ -10689,8 +10690,8 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .fx-res { display: grid; gap: 24px; margin-top: var(--gap-grid, 20px); }
 .fx-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid, 20px); margin: 0; padding: 0; list-style: none; }
 .fx-res-c { position: relative; display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--r-card); background: linear-gradient(180deg, var(--card-2), var(--card)); box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-06); }
-.fx-res-c::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from 220deg, var(--chrome-liquid)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); opacity: 0; transition: opacity .15s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .fx-res-c:hover::before { opacity: .55; } }
+.fx-res-c::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from calc(220deg + var(--ask-a)), var(--chrome-liquid)); animation: var(--chrome-motion) paused; -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); opacity: 0; transition: opacity .15s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .fx-res-c:hover::before { opacity: .7; animation-play-state: running; } }
 .fx-res-l { font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
 .fx-res-l::first-letter { text-transform: uppercase; }
 .fx-res-n { font-size: 2.5rem; line-height: 3rem; font-weight: 500; letter-spacing: -.035em; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -11498,8 +11499,9 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root:root .bx2 .bx2-hd .bx2-txt > .bx2-k { margin: 0; padding-top: 8px; line-height: 24px; }
 
 /* Spectral Chrome (owner, 5 Dec 2026): thin, pointer-inert edge on existing interactive cards.
-   The existing wipe, dots, focus outline and layout remain separate from the material. */
-.spectral-card-rim { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from 220deg, var(--chrome-liquid)); -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); opacity: 0; transition: opacity .15s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { :hover > .spectral-card-rim { opacity: .6; } }
+   The existing wipe, dots, focus outline and layout remain separate from the material.
+   On hover the rim uses the AI key's exact rotating chrome loop; on leave it pauses and fades. */
+.spectral-card-rim { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from calc(220deg + var(--ask-a)), var(--chrome-liquid)); animation: var(--chrome-motion) paused; -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); opacity: 0; transition: opacity .15s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { :hover > .spectral-card-rim { opacity: .7; animation-play-state: running; } }
 :focus-visible > .spectral-card-rim { opacity: .6; }
-@media (prefers-reduced-motion: reduce) { .spectral-card-rim, .fx-res-c::before, .site-header .head-row::after, .bx2 .bx2-c::after { transition: none; } :root:root:root:root:root:root .ask-pill::before, :root:root:root:root .ask-send::before, .bx2 .bx2-tr::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spectral-card-rim, .fx-res-c::before, .site-header .head-row::after, .bx2 .bx2-c::after { transition: none; } .spectral-card-rim, .fx-res-c::before { animation: none; } :root:root:root:root:root:root .ask-pill::before, :root:root:root:root .ask-send::before, .bx2 .bx2-tr::after { animation: none; } }
