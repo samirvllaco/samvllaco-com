@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { EMAIL } from "../lib/site";
 import { BUDGETS } from "../lib/plans";
 import Swap from "./Swap";
+import { conversion } from "../lib/conversion";
 
 // The same choices as the Cal.com booking form, so a message carries what a booking would.
 const NEEDS = ["UX audit", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Branding", "Conversion and growth", "Accessibility (EAA)", "Other"];
@@ -31,12 +32,13 @@ export default function ContactSwitch({ call, aside }) {
     const fd = new FormData(e.currentTarget);
     const body = Object.fromEntries(fd.entries());
     body.needs = fd.getAll("needs");
+    if (String(body.message || "").trim().length < 10) { setErr("Tell me a little more, a sentence or two."); setState("error"); return; }
     if (offer) body.message = `Interested in: ${offer}\n\n${body.message}`;
     setState("sending"); setErr("");
     try {
       const r = await fetch("/api/message", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { setSentTo(String(body.email || "")); setState("done"); return; }
+      if (r.ok && j.ok) { conversion("contact_submitted"); setSentTo(String(body.email || "")); setState("done"); return; }
       setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "message" ? "Tell me a little more, a sentence or two." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
       setState("error");
     } catch { setErr("fallback"); setState("error"); }
@@ -86,7 +88,7 @@ export default function ContactSwitch({ call, aside }) {
                 <div className="cs-chips">{TIMES.map((n) => <label key={n} className="cs-chip"><input type="radio" name="timeline" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
               </details>
-              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
+              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
               <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
             </div>
             <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
