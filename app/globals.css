@@ -6222,7 +6222,7 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
 /* Footer parallax (owner, 28 Nov 2026, like digitalmakers.nl/about-us). FootParallax.jsx sets --fp while the footer
    enters; its content trails the scroll and slides out from under the footer's clipped top edge. */
 .site-footer:has(.wall) { clip-path: inset(0 -100vmax -100vmax); }
-html.js .site-footer.fp-on:has(.wall) > * { translate: 0 var(--fp, 0px); } /* only under the clip: never lifts a footer without the wall into the band above (owner, 29 Nov 2026: "fix overlap") */
+html.js .site-footer.fp-on:has(.wall) > .wrap { translate: 0 var(--fp, 0px); } /* only under the clip: never lifts a footer without the wall into the band above (owner, 29 Nov 2026: "fix overlap") */
 
 /* "Message me on X" and the email chip wipe in from the left on hover like the buttons (owner, 28 Nov 2026), and their
    icon tiles stay still (no tilt). */
@@ -12007,3 +12007,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   padding: var(--home-card-pad);
   gap: 12px;
 }
+
+/* Footer reveal: project wall covers the moving footer panel. */
+.site-footer:has(.wall) .wall { position: relative; z-index: 2; }
+.site-footer:has(.wall) > .wrap { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { html.js .site-footer.fp-on:has(.wall) > .wrap { translate: none; } }
