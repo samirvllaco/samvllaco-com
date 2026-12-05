@@ -12074,3 +12074,20 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   html.no-intro .site-header .brand-me:hover .brand-word::after { animation: var(--chrome-motion); }
 }
 @keyframes brand-square-intro { to { --ask-a: 360deg; } }
+
+/* Restore the original single-screen workflow layout independently of scroll-timeline support. */
+.home-rhythm > .hw .hw-stage { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(100%, 520px); min-width: 0; }
+@media (min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root .home-rhythm > .hw:not(.hw-gs) .hw-main { min-height: 0; }
+  :root:root:root .home-rhythm > .hw:not(.hw-gs) .hw-stage { position: relative; top: auto; overflow-x: auto; }
+  :root:root:root .home-rhythm > .hw:not(.hw-gs) .hw-stage > li { grid-area: auto; animation: none; visibility: visible; }
+  :root:root:root .home-rhythm > .hw:not(.hw-gs) .hw-stage > li > a { animation: none; }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-main { min-height: 180vh; display: grid; justify-items: center; }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-stage { position: sticky; top: var(--hw-top, calc(50vh - 190px)); grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; overflow: visible; padding: 0; }
+  :root:root:root .home-rhythm > .hw.hw-gs .hw-stage > li { grid-area: 1 / 1; min-width: 0; }
+}
+@media (max-width: 760px) {
+  :root:root:root .home-rhythm > .hw .hw-stage { grid-auto-columns: min(100%, 520px); }
+}
+.home-rhythm > .hw .hw-shot { aspect-ratio: 4 / 3; }
+.home-rhythm > .hw .hw-stage > li { min-width: 0; }
