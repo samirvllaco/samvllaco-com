@@ -34,7 +34,7 @@ const ID_CHARS = "23456789abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ";
 const newId = (n = 10) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => ID_CHARS[b % ID_CHARS.length]).join("");
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const ipOf = (req) => req.headers.get("cf-connecting-ip") || "0.0.0.0";
-const CONVERSION_TYPES = ["site_page_viewed","service_viewed","pricing_viewed","case_study_opened","offer_selected","booking_started","contact_submitted","free_review_requested","product_opened"];
+const CONVERSION_TYPES = ["site_page_viewed","service_viewed","pricing_viewed","case_study_opened","offer_selected","booking_started","booking_submitted","contact_submitted","free_review_requested","product_opened"];
 const EVENT_TYPES = [...CONVERSION_TYPES, "unlock_click", "review_click", "sprint_click", "share_click", "eaa_click", "book_click", "email_unlock"];
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[a-z]{2,24}$/i;
 

@@ -7,7 +7,6 @@ const root = path.join(__dirname, "..");
 const SKIP = {
   lab: "unlinked previews, noindex",
   building: "internal status page",
-  pricing: "redirects to /book/",
   review: "thank-you page after a purchase",
   audit: "short link to /free-audit/",
   "slop-score": "listed under FREE TOOLS",

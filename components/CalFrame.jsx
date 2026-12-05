@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
+import { conversion } from "../lib/conversion";
+import { bookingSuccessListener } from "../lib/booking-success.mjs";
 
 // Booking calendar. Cal.com reports its own height, so the frame grows for the form step and never leaves a gap.
 // Once Cal.com talks to us, we send it the site's colours through its embed "ui" message: a transparent page and
@@ -68,7 +70,9 @@ export default function CalFrame({ src }) {
     const fr = ref.current;
     if (fr) { fr.addEventListener("pointerenter", touch); fr.addEventListener("focus", touch); }
     const send = () => { const f = ref.current; if (f && f.contentWindow) { f.contentWindow.postMessage({ originator: "CAL", method: "ui", arg: withBrand() }, "*"); sent++; } };
+    const reportBooking = bookingSuccessListener(() => ref.current?.contentWindow, () => conversion("booking_submitted"));
     const onMsg = (e) => {
+      reportBooking(e);
       const f = ref.current;
       if (!f || e.source !== f.contentWindow) return;
       const d = e.data;

@@ -90,3 +90,20 @@ test("aggregate conversion payloads exclude personal information and honor priva
   assert.match(api, /CONVERSION_TYPES\.includes\(b\.type\)/);
   assert.match(api, /b\.id = null/);
 });
+
+
+test("embedded booking success is counted once, without forwarding booking data", async () => {
+  const { bookingSuccessListener } = await import("../lib/booking-success.mjs");
+  const frame = {}, calls = [];
+  const listener = bookingSuccessListener(() => frame, (...args) => calls.push(args));
+  const event = { source: frame, origin: "https://cal.com", data: { originator: "CAL", type: "bookingSuccessfulV2", data: { email: "private@example.com" } } };
+  listener({ ...event, source: {} });
+  listener({ ...event, origin: "https://example.com" });
+  listener({ ...event, data: { originator: "CAL", type: "__dimensionChanged" } });
+  assert.equal(calls.length, 0);
+  listener(event);
+  listener({ ...event, data: { originator: "CAL", type: "bookingSuccessful" } });
+  assert.deepEqual(calls, [[]]);
+  for (const file of ["lib/conversion.js", "slopscore/src/api.js"]) assert.match(read(file), /"booking_submitted"/);
+  assert.match(read("components/CalFrame.jsx"), /conversion\("booking_submitted"\)/);
+});
