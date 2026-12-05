@@ -9,8 +9,8 @@ export default function HomeResources() {
   return (
     <section className="hres" aria-labelledby="hres-h" data-bg="#0e0e10">
       <header className="hres-head">
-        <h2 id="hres-h">Free tools <span className="t2">I use on client work</span></h2>
-        <p>Quick checks you can run on your own product today. No sign-up and nothing to install.</p>
+        <h2 id="hres-h">Free tools <span className="t2">to improve your product</span></h2>
+        <p>Run a quick check yourself, or request a personal review. No account or installation needed.</p>
       </header>
       <ul className="hres-grid">
         {TOOLS.filter((t) => t.menu !== false).map((t) => (
@@ -24,12 +24,13 @@ export default function HomeResources() {
               <span className="hres-body">
                 <span className="hres-t">{t.name}<span className="hres-free">Free</span></span>
                 <span className="hres-p">{t.text}</span>
-                <CardGo>Open the tool</CardGo>
+                <CardGo>{t.slug === "free-audit" ? "Request a free review" : "Open the tool"}</CardGo>
               </span>
             </Link>
           </li>
         ))}
       </ul>
+      <p className="engagement-note"><Link prefetch={false} href="/tools/">Explore all five tools</Link> · <Link prefetch={false} href="/products/">See paid reviews and digital products</Link></p>
     </section>
   );
 }
