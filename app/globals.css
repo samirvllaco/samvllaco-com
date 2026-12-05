@@ -11991,6 +11991,19 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   border-bottom: 1px solid transparent;
   border-image: linear-gradient(var(--rule), var(--rule)) 1 0 1 0 / 1px 0 1px 0 / var(--rule-up) var(--rule-out) calc(var(--home-section-space) / 2) var(--rule-out);
 }
+/* Shared grid-to-footer rhythm: solutions and resources use margins;
+   engagement layouts already own this interval through their grid gap. */
 :root:root:root:root .home-rhythm > .hres > .engagement-note {
   margin-block: var(--home-card-gap) 0;
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+:root:root:root:root .home-rhythm > .engagements > .engagement-note {
+  margin-block: 0;
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+:root:root:root:root .home-rhythm > .solutions .engagement-card {
+  padding: var(--home-card-pad);
+  gap: 12px;
 }
