@@ -74,6 +74,16 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               return { bottom: parseFloat(s.borderBottomWidth), image: s.borderImageSource, linkGap: note && grid ? note.getBoundingClientRect().top - grid.getBoundingClientRect().bottom : null, expectedGap: parseFloat(s.getPropertyValue("--home-card-gap")) };
             });
             metrics.resourcesSeam = resourcesSeam;
+            const footerSpacing = await page.evaluate(() => [...document.querySelectorAll(".home-rhythm > :is(.hres,.engagements)")].map(section => {
+              const grid = section.querySelector(":scope > :is(.solutions-grid,.hres-grid,.engagement-grid)");
+              const note = section.querySelector(":scope > .engagement-note");
+              if (!grid || !note) return null;
+              const g = grid.getBoundingClientRect(), n = note.getBoundingClientRect();
+              return { section: section.className, gap: n.top - g.bottom, expected: parseFloat(getComputedStyle(section).getPropertyValue("--home-card-gap")) };
+            }).filter(Boolean));
+            metrics.gridFooterSpacing = footerSpacing;
+            for (const item of footerSpacing) if (Math.abs(item.gap - item.expected) > 1 || item.expected % 4 !== 0) add("grid-footer-spacing", item);
+
             if (resourcesSeam && (resourcesSeam.bottom !== 1 || resourcesSeam.image === "none" || resourcesSeam.linkGap === null || Math.abs(resourcesSeam.linkGap - resourcesSeam.expectedGap) > 1)) add("resources-closing-seam", resourcesSeam);
 
             if (seams && (seams.gap !== 1 || seams.shadow !== "none" || seams.top !== 1 || seams.bottom !== 1 || (seams.nextBorder != null && seams.nextBorder !== "none") || seams.cellBorders.length || seams.overlaps.length)) add("bento-seams", seams);
