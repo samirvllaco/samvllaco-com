@@ -12008,7 +12008,11 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   gap: 12px;
 }
 
-/* Footer reveal: project wall covers the moving footer panel. */
-.site-footer:has(.wall) .wall { position: relative; z-index: 2; }
-.site-footer:has(.wall) > .wrap { z-index: 1; }
+/* Foreground footer reveal: opaque full-bleed panel slides upward over the wall. */
+.site-footer:has(.wall) .wall { position: relative; z-index: 1; }
+.site-footer:has(.wall) > .wrap { position: relative; z-index: 2; isolation: isolate; }
+:root:root:root .site-footer:has(.wall) > .wrap::after {
+  top: 0; bottom: 0; width: 100vw; height: auto; max-width: none;
+  background: var(--bg); z-index: -1; pointer-events: none;
+}
 @media (prefers-reduced-motion: reduce) { html.js .site-footer.fp-on:has(.wall) > .wrap { translate: none; } }
