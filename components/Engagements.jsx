@@ -5,7 +5,7 @@ import { PROJECT_FROM, TRIAL_WEEK, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from ".
 // The three engagement models are distinct from the service catalog. Prices come
 // from the existing approved offer, not from speculative package pricing.
 const OPTIONS = [
-  { id: "trial", title: "Trial week", price: usd(TRIAL_WEEK), unit: "for one week", fit: "You want to see how we work together before committing.", items: ["One agreed product problem", "Visible progress in Figma", "Keep the work from the week"], terms: `${TRIAL_REFUND_PCT}% back if it is not a fit.`, cta: "Discuss a trial week" },
+  { id: "trial", title: "Trial week", price: usd(TRIAL_WEEK), unit: "for one week", fit: "You want to see how I work before committing.", items: ["One agreed product problem", "Visible progress in Figma", "Keep the work from the week"], terms: `${TRIAL_REFUND_PCT}% back if it is not a fit.`, cta: "Discuss a trial week" },
   { id: "project", title: "Fixed-scope project", price: `From ${usd(PROJECT_FROM)}`, unit: "per project", fit: "You have a defined launch, redesign or product milestone.", items: ["Scope and timeline agreed in writing", "Design and delivery for the agreed scope", "Organized files and handover"], terms: "A fixed quote before work begins.", cta: "Discuss your project" },
   { id: "monthly", title: "Fractional design partnership", price: `From ${usd(MONTHLY_FROM)}`, unit: "per month", fit: "Your SaaS or product team needs ongoing senior design expertise without a full-time hire.", items: ["One active design request at a time", "Shared request board and regular updates", "Continuous product design and UX improvements"], terms: "Pause or cancel monthly, as agreed in writing.", cta: "Discuss monthly support" },
 ];
@@ -13,7 +13,7 @@ const OPTIONS = [
 export default function Engagements({ standalone = false }) {
   return (
     <section className="engagements stack" id="engagements" aria-labelledby="engagement-h">
-      {standalone ? null : <header><h2 id="engagement-h">Choose how we <span className="t2">work together</span></h2><p className="work-lede">Start small, get a fixed quote for a project, or keep a senior designer on your team.</p></header>}
+      {standalone ? null : <header><h2 id="engagement-h">Choose how to <span className="t2">work with me</span></h2><p className="work-lede">Start small, get a fixed quote for a project, or keep a senior designer on your team.</p></header>}
       <div className="engagement-grid">
         {OPTIONS.map(o => <article key={o.id} className="engagement-card">
           <h3>{o.title}</h3>

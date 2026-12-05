@@ -39,7 +39,7 @@ export default function Testimonials() {
     <div className="proof-grid">{selected.map(item => <Review item={item} key={item.project} />)}</div>
     <details className="proof-more"><summary>Read all {TESTIMONIALS.length} selected client reviews</summary><div className="proof-grid">{remaining.map(item => <Review item={item} key={item.project} />)}</div></details>
     <div className="proof-close">
-      <div className="proof-contact"><h3>Have a product in mind?</h3><p>Tell me what you're building. We'll work out the right next step together.</p><div className="proof-actions"><Link prefetch={false} href="/book/" className="hero2-btn hero2-btn-primary">Discuss your project<CallIcon /></Link><Link prefetch={false} href="/work/" className="hero2-btn hero2-btn-light">Explore case studies</Link></div></div>
+      <div className="proof-contact"><h3>Have a product in mind?</h3><p>Tell me what you're building. I'll work out the right next step with you.</p><div className="proof-actions"><Link prefetch={false} href="/book/" className="hero2-btn hero2-btn-primary">Discuss your project<CallIcon /></Link><Link prefetch={false} href="/work/" className="hero2-btn hero2-btn-light">Explore case studies</Link></div></div>
       <div className="proof-world"><div className="proof-world-info"><h3>Working across time zones</h3><TimeStrip /></div><DotGlobe /></div>
     </div>
   </section>;

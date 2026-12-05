@@ -39,7 +39,7 @@ export default function PageRecovery({ error }) {
           <div className={"recovery-ring"+(recovering?" busy":"")} aria-hidden="true"/>
           {recovering ? <span role="status" aria-live="polite" style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>Loading</span> : <div role="status" aria-live="polite">
             <h1>This page needs a refresh</h1>
-            <p>We couldn't restore this page automatically. Try again or return home.</p>
+            <p>This page did not restore automatically. Try again or return home.</p>
           </div>}
           {!recovering && <div className="recovery-actions"><button type="button" onClick={()=>window.location.reload()}>Try again</button><a href="/">Back to home</a></div>}
         </div></div>

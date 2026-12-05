@@ -36,7 +36,7 @@ export default function HowIWork() {
       <div className="hw-side">
         <header className="hw-head">
           <h2 id="hw-h">From your first request <span className="t2">to finished screens</span></h2>
-          <p>Whether users get stuck in your existing app or you&apos;re starting from an idea, we agree on the problem, the scope and the next deliverable before work begins. You work directly with me.</p>
+          <p>Whether users get stuck in your existing app or you&apos;re starting from an idea, I agree the problem, the scope and the next deliverable with you before work begins. You work directly with me.</p>
         </header>
 
         <ol className="hw-steps" aria-label="How working with me runs">

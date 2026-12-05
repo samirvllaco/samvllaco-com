@@ -99,7 +99,7 @@ export default function Services() {
       <section className="svc-start" aria-labelledby="svc-start-h">
         <div>
           <h2 id="svc-start-h">Not sure what to start with?</h2>
-          <p>Show me where your product feels stuck. We can identify the first problem to solve before you commit to a full project.</p>
+          <p>Show me where your product feels stuck. I can point to the first problem to solve before you commit to a full project.</p>
         </div>
         <div className="btn-row">
           <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/free-audit/">Get a free UX review</Link>

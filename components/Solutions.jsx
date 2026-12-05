@@ -10,7 +10,7 @@ const SOLUTIONS = [
 
 export default function Solutions() {
   return <section className="hres solutions" aria-labelledby="solutions-h">
-    <header className="hres-head"><h2 id="solutions-h">What do you need <span className="t2">to solve?</span></h2><p>Start with the problem. We can agree the right scope and price before you commit.</p></header>
+    <header className="hres-head"><h2 id="solutions-h">What do you need <span className="t2">to solve?</span></h2><p>Start with the problem. I agree the right scope and price with you before you commit.</p></header>
     <ul className="solutions-grid">
       {SOLUTIONS.map(s => <li className="engagement-card" key={s.id}>
         <span className="solution-art" aria-hidden="true"><img src={s.art} width="800" height="500" alt="" loading="lazy" decoding="async" /></span>
