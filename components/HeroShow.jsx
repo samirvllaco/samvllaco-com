@@ -31,8 +31,8 @@ export default function HeroShow({ items: LIST }) {
   useEffect(() => {
     if (!live) return;
     if (paused || focused || !seen) setWait(false);
-    root.current?.querySelectorAll("video").forEach((v, k) => {
-      if (k === i && seen && !paused && !focused) {
+    root.current?.querySelectorAll("video").forEach((v) => {
+      if (Number(v.dataset.index) === i && seen && !paused && !focused) {
         if (!v.dataset.src) { setWait(false); return; } // a still project: no clip, no spinner
         if (!v.getAttribute("src") && v.dataset.src) v.setAttribute("src", v.dataset.src); // a project with no video never asks for "/undefined" (break-ui, 30 Nov 2026)
         // Spinner until the clip actually plays; a cached clip starts at once and never shows it.
@@ -48,23 +48,27 @@ export default function HeroShow({ items: LIST }) {
   const next = () => { if (!paused && !focused) setI(v => (v + 1) % LIST.length); };
   const move = delta => { setPaused(true); setWait(false); setI(v => (v + delta + LIST.length) % LIST.length); };
   return (
-    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && !paused && !focused ? undefined : ""} onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
+    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && !paused && !focused ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
       <div className="hs-canvas">
         <Link prefetch={false} className="hs-frame" href={`/work/${w.slug}/`} tabIndex={-1} aria-hidden="true">
-          {LIST.map((x, k) => (
+          {LIST.map((x, k) => {
+            const nearby = k === i || (live && (k === (i + 1) % LIST.length || k === (i - 1 + LIST.length) % LIST.length));
+            if (!nearby) return null;
+            return (
             <span className={`hs-slide${k === i ? " is-on" : ""}`} key={x.slug}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={x.small} width={x.smallW} height={Math.round((x.smallW * x.h) / x.w)} alt="" loading={k ? "lazy" : "eager"} fetchPriority={k ? undefined : "high"} decoding="async" />
-              {live ? <video muted loop playsInline preload="none" poster={x.small} data-src={x.video || undefined} /> : null}
+              {live && x.video ? <video muted loop playsInline preload="none" poster={x.small} data-index={k} data-src={x.video} /> : null}
             </span>
-          ))}
+            );
+          })}
           <i className="hs-prog" aria-hidden="true" key={`p${i}`} onAnimationEnd={next} />
           {live && wait ? <span className="hs-spin" aria-hidden="true" /> : null}
         </Link>
       </div>
       <div className="hs-status">
-        <div className="hs-controls" role="group" aria-label="Portfolio preview controls"><button type="button" className="sd-btn" aria-label="Previous project" onClick={() => move(-1)}>‹</button><button type="button" className="sd-btn" aria-label={paused ? "Resume project rotation" : "Pause project rotation"} onClick={() => setPaused(v => !v)}>{paused ? "▶" : "Ⅱ"}</button><button type="button" className="sd-btn" aria-label="Next project" onClick={() => move(1)}>›</button></div>
-        <p className="hs-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p>
+        <div className="hs-controls" role="group" aria-label="Portfolio preview controls"><button type="button" className="sd-btn" aria-label="Previous project" onClick={() => move(-1)}>‹</button><button type="button" className="sd-btn" aria-label={paused ? "Resume project rotation" : "Pause project rotation"} onClick={() => { setFocused(false); setPaused(v => !v); }}>{paused ? "▶" : "Ⅱ"}</button><button type="button" className="sd-btn" aria-label="Next project" onClick={() => move(1)}>›</button></div>
+        <div className="hs-meta"><p className="hs-name">{w.title}</p><p className="hs-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p></div>
         <Link prefetch={false} className="hs-link" href={`/work/${w.slug}/`}>Case study<span className="sr-only">: {w.title}</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
       </div>
     </div>
