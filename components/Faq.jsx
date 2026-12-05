@@ -4,7 +4,12 @@ import { SITE } from "../lib/site";
 import Verified from "./Verified";
 import ContactWorkPreview from "./ContactWorkPreview";
 import { WORK } from "../lib/work";
-const PREVIEWS = WORK.map(({slug,title,small,smallW,w,h,video}) => ({slug,title,small,smallW,w,h,video}));
+const covers = WORK.map(w => ({ id: w.slug, src: w.small, w: w.smallW, h: Math.round(w.smallW * w.h / w.w), video: w.video }));
+const groups = WORK.map(w => [...(w.screens || []), ...(w.moreScreens || [])].filter(s => s.src && s.w > 0 && s.h > 0 && s.h / s.w > .4).map(s => ({ id: s.src, src: s.src, w: s.w, h: s.h, video: s.video })));
+// Round robin: every project cover first, then individual screens across projects.
+const PREVIEWS = [...covers];
+const seen = new Set(covers.map(s => s.src.split("?")[0]));
+for (let i = 0; i < Math.max(0, ...groups.map(g => g.length)); i++) for (const group of groups) { const s = group[i]; if (s && !seen.has(s.src.split("?")[0])) { seen.add(s.src.split("?")[0]); PREVIEWS.push(s); } }
 
 // FAQ section: sticky intro card on the left, questions on the right.
 // The card shows who answers: photo, name, role and LinkedIn, then the call button (owner, 27 Nov 2026: no extra text).

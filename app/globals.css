@@ -11941,3 +11941,13 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root:root:root .home-rhythm :is(.engagement-card,.proof-review,.proof-reasons,.proof-contact,.proof-world) { padding: var(--home-card-pad); }
 :root:root:root:root .home-rhythm .proof-featured { padding: calc(var(--home-card-pad) + 8px); }
 :root:root:root:root .home-rhythm .faq-side > h2 { margin-block: 0 var(--home-content-space); }
+
+/* Continuous reel keeps identical card geometry across every frame. */
+.contact-showreel { position: relative; }
+.contact-reel-shot :is(img,video) { object-fit: contain; }
+.contact-reel-shot img { animation: contact-reel-in .32s var(--ease-out) both; }
+@keyframes contact-reel-in { from { opacity: .45; } to { opacity: 1; } }
+.contact-reel-pause { position: absolute; right: 4px; bottom: 4px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); color: var(--text); cursor: pointer; }
+.contact-reel-pause svg { width: 16px; height: 16px; }
+.contact-reel-pause:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .contact-reel-shot img { animation: none; } }

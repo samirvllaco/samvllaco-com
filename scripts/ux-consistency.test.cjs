@@ -158,3 +158,13 @@ test("homepage section rhythm has one responsive spacing owner", () => {
   assert.match(css, /\.home-rhythm > section:not\(\.hero2\)/);
   assert.match(read("scripts/ux-browser.cjs"), /sectionRhythm/);
 });
+
+ test("contact reel continuously wraps through covers and individual public screens", () => {
+  assert.match(read("components/Faq.jsx"), /w\.screens/);
+  assert.match(read("components/Faq.jsx"), /w\.moreScreens/);
+  const s = read("components/ContactWorkPreview.jsx");
+  assert.match(s, /\(i \+ 1\) % items.length/);
+  assert.match(s, /visibilitychange/);
+  assert.match(s, /Pause project preview/);
+  assert.doesNotMatch(s, /setFinished/);
+});
