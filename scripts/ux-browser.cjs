@@ -46,6 +46,27 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               }) };
             });
             metrics.sectionRhythm = rhythm;
+            const seams = await page.evaluate(() => {
+              const grid = document.querySelector(".home-rhythm .bx2-grid");
+              if (!grid) return null;
+              const style = getComputedStyle(grid), rect = grid.getBoundingClientRect();
+              const next = grid.closest("section")?.nextElementSibling;
+              const ns = next ? getComputedStyle(next) : null;
+              const cells = [...grid.querySelectorAll(":scope > .bx2-c")].map(el => {
+                const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+                return { name: el.className, left:r.left, right:r.right, top:r.top, bottom:r.bottom, borders:[s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth].map(parseFloat) };
+              });
+              const overlaps = [];
+              for(let i=0;i<cells.length;i++) for(let j=i+1;j<cells.length;j++) {
+                const a=cells[i], b=cells[j];
+                const w=Math.min(a.right,b.right)-Math.max(a.left,b.left), h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+                if(w>1 && h>1) overlaps.push([a.name,b.name,w,h]);
+              }
+              return { gap:parseFloat(style.gap), shadow:style.boxShadow, top:parseFloat(style.borderTopWidth), bottom:parseFloat(style.borderBottomWidth), nextBorder:ns?.borderImageSource, cellBorders:cells.filter(c=>c.borders.some(v=>v>0)), overlaps, left:rect.left, right:rect.right };
+            });
+            metrics.bentoSeams = seams;
+            if (seams && (seams.gap !== 1 || seams.shadow !== "none" || seams.top !== 1 || seams.bottom !== 1 || seams.nextBorder !== "none" || seams.cellBorders.length || seams.overlaps.length)) add("bento-seams", seams);
+
             if (!rhythm) add("section-rhythm", { reason: "missing homepage rhythm root" });
             else for (const s of rhythm.sections) {
               if (s.expectedMargin !== null && Math.abs(s.marginTop - s.expectedMargin) > 1) add("section-rhythm", s);

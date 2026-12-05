@@ -168,3 +168,10 @@ test("homepage section rhythm has one responsive spacing owner", () => {
   assert.match(s, /Pause project preview/);
   assert.doesNotMatch(s, /setFinished/);
 });
+
+test("bento structural dividers have one owner and no duplicate closing stroke", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /\.home-rhythm > \.bx2 \+ section \{\s*border-top: 0;\s*border-image: none;/);
+  assert.match(css, /\.home-rhythm > \.bx2 > \.bx2-grid \{\s*gap: 1px;/);
+  assert.match(read("scripts/ux-browser.cjs"), /bento-seams/);
+});

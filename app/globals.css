@@ -6888,7 +6888,7 @@ html:not(.is-live) .bs-traces .flow, .bx2:not(.is-in) .bs-traces .flow { animati
 @media (min-width: 1024px) {
   body { isolation: isolate; }
   body::before { z-index: -1; }
-  .bx2-grid { margin-inline: calc(1px - var(--rail-out)); box-shadow: 0 -1px 0 var(--alpha-white-12), 0 1px 0 var(--alpha-white-12); }
+  .bx2-grid { margin-inline: calc(1px - var(--rail-out)); box-shadow: none; }
 }
 
 /* Ask Sam's AI, short everywhere (owner, 28 Nov 2026: "shorten it like on other pages, on hover show the full text,
@@ -11951,3 +11951,37 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .contact-reel-pause svg { width: 16px; height: 16px; }
 .contact-reel-pause:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .contact-reel-shot img { animation: none; } }
+
+/* Phase 28: structural seams. The grid owns its internal tracks; the body
+   owns the vertical rails. The next section owns only one centered separator. */
+:root:root:root:root .home-rhythm > .bx2 > .bx2-grid {
+  gap: 1px;
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
+  border-inline: 1px solid var(--rule);
+  box-shadow: none;
+}
+:root:root:root:root .home-rhythm > .bx2 .bx2-grid > .bx2-c {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  box-shadow: none;
+}
+@media (min-width: 1024px) {
+  :root:root:root:root .home-rhythm > .bx2 > .bx2-grid {
+    margin-inline: calc(-1 * var(--rail-out));
+    border-inline: 0;
+  }
+}
+/* At the bento exit there is already a closing line. Do not paint a second
+   displaced full-bleed border-image through its lower row. */
+:root:root:root:root .home-rhythm > .bx2 + section {
+  border-top: 0;
+  border-image: none;
+}
+:root:root:root:root .home-rhythm > section + section:not(.band-light,.bx2 + section) {
+  --rule-up: calc(var(--home-section-space) / 2);
+}
+/* The decorative rim is inset, so neighboring cell highlights do not stack
+   outside their track. Preserve the deliberately shared sphere socket. */
+:root:root:root:root .home-rhythm .bx2 .bx2-c::after { inset: 0; }
