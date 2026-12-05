@@ -150,7 +150,7 @@ export default function MobileMenu() {
           <div className="mm-cta">
             {onBook
               ? <a className="hero2-btn hero2-btn-primary" href={BOOK_URL} target="_blank" rel="noopener">Buy the e-book for $12.99</a>
-              : <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>}
+              : <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>}
           </div>
         </div>
       </div>, document.body) : null}
