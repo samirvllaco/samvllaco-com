@@ -673,7 +673,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .head-end { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .head-row .snd { margin-left: 0; }
 .head-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--r-sm); background: var(--blue-500); color: var(--white); font-weight: 500; font-size: .9375rem; text-decoration: none; white-space: nowrap; transition: background-color .25s var(--ease-out); }
-.head-cta:hover { background: #4a80ff; text-decoration: none; }
+.head-cta:hover { background: var(--action-primary-hover); text-decoration: none; }
 .brand-me:focus-visible, .head-nav a:focus-visible, .head-cta:focus-visible, .top-note:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
 .dl-toasts { top: 112px; }
 .dl-read { z-index: 75; }
@@ -1666,7 +1666,7 @@ html.is-end .to-top { bottom: 212px; }
 .top-note:hover { color: var(--white); }
 .top-note::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(98, 193, 253, .16) 50%, transparent 60%); transform: translateX(-100%); animation: tn-sweep 5s ease-in-out infinite; pointer-events: none; }
 @keyframes tn-sweep { 0%, 35% { transform: translateX(-100%); } 75%, 100% { transform: translateX(100%); } }
-.top-note .top-badge { height: 22px; padding: 0 8px; border-radius: var(--r-sm); color: #2a1c00; background: linear-gradient(100deg, #2f6bff 0%, #8fd3ff 30%, #62c1fd 50%, #cce8ff 70%, #2f6bff 100%); background-size: 220% 100%; animation: tn-gold 3.5s linear infinite; }
+.top-note .top-badge { height: 22px; padding: 0 8px; border-radius: var(--r-sm); color: #2a1c00; background: linear-gradient(100deg, var(--action-primary) 0%, #8fd3ff 30%, var(--blue-300) 50%, #cce8ff 70%, var(--action-primary) 100%); background-size: 220% 100%; animation: tn-gold 3.5s linear infinite; }
 @keyframes tn-gold { to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { .top-note::after, .top-note .top-badge { animation: none; } }
 /* Breadcrumbs as chips with a home icon */
@@ -1919,7 +1919,7 @@ html.js .foot-sig-w[data-reveal], html.js .foot-sig-w[data-reveal].is-shown { op
 
 /* Top bar: no sweep or shimmer. Gray arrow, and the line swaps on hover. */
 .top-note::after { display: none; animation: none; }
-.top-note .top-badge { animation: none; background: linear-gradient(100deg, #62c1fd, #8fd3ff 50%, #62c1fd); background-size: 100% 100%; }
+.top-note .top-badge { animation: none; background: linear-gradient(100deg, var(--blue-300), #8fd3ff 50%, var(--blue-300)); background-size: 100% 100%; }
 .top-note svg { color: var(--gray-500); transition: color .25s, transform .25s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .top-note:hover svg { color: var(--gray-350); transform: translateX(3px); } }
 .tn-swap { display: grid; overflow: hidden; min-width: 0; }
@@ -2740,7 +2740,7 @@ html.is-end .vid { bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
 .tm-card { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .tg-note, .tg-ico { transition: opacity .15s; transform: none; } }
 /* FAQ photo card: icons, centred call button (owner, 13 Nov 2026) */
-.faq-card h3 .scr { display: block; margin-top: 2px; font-size: 1.5em; font-weight: 400; color: #8fd0ff; letter-spacing: 0; }
+.faq-card h3 .scr { display: block; margin-top: 2px; font-size: 1.5em; font-weight: 400; color: var(--accent-text-soft); letter-spacing: 0; }
 .faq-card .faq-go { display: flex; justify-content: center; margin-block: 8px 2px; }
 .faq-card h3, .faq-card > p { text-align: center; }
 .faq-card > p:not(.faq-go):not(.faq-mail) { max-width: 46ch; margin-inline: auto; }
@@ -2841,7 +2841,7 @@ html.is-end .vid { bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
 .mx-grid em { display: block; margin-top: 2px; font-style: normal; font-size: .8125rem; line-height: 1.4; color: var(--muted); }
 .mx-side { display: grid; align-content: start; gap: 12px; padding: 12px 12px 20px; border-radius: var(--r-card); background: var(--card); }
 .mx-live { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: var(--r-sm); font-size: .75rem; font-weight: 500; color: var(--white); background: var(--alpha-black-55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.mx-live i { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 3px rgba(48, 209, 88, .25); }
+.mx-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green-500); box-shadow: 0 0 0 3px rgba(48, 209, 88, .25); }
 .mx-side-t { margin: 0 8px; font-size: 1.0625rem; font-weight: 500; }
 .mx-side-p { margin: 0 8px; font-size: .875rem; line-height: 1.5; color: var(--muted); }
 .head-nav .mx .mx-side .hero2-btn { justify-self: start; margin: 8px 8px 0; }
@@ -2960,7 +2960,7 @@ main p { font-size: 1.0625rem; line-height: 1.6; }
   transition: opacity .25s var(--ease-out), transform .35s var(--spring), clip-path .35s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .35s; }
 @media (hover: hover) and (pointer: fine) { .crumb-home:hover .crumb-pop, .crumb-home:has(:focus-visible) .crumb-pop { opacity: 1; visibility: visible; transform: none; clip-path: inset(0 0 0 0 round var(--r-card)); transition: opacity .25s var(--ease-out), transform .35s var(--spring), clip-path .35s cubic-bezier(.22, 1, .36, 1), visibility 0s; } }
 .crumb-pop-k { padding: 8px 12px 8px; font-size: .6875rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-500); }
-.crumbs .crumb-pop a { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 4px 12px 4px 4px; border-radius: var(--r-inner); font-size: .875rem; font-weight: 500; color: #e5e5ea; background: none;
+.crumbs .crumb-pop a { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 4px 12px 4px 4px; border-radius: var(--r-inner); font-size: .875rem; font-weight: 500; color: var(--content-chat-ink); background: none;
   opacity: 0; transform: translateX(-8px); transition: opacity .25s var(--ease-out), transform .35s var(--spring), background .25s; transition-delay: calc(var(--j) * 25ms); }
 @media (hover: hover) and (pointer: fine) { .crumb-home:hover .crumb-pop a, .crumb-home:has(:focus-visible) .crumb-pop a { opacity: 1; transform: none; } }
 .crumbs .crumb-pop a:hover, .crumbs .crumb-pop a:focus-visible { background: var(--alpha-white-12); color: var(--white); }
@@ -5237,7 +5237,7 @@ html.is-live .ask-pill::before { animation-play-state: running; }
    fades out and slides, owner 27 Nov 2026), .35s on grafit's curve. Mouse and trackpad only; touch keeps the press squash.
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
-  :root:root :is(.hero2-btn, .head-cta) { position: relative; isolation: isolate; --wipe: rgba(0, 0, 0, .22); }
+  :root:root :is(.hero2-btn, .head-cta) { position: relative; isolation: isolate; --wipe: var(--interaction-wipe-key); }
   :root:root :is(.hero2-btn-light, .work-more .hero2-btn) { --wipe: var(--alpha-white-14); }
   :root:root :is(.hero2-btn, .head-cta)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--wipe); transform: scaleX(0); transform-origin: left center; transition: transform var(--interaction-duration) var(--interaction-ease); pointer-events: none; }
   :root:root :is(.hero2-btn, .head-cta):hover::before { transform: scaleX(1); }
@@ -5432,9 +5432,9 @@ html.on-light .vid-bubble { box-shadow: 0 10px 24px -10px var(--alpha-black-25) 
 /* The same hover wipe on the Ask pill, the article tools and back to top (owner, 27 Nov 2026: "keep this hover effect on a couple of things to keep the branding consistent").
    Dark surfaces get a light layer, the pill keeps its look and gradient ring. */
 @media (hover: hover) and (pointer: fine) {
-  :root:root :is(.ask-pill, .at-btn, .to-top) { isolation: isolate; --wipe: rgba(255, 255, 255, .09); }
+  :root:root :is(.ask-pill, .at-btn, .to-top) { isolation: isolate; --wipe: var(--interaction-wipe-float-light); }
   :root:root :is(.at-btn) { position: relative; }
-  html.on-light :is(.ask-pill, .to-top) { --wipe: rgba(0, 0, 0, .05); }
+  html.on-light :is(.ask-pill, .to-top) { --wipe: var(--interaction-wipe-light-soft); }
   :root:root :is(.ask-pill, .at-btn, .to-top)::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--wipe); transform: scaleX(0); transform-origin: left center; transition: transform .25s cubic-bezier(.22, .61, .36, 1); pointer-events: none; }
   :root:root :is(.ask-pill, .at-btn, .to-top):hover::after { transform: scaleX(1); }
   :root:root :is(.ask-pill, .at-btn, .to-top) > svg { transition: translate .2s var(--ease-out); }
@@ -5469,8 +5469,8 @@ html.on-light .vid-bubble { box-shadow: 0 10px 24px -10px var(--alpha-black-25) 
 html.on-light .ask-me svg { background: var(--white); }
 @media (hover: hover) and (pointer: fine) {
   :root:root :is(.ask-pill, .at-btn, .to-top) { overflow: hidden; }
-  :root:root :is(.ask-pill, .at-btn, .to-top) { --wipe: rgba(0, 0, 0, .28); }
-  html.on-light :is(.ask-pill, .to-top) { --wipe: rgba(0, 0, 0, .06); }
+  :root:root :is(.ask-pill, .at-btn, .to-top) { --wipe: var(--interaction-wipe-float-dark); }
+  html.on-light :is(.ask-pill, .to-top) { --wipe: var(--interaction-wipe-light); }
   :root:root :is(.ask-pill, .at-btn, .to-top)::after { border-radius: 0; }
   :root:root .ask-pill:hover > .ask-me svg { translate: none; }
 }
@@ -5478,7 +5478,7 @@ html.on-light .ask-me svg { background: var(--white); }
 .faq-card .faq-mail { margin-top: 12px; }
 :root:root .faq-mail .hp-copy { min-height: 48px; padding: 4px 16px 4px 4px; gap: 12px; color: var(--text); background: var(--alpha-white-06); box-shadow: inset 0 0 0 1px var(--alpha-white-10); --hp-accent: #62c1fd; }
 :root:root .faq-mail .hp-copy .tg-ico { width: 40px; height: 40px; border-radius: var(--r-sm); }
-:root:root .band-light .faq-mail .hp-copy { background: var(--white); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); --hp-accent: #0a6fd6; }
+:root:root .band-light .faq-mail .hp-copy { background: var(--white); box-shadow: inset 0 0 0 1px var(--alpha-black-10); --hp-accent: #0a6fd6; }
 /* Nothing rises on hover (owner, 27 Nov 2026: "dont raise elements on hover"): cards, chips and icon links keep their place; colour, wipe and the arrow nudge do the work */
 @media (hover: hover) and (pointer: fine) {
   :root:root :is(.site-footer .ask-ai-row a, .md-club-acts a, .work-card, .tm-card, .case-cards article, .eb .eb-pains li, .btn, .sd-btn, .to-top, .ask-send):hover { translate: none; }
@@ -5670,7 +5670,7 @@ html.on-light .ask-me svg { background: var(--white); }
 .fx-tabs button::after { z-index: -2; background: var(--alpha-white-06); transition-duration: .25s; }
 .fx-tabs button.is-on::before { clip-path: inset(0); }
 .fx-tabs button { transition: color .25s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .fx-tabs button:not(.is-on):hover { color: #d1d1d6; } .fx-tabs button:not(.is-on):hover::after { clip-path: inset(0); } }
+@media (hover: hover) and (pointer: fine) { .fx-tabs button:not(.is-on):hover { color: var(--content-chip-ink); } .fx-tabs button:not(.is-on):hover::after { clip-path: inset(0); } }
 @media (prefers-reduced-motion: reduce) { .fx-tabs button::before, .fx-tabs button::after { transition: none; } }
 .fx-tabs button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: -3px; }
 .fx-tabs .fx-n { font-size: .75rem; font-weight: 500; letter-spacing: .08em; color: var(--gray-500); }
@@ -5751,7 +5751,7 @@ html.on-light .ask-me svg { background: var(--white); }
 /* At rest a FAQ row is the page color with a hairline; the gray card color only comes in on hover (the wipe) or when the
    row is open (owner, 27 Nov 2026: "more subtle, gray only on hover or active, keep the gray we have"). */
 :root:root:root :is(.faq-list details, .faq-card .faq-mail .hp-copy) { --wipe: var(--card); background-image: linear-gradient(var(--wipe), var(--wipe)); background-repeat: no-repeat; background-position: left top; background-size: 0% 100%;
-  transition: background-size .35s cubic-bezier(.22, .61, .36, 1); }
+  transition: background-size var(--interaction-slow) var(--interaction-ease); }
 :root:root:root .faq-list details { background-color: var(--page); }
 :root:root:root .faq-list details[open] { background-color: var(--card); }
 :root:root:root .faq-card .faq-mail .hp-copy { --wipe: var(--card-2); justify-content: center; }
@@ -6285,7 +6285,7 @@ html.on-light:root:root:root .ask-pill {
   color: var(--content-on-light-surface);
   background: linear-gradient(180deg, #fdfdfe 0%, #ececf0 46%, #d5d6dc 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -2px 3px rgba(0, 0, 0, .14), 0 1px 1px var(--alpha-black-35), 0 12px 28px -12px var(--alpha-black-60);
-  --wipe: rgba(0, 0, 0, .06);
+  --wipe: var(--interaction-wipe-light);
 }
 :root:root:root .ask-pill::before {
   padding: 2px;
@@ -6334,7 +6334,7 @@ html.js .ab-pic { clip-path: inset(calc((1 - var(--m, 1)) * 12%) calc((1 - var(-
 .fo-open-t { display: inline-flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; text-decoration-thickness: 1px; transition: text-decoration-color .25s var(--ease-out); }
 .fo-open:hover .fo-open-t { text-decoration-color: rgba(245, 245, 247, .5); }
 .fo-open:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 4px; border-radius: var(--r-sm); }
-.fo-open-t i { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok, #3ecf7a); box-shadow: 0 0 0 4px rgba(62, 207, 122, .18); }
+.fo-open-t i { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok, var(--green-450)); box-shadow: 0 0 0 4px rgba(62, 207, 122, .18); }
 .fo-open-t i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(62, 207, 122, .5); opacity: 0; animation: fo-ping 2.4s var(--ease-out) infinite paused; }
 html.is-live .fo-open-t i::after { animation-play-state: running; }
 @keyframes fo-ping { 0% { transform: scale(.6); opacity: .9; } 80%, 100% { transform: scale(1.8); opacity: 0; } }
@@ -6596,7 +6596,7 @@ html:has(.bw .bw-tab) body:not(:has(.case-fab)) .ask-pill.is-side { --ask-left: 
     -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
     box-shadow: inset 0 0 0 1px var(--alpha-white-12), inset 0 1px 0 var(--alpha-white-16), 0 18px 40px -18px var(--alpha-black-60);
   }
-  html.is-scrolled .head-nav > a:not([aria-current]), html.is-scrolled .head-nav .mega-btn:not(.is-current) { color: #d1d1d6; }
+  html.is-scrolled .head-nav > a:not([aria-current]), html.is-scrolled .head-nav .mega-btn:not(.is-current) { color: var(--content-chip-ink); }
 }
 
 /* Email pills: the Copy chip keeps the same inset on the right as the icon on the left (owner, 28 Nov 2026: "add
@@ -7318,7 +7318,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 @media (max-width: 640px) { :root:root .home-writing .blog-grid { grid-template-columns: minmax(0, 1fr); } }
 /* No yellow (owner, 29 Nov 2026: "don't use yellow"): the price chip in the Resources menu and the "New" and "Free"
    chips in the footer use the same neutral chip as the rest of the site. */
-:root:root .mega-gold, :root:root .fm-new { color: #e5e5ea; background: var(--alpha-white-06); box-shadow: inset 0 0 0 1px var(--alpha-white-12); text-shadow: none; animation: none; }
+:root:root .mega-gold, :root:root .fm-new { color: var(--content-chat-ink); background: var(--alpha-white-06); box-shadow: inset 0 0 0 1px var(--alpha-white-12); text-shadow: none; animation: none; }
 
 /* What I do title with the verb chips (owner, 29 Nov 2026): chips sized to the title, not the old lede; the ads icon is
    rose, not yellow (owner: "don't use yellow"). */
@@ -10731,7 +10731,7 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .fx-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid, 20px); margin: 0; padding: 0; list-style: none; }
 .fx-res-c { position: relative; display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--r-card); background: linear-gradient(180deg, var(--card-2), var(--card)); box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-06); }
 .fx-res-c::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from calc(var(--interaction-rim-angle) + var(--ask-a)), var(--interaction-rim)); animation: var(--chrome-motion) paused; -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); opacity: 0; transition: opacity var(--interaction-fast, .15s) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .fx-res-c:hover::before { opacity: .7; animation-play-state: running; } }
+@media (hover: hover) and (pointer: fine) { .fx-res-c:hover::before { opacity: var(--interaction-rim-hover); animation-play-state: running; } }
 .fx-res-l { font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
 .fx-res-l::first-letter { text-transform: uppercase; }
 .fx-res-n { font-size: 2.5rem; line-height: 3rem; font-weight: 500; letter-spacing: -.035em; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -11542,14 +11542,14 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
    The existing wipe, dots, focus outline and layout remain separate from the material.
    On hover the rim uses the AI key's exact rotating chrome loop; on leave it pauses and fades. */
 .spectral-card-rim { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from calc(var(--interaction-rim-angle) + var(--ask-a)), var(--interaction-rim)); animation: var(--chrome-motion) paused; -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--black) 0 0) content-box exclude, linear-gradient(var(--black) 0 0); opacity: 0; transition: opacity var(--interaction-fast, .15s) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { :hover > .spectral-card-rim { opacity: .7; animation-play-state: running; } }
-:focus-visible > .spectral-card-rim { opacity: .6; }
+@media (hover: hover) and (pointer: fine) { :hover > .spectral-card-rim { opacity: var(--interaction-rim-hover); animation-play-state: running; } }
+:focus-visible > .spectral-card-rim { opacity: var(--interaction-rim-focus); }
 @media (prefers-reduced-motion: reduce) { .spectral-card-rim, .fx-res-c::before, .site-header .head-row::after, .bx2 .bx2-c::after { transition: none; } .spectral-card-rim, .fx-res-c::before { animation: none; } :root:root:root:root:root:root .ask-pill::before, :root:root:root:root .ask-send::before, .bx2 .bx2-tr::after { animation: none; } }
 
 /* Compact shared CTA face: preserve the 44px target, tighten horizontal space and remove the external socket. */
 :root:root:root:root :is(.hero2-btn, .head-cta) { font-size: .9375rem; }
 :root:root:root:root :is(.hero2-btn, .head-cta):not(:has(> svg)) { padding-inline: 12px; }
-:root:root:root:root :is(.hero2-btn, .head-cta):has(> svg:last-child):not(:has(.call-ico-lead)) { padding-inline: 12px 10px; }
+:root:root:root:root :is(.hero2-btn, .head-cta):has(> svg:last-child):not(:has(.call-ico-lead)) { padding-inline: 12px; }
 
 /* Shared interaction primitives, preserving the approved spectral material and 4px key shape. */
 :root {
@@ -11571,8 +11571,33 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   --action-unlock-hover: #2a5fe6;
 }
 .hs-controls { display: flex; flex: none; align-items: center; gap: 4px; }
-.hs-controls .sd-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: var(--r-sm); font-weight: 500; color: var(--content-chat-ink); background: var(--alpha-white-06); }
+.hs-controls .sd-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: var(--r-sm); font-weight: 500; color: var(--content-chat-ink); background: var(--alpha-white-06); }
 .hs-status { flex-wrap: wrap; gap: 8px; }
 .hs-controls .sd-btn:focus-visible { outline: 2px solid var(--accent-highlight); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .hs-controls .sd-btn:hover { background: var(--alpha-white-12); } }
 @media (prefers-reduced-motion: reduce) { .hs-prog { animation: none !important; } }
+
+/* Semantic aliases must resolve at the surface that owns the theme, not at the document root. */
+:root:root:root .band-light {
+  --surface-page: var(--page);
+  --surface-card: var(--card);
+  --surface-raised: var(--card-3);
+  --surface-sunken: var(--card-low);
+  --content-primary: var(--text);
+  --content-secondary: var(--text-2);
+  --content-tertiary: var(--muted);
+  --border-subtle: var(--line);
+  --border-default: var(--border);
+  --accent-highlight: var(--accent);
+  --status-live: var(--ok);
+}
+:root {
+  --interaction-slow: .35s;
+  --interaction-rim-hover: .7;
+  --interaction-rim-focus: .6;
+  --interaction-wipe-key: rgba(0, 0, 0, .22);
+  --interaction-wipe-float-light: rgba(255, 255, 255, .09);
+  --interaction-wipe-float-dark: rgba(0, 0, 0, .28);
+  --interaction-wipe-light-soft: rgba(0, 0, 0, .05);
+  --interaction-wipe-light: rgba(0, 0, 0, .06);
+}

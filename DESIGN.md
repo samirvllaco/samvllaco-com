@@ -343,3 +343,6 @@ Before merging, compare desktop, tablet and phone screenshots, default/hover/foc
 - Check all four padding sides and both flex/grid gaps at 1440, 1024 and 390 (plus 320, 768 and 1920 in strict mode). Do not blindly round artwork or native control internals.
 - When a focusable or selected control is clipped in a horizontal scroll row, reveal only the minimum necessary amount; preserve the vertical page position, existing FAQ behavior and reduced-motion preference.
 - Run `npm run lint:ds:strict` against a built site served at port 4173 before merging. Fix reported defects or document a narrow, intentional exception. The normal report remains available during legacy migration.
+
+### Semantic surface and hover consistency (5 Dec 2026)
+Resolve semantic aliases inside `.band-light` so text and surfaces follow the current theme, including its scroll-driven transition. Keep fixed chrome/key inks separate from adaptive surface colors. Reuse `--interaction-wipe-*`, `--interaction-rim-hover`, `--interaction-rim-focus`, and shared duration/ease tokens. Do not replace product artwork, illustrations, or meaningful data colors merely to reduce a static count. Compact CTA padding uses multiples of 4; portfolio playback controls have a 44px target.
