@@ -71,12 +71,12 @@ function W({ t }) {
 // Headline intro (owner, 14 Nov 2026): for the first 2 seconds it reads as plain text, then the icons pop in
 // and the words glide apart to make room. The words move with transform only, measured against the final
 // layout, so nothing shifts in layout (no CLS). Reduced motion shows the final headline at once.
-// Hero work window: four projects that match the people I design for (SaaS, fintech, health, e-commerce), each with a short tab name.
-// Only the fields the window needs. Client work under NDA that shows a real brand stays out of the hero.
-const HERO_TABS = [["marketing-dashboard", "Dashboard"], ["mobile-banking", "Banking"], ["freelance-marketplace", "Marketplace"], ["law-firm-website", "Law firm"]];
-const HERO_SHOW = HERO_TABS
-  .map(([s, tab]) => { const w = WORK.find((x) => x.slug === s); return w && { tab, slug: w.slug, title: w.title, tags: w.tags, small: w.small, smallW: w.smallW, w: w.w, h: w.h, video: w.video }; })
-  .filter(Boolean);
+// Hero work window: all public case studies in portfolio order. Hidden and link-only
+// samples remain excluded. Pass only the fields needed by the preview.
+const HERO_SHOW = WORK.map(w => ({
+  slug: w.slug, title: w.title, tags: w.tags, small: w.small,
+  smallW: w.smallW, w: w.w, h: w.h, video: w.video,
+}));
 const H1_FLIP = `(function(){var s=document.currentScript,h=s&&s.previousElementSibling;if(!h)return;
 if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<=360){h.classList.add("h3-in");return}
 var go=false,ws=[].slice.call(h.querySelectorAll(".h3-wd"));
