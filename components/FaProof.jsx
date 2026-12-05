@@ -25,17 +25,17 @@ export default function FaProof({ items, logos, work = [], wall = [] }) {
   const it = items[i];
   return (
     <aside className={`fap${wall.length ? " has-wall" : ""}`} aria-label="What clients say">
-      <p className="fap-k"><span>What clients say</span><span className="fap-k-r"><b>5.0</b> from 200+ client reviews</span></p>
+      <p className="fap-k"><span>What clients say</span><span className="fap-k-r">Selected client reviews</span></p>
       <div className="fap-qs">
         {items.map((t) => (
           <div key={`g-${t.project}`} className="fap-q fap-ghost" aria-hidden="true">
             <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-            <p className="fap-cap"><span className="fap-stars">{t.rating ? "★★★★★" : ""}</span>{t.project}, {t.when}</p>
+            <p className="fap-cap"><span className="fap-stars">{t.rating ? "★".repeat(Math.max(0, Math.min(5, Math.round(Number(t.rating) || 0)))) : ""}</span>{t.project}, {t.when}</p>
           </div>
         ))}
         <figure className={`fap-q${run || i ? " is-swap" : ""}`} key={i}>
           <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
-          <figcaption>{it.rating ? <span className="fap-stars" role="img" aria-label={`Rated ${it.rating} out of 5`}>★★★★★</span> : null}{it.project}, {it.when}</figcaption>
+          <figcaption>{it.rating ? <span className="fap-stars" role="img" aria-label={`Rated ${it.rating} out of 5`}>{"★".repeat(Math.max(0, Math.min(5, Math.round(Number(it.rating) || 0))))}</span> : null}{it.project}, {it.when}</figcaption>
         </figure>
       </div>
       {/* The work under the reviews: one project per tab, it changes with the review (owner, 1 Dec 2026). All three sit in
