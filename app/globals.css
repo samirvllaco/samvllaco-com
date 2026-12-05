@@ -8790,9 +8790,37 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 @media (hover: hover) and (pointer: fine) { .ask-next button:hover { background: var(--alpha-white-12); } }
 .ask-next button:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 1px; }
 
-/* Title reveal letters (HeadReveal): --hr-a fades the letter in, --hr-b is how much brand blue is left in it. The base
-   is currentColor, the colour the title would have anyway, so the end state always matches the band it sits on. */
-.hr-c { color: color-mix(in srgb, color-mix(in srgb, var(--blue-500) calc(var(--hr-b, 0) * 100%), currentColor) calc(var(--hr-a, 1) * 100%), transparent); }
+/* Title reveal letters (HeadReveal): --hr-a reveals the letter, --hr-b controls its transient chrome reflection.
+   The inherited ink stays the base, including second-tone spans and bands that turn white on scroll. */
+.hr-c { color: color-mix(in srgb, currentColor calc(var(--hr-a, 1) * 100%), transparent); }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hr-c {
+    color: inherit;
+    --hr-metal: calc(var(--hr-b, 0) * 100%);
+    --hr-ink: currentColor;
+    background-image: linear-gradient(115deg,
+      color-mix(in srgb, var(--gray-500) var(--hr-metal), var(--hr-ink)) 0%,
+      color-mix(in srgb, var(--gray-200) var(--hr-metal), var(--hr-ink)) 24%,
+      color-mix(in srgb, var(--white) var(--hr-metal), var(--hr-ink)) 43%,
+      color-mix(in srgb, var(--spectral-cyan) var(--hr-metal), var(--hr-ink)) 46%,
+      color-mix(in srgb, var(--spectral-blue) var(--hr-metal), var(--hr-ink)) 47%,
+      color-mix(in srgb, var(--spectral-pink) var(--hr-metal), var(--hr-ink)) 48%,
+      color-mix(in srgb, var(--white) var(--hr-metal), var(--hr-ink)) 50%,
+      color-mix(in srgb, var(--gray-600) var(--hr-metal), var(--hr-ink)) 57%,
+      color-mix(in srgb, var(--gray-400) var(--hr-metal), var(--hr-ink)) 73%,
+      color-mix(in srgb, var(--gray-200) var(--hr-metal), var(--hr-ink)) 100%);
+    background-size: 145% 100%;
+    background-position: calc((1 - var(--hr-b, 0)) * 100%) 50%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: var(--hr-a, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .hr-c { background: none; color: inherit; -webkit-text-fill-color: currentColor; opacity: 1; }
+}
 
 /* What I do visuals, not boxed (owner, 1 Dec 2026: "dont make this feel boxed", "shouldnt use thumbnail or be boxed"):
    no cover thumbnail behind the screen, no ring and no second frame. The drawing sits right on the card and fills its
