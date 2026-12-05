@@ -93,7 +93,7 @@ export default function ContactSwitch({ call, aside }) {
             </div>
             <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
             <div className="fa-note">
-              <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I reply by email. Please don’t include passwords or confidential information.</p>
+              <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I reply by email. Please don’t include passwords or confidential information. <a href="/privacy/">How your information is used</a>.</p>
               <p className="fa-err" role="alert" id="contact-error">{err === "fallback" ? <>Your message didn&apos;t send. Email the same to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I&apos;ll reply from there.</> : err}</p>
               <p className="fa-err is-off" aria-hidden="true">Your message didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</p>
             </div>
