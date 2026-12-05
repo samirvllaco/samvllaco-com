@@ -119,3 +119,12 @@ test("form help and errors reserve stable space without an empty overlapping ale
     assert.match(source, /className="fa-err is-off" aria-hidden="true"/);
   }
 });
+
+
+test("booking frame validates provider origin and height before applying messages", () => {
+  const s = read("components/CalFrame.jsx");
+  assert.match(s, /!isBookingOrigin\(e\.origin\)/);
+  assert.match(s, /Number\.isFinite\(d\.data\?\.iframeHeight\)/);
+  assert.match(s, /d\.data\.iframeHeight <= 5000/);
+  assert.doesNotMatch(s, /postMessage\([^\n]+, "\*"\)/);
+});

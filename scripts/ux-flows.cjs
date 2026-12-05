@@ -1,0 +1,73 @@
+// Browser integration tests with deterministic local API and calendar responses.
+// Never send an actual inquiry, payment, booking, email or analytics event.
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const origin = new URL(process.env.UX_ORIGIN || "http://localhost:4173").origin;
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    for (const width of [390, 1440]) {
+      const ctx = await browser.newContext({viewport: { width, height: 900 }, reducedMotion: "reduce"});
+      try {
+        let mode = "error";
+        const submissions = [], events = [];
+        await ctx.route("**/*", async route => {
+          const req = route.request(), u = new URL(req.url());
+          if (u.origin === origin) {
+            if (u.pathname === "/api/message" || u.pathname === "/api/audit") {
+              if (req.method() !== "POST") return route.fulfill({status:405,body:""});
+              submissions.push({path:u.pathname, body:req.postDataJSON()});
+              return route.fulfill({status:mode === "ok" ? 200 : 400, contentType:"application/json",body:JSON.stringify(mode === "ok" ? {ok:true} : {error:"email"})});
+            }
+            if (u.pathname === "/api/slop-score/event") {
+              events.push(req.postDataJSON()); return route.fulfill({status:200,contentType:"application/json",body:'{"ok":true}'});
+            }
+            if (u.pathname.startsWith("/api/")) return route.fulfill({status:503,contentType:"application/json",body:'{"error":"mock"}'});
+            return route.continue();
+          }
+          if (u.origin === "https://cal.com" && req.resourceType() === "document") {
+            return route.fulfill({status:200,contentType:"text/html",body:'<!doctype html><title>Mock booking calendar</title><button id="complete">Complete mock booking</button><script>const send=(type,data)=>parent.postMessage({originator:"CAL",type,data},"*");send("__dimensionChanged",{iframeHeight:640});document.querySelector("button").onclick=()=>{send("bookingSuccessfulV2",{email:"private@example.invalid"});send("bookingSuccessful",{email:"private@example.invalid"});};</script>'});
+          }
+          return route.abort();
+        });
+        const page = await ctx.newPage();
+        const wait = async (fn, label) => { for (let i=0;i<100;i++) { if (fn()) return; await new Promise(r=>setTimeout(r,100)); } throw Error(label); };
+        const checkForm = async (url, endpoint, fields, success, offer) => {
+          mode = "error";
+          await page.goto(origin + url, {waitUntil:"domcontentloaded"});
+          const form = page.locator("main form.fa-form").first();
+          await form.waitFor({state:"visible"});
+          await form.locator('[name="email"]').fill("qa@example.invalid");
+          for (const [name,value] of Object.entries(fields)) await form.locator('[name="'+name+'"]').fill(value);
+          const n = submissions.length;
+          await form.locator('button[type="submit"]').click();
+          await form.locator('[role="alert"]').filter({hasText:"Email needs an @"}).waitFor({state:"visible"});
+          assert.equal(submissions.length,n+1);
+          assert.equal(submissions[n].path,endpoint);
+          assert.equal(await form.locator('[name="email"]').getAttribute("aria-invalid"),"true");
+          assert.equal(await form.locator('[name="email"]').inputValue(),"qa@example.invalid");
+          const before = events.filter(e=>e.type===success).length;
+          mode = "ok";
+          await form.locator('button[type="submit"]').click();
+          await page.locator("main .fa-done").first().waitFor({state:"visible"});
+          await wait(()=>events.filter(e=>e.type===success).length===before+1,"missing success event");
+          assert.equal(submissions.length,n+2);
+          if (offer) assert.match(submissions[n+1].body.message,/^Interested in: Trial week/);
+        };
+        await checkForm("/free-audit/","/api/audit",{url:"https://example.invalid"},"free_review_requested",false);
+        await checkForm("/book/?offer=trial","/api/message",{message:"Test request, intercepted by QA only."},"contact_submitted",true);
+        await page.goto(origin+"/book/",{waitUntil:"domcontentloaded"});
+        const frame=page.frameLocator(".book-split iframe").first();
+        const button=frame.locator("#complete");
+        await button.waitFor({state:"visible"});
+        const before=events.filter(e=>e.type==="booking_submitted").length;
+        await button.click();
+        await wait(()=>events.filter(e=>e.type==="booking_submitted").length===before+1,"missing booking success");
+        await page.waitForTimeout(300);
+        assert.equal(events.filter(e=>e.type==="booking_submitted").length,before+1,"duplicate booking event");
+        for(const event of events) assert.deepEqual(Object.keys(event),["type"],"analytics leaked extra fields");
+        console.log("Passed inquiry error/retry/success, context preservation, booking deduplication and event privacy at "+width+"px");
+      } finally { await ctx.close(); }
+    }
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

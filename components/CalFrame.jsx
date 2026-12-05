@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
 import { conversion } from "../lib/conversion";
-import { bookingSuccessListener } from "../lib/booking-success.mjs";
+import { bookingSuccessListener, isBookingOrigin } from "../lib/booking-success.mjs";
 
 // Booking calendar. Cal.com reports its own height, so the frame grows for the form step and never leaves a gap.
 // Once Cal.com talks to us, we send it the site's colours through its embed "ui" message: a transparent page and
@@ -69,17 +69,17 @@ export default function CalFrame({ src }) {
     const touch = () => { touched = true; };
     const fr = ref.current;
     if (fr) { fr.addEventListener("pointerenter", touch); fr.addEventListener("focus", touch); }
-    const send = () => { const f = ref.current; if (f && f.contentWindow) { f.contentWindow.postMessage({ originator: "CAL", method: "ui", arg: withBrand() }, "*"); sent++; } };
+    const send = (origin) => { const f = ref.current; if (f && f.contentWindow && isBookingOrigin(origin)) { f.contentWindow.postMessage({ originator: "CAL", method: "ui", arg: withBrand() }, origin); sent++; } };
     const reportBooking = bookingSuccessListener(() => ref.current?.contentWindow, () => conversion("booking_submitted"));
     const onMsg = (e) => {
       reportBooking(e);
       const f = ref.current;
-      if (!f || e.source !== f.contentWindow) return;
+      if (!f || e.source !== f.contentWindow || !isBookingOrigin(e.origin)) return;
       const d = e.data;
       if (!d || d.originator !== "CAL") return;
       setReady(true);
-      if (sent < 3) send();
-      if (d.type === "__dimensionChanged" && d.data && d.data.iframeHeight > 200) {
+      if (sent < 3) send(e.origin);
+      if (d.type === "__dimensionChanged" && Number.isFinite(d.data?.iframeHeight) && d.data.iframeHeight > 200 && d.data.iframeHeight <= 5000) {
         const h = Math.ceil(d.data.iframeHeight);
         if (touched || h > f.offsetHeight) f.style.height = `${h}px`;
         // Cal.com first reports a tall loading height, then the real one (2172px, then 1188px on a phone with 8 slots).
