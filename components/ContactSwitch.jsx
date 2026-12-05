@@ -6,7 +6,7 @@ import Swap from "./Swap";
 import { conversion } from "../lib/conversion";
 
 // The same choices as the Cal.com booking form, so a message carries what a booking would.
-const NEEDS = ["UX audit", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Branding", "Conversion and growth", "Accessibility (EAA)", "Other"];
+const NEEDS = ["SaaS product design or redesign", "Fractional design partnership", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Conversion and growth", "UX audit", "Accessibility (EAA)", "Other"];
 const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"];
 
 // "Book a call" or "Send message" on /book/ (owner, 28 Nov 2026: "add a book a call and send message switch so they can
@@ -17,7 +17,7 @@ export default function ContactSwitch({ call, aside }) {
   const [offer, setOffer] = useState("");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Monthly design partnership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
+    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Fractional design partnership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
     const picked = choices[q.get("offer")];
     if (picked) { setOffer(picked); setTab("message"); }
     if (q.get("contact") === "message") setTab("message");
@@ -74,7 +74,7 @@ export default function ContactSwitch({ call, aside }) {
               <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
               <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
               <label className="fa-f fa-wide"><span>Company or product <em>Optional</em></span><input className="sx-input" name="company" placeholder="Company name or yoursite.com" maxLength={200} /></label>
-              <details className="fa-wide contact-options"><summary>Add project details (optional)</summary>
+              <details className="fa-wide contact-options" open={offer ? true : undefined}><summary>Project scope, budget and timeline (optional)</summary>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>What do you need? <em>Optional</em></legend>
                 <div className="cs-chips">{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>)}</div>
@@ -88,7 +88,7 @@ export default function ContactSwitch({ call, aside }) {
                 <div className="cs-chips">{TIMES.map((n) => <label key={n} className="cs-chip"><input type="radio" name="timeline" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
               </details>
-              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, and what do you need help with?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
+              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, what is your biggest challenge, and what would success look like?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
               <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
             </div>
             <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
