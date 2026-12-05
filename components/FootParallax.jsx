@@ -1,37 +1,44 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { loadPlugins, reduced, watch } from "../lib/motion";
 
-// The footer rises in parallax (owner, 28 Nov 2026, like digitalmakers.nl/about-us): while it enters the screen its
-// content trails the scroll, starting 30% of a screen higher and settling at rest by the time the footer reaches the
-// top, as if it sat behind the page. The footer clips its top edge so the content slides out from under it. ScrollTrigger
-// scrubs the value over that stretch (owner, 28 Nov 2026: "do all"); it loads when the footer is two screens away.
-// Only footers with the wall of screens, and never with reduced motion. The footer stays mounted across pages, so this
-// runs again on every page change (owner, 29 Nov 2026: "fix overlap"): coming from a page with the wall to one without
-// (About, the short footers), the old tween kept lifting the footer's content into the booking band above it.
+// Reveal the actual footer behind the project wall, not the wall itself.
+// Keep its normal flow dimensions, and reset on focus, reduced motion and navigation.
 export default function FootParallax() {
   const path = usePathname();
   useEffect(() => {
     const f = document.querySelector(".site-footer");
-    if (!f || !f.querySelector(".wall") || reduced()) return;
-    const o = { v: 0 };
-    const paint = () => { f.style.setProperty("--fp", `${o.v.toFixed(1)}px`); f.classList.toggle("fp-on", o.v < -0.5); };
-    const span = () => Math.max(1, Math.min(f.offsetHeight, innerHeight));
-    let tw = null, gone = false;
-    const off = watch(f, (on) => {
-      if (!on || tw) return;
-      off();
-      loadPlugins("ScrollTrigger").then((g) => {
-        if (!g || gone) return;
-        tw = g.fromTo(o, { v: () => -Math.round(span() * 0.3) }, { v: 0, ease: "none", onUpdate: paint, scrollTrigger: { trigger: f, start: "top bottom", end: () => `+=${span()}`, scrub: 0.5, invalidateOnRefresh: true } });
-      });
-    }, { rootMargin: "200% 0px 200% 0px" });
+    const panel = f?.querySelector(":scope > .wrap");
+    if (!panel) return;
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const reset = () => { f.classList.remove("fp-on"); f.style.removeProperty("--fp"); };
+    const paint = () => {
+      frame = 0;
+      const wall = f.querySelector(".wall");
+      if (mq.matches || !wall || !wall.getClientRects().length || panel.contains(document.activeElement)) { reset(); return; }
+      const top = f.getBoundingClientRect().top + panel.offsetTop;
+      const span = Math.max(1, Math.min(panel.offsetHeight, innerHeight));
+      const progress = Math.min(1, Math.max(0, (innerHeight - top) / span));
+      const offset = -Math.round(Math.min(160, span * .3) * (1 - progress));
+      f.style.setProperty("--fp", offset + "px");
+      f.classList.toggle("fp-on", offset < 0);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(f); resize.observe(panel);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    mq.addEventListener("change", schedule);
+    panel.addEventListener("focusin", reset);
+    panel.addEventListener("focusout", schedule);
+    schedule();
     return () => {
-      gone = true; off();
-      if (tw) { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); }
-      f.classList.remove("fp-on");
-      f.style.removeProperty("--fp");
+      cancelAnimationFrame(frame); resize.disconnect();
+      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule);
+      mq.removeEventListener("change", schedule);
+      panel.removeEventListener("focusin", reset); panel.removeEventListener("focusout", schedule);
+      reset();
     };
   }, [path]);
   return null;
