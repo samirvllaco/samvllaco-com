@@ -21,31 +21,39 @@ export default function WorkLoop({ items }) {
     const start = () => { const s = span(); if (s) t.scrollLeft = s; };
     start();
     const wrap = () => {
+      if (t.matches(":focus-within")) return;
       const s = span(); if (!s) return;
       if (t.scrollLeft < s * 0.5) t.scrollLeft += s;
       else if (t.scrollLeft > s * 1.5) t.scrollLeft -= s;
     };
     t.addEventListener("scroll", wrap, { passive: true });
-    const ro = new ResizeObserver(start);
-    ro.observe(t);
+    let previousWidth = span();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
+      const width = span();
+      if (!width || width === previousWidth) return;
+      const position = previousWidth ? t.scrollLeft / previousWidth : 1;
+      previousWidth = width;
+      t.scrollLeft = width * position;
+    }) : null;
+    ro?.observe(t);
 
     return () => {
-      ro.disconnect();
+      ro?.disconnect();
       t.removeEventListener("scroll", wrap);
     };
   }, [n]);
 
-  const all = [...items, ...items, ...items];
+  const all = n > 1 ? [...items, ...items, ...items] : items;
   return (
     <ul className="wl" ref={track} data-drag="" aria-label="Work">
       {all.map((o, i) => {
-        const copy = i < n || i >= 2 * n; // only the middle copy is read out and focusable
+        const copy = n > 1 && (i < n || i >= 2 * n); // only the middle copy is read out and focusable
         return (
           <li key={`${o.slug}-${i}`} aria-hidden={copy || undefined}>
             <Link prefetch={false} href={`/work/${o.slug}/`} className="work-card" tabIndex={copy ? -1 : undefined} draggable={false}>
               <span className="work-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={o.small} width={o.smallW} height={Math.round((o.smallW * o.h) / o.w)} alt={copy ? "" : o.alt} loading="lazy" draggable={false} />
+                <img src={o.small} width={o.smallW} height={Math.round((o.smallW * o.h) / o.w)} alt={copy ? "" : o.alt} loading="lazy" decoding="async" draggable={false} />
                 <WorkBadge slug={o.slug} />
                 <FollowTag />
               </span>
