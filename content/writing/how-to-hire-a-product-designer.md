@@ -81,6 +81,14 @@ A 30-minute call is enough.
 
 Notice what they ask you. A designer who asks about your users, your numbers and what happens after signup is already working. One who only asks about colors and references is decorating.
 
+## When a fractional product designer makes sense
+
+For an established SaaS team with an engineering backlog but no senior designer, a fractional product designer can be a better fit than disconnected freelance projects. A fixed-scope redesign is better when the outcome and deadline are already defined.
+
+Agree on monthly capacity, decision ownership, engineering handoff and measurable outcomes before choosing. For onboarding, measure activation or time to first value; for internal tools, measure task completion or support requests. Establish a baseline before promising improvements.
+
+My [fractional design partnership](/pricing/) starts at $5,000 per month. For a defined launch or redesign, explore [SaaS product design services](/services/saas-product-design/) and [selected case studies](/work/). You can [discuss ongoing design support](/book/?offer=monthly) directly with me.
+
 ## Start with one paid week
 
 Do not ask for free test work. Good designers will not do it, and the ones who will are telling you something.
