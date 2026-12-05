@@ -11658,3 +11658,44 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   .hero-show .hs-controls { grid-column: 1; grid-row: 2; }
   .hero-show .hs-link { grid-column: 2; grid-row: 2; }
 }
+
+/* Hero proof and daily quote (owner, 5 Dec 2026): one compact trust group, then an editorial aside.
+   Keep both aligned with the hero copy; the previous auto margins pushed the quote toward the middle. */
+:root:root:root .hero-split .hero-l > .hero-proof {
+  display: flex; align-items: center; justify-content: flex-start; flex-direction: row;
+  gap: 16px; margin: 24px 0 0; max-width: 100%;
+}
+.hero-l .hero-proof .hero-award {
+  column-gap: 8px; row-gap: 4px; margin: 0; font-size: .875rem; line-height: 1.25;
+}
+.hero-l .hero-proof .hero-award .lr { width: 24px; height: 44px; }
+.hero-l .hero-proof .hero-award span:nth-of-type(1) { font-weight: 500; align-self: end; }
+.hero-l .hero-proof .hero-award span:nth-of-type(2) { font-size: .8125rem; color: var(--muted); align-self: start; }
+.hero-l .hero-proof .hp-div { flex: none; width: 1px; height: 32px; }
+.hero-l .hero-proof .hr-rev { justify-items: start; text-align: left; gap: 4px; font-size: .875rem; line-height: 1.25; }
+.hero-l .hero-proof .hr-top { gap: 8px; }
+.hero-l .hero-proof .hr-stars { gap: 2px; }
+.hero-l .hero-proof .hr-stars svg { width: 14px; height: 14px; filter: none; }
+.hero-l .hero-proof .hr-txt { font-size: .8125rem; }
+:root:root:root .hero-split .hero-l > .hero-quote {
+  box-sizing: border-box; justify-self: start; width: 100%; max-width: 48ch;
+  margin: 16px 0 0; min-height: 0; padding: 0 0 0 12px; text-align: left;
+  box-shadow: none; border-left: 2px solid var(--alpha-white-20);
+}
+:root:root:root .hero-split .hero-quote blockquote p {
+  color: var(--gray-100); font-size: 1rem; line-height: 1.5;
+  font-weight: 400; font-style: italic; letter-spacing: -.01em; text-wrap: pretty;
+}
+:root:root:root .hero-split .hero-quote figcaption {
+  color: var(--gray-400); font-size: .75rem; line-height: 1.5; margin-top: 4px;
+}
+@media (max-width: 1099px) {
+  :root:root:root .hero-split .hero-l > .hero-proof { justify-content: center; justify-self: center; }
+  :root:root:root .hero-split .hero-l > .hero-quote { justify-self: center; width: fit-content; max-width: min(100%, 48ch); }
+}
+@media (max-width: 420px) {
+  :root:root:root .hero-split .hero-l > .hero-proof { flex-direction: column; gap: 8px; margin-top: 20px; }
+  .hero-l .hero-proof .hp-div { width: 32px; height: 1px; }
+  .hero-l .hero-proof .hr-rev { justify-items: center; text-align: center; }
+  :root:root:root .hero-split .hero-l > .hero-quote { margin-top: 16px; }
+}
