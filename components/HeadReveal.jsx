@@ -6,7 +6,7 @@ import { loadPlugins, onLive, reduced } from "../lib/motion";
 // Section titles write themselves in with the scroll (owner, 1 Dec 2026: "animate titles like this, orbix.studio, on
 // scroll hide and show"; "make it blue, our branding colour"; replaces the 28 Nov line lift). SplitText cuts each h2
 // into letters (words kept whole); ScrollTrigger scrubs a front across them from left to right: each letter comes in
-// as a pale ice blue, turns brand blue, then settles to its own colour (white, or the second tone). Scrolling back up
+// with a silver chrome reflection and tiny spectral highlights, then settles to its own colour (white, or the second tone). Scrolling back up
 // runs it backwards, so the title hides again. Letters re-split on resize and once the fonts are in. Off for reduced
 // motion and on titles marked data-no-reveal.
 const SKIP = ".site-footer, .ask-panel, dialog, [data-no-reveal], .sx-bar-pay";
@@ -34,7 +34,7 @@ export default function HeadReveal() {
               const chars = self.chars;
               const tl = g.timeline({ scrollTrigger: { trigger: h, start: "top 92%", end: "clamp(top 52%)", scrub: 0.6 } });
               const step = 1 / Math.max(chars.length, 1);
-              // Each letter fades in as brand blue (--hr-a), then the blue drains into the letter's own colour (--hr-b).
+              // Each letter fades in (--hr-a), then its spectral chrome reflection drains into the letter's own colour (--hr-b).
               // The own colour is never read or written here: CSS mixes with currentColor, so a band that turns from
               // dark to light on the way in still ends with readable letters (owner, 1 Dec 2026: "text not readable").
               chars.forEach((c, i) => {
