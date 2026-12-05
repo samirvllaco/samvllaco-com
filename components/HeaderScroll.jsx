@@ -21,6 +21,13 @@ export default function HeaderScroll() {
     // folding back in and the row widening when you return to the top no longer push the page (main moved 8px each time).
     // Measured while the page is at the top, again once the fonts are in, and on resize.
     const hd = document.querySelector(".site-header");
+    const brand = hd?.querySelector(".brand-me");
+    const playBrand = () => { if (brand) brand.dataset.brandPlay = brand.dataset.brandPlay === "a" ? "b" : "a"; };
+    const hoverBrand = (e) => { if (e.pointerType !== "touch") playBrand(); };
+    const focusBrand = () => { if (brand?.matches(":focus-visible")) playBrand(); };
+    brand?.addEventListener("pointerenter", hoverBrand);
+    brand?.addEventListener("focus", focusBrand);
+
     const measure = () => {
       if (!hd || root.classList.contains("is-scrolled")) return;
       root.style.removeProperty("--head-h");
@@ -40,7 +47,7 @@ export default function HeaderScroll() {
     const live = () => { root.classList.add("is-live"); ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.removeEventListener(e, live)); };
     if (window.scrollY > 0) live(); else ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.addEventListener(e, live, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { remeasure = () => {}; window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down", "is-up"); };
+    return () => { brand?.removeEventListener("pointerenter", hoverBrand); brand?.removeEventListener("focus", focusBrand); remeasure = () => {}; window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down", "is-up"); };
   }, []);
   // A page can change what the header shows (the Slop Score result hides the nav and the top note), so the kept height
   // is measured again on every page change; it carried the short result header to the next page (owner, 2 Dec 2026:
