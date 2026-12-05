@@ -6,7 +6,7 @@ const path = require("node:path");
 const origin = process.env.UX_ORIGIN || "http://localhost:4173";
 const out = process.env.UX_OUT || "artifacts/ux";
 const routes = process.argv.slice(2);
-const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/"];
+const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
 const widths = [320, 390, 768, 1440];
 const report = { origin, date: new Date().toISOString(), pages: [], findings: [] };
 const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home";
