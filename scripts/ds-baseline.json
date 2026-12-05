@@ -2,8 +2,8 @@
   "promise": 0,
   "warm": 0,
   "jsxColor": 143,
-  "rawColors": 747,
-  "offRadii": 9,
+  "rawColors": 687,
+  "offRadii": 0,
   "hoverZoom": 0,
   "green": 0,
   "note": "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)."
