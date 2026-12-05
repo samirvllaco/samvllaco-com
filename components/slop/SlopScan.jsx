@@ -5,6 +5,7 @@ import { LEADS_ENDPOINT } from "../../lib/site";
 import { CATS } from "../../slopscore/config";
 import { play, buzz } from "../../lib/delight";
 import CallIcon from "../CallIcon";
+import { loadGsap } from "../../lib/gsapLoad";
 
 const STEPS = ["Opening your site", "Measuring spacing, type and color", "Running accessibility checks", "Looking at it like a designer", "Writing your fixes"];
 // Rules from my book, shown one at a time while the scan runs.
@@ -40,7 +41,7 @@ export const ERRORS = {
 // The wait, made worth watching: the visitor's own site in a browser frame as soon as it renders, a scan line over it,
 // real steps from the server, an honest progress bar and one rule from my book at a time.
 // The steps as a track (owner, 29 Nov 2026: "show steps with icons, the current step and the final step, for UX"):
-// your site, your email, your score. Done steps show a check, the current one is lit blue, the result waits at the end.
+// your site, your score. Done steps show a check, the current one is lit blue, the result waits at the end.
 const TRACK = [
   ["Step 1", "Your site", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c-2.5 2.6-3.6 5.6-3.6 9s1.1 6.4 3.6 9M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9"],
   ["Result", "Your score", "M4.5 16.5a7.5 7.5 0 1 1 15 0M12 16.5l3.5-4.5M8 16.5h8"],
@@ -144,9 +145,7 @@ export default function SlopScan() {
   const setErr = setCode;
   const [wait, setWait] = useState({ email: "", sent: false, sending: false });
   const timers = useRef([]);
-  // One step at a time (owner, 28 Nov 2026: "simple and user focused, steps with GSAP so it feels smooth, next by next:
-  // collect their email, show what they get and the fixes they will get"): 1 your site, 2 your email and what you get,
-  // 3 the live scan. The email is required (30 Nov 2026); the score goes to it the moment it is ready.
+  // A single URL form; email is offered on the result page.
   const ts = useTurnstile(status?.ready ? status.siteKey : null);
 
   useEffect(() => {

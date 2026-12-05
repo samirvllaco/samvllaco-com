@@ -16,6 +16,8 @@ export default function HeroShow({ items: LIST }) {
   const live = useLive();
   const [seen, setSeen] = useState(true);
   const [wait, setWait] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
   const root = useRef(null);
 
 
@@ -29,7 +31,7 @@ export default function HeroShow({ items: LIST }) {
   useEffect(() => {
     if (!live) return;
     root.current?.querySelectorAll("video").forEach((v, k) => {
-      if (k === i && seen) {
+      if (k === i && seen && !paused && !focused) {
         if (!v.dataset.src) { setWait(false); return; } // a still project: no clip, no spinner
         if (!v.getAttribute("src") && v.dataset.src) v.setAttribute("src", v.dataset.src); // a project with no video never asks for "/undefined" (break-ui, 30 Nov 2026)
         // Spinner until the clip actually plays; a cached clip starts at once and never shows it.
@@ -39,12 +41,13 @@ export default function HeroShow({ items: LIST }) {
         v.play().catch(() => setWait(false));
       } else { v.pause(); v.onplaying = v.onwaiting = null; }
     });
-  }, [i, live, seen]);
+  }, [i, live, seen, paused, focused]);
 
   const w = LIST[i];
-  const next = () => setI((v) => (v + 1) % LIST.length);
+  const next = () => { if (!paused && !focused) setI(v => (v + 1) % LIST.length); };
+  const move = delta => { setPaused(true); setWait(false); setI(v => (v + delta + LIST.length) % LIST.length); };
   return (
-    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen ? undefined : ""}>
+    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && !paused && !focused ? undefined : ""} onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
       <div className="hs-canvas">
         <Link prefetch={false} className="hs-frame" href={`/work/${w.slug}/`} tabIndex={-1} aria-hidden="true">
           {LIST.map((x, k) => (
@@ -59,6 +62,7 @@ export default function HeroShow({ items: LIST }) {
         </Link>
       </div>
       <div className="hs-status">
+        <div className="hs-controls" aria-label="Portfolio preview controls"><button type="button" className="sd-btn" aria-label="Previous project" onClick={() => move(-1)}>‹</button><button type="button" className="sd-btn" aria-label={paused ? "Resume project rotation" : "Pause project rotation"} onClick={() => setPaused(v => !v)}>{paused ? "▶" : "Ⅱ"}</button><button type="button" className="sd-btn" aria-label="Next project" onClick={() => move(1)}>›</button></div>
         <p className="hs-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p>
         <Link prefetch={false} className="hs-link" href={`/work/${w.slug}/`}>Case study<span className="sr-only">: {w.title}</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
       </div>

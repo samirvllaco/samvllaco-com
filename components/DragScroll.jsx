@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { revealHorizontal } from "../lib/motion";
 
 // Mouse drag and wheel swipe for horizontal chip rows (owner, 30 Nov 2026: "make this swipable", the Ask Sam's AI
 // suggestion chips). Touch already swipes natively; with a mouse you can now drag the row (the row's own
@@ -25,13 +26,24 @@ export default function DragScroll() {
     const up = () => { if (row) row.classList.remove("is-drag"); row = null; };
     // Links and images in a draggable row would start the browser's own drag; the row drags instead.
     const nodrag = (e) => { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); };
-    const click = (e) => { if (moved && e.target.closest && e.target.closest(SEL)) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+    const reveal = (e, smooth) => {
+      const item = e.target.closest?.("button, a[href], [role=tab], [role=radio]");
+      const r = item?.closest(SEL);
+      if (r && !item.matches(":disabled,[aria-disabled=true]")) revealHorizontal(r, item, smooth);
+    };
+    const focus = e => reveal(e, false);
+    const click = (e) => {
+      if (moved && e.target.closest?.(SEL)) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+      if (e.target.closest?.("button,[role=tab],[role=radio]")) reveal(e, true);
+    };
     document.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    document.addEventListener("focusin", focus);
     document.addEventListener("click", click, true);
     document.addEventListener("dragstart", nodrag);
-    return () => { document.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); document.removeEventListener("click", click, true); document.removeEventListener("dragstart", nodrag); };
+    return () => { document.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); document.removeEventListener("focusin", focus); document.removeEventListener("click", click, true); document.removeEventListener("dragstart", nodrag); };
   }, []);
   return null;
 }

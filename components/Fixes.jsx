@@ -13,7 +13,7 @@ import { FIX_TIPS, TipScreen } from "./FixTips";
 // (`stat`; owner, 30 Nov 2026: +23% conversion, +200% retention and +47% activation, 12 months on one design system); under it, how the change is measured (owner, 30 Nov 2026: "mention heatmaps, A/B testing"). Tabs advance only after the first interaction,
 // pause off screen, and stop for good once someone picks a tab. With reduced motion they never advance.
 const FIXES = [
-  { t: "Low conversion", p: "Traffic comes in, but people don't sign up or buy, and you can't tell if it's the page, the offer or the price.", f: "I find where people drop off and redesign the path to yes: one clear message, one clear next step.", o: "More yes", oc: "1.23× the previous conversion rate, a relative improvement.", href: "/services/marketing-design/#conversion-optimization", how: ["Heatmaps", "A/B tests", "Funnel data"], stat: { n: "+23%", l: "conversion" }, link: "Conversion optimization" },
+  { t: "Low conversion", p: "Traffic comes in, but people don't sign up or buy, and you can't tell if it's the page, the offer or the price.", f: "I find where people drop off and redesign the path to yes: one clear message, one clear next step.", o: "More yes", oc: "1.23× the previous conversion rate, expressed as a relative improvement.", href: "/services/ux-audit/", how: ["Heatmaps", "A/B tests", "Funnel data"], stat: { n: "+23%", l: "conversion" }, link: "Conversion optimization" },
   { t: "Confusing UX", p: "Your product does a lot, but new users get lost and leave before they see the value.", f: "I simplify the flows and the first session, so people reach the good part before they give up.", o: "Users stay", oc: "3× the previous retention rate, with a 47% relative increase in activation.", stat: { n: "+200%", l: "retention" }, href: "/services/ux-audit/", how: ["Heatmaps", "Usability tests", "Drop-off data"], link: "UX audit and redesign" },
   { t: "Looks cheaper than you are", p: "Next to bigger competitors your site looks dated or generic, and buyers and investors notice.", f: "I give it a premium, consistent look that earns trust before anyone reads a word.", o: "Trusted", oc: "Before anyone reads a word.", href: "/services/website-design/", how: ["5-second tests", "A/B tests", "Heatmaps"], link: "Website design" },
   { t: "Design that doesn't scale", p: "Every new screen looks a little different, and each release takes your team longer.", f: "I build a design system your developers and AI tools follow, so new features look right the first time.", o: "Faster releases", oc: "A full year working with one shared design system.", href: "/services/design-systems/", how: ["UI audit", "Component library", "Design tokens"], stat: { n: "12", u: "months", l: "using one design system" }, link: "Design systems" },
@@ -26,8 +26,8 @@ const FIXES = [
 // from Month 1 to Month 12); Trusted has no number, so it is a first-impression scale, Looks cheap to Looks premium, with
 // where it stood before and where it lands after. Shapes only: no axis values. viewBox 300 x 140, y down.
 const CHARTS = [
-  { d: "M0 112 C60 111 100 104 150 90 S240 62 300 50", base: 112, pt: [272, 56], b: "100 baseline", a: "123 index" },
-  { d: "M0 120 C90 119 150 114 200 92 S270 28 300 12", base: 120, pt: [268, 38.9], b: "100 baseline", a: "300 index" },
+  { d: "M0 100 L272 91 L300 90", base: 100, pt: [272, 91], b: "100 baseline", a: "123 index" },
+  { d: "M0 100 L268 20 L300 16", base: 100, pt: [268, 20], b: "100 baseline", a: "300 index" },
   { scale: true, from: 22, to: 88 },
   { d: "M0 70 L300 70", base: 70, pt: [268, 70], b: "Month 1", a: "Month 12" },
 ];
@@ -327,7 +327,7 @@ export default function Fixes() {
           })}
         </ul>
         <div className="fx-res-foot">
-          <p>Reported outcomes across different client projects. Percentages represent relative change from the previous baseline; results vary by project.</p>
+          <p>Reported outcomes across client projects. The chart uses an illustrative baseline index of 100, not actual rates or time-series data. Results vary by project.</p>
           <a className="hero2-btn hero2-btn-light" href="/book/">Book a call<CallIcon /></a>
         </div>
       </div>
