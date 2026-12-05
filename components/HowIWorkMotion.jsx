@@ -22,7 +22,7 @@ export default function HowIWorkMotion() {
     const hw = document.querySelector(".hw");
     if (!hw) return;
     const mq = window.matchMedia("(min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)");
-    const steps = [...hw.querySelectorAll(".hw-steps li")];
+    const steps = [...hw.querySelectorAll(".hw-steps li:has(.hw-step-trigger)")];
     const go = hw.querySelector(".hw-go");
     const side = hw.querySelector(".hw-side"), list = hw.querySelector(".hw-steps"), stage = hw.querySelector(".hw-stage");
     let g = null, cur = -2, lit = false, raf = 0;
@@ -74,7 +74,7 @@ export default function HowIWorkMotion() {
     // 2026: "highlight the whole thing, the row, not only the title, smooth with GSAP"). It sweeps in from the left the
     // first time and fades out above the first step.
     let hl = list && list.querySelector(".hw-hl");
-    if (list && !hl) { hl = document.createElement("span"); hl.className = "hw-hl"; hl.setAttribute("aria-hidden", "true"); list.prepend(hl); }
+    if (list && !hl) { hl = document.createElement("li"); hl.className = "hw-hl"; hl.setAttribute("aria-hidden", "true"); list.append(hl); }
     const place = (i, first) => {
       if (!hl || !g) return;
       if (i < 0) { g.to(hl, { opacity: 0, duration: 0.3, ease: "power2.out", overwrite: "auto" }); return; }
@@ -152,16 +152,14 @@ export default function HowIWorkMotion() {
         if (window.__smooth && window.__smooth.scrollTo) window.__smooth.scrollTo(y, { duration: 1, easing: (x) => 1 - Math.pow(1 - x, 3) });
         else window.scrollTo({ top: y, behavior: "smooth" });
       } else if (stage && cards[k]) {
-        stage.scrollTo({ left: cards[k].offsetLeft - stage.offsetLeft - parseFloat(getComputedStyle(stage).scrollPaddingLeft || 0), behavior: "smooth" });
+        stage.scrollTo({ left: cards[k].offsetLeft - stage.offsetLeft - parseFloat(getComputedStyle(stage).scrollPaddingLeft || 0), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
     };
     const clicks = steps.map((li, k) => {
-      li.tabIndex = 0; li.setAttribute("role", "button");
-      li.setAttribute("aria-label", `Step ${k + 1}: ${li.querySelector("b")?.textContent || ""}`);
+      const button = li.querySelector(".hw-step-trigger");
       const c = () => goTo(k);
-      const kd = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo(k); } };
-      li.addEventListener("click", c); li.addEventListener("keydown", kd);
-      return () => { li.removeEventListener("click", c); li.removeEventListener("keydown", kd); li.removeAttribute("tabindex"); li.removeAttribute("role"); li.removeAttribute("aria-label"); };
+      button.addEventListener("click", c);
+      return () => button.removeEventListener("click", c);
     });
     const resize = () => { centre(); on(); };
     loadGsap().then((gs) => { g = gs; cur = -2; update(); });

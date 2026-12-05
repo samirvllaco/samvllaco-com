@@ -35,7 +35,7 @@ export default function FaProof({ items, logos, work = [], wall = [] }) {
         ))}
         <figure className={`fap-q${run || i ? " is-swap" : ""}`} key={i}>
           <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
-          <figcaption><span className="fap-stars" aria-label={it.rating ? `Rated ${it.rating} out of 5` : "Client review"}>{it.rating ? "★★★★★" : ""}</span>{it.project}, {it.when}</figcaption>
+          <figcaption>{it.rating ? <span className="fap-stars" role="img" aria-label={`Rated ${it.rating} out of 5`}>★★★★★</span> : null}{it.project}, {it.when}</figcaption>
         </figure>
       </div>
       {/* The work under the reviews: one project per tab, it changes with the review (owner, 1 Dec 2026). All three sit in

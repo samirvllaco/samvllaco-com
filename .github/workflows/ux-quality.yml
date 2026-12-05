@@ -45,13 +45,12 @@ jobs:
           exit 1
       - name: Browser accessibility and screenshot report
         run: UX_STRICT=1 npm run audit:ux
-        continue-on-error: true
       - name: Computed design system check
+        if: success() || failure()
         run: |
           mkdir -p artifacts/ux
           set -o pipefail
           npm run lint:ds:strict -- / /services/ /work/ /about/ /resources/ /slop-score/ /book/ 2>&1 | tee artifacts/ux/design-system.txt
-        continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

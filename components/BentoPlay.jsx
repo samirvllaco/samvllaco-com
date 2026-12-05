@@ -62,7 +62,7 @@ export function DesignPlay() {
       <div className="dp2-card">
         {PARTS.map((p) => (
           <button key={p.id} type="button" className={`dp2-${p.id}${sel === p.id ? " is-sel" : ""}`} data-part={p.id} aria-pressed={sel === p.id}
-            aria-label={`Select the ${p.name.toLowerCase()} layer`} onPointerEnter={() => pick(p.id)} onFocus={() => pick(p.id)} onClick={() => pick(p.id)}>
+            aria-label={p.id === "input" ? "you@company.com, select input layer" : p.id === "btn" ? "Continue, select button layer" : "Select heading layer"} onPointerEnter={() => pick(p.id)} onFocus={() => pick(p.id)} onClick={() => pick(p.id)}>
             {p.id === "title" ? <><i /><i /></> : p.id === "input" ? <span>you@company.com</span> : <span>Continue</span>}
           </button>
         ))}

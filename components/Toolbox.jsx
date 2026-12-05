@@ -38,8 +38,8 @@ export default function Toolbox({ cell = false }) {
         // Two rows that drift opposite ways in the bento cell (Loom feedback, 4 Dec 2026: "smaller, so more fit").
         <div className="tb-rows">
           {[SHOWN.slice(0, Math.ceil(SHOWN.length / 2)), SHOWN.slice(Math.ceil(SHOWN.length / 2))].map((row, k) => (
-            <ToolTrack key={k} reverse={k === 1}>
-              <ul className="tb-track" aria-label={k === 0 ? "Some of my tools" : undefined} aria-hidden={k === 1 ? "true" : undefined}>{row.map((t) => tile(t, t[0]))}</ul>
+            <ToolTrack key={k} reverse={k === 1} label={k === 0 ? "Design tools" : "Collaboration and development tools"}>
+              <ul className="tb-track" aria-label={k === 0 ? "Design tools" : "Collaboration and development tools"}>{row.map((t) => tile(t, t[0]))}</ul>
               <ul className="tb-track" aria-hidden="true">{row.map((t) => tile(t, `${t[0]}-2`))}</ul>
             </ToolTrack>
           ))}

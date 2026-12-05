@@ -41,7 +41,7 @@ export default function HowIWork() {
 
         <ol className="hw-steps" aria-label="How working with me runs">
           {STEPS.map(([t, d], i) => (
-            <li key={t}><span className="hw-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><b>{t}</b><span>{d}</span></li>
+            <li key={t}><span className="hw-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><b id={`hw-title-${i}`}>{t}</b><span id={`hw-desc-${i}`}>{d}</span><button className="hw-step-trigger" type="button" aria-labelledby={`hw-title-${i} hw-desc-${i}`} /></li>
           ))}
         </ol>
 
