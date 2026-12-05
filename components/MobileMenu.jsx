@@ -75,14 +75,28 @@ export default function MobileMenu() {
   useLayoutEffect(() => { document.documentElement.classList.toggle("mm-open", open || shut); }, [open, shut]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    const sheet = document.getElementById("mm-sheet");
+    if (!sheet) return;
+    const focusable = () => Array.from(sheet.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')).filter(el => el.getClientRects().length && !el.closest("[hidden], [inert]"));
+    const frame = requestAnimationFrame(() => focusable()[0]?.focus());
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); setOpen(false); btn.current?.focus(); return; }
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0], last = items[items.length - 1];
+      if (!sheet.contains(document.activeElement) || (e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("keydown", onKey); };
   }, [open]);
 
   return (
     <>
-      <button ref={btn} type="button" className="mm-btn" aria-expanded={open} aria-controls="mm-sheet" aria-label="Open menu" onPointerEnter={() => setReady(true)} onPointerDown={() => setReady(true)} onFocus={() => setReady(true)} onClick={() => { setReady(true); place(); setOpen(true); }}>
+      <button ref={btn} type="button" className="mm-btn" aria-expanded={open} aria-controls="mm-sheet" aria-label={open ? "Menu open" : "Open menu"} onPointerEnter={() => setReady(true)} onPointerDown={() => setReady(true)} onFocus={() => setReady(true)} onClick={() => { setReady(true); place(); setOpen(true); }}>
         <span aria-hidden="true" /><span aria-hidden="true" />
       </button>
       {ready ? createPortal(<div id="mm-sheet" className={`mm-sheet${open ? " is-open" : ""}${shut ? " is-closing" : ""}${spot ? " has-spot" : ""}`} style={spot || undefined} hidden={!open && !shut} role="dialog" aria-modal="true" aria-label="Menu" onClick={(e) => { if (e.target === e.currentTarget) { setOpen(false); btn.current?.focus(); } }}>
