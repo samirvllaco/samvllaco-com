@@ -1,3 +1,4 @@
+import ConversionEvents from "../components/ConversionEvents";
 import LazyExtras from "../components/LazyExtras";
 import "./globals.css";
 import Header from "../components/Header";
@@ -105,6 +106,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <div className="edge-blur" aria-hidden="true"><i /></div>
         <LazyExtras />
+        <ConversionEvents />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       </body>
     </html>
