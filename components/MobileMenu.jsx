@@ -18,6 +18,7 @@ const SUB = {
   "/services/": {
     items: [
       { href: "/services/", label: "All services", icon: "M0 0ZM3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z" },
+      { href: "/pricing/", label: "Pricing and plans", icon: SERVICE_FALLBACK_ICON },
       ...SERVICES.flatMap((g) => [{ head: g.title }, ...g.items.map((item) => ({ href: svcHref(item.id), label: item.name, icon: SERVICE_ICONS[item.id] || SERVICE_FALLBACK_ICON }))]),
       { head: "Who I work with" },
       ...INDUSTRIES.map((x) => ({ href: `/for/${x.id}/`, label: x.name, icon: x.icon })),
