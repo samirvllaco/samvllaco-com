@@ -31,6 +31,7 @@ export default function Page() {
       <JsonLd data={SCHEMA} />
       <PageHead crumb="Free tools" href="/tools/" badge="Free tool, no sign-up" a="Design cost" b="calculator" lede="Pick what you are building and get a price range and timeline in seconds, based on real rates." />
       <CostCalc />
+      <p className="engagement-note">This is an estimate, not a quote. <a href="/pricing/">Compare actual engagement options</a> or <a href="/book/?offer=project">request a fixed quote</a>.</p>
       {SHOW_MORE ? (<>
       <section className="tl-how" aria-labelledby="tl-how-h">
         <h2 id="tl-how-h">How it works</h2>
