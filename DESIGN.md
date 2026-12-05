@@ -365,3 +365,13 @@ Mobile and desktop service navigation must derive from `PUBLIC_SERVICES`. Group 
 - **Hero portfolio preview (5 Dec 2026):** source all public projects from `WORK`, never hidden or link-only samples. Load only the current and adjacent previews; group the project title and secondary tags between playback controls and the case-study link. Preserve the 44px control targets and responsive footer; use compact canvas padding (12px desktop, 8px mobile).
 
 - **Hero trust and quote (5 Dec 2026):** keep the award and review proof compact, aligned on one row where space permits, with 16px separation and smaller laurel and star artwork. The daily quote sits 16px below, aligned to the hero copy on desktop, with a thin left rule, italic quote text and smaller readable attribution. Preserve the daily quote rotation, existing proof claims and narrow-screen stacking.
+
+
+## Conversion system (owner-approved, 5 Dec 2026)
+
+- Homepage: buyer-focused hero, all public case studies, four problem-led solution cards, visible pricing comparison, selected testimonials, free tools and contact. The price comparison replaces the historical single trial card. Reuse Engagements and Solutions; do not add separate price sources.
+- Use /pricing/ for approved starting prices and /book/?offer=... for a specific inquiry. Keep discovery calls and written contact available. Offer context must be preserved in submissions; never force an optional qualification field.
+- Proof: use authentic review excerpts, never assume an individual rating. Make review source, metric definition, measurement period and permission visible when documented. Do not use employer logos to imply corporate clients, or award badges without a named award.
+- Visual rules: solution and engagement cards use shared semantic colors and the 4px spacing grid, existing radius tokens and 44px interactive targets. Prioritize content, legible text and visible focus over hover decoration. Spectral Chrome material rules supersede older blue-only decorative rim rules; keep blue for meaningful primary actions and status.
+- Conversion events count aggregate events, not unique users or actual completed bookings. No form contents, full URLs or persistent visitor identifiers in event payloads. Respect GPC/DNT. Qualified leads, bookings and won revenue must be reconciled with confirmed operational records.
+- Before calling a phase complete, verify the source contracts, build, browser report and live deployment separately. Never label a commit as a live deployment without evidence.
