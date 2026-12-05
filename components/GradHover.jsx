@@ -15,7 +15,25 @@ const SEL = ".hres-card, .tl-list a, .mx-tools-row a, .wd-card, .svc-card, .rs-g
 
 export default function GradHover() {
   useEffect(() => {
-    if (!finePointer()) return undefined;
+    // Separate decorative rim: never replaces the existing hover layers or keyboard focus ring.
+    const addRim = (event) => {
+      const card = event.target.closest?.(SEL);
+      if (!card || (event.type === "pointerover" && event.pointerType !== "mouse") || card.querySelector(":scope > .spectral-card-rim")) return;
+      // All supported cards are positioned by the shared GradHover CSS; do not change layout here.
+      if (getComputedStyle(card).position === "static") return;
+      const rim = document.createElement("span");
+      rim.className = "spectral-card-rim";
+      rim.setAttribute("aria-hidden", "true");
+      card.appendChild(rim);
+    };
+    document.addEventListener("focusin", addRim);
+    document.addEventListener("pointerover", addRim);
+    const clearRims = () => {
+      document.removeEventListener("focusin", addRim);
+      document.removeEventListener("pointerover", addRim);
+      document.querySelectorAll('.spectral-card-rim').forEach((rim) => rim.remove());
+    };
+    if (!finePointer()) return clearRims;
     const still = reduced();
     let g = null;
     const ready = loadGsap().then((x) => { g = x; return x; });
@@ -103,6 +121,7 @@ export default function GradHover() {
     document.addEventListener("pointerover", over);
     document.addEventListener("pointermove", move, { passive: true });
     return () => {
+      clearRims();
       document.removeEventListener("pointerover", over);
       removeEventListener("scroll", sweep); document.documentElement.removeEventListener("pointerleave", all); removeEventListener("blur", all);
       document.removeEventListener("pointermove", move);

@@ -313,3 +313,21 @@ Every interaction on the site follows these 20 rules. Tokens live in `app/global
 - **Any floating card you can click into (tooltip, popover, rich tip) waits 160ms before another trigger takes it over and 320ms before it closes,** so the pointer can travel into it across other triggers; while the pointer is inside it, it stays open. Why: "I can't interact with the tooltip, the moment I lift my cursor it hides". <!-- 2026-12-03 -->
 - **A new effect for a state (hover, active, thinking) never changes the element's default look; the resting design stays as it was.** Why: the default was approved; effects add to it (inferred, approved). <!-- 2026-12-04: "dont use this effect on defautl we had a good black pattern before" -->
 - **Every new page or group of pages gets a line in the Ask AI site map (`slopscore/src/ask.js`, SITE MAP), then `node slopscore/build.mjs`.** Why: the AI must send people straight to the page they ask about. Checked by `scripts/ask-pages.cjs` in the build. <!-- 2026-12-04: "ai should learn samvllaco website as-well so if user ask about a portfolio ... you direct them easily" -->
+
+
+## Spectral Chrome (owner, 5 Dec 2026)
+
+The approved AI pill and send key define the material. Polished silver chrome, not rainbow or holographic UI. Neutral silver, graphite, white and black dominate; cyan, blue and pink appear only in narrow optical edge highlights (approximately 3% chromatic accent, a visual target, not a pixel quota). This is an exception for reflected light only, not a new brand palette. Keep blue CTAs, status colours, text, fills and existing focus rules.
+
+- Neutral: ordinary card edges and backgrounds at rest.
+- Thin: 1px edge light on metric cards, interactive cards, bento/grid traces and floating navigation. Preserve the existing pointer tracking, timing and paths; no layout shift, pointer interception or new glow.
+- Chrome: reuse the approved beveled AI key material on the AI panel, field, icon tiles and other explicitly metallic controls. The disabled send key remains flat gray.
+- Glass: for illustrations, use near-black optical glass with mostly neutral silver highlights, tiny cyan/blue/pink edge flashes, and dark transparent interiors. No broad rainbow smears, purple cast, green or orange patches, milky fills or neon bloom. Keep the subject, proportions, perspective and transparent background.
+
+Shared tokens in app/globals.css: `--chrome-liquid` (conic metallic stops), `--chrome-stops` (alias), `--spectral-cyan`, `--spectral-blue`, `--spectral-pink`, `--spectral-flash` (linear sweep), `--spectral-spot` (localized pointer reflection). Reuse these rather than introducing component-specific gradients. Keep decorative rims pointer-inert, clipped to the existing radius, and respect reduced motion. Do not make static statistics clickable. The shared 150ms hover remains.
+
+### Asset replacement acceptance
+
+Review the resource illustrations (UX audit, Slop Score, cost calculator, contrast checker, DESIGN.md generator) and the four service illustrations side by side with the approved metallic key reference. Regenerate or edit the source material, never use blanket CSS hue/saturation filters as a substitute. Preserve asset dimensions/aspect ratio, alpha, lazy loading and WebP; bump the cache version on replacement. Validate the glass against both dark and white service bands. Keep the current assets until replacements are visually approved.
+
+Before merging, compare desktop, tablet and phone screenshots, default/hover/focus/disabled states, sticky nav and bento pointer movement, and reduced motion. Run the existing build, design-system, layout and contrast checks and compare Lighthouse. See also docs/COMPONENTS.md.

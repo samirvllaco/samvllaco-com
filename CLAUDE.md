@@ -1,6 +1,6 @@
 # CLAUDE.md (samvllaco.com)
 
-Read DESIGN.md before any UI work.
+Read DESIGN.md before any UI work, including its Spectral Chrome material specification before adding or changing reflective borders, hover effects, navigation strokes or illustrations.
 
 ## Where the rules are (split on 28 Nov 2026 so small jobs do not load every design rule)
 The detailed rules live in `.claude/rules/`. Each file loads by itself when you open a file it covers (`app/`, `components/`, `lib/`, `public/`, `content/`). Before any change to a page, a component, copy, prices or styles, make sure you have read all five; if they did not load, open them yourself:
