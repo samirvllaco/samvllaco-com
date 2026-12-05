@@ -8,14 +8,15 @@ const out = process.env.UX_OUT || "artifacts/ux";
 const routes = process.argv.slice(2);
 const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
 const widths = [320, 390, 768, 1024, 1440, 1920];
-const report = { origin, date: new Date().toISOString(), pages: [], findings: [], providerFindings: [] };
+const motion = process.env.UX_MOTION === "normal" ? "no-preference" : "reduce";
+const report = { origin, motion, date: new Date().toISOString(), pages: [], findings: [], providerFindings: [] };
 const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home";
 (async () => {
   await fs.mkdir(out, { recursive: true });
   const browser = await chromium.launch({ headless: true });
   try {
     for (const width of widths) {
-      const context = await browser.newContext({ viewport: { width, height: width <= 390 ? 844 : 960 }, reducedMotion: "reduce", isMobile: width <= 390, hasTouch: width <= 390, deviceScaleFactor: 1 });
+      const context = await browser.newContext({ viewport: { width, height: width <= 390 ? 844 : 960 }, reducedMotion: motion, isMobile: width <= 390, hasTouch: width <= 390, deviceScaleFactor: 1 });
       await context.addInitScript(() => {
         window.__uxShifts = [];
         try { new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__uxShifts.push({ value: e.value, time: e.startTime, sources: (e.sources || []).map(s => s.node?.className?.toString().slice(0,120) || s.node?.nodeName || "") }); }).observe({ type: "layout-shift", buffered: true }); } catch {}
@@ -30,7 +31,7 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           if (!res?.ok()) throw new Error("HTTP " + res?.status());
           await page.locator("main").waitFor({ state: "visible", timeout: 15000 });
           await page.evaluate(() => document.fonts.ready);
-          await page.screenshot({ path: path.join(out, file), fullPage: true, animations: "disabled", timeout: 45000 });
+          await page.screenshot({ path: path.join(out, file), fullPage: true, animations: motion === "reduce" ? "disabled" : "allow", timeout: 45000 });
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
           if (route === "/") {
@@ -65,7 +66,7 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               return { gap:parseFloat(style.gap), shadow:style.boxShadow, top:parseFloat(style.borderTopWidth), bottom:parseFloat(style.borderBottomWidth), nextBorder:ns?.borderImageSource, cellBorders:cells.filter(c=>c.borders.some(v=>v>0)), overlaps, left:rect.left, right:rect.right };
             });
             metrics.bentoSeams = seams;
-            if (seams && (seams.gap !== 1 || seams.shadow !== "none" || seams.top !== 1 || seams.bottom !== 1 || seams.nextBorder !== "none" || seams.cellBorders.length || seams.overlaps.length)) add("bento-seams", seams);
+            if (seams && (seams.gap !== 1 || seams.shadow !== "none" || seams.top !== 1 || seams.bottom !== 1 || (seams.nextBorder != null && seams.nextBorder !== "none") || seams.cellBorders.length || seams.overlaps.length)) add("bento-seams", seams);
 
             if (!rhythm) add("section-rhythm", { reason: "missing homepage rhythm root" });
             else for (const s of rhythm.sections) {
