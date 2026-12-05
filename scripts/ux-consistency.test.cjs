@@ -128,3 +128,13 @@ test("booking frame validates provider origin and height before applying message
   assert.match(s, /d\.data\.iframeHeight <= 5000/);
   assert.doesNotMatch(s, /postMessage\([^\n]+, "\*"\)/);
 });
+
+
+test("menu current location and hover use distinct shared states", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /--interaction-menu-fill: var\(--alpha-white-12\)/);
+  assert.match(css, /--interaction-menu-current: var\(--blue-300\)/);
+  assert.doesNotMatch(css, /\.head-nav \.mega a\[aria-current="page"\]:not\(\.mx-tools-row a\) \{[^}]*linear-gradient/);
+  assert.match(read("components/ServicesMenu.jsx"), /href="\/pricing\/" aria-current=/);
+  assert.match(read("components/MegaShell.jsx"), /"mega-services": \["\/services\/", "\/pricing\/"\]/);
+});

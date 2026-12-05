@@ -8794,8 +8794,8 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
    like this"): a tool card keeps its hover look (blue top, tiny drifting squares, shine) while you are on its page; a text
    row gets the same blue top as a soft fill. */
 .head-nav .mega .mx-tools-row a[aria-current="page"] { --gh-o: 1 !important; }
-.head-nav .mega a[aria-current="page"]:not(.mx-tools-row a) { color: var(--text); background: linear-gradient(180deg, color-mix(in srgb, var(--blue-550) 45%, transparent), color-mix(in srgb, var(--blue-900) 35%, transparent) 70%, color-mix(in srgb, var(--blue-900) 20%, transparent)); }
-.head-nav .mega a[aria-current="page"]:not(.mx-tools-row a) :is(em, small) { color: var(--gray-100); }
+.head-nav .mega a[aria-current="page"]:not(.mx-tools-row a) { color: var(--accent-highlight); background: none; }
+.head-nav .mega a[aria-current="page"]:not(.mx-tools-row a) :is(em, small) { color: var(--muted); }
 
 /* What I do pictures drawn in code (owner, 1 Dec 2026: "dont add my work here as thumbnails, add illustrations";
    `WdArt.jsx`): the bento's language, dark panes, hairlines, grey bars for words, the brand blues for what matters. */
@@ -11831,3 +11831,14 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .hero-show .hs-meta-stack > .hs-meta { grid-area: 1 / 1; }
 .hero-show .hs-meta-ghost { visibility: hidden; pointer-events: none; }
 @media (max-width: 560px) { .hero-show .hs-meta-stack { grid-column: 1 / -1; grid-row: 1; } }
+
+/* Phase 21: shared menu-row interaction; current location never masquerades as hover. */
+:root { --interaction-menu-fill: var(--alpha-white-12); --interaction-menu-current: var(--blue-300); }
+:root:root:root:root .head-nav .mega :is(.mx-col, .mx-grid:not(.mx-tools), .mx-posts) a { background: none; box-shadow: none; border-radius: var(--r-inner); transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
+:root:root:root:root .head-nav .mega .mx-grid:not(.mx-tools) a[aria-current="page"] { padding-inline: 12px; margin-inline: 0; }
+:root:root:root:root .head-nav .mega :is(.mx-col, .mx-grid:not(.mx-tools), .mx-posts) a[aria-current="page"] { color: var(--interaction-menu-current); }
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root .head-nav .mega :is(.mx-col, .mx-grid:not(.mx-tools), .mx-posts) a:hover { background: var(--interaction-menu-fill); }
+}
+:root:root:root:root .head-nav .mega :is(.mx-col, .mx-grid:not(.mx-tools), .mx-posts) a:focus-visible { background: var(--interaction-menu-fill); outline: 2px solid var(--accent-highlight); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { :root:root:root:root .head-nav .mega :is(.mx-col, .mx-grid:not(.mx-tools), .mx-posts) a { transition: none; } }
