@@ -5,6 +5,7 @@ import { PUBLIC_SERVICES as SERVICES, svcHref } from "../../lib/services";
 import { EMAIL } from "../../lib/site";
 import { WORK } from "../../lib/work";
 import WorkCarousel from "../../components/WorkCarousel";
+import Solutions from "../../components/Solutions";
 
 export const metadata = {
   title: { absolute: "UI/UX Design and Development Services" },
@@ -30,7 +31,7 @@ const DELIVERABLES = {
   "design-systems": "Design tokens, reusable components and usage guidelines",
   "website-development": "A responsive site built from the approved design",
   "web-app-frontend": "Working React screens, components and interface states",
-  "mvp-build": "A scoped, working first version of your product",
+  "mvp-build": "A scoped front-end MVP with agreed integrations",
 };
 
 export default function Services() {
@@ -49,6 +50,7 @@ export default function Services() {
           <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Get a free UX review</Link>
         </div>
       </header>
+      <Solutions />
       <ol className="sv-steps" aria-label="How the work runs">
         {SERVICES.map((g, gi) => (
           <li key={g.id}>
