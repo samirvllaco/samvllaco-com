@@ -83,7 +83,7 @@ export default function Bento() {
           <div className="bx2-txt">
             <p className="bx2-k">End to end</p>
             <h3>Design and development</h3>
-            <p>Work directly with me from the first idea to a build-ready product. One point of contact, from Figma to front end.</p>
+            <p>One partner from Figma to production. Clear interfaces, reusable systems and a front end built to match.</p>
           </div>
           {/* The ball is the AI sphere (owner, 4 Dec 2026: Sam's glass sphere loop from Higgsfield replaces the three.js
               liquid metal); a click opens Ask Sam's AI. The ring in its well names every part of the work and turns slowly. */}
@@ -105,12 +105,12 @@ export default function Bento() {
         <div className="bx2-c bx2-half bx2-x">
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Design</p></div><i className="bx2-tr" aria-hidden="true" /></div>
           <DesignPlay />
-          <p className="bx2-cap">Reusable components and design files you own.</p>
+          <p className="bx2-cap">Design systems with reusable components you own.</p>
         </div>
         <div className="bx2-c bx2-half bx2-y">
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Build</p></div><i className="bx2-tr" aria-hidden="true" /></div>
           <BuildPlay />
-          <p className="bx2-cap">Responsive front end that matches your design.</p>
+          <p className="bx2-cap">The same design, translated into working code.</p>
         </div>
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>
@@ -159,19 +159,19 @@ export default function Bento() {
           <div className="bx2-txt">
             <p className="bx2-k">Next step</p>
             <h3>Let’s build your product</h3>
-            <p className="bx2-next-note">Tell me what you need. Get a clear scope and fixed price.</p>
+            <p className="bx2-next-note">A clear scope, timeline and fixed quote.</p>
           </div>
           <ul className="bx2-shots" data-drag="" aria-label="Recent project previews, scroll to explore">
             {WORK.slice(0, 6).map((w) => (
               <li key={w.slug}><Link prefetch={false} href={`/work/${w.slug}/`} aria-label={`View ${w.title} case study`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={w.small} width="800" height="600" alt={w.title} loading="lazy" decoding="async" draggable="false" />
+                <img src={w.small} width={w.smallW} height={Math.round(w.smallW * w.h / w.w)} alt={w.title} loading="lazy" decoding="async" draggable="false" />
               </Link></li>
             ))}
           </ul>
           <p className="bx2-spots"><i aria-hidden="true" />2 project spots open</p>
           <div className="bx2-go">
-            <Link prefetch={false} className="hero2-btn hero2-btn-light bx2-book" href="/book/">Book a call<span aria-hidden="true"> →</span></Link>
+            <Link prefetch={false} className="hero2-btn hero2-btn-primary bx2-book" href="/book/">Discuss your project<span aria-hidden="true"> →</span></Link>
             <Link prefetch={false} className="bx2-alt" href="/free-audit/">Free UX audit<span aria-hidden="true"> →</span></Link>
           </div>
         </div>
