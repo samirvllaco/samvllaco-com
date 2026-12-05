@@ -186,6 +186,7 @@ async function run(env, u, hash, ip, owner, send) {
     return { error: "review", detail: owner ? err : undefined };
   }
   stage = "save";
+  await send({ t: "step", i: 4 });
   await settle(env, EST.scan, ai.model, ai.usage);
   const fin = finalize(det, { adjustments: ai.adjustments, originality: ai.originality });
   const oe = fin.categories.find((c) => c.k === "originality");

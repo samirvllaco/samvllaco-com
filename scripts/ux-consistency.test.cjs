@@ -26,3 +26,18 @@ test("portfolio labels and design contracts agree", () => {
   assert.match(read("scripts/ds-lint.cjs"), /if \(strict && groups.size\) process.exitCode = 1/);
   assert.match(JSON.parse(read("package.json")).scripts.prebuild, /node slopscore\/build\.mjs/);
 });
+
+test("progress is real and sound requires consent", () => {
+  const scan = read("components/slop/SlopScan.jsx");
+  assert.doesNotMatch(scan, /secs \/ EXPECT|step >= 3 && secs/);
+  assert.match(scan, /Math\.round\(at \/ STEPS\.length \* 100\)/);
+  assert.match(read("slopscore/src/api.js"), /stage = "save";\s*await send\(\{ t: "step", i: 4 \}\)/);
+  assert.match(read("lib/delight.js"), /return load\("sound", false\) === true/);
+});
+test("theme aliases and shared interaction tokens are scoped", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /\.band-light \{\s*--surface-page: var\(--page\);/);
+  assert.match(css, /--interaction-wipe-key:/);
+  assert.match(css, /--interaction-rim-hover:/);
+  assert.match(css, /--chrome-motion:/);
+});

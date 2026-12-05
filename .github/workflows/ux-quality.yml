@@ -1,0 +1,60 @@
+name: UX quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'scripts/**'
+      - 'slopscore/**'
+      - 'package*.json'
+      - '.github/workflows/ux-quality.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ux-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:ux
+      - run: node --test slopscore/test/*.test.js
+      - run: npm run build
+      - name: Install browser QA tools
+        run: |
+          npm install --no-save --package-lock=false playwright @axe-core/playwright serve
+          npx playwright install --with-deps chromium
+      - name: Serve exported site
+        run: |
+          ./node_modules/.bin/serve out -l 4173 > /tmp/ux-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:4173/ > /dev/null && exit 0; sleep 1; done
+          cat /tmp/ux-server.log
+          exit 1
+      - name: Browser accessibility and screenshot report
+        run: UX_STRICT=1 npm run audit:ux
+        continue-on-error: true
+      - name: Computed design system check
+        run: |
+          mkdir -p artifacts/ux
+          set -o pipefail
+          npm run lint:ds:strict -- / /services/ /work/ /about/ /resources/ /slop-score/ /book/ 2>&1 | tee artifacts/ux/design-system.txt
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-evidence
+          path: artifacts/ux/
+          if-no-files-found: warn
+          retention-days: 14
