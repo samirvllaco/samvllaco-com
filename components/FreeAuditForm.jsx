@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { EMAIL } from "../lib/site";
 import Swap from "./Swap";
+import { conversion } from "../lib/conversion";
 
 // Free audit form (owner, 27 Nov 2026). Posts to /api/audit, which emails Sam and keeps a copy in D1.
 // If the API is off, the visitor is offered the same note by email instead, so nothing is lost.
@@ -17,7 +18,7 @@ export default function FreeAuditForm() {
     try {
       const r = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { setSentTo(String(body.email || "")); setState("done"); return; }
+      if (r.ok && j.ok) { conversion("free_review_requested"); setSentTo(String(body.email || "")); setState("done"); return; }
       setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "url" ? "Add your product's address, like yoursite.com." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
       setState("error");
     } catch { setErr("fallback"); setState("error"); }
