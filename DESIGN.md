@@ -349,3 +349,12 @@ Resolve semantic aliases inside `.band-light` so text and surfaces follow the cu
 
 ### Motion and status accessibility (5 Dec 2026)
 Sound is opt-in, including Slop Score. Only run the existing homepage introduction for a first visit on an ordinary connection; deep links, reduced motion, data saver and slow connections bypass it. A keyboard or pointer interaction dismisses the intro. Scan progress is based on actual completed server milestones, not time-based fake completion. Announce the current stage once when it changes; do not announce the timer or decorative tips every second.
+
+
+### Productized service presentation (5 Dec 2026)
+
+Keep the public offer focused on UI/UX design and coding/development. A service card answers three questions in order: who it is for, what the buyer receives, and an example scope. Describe tangible files, working screens and handover, not unverified conversion promises. Label illustrative examples as example scope; keep measured proof in the existing case studies and client metrics. Preserve the existing project and trial terms in lib/plans.js and use the existing booking and free UX review routes. Do not invent pricing, delivery guarantees, availability or new disciplines.
+
+The free-tool and service-group art uses the nine transparent, scalable `*-spectral.svg` web illustrations in public/tools/thumb and public/media. Same 800×500 canvas, dark graphite glass, silver bevels, tiny cyan/blue/pink reflections and one restrained shadow. Reuse these assets across home, menus and the tools and service pages; do not create arbitrary per-page variants. The original WebP assets remain in the repository for rollback and comparison. The separately generated raster art requires binary upload and visual approval before replacing the SVGs. The AI sphere video remains the existing interactive AI identity; do not add new continuous animation loops to decoration.
+
+Test legibility on dark and white bands, card height consistency, keyboard and hover behavior, mobile widths, and actual production rendering before declaring visual QA complete.
