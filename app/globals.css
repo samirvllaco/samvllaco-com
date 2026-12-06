@@ -9077,8 +9077,8 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    2 Story card: articles (Writing, Insights). Open, no panel: a 16:9 cover (a designed image), category, title, line.
    3 Text card: no picture (services list, resources). Panel, 24px inside, title 20/500, muted text, blue hover.
    Menu tiles in the big menus are their own compact pattern and are not cards. */
-:root { --card-pad: 12px; --card-pad-text: 24px; --thumb-ratio: 4 / 3; --cover-ratio: 16 / 9; --card-title: 1.25rem; --card-line: .9375rem; }
-:root:root :is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a) { display: flex; flex-direction: column; gap: 0; padding: var(--card-pad); border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); text-decoration: none; }
+:root { --card-pad-media: 12px; --card-pad-text: 24px; --thumb-ratio: 4 / 3; --cover-ratio: 16 / 9; --card-title: 1.25rem; --card-line: .9375rem; }
+:root:root :is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a) { display: flex; flex-direction: column; gap: 0; padding: var(--card-pad-media); border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); text-decoration: none; }
 :root:root :is(.wc-media, .work-card .work-media, .wd-vis, .hres-thumb, .tl-thumb) { display: block; width: 100%; aspect-ratio: var(--thumb-ratio); border-radius: var(--r-inner); overflow: hidden; }
 :root:root :is(.wc-media, .work-card .work-media, .hres-thumb, .tl-thumb) > img { width: 100%; height: 100%; object-fit: cover; }
 :root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 20px 12px 12px; flex: 1; }
