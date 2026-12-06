@@ -11,6 +11,15 @@ const OPTIONS = [
 ];
 
 export default function Engagements({ standalone = false }) {
+  if (!standalone) return (
+    <section className="engagements engagement-compact stack" id="engagements" aria-labelledby="engagement-h">
+      <header><h2 id="engagement-h">Ways to <span className="t2">work with me</span></h2><p className="work-lede">Choose the kind of support that fits your product and your team.</p></header>
+      <ul className="engagement-simple">
+        {OPTIONS.map(o => <li key={o.id}><h3>{o.title}</h3><p>{o.fit}</p></li>)}
+      </ul>
+      <p className="engagement-note"><Link prefetch={false} href="/pricing/">Compare engagement options and pricing</Link></p>
+    </section>
+  );
   return (
     <section className="engagements stack" id="engagements" aria-labelledby={standalone ? undefined : "engagement-h"} aria-label={standalone ? "Engagement options" : undefined}>
       {standalone ? null : <header><h2 id="engagement-h">Choose how to <span className="t2">work with me</span></h2><p className="work-lede">Start small, get a fixed quote for a project, or keep a senior designer on your team.</p></header>}
