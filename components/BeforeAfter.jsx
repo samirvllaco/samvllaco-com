@@ -33,13 +33,23 @@ function Slider({ label, h, before, after, beforeAlt, afterAlt }) {
 export default function BeforeAfter() {
   const [tab, setTab] = useState(PAIRS[0].id);
   const cur = PAIRS.find((p) => p.id === tab);
+  const onTabKey = (e, index) => {
+    const next = e.key === "Home" ? 0 : e.key === "End" ? PAIRS.length - 1 : e.key === "ArrowRight" ? (index + 1) % PAIRS.length : e.key === "ArrowLeft" ? (index + PAIRS.length - 1) % PAIRS.length : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    const row = e.currentTarget.parentElement;
+    const item = row.children[next];
+    setTab(PAIRS[next].id);
+    item.focus({ preventScroll: true });
+    requestAnimationFrame(() => { if (item.isConnected) revealHorizontal(row, item); });
+  };
   return (
     <section className="eb-sec ba" aria-labelledby="ba-h">
       <div className="eb-cov-h"><h2 id="ba-h">Before and <span className="t2">after</span></h2><img className="eb-cov" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
       <p className="eb-why-lede"><b className="ba-promise">Same app. Same features. Better design decisions.</b> Four sample products in four niches. Left is the first AI draft, breaking every rule in DESIGN.md. Right is the same screen with the rules applied. <em className="scr">Drag to compare.</em></p>
       <div className="ba-tabs" role="tablist" aria-label="Pick a niche">
-        {PAIRS.map((p) => (
-          <button key={p.id} type="button" role="tab" id={`ba-t-${p.id}`} aria-selected={tab === p.id} aria-controls="ba-panel" onClick={e => { const item = e.currentTarget, row = item.parentElement; setTab(p.id); requestAnimationFrame(() => { if (item.isConnected) revealHorizontal(row, item); }); }} onFocus={e => { if (e.currentTarget.matches(":focus-visible")) revealHorizontal(e.currentTarget.parentElement, e.currentTarget, false); }}>{p.label}</button>
+        {PAIRS.map((p, index) => (
+          <button key={p.id} type="button" role="tab" tabIndex={tab === p.id ? 0 : -1} onKeyDown={e => onTabKey(e, index)} id={`ba-t-${p.id}`} aria-selected={tab === p.id} aria-controls="ba-panel" onClick={e => { const item = e.currentTarget, row = item.parentElement; setTab(p.id); requestAnimationFrame(() => { if (item.isConnected) revealHorizontal(row, item); }); }} onFocus={e => { if (e.currentTarget.matches(":focus-visible")) revealHorizontal(e.currentTarget.parentElement, e.currentTarget, false); }}>{p.label}</button>
         ))}
       </div>
       <div className="ba-list" id="ba-panel" role="tabpanel" aria-labelledby={`ba-t-${tab}`}>
