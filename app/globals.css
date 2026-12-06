@@ -9075,13 +9075,14 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
      A low panel with a hairline, 12px round a 4:3 thumbnail, then title (20/500), one muted line and the card link
      ("See the case study", "Open the tool"...), blue square hover. Owner picked "Panel, like home" and the text link.
    2 Story card: articles (Writing, Insights). Open, no panel: a 16:9 cover (a designed image), category, title, line.
-   3 Text card: no picture (services list, resources). Panel, 24px inside, title 20/500, muted text, blue hover.
+   3 Text card: no picture (services list, resources). Panel, 24px inside (16px on mobile), title 20/500, muted text, blue hover.
    Menu tiles in the big menus are their own compact pattern and are not cards. */
-:root { --card-pad-media: 12px; --card-pad-text: 24px; --thumb-ratio: 4 / 3; --cover-ratio: 16 / 9; --card-title: 1.25rem; --card-line: .9375rem; }
+:root { --card-pad-media: 12px; --card-pad-text: var(--card-pad); --card-media-title-gap: 16px; --thumb-ratio: 4 / 3; --cover-ratio: 16 / 9; --card-title: 1.25rem; --card-line: .9375rem; }
 :root:root :is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a) { display: flex; flex-direction: column; gap: 0; padding: var(--card-pad-media); border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); text-decoration: none; }
 :root:root :is(.wc-media, .work-card .work-media, .wd-vis, .hres-thumb, .tl-thumb) { display: block; width: 100%; aspect-ratio: var(--thumb-ratio); border-radius: var(--r-inner); overflow: hidden; }
 :root:root :is(.wc-media, .work-card .work-media, .hres-thumb, .tl-thumb) > img { width: 100%; height: 100%; object-fit: cover; }
-:root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 20px 12px 12px; flex: 1; }
+:root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) { display: grid; align-content: start; justify-items: start; gap: var(--gap-intro); padding: var(--card-media-title-gap) var(--card-pad-media) var(--card-pad-media); flex: 1; min-width: 0; }
+:root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) > .card-go { margin-top: calc(var(--gap-action) - var(--gap-intro)); }
 :root:root :is(.wc-t, .work-card .work-title, .wd-txt h3, .hres-t, .tl-body b) { margin: 0; font-size: var(--card-title); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
 :root:root :is(.wc-s, .work-card .work-sub, .wd-txt p, .hres-p, .tl-body em) { margin: 0; font-size: var(--card-line); line-height: 1.6; font-style: normal; color: var(--muted); }
 .card-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 24px; font-size: var(--card-line); font-weight: 500; color: var(--text); text-decoration: none; }
