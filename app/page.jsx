@@ -23,7 +23,6 @@ import HomeResources from "../components/HomeResources";
 import Fixes from "../components/Fixes";
 import Engagements from "../components/Engagements";
 import Solutions from "../components/Solutions";
-import { PROJECT_FROM, usd } from "../lib/plans";
 import HeroReviews from "../components/HeroReviews";
 import HeroShow from "../components/HeroShow";
 import { preload } from "react-dom";
@@ -119,7 +118,6 @@ export default function Home() {
           {/* Facts with icons and one clear order (Loom feedback, 4 Dec 2026: "better icons and better hierarchy"): a filled
               icon tile, the fact in full ink, its label quiet under it. */}
           {/* The facts strip under the buttons is gone (owner, 4 Dec 2026: "remove this, it's too cluttered"). */}
-          <p className="hero-price-note">Projects from {usd(PROJECT_FROM)} · <Link href="/pricing/" prefetch={false}>View pricing</Link></p>
           <div className="hero-proof">
             <p className="hero-award"><span>Independent</span><span>Design and development</span></p>
             <i className="hp-div" aria-hidden="true" />
