@@ -22,8 +22,8 @@ export const metadata = {
   ...share({ title: "About Sam Vllaco, Product Designer", description: "10 years designing SaaS, AI, fintech and health products. One designer from first call to handover.", url: "/about/" }),
 };
 
-const AB = "#62c1fd";
-// Highlights are plain grey (owner, 30 Nov 2026: "this highlight is off, use simple grayscale"); underlines keep the blue.
+const AB = "chrome";
+// Highlights stay neutral; About underlines use the shared silver chrome material.
 const HL = "var(--gray-500)"; // grey highlight token (DESIGN.md › Color)
 const PARTS = [
   { id: "who", mark: { p: "people still don't get it", type: "highlight", color: HL }, a: "Who", b: "I am", d: "M0 0ZM7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z", text: "I'm Samir Vllaco, Sam online. I've designed for clients for more than 10 years, and most founders call me at the same moment: the product works, but people still don't get it. I make it clear first, then I make it feel good to use. 573 clients and over 10,000 screens later, that is still the part of the job I like most.", note: "Glad you found me." },

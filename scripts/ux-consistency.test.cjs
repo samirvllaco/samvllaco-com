@@ -315,3 +315,15 @@ test("mobile AI compacts the empty state without focusing an editable control on
   assert.match(ui, /if \(mobile\) \{\s*\/\/ Focus a non-editable control:[^\n]*\n\s*el\.querySelector\("\.ask-x"\)\?\.focus/);
   assert.match(read("scripts/ux-browser.cjs"), /mobile-ai-compact/);
 });
+
+
+test("footer wall reveal stays opaque and About uses opt-in chrome accents", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /\.site-footer:has\(\.wall\) > \.wrap::after \{\s*display: block;/);
+  assert.match(read("components/FootParallax.jsx"), /panel\.getBoundingClientRect\(\)\.top - offset/);
+  assert.match(css, /--footer-row-space: 24px/);
+  assert.match(read("app/about/page.jsx"), /const AB = "chrome"/);
+  assert.match(read("components/MarkerText.jsx"), /s\.color === "chrome"/);
+  assert.doesNotMatch(css, /\.ab-text span\.is-now \{ color: var\(--blue-300\)/);
+  assert.match(read("scripts/ux-motion.cjs"), /footer-about-chrome/);
+});
