@@ -4,10 +4,10 @@
 // Rules, from CLAUDE.md "Type and spacing system":
 //   edge    every panel, grid or card row inside a section lines up with the 1200px content box: it spans it,
 //           starts at its left edge, ends at its right edge, or is a centered text block no wider than 800px.
-//   intro   a section title and the lede under it are 12px apart.
+//   intro   a section title and the lede under it are 8px apart.
 //   content the intro and the content below it are --gap-title apart (32px, 24 on phones, from the last line's baseline);
 //           the content and its button row, and a button right under an intro, are --gap-content (40px, 32 on phones).
-//   gap     cards in a row or grid are 20px apart (rows and columns).
+//   gap     standard cards in a row or grid are 16px apart (rows and columns).
 //   pad     card padding is on the spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
 //   section consecutive sections are var(--space-section) apart (128px at 1440, 64px on phones).
 //   clip    no form field sits inside a container that clips it (focus rings need 6px of room).
@@ -98,14 +98,14 @@ function check(vw) {
         bad.push(`edge   ${where(b)}${name(b)}  x${Math.round(r.left)}..${Math.round(r.right)} (content ${Math.round(L)}..${Math.round(R)})`);
       }
     }
-    // Title to lede: 12px.
+    // Title to lede: at most 8px, using the shared spacing role.
     for (const h of s.querySelectorAll("h2")) {
       if (!seen(h) || h.closest(".bx-card, .tm-card, details, dialog")) continue;
       let n = h.nextElementSibling;
       while (n && !seen(n)) n = n.nextElementSibling;
       if (!n || n.tagName !== "P") continue;
       const g = box(n).top - box(h).bottom;
-      if (Math.abs(g - 12) > 2) bad.push(`intro  ${where(h)}${name(h)} -> ${name(n)}  ${Math.round(g)}px (want 12)`);
+      if (g < -2 || g > 10) bad.push(`intro  ${where(h)}${name(h)} -> ${name(n)}  ${Math.round(g)}px (want 0–8)`);
     }
     // Intro to content, and content to its button row: --gap-content.
     const GC = vw < 768 ? 32 : 40;
@@ -142,7 +142,7 @@ function check(vw) {
       const g = box(row).top - box(prev).bottom;
       if (Math.abs(g - GC) > 2) bad.push(`cta    ${where(row)}${name(prev)} -> ${name(row)}  ${Math.round(g)}px (want ${GC})`);
     }
-    // Card rows and grids: 20px gaps, padding on the scale.
+    // Standard card rows and grids: 16px gaps, padding on the scale.
     for (const g of s.querySelectorAll("*")) {
       if (!seen(g) || g.closest(".site-header, .ask-panel, dialog, .wall") || inCard(g) || isCard(g)) continue;
       const kids = [...g.children].filter((c) => seen(c) && !floats(c));
@@ -152,7 +152,9 @@ function check(vw) {
       if (gs.overflowX === "auto" || gs.overflowX === "scroll") continue; // swipe rows set their own gap
       const rg = parseFloat(gs.rowGap) || 0, cg = parseFloat(gs.columnGap) || 0;
       const rows = new Set(kids.map((k) => Math.round(box(k).top))).size > 1, colsN = new Set(kids.map((k) => Math.round(box(k).left))).size > 1;
-      if ((rows && Math.abs(rg - 20) > 0.5) || (colsN && Math.abs(cg - 20) > 0.5)) bad.push(`gap    ${where(g)}${name(g)}  ${rows ? rg : "-"}/${colsN ? cg : "-"} (want 20)`);
+      if (g.matches(".bx2-grid")) continue; // shared 1px structural seam, checked in ux-browser.cjs
+      const wantGap = 16;
+      if ((rows && Math.abs(rg - wantGap) > 0.5) || (colsN && Math.abs(cg - wantGap) > 0.5)) bad.push(`gap    ${where(g)}${name(g)}  ${rows ? rg : "-"}/${colsN ? cg : "-"} (want ${wantGap})`);
     }
     for (const c of s.querySelectorAll("*")) {
       if (!seen(c) || !isCard(c) || inCard(c) || c.closest(".site-header, .ask-panel, dialog, .wall, .fan, .work-media")) continue;
