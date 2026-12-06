@@ -142,6 +142,20 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
             });
             if (f) { focus.push(f); if (f.hidden) add("hidden-keyboard-focus", f); }
           }
+          if (route === "/") {
+            try {
+              const design = page.locator(".bx2 .dp2-btn");
+              const radius = page.locator(".bx2 .bp2-ruler input");
+              await radius.scrollIntoViewIfNeeded();
+              await radius.focus();
+              await radius.press("Home");
+              await page.waitForFunction(() => document.querySelector(".bx2 .dp2-btn")?.style.borderRadius === "0px");
+              await radius.press("End");
+              await page.waitForFunction(() => document.querySelector(".bx2 .dp2-btn")?.style.borderRadius === "24px");
+              if ((await design.getAttribute("aria-pressed")) !== "true") add("bento-sync-selection", "Radius change did not select the design button");
+              metrics.bentoSync = true;
+            } catch (e) { metrics.bentoSync = false; add("bento-sync", String(e.message)); }
+          }
           for (const e of errors) add("page-error", e);
           report.pages.push({ route, width, screenshot: file, metrics, focus, issueCount: issues.length });
         } catch (e) { add("audit-failed", String(e.message)); report.pages.push({ route, width, issueCount: issues.length }); }
