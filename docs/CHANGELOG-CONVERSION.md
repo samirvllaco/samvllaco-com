@@ -66,3 +66,8 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Finding: assumption. The $5,000 plan sat above Designjoy at $4,995 and the same level as Eleken's full-time plan; $3,500 sits under both. No measured data on monthly plan interest was readable in this session.
 - Expected outcome: more clicks on `/book/?offer=monthly` and more monthly plan inquiries.
 - Judged by: `booking_clicked` and `contact_submitted` events from pages that link to the monthly offer, 30 and 90 days after 6 Dec 2026. Revenue is not measured, so average project value cannot be judged.
+
+## 2026-12-06 Phone carousels on home and one picture per card
+- Change: on phones the home "What do you need to solve?" cards and the "Free tools to improve your product" cards are one swipeable row (next card peeks in) instead of a long stack. The "Fix confusing UX" card now uses the glass lens picture, because the free audit picture was shown twice on the home page.
+- Expected outcome: less scrolling before the tools and the contact steps on phones, and more taps on the second and third card.
+- Judged by: `tool_open`, `audit_start` and `cta_click` page counts for `/` on phones, compared over 30 days after 6 Dec 2026. Per-device numbers are not measured, so the whole-page counts are the only read. No result yet.
