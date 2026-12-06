@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const { tool: id } = await params;
   const t = hireTool(id);
   if (!t) return {};
-  const title = `Hire a ${t.tool} Designer: What You Get, What It Costs`;
+  const title = `Hire a ${t.tool} Designer: Scope and Cost`;
   const description = `Hire a ${t.tool} designer to redesign your ${t.tool} app without a rebuild. What changes, what it costs and the rules file that stays behind.`;
   const url = `/hire/${id}/`;
   return { title, description, alternates: { canonical: url }, ...share({ title: `${title} | Sam Vllaco`, description, url }) };

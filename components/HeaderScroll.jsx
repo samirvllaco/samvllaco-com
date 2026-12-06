@@ -13,7 +13,21 @@ export default function HeaderScroll() {
   useEffect(() => {
     const root = document.documentElement;
     let raf = 0, on = null, end = null, dark = null, lastY = window.scrollY, down = null;
-    const update = () => { raf = 0; const y = window.scrollY; if (Math.abs(y - lastY) > 6) { const d = y > lastY && y > 90; if (d !== down) { down = d; root.classList.toggle("is-down", d); } lastY = y; } root.classList.toggle("is-up", down === false && y > 0); const v = window.scrollY > (on ? 40 : 90); if (v !== on) { on = v; root.classList.toggle("is-scrolled", v); if (!v) measure(); }  let d = false; for (const el of document.querySelectorAll(".site-footer, .book-band, .dark-island")) { const r = el.getBoundingClientRect(); if (r.top <= 64 && r.bottom > 40 && r.width > window.innerWidth * .8) { d = true; break; } } if (d !== dark) { dark = d; root.classList.toggle("on-dark", d); } const e = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 220; if (e !== end) { end = e; root.classList.toggle("is-end", e); } };
+    // Reads first, writes after (speed pass, 6 Dec 2026): a class toggled on <html> and a layout read in the same frame forced a
+    // full style recalculation each time, about 1 s of main thread on a throttled phone at load.
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      let d = false;
+      for (const el of document.querySelectorAll(".site-footer, .book-band, .dark-island")) { const r = el.getBoundingClientRect(); if (r.top <= 64 && r.bottom > 40 && r.width > window.innerWidth * .8) { d = true; break; } }
+      const e = window.innerHeight + y >= document.documentElement.scrollHeight - 220;
+      if (Math.abs(y - lastY) > 6) { const dn = y > lastY && y > 90; if (dn !== down) { down = dn; root.classList.toggle("is-down", dn); } lastY = y; }
+      root.classList.toggle("is-up", down === false && y > 0);
+      const v = y > (on ? 40 : 90);
+      if (v !== on) { on = v; root.classList.toggle("is-scrolled", v); if (!v) measure(); }
+      if (d !== dark) { dark = d; root.classList.toggle("on-dark", d); }
+      if (e !== end) { end = e; root.classList.toggle("is-end", e); }
+    };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     // The header keeps the height it had at load while it collapses into pills, so the page under it never moves
     // (CLS fix, 28 Nov 2026: the top note and the row shrinking by 43px counted as a layout shift on every page).
@@ -34,13 +48,19 @@ export default function HeaderScroll() {
     brand?.addEventListener("pointerenter", hoverBrand);
     brand?.addEventListener("focus", focusBrand);
 
-    const measure = () => {
+    // One measurement per frame however many callers ask (mount, fonts, resize, page change, back to top). Under 1261px the header
+    // is not pinned to --head-h, so it is read as it is; above, the pin is lifted for the read only. --head-h is written only when it changes.
+    let mRaf = 0;
+    const read = () => {
+      mRaf = 0;
       if (!hd || root.classList.contains("is-scrolled")) return;
-      root.style.removeProperty("--head-h");
-      root.classList.add("head-measure");
-      root.style.setProperty("--head-h", `${hd.offsetHeight}px`);
-      root.classList.remove("head-measure");
+      const pinned = matchMedia("(min-width: 1261px)").matches;
+      if (pinned) root.classList.add("head-measure");
+      const h = `${hd.offsetHeight}px`;
+      if (pinned) root.classList.remove("head-measure");
+      if (root.style.getPropertyValue("--head-h") !== h) root.style.setProperty("--head-h", h);
     };
+    const measure = () => { if (!mRaf) mRaf = requestAnimationFrame(read); };
     remeasure = measure;
     measure();
     document.fonts?.ready.then(measure);
@@ -53,7 +73,7 @@ export default function HeaderScroll() {
     const live = () => { root.classList.add("is-live"); ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.removeEventListener(e, live)); };
     if (window.scrollY > 0) live(); else ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.addEventListener(e, live, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { clearTimeout(hoverT); row?.removeEventListener("pointerenter", navEnter); row?.removeEventListener("pointerleave", navLeave); root.classList.remove("nav-hover"); brand?.removeEventListener("pointerenter", hoverBrand); brand?.removeEventListener("focus", focusBrand); remeasure = () => {}; window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down", "is-up"); };
+    return () => { cancelAnimationFrame(mRaf); clearTimeout(hoverT); row?.removeEventListener("pointerenter", navEnter); row?.removeEventListener("pointerleave", navLeave); root.classList.remove("nav-hover"); brand?.removeEventListener("pointerenter", hoverBrand); brand?.removeEventListener("focus", focusBrand); remeasure = () => {}; window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down", "is-up"); };
   }, []);
   // A page can change what the header shows (the Slop Score result hides the nav and the top note), so the kept height
   // is measured again on every page change; it carried the short result header to the next page (owner, 2 Dec 2026:

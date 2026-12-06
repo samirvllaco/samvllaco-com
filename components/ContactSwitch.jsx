@@ -8,6 +8,8 @@ import { conversion } from "../lib/conversion";
 // The same choices as the Cal.com booking form, so a message carries what a booking would.
 const NEEDS = ["SaaS product design or redesign", "Fractional design partnership", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Conversion and growth", "UX audit", "Accessibility (EAA)", "Other"];
 const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"];
+// Self-reported attribution (owner, 6 Dec 2026, from the AEO video: ask "How did you hear about me?"). Optional, kept in the email and message text.
+const HEARD = ["Google", "ChatGPT, Claude or another AI", "Reddit or Quora", "X or LinkedIn", "A friend", "Other"];
 
 // "Book a call" or "Send message" on /book/ (owner, 28 Nov 2026: "add a book a call and send message switch so they can
 // message us on the contact form as well"). The calendar stays the default; the message goes to /api/message, which
@@ -87,7 +89,7 @@ export default function ContactSwitch({ call, aside }) {
               <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
               <label className="fa-f fa-wide"><span>Company or product <em>Optional</em></span><input className="sx-input" name="company" placeholder="Company name or yoursite.com" maxLength={200} /></label>
               <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, what is your biggest challenge, and what would success look like?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
-              <details className="fa-wide contact-options"><summary>Project scope, budget and timeline (optional)</summary>
+              <details className="fa-wide contact-options"><summary>Project scope, budget, timeline and how you found me (optional)</summary>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>What do you need? <em>Optional</em></legend>
                 <div className="cs-chips">{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>)}</div>
@@ -99,6 +101,10 @@ export default function ContactSwitch({ call, aside }) {
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>Timeline <em>Optional</em></legend>
                 <div className="cs-chips">{TIMES.map((n) => <label key={n} className="cs-chip"><input type="radio" name="timeline" value={n} /><span>{n}</span></label>)}</div>
+              </fieldset>
+              <fieldset className="fa-f fa-wide cs-set">
+                <legend>How did you hear about me? <em>Optional</em></legend>
+                <div className="cs-chips">{HEARD.map((n) => <label key={n} className="cs-chip"><input type="radio" name="heard" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
               </details>
               <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>

@@ -11,7 +11,7 @@ export default function DotGlobe() {
     const cv = ref.current; if (!cv) return;
     const ctx = cv.getContext("2d"); if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, stop = null, on = false; const t0 = performance.now();
+    let w = 0, h = 0, stop = null, on = false, dirty = true, ink = "white", inkAt = -1e5; const t0 = performance.now();
     const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
     // Reads as a solid ball (owner, 2 Dec 2026: "keep globe same but make it more 3D and noticeable that it is 3D"): a dark
     // body lit from the top left with a soft monochrome rim, the far side's dots faint through it, front dots that grow and
@@ -20,7 +20,9 @@ export default function DotGlobe() {
     const draw = (now) => {
       const lon = -10 + ((now - t0) / 1000) * 4, c0 = 24 * RAD, R = w * 0.46, cx = w / 2, cy = h / 2;
       ctx.clearRect(0, 0, w, h);
-      const ink = getComputedStyle(cv).getPropertyValue("--white").trim() || "white";
+      // The colour is read about once a second, not on every frame (a computed style read each frame forced style work).
+      const wall = performance.now();
+      if (wall - inkAt > 1000) { ink = getComputedStyle(cv).getPropertyValue("--white").trim() || "white"; inkAt = wall; }
       const pts = [];
       for (let i = 0; i < DOTS.length; i++) {
         const p = DOTS[i][0] * RAD, l = (DOTS[i][1] - lon) * RAD;
@@ -60,9 +62,11 @@ export default function DotGlobe() {
     };
     // Turns on the shared GSAP clock (lib/motion.js loop) while on screen (owner, 28 Nov 2026, GSAP "do all").
     const run = (go) => { if (go && !stop) stop = loop(draw); if (!go && stop) { stop(); stop = null; } };
-    size(); draw(performance.now());
-    const ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(cv);
-    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; run(on && !reduce); }); io.observe(cv);
+    // Nothing is measured or drawn on load (speed pass, 6 Dec 2026: the first frame cost about 300 ms on a throttled phone while
+    // the card is far below the first screen). It sizes and draws the first frame when it comes within 200px of the screen.
+    const first = () => { size(); dirty = false; inkAt = -1e5; draw(performance.now()); };
+    const ro = new ResizeObserver(() => { dirty = true; if (on) first(); }); ro.observe(cv);
+    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && dirty) first(); run(on && !reduce); }, { rootMargin: "200px" }); io.observe(cv);
     return () => { run(false); ro.disconnect(); io.disconnect(); };
   }, []);
   return <canvas ref={ref} className="dg" aria-hidden="true" />;

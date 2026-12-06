@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const { term: id } = await params;
   const t = term(id);
   if (!t) return {};
-  const title = `${t.term}: Definition, Example and Rule`;
+  const title = `${t.term}: Definition and Example`;
   const description = short(t.def + " " + t.rule);
   const url = `/glossary/${id}/`;
   return { title, description, alternates: { canonical: url }, ...share({ title: `${title} | Sam Vllaco`, description, url }) };

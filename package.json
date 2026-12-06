@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
+    "postbuild": "node scripts/seo-check.cjs",
+    "lint:seo": "node scripts/seo-check.cjs",
     "prebuild": "node slopscore/build.mjs && node scripts/llms-full.mjs && node scripts/ds-css.cjs && node scripts/icons-check.cjs && node scripts/ask-pages.cjs",
     "lint:ds": "node scripts/charts.test.cjs && node scripts/ds-css.cjs && node scripts/ds-lint.cjs",
     "lint:ds:strict": "node scripts/charts.test.cjs && node scripts/ds-css.cjs && node scripts/ds-lint.cjs --strict",

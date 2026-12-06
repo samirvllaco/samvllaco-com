@@ -16,31 +16,35 @@ export default function WorkLoop({ items }) {
   useEffect(() => {
     const t = track.current;
     if (!t || n < 2) return undefined;
-    const span = () => (t.children[n] ? t.children[n].offsetLeft - t.children[0].offsetLeft : 0);
-    // Start on the middle copy so the row can move both ways from the first frame.
-    const start = () => { const s = span(); if (s) t.scrollLeft = s; };
-    start();
-    const wrap = () => {
-      if (t.matches(":focus-within")) return;
-      const s = span(); if (!s) return;
-      if (t.scrollLeft < s * 0.5) t.scrollLeft += s;
-      else if (t.scrollLeft > s * 1.5) t.scrollLeft -= s;
+    // Set up when the row nears the screen, not on load: reading its widths and moving the scroll forced a layout while the
+    // first screen was still hydrating (speed pass, 6 Dec 2026). Before that it simply shows its first copy.
+    let stop = () => {};
+    const init = () => {
+      const span = () => (t.children[n] ? t.children[n].offsetLeft - t.children[0].offsetLeft : 0);
+      // Start on the middle copy so the row can move both ways from the first frame.
+      const s = span(); if (s) t.scrollLeft = s;
+      const wrap = () => {
+        if (t.matches(":focus-within")) return;
+        const w = span(); if (!w) return;
+        if (t.scrollLeft < w * 0.5) t.scrollLeft += w;
+        else if (t.scrollLeft > w * 1.5) t.scrollLeft -= w;
+      };
+      t.addEventListener("scroll", wrap, { passive: true });
+      let previousWidth = span();
+      const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
+        const width = span();
+        if (!width || width === previousWidth) return;
+        const position = previousWidth ? t.scrollLeft / previousWidth : 1;
+        previousWidth = width;
+        t.scrollLeft = width * position;
+      }) : null;
+      ro?.observe(t);
+      stop = () => { ro?.disconnect(); t.removeEventListener("scroll", wrap); };
     };
-    t.addEventListener("scroll", wrap, { passive: true });
-    let previousWidth = span();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
-      const width = span();
-      if (!width || width === previousWidth) return;
-      const position = previousWidth ? t.scrollLeft / previousWidth : 1;
-      previousWidth = width;
-      t.scrollLeft = width * position;
-    }) : null;
-    ro?.observe(t);
-
-    return () => {
-      ro?.disconnect();
-      t.removeEventListener("scroll", wrap);
-    };
+    if (typeof IntersectionObserver === "undefined") { init(); return () => stop(); }
+    const io = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) { io.disconnect(); init(); } }, { rootMargin: "300px 0px" });
+    io.observe(t);
+    return () => { io.disconnect(); stop(); };
   }, [n]);
 
   const all = n > 1 ? [...items, ...items, ...items] : items;

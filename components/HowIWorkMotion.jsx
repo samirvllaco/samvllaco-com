@@ -162,7 +162,12 @@ export default function HowIWorkMotion() {
       return () => button.removeEventListener("click", c);
     });
     const resize = () => { centre(); on(); };
-    loadGsap().then((gs) => { if (disposed || !gs) return; g = gs; cur = -2; update(); centre(); }).catch(() => {});
+    // GSAP is only needed on wide, tall screens (the pinned scroll); on a phone it used to load here and run a set of zero-length
+    // tweens that read computed styles (about 250 ms on a throttled phone, speed pass 6 Dec 2026).
+    const needGsap = () => { if (g || disposed) return; loadGsap().then((gs) => { if (disposed || !gs) return; g = gs; cur = -2; update(); centre(); }).catch(() => {}); };
+    if (mq.matches) needGsap();
+    const onMq = () => { if (mq.matches) needGsap(); else on(); };
+    mq.addEventListener?.("change", onMq);
     centre();
     update();
     window.addEventListener("scroll", on, { passive: true });
@@ -181,8 +186,8 @@ export default function HowIWorkMotion() {
     const onHide = () => { if (!hraf) hraf = requestAnimationFrame(hide); };
     window.addEventListener("scroll", onHide, { passive: true });
     window.addEventListener("scrollend", onHide);
-    hide();
-    return () => { disposed = true; if (g) { g.killTweensOf([rail, hl, ...cards, ...hw.querySelectorAll(".hw-shot > .hx, .hw-tt, .hw-td, .hw-steps li > b, .hw-steps li > span, .hw-btnw")].filter(Boolean)); } clicks.forEach((f) => f()); window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); window.removeEventListener("scroll", onHide); window.removeEventListener("scrollend", onHide); cancelAnimationFrame(raf); cancelAnimationFrame(hraf); clearTimeout(idle); ro?.disconnect(); takeOver(false); doc.classList.remove("hw-hide"); };
+    onHide();
+    return () => { disposed = true; mq.removeEventListener?.("change", onMq); if (g) { g.killTweensOf([rail, hl, ...cards, ...hw.querySelectorAll(".hw-shot > .hx, .hw-tt, .hw-td, .hw-steps li > b, .hw-steps li > span, .hw-btnw")].filter(Boolean)); } clicks.forEach((f) => f()); window.removeEventListener("scroll", on); window.removeEventListener("resize", resize); window.removeEventListener("scroll", onHide); window.removeEventListener("scrollend", onHide); cancelAnimationFrame(raf); cancelAnimationFrame(hraf); clearTimeout(idle); ro?.disconnect(); takeOver(false); doc.classList.remove("hw-hide"); };
   }, []);
   return null;
 }

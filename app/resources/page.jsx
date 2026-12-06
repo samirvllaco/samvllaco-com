@@ -12,7 +12,7 @@ import { DIR, DIR_CATS } from "../../lib/directory";
 const description = `${DIR.length} free design resources picked by a product designer: Figma plugins, tools, icons, illustrations, design systems and inspiration, plus my own prompts and ebook.`;
 
 export const metadata = {
-  title: { absolute: `Best Free UI/UX Design Resources (2026): ${DIR.length} Tools, Plugins and Kits` },
+  title: { absolute: `Best Free UI/UX Design Resources (2026): ${DIR.length} Picks` },
   description,
   alternates: { canonical: "/resources/" },
   ...share({ title: "Resources | Sam Vllaco", description, url: "/resources/" }),

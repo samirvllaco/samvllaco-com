@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   const { type: id } = await params;
   const d = dashboard(id);
   if (!d) return {};
-  const title = `${d.name} Design: Metrics and Layout`;
+  const title = `${d.name}: Metrics and Layout`;
   const description = `${d.name} design: the six metrics to show, a three-row layout that works and a copy-paste prompt to build it.`;
   const url = `/dashboards/${id}/`;
   return { title, description, alternates: { canonical: url }, ...share({ title: `${title} | Sam Vllaco`, description, url }) };

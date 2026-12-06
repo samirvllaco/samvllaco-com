@@ -7,7 +7,7 @@ import ToolCta from "../../../components/tools/ToolCta";
 import DesignMdGen from "../../../components/tools/DesignMdGen";
 
 export const metadata = {
-  title: "DESIGN.md Generator for Claude Code, Cursor and Lovable",
+  title: "DESIGN.md Generator for Claude Code and Cursor",
   description: "Free DESIGN.md generator. Pick your product type, brand color, font and corners, and copy a DESIGN.md your AI coding tool follows on every screen.",
   alternates: { canonical: "/tools/design-md-generator/" },
 };

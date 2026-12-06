@@ -8,7 +8,7 @@ import { SITE } from "../../lib/site";
 import { share } from "../../lib/seo";
 
 // Glossary hub (29 Nov 2026): every term with its one-line definition.
-const TITLE = "UI/UX Design Glossary: Terms Explained in Plain Words";
+const TITLE = "UI/UX Design Glossary: Terms in Plain Words";
 const DESC = `${GLOSSARY.length} UI/UX design terms explained in plain words, each with an example and the rule I use: empty states, design tokens, spacing scale, contrast ratio and more.`;
 export const metadata = { title: TITLE, description: DESC, alternates: { canonical: "/glossary/" }, ...share({ title: `${TITLE} | Sam Vllaco`, description: DESC, url: "/glossary/" }) };
 const FAQ = [

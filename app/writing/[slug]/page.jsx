@@ -101,8 +101,8 @@ export default async function Article({ params }) {
                 <span><b>Sam Vllaco</b><span>UI/UX and product designer</span></span>
               </Link>
               <p className="art-by-facts">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0ZM6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z" /></svg><time dateTime={p.published}>{fmt(p.published)}</time></span>
-                {p.modified && p.modified !== p.published ? <span className="art-upd">Updated <time dateTime={p.modified}>{fmt(p.modified)}</time></span> : null}
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0ZM6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z" /></svg>Last updated <time dateTime={p.modified || p.published}>{fmt(p.modified || p.published)}</time></span>
+                {p.modified && p.modified !== p.published ? <span className="art-upd">Published <time dateTime={p.published}>{fmt(p.published)}</time></span> : null}
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0ZM12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" /></svg>{p.minutes} min read</span>
               </p>
             </div>

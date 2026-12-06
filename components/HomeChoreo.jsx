@@ -42,9 +42,10 @@ export default function HomeChoreo() {
     };
     const wait = [];
     const mark = (el, kind, d) => { el.setAttribute("data-ch", kind); el.style.setProperty("--chd", `${d}ms`); };
-    SECS.forEach((c) => {
-      const sec = root.querySelector(c.s);
-      if (!sec || sec.getBoundingClientRect().top < innerHeight) return;
+    // All positions are read before any mark is written: a read after a write forced a layout per section on load (speed pass, 6 Dec 2026).
+    const found = SECS.map((c) => { const sec = root.querySelector(c.s); return sec ? [c, sec, sec.getBoundingClientRect().top] : null; }).filter(Boolean);
+    found.forEach(([c, sec, top]) => {
+      if (top < innerHeight) return;
       let t = 200;
       if (c.lead) { const l = sec.querySelector(c.lead); if (l) mark(l, "lead", 0); }
       if (c.sup) sec.querySelectorAll(c.sup).forEach((el) => mark(el, "sup", 120));

@@ -850,7 +850,7 @@ export async function handleMessage(ctx) {
     if (b.website2) return json({ ok: true });
     const name = clip(b.name, 80), email = clip(b.email, 200).toLowerCase(), company = clip(b.company, 200), message = String(b.message ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").trim().slice(0, 4000);
     // Optional, so writing feels safer than booking a call (owner, 28 Nov 2026): what they need, a budget, a timeline.
-    const needs = clip(Array.isArray(b.needs) ? b.needs.join(", ") : b.needs, 400), budget = clip(b.budget, 60), timeline = clip(b.timeline, 60);
+    const needs = clip(Array.isArray(b.needs) ? b.needs.join(", ") : b.needs, 400), budget = clip(b.budget, 60), timeline = clip(b.timeline, 60), heard = clip(b.heard, 60);
     if (!EMAIL.test(email)) return fail("email");
     if (message.trim().length < 10) return fail("message");
     if (!env.DB && !mailReady(env)) return fail("unavailable", 422);
@@ -862,10 +862,10 @@ export async function handleMessage(ctx) {
     if (env.DB) {
       await ensureSchema(env);
       try {
-        await env.DB.prepare("INSERT INTO messages (id, name, email, company, needs, budget, timeline, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, name, email, company, needs, budget, timeline, message, at).run();
+        await env.DB.prepare("INSERT INTO messages (id, name, email, company, needs, budget, timeline, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, name, email, company, needs, budget, timeline, heard ? `Heard about me from: ${heard}\n\n${message}` : message, at).run();
       } catch {
         // A messages table made before the optional fields existed: keep them inside the message instead.
-        const extra = [needs && `Needs: ${needs}`, budget && `Budget: ${budget}`, timeline && `Timeline: ${timeline}`].filter(Boolean).join("\n");
+        const extra = [needs && `Needs: ${needs}`, budget && `Budget: ${budget}`, timeline && `Timeline: ${timeline}`, heard && `Heard about me from: ${heard}`].filter(Boolean).join("\n");
         await env.DB.prepare("INSERT INTO messages (id, name, email, company, message, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, name, email, company, extra ? `${extra}\n\n${message}` : message, at).run();
       }
     }
@@ -878,6 +878,7 @@ export async function handleMessage(ctx) {
         needs ? `Needs: ${e(needs)}` : "",
         budget ? `Budget: ${e(budget)}` : "",
         timeline ? `Timeline: ${e(timeline)}` : "",
+        heard ? `Heard about me from: ${e(heard)}` : "",
         `${e(message).replace(/\n/g, "<br>")}`,
         "Reply to this email to answer them directly.",
       ].filter(Boolean), email);
