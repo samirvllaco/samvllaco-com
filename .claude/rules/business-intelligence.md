@@ -21,3 +21,4 @@ Optimize for qualified clients and revenue, not traffic alone.
 - Not measured: revenue and order values, average project value, Google Search Console, Core Web Vitals, unique visitors and sessions, and visitors who send Do Not Track or Global Privacy Control. Never fill these in.
 - The read token is `ANALYTICS_READ_TOKEN`, separate from `ADMIN_TOKEN` (which opens lead and email lists). Never use or ask for `ADMIN_TOKEN` here, and never put a token in chat, a file or git.
 - Record each significant change in `docs/CHANGELOG-CONVERSION.md` with its date, the expected outcome and the metric and window that will judge it.
+- Sam reads the same numbers on `/admin/analytics/` (admin token, the one `/admin/scans/` uses; route `admin/analytics` in `slopscore/src/api.js`). It is Sam's view, not Claude's: Claude reads through the read-only token only.

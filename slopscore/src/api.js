@@ -460,6 +460,8 @@ async function analyticsSummary(env, request) {
     out.pages[name] = [...byPath.values()].map((o) => ({ ...o, views: o.site_page_viewed || 0, booking_clicks: o.booking_started || 0, booking_click_rate_pct: o.site_page_viewed ? Math.round(((o.booking_started || 0) / o.site_page_viewed) * 1000) / 10 : null })).sort((a, b) => b.views - a.views).slice(0, 25);
     out.sources[name] = { visits_with_source_data: entries.reduce((n, r) => n + r.n, 0), direct: (entries.find((r) => r.ref === "") || {}).n || 0, referrers: entries.filter((r) => r.ref).map((r) => ({ host: r.ref, visits: r.n })) };
   }
+  const dRows = await run("SELECT substr(created_at, 1, 10) d, type, COUNT(*) n FROM events WHERE created_at >= ? AND created_at < ? AND type IN ('site_page_viewed','booking_started','booking_submitted') GROUP BY d, type", win.current[0], win.current[1]);
+  out.daily = Array.from({ length: days }, (_, i) => { const day = iso(now - (days - 1 - i) * 864e5).slice(0, 10), g = (t) => (dRows.find((r) => r.d === day && r.type === t) || {}).n || 0; return { day, views: g("site_page_viewed"), booking_clicks: g("booking_started"), booking_submitted: g("booking_submitted") }; });
   out.change_pct = { events: Object.fromEntries(CONVERSION_TYPES.map((t) => [t, pct(out.events.current[t], out.events.previous[t])])), submissions: Object.fromEntries(FORMS.map(([k]) => [k, pct(out.submissions.current[k], out.submissions.previous[k])])) };
   const [first] = await run("SELECT MIN(created_at) a FROM events"), [firstPath] = await run("SELECT MIN(created_at) a FROM events WHERE path IS NOT NULL"), [firstRef] = await run("SELECT MIN(created_at) a FROM events WHERE ref IS NOT NULL");
   out.coverage = { events_since: (first && first.a) || null, page_paths_since: (firstPath && firstPath.a) || null, referrers_since: (firstRef && firstRef.a) || null, not_measured: ["revenue and order values", "average project value", "Google Search Console clicks and queries", "Core Web Vitals", "unique visitors and sessions", "visitors who set Do Not Track or Global Privacy Control"], note: "Events are anonymous counts. A window before page_paths_since has no per-page numbers. Visits = first page views of a visit (the visits_with_source_data figure). Treat small counts as noise." };
@@ -510,6 +512,7 @@ export async function handleApi(ctx) {
       if (path === "admin/stats") return await stats(env);
       if (path === "admin/drip") return json({ sent: await runDrip(env, 50) });
       if (path === "admin/scans") return await scansList(env);
+      if (path === "admin/analytics") return await analyticsSummary(env, request); // the /admin/analytics/ page, opened with the admin token
     }
     return fail("not_found", 404);
   } catch (e) {
