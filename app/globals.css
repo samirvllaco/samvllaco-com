@@ -12303,3 +12303,12 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 
 /* Resources owns only a bottom border image, never a second top seam. */
 :root:root:root:root:root .home-rhythm > .bx2 + .hres:has(+ .band-light) { border-top: 0; border-bottom: 1px solid transparent; border-image: linear-gradient(var(--rule), var(--rule)) 0 0 1 0 / 0 0 1px 0 / 0 var(--rule-out) calc(var(--home-section-space) / 2) var(--rule-out); }
+.adm-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.adm-list li { position: relative; padding-left: 16px; line-height: 1.5rem; }
+.adm-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: var(--r-sm); background: var(--blue-300); }
+.adm-funnel { display: grid; gap: 12px; }
+.adm-fn { display: grid; grid-template-columns: 160px minmax(0, 1fr) 64px 200px; gap: 16px; align-items: center; font-size: .875rem; line-height: 1.25rem; }
+.adm-fn-bar { height: 16px; border-radius: var(--r-sm); background: var(--alpha-white-06); overflow: hidden; }
+.adm-fn-bar i { display: block; height: 100%; border-radius: var(--r-sm); background: var(--blue-300); opacity: .85; }
+.adm-fn strong { text-align: right; font-weight: 500; }
+@media (max-width: 720px) { .adm-fn { grid-template-columns: 1fr 64px; } .adm-fn-bar { grid-column: 1 / -1; order: 3; } .adm-fn > .adm-dim { grid-column: 1 / -1; order: 4; } }
