@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import HireCard from "./HireCard";
 import { loadGsap } from "../lib/gsapLoad";
+import { onLive } from "../lib/motion";
 
 // Sticky side column on case studies and articles: a table of contents and (case studies) a card to get in touch.
 // The contents list has a 4px rail that fills with the reading, like the How I work steps (owner, 28 Nov 2026: "make the
@@ -85,12 +86,12 @@ export default function CaseAside({ items, hire = true }) {
       setActive(items[i]?.id);
       if (q) q(t); else { v.p = t; paint(); }
     };
-    if (!still) loadGsap().then((g) => { if (g && !gone) { q = g.quickTo(v, "p", { duration: 0.6, ease: "power3.out", onUpdate: paint }); update(); } });
+    const offLive = still ? () => {} : onLive(() => loadGsap().then((g) => { if (g && !gone) { q = g.quickTo(v, "p", { duration: 0.6, ease: "power3.out", onUpdate: paint }); update(); } }));
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
-    return () => { gone = true; q?.tween?.kill(); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+    return () => { gone = true; offLive(); q?.tween?.kill(); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, [items]);
 
   // A contents link lands on its own heading and stays there (senior designer's Loom, 30 Nov 2026: "I click red flags
