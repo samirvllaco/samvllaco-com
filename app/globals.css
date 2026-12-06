@@ -12714,3 +12714,10 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 }
 .hr-stars.proof-stars { min-height: 0; }
 .fap-stars.proof-stars { min-height: 20px; }
+
+/* Mobile retains the same chrome signature and rising columns, with a shorter first-visit beat. */
+@media (max-width: 767px), (pointer: coarse) {
+  html.intro-brand .intro-logo, html.intro-brand .intro-logo::after { animation-duration: .65s; }
+  html.intro-css.intro-out .intro-col { transition-duration: .4s; transition-delay: calc(var(--c) * 24ms); }
+  html.intro-css.intro-out .intro { transition: opacity .2s linear .4s, visibility 0s linear .65s; }
+}
