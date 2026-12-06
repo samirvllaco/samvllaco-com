@@ -6,7 +6,7 @@ const path = require("node:path");
 const origin = process.env.UX_ORIGIN || "http://localhost:4173";
 const out = process.env.UX_OUT || "artifacts/ux";
 const routes = process.argv.slice(2);
-const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/writing/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
+const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/writing/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/", "/locations/", "/locations/us/", "/locations/ca/toronto/", "/locations/au/perth/"];
 const widths = [320, 390, 768, 1024, 1440, 1920];
 const motion = process.env.UX_MOTION === "normal" ? "no-preference" : "reduce";
 const report = { origin, motion, date: new Date().toISOString(), pages: [], findings: [], providerFindings: [] };

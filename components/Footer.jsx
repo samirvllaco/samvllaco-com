@@ -55,7 +55,7 @@ const MAP = [
   { h: "Work", links: [["B2B SaaS", "/work/marketing-dashboard/"], ["Marketplaces", "/work/freelance-marketplace/"], ["Fintech", "/work/mobile-banking/"], ["EdTech", "/work/language-player/"], ["Legal", "/work/law-firm-website/"], ["All case studies", "/work/"]] },
   { h: "Resources", links: [["Free UX audit", "/free-audit/", null, "Free"], ["Insights", "/writing/"], ["AI slop UI ebook", "/fix-ai-slop-ui/", null, "New"], ["UI/UX review", "/fix-ai-slop-ui/#options"], ["Slop Score", "/slop-score/", null, "New"], ["Free tools", "/tools/"], ["FAQs", "/#faq"], ["All resources", "/resources/"]] },
 ];
-const COMPANY = [["About Sam", "/about/"], ["Pricing", "/pricing/"], ["Digital products", "/products/"], ["Privacy", "/privacy/"], ["Start a project", "/book/"]];
+const COMPANY = [["About Sam", "/about/"], ["Pricing", "/pricing/"], ["Digital products", "/products/"], ["International design services", "/locations/"], ["Privacy", "/privacy/"], ["Start a project", "/book/"]];
 const SOCIAL = [["X", SITE.links.x, "x", "@samvllaco", "https://x.com/intent/follow?screen_name=samvllaco"], ["Medium", SITE.links.medium, "medium", "@samvllaco", SITE.links.medium], ["Dribbble", SITE.links.dribbble, "dribbble", "samirvllaco", SITE.links.dribbble]];
 // Five columns: services, who I work with, work, resources, and Sam with his social links.
 const COLS = [
