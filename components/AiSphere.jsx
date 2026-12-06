@@ -10,7 +10,7 @@ import { loadGsap } from "../lib/gsapLoad";
 // mouse, the glass leans and stretches a little toward the pointer and wobbles back like a drop when it leaves (GSAP
 // elastic); a press sends a ripple through it (an SVG displacement that GSAP eases from 22 to 0). Small on purpose:
 // at most 7% stretch. Touch gets the ripple only; reduced motion gets none of it.
-export default function AiSphere({ className = "", liquid = false }) {
+export default function AiSphere({ className = "", liquid = false, interactive = false }) {
   const box = useRef(null);
   const v = useRef(null);
   const fid = `liq${useId().replace(/[^a-z0-9]/gi, "")}`;
@@ -69,8 +69,9 @@ export default function AiSphere({ className = "", liquid = false }) {
     b.addEventListener("pointerdown", press);
     return () => { gone = true; wob?.kill(); b.removeEventListener("pointermove", move); b.removeEventListener("pointerleave", leave); b.removeEventListener("pointerdown", press); };
   }, [liquid, fid]);
+  const Tag = interactive ? "button" : "span";
   return (
-    <span ref={box} className={`ai-sphere${liquid ? " is-liquid" : ""} ${className}`.trim()} aria-hidden="true">
+    <Tag ref={box} className={`ai-sphere${liquid ? " is-liquid" : ""} ${className}`.trim()} {...(interactive ? { type: "button", "aria-label": "Ask Sam’s AI", style: { padding: 0, border: 0 } } : { "aria-hidden": true })}>
       {liquid ? (
         <svg className="ai-liq" width="0" height="0" focusable="false">
           <filter id={fid} x="-10%" y="-10%" width="120%" height="120%">
@@ -80,6 +81,6 @@ export default function AiSphere({ className = "", liquid = false }) {
         </svg>
       ) : null}
       <video ref={v} muted loop playsInline preload="none" poster="/media/ai-sphere.webp?v=1" width="400" height="400" />
-    </span>
+    </Tag>
   );
 }
