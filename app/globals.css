@@ -12289,3 +12289,14 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .adm-card p { margin: 0; }
 .adm-bars { display: flex; align-items: flex-end; gap: 4px; height: 128px; }
 .adm-bars i { flex: 1 1 0; min-width: 0; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--blue-300); opacity: .85; }
+
+/* Portfolio category navigation: fixed control slots, independently scrollable rail. */
+.wf2-rail { display: flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; }
+:root:root .wf2-rail .ig2-chips { flex: 1 1 0; min-width: 0; mask-image: none; -webkit-mask-image: none; scroll-padding-inline: 4px; padding-inline: 4px; }
+.wf2-arrow { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--content-primary); cursor: pointer; }
+.wf2-arrow:disabled { opacity: .35; cursor: default; }
+.wf2-rail[data-overflow="no"] .wf2-arrow { display: none; }
+.wf2-arrow:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -2px; }
+.wf2-rail .dir-chips button:focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .wf2-arrow:not(:disabled):hover { background: var(--interaction-menu-fill); } }
+@media (max-width: 720px) { .wf2-rail { flex: 0 0 auto; width: 100%; } }
