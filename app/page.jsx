@@ -181,6 +181,27 @@ export default function Home() {
         <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
         <div className="faq-mail"><CopyEmailInline icon /></div>
       </Faq>
+      <section className="home-close" aria-labelledby="home-close-h" data-bg="#0e0e10">
+        <div className="home-close-card">
+          <div className="home-close-gallery" aria-hidden="true">
+            {[WORK.slice(0, 5), WORK.slice(5, 10)].map((row, i) => (
+              <div className="home-close-row" key={i}>
+                {row.map(w => <img key={w.slug} src={w.small} width={w.smallW} height={Math.round(w.smallW * w.h / w.w)} alt="" loading="lazy" decoding="async" />)}
+              </div>
+            ))}
+          </div>
+          <div className="home-close-content">
+            <div className="home-close-person">
+              <img src="/sam-face-144.webp?v=1" width="40" height="40" alt="" loading="lazy" />
+              <span>Sam Vllaco <small>Independent product designer</small></span>
+            </div>
+            <h2 id="home-close-h">Your next product <span className="t2">starts with a conversation.</span></h2>
+            <p>Tell me what you’re building. We’ll explore the right approach, scope and next steps together.</p>
+            <a className="hero2-btn hero2-btn-primary" href="/book/">Book a free intro call<CallIcon /></a>
+            <span className="home-close-note">30 minutes · No commitment</span>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
