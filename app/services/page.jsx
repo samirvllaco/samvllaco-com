@@ -49,7 +49,7 @@ export default function Services() {
           <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
           <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Get a free UX review</Link>
         </div>
-        <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Compare engagement options</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
+        <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Explore design membership</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
       </header>
       <Solutions />
       <ol className="sv-steps" aria-label="How the work runs">

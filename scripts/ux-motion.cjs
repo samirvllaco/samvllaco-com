@@ -385,6 +385,20 @@ async function geometry(page) {
           assert.equal(await reel.getAttribute("data-index"),current,"Paused contact reel advanced");
           await capture(page,name+"-contact-paused.png");
         }
+        const outcomes = page.locator(".fixes");
+        await outcomes.scrollIntoViewIfNeeded();
+        await outcomes.getByRole("tab").nth(1).click();
+        await page.waitForFunction(()=>!document.querySelector(".fixes")?.hasAttribute("data-live"));
+        await page.mouse.move(1,1);
+        await page.waitForTimeout(7200);
+        assert.equal(await outcomes.getByRole("tab").nth(1).getAttribute("aria-selected"),"true","Manual outcome selection must stay selected");
+        await outcomes.getByRole("button",{name:"Resume rotation"}).click();
+        await page.mouse.move(1,1);
+        await page.waitForFunction(()=>document.querySelector(".fixes[data-live]"));
+        await outcomes.getByRole("button",{name:"Pause rotation"}).click();
+        await page.waitForFunction(()=>!document.querySelector(".fixes")?.hasAttribute("data-live"));
+        const review = page.locator(".review-slide").filter({has:page.locator('[data-fill="90"]')});
+        assert.equal(await review.count(),1,"The 4.9 review must render a 90% final star");
         report.push({engine:name,check:"motion",projects:count,visited:observed.size,passed:true});
       } catch(e) { problems.push({engine:name,check:"motion",error:e.message}); }
       finally {if(context) await context.close();}

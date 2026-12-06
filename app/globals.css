@@ -6345,7 +6345,7 @@ html.on-light:root:root:root .ask-pill svg { fill: #2a2a31; }
 }
 /* 2 The portrait's layers draw in, left to right, one after another, as --lp goes from 0 to 1 */
 .ap-layers { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .25s var(--ease-out); }
-.ap-l { --k: clamp(0, (var(--lp, 0) - var(--s)) * 8, 1); position: absolute; box-shadow: inset 0 0 0 1.5px var(--alpha-blue-70); border-radius: 2px; clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0); }
+.ap-l { --k: clamp(0, (var(--lp, 0) - var(--s)) * 8, 1); position: absolute; box-shadow: inset 0 0 0 1.5px var(--alpha-white-70); border-radius: 2px; clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0); }
 .ap-l b { position: absolute; left: 4px; top: 4px; padding: 2px 6px; border-radius: var(--r-sm); font-size: 11px; font-weight: 500; line-height: 14px; color: var(--white); background: var(--blue-500); opacity: var(--k); }
 .ap:hover .ap-layers { opacity: 0; }
 /* 3 The year roll under the photo */

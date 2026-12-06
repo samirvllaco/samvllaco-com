@@ -24,7 +24,7 @@ export default function ScrollText({ text, className, mark }) {
     if (reduced()) { spans.forEach((s) => (s.style.opacity = 1)); mark(true); return; }
     let raf = 0, tw = null, gone = false, off = null;
     // The story reads itself (owner, 28 Nov 2026, About GSAP idea 1): words go from dim to full as you scroll and the
-    // few being "read" right now turn blue. GSAP eases the reading point so it glides. Dim words keep 4.5:1.
+    // few being "read" right now take the silver reading accent. GSAP eases the reading point so it glides. Dim words keep 4.5:1.
     const o = { at: -4 };
     const paint = () => {
       for (let i = 0; i < spans.length; i++) {
