@@ -6710,12 +6710,7 @@ html:has(.bw .bw-tab) body:not(:has(.case-fab)) .ask-pill.is-side { --ask-left: 
 .wd { display: grid; }
 .wd-head { display: grid; gap: var(--gap-intro); max-width: var(--prose); margin: 0 0 var(--gap-title); text-align: left; justify-items: start; }
 .wd-head h2, .wd-head p { margin: 0; }
-.wd-head p { font-size: var(--fs-lede); line-height: 2; color: var(--muted); letter-spacing: -.015em; }
-.wd-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; margin: 0 2px; vertical-align: 1px; border-radius: var(--r-sm); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); font-weight: 500; line-height: 1; white-space: nowrap; }
-.wd-chip svg { flex: none; }
-.wd-chip-audit svg { color: var(--blue-300); }
-.wd-chip-design svg { color: #b4a2ff; }
-.wd-chip-ads svg { color: var(--accent-text-bright); }
+.wd-head p { max-width: 64ch; font-size: var(--fs-lede); line-height: 1.556; color: var(--muted); text-wrap: pretty; }
 .wd-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-grid); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .wd-card { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 24px; border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
 .wd-txt { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; justify-items: start; min-width: 0; }
@@ -7364,15 +7359,10 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 
 /* What I do title with the verb chips (owner, 29 Nov 2026): chips sized to the title, not the old lede; the ads icon is
    rose, not yellow (owner: "don't use yellow"). */
-:root:root .wd-h { line-height: 1.3; }
 /* 30 Nov 2026 (/polish): the chip word sits on the same baseline as the words around it (inline-block, so its baseline
    is the text's), the box is even above and below the letters, the icon is centred on the cap height, and the icon
    side padding equals the space above and below the icon (concentric) while the text side is a touch wider. Every
    padding, gap and icon size is rounded to the 4px grid with round(), since the headline size is fluid. */
-:root:root .wd-h .wd-chip { display: inline-block; height: auto; padding: round(.12em, 4px) round(.34em, 4px) round(.12em, 4px) round(.3em, 4px); margin: 0 round(.04em, 2px); line-height: 1.05; vertical-align: baseline; font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: var(--text); border-radius: var(--r-inner); }
-:root:root .wd-h .wd-chip svg { display: inline-block; width: round(.6em, 4px); height: round(.6em, 4px); margin-right: round(.2em, 4px); vertical-align: calc((1cap - round(.6em, 4px)) / 2); }
-:root:root .wd-chip-ads svg { color: #ff7a9a; }
-:root:root .wd-head:has(.wd-h) { max-width: none; }
 
 /* More work on a case study: the three projects sit in one row on wide screens (owner, 29 Nov 2026), two on tablets,
    one on phones. */
@@ -7525,7 +7515,6 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
    (owner, 29 Nov 2026: "this appears twice, it's a duplicate"); it comes back when the bar goes. */
 @media (max-width: 760px) { body:has(.case-fab.is-on) .ask-pill { opacity: 0; pointer-events: none; translate: 0 12px; transition: opacity .25s var(--ease-out), translate .25s var(--ease-out); } }
 /* What I do title centred on phones (owner, 29 Nov 2026: "center align these"). */
-:root:root .wd-h { text-align: center; justify-content: center; margin-inline: auto; justify-self: center; } /* all sizes since 29 Nov 2026: "middle align this" */
 /* How I work on phones (owner, 29 Nov 2026: "make responsive on phone and fix the images scroll text"): the button spans
    the column, the line under it sits close and balanced, and the screens run edge to edge as a swipe row with the page
    gutter as snap padding; each card hugs its own words (no empty foot) and the next card peeks at the screen edge. */
@@ -8063,9 +8052,6 @@ dialog.sz.is-zoomed .sz-stage { touch-action: none; }
 :root:root .fx-stat b { font-weight: inherit; font-variant-numeric: tabular-nums; }
 :root:root .fx-stat span { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -.02em; color: var(--text); -webkit-text-fill-color: currentColor; }
 /* What I do title (owner, 30 Nov 2026: "say research, design, develop and SEO your site"): four verb chips. */
-:root:root .wd-chip-research svg { color: var(--blue-300); }
-:root:root .wd-chip-develop svg { color: var(--rose-400); }
-:root:root .wd-chip-seo svg { color: var(--blue-500); }
 /* Logo tooltip (owner, 30 Nov 2026): a small dark label under the logo on hover or keyboard focus, after a short wait,
    rising 4px into place; never on touch. */
 .brand-me { position: relative; }
@@ -8075,8 +8061,6 @@ dialog.sz.is-zoomed .sz-stage { touch-action: none; }
 }
 .brand-me:focus-visible .brand-tip { opacity: 1; translate: 0 0; }
 html.is-down .brand-tip { display: none; }
-.wd-nw { white-space: nowrap; } /* a chip keeps its comma on the same line */
-:root:root .wd-h .wd-nw .wd-chip { margin-right: 0; }
 .ig-all { grid-template-columns: minmax(0, 1fr); } /* break-ui 30 Nov 2026: the sideways chip row stretched the track 16px past a 320px screen */
 /* Booking calendar loading and fallback (break-ui, 30 Nov 2026; CalFrame.jsx): a quiet placeholder over the frame until
    Cal.com answers; after 8s with no answer, a note with the direct link and the email. */
@@ -8121,10 +8105,7 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
    closer to the bottom than the top has space"): the chip's box is trimmed to the cap height at the top and the
    descender at the bottom, so equal padding reads equal; icon side padding equals the vertical padding (pill rule);
    the space round each chip is the normal word space only. */
-@supports (text-box: trim-both cap text) {
-  :root:root .wd-h .wd-chip { display: inline-flex; align-items: center; gap: round(.2em, 4px); padding: round(.2em, 4px) round(.32em, 4px) round(.2em, 4px) round(.2em, 4px); margin: 0; line-height: 1; vertical-align: baseline; text-box: trim-both cap text; }
-  :root:root .wd-h .wd-chip svg { margin: 0; vertical-align: 0; }
-}
+
 /* What I do pictures in the story-cover style (senior designer's Loom, 30 Nov 2026: "use the coloring, branding and
    gradients we use on the blog"): each screen sits on the cover canvas (near-black, one brand-blue curve rising to the
    right, a fine dot dither), inset 8% at the sides and 10% from the top, with a soft lift. Floating details still lift
@@ -8287,19 +8268,6 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
    icon (so it sits centred in its end), 8px from icon to word and a wider text side; rows of chips sit 8px apart.
    Phone 36 tall, 20 icon, 8 | 8 | 12; tablet 48, 24 icon, 12 | 8 | 16; desktop 52, 28 icon, 12 | 8 | 16.
    Hero work tags: text-only 24px tags, 8px each side (was 10). */
-:root:root:root .wd-h .wd-chip { display: inline-flex; align-items: center; box-sizing: border-box; height: 36px; padding: 0 12px 0 8px; gap: 8px; margin: 0; line-height: 1; vertical-align: baseline; text-box: trim-both cap alphabetic; }
-:root:root:root .wd-h .wd-chip svg { flex: none; width: 20px; height: 20px; margin: 0; vertical-align: 0; }
-:root:root:root .wd-h { line-height: 44px; }
-@media (min-width: 641px) {
-  :root:root:root .wd-h .wd-chip { height: 48px; padding: 0 16px 0 12px; }
-  :root:root:root .wd-h .wd-chip svg { width: 24px; height: 24px; }
-  :root:root:root .wd-h { line-height: 56px; }
-}
-@media (min-width: 1101px) {
-  :root:root:root .wd-h .wd-chip { height: 52px; }
-  :root:root:root .wd-h .wd-chip svg { width: 28px; height: 28px; }
-  :root:root:root .wd-h { line-height: 64px; }
-}
 :root:root .hs-tags span { padding: 0 8px; }
 /* ==========================================================================
    /polish full pass (owner, 30 Nov 2026: "do all", audit https://claude.ai/artifact/Gnt9QZQtc6162rXLRJCVV6).
@@ -9825,19 +9793,7 @@ html.is-down:has(.sx-rpage) .site-header { translate: 0 calc(-100% - 24px); }
    to the paragraph line (icon side = space above and below the icon, 8px icon to word, text side wider). */
 :root:root:root .wd-head { justify-items: center; text-align: center; max-width: none; gap: var(--gap-intro); }
 :root:root:root .wd-t { margin: 0; max-width: 920px; text-align: center; }
-:root:root:root .wd-h { max-width: 1040px; font-size: 20px; line-height: 40px; font-weight: 400; letter-spacing: -.015em; color: var(--content-secondary); }
-:root:root:root .wd-h { --ic: 16px; text-wrap: pretty; }
 /* the chip's baseline comes from its icon's foot; lower it so the chip's word sits on the sentence's baseline */
-:root:root:root .wd-h .wd-chip { height: 32px; padding: 0 12px 0 8px; gap: 8px; color: var(--content-primary); vertical-align: calc((1cap - var(--ic)) / 2); }
-:root:root:root .wd-h .wd-chip svg { width: var(--ic); height: var(--ic); }
-@media (min-width: 641px) {
-  :root:root:root .wd-h { font-size: 24px; line-height: 48px; --ic: 24px; }
-  :root:root:root .wd-h .wd-chip { height: 40px; }
-}
-@media (min-width: 1100px) {
-  :root:root:root .wd-h { font-size: 28px; line-height: 56px; --ic: 28px; }
-  :root:root:root .wd-h .wd-chip { height: 44px; padding: 0 16px 0 8px; }
-}
 
 /* Bento 3D (owner, 2 Dec 2026): "hide all bento illustrations ... bring back old illustrations", then "keep 3D material,
    make it liquid metal like my AI button and animated". The old hairline bento and its pictures are back; the big cell's
