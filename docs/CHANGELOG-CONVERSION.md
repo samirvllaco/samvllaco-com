@@ -2,6 +2,11 @@
 
 One entry per significant UI, UX, SEO or conversion change: date, what changed, the measured finding behind it (or "assumption"), the expected outcome, and the metric and window that will judge it. Newest first. Evaluate only after enough data (see `.claude/rules/business-intelligence.md`).
 
+## 2026-12-06 Inquiry and coordinated release safeguards
+- Changed: required message precedes optional project scope; validate URL offer intent before enabling contact tabs and keep keyboard focus from scrolling the page. Restore the shared release preflight and agent coordination rules.
+- Finding: source inspection and reconciliation of the earlier release-safety branch against the verified production revision. No measured conversion improvement is claimed.
+- Judged by: source contracts, inquiry browser regression and verified production revision; submission counts over 30 days, evaluated by Claude.
+
 ## 2026-12-06 Offer presentation and navigation consistency
 - Changed: shared pricing and solution card typography and full-width actions, clearer booking and bento copy, accessible solution action names, free audit submission protection, and keyboard/reduced-motion navigation for comparisons and case studies.
 - Finding: source inspection identified inconsistent card body typography and navigation behavior; no anonymous analytics were available.
