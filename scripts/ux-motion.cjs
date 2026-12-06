@@ -262,7 +262,8 @@ async function geometry(page) {
         await footer.waitFor();
         await page.evaluate(()=>{const el=document.querySelector(".site-footer > .wrap"); window.scrollTo(0,el.getBoundingClientRect().top+scrollY-innerHeight+120);});
         await page.waitForTimeout(600);
-        const reveal=await footer.evaluate(el=>({display:getComputedStyle(el,"::after").display,background:getComputedStyle(el,"::after").backgroundColor}));
+        const reveal=await footer.evaluate(el=>({display:getComputedStyle(el,"::after").display,background:getComputedStyle(el,"::after").backgroundColor,panel:getComputedStyle(el).backgroundColor}));
+        assert.equal(reveal.panel,reveal.background,"Footer panel and full-bleed backing must use the same solid color");
         assert.equal(reveal.display,"block","Footer reveal background was disabled");
         assert(!["transparent","rgba(0, 0, 0, 0)"].includes(reveal.background),"Footer reveal must be opaque");
         await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
@@ -279,6 +280,36 @@ async function geometry(page) {
         report.push({engine:name,check:"footer-about-chrome",passed:true});
       } catch(e) { problems.push({engine:name,check:"footer-about-chrome",error:e.message}); }
       finally { if(footerContext) await footerContext.close(); }
+      // Idle/hover/focus behavior of the chrome, without submitting any messages.
+      let aiChromeContext;
+      try {
+        aiChromeContext=await browser.newContext({viewport:{width:1440,height:960},reducedMotion:"no-preference"});
+        const page=await aiChromeContext.newPage();
+        await page.route("**/api/ask/status",r=>r.fulfill({json:{ready:true,siteKey:null}}));
+        await page.goto(origin+"/about/",{waitUntil:"domcontentloaded"});
+        const pill=page.locator(".ask-pill");
+        await pill.waitFor({state:"visible"});
+        await pill.click();
+        const panel=page.locator("#ask-panel");
+        await panel.waitFor({state:"visible"});
+        await panel.locator(".ask-x").focus();
+        await page.mouse.move(0,0);
+        const states=()=>panel.evaluate(el=>({outer:getComputedStyle(el,"::before").animationPlayState,field:getComputedStyle(el.querySelector(".ask-form"),"::before").animationPlayState}));
+        assert.deepEqual(await states(),{outer:"paused",field:"paused"});
+        await panel.locator(".ask-head").hover();
+        assert.deepEqual(await states(),{outer:"running",field:"paused"});
+        await panel.locator("#ask-in").focus();
+        await page.mouse.move(0,0);
+        assert.deepEqual(await states(),{outer:"paused",field:"running"});
+        await capture(page,name+"-ai-focused-chrome.png");
+        await panel.locator(".ask-x").focus();
+        assert.deepEqual(await states(),{outer:"paused",field:"paused"});
+        await page.emulateMedia({reducedMotion:"reduce"});
+        const reduced=await panel.evaluate(el=>[getComputedStyle(el,"::before").animationName,getComputedStyle(el.querySelector(".ask-form"),"::before").animationName]);
+        assert.deepEqual(reduced,["none","none"]);
+        report.push({engine:name,check:"ai-chrome-states",passed:true});
+      } catch(e) { problems.push({engine:name,check:"ai-chrome-states",error:e.message}); }
+      finally { if(aiChromeContext) await aiChromeContext.close(); }
       // First-visit intro: exercise the real loader, not the usual sessionStorage bypass.
       let introContext;
       try {
