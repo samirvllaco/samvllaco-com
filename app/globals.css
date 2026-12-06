@@ -12323,24 +12323,6 @@ html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
   html.is-scrolled.nav-hover .site-header .head-nav > :is(a, .mega-wrap) { animation: none; }
 }
 
-/* Closing invitation: real work, neutral fade, shared brand primitives. */
-.home-close-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card); border: 1px solid var(--border-subtle); background: var(--surface-card); }
-.home-close-gallery { display: grid; gap: 8px; padding: 12px 0 0; overflow: hidden; mask-image: linear-gradient(to bottom, var(--black) 0%, var(--black) 40%, transparent 100%); pointer-events: none; }
-.home-close-row { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; margin-inline: -24px; }
-.home-close-row:nth-child(2) { translate: 24px 0; }
-.home-close-row img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-inner); }
-.home-close-content { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-top: -48px; padding: 0 24px 48px; }
-.home-close-person { display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 500; }
-.home-close-person img { border-radius: var(--r-sm); object-fit: cover; }
-.home-close-person small { display: block; font-size: .75rem; line-height: 16px; font-weight: 400; color: var(--content-secondary); }
-.home-close-content h2 { margin: 0; max-width: 24ch; text-wrap: balance; }
-.home-close-content p { margin: 0; max-width: 48ch; color: var(--content-secondary); text-wrap: pretty; }
-.home-close-note { font-size: .8125rem; color: var(--content-secondary); }
-@media (max-width: 719px) {
-  .home-close-row { grid-template-columns: repeat(5, 136px); justify-content: center; }
-  .home-close-content { margin-top: -24px; padding: 0 16px 32px; }
-  .home-close-content .hero2-btn { width: 100%; justify-content: center; }
-}
 /* Business analytics admin page (owner, 6 Dec 2026): tiles, day bars and a window switch, same family as the scans page. */
 .adm-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
 .adm-seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-inner); background: transparent; color: var(--muted); font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; }

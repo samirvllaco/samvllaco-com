@@ -446,3 +446,14 @@ test("brand avatar stops hover motion when the preference changes or tab is hidd
   assert.match(brand, /mq.matches \|\| document.hidden/);
   assert.match(brand, /document.removeEventListener\("visibilitychange", sync\)/);
 });
+
+
+test("homepage uses one closing booking experience rather than a duplicate gallery and CTA", () => {
+  const home = read("app/page.jsx"), booking = read("components/BookBand.jsx"), css = read("app/globals.css");
+  assert.doesNotMatch(home, /className="home-close"/);
+  assert.doesNotMatch(css, /\.home-close-card/);
+  assert.match(booking, /Your next product/);
+  assert.match(booking, /free 15-minute call/);
+  assert.match(booking, /<CalFrame/);
+  assert.match(home, /<HeroReviews/);
+});

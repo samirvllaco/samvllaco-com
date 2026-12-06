@@ -1,6 +1,5 @@
 import CopyEmailInline from "../components/HirePanelCopy";
 import HomeChoreo from "../components/HomeChoreo";
-import Link from "next/link";
 import { WORK } from "../lib/work";
 import SkyPhoto from "../components/SkyPhoto";
 import fs from "fs";
@@ -137,7 +136,6 @@ export default function Home() {
         <div className="trust trust-on" aria-labelledby="trust-h">
           <p id="trust-h">Work directly with the designer</p>
           <p className="trust-facts">Fixed scope in writing · Shared Figma files · Direct communication · Developer handover</p>
-          <Link prefetch={false} href="/#reviews">Read selected client reviews</Link>
         </div>
       </section>
 
@@ -179,27 +177,6 @@ export default function Home() {
         <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
         <div className="faq-mail"><CopyEmailInline icon /></div>
       </Faq>
-      <section className="home-close" aria-labelledby="home-close-h" data-bg="var(--gray-950)">
-        <div className="home-close-card">
-          <div className="home-close-gallery" aria-hidden="true">
-            {[WORK.slice(0, 5), WORK.slice(5, 10)].map((row, i) => (
-              <div className="home-close-row" key={i}>
-                {row.map(w => <img key={w.slug} src={w.small} width={w.smallW} height={Math.round(w.smallW * w.h / w.w)} alt="" loading="lazy" decoding="async" />)}
-              </div>
-            ))}
-          </div>
-          <div className="home-close-content">
-            <div className="home-close-person">
-              <img src="/sam-face-144.webp?v=1" width="40" height="40" alt="" loading="lazy" />
-              <span>Sam Vllaco <small>Independent product designer</small></span>
-            </div>
-            <h2 id="home-close-h">Your next product <span className="t2">starts with a conversation.</span></h2>
-            <p>Tell me what you’re building, where users get stuck and what you want to achieve. We’ll identify the right scope and next step.</p>
-            <a className="hero2-btn hero2-btn-primary" href="/book/">Book a free intro call<CallIcon /></a>
-            <span className="home-close-note">15 minutes · No commitment</span>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
