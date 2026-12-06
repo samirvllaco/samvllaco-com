@@ -12767,3 +12767,12 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   :root:root:root .site-footer { --footer-row-space: 16px; }
   :root:root:root .site-footer .fo-top { gap: 8px; }
 }
+
+/* Shared conversion proof: a link behaves like a link without introducing another button style. */
+.hr-rev { text-decoration: none; }
+.hr-rev:focus-visible { outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .hr-rev:hover .hr-txt b { text-decoration: underline; text-underline-offset: 4px; }
+}
+.hr-stars.proof-stars { min-height: 0; }
+.fap-stars.proof-stars { min-height: 20px; }
