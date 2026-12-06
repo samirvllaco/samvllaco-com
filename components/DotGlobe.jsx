@@ -20,7 +20,7 @@ export default function DotGlobe() {
     const draw = (now) => {
       const lon = -10 + ((now - t0) / 1000) * 4, c0 = 24 * RAD, R = w * 0.46, cx = w / 2, cy = h / 2;
       ctx.clearRect(0, 0, w, h);
-      const ink = "#d6d6d6";
+      const ink = getComputedStyle(cv).getPropertyValue("--white").trim() || "white";
       const pts = [];
       for (let i = 0; i < DOTS.length; i++) {
         const p = DOTS[i][0] * RAD, l = (DOTS[i][1] - lon) * RAD;
