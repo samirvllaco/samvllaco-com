@@ -9312,6 +9312,7 @@ a.ig-see { text-decoration: none; }
 .fx-methods > * { grid-area: 1 / 1; align-self: start; }
 .fx-methods > .fx-ghost { visibility: hidden; pointer-events: none; }
 :root:root .fx-how :is(button,.fx-method-ghost) { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; max-width: 100%; padding: 4px 8px; border-radius: var(--r-sm); font: inherit; font-size: .75rem; line-height: 1rem; text-align: center; overflow-wrap: anywhere; }
+:root:root .fx-how > .fx-method-ghost { flex-basis: auto; letter-spacing: normal; text-transform: none; }
 .fx-how button::after { inset: 0; }
 .fx-chart.fx-scale { min-width: 0; }
 .fx-sc-l { gap: 8px; }
