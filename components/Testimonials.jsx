@@ -1,47 +1,73 @@
-import Link from "next/link";
-import DotGlobe, { TimeStrip } from "./DotGlobe";
-import CallIcon from "./CallIcon";
+"use client";
+import { useEffect, useRef, useState } from "react";
+import DotGlobe, { LocalClock } from "./DotGlobe";
 import { TESTIMONIALS } from "../lib/testimonials";
 
 function Stars({ rating }) {
   if (!rating) return null;
   return <span className="proof-stars" role="img" aria-label={`Rated ${rating} out of 5`}>
-    {Array.from({length:5}, (_,i) => <svg key={i} viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/></svg>)}<b>{rating}</b>
+    {Array.from({length:5}, (_,i) => <svg key={i} viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z" /></svg>)}
+    {rating !== "5.0" ? <b>{rating}</b> : null}
   </span>;
 }
-function Review({ item, featured = false }) {
-  return <figure className={`proof-review${featured ? " proof-featured" : ""}`}>
-    <Stars rating={item.rating} />
+function Review({ item, active }) {
+  return <figure className={`review-slide${active ? " is-active" : ""}`} aria-hidden={!active}>
+    <div className="review-rating"><Stars rating={item.rating} /></div>
     <blockquote>“{item.quote}”</blockquote>
-    <figcaption><strong>{item.project}</strong><span>Client review · {item.when}</span></figcaption>
-    <ul aria-label="Qualities highlighted by the client">{item.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+    <figcaption>{item.project}, client review</figcaption>
   </figure>;
 }
 export default function Testimonials() {
-  const featured = TESTIMONIALS[2];
-  const selected = [0, 3, 5, 4].map(i => TESTIMONIALS[i]);
-  const remaining = TESTIMONIALS.filter(t => t !== featured && !selected.includes(t));
-  return <section className="bx-sec client-proof" id="reviews" aria-labelledby="tm-h" data-bg="#0e0e10">
-    <div className="proof-main proof-editorial">
-      <header className="proof-heading">
-        <p className="proof-kicker">Client feedback</p>
-        <h2 id="tm-h">Good work. <span className="t2">Better partnerships.</span></h2>
-        <p>What clients say about working with me, from landing pages to complex digital products.</p>
-        <div className="proof-actions"><Link prefetch={false} href="/book/" className="hero2-btn hero2-btn-primary">Discuss your project<CallIcon /></Link></div>
-      </header>
-      <Review item={featured} featured />
-      <aside className="proof-reasons" aria-label="How I work">
-        <div className="proof-count"><strong>{String(TESTIMONIALS.length).padStart(2,"0")}</strong><span>Selected client reviews</span></div>
-        <div><strong>Direct communication</strong><p>Work with the designer, not an account manager.</p></div>
-        <div><strong>Clarity before design</strong><p>Agree on scope and priorities before work begins.</p></div>
-        <div><strong>Build-ready handover</strong><p>Organized Figma files and clear implementation details.</p></div>
-      </aside>
-      <div className="proof-world"><div className="proof-world-info"><h3>Working across time zones</h3><TimeStrip /></div><DotGlobe /></div>
-    </div>
-    <div className="proof-grid">{selected.map(item => <Review item={item} key={item.project} />)}</div>
-    <details className="proof-more"><summary>Read all {TESTIMONIALS.length} selected client reviews</summary><div className="proof-grid">{remaining.map(item => <Review item={item} key={item.project} />)}</div></details>
-    <div className="proof-close">
-      <div className="proof-contact"><h3>Have a product in mind?</h3><p>Tell me what you're building. I'll work out the right next step with you.</p><div className="proof-actions"><Link prefetch={false} href="/book/" className="hero2-btn hero2-btn-primary">Discuss your project<CallIcon /></Link><Link prefetch={false} href="/work/" className="hero2-btn hero2-btn-light">Explore case studies</Link></div></div>
-    </div>
-  </section>;
+  const root = useRef(null);
+  const [active,setActive] = useState(0);
+  const [seen,setSeen] = useState(false);
+  const [hidden,setHidden] = useState(false);
+  const [reduce,setReduce] = useState(true);
+  const [paused,setPaused] = useState(false);
+  const [hovered,setHovered] = useState(false);
+  const [focused,setFocused] = useState(false);
+  const count = TESTIMONIALS.length;
+  useEffect(() => {
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = () => setReduce(mq.matches);
+    const visibility = () => setHidden(document.hidden);
+    motion(); visibility();
+    mq.addEventListener("change",motion);
+    document.addEventListener("visibilitychange",visibility);
+    const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([e])=>setSeen(e.isIntersecting),{threshold:0.25}) : null;
+    if(io && root.current) io.observe(root.current); else setSeen(true);
+    return () => { io?.disconnect(); mq.removeEventListener("change",motion); document.removeEventListener("visibilitychange",visibility); };
+  },[]);
+  const running = seen && !hidden && !reduce && !paused && !hovered && !focused;
+  useEffect(() => {
+    if(!running || count<2) return;
+    const timer = setInterval(()=>setActive(i=>(i+1)%count),6500);
+    return ()=>clearInterval(timer);
+  },[running,count]);
+  const move = n => { setPaused(true); setActive(i=>(i+n+count)%count); };
+  return <>
+    <section className="bx-sec client-proof review-carousel" id="reviews" aria-labelledby="tm-h" aria-roledescription="carousel" data-bg="#0e0e10" ref={root}
+      data-active={active} data-running={running ? "" : undefined}
+      onPointerEnter={e=>{if(e.pointerType==="mouse")setHovered(true);}} onPointerLeave={()=>setHovered(false)}
+      onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
+      <h2 id="tm-h" className="sr-only">Client reviews</h2>
+      <div className="review-stage" aria-live={running ? "off" : "polite"}>
+        {TESTIMONIALS.map((item,i)=><Review item={item} active={i===active} key={item.project} />)}
+      </div>
+      {count>1 ? <div className="review-controls" role="group" aria-label="Review controls">
+        <button type="button" aria-label="Previous review" onClick={()=>move(-1)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m12 5-5 5 5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
+        <span className="review-counter" aria-label={`Review ${active+1} of ${count}`}>{String(active+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span>
+        {!reduce ? <button type="button" aria-label={paused ? "Resume reviews" : "Pause reviews"} onClick={()=>{setPaused(v=>!v);setFocused(false);}}>{paused ? <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m7 4 10 6-10 6Z" fill="currentColor"/></svg> : <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6 4h3v12H6zm5 0h3v12h-3z" fill="currentColor"/></svg>}</button> : null}
+        <button type="button" aria-label="Next review" onClick={()=>move(1)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m8 5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
+      </div> : null}
+    </section>
+    <section className="bx-sec review-timezone" aria-labelledby="review-timezone-h" data-bg="#0e0e10">
+      <div className="timezone-copy">
+        <h2 id="review-timezone-h">My time zone</h2>
+        <p>Prizren, Kosovo · <span className="timezone-clock"><LocalClock tz="Europe/Belgrade" /></span></p>
+        <p className="timezone-label">Central European time</p>
+      </div>
+      <DotGlobe />
+    </section>
+  </>;
 }
