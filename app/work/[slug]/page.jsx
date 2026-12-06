@@ -3,6 +3,7 @@ import HoverVideo from "../../../components/HoverVideo";
 import EndMark from "../../../components/EndMark";
 import CaseMotion from "../../../components/CaseMotion";
 import CaseHero from "../../../components/CaseHero";
+import CaseHeroVideo from "../../../components/CaseHeroVideo";
 import Link from "next/link";
 import FollowTag from "../../../components/FollowTag";
 import SeeAll from "../../../components/SeeAll";
@@ -176,7 +177,7 @@ export default function CaseStudy({ params }) {
     <div className="case-hero">
       <span className="case-hero-in">
       {w.fullVideo ? (
-        <video src={w.fullVideo} poster={w.big} muted loop playsInline autoPlay preload="metadata" disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-label={`${w.title} animated preview`} />
+        <CaseHeroVideo src={w.fullVideo} poster={w.big} width={w.w} height={w.h} label={w.alt} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={w.big} srcSet={w.bigW ? `${w.small} ${w.smallW}w, ${w.big} ${w.bigW}w` : undefined} sizes={w.bigW ? "(max-width: 1100px) 100vw, 928px" : undefined} width={w.w} height={w.h} alt={w.alt} fetchPriority="high" />
