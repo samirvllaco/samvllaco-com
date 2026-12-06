@@ -103,7 +103,29 @@ async function checkSharedSpacing(page, width) {
   }
 }
 async function checkMobileBento(page, width) {
-  if (width > 1099) return;
+  if (width > 1099) {
+    const optical = await page.locator(".bx2-grid").evaluate(grid => {
+      const rect = selector => grid.querySelector(selector).getBoundingClientRect();
+      const design = rect(".dp2-card"), comparison = rect(".bx2-compare .cmp");
+      const designCell = rect(".bx2-x"), compareCell = rect(".bx2-y");
+      const socket = rect(".bs-socket");
+      const center = r => r.top + r.height / 2;
+      const middle = r => r.left + r.width / 2;
+      return {
+        visualHeightDelta: Math.abs(design.height - comparison.height),
+        visualCenterDelta: Math.abs(center(design) - center(comparison)),
+        designCenterDelta: Math.abs(middle(design) - middle(designCell)),
+        comparisonCenterDelta: Math.abs(middle(comparison) - middle(compareCell)),
+        rowHeightDelta: Math.abs(designCell.height - compareCell.height),
+        socketClearance: Math.min(design.top, comparison.top) - socket.bottom
+      };
+    });
+    assert(optical.visualHeightDelta <= 56 && optical.visualCenterDelta <= 32 &&
+      optical.designCenterDelta <= 2 && optical.comparisonCenterDelta <= 2 &&
+      optical.rowHeightDelta <= 1 && optical.socketClearance >= 0,
+      "Desktop bento optical alignment at " + width + ": " + JSON.stringify(optical));
+    return;
+  }
   const info = await page.locator(".bx2-grid").evaluate(grid => {
     const b = e => e.getBoundingClientRect();
     const inside = (a,z) => a.left >= z.left-1 && a.right <= z.right+1 && a.top >= z.top-1 && a.bottom <= z.bottom+1;
