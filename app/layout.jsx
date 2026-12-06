@@ -84,11 +84,51 @@ if(!window.gsap&&!window.__svGsapLoad){window.__svGsapLoad=new Promise(function(
 timer=setTimeout(exit,1400);hard=setTimeout(skip,2600)
 })();`;
 
+// Opt-in owner review mode: normal visits never poll or reload. The public
+// HTML revision, not a GitHub commit or a preview deployment, is the source of truth.
+const LIVE_REVIEW_BOOT = `(function(){
+  if(window.__svReviewBoot)return;
+  window.__svReviewBoot=true;
+  var mode=new URLSearchParams(location.search).get("live");
+  var enabled=mode==="1";
+  try{
+    if(mode==="0"){sessionStorage.removeItem("sv:live-review");return}
+    if(enabled)sessionStorage.setItem("sv:live-review","1");
+    else enabled=sessionStorage.getItem("sv:live-review")==="1";
+  }catch(e){}
+  if(!enabled)return;
+  var busy=false,lastAttempt=0;
+  function revision(doc){return doc.querySelector('meta[name="deployment-revision"]')?.content||""}
+  function editing(){
+    var active=document.activeElement;
+    return !!(active&&active.matches('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))||
+      Array.from(document.querySelectorAll('[aria-modal="true"]')).some(function(el){return el.getClientRects().length>0});
+  }
+  async function check(){
+    if(busy||document.hidden||editing()||Date.now()-lastAttempt<30000)return;
+    var current=revision(document);
+    if(!/^[a-f0-9]{40}$/.test(current))return;
+    busy=true;
+    try{
+      var res=await fetch(location.pathname,{cache:"no-store",credentials:"same-origin",signal:AbortSignal.timeout(10000)});
+      if(!res.ok)return;
+      var next=revision(new DOMParser().parseFromString(await res.text(),"text/html"));
+      if(!/^[a-f0-9]{40}$/.test(next)||next===current||document.hidden||editing())return;
+      var key="sv:live-review-attempt:"+next;
+      try{if(Date.now()-Number(sessionStorage.getItem(key)||0)<30000)return;sessionStorage.setItem(key,String(Date.now()))}catch(e){}
+      lastAttempt=Date.now();
+      location.reload();
+    }catch(e){}finally{busy=false}
+  }
+  function start(){check();setInterval(check,12000);document.addEventListener("visibilitychange",check);window.addEventListener("focus",check)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();`;
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT + INTRO_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT + INTRO_BOOT + LIVE_REVIEW_BOOT }} />
         <div className="intro" aria-hidden="true">
           {Array.from({ length: 10 }, (_, i) => <i key={i} className="intro-col" style={{ "--c": i }} />)}
           <span className="intro-logo">Sam</span>
