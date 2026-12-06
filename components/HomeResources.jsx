@@ -12,7 +12,7 @@ export default function HomeResources() {
         <h2 id="hres-h">Free tools <span className="t2">to improve your product</span></h2>
         <p>Run a quick check yourself, or request a personal review. No account or installation needed.</p>
       </header>
-      <ul className="hres-grid">
+      <ul className="hres-grid" data-drag>
         {TOOLS.filter((t) => t.menu !== false).map((t) => (
           <li key={t.slug}>
             {/* The free audit is the one tool that ends in a talk with me, so it is the section's lit card (owner, 3 Dec 2026: "apply all"). */}
