@@ -51,7 +51,8 @@ export default function Services() {
         </div>
         <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Explore design membership</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
       </header>
-      <Solutions />
+      {/* The category cards below already use the glass panes and slab, so these two take tool pictures (a picture is never shown twice on one page, owner 6 Dec 2026). */}
+      <Solutions art={{ "saas-product-design": "/tools/thumb/contrast-checker-spectral.svg?v=1", "website-development": "/tools/thumb/slop-score-spectral.svg?v=1" }} />
       <ol className="sv-steps" aria-label="How the work runs">
         {SERVICES.map((g, gi) => (
           <li key={g.id}>
