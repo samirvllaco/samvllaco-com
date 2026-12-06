@@ -10858,7 +10858,7 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 
 /* Closing call over the home calendar: intro left like every home section, a soft blue light rising behind it. */
 .bb-close { position: relative; isolation: isolate; }
-.bb-close::after { content: ""; position: absolute; inset: 0 0 auto; height: 640px; z-index: -1; pointer-events: none; background: radial-gradient(48% 40% at 50% 42%, color-mix(in oklab, var(--blue-500) 12%, transparent), transparent 100%); }
+.bb-close::after { content: none; }
 .bb-close-head { display: grid; gap: var(--gap-intro, 12px); margin: 0 0 var(--gap-title, 32px); }
 :root:root:root .bb-close-head h2, :root:root:root .bb-close-head p { margin: 0; }
 .bb-close-head p { max-width: var(--prose); font-size: var(--fs-lede); line-height: 1.556; color: var(--muted); }
