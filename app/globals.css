@@ -6218,12 +6218,10 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
 /* Hovering the compact bar opens it to the full nav and it stays open while the pointer is on it or a menu is out
    (owner, 28 Nov 2026: "when I hover the compact nav everything opens and closes"); it was keyed to the menu alone,
    so the bar grew, the button slid away from the pointer and the menu closed again in a loop. */
-/* Compact header: the page you are on sits right next to the name with a hairline between them, "Sam | Work"
-   (owner, 28 Nov 2026: "put Work closer to Sam and add | to make the UI better and more compact"). */
+/* Compact header: the current page sits next to the brand; the brand square replaces the former separator. */
 @media (min-width: 1261px) {
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current) { grid-template-columns: auto auto 1fr; max-width: 460px; column-gap: 12px; }
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav { background: none; padding: 0; gap: 0; }
-  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav:has(> a[aria-current], .mega-btn.is-current)::before { content: ""; flex: none; width: 1px; height: 20px; margin-right: 4px; background: rgba(245, 245, 247, .2); }
 }
 
 /* Footer parallax (owner, 28 Nov 2026, like digitalmakers.nl/about-us). FootParallax.jsx sets --fp while the footer
@@ -12232,12 +12230,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   :root:root:root .case-title:hover .case-emblem, :root:root:root .svc-head .svc-glass:hover { filter: brightness(1.25) saturate(1.9) contrast(1.12); background: radial-gradient(closest-side, var(--alpha-white-12), transparent); }
 }
 
-/* Keep the compact header divider clear of the brand square. Hover expands the
-   row independently of dropdown state, so the trigger cannot resize its own hit area. */
+/* Hover expands the row independently of dropdown state, so the trigger cannot resize its own hit area. */
 @media (min-width: 1261px) {
-  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .head-row:not(:has(:focus-visible)) .head-nav:has(> a[aria-current], .mega-btn.is-current)::before {
-    margin-inline: 8px 12px; flex: 0 0 1px; pointer-events: none;
-  }
   html.is-scrolled .site-header .brand-me { flex-shrink: 0; white-space: nowrap; }
   html.is-scrolled .site-header .brand-word { overflow: visible; }
   html.is-scrolled.nav-hover .site-header .head-nav > :is(a, .mega-wrap) { animation: none; }
@@ -12321,10 +12315,6 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 @media (hover:hover) and (pointer:fine) { .bx2 .bx2-shots a:hover { box-shadow:inset 0 0 0 1px var(--blue-300); } }
 @media (prefers-reduced-motion:reduce) { .bx2 .dp2-card > .dp2-btn { transition:none; } }
 
-/* Compact navigation: retain the original perimeter; remove only its duplicate top inset stroke. */
-@media (min-width: 1261px) {
-  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)) { box-shadow: inset 0 0 0 1px var(--alpha-white-12), 0 14px 34px -14px var(--alpha-black-55); }
-}
 
 
 /* Home rhythm and bento refinements: shared heading baseline and instrument geometry. */
