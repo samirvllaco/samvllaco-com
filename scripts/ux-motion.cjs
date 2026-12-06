@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const origin = process.env.UX_ORIGIN || "http://localhost:4173";
 const out = path.join(process.env.UX_OUT || "artifacts/ux", "motion");
-const widths = [320, 390, 768, 1024, 1440, 1920];
+const widths = [320, 390, 768, 1024, 1440, 1920, 2560];
 const report = [];
 const problems = [];
 async function capture(page, file) { await page.screenshot({ path: path.join(out, file), animations: "allow" }); }
