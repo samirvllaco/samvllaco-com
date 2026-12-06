@@ -19,6 +19,21 @@ async function prepare(browser, width, motion) {
   await page.evaluate(() => document.fonts.ready);
   return {context,page};
 }
+async function checkTimezone(page) {
+  const card = page.locator(".review-timezone");
+  assert.equal(await card.count(),1,"Expected one shared timezone card");
+  await card.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll(".review-timezone .ts-t")].length === 4 && [...document.querySelectorAll(".review-timezone .ts-t")].every(el=>el.textContent.trim()));
+  assert.deepEqual(await card.locator(".ts-n").allTextContents(),["Prizren","New York","San Francisco","Your time"]);
+  const fit = await card.evaluate(el => {
+    const outer = el.getBoundingClientRect();
+    return [...el.querySelectorAll(".ts-row")].every(row=>{
+      const [name,bar,time] = [...row.children].map(x=>x.getBoundingClientRect());
+      return name.left >= outer.left && name.right <= bar.left + 1 && bar.right <= time.left + 1 && time.right <= outer.right + 1;
+    });
+  });
+  assert(fit,"Timezone card rows must fit without overlapping");
+}
 async function geometry(page) {
   return await page.evaluate(() => {
     const viewport = document.documentElement.clientWidth;
@@ -50,6 +65,10 @@ async function geometry(page) {
           const after=await geometry(page);
           assert(after.controls.every(c => c.left >= -1 && c.right <= after.viewport + 1),"Clipped scrolled header");
           if(width >= 1261) assert(after.edge.some(e => e.name.includes("edge-top") && Number(e.opacity)>0.95),"Top blur not visible after scrolling");
+          if (width === 390 || width === 1440) {
+            await checkTimezone(page);
+            await capture(page,name+"-"+width+"-timezone-home.png");
+          }
           if (width === 1440) {
             const reviews = page.locator(".review-carousel");
             await reviews.scrollIntoViewIfNeeded();
@@ -89,6 +108,11 @@ async function geometry(page) {
             await page.waitForFunction(()=>document.querySelector(".cmp-knob")?.getAttribute("aria-valuenow")==="100");
             assert.equal(await page.locator(".case-head .case-emblem").count(),0,"Removed decorative emblem returned");
             await capture(page,name+"-case-comparison.png");
+          }
+          if (width === 390 || width === 1440) {
+            await page.goto(origin+"/about/",{waitUntil:"domcontentloaded"});
+            await checkTimezone(page);
+            await capture(page,name+"-"+width+"-timezone-about.png");
           }
           report.push({engine:name,width,before,after,passed:true});
         } catch (e) { problems.push({engine:name,width,check:"visual",error:e.message}); }
