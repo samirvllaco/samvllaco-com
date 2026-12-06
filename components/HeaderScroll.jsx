@@ -50,7 +50,7 @@ export default function HeaderScroll() {
 
     // One measurement per frame however many callers ask (mount, fonts, resize, page change, back to top). Under 1261px the header
     // is not pinned to --head-h, so it is read as it is; above, the pin is lifted for the read only. --head-h is written only when it changes.
-    let mRaf = 0;
+    let mRaf = 0, disposed = false;
     const read = () => {
       mRaf = 0;
       if (!hd || root.classList.contains("is-scrolled")) return;
@@ -60,7 +60,7 @@ export default function HeaderScroll() {
       if (pinned) root.classList.remove("head-measure");
       if (root.style.getPropertyValue("--head-h") !== h) root.style.setProperty("--head-h", h);
     };
-    const measure = () => { if (!mRaf) mRaf = requestAnimationFrame(read); };
+    const measure = () => { if (!disposed && !mRaf) mRaf = requestAnimationFrame(read); };
     remeasure = measure;
     measure();
     document.fonts?.ready.then(measure);
@@ -70,10 +70,11 @@ export default function HeaderScroll() {
     update();
     // Ambient motion (cycling icons, rotating badges, marquees) waits for the first interaction,
     // so the first screen stays still while it loads.
-    const live = () => { root.classList.add("is-live"); ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.removeEventListener(e, live)); };
-    if (window.scrollY > 0) live(); else ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((e) => window.addEventListener(e, live, { passive: true }));
+    const liveEvents = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"];
+    const live = () => { root.classList.add("is-live"); liveEvents.forEach(e => window.removeEventListener(e, live)); };
+    if (window.scrollY > 0) live(); else if (!root.classList.contains("is-live")) liveEvents.forEach(e => window.addEventListener(e, live, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { cancelAnimationFrame(mRaf); clearTimeout(hoverT); row?.removeEventListener("pointerenter", navEnter); row?.removeEventListener("pointerleave", navLeave); root.classList.remove("nav-hover"); brand?.removeEventListener("pointerenter", hoverBrand); brand?.removeEventListener("focus", focusBrand); remeasure = () => {}; window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down", "is-up"); };
+    return () => { disposed = true; clearTimeout(rz); liveEvents.forEach(e => window.removeEventListener(e, live)); cancelAnimationFrame(mRaf); clearTimeout(hoverT); row?.removeEventListener("pointerenter", navEnter); row?.removeEventListener("pointerleave", navLeave); root.classList.remove("nav-hover"); brand?.removeEventListener("pointerenter", hoverBrand); brand?.removeEventListener("focus", focusBrand); remeasure = () => {}; window.removeEventListener("resize", onResize); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); root.classList.remove("is-scrolled", "is-down", "is-up"); };
   }, []);
   // A page can change what the header shows (the Slop Score result hides the nav and the top note), so the kept height
   // is measured again on every page change; it carried the short result header to the next page (owner, 2 Dec 2026:

@@ -516,3 +516,13 @@ test("global reveal observer ignores unrelated text mutations and cancels queued
   assert.match(reveal, /node => node.isConnected/);
   assert.match(reveal, /cancelAnimationFrame\(scanFrame\); pending.clear\(\)/);
 });
+
+
+test("mobile intro retains the brand signature but exits faster; header cleans pending work", () => {
+  const layout = read("app/layout.jsx"), css = read("app/globals.css"), header = read("components/HeaderScroll.jsx");
+  assert.match(layout, /timer=setTimeout\(exit,compact\?700:1400\)/);
+  assert.match(layout, /hard=setTimeout\(skip,compact\?1500:2600\)/);
+  assert.match(css, /\.intro-logo::after \{ animation-duration: \.65s; \}/);
+  assert.match(header, /if \(!disposed && !mRaf\)/);
+  assert.match(header, /disposed = true; clearTimeout\(rz\); liveEvents.forEach/);
+});
