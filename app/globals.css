@@ -6428,7 +6428,7 @@ html.is-live .fo-open-t i::after { animation-play-state: running; }
 :root:root:root:root .pk-info > h2 + p { margin-top: 0 !important; }
 
 /* Intro hand-off: the header avatar waits hidden while the intro photo flies into its place (owner, 28 Nov 2026) */
-html.js.intro-gs:not(.no-intro) .site-header .brand-me img.brand-face { visibility: hidden; }
+/* The loader no longer flies the portrait into the header. */
 .intro-photo { transform-origin: 50% 50%; }
 
 /* Online face (OnlineFace.jsx, owner, 28 Nov 2026, after digitalmakers.nl, square): the photo and a green tile on its
@@ -12031,23 +12031,27 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 
 /* Brand signature: smooth outline, shared AI chrome and white resting mark. */
 @property --brand-white { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
-.site-header .brand-word { color: var(--white); }
-.site-header .brand-word::after {
+.site-header .brand-word, .intro-logo { color: var(--white); }
+.site-header .brand-word::after, .intro-logo::after {
   content: ""; display: inline-block; box-sizing: border-box;
   width: 8px; height: 8px; margin-inline-start: 4px;
   vertical-align: .04em; border-radius: 2px; border: 1px solid var(--white);
   background: var(--white);
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .site-header .brand-word, .site-header .brand-word::after {
+  .site-header .brand-word, .site-header .brand-word::after, .intro-logo, .intro-logo::after {
     background-image: linear-gradient(color-mix(in srgb, var(--white) var(--brand-white), transparent), color-mix(in srgb, var(--white) var(--brand-white), transparent)), conic-gradient(from var(--ask-a), var(--chrome-liquid));
     background-repeat: no-repeat;
     background-size: 100% 100%;
   }
-  .site-header .brand-word { -webkit-background-clip: text; background-clip: text; }
+  .site-header .brand-word, .intro-logo { -webkit-background-clip: text; background-clip: text; }
   @media (prefers-reduced-motion: no-preference) {
     .site-header .brand-word { animation: brand-chrome-load 1.8s cubic-bezier(.45,.05,.55,.95) 1 both; }
     .site-header .brand-word::after { animation: brand-square-load 1.8s cubic-bezier(.45,.05,.55,.95) 1 both; }
+    html.intro-brand .intro-logo { animation: brand-chrome-load 1.35s cubic-bezier(.45,.05,.55,.95) 1 both; }
+    html.intro-brand .intro-logo::after { animation: brand-square-load 1.35s cubic-bezier(.45,.05,.55,.95) 1 both; animation-play-state: running !important; }
+    html.intro-brand .site-header .brand-me:not([data-brand-play]) .brand-word,
+    html.intro-brand .site-header .brand-me:not([data-brand-play]) .brand-word::after { animation: none; }
     .site-header .brand-me[data-brand-play="a"] .brand-word { animation-name: brand-chrome-hover; }
     .site-header .brand-me[data-brand-play="a"] .brand-word::after { animation-name: brand-square-hover; }
     .site-header .brand-me[data-brand-play="b"] .brand-word { animation-name: brand-chrome-load; }
@@ -12079,8 +12083,13 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   100% { border-color: var(--white); background-size: 100% 100%; --brand-white: 100%; --ask-a: 420deg; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header .brand-word, .site-header .brand-word::after { animation: none !important; }
+  .site-header .brand-word, .site-header .brand-word::after, .intro-logo, .intro-logo::after { animation: none !important; }
 }
+
+/* Same wordmark as the header, scaled for the brief first-visit loader. */
+.intro-logo { position: relative; z-index: 1; display: inline-block; font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5rem); line-height: 1.2; font-weight: 500; letter-spacing: -.04em; white-space: nowrap; }
+.intro-logo::after { width: .36em; height: .36em; margin-inline-start: .18em; border-radius: .09em; }
+html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
 
 /* Restore the original single-screen workflow layout independently of scroll-timeline support. */
 .home-rhythm > .hw .hw-stage { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(100%, 520px); min-width: 0; }

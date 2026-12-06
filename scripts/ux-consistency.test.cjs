@@ -196,3 +196,16 @@ test("contact inquiry places required message first and validates URL intent", (
   assert.match(source, /disabled=\{!intentReady\}/);
   assert.match(source, /focus\(\{ preventScroll: true \}\)/);
 });
+
+
+test("first-visit loader reuses the brand signature and preserves upward column reveal", () => {
+  const layout = read("app/layout.jsx");
+  const css = read("app/globals.css");
+  assert.match(layout, /className="intro-logo">Sam<\/span>/);
+  assert.doesNotMatch(layout, /className="intro-(photo|frame|handle|pct|rail|tag)"/);
+  assert.match(layout, /length: 10[\s\S]*className="intro-col"/);
+  assert.match(layout, /yPercent:-100,duration:\.6,ease:"expo\.inOut",stagger:\.035/);
+  assert.match(css, /\.intro-logo \{ animation: brand-chrome-load 1\.35s/);
+  assert.match(css, /\.intro-logo::after \{ animation: brand-square-load 1\.35s/);
+  assert.match(layout, /prefers-reduced-motion: reduce/);
+});
