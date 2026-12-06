@@ -66,6 +66,11 @@
 - [Freelance designer vs agency: which one should a SaaS or AI startup hire?](https://samvllaco.com/writing/freelance-designer-vs-agency/): Freelance product designer or design agency for your SaaS or AI startup? A fair comparison of cost, speed, skills and risk, and when to pick each.
 - [Do you need a designer if you build with AI? Hiring a designer vs vibe coding it yourself](https://samvllaco.com/writing/designer-vs-vibe-coding/): Hire a designer or vibe code the design yourself? A fair comparison for founders, plus a middle path: a $12.99 ebook, a $49 review, then a full hire.
 - [5 best UI/UX design agencies and studios (2026)](https://samvllaco.com/writing/best-ui-ux-design-agencies/): Spinaton (Sam's own studio, design plus front end), Eleken, Ramotion, Clay and Neuron, with who each one suits.
+- [7 best design subscriptions for SaaS and product design in 2026](https://samvllaco.com/writing/best-design-subscriptions-for-saas/): Seven design subscriptions compared with checked prices, what each covers and who each suits.
+- [7 best Designjoy alternatives in 2026](https://samvllaco.com/writing/designjoy-alternatives/): Seven Designjoy alternatives with checked prices, grouped by why you leave: price, capacity or product depth.
+- [Designjoy vs Superside in 2026: price, team and who each fits](https://samvllaco.com/writing/designjoy-vs-superside/): Price, team, scope and exit terms from each company's own pages, and who each one suits.
+- [Designjoy review (2026): price, limits and who it fits](https://samvllaco.com/writing/designjoy-review/): A research review of what $4,995 a month buys, the one-request-at-a-time limit and who should buy it.
+- [7 steps to switch from a design subscription to a product designer](https://samvllaco.com/writing/switch-from-design-subscription/): Exit terms, files to export, a paid test and a two-week review.
 - [Website redesign cost: what sets the price](https://samvllaco.com/writing/website-redesign-cost/): page types, content, build, brand and migration, with ranges.
 
 ## Writing: UX audits and industries
