@@ -18,7 +18,7 @@ export const metadata = {
   ...share({ title: "Sam Vllaco: App UI/UX Designer for SaaS and AI Products", description: SITE.description, url: SITE.url }),
   robots: { index: true, follow: true },
   verification: { google: "cTF2I8D5vrDc_uRlNMciCbaRGVuMYVJehzlbn4wBAqA", other: { "msvalidate.01": "248C11196A3C1BE249DB82263A6FCF0D" } },
-  other: { "color-scheme": "dark light" },
+  other: { "color-scheme": "dark light", "deployment-revision": process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || "local" },
 };
 
 const personSchema = {
