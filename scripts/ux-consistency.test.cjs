@@ -457,3 +457,12 @@ test("homepage uses one closing booking experience rather than a duplicate galle
   assert.match(booking, /<CalFrame/);
   assert.match(home, /<HeroReviews/);
 });
+
+
+test("work intro uses the shared heading and lede without one-off verb chips", () => {
+  const work = read("components/WhatIDo.jsx"), css = read("app/globals.css");
+  assert.doesNotMatch(work, /wd-chip|wd-nw|<Chip/);
+  assert.doesNotMatch(css, /\.wd-chip|\.wd-nw/);
+  assert.match(work, /<WorkLoop items=\{ITEMS\}/);
+  assert.match(work, /<span className="t2">sign-up<\/span>/);
+});
