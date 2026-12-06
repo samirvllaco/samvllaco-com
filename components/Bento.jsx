@@ -87,13 +87,13 @@ export default function Bento() {
           </div>
           {/* The ball is the AI sphere (owner, 4 Dec 2026: Sam's glass sphere loop from Higgsfield replaces the three.js
               liquid metal); a click opens Ask Sam's AI. The ring in its well names every part of the work and turns slowly. */}
-          <div className="bs-socket" aria-hidden="true">
-            <svg className="bs-ring" viewBox="0 0 200 200">
+          <div className="bs-socket">
+            <svg className="bs-ring" viewBox="0 0 200 200" aria-hidden="true">
               <defs><path id="bs-ring-p" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
               <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
             </svg>
-            <AiSphere className="bs-ball" liquid />
-            <span className="bs-tip">Ask my AI</span>
+            <AiSphere className="bs-ball" liquid interactive />
+            <span className="bs-tip" aria-hidden="true">Ask my AI</span>
           </div>
           <ul className="sr-only" aria-label="What I cover">{ORBIT_CHIPS.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
