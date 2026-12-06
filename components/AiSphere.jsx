@@ -69,9 +69,8 @@ export default function AiSphere({ className = "", liquid = false, interactive =
     b.addEventListener("pointerdown", press);
     return () => { gone = true; wob?.kill(); b.removeEventListener("pointermove", move); b.removeEventListener("pointerleave", leave); b.removeEventListener("pointerdown", press); };
   }, [liquid, fid]);
-  const Tag = interactive ? "button" : "span";
-  return (
-    <Tag ref={box} className={`ai-sphere${liquid ? " is-liquid" : ""} ${className}`.trim()} {...(interactive ? { type: "button", "aria-label": "Ask Sam’s AI", style: { padding: 0, border: 0 } } : { "aria-hidden": true })}>
+  const artwork = (
+    <span ref={box} className={`ai-sphere${liquid ? " is-liquid" : ""} ${interactive ? "" : className}`.trim()} aria-hidden="true">
       {liquid ? (
         <svg className="ai-liq" width="0" height="0" focusable="false">
           <filter id={fid} x="-10%" y="-10%" width="120%" height="120%">
@@ -81,6 +80,7 @@ export default function AiSphere({ className = "", liquid = false, interactive =
         </svg>
       ) : null}
       <video ref={v} muted loop playsInline preload="none" poster="/media/ai-sphere.webp?v=1" width="400" height="400" />
-    </Tag>
+    </span>
   );
+  return interactive ? <button type="button" className={className} aria-label="Ask Sam’s AI">{artwork}</button> : artwork;
 }
