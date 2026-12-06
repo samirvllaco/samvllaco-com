@@ -54,7 +54,7 @@ If three of those sound familiar, the problem is not your data or your charting 
 
 ## Seven questions to answer before the call
 
-You do not need a brief. If you can answer these, we can scope the work in 30 minutes.
+You do not need a brief. If you can answer these, we can scope the work in 15 minutes.
 
 1. Who opens this dashboard, and how often? Daily operators and monthly visitors need different screens.
 2. What are the three questions they open it to answer?
@@ -80,7 +80,7 @@ You usually do not need to start over. Most of the gain comes from hierarchy, gr
 
 ## Start with the screen that hurts
 
-[Book a 30-minute call](/book/) and bring your worst screen. You leave with a scope, a timeline and one next step.
+[Book a 15-minute call](/book/) and bring your worst screen. You leave with a scope, a timeline and one next step.
 
 If yours already exists, read [SaaS dashboard redesign](/writing/saas-dashboard-redesign/) first. By type: the [SaaS executive dashboard](/writing/saas-executive-dashboard/), the [customer acquisition dashboard](/writing/customer-acquisition-dashboard/) and the [SaaS support dashboard](/writing/saas-support-dashboard/). More on dashboards: the [9 dashboard UX mistakes](/writing/dashboard-ux-mistakes/) I fix most, [how to design a data table](/writing/data-table-design/) and [what dashboard design costs](/writing/dashboard-design-cost/). If you want it designed with you, see [dashboard design](/services/dashboard-design/) or my work [for SaaS and B2B teams](/for/saas/).
 

@@ -487,7 +487,7 @@ export default function AskSam() {
           <p className="ask-note" role="status">{note}</p>
           {answered ? (
             <div className="ask-cta">
-              <p><b>Want Sam on it?</b>Free 30-min call</p>
+              <p><b>Want Sam on it?</b>Free 15-min call</p>
               <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project</a>
             </div>
           ) : <p className="ask-foot">Rather talk to Sam? <a href="/book/">Start a project</a></p>}

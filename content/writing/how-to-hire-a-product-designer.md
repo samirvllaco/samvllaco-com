@@ -16,7 +16,7 @@ This guide is the order I would do it in. It takes about a week from the first s
 
 **A fix for an app you built with AI tools.** It works, and it looks like every other app built with Cursor, Lovable or v0. That is not a redesign. It is a pass over spacing, type, color, states and copy, and it is quick when the designer has done it before. I wrote up [the 25 fixes](/writing/ai-slop-ui-fixes/) if you want to try it yourself first.
 
-Write your one job down in a sentence. "Redesign the onboarding of our scheduling app so new accounts reach their first booking." If you cannot write the sentence, you are not ready to hire, and a 30-minute call with a designer is the fastest way to get it written.
+Write your one job down in a sentence. "Redesign the onboarding of our scheduling app so new accounts reach their first booking." If you cannot write the sentence, you are not ready to hire, and a 15-minute call with a designer is the fastest way to get it written.
 
 ## Freelancer, agency or in-house
 
@@ -68,7 +68,7 @@ Pretty screens are the minimum. These five checks tell you more.
 
 ## Eight questions for the first call
 
-A 30-minute call is enough.
+A 15-minute call is enough.
 
 1. **"What would you need from us in week one?"** A good answer is a list: access, sample data, the three users to talk to, the metrics you watch. A bad answer is "nothing, I'll just start".
 2. **"Walk me through one project from brief to handover."** Listen for the middle. Everyone can describe the start and the end.
@@ -143,7 +143,7 @@ Hiring well is half of it. The other half is on your side.
 
 I am a product designer in Tirana, working with SaaS and AI teams in the United States, Europe, Canada, Australia and the UAE. I work alone, from the first call to handover, and I can build the front end too, so nothing is lost between the design and the code.
 
-It starts with a 30-minute call. You leave with a scope, a timeline and one next step, whether or not we work together.
+It starts with a 15-minute call. You leave with a scope, a timeline and one next step, whether or not we work together.
 
 If you would rather hire a team than one person, see my shortlist of [5 best UI/UX design agencies and studios](/writing/best-ui-ux-design-agencies/).
 

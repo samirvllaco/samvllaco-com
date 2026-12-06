@@ -127,7 +127,7 @@ export default async function ComboPage({ params }) {
 
       <section className="sv-sec sv-end" aria-labelledby="sv-end-h">
         <h2 id="sv-end-h">Tell me what <span className="t2">you&rsquo;re building</span></h2>
-        <p>30 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
+        <p>15 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
         <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></div>
       </section>
 

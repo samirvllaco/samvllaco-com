@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
   const title = `UI/UX Design ${x.tail}`;
   // 160 characters at most (docs/UX_WRITING.md rule 97): the lede's first sentence, then the longest tail that fits.
   const first = `${x.lede.split(". ")[0].replace(/\.$/, "")}.`;
-  const description = [" Product and web design by Sam Vllaco, with a fixed price after a 30-minute call.", " Fixed price after a 30-minute call.", ""].map((t) => first + t).find((d) => d.length <= 160) || first;
+  const description = [" Product and web design by Sam Vllaco, with a fixed price after a 15-minute call.", " Fixed price after a 15-minute call.", ""].map((t) => first + t).find((d) => d.length <= 160) || first;
   return { title, description, alternates: { canonical: `/for/${id}/` }, ...share({ title: `${title} | Sam Vllaco`, description, url: `/for/${id}/` }) };
 }
 
@@ -126,7 +126,7 @@ export default async function IndustryPage({ params }) {
 
       <section className="sv-sec sv-end" aria-labelledby="sv-end-h">
         <h2 id="sv-end-h">Tell me what <span className="t2">you&rsquo;re building</span></h2>
-        <p>30 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
+        <p>15 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
         <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></div>
       </section>
 

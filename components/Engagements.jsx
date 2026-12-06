@@ -24,7 +24,7 @@ export default function Engagements({ standalone = false }) {
           <Link prefetch={false} href={`/book/?offer=${o.id}`} className={`hero2-btn ${o.id === "project" ? "hero2-btn-primary" : "hero2-btn-light"}`}>{o.cta}<CallIcon /></Link>
         </article>)}
       </div>
-      <p className="engagement-note">Not sure which option fits? <Link href="/book/?contact=call" prefetch={false}>Book a free 30-minute call</Link>.{standalone ? null : <> <Link href="/pricing/" prefetch={false}>Compare all options.</Link></>}</p>
+      <p className="engagement-note">Not sure which option fits? <Link href="/book/?contact=call" prefetch={false}>Book a free 15-minute call</Link>.{standalone ? null : <> <Link href="/pricing/" prefetch={false}>Compare all options.</Link></>}</p>
     </section>
   );
 }

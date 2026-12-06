@@ -198,7 +198,7 @@ export default function Home() {
             <h2 id="home-close-h">Your next product <span className="t2">starts with a conversation.</span></h2>
             <p>Tell me what you’re building, where users get stuck and what you want to achieve. We’ll identify the right scope and next step.</p>
             <a className="hero2-btn hero2-btn-primary" href="/book/">Book a free intro call<CallIcon /></a>
-            <span className="home-close-note">30 minutes · No commitment</span>
+            <span className="home-close-note">15 minutes · No commitment</span>
           </div>
         </div>
       </section>

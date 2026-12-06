@@ -69,7 +69,7 @@ Spend in proportion to what you know. Little evidence, small budget, one flow. R
 
 ## Get a number for your product
 
-The [design cost calculator](/tools/design-cost-calculator/) gives you an estimate in a minute. For a fixed price in writing, [book a 30-minute call](/book/). You leave with a scope, a timeline and a price, and no obligation to go further.
+The [design cost calculator](/tools/design-cost-calculator/) gives you an estimate in a minute. For a fixed price in writing, [book a 15-minute call](/book/). You leave with a scope, a timeline and a price, and no obligation to go further.
 
 If you are comparing studios, see [5 best UI/UX design agencies and studios](/writing/best-ui-ux-design-agencies/). For a marketing site, see [website redesign cost](/writing/website-redesign-cost/). If your app was built in Lovable, read [when to hire a Lovable designer](/writing/hire-lovable-designer/). If you are still before launch, [MVP UI/UX design](/writing/mvp-ui-ux-design/) covers what to design first and how long it takes.
 

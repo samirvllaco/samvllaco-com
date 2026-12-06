@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
   const p = PAGES[id];
   const title = `${s.name} ${p ? p.tail : "for SaaS and AI teams"}`;
   const seo = SEO[id];
-  const description = seo ? seo.desc : `${s.text} By Sam Vllaco, product designer for SaaS and AI products. Fixed price after a 30-minute call.`;
+  const description = seo ? seo.desc : `${s.text} By Sam Vllaco, product designer for SaaS and AI products. Fixed price after a 15-minute call.`;
   return {
     title: seo ? seo.title : `${s.name} for SaaS and AI teams`,
     description,
@@ -161,7 +161,7 @@ export default async function ServicePage({ params }) {
         <ul className="pr-plans pr-two">
           {[
             { k: "Trial week", price: usd(TRIAL_WEEK), per: "one week", lead: "One week on a real problem in your product.", cta: "Start a trial week", items: ["You see how I think, how fast I move and what the files look like", "Figma files your team can build from", "You keep everything I made that week", "If it fits, the full project starts from there"] },
-            { k: "Full project", price: `From ${usd(PROJECT_FROM)}`, per: "one fixed price", hot: true, lead: "Scoped with you on a 30-minute call.", cta: "Start a project", items: ["A scope, a timeline and a fixed price before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
+            { k: "Full project", price: `From ${usd(PROJECT_FROM)}`, per: "one fixed price", hot: true, lead: "Scoped with you on a 15-minute call.", cta: "Start a project", items: ["A scope, a timeline and a fixed price before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
           ].map((o) => (
             <li key={o.k} className={`pr-plan${o.hot ? " is-hot" : ""}`}>
               <p className="pr-k">{o.k}</p>
@@ -196,7 +196,7 @@ export default async function ServicePage({ params }) {
 
       <section className="sv-sec sv-end" aria-labelledby="sv-end-h">
         <h2 id="sv-end-h">Tell me about your <span className="t2">{lower} project</span></h2>
-        <p>30 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
+        <p>15 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
         <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></div>
       </section>
 
