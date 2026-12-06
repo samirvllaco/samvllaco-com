@@ -12,9 +12,15 @@ export default function Engagements({ standalone = false }) {
   return (
     <section className="engagements stack membership-section" id="engagements" aria-label="Monthly design membership">
       <article className="engagement-card membership-card">
-        <h2>Monthly membership</h2>
-        <p className="engagement-fit">One senior designer, whenever your product needs design support.</p>
-        <div className="engagement-price"><b>{usd(MONTHLY_FROM)}</b><span>Starting price per month · USD</span></div>
+        <header className="membership-masthead">
+          <div className="membership-identity">
+            <span className="membership-brand" aria-label="Sam Vllaco">Sam<span aria-hidden="true" /></span>
+            <span className="membership-status">Availability on request</span>
+          </div>
+          <h2>Monthly membership</h2>
+          <p className="engagement-fit">Your senior design partner, month to month.</p>
+        </header>
+        <div className="engagement-price"><span>Starting at · USD</span><div className="membership-rate"><b>{usd(MONTHLY_FROM)}</b><span>/ month</span></div></div>
         <ul className="membership-features">
           {["Ongoing UI/UX and product design","One active request at a time","Shared request board and regular updates","Developer-ready Figma files and handover","Month-to-month flexibility"].map(item=><li key={item}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>{item}</span></li>)}
         </ul>
