@@ -532,9 +532,21 @@ export function MarkerText({
                   }}
                 />
               </mask>
+              {s.color === "chrome" ? (
+                <linearGradient id={`${id}-chrome`} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="var(--gray-400)" />
+                  <stop offset="24%" stopColor="var(--white)" />
+                  <stop offset="40%" stopColor="var(--gray-300)" />
+                  <stop offset="52%" stopColor="var(--metal-ice)" />
+                  <stop offset="56%" stopColor="var(--white)" />
+                  <stop offset="74%" stopColor="var(--gray-400)" />
+                  <stop offset="90%" stopColor="var(--white)" />
+                  <stop offset="100%" stopColor="var(--gray-300)" />
+                </linearGradient>
+              ) : null}
               <path
                 d={s.shape}
-                style={{ fill: s.color }}
+                style={{ fill: s.color === "chrome" ? `url(#${id}-chrome)` : s.color }}
                 fillOpacity={s.alpha}
                 mask={`url(#${id})`}
               />
