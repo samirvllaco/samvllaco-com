@@ -69,7 +69,12 @@ jobs:
             const d=JSON.parse(fs.readFileSync(dir+'/'+file,'utf8'));
             const scores=Object.fromEntries(Object.entries(d.categories||{}).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)]));
             const metrics=Object.fromEntries(['first-contentful-paint','largest-contentful-paint','speed-index','total-blocking-time','cumulative-layout-shift'].map(k=>[k,d.audits?.[k]?.numericValue??null]));
-            return {file,scores,metrics,runtimeError:d.runtimeError||null,meetsTargets:scores.performance>=95&&scores.accessibility===100&&scores['best-practices']===100&&scores.seo===100};
+            // Print the actual failed audit IDs and evidence, not just aggregate scores.
+            const failedAudits=Object.fromEntries(Object.entries(d.categories||{}).map(([category,c])=>[category,(c.auditRefs||[]).filter(ref=>ref.weight>0&&typeof d.audits?.[ref.id]?.score==='number'&&d.audits[ref.id].score<1).map(ref=>{
+              const a=d.audits[ref.id];
+              return {id:ref.id,title:a.title,score:a.score,displayValue:a.displayValue||null,items:(a.details?.items||[]).slice(0,5).map(i=>({url:i.url||i.source?.url||null,description:i.description||i.message||null,wastedMs:i.wastedMs??null,totalBytes:i.totalBytes??null}))};
+            })]));
+            return {file,scores,metrics,failedAudits,runtimeError:d.runtimeError||null,meetsTargets:scores.performance>=95&&scores.accessibility===100&&scores['best-practices']===100&&scores.seo===100};
           });
           fs.writeFileSync('artifacts/technical/lighthouse-summary.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
