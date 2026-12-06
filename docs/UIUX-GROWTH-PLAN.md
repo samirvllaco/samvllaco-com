@@ -40,3 +40,5 @@ References: https://www.nngroup.com/articles/ten-usability-heuristics/ ; https:/
 - P1 staged separately: explicit outcome rotation pause/resume, manual choice stops rotation, accurate fractional review stars, neutral About portrait reveal, corrected membership link. Actual About H1 is provided by PageHead; mobile pricing title inherits the shared left-alignment rule at <=640px. No duplicate fixes. Physical devices, zoom and complete screenshot review remain pending.
 
 - P1 comparison preview: use the same 224px maximum as the Design instrument, remove redundant outer depth, keep the endpoint focus ring inside the image, cancel the one-time demonstration on keyboard focus or pointer interaction and stop off-screen/hidden/reduced-motion changes. Browser regressions added; validation pending.
+
+- Release coordination: PR #30 merged into main at `95178d0`; PR #31 retargeted to main and requires fresh preflight and browser verification against the updated base. Keep all production gates intact.
