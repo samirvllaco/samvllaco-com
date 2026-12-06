@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useLive } from "../lib/motion";
 
 // The image reserves the final dimensions and is the first paint. Only fetch
 // motion when it is in view, allowed by the visitor and the connection.
 export default function CaseHeroVideo({ src, poster, width, height, label }) {
   const root = useRef(null), video = useRef(null);
+  // Keep the hero poster immediately visible; video work starts on genuine interaction.
+  const live = useLive();
   const [allowed, setAllowed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -25,12 +28,12 @@ export default function CaseHeroVideo({ src, poster, width, height, label }) {
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    if (!allowed || !visible || hidden) { v.pause(); return; }
+    if (!live || !allowed || !visible || hidden) { v.pause(); return; }
     v.play().catch(() => setPlaying(false));
-  }, [allowed,visible,hidden]);
+  }, [live,allowed,visible,hidden]);
   useEffect(() => { if (!allowed) setPlaying(false); }, [allowed]);
   return <span className="case-hero-media" ref={root}>
     <img src={poster} width={width} height={height} alt={label} fetchPriority="high" decoding="async" />
-    {allowed && (visible || playing) ? <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden="true" className={playing ? "is-playing" : undefined} onPlaying={() => setPlaying(true)} onError={() => setPlaying(false)} /> : null}
+    {live && allowed && (visible || playing) ? <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden="true" className={playing ? "is-playing" : undefined} onPlaying={() => setPlaying(true)} onError={() => setPlaying(false)} /> : null}
   </span>;
 }
