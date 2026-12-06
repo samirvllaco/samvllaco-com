@@ -15,7 +15,7 @@ export default function Solutions() {
       {SOLUTIONS.map(s => <li className="engagement-card" key={s.id}>
         <span className="solution-art" aria-hidden="true"><img src={s.art} width="800" height="500" alt="" loading="lazy" decoding="async" /></span>
         <h3><Link href={svcHref(s.id)} prefetch={false}>{s.title}</Link></h3><p className="engagement-fit">{s.problem}</p><p>{s.deliver}</p>
-        <Link className="hero2-btn hero2-btn-light" href={`/book/?offer=${s.offer}`} prefetch={false}>Discuss scope</Link>
+        <Link className="hero2-btn hero2-btn-light" href={`/book/?offer=${s.offer}`} prefetch={false} aria-label={`Discuss scope: ${s.title}`}>Discuss scope</Link>
       </li>)}
     </ul>
     <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link> · <Link prefetch={false} href="/pricing/">Compare ways to work together</Link></p>
