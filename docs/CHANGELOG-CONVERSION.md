@@ -2,6 +2,12 @@
 
 One entry per significant UI, UX, SEO or conversion change: date, what changed, the measured finding behind it (or "assumption"), the expected outcome, and the metric and window that will judge it. Newest first. Evaluate only after enough data (see `.claude/rules/business-intelligence.md`).
 
+## 2026-12-06 Portfolio recovery and strict design consistency
+- Changed: portfolio empty filter results explain why no matches appear and provide a clear reset; category tabs support Home and End; the featured responsive image uses a valid width. Separate native AI button from circular artwork and restore balanced service card internal padding; display existing review dates; preserve case-study slider keyboard behavior and reduced-motion gauge controls.
+- Finding: strict design system check on production revision 0aceb051 reported one raw button, three circular button sizes and five uneven service card padding findings. Source inspection identified a misleading empty filter message and invalid featured image width descriptor. Anonymous conversion analytics were unavailable.
+- Expected outcome: easier project discovery, consistent component styling, and no unintended navigation during comparison.
+- Judged by: strict design system and browser regression checks, including filter recovery, gauge controls and case comparison. Evaluate downstream inquiry/booking trends over 30 days with Claude. No conversion improvement has been measured.
+
 ## 2026-12-06 Inquiry and coordinated release safeguards
 - Changed: required message precedes optional project scope; validate URL offer intent before enabling contact tabs and keep keyboard focus from scrolling the page. Restore the shared release preflight and agent coordination rules.
 - Finding: source inspection and reconciliation of the earlier release-safety branch against the verified production revision. No measured conversion improvement is claimed.
