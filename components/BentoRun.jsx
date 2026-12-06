@@ -20,6 +20,12 @@ export default function BentoRun({ at }) {
     const html = document.documentElement;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const offs = [];
+    // Start costly animation setup only when the section approaches the viewport.
+    const onceNear = (fn) => {
+      if (!("IntersectionObserver" in window)) { fn(); return () => {}; }
+      const off = watch(sec, on => { if (on) { off(); fn(); } }, { rootMargin: "600px 0px" });
+      return off;
+    };
 
     // three.js (owner, 2 Dec 2026): the liquid-metal ball in the big cell loads after the first interaction, once the bento
     // is near, from one long-cached file (scripts/bento3d). Without WebGL the chips orbit an empty middle.
@@ -31,8 +37,9 @@ export default function BentoRun({ at }) {
         if (gone) return;
         for (const el of stages) { try { kills.push(mount(el)); } catch { /* no WebGL */ } }
       }).catch(() => {});
-      const offLive = onLive(go);
-      offs.push(() => { gone = true; offLive?.(); kills.forEach((k) => k()); });
+      let offLive = () => {};
+      const offNear = onceNear(() => { if (!gone) offLive = onLive(go); });
+      offs.push(() => { gone = true; offNear(); offLive(); kills.forEach((k) => k()); });
     }
 
     // In view: the gauge and the line draw (CSS on .is-in).
@@ -142,7 +149,7 @@ export default function BentoRun({ at }) {
     if (!still) {
       let gone = false;
       offs.push(() => { gone = true; });
-      loadGsap().then((g) => {
+      offs.push(onceNear(() => loadGsap().then((g) => {
         if (!g || gone) return;
         sec.classList.add("gs");
         const tls = [];
@@ -357,7 +364,7 @@ export default function BentoRun({ at }) {
           offs.push(onLive(() => { liveT = true; sync(); }));
           offs.push(watch(track, (v) => { seenT = v; sync(); }, { threshold: 0.5 }));
         }
-      });
+      })));
     }
     return () => offs.forEach((f) => f());
   }, [at]);

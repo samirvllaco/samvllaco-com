@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { finePointer, loadPlugins, reduced } from "../lib/motion";
+import { finePointer, loadPlugins, onLive, reduced } from "../lib/motion";
 
 // Case study hero motion (owner, 3 Dec 2026: "first thing on single work shouldn't be CTA, it should be a creatively
 // animated GSAP hero image"). The entrance is CSS so the first frame is already the hero (no wait for GSAP, no blank):
@@ -13,16 +13,17 @@ export default function CaseHero() {
     const hero = document.querySelector(".case .case-hero");
     if (!hero || reduced()) return undefined;
     const inner = hero.querySelector(".case-hero-in");
-    let gone = false, st = null, off = () => {}, t = 0;
+    let gone = false, st = null, off = () => {}, t = 0, cancelSettle = () => {};
     // GSAP takes the transforms only once the CSS entrance has finished (it waits for the intro to lift first).
     const settled = new Promise((res) => {
       const done = () => { clearTimeout(t); hero.removeEventListener("animationend", end); res(); };
+      cancelSettle = done;
       const end = (e) => { if (e.target === hero && e.animationName === "ch-tilt") done(); };
       hero.addEventListener("animationend", end);
       const tick = () => { if (document.documentElement.classList.contains("no-intro")) t = setTimeout(done, 1800); else t = setTimeout(tick, 200); };
       tick();
     });
-    Promise.all([loadPlugins("ScrollTrigger"), settled]).then(([g]) => {
+    const stopLive = onLive(() => Promise.all([loadPlugins("ScrollTrigger"), settled]).then(([g]) => {
       if (!g || gone) return;
       hero.classList.add("ch-done");
       st = g.timeline({ scrollTrigger: { trigger: hero, start: "top 30%", end: "bottom top", scrub: 0.6 } })
@@ -42,8 +43,8 @@ export default function CaseHero() {
       hero.addEventListener("pointermove", move);
       hero.addEventListener("pointerleave", leave);
       off = () => { hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", leave); };
-    });
-    return () => { gone = true; clearTimeout(t); off(); if (st) { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); } };
+    }));
+    return () => { gone = true; stopLive(); cancelSettle(); off(); if (st) { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); } };
   }, []);
   return null;
 }

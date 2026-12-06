@@ -9046,11 +9046,11 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.hres-thumb img, .pa-slide img, .dir-logo, .tl-thumb img) { transition: filter .45s var(--ease-out); }
   :is(.hres-t, .hres-p, .hres-card .card-go, .pa-txt b, .pa-txt span, .pa-go, .dir-card b, .dir-card em, .dir-tag, .tl-body b, .tl-body em, .tl-body .card-go) { transition: color .25s var(--ease-out); }
-  :root:root .hres-grid:has(.hres-card:hover) li:not(:has(.hres-card:hover)) .hres-thumb img,
+  :root:root .hres-grid:has(> li:hover) > li:not(:hover) .hres-thumb img,
   :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) .pa-slide img,
   :root:root .dir-grid:has(.dir-card:hover) .dir-card:not(:hover) .dir-logo,
   :root:root .tl-list:has(a:hover) li:not(:has(a:hover)) .tl-thumb img { filter: grayscale(1) brightness(.55); }
-  :root:root .hres-grid:has(.hres-card:hover) li:not(:has(.hres-card:hover)) :is(.hres-t, .hres-p, .card-go),
+  :root:root .hres-grid:has(> li:hover) > li:not(:hover) :is(.hres-t, .hres-p, .card-go),
   :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) :is(.pa-txt b, .pa-txt span, .pa-go),
   :root:root .dir-grid:has(.dir-card:hover) .dir-card:not(:hover) :is(b, em, .dir-tag),
   :root:root .tl-list:has(a:hover) li:not(:has(a:hover)) .tl-body :is(b, em, .card-go) { color: var(--gray-500); }
