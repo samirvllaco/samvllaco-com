@@ -58,10 +58,18 @@ const origin = new URL(process.env.UX_ORIGIN || "http://localhost:4173").origin;
         await checkForm("/book/?offer=trial","/api/message",{message:"Test request, intercepted by QA only."},"contact_submitted",true);
         // A visitor from a case study may choose the calendar without losing their offer.
         await page.goto(origin+"/book/?offer=project&contact=call",{waitUntil:"domcontentloaded"});
-        await page.locator('#cs-tab-call[aria-selected="true"]').waitFor({state:"visible"});
+        await page.locator('.cs[data-intent-ready] #cs-tab-call[aria-selected="true"]').waitFor({state:"visible"});
         await page.locator('#cs-tab-message').click();
-        await page.locator('#cs-panel-message .fa-form').waitFor({state:"visible"});
-        await page.locator('#cs-panel-message .fa-form').getByText("Fixed-scope project",{exact:true}).waitFor();
+        await page.locator('#cs-tab-message[aria-selected="true"]').waitFor({state:"visible"});
+        await page.locator('#cs-panel-message.is-on .fa-form').waitFor({state:"visible"});
+        await page.locator('#cs-panel-message.is-on [data-contact-offer]').getByText("Fixed-scope project",{exact:true}).waitFor();
+        // Keyboard tab selection must retain project intent and never change the document scroll.
+        await page.locator('#cs-tab-message').focus();
+        await page.keyboard.press("Home");
+        await page.locator('#cs-tab-call[aria-selected="true"]').waitFor({state:"visible"});
+        await page.keyboard.press("End");
+        await page.locator('#cs-tab-message[aria-selected="true"]').waitFor({state:"visible"});
+        await page.locator('#cs-panel-message.is-on [data-contact-offer]').getByText("Fixed-scope project",{exact:true}).waitFor();
         assert.equal(await page.locator('#cs-panel-message .contact-options').evaluate(el=>el.open),false,"Optional questions should not expand before a visitor asks");
         await page.goto(origin+"/book/",{waitUntil:"domcontentloaded"});
         const frame=page.frameLocator(".book-split iframe").first();
