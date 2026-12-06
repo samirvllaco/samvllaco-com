@@ -4250,8 +4250,11 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
   --fs-subhead: clamp(1.25rem, 1.162rem + .376vw, 1.5rem);
   --fs-card: 1.25rem;
   --fs-lede: clamp(1.0625rem, 1.04rem + .094vw, 1.125rem);
-  --gap-intro: 12px;
-  --gap-grid: 20px;
+  /* Shared spacing roles: use these rather than new component-specific constants. */
+  --gap-intro: 8px;
+  --gap-grid: 16px;
+  --card-pad: 24px;
+  --gap-action: 24px;
 }
 :root:root .wrap { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 
@@ -4951,10 +4954,10 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 /* ==========================================================================
    Layout system, strict (owner, 26 Nov 2026: "do full layout check, make sure we follow it strictly").
    Checked by scripts/layout.cjs. Inside every section:
-     12px  between eyebrow, title and lede (--gap-intro)
+      8px  between eyebrow, title and lede (--gap-intro)
      40px  from the intro to the content, between content groups, and from the content to its button (48 until 27 Nov 2026)
            (--gap-content, 32px on phones)
-     20px  between cards, and between a card grid and the chips or filters that belong to it (--gap-grid)
+     16px  between cards, and between a card grid and the chips or filters that belong to it (--gap-grid)
      card padding on the scale: 24px for cards, 32px for large panels
    Every panel, grid and card row spans the 1200px content box or starts at its left edge; only text is centered narrower.
    ========================================================================== */
@@ -11930,7 +11933,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   --home-heading-space: 8px;
   --home-content-space: 32px;
   --home-card-gap: 16px;
-  --home-card-pad: 24px;
+  --home-card-pad: var(--card-pad);
 }
 @media (max-width: 1099px) { .home-rhythm { --home-section-space: 96px; } }
 @media (max-width: 767px) { .home-rhythm { --home-section-space: 64px; --home-content-space: 24px; --home-card-pad: 16px; } }
@@ -12159,7 +12162,7 @@ html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
 
 /* Bento polish: shared surfaces, visual baselines and existing chrome material. */
 .bx2 {
-  --bento-pad: 24px;
+  --bento-pad: var(--home-card-pad, var(--card-pad));
   --bento-visual: 184px;
 }
 @media (max-width: 767px) { .bx2 { --bento-pad: 16px; } }
@@ -12444,7 +12447,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
    but are neither painted nor exposed to assistive technology. */
 :root:root:root:root .home-rhythm .review-carousel { gap: 16px; text-align: center; }
 .review-stage { display: grid; width: 100%; max-width: 760px; margin-inline: auto; }
-.review-slide { grid-area: 1 / 1; min-width: 0; margin: 0; display: grid; align-content: center; justify-items: center; gap: 24px; visibility: hidden; pointer-events: none; }
+.review-slide { grid-area: 1 / 1; min-width: 0; margin: 0; display: grid; align-content: center; justify-items: center; gap: var(--gap-action); visibility: hidden; pointer-events: none; }
 .review-slide.is-active { visibility: visible; pointer-events: auto; animation: review-appear .45s var(--ease-out) both; }
 .review-rating { display: grid; place-items: center; min-height: 24px; }
 .review-slide .proof-stars { justify-content: center; }
@@ -12550,7 +12553,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   :root:root:root:root #ask-panel {
     position: fixed; inset: var(--ask-top, 0px) 0 auto; width: 100%; max-width: none;
     height: var(--ask-vh, 100dvh); max-height: none; box-sizing: border-box;
-    translate: none; border-radius: 0; z-index: 250; gap: 12px;
+    translate: none; border-radius: 0; z-index: 250; gap: 16px;
     padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     box-shadow: none; overflow: hidden; animation: ask-full-in .28s var(--ease-out) both;
   }
@@ -12576,7 +12579,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
    promise card. This removes the collision and asymmetric empty space in Design and Build. */
 @media (max-width: 1099px) {
   :root:root:root:root .home-rhythm .bx2 .bx2-a {
-    --sock: 200px; --moat: 12px; padding: 24px 16px 32px; gap: 24px;
+    --sock: 200px; --moat: 12px; padding: var(--bento-pad); gap: var(--gap-action);
     align-content: start; justify-items: center;
   }
   :root:root:root:root .home-rhythm .bx2 .bs-socket {
