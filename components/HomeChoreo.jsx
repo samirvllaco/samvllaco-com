@@ -15,7 +15,9 @@ const SECS = [
   { s: "section.fixes", block: ".fx-frame" },
   { s: "section.bx-sec:not(.bx2)", sup: ".bx-lede", block: ".tm-wrap" },
   { s: "section.bx2", items: ".bx2-grid > .bx2-c" },
-  { s: "section.hres", sup: ".hres-head > p", items: ".hres-grid > li" },
+  { s: "section.solutions", sup: ".hres-head > p", items: ".solutions-grid > li" },
+  { s: "section.engagements", sup: "header > p", items: ".engagement-grid > article" },
+  { s: "section.hres:not(.solutions)", sup: ".hres-head > p", items: ".hres-grid > li" },
   { s: "section.tw", sup: ".tw-copy > p", cta: ".tw-go", block: ".tw-card" },
   { s: "section.faq", block: ".faq-card", items: ".faq-list" },
 ];
@@ -30,7 +32,14 @@ export default function HomeChoreo() {
     // runs on its own delay. An attribute, not a class: React rewrites className when a section re-renders (What I do
     // does as it comes into view), which wiped the beat and blanked the section until the clips came off (owner,
     // 1 Dec 2026: "this screen goes blank then appears"). Once all have landed the clips come off, so shadows, glows and hovers are untouched.
-    const go = (sec) => { sec.setAttribute("data-ch-go", ""); setTimeout(() => sec.querySelectorAll("[data-ch]").forEach((el) => { el.removeAttribute("data-ch"); el.style.removeProperty("--chd"); }), 1600); };
+    const timers = new Set();
+    const clearMarks = sec => sec.querySelectorAll("[data-ch]").forEach(el => { el.removeAttribute("data-ch"); el.style.removeProperty("--chd"); });
+    const go = (sec) => {
+      if (sec.hasAttribute("data-ch-go")) return;
+      sec.setAttribute("data-ch-go", "");
+      const timer = setTimeout(() => { clearMarks(sec); timers.delete(timer); }, 1600);
+      timers.add(timer);
+    };
     const wait = [];
     const mark = (el, kind, d) => { el.setAttribute("data-ch", kind); el.style.setProperty("--chd", `${d}ms`); };
     SECS.forEach((c) => {
@@ -58,8 +67,23 @@ export default function HomeChoreo() {
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(check); };
     addEventListener("scroll", on, { passive: true });
+    const revealFocus = e => {
+      const sec = e.target.closest?.("section");
+      if (!sec || !root.contains(sec)) return;
+      go(sec);
+      clearMarks(sec);
+    };
+    root.addEventListener("focusin", revealFocus);
+    addEventListener("resize", on, { passive: true });
     on();
-    return () => { removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+    return () => {
+      removeEventListener("scroll", on);
+      removeEventListener("resize", on);
+      root.removeEventListener("focusin", revealFocus);
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+      clearMarks(root);
+    };
   }, []);
   return null;
 }
