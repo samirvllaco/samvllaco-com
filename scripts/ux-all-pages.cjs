@@ -41,20 +41,26 @@ if (!Number.isInteger(shard) || !Number.isInteger(total) || total < 1 || shard <
       });
       let cursor = 0;
       await Promise.all(Array.from({length:Math.min(3,routes.length)},async()=>{
-        const page = await context.newPage();
-        let errors = [];
-        page.on("pageerror", e => errors.push(e.message));
-        try {
-          while (cursor < routes.length) {
+        while (cursor < routes.length) {
             const route = routes[cursor++];
-            errors = [];
+            // A fresh page per route prevents late errors from the previous
+            // navigation being attributed to an unrelated URL.
+            const page = await context.newPage(), errors = [], diagnostics = [];
+            page.on("pageerror", e => { errors.push(e.message); diagnostics.push({type:"pageerror",message:e.message,stack:e.stack}); });
+            page.on("console", msg => {
+              if (msg.type() === "error" && /hydrat|Minified React error|did not match/i.test(msg.text())) diagnostics.push({type:"console",message:msg.text(),location:msg.location()});
+            });
+            try {
             const issues = [];
             let metrics = {};
             try {
               const response = await page.goto(new URL(route,origin).href,{waitUntil:"domcontentloaded",timeout:30000});
               if (!response?.ok()) issues.push("HTTP "+response?.status());
               await page.locator("main").first().waitFor({state:"visible",timeout:8000});
+              await page.waitForLoadState("load", {timeout:30000});
               await page.evaluate(() => document.fonts.ready);
+              // Include deferred hydration and initial effects, not just DOM parsing.
+              await page.waitForTimeout(600);
               metrics = await page.evaluate(() => {
                 const vw = document.documentElement.clientWidth, main = document.querySelector("main");
                 const clipped = [...document.querySelectorAll(".head-row :is(.brand-me,.head-cta,.mm-btn)")].filter(el=>{
@@ -67,11 +73,12 @@ if (!Number.isInteger(shard) || !Number.isInteger(total) || total < 1 || shard <
               if(metrics.clipped.length) issues.push("header clipping");
               if(!metrics.headings) issues.push("missing main heading");
               if(errors.length) issues.push(...errors.map(e=>"page error: "+e));
+              for (const d of diagnostics.filter(d=>d.type==="console")) if(!errors.includes(d.message)) issues.push("hydration console: "+d.message);
             } catch(e) { issues.push(String(e.message)); }
-            checks.push({route,width,metrics,issues});
+            checks.push({route,width,metrics,issues, ...(diagnostics.length ? {diagnostics} : {})});
             if(issues.length) await page.screenshot({path:path.join(dir,encodeURIComponent(route)+"-"+width+".png"),timeout:5000}).catch(()=>{});
-          }
-        } finally { await page.close(); }
+            } finally { await page.close(); }
+        }
       }));
       await context.close();
     }
