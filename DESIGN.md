@@ -85,7 +85,7 @@ Every margin, padding and gap is a multiple of 4: **4, 8, 12, 16, 20, 24, 28, 32
 - **STRICT, including fluid sizes.** Padding, gap, margin and icon size written in `em`, `%`, `vw` or `clamp()` are wrapped in `round(<value>, 4px)` so the computed px is always on the grid. Verify the computed px at 1440, 1024 and 390 wide, never by eye. Why: "it should strictly follow" (the headline chips came out at 5.3px and 13.2px). Checked by `scripts/ds-lint.cjs` (off-grid, now also on chips, pills, badges and tags). <!-- 2026-11-30: "it should strictly follow" -->
 
 - **Menus, popovers and panels size to their content: `width: max-content` with a `min-width`, capped at the screen width minus 32. Never a fixed width that cuts a label.** Why: the breadcrumb Jump to panel was a fixed 220px and cut "You are here". <!-- 2026-12-01: "looks clipped" -->
-- **Panels and popovers use one gap, 20px, between every block and at the edges; an empty or hidden box takes no space.** Why: "make equal spacing everywhere". Checked by `scripts/ds-lint.cjs` (panel-gap, `.ask-panel` and any `[data-panel]`). <!-- 2026-11-30: "when it opens make equal spacing everywhere" -->
+- **Panels and popovers use one gap, 20px, between every block and at the edges; an empty or hidden box takes no space.** The fullscreen mobile AI chat is a page surface, not a floating popover: it uses 16px gaps and a minimum 16px safe-area inset. Why: "make equal spacing everywhere". Checked by `scripts/ds-lint.cjs` (panel-gap, `.ask-panel` and any `[data-panel]`). <!-- 2026-11-30: "when it opens make equal spacing everywhere" -->
 
 - **Cards and panels have the same space on all four sides, measured to the text,** not to the boxes; when the last row has its own bottom padding, the list takes it back (`margin-bottom: -<row padding>`). Why: a heavier bottom reads like a missing row (inferred, confirmed). Checked by `scripts/ds-lint.cjs` (card-padding). <!-- 2026-11-30: "fix padable area using /polish" -->
 
@@ -170,7 +170,7 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 
 ## Section title to content (owner, 1 Dec 2026, senior designer's Loom, strict)
 
-- **Every section's intro (its title, or the lede under it) sits `--gap-title` above the section's content: 32px, 24px on phones, the same on every page.** It is measured from the last line's baseline: the intro's last line is trimmed to its ink (`text-box: trim-end cap alphabetic`), so the box gap is the gap the eye sees. Title to lede stays `--gap-intro` (12). Why: "this title can be closer to the section ... distance between title and section should be same on all pages". Checked by `scripts/layout.cjs` (content). <!-- 2026-12-01 Loom: "Distance between title and section should be same on all pages" -->
+- **Every section's intro (its title, or the lede under it) sits `--gap-title` above the section's content: 32px, 24px on phones, the same on every page.** It is measured from the last line's baseline: the intro's last line is trimmed to its ink (`text-box: trim-end cap alphabetic`), so the box gap is the gap the eye sees. Title to lede stays `--gap-intro` (8px). Why: "this title can be closer to the section ... distance between title and section should be same on all pages". Checked by `scripts/layout.cjs` (content). <!-- 2026-12-01 Loom: "Distance between title and section should be same on all pages" -->
 - **Exceptions are written here with their rule, token, page and why; anything not listed follows `--gap-title`.**
 
   | Exception | Token | Pages | Why |
@@ -189,7 +189,7 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 
 ## Cards (locked, owner, 1 Dec 2026)
 
-Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card system"): `--card-pad` 12px, `--card-pad-text` 24px, `--thumb-ratio` 4/3, `--cover-ratio` 16/9, `--card-title` 1.25rem, `--card-line` .9375rem. The card link is `components/CardGo.jsx`. A new card is one of these three or it is not built.
+Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card system"): `--card-pad-media` 12px, `--card-pad-text` 24px, `--card-pad` 24px (16px at 767px and below for bento and engagement cards), `--thumb-ratio` 4/3, `--cover-ratio` 16/9, `--card-title` 1.25rem, `--card-line` .9375rem. The card link is `components/CardGo.jsx`. A new card is one of these three or it is not built.
 
 | Kind | Used for | Look | Action |
 | --- | --- | --- | --- |
@@ -199,7 +199,7 @@ Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card 
 
 - Never a big 3D button inside a card: cards end with the card link, so a section keeps one primary button. <!-- 2026-12-01: "Text link + arrow" -->
 - Work cards show title, one line and the card link; tag chips are for the filters, not the card face. <!-- 2026-12-01: "Panel, like home" -->
-- Cards in a row or grid are 20px apart.
+- Standard card rows and grids use `--gap-grid` (16px). Structural bento seams and intentional compact or swipe layouts have their own spacing.
 - **Cards in one section are the same size, phones included:** a phone card takes the desktop card's frame and fits the phone in a box as tall as a 4:3 screen at that width. <!-- 2026-12-01: "all same size please" (About work) -->
 - **A "see all" link at the right of a section head is always `SeeAll` (`components/SeeAll.jsx`, the `.ig-see` look): quiet grey words, a filled arrow that nudges 2px on hover, no underline, never the blue link colour.** Same on Insights divisions, More work and More articles. Why: one action, one look. <!-- 2026-12-01: "make all work consistent like all insights, no link" -->
 - **Every grid of link cards (work, What I do, tools, services) quiets the others when one is hovered: pictures go grey and dim, every word drops to `--gray-500`.** <!-- 2026-12-02: "when we highlight a card, I have a pattern to dehighlight others, why is this not present here" -->
