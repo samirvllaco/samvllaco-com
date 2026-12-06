@@ -79,45 +79,23 @@ export default function GradHover() {
       if (!lit.delete(card)) return;
       if (g) {
         g.killTweensOf(card);
-        const bl = card.querySelector(".glass-bloom");
-        if (bl) g.to(bl, { opacity: 0, duration: 0.15, ease: "power2.in", overwrite: true });
         g.to(card, { "--gh-o": 0, "--gh-ly": "16px", "--gh-x": 0, "--gh-y": 0, duration: 0.15, ease: "power2.in", onComplete: () => { if (!lit.has(card)) card.style.setProperty("--gh-ly", "0px"); } });
         const sp = card.querySelectorAll(":scope > .gh-sp i");
         g.killTweensOf(sp); g.to(sp, { opacity: 0, duration: 0.15, ease: "power2.in", overwrite: true });
         const st = stage(card); if (st) g.to(st, { "--px": "0px", "--py": "0px", duration: 0.15, ease: "power3.out", overwrite: "auto" });
       } else card.style.setProperty("--gh-o", "0");
     };
-    // The 3D glass picture's own blurred copy (see the 3D glass hover block in globals.css), made on first hover.
-    const bloomOf = (card) => {
-      const th = card.querySelector(".hres-thumb, .mx-thumb, .tl-thumb, .solution-art");
-      if (!th) return null;
-      let bl = th.querySelector(":scope > .glass-bloom");
-      if (!bl) {
-        const im = th.querySelector(":scope > img");
-        if (!im) return null;
-        bl = im.cloneNode(); bl.className = "glass-bloom"; bl.alt = ""; bl.loading = "eager"; bl.setAttribute("aria-hidden", "true");
-        th.appendChild(bl);
-      }
-      return bl;
-    };
-    const bloomIn = (x, bl) => {
-      if (!bl) return;
-      x.killTweensOf(bl);
-      x.to(bl, { opacity: 0.75, duration: 0.15, ease: "power2.out" });
-      if (!still) x.fromTo(bl, { x: -6, y: 4, rotation: -1.5, scale: 1.04 }, { x: 6, y: -4, rotation: 1.5, scale: 1.1, duration: 2.6, ease: "sine.inOut", repeat: -1, yoyo: true });
-    };
     // Cards outside the gradient-hover list that carry a 3D glass picture (the "What do you need to solve?" cards): the same
-    // push and bloom, driven by their own --gh-o.
+    // push, driven by their own --gh-o.
     const glassOver = (e) => {
       const card = e.target.closest && e.target.closest(".engagement-card");
       if (!card || card.dataset.gl || !card.querySelector(".solution-art")) return;
       card.dataset.gl = "1";
       card.addEventListener("pointerleave", () => {
         delete card.dataset.gl;
-        const bl = card.querySelector(".glass-bloom");
-        if (g) { g.killTweensOf(card); g.to(card, { "--gh-o": 0, duration: 0.15, ease: "power2.out" }); if (bl) g.to(bl, { opacity: 0, duration: 0.15, ease: "power2.in", overwrite: true }); } else card.style.setProperty("--gh-o", "0");
+        if (g) { g.killTweensOf(card); g.to(card, { "--gh-o": 0, duration: 0.15, ease: "power2.out" }); } else card.style.setProperty("--gh-o", "0");
       }, { once: true });
-      ready.then((x) => { if (!x || !card.dataset.gl) return; x.to(card, { "--gh-o": 1, duration: 0.15, ease: "power2.out" }); bloomIn(x, bloomOf(card)); });
+      ready.then((x) => { if (!x || !card.dataset.gl) return; x.to(card, { "--gh-o": 1, duration: 0.15, ease: "power2.out" }); });
     };
     document.addEventListener("pointerover", glassOver);
     // The emblem beside a case study title floats slowly while the pointer is on the title row.
@@ -141,9 +119,6 @@ export default function GradHover() {
         // Enter: the blue fades up while the square field wipes in from the top edge down, then the stars start.
         x.set(card, { "--gh-ly": "0px" });
         x.to(card, { "--gh-o": 1, duration: 0.15, ease: "power2.out" });
-        // 3D glass (owner, 6 Dec 2026: "same colors as default, just exaggerate them, slightly animated with GSAP"): a blurred
-        // copy of the card's own picture glows on top of it and drifts slowly. No colour is added.
-        bloomIn(x, bloomOf(card));
         if (still) return;
         x.fromTo(card, { "--gh-w": 0 }, { "--gh-w": 1, duration: 0.15, ease: "power2.out" });
         x.fromTo(card, { "--gh-s": 1.16, "--gh-r": -6 }, { "--gh-s": 1, "--gh-r": 0, duration: 0.15, ease: "power2.out" });
