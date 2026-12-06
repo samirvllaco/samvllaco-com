@@ -11,7 +11,20 @@ if (!Number.isInteger(shard) || !Number.isInteger(total) || total < 1 || shard <
   const xml = await fs.readFile("out/sitemap.xml", "utf8");
   const urls = [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1].replace(/&amp;/g, "&")).pathname))].sort();
   if (!urls.length) throw Error("Generated sitemap is empty");
-  const routes = urls.filter((_, i) => i % total === shard);
+  // Include exported, non-sitemap pages in internal QA without indexing or publishing them.
+  const exported = [];
+  async function walk(dir, parts = []) {
+    for (const entry of await fs.readdir(dir, {withFileTypes:true})) {
+      if (entry.isDirectory() && !entry.name.startsWith("_") && !entry.name.startsWith(".")) await walk(path.join(dir,entry.name), [...parts,entry.name]);
+      if (entry.isFile() && entry.name === "index.html") {
+        const route = "/" + parts.map(encodeURIComponent).join("/") + (parts.length ? "/" : "");
+        if (route !== "/404/") exported.push(route);
+      }
+    }
+  }
+  await walk("out");
+  const all = [...new Set([...urls,...exported])].sort();
+  const routes = all.filter((_, i) => i % total === shard);
   const dir = path.join("artifacts", "all-pages", String(shard));
   await fs.mkdir(dir, { recursive: true });
   const browser = await chromium.launch();
@@ -64,8 +77,8 @@ if (!Number.isInteger(shard) || !Number.isInteger(total) || total < 1 || shard <
     }
   } finally {await browser.close();}
   const failures=checks.filter(x=>x.issues.length);
-  const report={sitemapRoutes:urls.length,shard,total,expected:routes.length*2,observed:checks.length,failures,checks};
+  const report={sitemapRoutes:urls.length,exportedRoutes:all.length,shard,total,expected:routes.length*2,observed:checks.length,failures,checks};
   await fs.writeFile(path.join(dir,"report.json"),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({sitemapRoutes:urls.length,shard,total,expected:report.expected,observed:checks.length,failures},null,2));
+  console.log(JSON.stringify({sitemapRoutes:urls.length,exportedRoutes:all.length,shard,total,expected:report.expected,observed:checks.length,failures},null,2));
   if(checks.length!==report.expected||failures.length) process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});
