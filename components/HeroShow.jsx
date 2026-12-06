@@ -19,6 +19,7 @@ export default function HeroShow({ items: LIST }) {
   const [wait, setWait] = useState(false);
   const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const root = useRef(null);
 
 
@@ -39,26 +40,26 @@ export default function HeroShow({ items: LIST }) {
 
   useEffect(() => {
     if (!live) return;
-    if (paused || focused || !seen || !visible) setWait(false);
+    if (paused || focused || hovered || !seen || !visible) setWait(false);
     root.current?.querySelectorAll("video").forEach((v) => {
-      if (Number(v.dataset.index) === i && seen && visible && !paused && !focused) {
+      if (Number(v.dataset.index) === i && seen && visible && !paused && !focused && !hovered) {
         if (!v.dataset.src) { setWait(false); return; } // a still project: no clip, no spinner
         if (!v.getAttribute("src") && v.dataset.src) v.setAttribute("src", v.dataset.src); // a project with no video never asks for "/undefined" (break-ui, 30 Nov 2026)
         // Spinner until the clip actually plays; a cached clip starts at once and never shows it.
         if (v.readyState < 3) setWait(true);
-        v.onplaying = () => setWait(false);
+        v.onplaying = () => { v.classList.add("is-playing"); setWait(false); };
         v.onwaiting = () => setWait(true);
-        v.onerror = () => setWait(false);
-        v.play().catch(() => setWait(false));
+        v.onerror = () => { v.classList.remove("is-playing"); setWait(false); };
+        v.play().catch(() => { v.classList.remove("is-playing"); setWait(false); });
       } else { v.pause(); v.onplaying = v.onwaiting = v.onerror = null; }
     });
-  }, [i, live, seen, visible, paused, focused]);
+  }, [i, live, seen, visible, paused, focused, hovered]);
 
   const w = LIST[i];
   // Remember a completed progress cycle even if focus or visibility changes on its last frame.
   // An animationend event only fires once; dropping it would leave the preview frozen until manual navigation.
   const [cycleComplete, setCycleComplete] = useState(false);
-  const rotating = live && seen && visible && !paused && !focused;
+  const rotating = live && seen && visible && !paused && !focused && !hovered;
   useEffect(() => {
     if (!cycleComplete || !rotating) return;
     setCycleComplete(false);
@@ -67,8 +68,8 @@ export default function HeroShow({ items: LIST }) {
   const next = () => setCycleComplete(true);
   const move = delta => { setCycleComplete(false); setPaused(true); setWait(false); setI(v => (v + delta + LIST.length) % LIST.length); };
   return (
-    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && visible && !paused && !focused ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
-      <div className="hs-canvas">
+    <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && visible && !paused && !focused && !hovered ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
+      <div className="hs-canvas" onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)}>
         <Link prefetch={false} className="hs-frame" href={`/work/${w.slug}/`} tabIndex={-1} aria-hidden="true">
           {LIST.map((x, k) => {
             const nearby = k === i || (live && (k === (i + 1) % LIST.length || k === (i - 1 + LIST.length) % LIST.length));
