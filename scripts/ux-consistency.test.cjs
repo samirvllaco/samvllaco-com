@@ -390,6 +390,8 @@ test("decorative motion defers expensive work and batches geometry on startup", 
   assert.match(hover, /ready\(\)\.then/);
   assert.match(reveal, /const positions = candidates\.map\(e => \[e, e\.getBoundingClientRect\(\)\.top\]\)/);
   assert.match(caseVideo, /live && allowed && \(visible \|\| playing\)/);
+  assert.match(caseVideo, /const live = useLive\(false\)/);
+  assert.match(caseVideo, /mq\.addEventListener\("change", sync\)/);
   assert.match(caseVideo, /fetchPriority="high"/);
   assert.match(caseMotion, /onLive\(\(\) => loadPlugins\("ScrollTrigger"\)/);
 });

@@ -7,7 +7,9 @@ import { useLive } from "../lib/motion";
 export default function CaseHeroVideo({ src, poster, width, height, label }) {
   const root = useRef(null), video = useRef(null);
   // Keep the hero poster immediately visible; video work starts on genuine interaction.
-  const live = useLive();
+  // Track interaction regardless of the initial motion preference. The reactive
+  // allowed state separately enforces motion and connection preferences.
+  const live = useLive(false);
   const [allowed, setAllowed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hidden, setHidden] = useState(false);
