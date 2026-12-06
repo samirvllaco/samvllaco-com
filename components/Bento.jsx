@@ -4,7 +4,8 @@ import Toolbox from "./Toolbox";
 import CountUp from "./CountUp";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
-import { DesignPlay, BuildPlay } from "./BentoPlay";
+import { BuildPlay } from "./BentoPlay";
+import CompareSlider from "./CompareSlider";
 import AiSphere from "./AiSphere";
 import fs from "node:fs";
 import path from "node:path";
@@ -104,8 +105,10 @@ export default function Bento() {
             into the ball are back (owner, 4 Dec 2026: "had good icons bring them back ... light animation stroke going into ai"). */}
         <div className="bx2-c bx2-half bx2-x">
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Design</p></div><i className="bx2-tr" aria-hidden="true" /></div>
-          <DesignPlay />
-          <p className="bx2-cap">Design systems with reusable components you own.</p>
+          <div className="cmp-cell">
+            <CompareSlider before="/media/design/sofa-before.webp" after="/media/design/sofa-after.webp" width={720} height={720} beforeAlt="A product card before my redesign: small photo, grey surface" afterAlt="The same product card after my redesign: large photo, dark surface" />
+          </div>
+          <p className="bx2-cap">Drag to compare a real product card, before and after my redesign.</p>
         </div>
         <div className="bx2-c bx2-half bx2-y">
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Build</p></div><i className="bx2-tr" aria-hidden="true" /></div>

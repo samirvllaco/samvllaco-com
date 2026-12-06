@@ -1,5 +1,7 @@
 import { Fragment } from "react";
 import HoverVideo from "../../../components/HoverVideo";
+import LoopVideo from "../../../components/LoopVideo";
+import CompareSlider from "../../../components/CompareSlider";
 import EndMark from "../../../components/EndMark";
 import CaseMotion from "../../../components/CaseMotion";
 import CaseHero from "../../../components/CaseHero";
@@ -403,6 +405,20 @@ export default function CaseStudy({ params }) {
                     </article>
                   ))}
                 </div>
+              </section>
+            ) : null}
+            {w.compare ? (
+              <section className="case-section case-compare" id="compare">
+                <h2>{w.compare.title}</h2>
+                <p>{w.compare.text}</p>
+                <CompareSlider before={w.compare.before} after={w.compare.after} width={w.compare.w} height={w.compare.h} beforeAlt={w.compare.beforeAlt} afterAlt={w.compare.afterAlt} />
+              </section>
+            ) : null}
+            {w.process ? (
+              <section className="case-section" id="process">
+                <h2>{w.process.title}</h2>
+                <p>{w.process.text}</p>
+                <LoopVideo base={w.process.base} poster={w.process.poster} width={w.process.w} height={w.process.h} label={w.process.label} />
               </section>
             ) : null}
             {w.screens && w.screens.length ? (
