@@ -220,7 +220,7 @@ test("outcome graphs own their layout row and every method state reserves space"
   assert.match(styles, /\.fx-out \{[^}]*grid-template-rows: auto auto minmax\(168px, 1fr\)/);
   assert.match(source, /className="fx-methods"/);
   assert.match(source, /className="fx-how fx-ghost"/);
-  assert.match(source, /if \(!live \|\| held \|\| reduced\(\)\) return;/);
+  assert.match(source, /if \(!live \|\| held \|\| motionReduced \|\| reduced\(\)\) return;/);
   assert.match(read("scripts/ux-motion.cjs"), /checkFixesGeometry/);
 });
 
@@ -326,4 +326,25 @@ test("footer wall reveal stays opaque and About uses opt-in chrome accents", () 
   assert.match(read("components/MarkerText.jsx"), /s\.color === "chrome"/);
   assert.doesNotMatch(css, /\.ab-text span\.is-now \{ color: var\(--blue-300\)/);
   assert.match(read("scripts/ux-motion.cjs"), /footer-about-chrome/);
+});
+
+test("outcome controls respect manual selection and proof shows fractional ratings", () => {
+  const f = read("components/Fixes.jsx"), t = read("components/Testimonials.jsx");
+  assert.match(f, /const pick = \(k\) => \{ setHeld\(true\)/);
+  assert.match(f, /Pause rotation/);
+  assert.match(f, /Resume rotation/);
+  assert.match(t, /value - i/);
+  assert.match(t, /data-fill=\{Math\.round\(fraction \* 100\)\}/);
+  assert.match(read("app/services/page.jsx"), /Explore design membership/);
+  assert.match(read("components/PageHead.jsx"), /<h1>/);
+});
+
+test("comparison preview and focus use shared dimensions and user-controlled motion", () => {
+  const ui = read("components/CompareSlider.jsx");
+  assert.match(ui, /onFocus=\{interact\}/);
+  assert.match(ui, /onLostPointerCapture=\{up\}/);
+  assert.match(ui, /entry\.intersectionRatio >= 0\.6/);
+  assert.match(ui, /!touched\.current && seen && !document\.hidden && !mq\.matches/);
+  assert.match(read("app/bento-chrome.css"), /\.bx2-comparison\.cmp-wrap \{ width: min\(100%, 224px\)/);
+  assert.match(read("app/globals.css"), /\.cmp-knob:focus-visible \{ outline: 3px solid var\(--blue-300\); outline-offset: -4px/);
 });

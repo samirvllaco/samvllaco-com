@@ -53,8 +53,21 @@ function Roll({ n }) {
 
 export default function Fixes() {
   const [i, setI] = useState(0);
-  const held = false;
+  const [held, setHeld] = useState(false);
+  const [motionReduced, setMotionReduced] = useState(true);
+  const [hidden, setHidden] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [run, setRun] = useState(0);
+  useEffect(() => {
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setMotionReduced(mq.matches);
+    const visibility = () => setHidden(document.hidden);
+    sync(); visibility();
+    mq.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", visibility);
+    return () => { mq.removeEventListener("change", sync); document.removeEventListener("visibilitychange", visibility); };
+  }, []);
   const root = useRef(null);
   const live = useLive();
   const [seen] = useInView(root, { threshold: 0.3 });
@@ -63,12 +76,12 @@ export default function Fixes() {
   // reveals the new words from a clip (never faded) and redraws the outcome curve. Without GSAP the CSS line runs.
   const [gs, setGs] = useState(false);
   const tw = useRef(null);
-  const hold = useRef({ seen: false, hover: false, tip: false });
+  const hold = useRef({ seen: false, hover: false, tip: false, focus: false, hidden: false });
   const first = useRef(true);
-  const play = () => { const t = tw.current; if (t) (hold.current.seen && !hold.current.hover && !hold.current.tip ? t.play() : t.pause()); };
+  const play = () => { const t = tw.current; if (t) (hold.current.seen && !hold.current.hover && !hold.current.tip && !hold.current.focus && !hold.current.hidden ? t.play() : t.pause()); };
 
   useEffect(() => {
-    if (!live || held || reduced()) return;
+    if (!live || held || motionReduced || reduced()) return;
     let dead = false, el = null;
     loadGsap().then((g) => {
       if (!g || dead || !root.current) return;
@@ -78,8 +91,8 @@ export default function Fixes() {
       play();
     });
     return () => { dead = true; if (tw.current) tw.current.kill(); tw.current = null; if (el) el.style.removeProperty("--fp"); };
-  }, [live, held, i, run]);
-  useEffect(() => { hold.current.seen = seen; play(); }, [seen]);
+  }, [live, held, i, run, motionReduced]);
+  useEffect(() => { hold.current.seen = seen; hold.current.hidden = hidden; hold.current.hover = hovered; hold.current.focus = focused; play(); }, [seen, hidden, hovered, focused]);
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -123,9 +136,8 @@ export default function Fixes() {
     return () => { if (tl) { tl.progress(1); tl.kill(); } };
   }, [i]);
 
-  // A click opens that problem and starts its timer again from zero; the rotation carries on from there (senior
-  // designer's Loom, 30 Nov 2026; replaces "a click stops the rotation").
-  const pick = (k) => { setI(k); setRun((n) => n + 1); };
+  // A manual choice keeps the selected outcome until the visitor explicitly resumes rotation.
+  const pick = (k) => { setHeld(true); setI(k); setRun((n) => n + 1); };
   const tabKey = (e, k) => {
     const delta = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
     const next = e.key === "Home" ? 0 : e.key === "End" ? FIXES.length - 1 : delta ? (k + delta + FIXES.length) % FIXES.length : null;
@@ -165,7 +177,7 @@ export default function Fixes() {
   };
   const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); if (CHARTS[i].pt) glide("pt", box, place, CHARTS[i].pt[0], CHARTS[i].pt[1]); };
   const lit = (e, snap) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); glide("lx", e.currentTarget, light, e.clientX - r.left, e.clientY - r.top, snap); };
-  const next = () => { if (!reduced()) setI((v) => (v + 1) % FIXES.length); };
+  const next = () => { if (!held && !motionReduced && !reduced()) setI((v) => (v + 1) % FIXES.length); };
   const x = FIXES[i], c = CHARTS[i];
   // A switch starts the dot from the new chart's own point.
   useEffect(() => { delete ease.current.pt; }, [i]);
@@ -218,11 +230,12 @@ export default function Fixes() {
   }, [tip]);
   useEffect(() => { if (tip) hideTip(true); }, [i]);
   return (
-    <section className={`fixes${gs ? " gs" : ""}`} ref={root} aria-labelledby="fx-h" data-bg="#0e0e10" data-live={live && !held ? "" : undefined} data-paused={seen ? undefined : ""}>
+    <section className={`fixes${gs ? " gs" : ""}`} ref={root} aria-labelledby="fx-h" data-bg="#0e0e10" data-live={live && !held && !motionReduced ? "" : undefined} data-paused={seen && !hidden && !hovered && !focused ? undefined : ""}>
       <header className="fx-head">
         <h2 id="fx-h">Design stops being <span className="t2">the problem</span></h2>
+        {!motionReduced ? <button type="button" className="hero2-btn hero2-btn-light fx-rotation" onClick={() => { setHeld(v => !v); setRun(n => n + 1); }}>{held ? "Resume rotation" : "Pause rotation"}</button> : null}
       </header>
-      <div className="fx-frame" onPointerEnter={() => { hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
+      <div className="fx-frame" onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
         <div className="fx-tabs" role="tablist" aria-label="Design problems">
           {FIXES.map((f, k) => (
             <button key={f.t} type="button" role="tab" id={`fx-tab-${k}`} aria-selected={k === i} tabIndex={k === i ? 0 : -1} onKeyDown={e => tabKey(e,k)} aria-controls="fx-panel" className={k === i ? "is-on" : undefined} onClick={() => pick(k)}>
