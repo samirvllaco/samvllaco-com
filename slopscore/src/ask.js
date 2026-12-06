@@ -45,6 +45,7 @@ export function facts() {
   // direct them easily").
   const sitemap = [
     "- Pricing (/pricing/): compare trial, project and monthly engagements.",
+    "- International design services (/locations/): country and city guides for remote design collaboration; Sam does not claim local offices in these markets.",
     "- Privacy (/privacy/): explains how site inquiries, analytics and tool usage are handled.",
     "- Home (/): who Sam is, what he does, a row of his work, client results, reviews, the bento of experience and tools, the engagement options, the FAQ and a booking calendar.",
     "- Work, the portfolio (/work/): every case study as cards, with filters by industry, type, device (Desktop or Mobile swipe cards) and look. Each case study is at /work/<name>/.",
