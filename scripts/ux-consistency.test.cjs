@@ -244,3 +244,12 @@ test("pricing remains discoverable without dominating the portfolio", () => {
   assert.match(footer, /<a href=\{href\}/);
   assert.match(footer, /INDUSTRIES\.map/);
 });
+
+test("international pages use real editorial records, canonical routes and existing service links", () => {
+  const markets=read("lib/markets.js"), sitemap=read("app/sitemap.js"), country=read("app/locations/[country]/page.jsx"), city=read("app/locations/[country]/[city]/page.jsx");
+  assert.match(markets,/export const MARKET_PATHS/);
+  assert.match(sitemap,/\.\.\.MARKET_PATHS/);
+  for(const source of [country,city]) { assert.match(source,/generateStaticParams/); assert.match(source,/canonical:url/); assert.match(source,/areaServed/); assert.doesNotMatch(source,/LocalBusiness|streetAddress/); assert.match(source,/svcHref/); }
+  assert.match(read("components/Footer.jsx"),/\["International design services", "\/locations\/"\]/);
+  assert.match(read("app/services/page.jsx"),/href="\/locations\/"/);
+});
