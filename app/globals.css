@@ -12676,3 +12676,17 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   box-shadow: inset 0 0 0 1px var(--line);
 }
 :root:root:root .home-rhythm .solutions.band-light .engagement-note a { color: var(--text); }
+
+/* Single monthly membership, intentionally no pricing comparison grid. */
+.membership-page .case-head { text-align:center; }
+.membership-page .case-head .lede { margin-inline:auto; }
+.membership-section { display:grid; justify-items:center; }
+.membership-card { width:min(100%,480px); padding:32px; gap:24px; }
+.membership-card h2 { margin:0; font-size:1.5rem; line-height:32px; font-weight:500; }
+.membership-card .engagement-price { padding-block:16px; border-block:1px solid var(--border-subtle); }
+.membership-card .engagement-price b { font-size:2.5rem; line-height:48px; }
+.membership-card .membership-features { padding:0; list-style:none; gap:16px; }
+.membership-features li { display:flex; align-items:center; gap:12px; }
+.membership-features svg { flex:none; color:var(--content-secondary); }
+.membership-card .engagement-terms { margin:0; font-size:.875rem; line-height:1.5; }
+@media(max-width:767px){.membership-card{padding:24px;gap:16px;}.membership-card .engagement-price b{font-size:2rem;line-height:40px;}}
