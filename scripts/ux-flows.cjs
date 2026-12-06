@@ -65,7 +65,15 @@ const origin = new URL(process.env.UX_ORIGIN || "http://localhost:4173").origin;
         await wait(()=>events.filter(e=>e.type==="booking_submitted").length===before+1,"missing booking success");
         await page.waitForTimeout(300);
         assert.equal(events.filter(e=>e.type==="booking_submitted").length,before+1,"duplicate booking event");
-        for(const event of events) assert.deepEqual(Object.keys(event),["type"],"analytics leaked extra fields");
+        for (const event of events) {
+          const allowed = event.type === "site_page_viewed" ? ["type","path","ref"] : ["type","path"];
+          assert.ok(Object.keys(event).every(k => allowed.includes(k)), "analytics leaked extra fields");
+          assert.equal(typeof event.type, "string");
+          assert.match(event.path, /^\/(?:free-audit|book)\/?$/, "unexpected page path or private URL data");
+          assert.ok(!/[?#@]/.test(event.path), "analytics path contains private URL data");
+          if ("ref" in event) assert.match(event.ref, /^(?:[a-z0-9.-]+)?$/i, "referrer must be a bare host");
+          assert.ok(!JSON.stringify(event).includes("example.invalid"), "analytics leaked form or booking data");
+        }
         console.log("Passed inquiry error/retry/success, context preservation, booking deduplication and event privacy at "+width+"px");
       } finally { await ctx.close(); }
     }
