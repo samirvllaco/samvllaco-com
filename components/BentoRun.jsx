@@ -59,8 +59,7 @@ export default function BentoRun({ at }) {
         clearTimeout(askT); askT = setTimeout(() => window.dispatchEvent(new Event("ask:open")), 380);
       };
       cellA.addEventListener("b3d-splash", splash);
-      const ball = sec.querySelector(".bs-ball");
-      if (ball) { ball.addEventListener("click", splash); offs.push(() => ball.removeEventListener("click", splash)); }
+      // The React sphere owns click/keyboard activation; do not dispatch a delayed duplicate.
       offs.push(() => cellA.removeEventListener("b3d-splash", splash));
     }
 

@@ -82,5 +82,5 @@ export default function AiSphere({ className = "", liquid = false, interactive =
       <video ref={v} muted loop playsInline preload="none" poster="/media/ai-sphere.webp?v=1" width="400" height="400" />
     </span>
   );
-  return interactive ? <button type="button" className={className} aria-label="Ask Sam’s AI">{artwork}</button> : artwork;
+  return interactive ? <button type="button" className={className} aria-label="Ask Sam’s AI" onClick={() => window.dispatchEvent(new Event("ask:open"))}>{artwork}</button> : artwork;
 }
