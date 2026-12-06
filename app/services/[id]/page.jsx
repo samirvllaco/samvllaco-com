@@ -12,7 +12,7 @@ import ServiceGroup from "../../../components/ServiceGroup";
 import { DETAILS, PROCESS } from "../../../lib/service-details";
 import { PAGES, GET_ICONS, PAIN_ICONS, SVC_FAQ, SEO } from "../../../lib/service-pages";
 import { WORK, workFor } from "../../../lib/work";
-import { TESTIMONIALS } from "../../../lib/testimonials";
+import { reviewForService } from "../../../lib/testimonials";
 import { SITE } from "../../../lib/site";
 import { POSTS } from "../../../lib/articles";
 import { GUIDES } from "../../../lib/service-guides";
@@ -70,8 +70,7 @@ export default async function ServicePage({ params }) {
   const p = PAGES[id] || { tail: "for SaaS and AI teams", pains: [], work: [] };
   const work = workFor(p.work);
   const hero = work[0];
-  const idx = ALL.findIndex((x) => x.id === id);
-  const quote = TESTIMONIALS[idx % TESTIMONIALS.length];
+  const quote = reviewForService(id);
   const related = [...ALL.filter((x) => x.id !== id).map((x) => ({ id: x.id, name: x.name, href: svcHref(x.id) })), ...Object.entries(GROUP_PAGES).map(([k, v]) => ({ id: k, name: v.name, href: `/services/${k}/` }))];
   const guides = (GUIDES[id] || []).filter((slug) => POSTS[slug]).map((slug) => ({ slug, name: POSTS[slug].metaTitle || POSTS[slug].title }));
   const first = s.name.split(" ")[0];
@@ -96,7 +95,7 @@ export default async function ServicePage({ params }) {
           <p className="sv-lede">{d.for ? `Made for ${d.for.charAt(0).toLowerCase()}${d.for.slice(1)}` : s.text}</p>
           <div className="sv-cta">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
-            <a className="hero2-btn hero2-btn-light" href="#sv-work">See the work</a>
+            {work.length ? <a className="hero2-btn hero2-btn-light" href="#sv-work">See the work</a> : <a className="hero2-btn hero2-btn-light" href="#sv-start">See ways to start</a>}
           </div>
           <ul className="sv-proof">
             <li><b>10</b> years</li>
@@ -160,15 +159,15 @@ export default async function ServicePage({ params }) {
         <h2 id="sv-start-h">Ways <span className="t2">to start</span></h2>
         <ul className="pr-plans pr-two">
           {[
-            { k: "Trial week", price: usd(TRIAL_WEEK), per: "one week", lead: "One week on a real problem in your product.", cta: "Start a trial week", items: ["You see how I think, how fast I move and what the files look like", "Figma files your team can build from", "You keep everything I made that week", "If it fits, the full project starts from there"] },
-            { k: "Full project", price: `From ${usd(PROJECT_FROM)}`, per: "one fixed price", hot: true, lead: "Scoped with you on a 15-minute call.", cta: "Start a project", items: ["A scope, a timeline and a fixed price before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
+            { k: "Trial week", offer: "trial", price: usd(TRIAL_WEEK), per: "one week", lead: "One week on a real problem in your product.", cta: "Start a trial week", items: ["You see how I think, how fast I move and what the files look like", "Figma files your team can build from", "You keep everything I made that week", "If it fits, the full project starts from there"] },
+            { k: "Full project", offer: "project", price: `From ${usd(PROJECT_FROM)}`, per: "one fixed price", hot: true, lead: "Scoped with you on a 15-minute call.", cta: "Start a project", items: ["A scope, a timeline and a fixed price before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
           ].map((o) => (
             <li key={o.k} className={`pr-plan${o.hot ? " is-hot" : ""}`}>
               <p className="pr-k">{o.k}</p>
               <p className="pr-price">{o.price}<span>{o.per}</span></p>
               <p className="pr-lead">{o.lead}</p>
               <ul className="pr-items">{o.items.map((t) => <li key={t}>{t}</li>)}</ul>
-              <a className={`hero2-btn ${o.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href="/book/">{o.cta}<CallIcon /></a>
+              <a className={`hero2-btn ${o.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href={`/book/?offer=${o.offer}`}>{o.cta}<CallIcon /></a>
             </li>
           ))}
         </ul>
@@ -180,7 +179,7 @@ export default async function ServicePage({ params }) {
 
       {quote ? (
         <section className="sv-sec sv-quote" aria-label="Client review">
-          <p className="sv-stars" aria-label="Rated 5 out of 5">★★★★★</p>
+          {quote.rating ? <p className="sv-stars" aria-label={`Rated ${quote.rating} out of 5`}>★★★★★ {quote.rating !== "5.0" ? quote.rating : null}</p> : null}
           <blockquote>“{quote.quote}”</blockquote>
           <p className="sv-quote-by">{quote.project}, verified review</p>
         </section>

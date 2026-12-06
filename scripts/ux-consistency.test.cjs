@@ -236,6 +236,19 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
   assert.match(play, /r\.addEventListener\("focusin", cancel\)/);
 });
 
+
+test("service offers retain intent and reviews retain their original evidence", () => {
+  const detail = read("app/services/[id]/page.jsx"), group = read("components/ServiceGroup.jsx"), data = read("lib/testimonials.js");
+  assert.match(detail, /offer: "trial"/);
+  assert.match(detail, /offer: "project"/);
+  assert.ok(detail.includes('href={`/book/?offer=${o.offer}`}'));
+  assert.match(detail, /reviewForService\(id\)/);
+  assert.match(detail, /quote\.rating \?/);
+  assert.doesNotMatch(detail + group, /TESTIMONIALS\[.*%|aria-label="Rated 5 out of 5"/);
+  assert.match(data, /TESTIMONIALS\.find\(item => item\.project === REVIEW_PROJECT\[id\]\)/);
+  assert.match(detail, /work\.length \? <a[^>]*href="#sv-work"/);
+});
+
 test("standalone pricing has one branded membership with approved price, terms and inquiry", () => {
   const engagement = read("components/Engagements.jsx"), css = read("app/globals.css");
   const standalone = engagement.slice(engagement.indexOf('className="engagements stack membership-section"'));
