@@ -24,8 +24,8 @@ export default function Book() {
     <div className="wrap page pg svc">
       <header className="case-head ph-std">
         <h1>Let’s talk about your <span className="t2">product</span></h1>
-        <p className="lede">Book a free 15-minute call or send me a message. I’ll help you define the scope and the next step.</p>
-        <p className="fa-small">Prefer not to use the calendar? <a href="/book/?contact=message">Send a message instead</a> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>{BOOKING_URL ? <> · <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open calendar directly</a></> : null}</p>
+        <p className="lede">Tell me what you’re building and where users get stuck. In a free 15-minute call, we’ll discuss the right scope and next step. No commitment.</p>
+        <p className="fa-small">Prefer to write? <a href="/book/?contact=message">Send a message instead</a> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>{BOOKING_URL ? <> · <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open calendar directly</a></> : null}</p>
       </header>
       <div className="book-split is-full">
       {BOOKING_URL ? (
