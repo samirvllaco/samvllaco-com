@@ -9,7 +9,6 @@ import { SERVICES, GROUP_PAGES, svcHref } from "../lib/services";
 import { DETAILS, PROCESS } from "../lib/service-details";
 import { PAGES, GET_ICONS, PAIN_ICONS, SVC_FAQ } from "../lib/service-pages";
 import { WORK, workFor } from "../lib/work";
-import { TESTIMONIALS } from "../lib/testimonials";
 import { SITE } from "../lib/site";
 import { PERSON_ID } from "../lib/seo";
 
@@ -24,7 +23,6 @@ export default function ServiceGroup({ id }) {
   const members = g.members.map((m) => ALL.find((x) => x.id === m)).filter(Boolean);
   const work = workFor(g.work);
   const hero = work[0];
-  const quote = TESTIMONIALS[Object.keys(GROUP_PAGES).indexOf(id) % TESTIMONIALS.length];
   const lower = g.name === "SEO" ? "SEO" : g.name.toLowerCase();
   const others = [
     ...["saas-product-design", "dashboard-design", "ux-audit", "website-design"].map((x) => ALL.find((s) => s.id === x)).filter(Boolean).map((s) => ({ href: svcHref(s.id), name: s.name })),
@@ -131,13 +129,7 @@ export default function ServiceGroup({ id }) {
         </section>
       ) : null}
 
-      {quote ? (
-        <section className="sv-sec sv-quote" aria-label="Client review">
-          <p className="sv-stars" aria-label="Rated 5 out of 5">★★★★★</p>
-          <blockquote>“{quote.quote}”</blockquote>
-          <p className="sv-quote-by">{quote.project}, verified review</p>
-        </section>
-      ) : null}
+      {/* Group pages do not imply a testimonial was for a different service. Their actual case studies remain above. */}
 
       <div className="sv-sec sv-faqwrap">
         <Faq items={SVC_FAQ} a="Questions" b="before you book" bg="#0e0e10">
