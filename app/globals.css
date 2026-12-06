@@ -4664,6 +4664,13 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 :root:root :is(.crumbs ~ header:has(h1)) { margin-top: 0; padding-top: 40px; }
 :root:root :is(.crumbs ~ header:has(h1)) h1 { margin-top: 0; }
 :root:root :is(.crumbs ~ header:has(h1)).sv-hero { align-items: center; }
+@media (min-width: 961px) {
+  :root:root:root .sv-hero:has(> .sv-hero-art) { align-items: center; }
+  :root:root:root .sv-hero:has(> .sv-hero-art) > .sv-hero-copy {
+    align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0;
+  }
+  :root:root:root .sv-hero:has(> .sv-hero-art) > .sv-hero-copy > h1 { margin-top: 0; }
+}
 @media (max-width: 760px) { :root:root :is(.crumbs ~ header:has(h1)) { padding-top: 16px; } }
 /* Slop Score form keeps its height while it checks whether scanning is on, so nothing below it jumps (owner, 25 Nov 2026). */
 .sx-tool { min-height: 266px; }
