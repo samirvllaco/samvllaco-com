@@ -17,11 +17,7 @@ export default function ActiveNav() {
       else if (under) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     });
-    const groups = { "mega-services": ["/services/"], "mega-resources": ["/resources/", "/fix-ai-slop-ui/", "/products/", "/free-audit/"] };
-    Object.entries(groups).forEach(([id, roots]) => {
-      const btn = document.querySelector(`.mega-btn[aria-controls="${id}"]`);
-      if (btn) btn.classList.toggle("is-current", roots.some((r) => here.startsWith(r)));
-    });
+    // MegaShell owns menu-group active state; avoid a second writer racing React.
   }, [path]);
   return null;
 }

@@ -36,6 +36,18 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
           const pinnedFilters = await page.evaluate(() => [...document.querySelectorAll(".ig2-bar,.dir-tools,.ig2-tsec > .ig2-h")].filter(el => ["sticky","fixed"].includes(getComputedStyle(el).position)).map(el => el.className));
           if (pinnedFilters.length) add("pinned-search-or-filter", pinnedFilters);
+          if (width >= 1261 && ["/writing/","/resources/","/work/","/services/"].includes(route)) {
+            await page.evaluate(() => window.scrollTo({ top: 400, behavior: "instant" }));
+            await page.waitForTimeout(550);
+            const header = await page.evaluate(() => {
+              const row = document.querySelector(".head-row"); if (!row) return null;
+              const r = row.getBoundingClientRect();
+              const parts = [...row.querySelectorAll(":scope > :is(.brand-me,.head-nav,.head-end)")].filter(el => el.getBoundingClientRect().width > 1).map(el => { const b=el.getBoundingClientRect(); return { name:el.className, left:b.left,right:b.right }; });
+              return { left:r.left,right:r.right,parts,overlaps:parts.some((a,i) => parts.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1)) };
+            });
+            if (header && (header.overlaps || header.parts.some(p=>p.left<header.left-1 || p.right>header.right+1))) add("floating-header-overlap",header);
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+          }
           if (route === "/") {
             const rhythm = await page.evaluate(() => {
               const root = document.querySelector(".home-rhythm");
