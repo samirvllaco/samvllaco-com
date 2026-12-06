@@ -118,7 +118,7 @@ export default function CaseStudy({ params }) {
   const indLine = inds.length ? (
     <span className="case-rel"> More work like this: {inds.map((x, i) => <span key={x.id}>{i ? ", " : ""}<Link prefetch={false} href={`/for/${x.id}/`}>design {x.tail}</Link></span>)}.</span>
   ) : null;
-  const others = [...WORK.slice(i + 1), ...WORK.slice(0, i)].slice(0, 3);
+  const others = (i < 0 ? WORK : [...WORK.slice(i + 1), ...WORK.slice(0, i)]).slice(0, 3);
   // Text and screens take turns (owner, 2 Dec 2026: "we shouldn't spend all images then put text below, we should have
   // text image mix"): every text section is followed by its share of the screens, in order: one each, then the earlier
   // sections take a second and a third (a group of 2 is a pair, of 3 a wide screen and a pair). Any left over close the
@@ -151,7 +151,7 @@ export default function CaseStudy({ params }) {
         {(() => { const lay = bandLayout(chunks[n]); return chunks[n].map((s, j) => (
           <figure className={lay[j]} key={s.src}>
             <Shot s={s} />
-            <figcaption>{s.cap}</figcaption>
+            {s.cap ? <figcaption>{s.cap}</figcaption> : null}
           </figure>
         )); })()}
       </div>
@@ -172,6 +172,8 @@ export default function CaseStudy({ params }) {
         { id: "intro", label: "Intro" },
         { id: "overview", label: "Overview" },
         ...(w.decisions && w.decisions.length ? [{ id: "decisions", label: "Key decisions" }] : []),
+        ...(w.compare ? [{ id: "compare", label: w.compare.title }] : []),
+        ...(w.process ? [{ id: "process", label: w.process.title }] : []),
         ...(w.screens && w.screens.length ? [{ id: "screens", label: "Screens" }] : []),
       ];
   if (w.fullVideo) preload(w.big, { as: "image", fetchPriority: "high" });
@@ -337,7 +339,7 @@ export default function CaseStudy({ params }) {
                   {c.shots.map((sh) => (
                     <figure className="case-shot is-full" key={sh.src}>
                       <Shot s={sh} />
-                      <figcaption>{sh.cap}</figcaption>
+                      {sh.cap ? <figcaption>{sh.cap}</figcaption> : null}
                     </figure>
                   ))}
                 </div> : null}
