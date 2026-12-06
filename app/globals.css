@@ -6229,7 +6229,7 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
    so the bar grew, the button slid away from the pointer and the menu closed again in a loop. */
 /* Compact header: the current page sits next to the brand; the brand square replaces the former separator. */
 @media (min-width: 1261px) {
-  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current) { grid-template-columns: auto auto 1fr; max-width: 460px; column-gap: 12px; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current) { grid-template-columns: auto auto 1fr; max-width: 484px; column-gap: 24px; }
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav { background: none; padding: 0; gap: 0; }
 }
 
