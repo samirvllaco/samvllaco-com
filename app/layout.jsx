@@ -75,13 +75,14 @@ const INTRO_BOOT = `(function(){
 var h=document.documentElement;
 try{var n=navigator.connection;if(location.pathname!=="/"||location.hash||n&&(n.saveData||/^(slow-2g|2g|3g)$/.test(n.effectiveType))||sessionStorage.getItem("sv:intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("no-intro");return}sessionStorage.setItem("sv:intro","1")}catch(e){h.classList.add("no-intro");return}
 h.classList.add("intro-brand");
+var compact=matchMedia("(max-width: 767px), (pointer: coarse)").matches;
 var done=false,tl=null,timer=0,hard=0;
 function off(){if(done)return;done=true;clearTimeout(timer);clearTimeout(hard);window.removeEventListener("keydown",skip);window.removeEventListener("pointerdown",skip);h.classList.add("no-intro")}
 function skip(){if(tl)tl.kill();off()}
 window.addEventListener("keydown",skip,{once:true});window.addEventListener("pointerdown",skip,{once:true});
-function exit(){if(done)return;var g=window.gsap,cols=document.querySelectorAll(".intro-col");if(g&&cols.length){h.classList.add("intro-gs");tl=g.timeline({onComplete:off});tl.to(".intro-logo",{opacity:0,duration:.2,ease:"power1.out"},0).to(cols,{yPercent:-100,duration:.6,ease:"expo.inOut",stagger:.035},.06)}else{h.classList.add("intro-css","intro-out");timer=setTimeout(off,1000)}}
+function exit(){if(done)return;var g=window.gsap,cols=document.querySelectorAll(".intro-col");if(g&&cols.length){h.classList.add("intro-gs");tl=g.timeline({onComplete:off});tl.to(".intro-logo",{opacity:0,duration:.2,ease:"power1.out"},0).to(cols,{yPercent:-100,duration:.6,ease:"expo.inOut",stagger:.035},.06)}else{h.classList.add("intro-css","intro-out");timer=setTimeout(off,compact?700:1000)}}
 if(matchMedia("(min-width: 768px) and (pointer: fine)").matches&&!window.gsap&&!window.__svGsapLoad){window.__svGsapLoad=new Promise(function(resolve){var s=document.createElement("script");s.src="/vendor/gsap-3.15.1.min.js";s.async=true;s.onload=function(){resolve(window.gsap||null)};s.onerror=function(){resolve(null)};document.head.appendChild(s)})}
-timer=setTimeout(exit,1400);hard=setTimeout(skip,2600)
+timer=setTimeout(exit,compact?700:1400);hard=setTimeout(skip,compact?1500:2600)
 })();`;
 
 // Opt-in owner review mode: normal visits never poll or reload. The public
