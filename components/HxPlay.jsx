@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { feel } from "../lib/feel";
 import { reduced, finePointer } from "../lib/motion";
 import { BOOKING_URL } from "../lib/site";
@@ -12,9 +13,11 @@ import { BOOKING_URL } from "../lib/site";
 //    Clicks tick (lib/feel), nothing plays a sound by itself.
 // 3) The delivered scene counts its hours up to 46 as it comes on, while the 48h bar fills.
 export default function HxPlay() {
+  const pathname = usePathname();
   useEffect(() => {
     const all = [...document.querySelectorAll(".hx")];
     if (!all.length) return undefined;
+    const abort = new AbortController();
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.target.closest(".hw-gs")) return; // the pinned stage is driven by HowIWorkMotion
       e.target.toggleAttribute("data-on", e.isIntersecting);
@@ -40,13 +43,14 @@ export default function HxPlay() {
     // Real free times (owner, 3 Dec 2026: "make it real interactive"): Cal.com's public slots API (CORS open, no key)
     // for the next two weeks in the visitor's time zone, kept for 10 minutes in this tab. The first four days with
     // free times and the first three times of the picked day replace the drawn ones; without an answer the drawing stays.
-    const [, user, slug] = new URL(BOOKING_URL).pathname.split("/");
+    const [, user, slug] = BOOKING_URL ? new URL(BOOKING_URL).pathname.split("/") : [];
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
     let days = null;
     const fmtT = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
     const fmtD = (d) => { const x = new Date(d + "T12:00:00Z"); return x.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }) + " " + x.getUTCDate(); };
     const paint = (sc, di = 1, si = 1) => {
-      if (!days) return;
+      if (!days?.length) return;
+      di = Math.max(0, Math.min(di, days.length - 1));
       const dEls = [...sc.querySelectorAll('.hx-days [data-hx="day"]')];
       dEls.forEach((el, k) => { const d = days[k]; el.hidden = !d; if (d) { el.textContent = fmtD(d[0]); el.dataset.day = d[0]; } el.classList.toggle("is-on", k === di); });
       const slots = (days[di] || days[0])[1];
@@ -67,8 +71,8 @@ export default function HxPlay() {
       if (cached && Date.now() - cached.t < 600000) use(cached.d);
       else {
         const d0 = new Date(), d1 = new Date(Date.now() + 14 * 864e5), iso = (d) => d.toISOString().slice(0, 10);
-        fetch(`https://api.cal.com/v2/slots?username=${user}&eventTypeSlug=${slug}&start=${iso(d0)}&end=${iso(d1)}&timeZone=${encodeURIComponent(tz)}`, { headers: { "cal-api-version": "2024-09-04" } })
-          .then((r) => (r.ok ? r.json() : null)).then((j) => { if (!j || !j.data) return; try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: j.data })); } catch (e) { /* private mode */ } use(j.data); })
+        fetch(`https://api.cal.com/v2/slots?username=${user}&eventTypeSlug=${slug}&start=${iso(d0)}&end=${iso(d1)}&timeZone=${encodeURIComponent(tz)}`, { headers: { "cal-api-version": "2024-09-04" }, signal: abort.signal })
+          .then((r) => (r.ok ? r.json() : null)).then((j) => { if (abort.signal.aborted || !j || !j.data) return; try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: j.data })); } catch (e) { /* private mode */ } use(j.data); })
           .catch(() => {});
       }
     }
@@ -113,7 +117,7 @@ export default function HxPlay() {
     const over = (e) => { const f = e.target.closest?.('.hx [data-hx="frame"]'); if (f) pickFrame(f, false); };
     document.addEventListener("click", click, true);
     if (finePointer()) document.addEventListener("pointerover", over, { passive: true });
-    return () => { io.disconnect(); mo.disconnect(); timers.forEach((r) => cancelAnimationFrame(r)); document.removeEventListener("click", click, true); document.removeEventListener("pointerover", over); };
-  }, []);
+    return () => { abort.abort(); io.disconnect(); mo.disconnect(); all.forEach(el => el.removeAttribute("data-on")); timers.forEach((r) => cancelAnimationFrame(r)); document.removeEventListener("click", click, true); document.removeEventListener("pointerover", over); };
+  }, [pathname]);
   return null;
 }
