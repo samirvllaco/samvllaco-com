@@ -1,29 +1,12 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import RatingStars from "./RatingStars";
 import TimezoneCard from "./TimezoneCard";
 import { TESTIMONIALS } from "../lib/testimonials";
 
-function Stars({ rating }) {
-  const id = useId().replace(/:/g, "");
-  if (!rating) return null;
-  const value = Math.max(0, Math.min(5, Number(rating)));
-  const star = "m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z";
-  return <span className="proof-stars" role="img" aria-label={`Rated ${rating} out of 5`}>
-    {Array.from({length:5}, (_,i) => {
-      const fraction = Math.max(0, Math.min(1, value - i));
-      const clip = `${id}-rating-${i}`;
-      return <svg key={i} viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" data-fill={Math.round(fraction * 100)}>
-        <defs><clipPath id={clip}><rect x="0" y="0" width={20 * fraction} height="20" /></clipPath></defs>
-        <path fill="var(--gray-600)" d={star} />
-        <path fill="currentColor" d={star} clipPath={`url(#${clip})`} />
-      </svg>;
-    })}
-    {rating !== "5.0" ? <b>{rating}</b> : null}
-  </span>;
-}
 function Review({ item, active }) {
   return <figure className={`review-slide${active ? " is-active" : ""}`} aria-hidden={!active}>
-    <div className="review-rating"><Stars rating={item.rating} /></div>
+    <div className="review-rating"><RatingStars rating={item.rating} /></div>
     <blockquote>“{item.quote}”</blockquote>
     <figcaption>{item.project} · Client review · {item.when}</figcaption>
   </figure>;
