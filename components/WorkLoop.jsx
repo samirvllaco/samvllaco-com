@@ -14,12 +14,14 @@ export default function WorkLoop({ items }) {
   const track = useRef(null);
   const n = items.length;
   const [expanded, setExpanded] = useState(false);
+  const initialScroll = useRef(0);
   useEffect(() => {
     const t = track.current;
     if (!t || n < 2 || expanded) return;
-    if (!("IntersectionObserver" in window)) { setExpanded(true); return; }
+    const expand = () => { initialScroll.current = t.scrollLeft; setExpanded(true); };
+    if (!("IntersectionObserver" in window)) { expand(); return; }
     const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { io.disconnect(); setExpanded(true); }
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); expand(); }
     }, { rootMargin: "300px 0px" });
     io.observe(t);
     return () => io.disconnect();
@@ -33,7 +35,7 @@ export default function WorkLoop({ items }) {
     const init = () => {
       const span = () => (t.children[n] ? t.children[n].offsetLeft - t.children[0].offsetLeft : 0);
       // Start on the middle copy so the row can move both ways from the first frame.
-      const s = span(); if (s) t.scrollLeft += s;
+      const s = span(); if (s) t.scrollLeft = s + initialScroll.current;
       const wrap = () => {
         if (t.matches(":focus-within")) return;
         const w = span(); if (!w) return;
@@ -62,7 +64,7 @@ export default function WorkLoop({ items }) {
       {all.map((o, i) => {
         const copy = expanded && n > 1 && (i < n || i >= 2 * n); // only the middle copy is read out and focusable
         return (
-          <li key={`${o.slug}-${i}`} aria-hidden={copy || undefined}>
+          <li key={`${o.slug}-${!expanded && n > 1 ? i + n : i}`} aria-hidden={copy || undefined}>
             <Link prefetch={false} href={`/work/${o.slug}/`} className="work-card" tabIndex={copy ? -1 : undefined} draggable={false}>
               <span className="work-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
