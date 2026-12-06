@@ -72,6 +72,25 @@ const cases = [
             if (await tabs.first().getAttribute("tabindex") !== "0") throw Error("First comparison tab not keyboard active");
             record.keyboardPassed = true;
           }
+          if (route === "/work/") {
+            const tabs = page.locator(selector).getByRole("tab");
+            await page.locator(selector).locator('[aria-selected="true"]').focus();
+            await page.keyboard.press("End");
+            await page.waitForFunction(sel => document.querySelector(sel).lastElementChild.getAttribute("aria-selected")==="true", selector);
+            await page.keyboard.press("Home");
+            await page.waitForFunction(sel => document.querySelector(sel).firstElementChild.getAttribute("aria-selected")==="true", selector);
+            await page.locator('.wf2-seg[aria-label="Device"] button').first().click();
+            if (!await page.locator(selector+' button:has(.is-0)').count()) await page.locator('.wf2-seg[aria-label="Look"] button').last().click();
+            const emptyTab = page.locator(selector+' button:has(.is-0)').last();
+            await emptyTab.click();
+            await page.getByText("No projects match these filters.",{exact:true}).waitFor();
+            await page.getByRole("button",{name:"Clear filters",exact:true}).click();
+            await page.waitForFunction(sel => document.querySelector(sel).firstElementChild.getAttribute("aria-selected")==="true",selector);
+            if (await page.locator('.wf2-seg button[aria-pressed="true"]').count()) throw Error("Clear filters did not reset device and look");
+            if (await page.getByText("No projects match these filters.",{exact:true}).count()) throw Error("Empty state remained after clearing filters");
+            await page.locator(".work-card").first().waitFor({state:"visible"});
+            record.filterRecoveryPassed = true;
+          }
           record.passed = true;
         } catch (e) {
           record.passed = false;

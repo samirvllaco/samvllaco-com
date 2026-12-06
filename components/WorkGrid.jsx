@@ -62,7 +62,7 @@ function FeatCard({ w, feat }) {
       <span className="wk-feat-im">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {feat.img ? (
-          <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.bigW}w`} sizes="(max-width: 900px) 100vw, 720px" width={w.w} height={w.h} alt={w.alt} loading="eager" fetchPriority="high" />
+          <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.w}w`} sizes="(max-width: 900px) 100vw, 720px" width={w.w} height={w.h} alt={w.alt} loading="eager" fetchPriority="high" />
         ) : (
           <img src={`/work/${w.slug}-device.webp?v=1`} srcSet={`/work/${w.slug}-device-1080.webp?v=1 1080w, /work/${w.slug}-device.webp?v=1 1600w`} sizes="(max-width: 900px) 100vw, 720px" width="1600" height="1200" alt={w.alt} loading="eager" fetchPriority="high" />
         )}
@@ -143,6 +143,8 @@ export default function WorkGrid({ cap = false, feat = null }) {
     let n = null;
     if (e.key === "ArrowRight") n = (i + 1) % TABS.length;
     if (e.key === "ArrowLeft") n = (i + TABS.length - 1) % TABS.length;
+    if (e.key === "Home") n = 0;
+    if (e.key === "End") n = TABS.length - 1;
     if (n === null) return;
     e.preventDefault();
     flip();
@@ -173,6 +175,13 @@ export default function WorkGrid({ cap = false, feat = null }) {
     });
   }, [tab, device, look]);
   const pick = (fn) => { flip(); fn(); play("tab"); };
+  const resetFilters = () => {
+    pick(() => { setTab("all"); setDevice("all"); setLook("all"); });
+    requestAnimationFrame(() => {
+      refs.current.all?.focus({ preventScroll: true });
+      revealChip(refs.current.all);
+    });
+  };
 
   return (
     <>
@@ -221,7 +230,10 @@ export default function WorkGrid({ cap = false, feat = null }) {
       {showFeat && items.length ? <FeatCard w={featW} feat={feat} /> : null}
       <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${TABS.findIndex((t) => t.id === tab)}`} className="work-panel" key={device === "mobile" && items.length && items.every((w) => PHONE_APPS[w.slug]) ? "phones" : device === "desktop" && items.length ? "desks" : "grid"}>
         {items.length === 0 ? (
-          <p className="work-empty">More projects are coming soon.</p>
+          <div className="work-empty">
+            <p>No projects match these filters.</p>
+            <button type="button" className="hero2-btn hero2-btn-light" onClick={resetFilters}>Clear filters</button>
+          </div>
         ) : device === "mobile" && items.every((w) => PHONE_APPS[w.slug]) ? (
           <PhoneApps items={items} />
         ) : device === "desktop" ? (

@@ -150,9 +150,12 @@ test("client proof keeps full quotes, one active review, and separate neutral lo
   assert.match(s, /prefers-reduced-motion/);
   assert.match(s, /Pause reviews/);
   assert.doesNotMatch(s, /proof-more|proof-editorial|proof-grid|proof-reasons/);
-  assert.match(s, /className="bx-sec review-timezone"/);
-  assert.match(s, /Prizren, Kosovo/);
-  assert.match(s, /tz="Europe\/Belgrade"/);
+  assert.match(s, /<TimezoneCard \/>/);
+  assert.match(read("app/about/page.jsx"), /p\.id === "where" \? <TimezoneCard \/>/);
+  const card = read("components/TimezoneCard.jsx");
+  assert.match(card, /className="proof-world review-timezone"/);
+  assert.match(card, /<TimeStrip city="Prizren" tz="Europe\/Belgrade" \/>/);
+  assert.match(card, /<DotGlobe \/>/);
   assert.doesNotMatch(read("components/DotGlobe.jsx"), /rgba\(98, 193, 253/);
   assert.match(read("components/Faq.jsx"), /<ContactWorkPreview items=\{PREVIEWS\} \/>[\s\S]*\{children\}/);
   assert.match(read("components/ContactWorkPreview.jsx"), /prefers-reduced-motion/);
@@ -183,4 +186,13 @@ test("bento structural dividers have one owner and no duplicate closing stroke",
   assert.match(css, /\.home-rhythm > \.bx2 \+ section \{\s*border-top: 0;\s*border-image: none;/);
   assert.match(css, /\.home-rhythm > \.bx2 > \.bx2-grid \{\s*gap: 1px;/);
   assert.match(read("scripts/ux-browser.cjs"), /bento-seams/);
+});
+
+
+test("contact inquiry places required message first and validates URL intent", () => {
+  const source = read("components/ContactSwitch.jsx");
+  assert.ok(source.indexOf('name="message"') >= 0 && source.indexOf('className="fa-wide contact-options"') > source.indexOf('name="message"'));
+  assert.match(source, /Object\.hasOwn\(choices, key\)/);
+  assert.match(source, /disabled=\{!intentReady\}/);
+  assert.match(source, /focus\(\{ preventScroll: true \}\)/);
 });

@@ -13,6 +13,7 @@ import JsonLd from "../../components/JsonLd";
 import CallIcon from "../../components/CallIcon";
 import PhoneApps from "../../components/PhoneApps";
 import { WORK } from "../../lib/work";
+import TimezoneCard from "../../components/TimezoneCard";
 
 export const metadata = {
   title: { absolute: "About Sam Vllaco, Product Designer" },
@@ -60,6 +61,7 @@ export default function About() {
               <div className="ab-body">
                 <ScrollText className="ab-text" text={p.text} mark={p.mark} />
                 <p className="ab-note scr">{p.note}</p>
+                {p.id === "where" ? <TimezoneCard /> : null}
                 {/* Only the moodboard photo stays besides the portrait (owner, 27 Nov 2026: "this picture is enough, remove all other pictures, keep these 2 only") */}
                 {p.pic ? (
                   // eslint-disable-next-line @next/next/no-img-element

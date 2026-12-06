@@ -32,7 +32,11 @@ export default function CaseFab({ prev, next, more = [] }) {
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     const onKey = (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || document.querySelector("dialog[open]")) return;
+      // Let focused controls (comparison sliders, scroll areas, video controls and dialogs) own their arrow keys.
+      if (e.defaultPrevented || e.isComposing || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || document.querySelector("dialog[open]")) return;
+      const target = e.target;
+      if (!(target instanceof Element) || target.isContentEditable || target.closest("input, textarea, select, button, a, video, audio, [role=slider], [role=tablist], [role=listbox], [role=dialog], [tabindex], [contenteditable]")) return;
+      if (target !== document.body && target !== document.documentElement) return;
       if (e.key === "ArrowLeft" && prev) window.location.href = prev.href;
       if (e.key === "ArrowRight" && next) window.location.href = next.href;
     };

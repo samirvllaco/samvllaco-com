@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import DotGlobe, { LocalClock } from "./DotGlobe";
+import TimezoneCard from "./TimezoneCard";
 import { TESTIMONIALS } from "../lib/testimonials";
 
 function Stars({ rating }) {
@@ -14,7 +14,7 @@ function Review({ item, active }) {
   return <figure className={`review-slide${active ? " is-active" : ""}`} aria-hidden={!active}>
     <div className="review-rating"><Stars rating={item.rating} /></div>
     <blockquote>“{item.quote}”</blockquote>
-    <figcaption>{item.project}, client review</figcaption>
+    <figcaption>{item.project} · Client review · {item.when}</figcaption>
   </figure>;
 }
 export default function Testimonials() {
@@ -61,13 +61,6 @@ export default function Testimonials() {
         <button type="button" aria-label="Next review" onClick={()=>move(1)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m8 5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
       </div> : null}
     </section>
-    <section className="bx-sec review-timezone" aria-labelledby="review-timezone-h">
-      <div className="timezone-copy">
-        <h2 id="review-timezone-h">My time zone</h2>
-        <p>Prizren, Kosovo · <span className="timezone-clock"><LocalClock tz="Europe/Belgrade" /></span></p>
-        <p className="timezone-label">Central European time</p>
-      </div>
-      <DotGlobe />
-    </section>
+    <div className="review-timezone-wrap"><TimezoneCard /></div>
   </>;
 }
