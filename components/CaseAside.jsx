@@ -60,9 +60,10 @@ export default function CaseAside({ items, hire = true }) {
   }, [active, items]);
   useEffect(() => {
     const ol = list.current;
-    if (!ol || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { ol?.style.setProperty("--p", "1"); return; }
+    if (!ol || !items.length) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const v = { p: 0 };
-    let q = null, raf = 0;
+    let q = null, raf = 0, gone = false;
     const paint = () => ol.style.setProperty("--p", v.p.toFixed(4));
     // The rail follows the sections, not the page (owner, 2 Dec 2026: "we are at screens already and table of contents
     // doesn't follow"): it fills to the current item, plus how far you are through that section, measured in the list's
@@ -84,12 +85,12 @@ export default function CaseAside({ items, hire = true }) {
       setActive(items[i]?.id);
       if (q) q(t); else { v.p = t; paint(); }
     };
-    loadGsap().then((g) => { if (g) { q = g.quickTo(v, "p", { duration: 0.6, ease: "power3.out", onUpdate: paint }); update(); } });
+    if (!still) loadGsap().then((g) => { if (g && !gone) { q = g.quickTo(v, "p", { duration: 0.6, ease: "power3.out", onUpdate: paint }); update(); } });
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+    return () => { gone = true; q?.tween?.kill(); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, [items]);
 
   // A contents link lands on its own heading and stays there (senior designer's Loom, 30 Nov 2026: "I click red flags
