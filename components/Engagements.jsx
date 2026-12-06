@@ -11,9 +11,17 @@ const OPTIONS = [
 ];
 
 export default function Engagements({ standalone = false }) {
+  if (!standalone) return (
+    <section className="engagements engagement-compact stack" id="engagements" aria-labelledby="engagement-h">
+      <header><h2 id="engagement-h">Ways to <span className="t2">work with me</span></h2><p className="work-lede">Choose the kind of support that fits your product and your team.</p></header>
+      <ul className="engagement-simple">
+        {OPTIONS.map(o => <li key={o.id}><h3>{o.title}</h3><p>{o.fit}</p></li>)}
+      </ul>
+      <p className="engagement-note"><Link prefetch={false} href="/pricing/">Compare engagement options and pricing</Link></p>
+    </section>
+  );
   return (
-    <section className="engagements stack" id="engagements" aria-labelledby={standalone ? undefined : "engagement-h"} aria-label={standalone ? "Engagement options" : undefined}>
-      {standalone ? null : <header><h2 id="engagement-h">Choose how to <span className="t2">work with me</span></h2><p className="work-lede">Start small, get a fixed quote for a project, or keep a senior designer on your team.</p></header>}
+    <section className="engagements stack" id="engagements" aria-label="Engagement options">
       <div className="engagement-grid">
         {OPTIONS.map(o => <article key={o.id} className="engagement-card">
           <h3>{o.title}</h3>
@@ -24,7 +32,7 @@ export default function Engagements({ standalone = false }) {
           <Link prefetch={false} href={`/book/?offer=${o.id}`} className={`hero2-btn ${o.id === "project" ? "hero2-btn-primary" : "hero2-btn-light"}`}>{o.cta}<CallIcon /></Link>
         </article>)}
       </div>
-      <p className="engagement-note">Not sure which option fits? <Link href="/book/?contact=call" prefetch={false}>Book a free 15-minute call</Link>.{standalone ? null : <> <Link href="/pricing/" prefetch={false}>Compare all options.</Link></>}</p>
+      <p className="engagement-note">Not sure which option fits? <Link href="/book/?contact=call" prefetch={false}>Book a free 15-minute call</Link>.</p>
     </section>
   );
 }

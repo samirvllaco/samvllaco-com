@@ -232,3 +232,15 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
   assert.match(play, /seen && live && !document\.hidden && !touched\.current && !reduced\(\)/);
   assert.match(play, /r\.addEventListener\("focusin", cancel\)/);
 });
+
+test("pricing remains discoverable without dominating the portfolio", () => {
+  const home = read("app/page.jsx"), engagement = read("components/Engagements.jsx"), footer = read("components/Footer.jsx");
+  assert.doesNotMatch(home, /hero-price-note|usd\(PROJECT_FROM\)/);
+  const compact = engagement.slice(engagement.indexOf("if (!standalone)"), engagement.indexOf('className="engagements stack"'));
+  assert.match(compact, /href="\/pricing\/"/);
+  assert.doesNotMatch(compact, /o\.price|engagement-price/);
+  assert.match(engagement, /className="engagement-price"/);
+  assert.match(footer, /<details className="fo-directory">[\s\S]*<summary>Explore all pages[\s\S]*<FootMap \/>/);
+  assert.match(footer, /<a href=\{href\}/);
+  assert.match(footer, /INDUSTRIES\.map/);
+});

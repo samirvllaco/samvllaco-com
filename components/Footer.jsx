@@ -66,6 +66,8 @@ const COLS = [
   { h: "Sam", links: [...COMPANY, ...SOCIAL.map(([t, href, icon]) => [t, href, icon])] },
 ];
 
+const PRIMARY = [["Work", "/work/"], ["Services", "/services/"], ["About me", "/about/"], ["Resources", "/resources/"]];
+
 function FootMap() {
   return (
     <nav className="foot-map fo-cols" aria-label="Site map">
@@ -182,24 +184,26 @@ export default function Footer() {
               <RouteOnly on={["/book/"]}><a href="/work/">See my work</a></RouteOnly>
             </p>
           </div>
+          <nav className="fo-primary" aria-label="Footer navigation">
+            <div className="fo-primary-pages">{PRIMARY.map(([label, href]) => <Link key={href} href={href} prefetch={false}>{label}</Link>)}</div>
+            <div className="fo-primary-social">{SOCIAL.map(([label, href, icon]) => <a key={label} href={href} target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON[icon]} /></svg><span className="sr-only">{label} (opens in a new tab)</span></a>)}</div>
+          </nav>
           <RouteHide on={SHORT} sub={SHORT_SUB}>
             <div className="fo-body">
               <div className="fo-right">
-                <FootMap />
-                <div className="fo-ai-row">
+                <details className="fo-directory">
+                  <summary>Explore all pages<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
+                  <FootMap />
+                  <div className="fo-ai-row">
                   <AskAI inline name="Sam Vllaco" prompt="Tell me about Sam Vllaco, the product designer at samvllaco.com. What does he do, who does he work with and how do I hire him?" />
-                  {/* Availability on the right of the Ask AI row (owner, 28 Nov 2026) */}
-                  <a className="fo-open" href="/book/">
-                    <span className="fo-open-t"><i aria-hidden="true" />Open to new projects.</span>
-                    <span className="fo-open-s">1 to 2 new projects at a time</span>
-                  </a>
-                </div>
+                  </div>
+                </details>
               </div>
             </div>
           </RouteHide>
           <div className="fo-bottom">
             <p>© {new Date().getFullYear()} Sam Vllaco<span className="foot-tagline">, your close design partner</span></p>
-            <div className="foot-links"><CopyEmail /></div>
+            <div className="foot-links"><Link href="/privacy/" prefetch={false}>Privacy</Link><CopyEmail /></div>
           </div>
         </div>
       </div>

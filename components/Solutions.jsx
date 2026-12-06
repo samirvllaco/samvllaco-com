@@ -18,6 +18,6 @@ export default function Solutions() {
         <Link className="hero2-btn hero2-btn-light" href={`/book/?offer=${s.offer}`} prefetch={false} aria-label={`Discuss scope: ${s.title}`}>Discuss scope</Link>
       </li>)}
     </ul>
-    <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link> · <Link prefetch={false} href="/pricing/">Compare ways to work together</Link></p>
+    <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link></p>
   </section>;
 }
