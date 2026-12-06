@@ -34,6 +34,11 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           await page.screenshot({ path: path.join(out, file), fullPage: true, animations: motion === "reduce" ? "disabled" : "allow", timeout: 45000 });
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
+          const headerBounds = await page.evaluate(() => {
+            const view = document.documentElement.clientWidth;
+            return [...document.querySelectorAll(".head-row :is(.brand-me,.head-cta,.mm-btn)")].filter(el => el.getBoundingClientRect().width > 1 && getComputedStyle(el).visibility === "visible" && getComputedStyle(el).display !== "none").map(el => { const r = el.getBoundingClientRect(); return { name: el.className, left: r.left, right: r.right, viewport: view }; }).filter(r => r.left < -1 || r.right > view + 1);
+          });
+          if (headerBounds.length) add("header-control-clipping", headerBounds);
           const pinnedFilters = await page.evaluate(() => [...document.querySelectorAll(".ig2-bar,.dir-tools,.ig2-tsec > .ig2-h")].filter(el => ["sticky","fixed"].includes(getComputedStyle(el).position)).map(el => el.className));
           if (pinnedFilters.length) add("pinned-search-or-filter", pinnedFilters);
           if (width >= 1261 && ["/writing/","/resources/","/work/","/services/"].includes(route)) {
