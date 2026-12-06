@@ -12320,3 +12320,20 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   html.is-scrolled .site-header :is(.brand-me,.head-nav,.head-end) { min-width:max-content; }
   html.is-scrolled .site-header .brand-word { flex:none; }
 }
+
+
+/* Home rhythm and bento refinements: shared heading baseline and instrument geometry. */
+:root:root:root:root .home-rhythm .bx2 .bx2-a > .bx2-txt > .bx2-k { margin: 0; }
+:root:root:root:root .home-rhythm .bx2 .bx2-hd { align-items: center; }
+:root:root:root:root .home-rhythm .bx2 .bx2-hd .bx2-txt > .bx2-k { padding-top: 0; line-height: 20px; }
+:root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2-card,.bp2-card) { min-width: 0; box-sizing: border-box; }
+.bx2 .bp2-stage { max-width: 100%; min-width: 0; }
+.bx2 .bp2-pad { min-width: 24px; padding-inline: 4px; }
+.bx2 .dp2-card > button { cursor: pointer; }
+:root:root:root .bx2 .bd-you { position: absolute; }
+.bx2 .bd-you span { width: max-content; max-width: 152px; white-space: normal; text-wrap: balance; padding: 8px; }
+.bx2.gs:not(.you-on) .bd-you:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 719px) {
+  :root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2,.bp2) { justify-items: center; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-half .bx2-cap { max-width: 32ch; text-wrap: pretty; }
+}
