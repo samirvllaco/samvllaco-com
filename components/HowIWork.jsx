@@ -20,13 +20,13 @@ import { Booking, Board, Figma } from "./HowMocks";
 const STEPS = [
   ["Book a call", "30 minutes on your product. You get a fixed price in writing."],
   ["Send your requests", "Add them to the shared board: a Loom, a doc or a sketch is enough."],
-  ["Get screens in 48h", "Most requests land in your own Figma within 48 hours, with a Loom."],
+  ["Review your screens", "Most small design requests are ready within 48 hours, with a Loom walkthrough."],
 ];
 
 const WORK = [
   { k: "book", t: "Book a call", d: "Pick a time that suits you", href: "/book/", Shot: Booking },
   { k: "board", t: "Send your requests", d: "One shared board, updates on Loom", href: "/services/", Shot: Board },
-  { k: "figma", t: "Get screens in 48h", d: "In your own Figma from day one", href: "/work/", Shot: Figma },
+  { k: "figma", t: "Review your screens", d: "In your own Figma from day one", href: "/work/", Shot: Figma },
 ];
 
 export default function HowIWork() {
@@ -54,7 +54,7 @@ export default function HowIWork() {
         </ul>
 
         <div className="hw-go">
-          <span className="hw-btnw"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></span>
+          <span className="hw-btnw"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></span>
           <p>You get a plan and a fixed price before any work starts.</p>
         </div>
       </div>
