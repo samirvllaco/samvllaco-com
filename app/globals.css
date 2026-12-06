@@ -1354,12 +1354,20 @@ a:hover .bx-go { color: var(--text); } @media (hover: hover) and (pointer: fine)
 .foot-sig-w { position: absolute; left: 50%; top: 27%; z-index: 0; pointer-events: none; }
 html.js .foot-sig-w[data-reveal], .foot-sig-w { opacity: 1; transform: translateX(-50%) rotate(-7deg); transition: none; }
 
-/* Soft progressive blur fixed to the bottom of the screen */
-.edge-blur { position: fixed; left: 0; right: 0; bottom: 0; height: clamp(72px, 12vh, 132px); z-index: 40; pointer-events: none; }
-/* One masked layer: ten stacked full-width backdrop blurs (top and bottom) doubled the paint work of every scroll frame (27 Nov 2026) */
-.edge-blur i { position: absolute; inset: 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); -webkit-mask-image: linear-gradient(180deg, transparent 0%, var(--alpha-black-45) 55%, var(--black) 100%); mask-image: linear-gradient(180deg, transparent 0%, var(--alpha-black-45) 55%, var(--black) 100%); }
+/* Progressive viewport glass: two shallow masked passes, not the old ten-layer
+   stack. Keep this below sticky content, the navigation and floating controls. */
+.edge-blur { position: fixed; inset: auto 0 0; height: clamp(56px, 9vh, 96px); z-index: 40; pointer-events: none; --edge-direction: to bottom; --edge-soft: 3px; --edge-deep: 12px; }
+.edge-blur i { position: absolute; inset: 0; pointer-events: none; }
+.edge-blur i:first-child {
+  -webkit-backdrop-filter: blur(var(--edge-soft)); backdrop-filter: blur(var(--edge-soft));
+  -webkit-mask-image: linear-gradient(var(--edge-direction), transparent, var(--alpha-black-45) 38%, var(--black) 80%); mask-image: linear-gradient(var(--edge-direction), transparent, var(--alpha-black-45) 38%, var(--black) 80%);
+}
+.edge-blur i:last-child {
+  -webkit-backdrop-filter: blur(var(--edge-deep)); backdrop-filter: blur(var(--edge-deep));
+  -webkit-mask-image: linear-gradient(var(--edge-direction), transparent 22%, var(--alpha-black-45) 64%, var(--black) 100%); mask-image: linear-gradient(var(--edge-direction), transparent 22%, var(--alpha-black-45) 64%, var(--black) 100%);
+}
 .vid { z-index: 45; }
-@media (prefers-reduced-transparency: reduce) { .edge-blur { display: none; } }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) { .edge-blur { display: none; } }
 
 /* Swipe deck: dark card backgrounds in dark mode, light ones in light mode */
 
@@ -1460,8 +1468,8 @@ html.is-scrolled .brand-me img.brand-face { box-shadow: none !important; }
 
 /* No eyebrow labels anywhere */
 .case-eyebrow { display: none !important; }
-/* Bottom blur fades out at the end of the page so the footer stays sharp */
-.edge-blur { transition: opacity .35s var(--ease-out); } html.is-end .edge-blur { opacity: 0; }
+/* Bottom blur fades out at the end of the page so the footer stays sharp. */
+.edge-blur { transition: opacity .35s var(--ease-out); } html.is-end .edge-blur:not(.edge-top) { opacity: 0; }
 /* Booking calendar: fixed height so the form step fits without jumping or cropping */
 .book-band { padding-top: clamp(88px, 9vw, 136px); padding-bottom: clamp(56px, 6vw, 96px); }
 .book-cal iframe, :root .book-cal iframe { height: 860px; }
@@ -5859,8 +5867,8 @@ html.on-light .ask-me svg { background: var(--white); }
 :root:root:root .band-light.is-dim .hw-steps li .hw-n { animation-name: hw-on-tile; }
 :root:root:root .band-light.is-dim .hw-side .hw-steps::before { background: var(--alpha-white-06); }
 :root:root:root .band-light.is-dim .faq-list details p .faq-hl { background: var(--alpha-white-06); }
-/* The bottom blur pulls dark in from the screen edge over white, so it hides while a lit band is under it */
-html.on-light .edge-blur { opacity: 0; }
+/* Keep the original bottom-edge behavior on light sections. */
+html.on-light .edge-blur:not(.edge-top) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { :root:root:root .band-light { transition: none; } }
 
 /* Compact header while scrolling down (owner, 27 Nov 2026: "on scroll make navigation super compact with cta, my logo
@@ -12332,3 +12340,15 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   :root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2,.bp2) { justify-items: center; }
   :root:root:root:root .home-rhythm .bx2 .bx2-half .bx2-cap { max-width: 32ch; text-wrap: pretty; }
 }
+
+/* The top edge fills the breathing room above the floating desktop navigation.
+   No tint, no layout shift, no new stacking context on the header itself. */
+.edge-blur.edge-top { display: none; inset: 0 0 auto; height: clamp(40px, 6vh, 64px); opacity: 0; --edge-direction: to top; --edge-soft: 2px; --edge-deep: 8px; }
+@media (min-width: 1261px) and (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+  .edge-blur.edge-top { display: block; }
+  html.is-scrolled:not(.hw-hide):not(.mega-open):not(.mm-open) .edge-blur.edge-top { opacity: 1; }
+  html.is-down:has(.sx-rpage) .edge-blur.edge-top { opacity: 0; }
+}
+/* Never soften active form fields or keyboard-focused page controls. */
+html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, textarea:focus, select:focus)) .edge-blur { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .edge-blur { transition: none; } }
