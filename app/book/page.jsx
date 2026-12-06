@@ -6,7 +6,7 @@ import { PROOF, LOGOS, WORKSHOTS, WALL_SHOTS } from "../../lib/proof";
 import { SITE, BOOKING_URL, EMAIL } from "../../lib/site";
 
 const TITLE = "Start a project with Sam Vllaco";
-const DESC = "Book a free 15-minute call or send a message to discuss your product, scope and next steps." ;
+const DESC = "Book a free 15-minute call or send a message to discuss your product, scope and next steps.";
 
 export const metadata = {
   title: "Start a project",
