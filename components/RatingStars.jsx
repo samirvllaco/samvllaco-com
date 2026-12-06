@@ -1,3 +1,4 @@
+"use client";
 import { useId } from "react";
 
 export default function RatingStars({ rating, className = "", showValue = true }) {
