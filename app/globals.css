@@ -9906,11 +9906,17 @@ html.head-measure .top-note { transition: none !important; }
   background: linear-gradient(180deg, var(--alpha-white-06), transparent 120px), var(--gray-850);
   box-shadow: inset 0 1px 0 var(--alpha-white-12), 0 1px 1px var(--alpha-black-35), 0 24px 64px -24px var(--alpha-black-70), 0 0 40px -16px var(--alpha-blue-35);
 }
-:root:root:root .ask-panel::before { padding: 1.5px; opacity: .55; background: conic-gradient(from var(--ask-a), var(--chrome-stops)); animation: ask-spin 12s linear infinite; }
+:root:root:root .ask-panel::before { padding: 1.5px; opacity: .55; background: conic-gradient(from var(--ask-a), var(--chrome-stops)); animation: ask-spin 12s linear infinite paused; }
+:root:root:root .ask-panel .ask-badge::before, :root:root:root .ask-panel .ask-badge::after { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root .ask-panel:hover::before,
+  :root:root:root .ask-panel:hover .ask-badge::before,
+  :root:root:root .ask-panel:hover .ask-badge::after { animation-play-state: running; }
+}
 :root:root:root .ask-head { box-shadow: none; padding-bottom: 0; }
 :root:root:root .ask-form { background: var(--gray-900); box-shadow: inset 0 1px 2px var(--alpha-black-35); }
-:root:root:root .ask-form::before { padding: 1.5px; opacity: .45; background: conic-gradient(from var(--ask-a), var(--chrome-stops)); }
-:root:root:root .ask-form:focus-within::before { opacity: .9; }
+:root:root:root .ask-form::before { padding: 1.5px; opacity: .45; background: conic-gradient(from var(--ask-a), var(--chrome-stops)); animation-play-state: paused; }
+:root:root:root .ask-form:focus-within::before { opacity: .9; animation-play-state: running; }
 :root:root:root .ask-form:focus-within { box-shadow: inset 0 1px 2px var(--alpha-black-35), 0 0 28px -12px var(--alpha-white-20); }
 :root:root:root .ask-send:disabled { opacity: .72; }
 :root:root:root .ask-msg.is-ai { box-shadow: inset 0 1px 0 var(--alpha-white-06); }
