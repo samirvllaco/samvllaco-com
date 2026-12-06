@@ -12,6 +12,7 @@ import ServiceGroup from "../../../components/ServiceGroup";
 import { DETAILS, PROCESS } from "../../../lib/service-details";
 import { PAGES, GET_ICONS, PAIN_ICONS, SVC_FAQ, SEO } from "../../../lib/service-pages";
 import { WORK, workFor } from "../../../lib/work";
+import RatingStars from "../../../components/RatingStars";
 import { reviewForService } from "../../../lib/testimonials";
 import { SITE } from "../../../lib/site";
 import { POSTS } from "../../../lib/articles";
@@ -179,9 +180,9 @@ export default async function ServicePage({ params }) {
 
       {quote ? (
         <section className="sv-sec sv-quote" aria-label="Client review">
-          {quote.rating ? <p className="sv-stars" aria-label={`Rated ${quote.rating} out of 5`}>★★★★★ {quote.rating !== "5.0" ? quote.rating : null}</p> : null}
+          {quote.rating ? <RatingStars className="sv-stars" rating={quote.rating} /> : null}
           <blockquote>“{quote.quote}”</blockquote>
-          <p className="sv-quote-by">{quote.project}, verified review</p>
+          <p className="sv-quote-by">{quote.project}, client review · {quote.when}</p>
         </section>
       ) : null}
 
