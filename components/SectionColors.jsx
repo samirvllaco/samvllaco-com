@@ -42,36 +42,40 @@ export default function SectionColors() {
     const update = () => {
       raf = 0;
       const line = window.innerHeight * 0.6;
+      const y = window.scrollY, vh = window.innerHeight;
+      // Measure all section boundaries before changing classes or inline styles.
+      const rects = new Map(els.map(el => [el, el.getBoundingClientRect()]));
+      const atEnd = vh + y >= document.documentElement.scrollHeight - 4;
+      const depth = deep();
       let pick = els[0];
-      if (window.scrollY > 8) {
+      if (y > 8) {
         for (const el of els) {
-          if (el.getBoundingClientRect().top <= line) pick = el;
+          if (rects.get(el).top <= line) pick = el;
         }
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) pick = els[els.length - 1];
+      if (atEnd) pick = els[els.length - 1];
       const light = document.documentElement.dataset.theme === "light";
       // Sections marked data-dark stay dark in light mode too.
       const c = light && !pick.hasAttribute("data-dark") ? (LIGHT[pick.dataset.bg.toLowerCase()] || "#ffffff") : pick.dataset.bg;
       // White bands are dark until they reach the line, then animate to white (owner, 27 Nov 2026), and stay white once
       // you have scrolled past them, so the bent foot reads (owner, 28 Nov 2026: "on scroll the top section should stay
       // white, not go black"). Scrolling back above a band turns it dark again.
-      for (const b of bands) b.classList.toggle("is-dim", window.scrollY <= 8 || b.getBoundingClientRect().top > line);
+      for (const b of bands) b.classList.toggle("is-dim", y <= 8 || rects.get(b).top > line);
       if (!reduce) {
-        const vh = window.innerHeight;
         for (const b of bands) {
-          const foot = b.getBoundingClientRect().bottom;
+          const foot = rects.get(b).bottom;
           if (foot < vh * 2.5) askGsap();
           // Full depth until the foot enters the screen, straight by the time it reaches the 40% line.
           const k = Math.min(1, Math.max(0, (vh - foot) / (vh * 0.6)));
-          setBend(b, Math.round(deep() * (1 - k)));
+          setBend(b, Math.round(depth * (1 - k)));
         }
       }
       // Floating bits (Ask pill, book bubble, back to top, the bottom blur) turn light while a lit band covers the screen's foot.
-      const lit = bands.includes(pick) && pick.getBoundingClientRect().bottom > window.innerHeight * 0.7;
+      const lit = bands.includes(pick) && rects.get(pick).bottom > vh * 0.7;
       document.documentElement.classList.toggle("on-light", lit);
       // The glass header turns solid black while it floats over a white band (owner, 28 Nov 2026: "can be fully black on
       // a white background"): a band that is lit and under the header's line (about 40px from the top).
-      const under = bands.some((b) => { if (b.classList.contains("is-dim")) return false; const r = b.getBoundingClientRect(); return r.top <= 40 && r.bottom + (parseFloat(b.style.getPropertyValue("--bend")) || 0) >= 40; });
+      const under = bands.some((b) => { if (b.classList.contains("is-dim")) return false; const r = rects.get(b); return r.top <= 40 && r.bottom + (parseFloat(b.style.getPropertyValue("--bend")) || 0) >= 40; });
       document.documentElement.classList.toggle("head-on-light", under);
       if (c !== current) {
         current = c;
