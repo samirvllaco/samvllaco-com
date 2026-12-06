@@ -184,3 +184,12 @@ test("bento structural dividers have one owner and no duplicate closing stroke",
   assert.match(css, /\.home-rhythm > \.bx2 > \.bx2-grid \{\s*gap: 1px;/);
   assert.match(read("scripts/ux-browser.cjs"), /bento-seams/);
 });
+
+
+test("contact inquiry places required message first and validates URL intent", () => {
+  const source = read("components/ContactSwitch.jsx");
+  assert.ok(source.indexOf('name="message"') >= 0 && source.indexOf('className="fa-wide contact-options"') > source.indexOf('name="message"'));
+  assert.match(source, /Object\.hasOwn\(choices, key\)/);
+  assert.match(source, /disabled=\{!intentReady\}/);
+  assert.match(source, /focus\(\{ preventScroll: true \}\)/);
+});
