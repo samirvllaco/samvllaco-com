@@ -1,0 +1,114 @@
+// Focused visual and animation regression in Chromium and WebKit.
+// The scroll samples are diagnostic; CI timing is not a physical Safari benchmark.
+const { chromium, webkit } = require("playwright");
+const fs = require("node:fs/promises");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const origin = process.env.UX_ORIGIN || "http://localhost:4173";
+const out = path.join(process.env.UX_OUT || "artifacts/ux", "motion");
+const widths = [320, 390, 768, 1024, 1440, 1920];
+const report = [];
+const problems = [];
+async function capture(page, file) { await page.screenshot({ path: path.join(out, file), animations: "allow" }); }
+async function prepare(browser, width, motion) {
+  const context = await browser.newContext({viewport: {width,height:width <= 390 ? 844 : 960}, reducedMotion: motion, hasTouch: width <= 390});
+  const page = await context.newPage();
+  await page.addInitScript(() => { try { sessionStorage.setItem("sv:intro","1"); } catch {} });
+  await page.goto(origin + "/", {waitUntil:"domcontentloaded"});
+  await page.locator("main").waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  return {context,page};
+}
+async function geometry(page) {
+  return await page.evaluate(() => {
+    const viewport = document.documentElement.clientWidth;
+    const controls = [...document.querySelectorAll(".head-row :is(.brand-me,.head-cta,.mm-btn)")].filter(el => el.getBoundingClientRect().width > 1 && getComputedStyle(el).visibility === "visible").map(el => {
+      const r = el.getBoundingClientRect(); return {name:el.className,left:r.left,right:r.right,width:r.width,height:r.height};
+    });
+    const edge = [...document.querySelectorAll(".edge-blur")].map(el => ({name:el.className,pointerEvents:getComputedStyle(el).pointerEvents,opacity:getComputedStyle(el).opacity,zIndex:getComputedStyle(el).zIndex}));
+    return {viewport,scrollWidth:document.documentElement.scrollWidth,controls,edge};
+  });
+}
+(async () => {
+  await fs.mkdir(out,{recursive:true});
+  for (const [name,engine] of [["chromium",chromium],["webkit",webkit]]) {
+    let browser;
+    try {
+      browser = await engine.launch({headless:true});
+      for (const width of widths) {
+        let context;
+        try {
+          const setup = await prepare(browser,width,"reduce"); context=setup.context; const {page}=setup;
+          const before = await geometry(page);
+          assert(before.scrollWidth <= before.viewport + 2,"Page horizontal overflow");
+          assert(before.controls.every(c => c.left >= -1 && c.right <= before.viewport + 1),"Clipped header control: " + JSON.stringify(before.controls));
+          assert(before.edge.every(e => e.pointerEvents === "none"),"Decorative edge intercepts pointer");
+          await capture(page,name+"-"+width+"-top.png");
+          await page.evaluate(() => window.scrollTo(0,400));
+          await page.waitForTimeout(450);
+          await capture(page,name+"-"+width+"-scrolled.png");
+          const after=await geometry(page);
+          assert(after.controls.every(c => c.left >= -1 && c.right <= after.viewport + 1),"Clipped scrolled header");
+          if(width >= 1261) assert(after.edge.some(e => e.name.includes("edge-top") && Number(e.opacity)>0.95),"Top blur not visible after scrolling");
+          report.push({engine:name,width,before,after,passed:true});
+        } catch (e) { problems.push({engine:name,width,check:"visual",error:e.message}); }
+        finally { if(context) await context.close(); }
+      }
+      let context;
+      try {
+        const setup=await prepare(browser,1440,"no-preference"); context=setup.context; const {page}=setup;
+        await page.mouse.move(1,1);
+        const hero=page.locator(".hero-show");
+        await hero.scrollIntoViewIfNeeded();
+        await page.evaluate(() => document.documentElement.classList.add("is-live"));
+        await page.waitForFunction(() => document.querySelector(".hero-show[data-live]:not([data-paused])"));
+        const project=()=>page.locator(".hs-link").getAttribute("href");
+        const count=await page.locator(".hs-meta-ghost").count();
+        assert(count>1,"Portfolio needs multiple projects");
+        const first=await project();
+        // One complete cycle at the real speed. Accelerate only subsequent CSS cycles
+        // to exercise every project and the wrap without making CI take minutes.
+        await page.waitForFunction(old => document.querySelector(".hs-link")?.getAttribute("href")!==old,first,{timeout:12000});
+        const observed=new Set([first,await project()]);
+        for(let i=1;i<count;i++) {
+          const previous=await project();
+          await page.waitForFunction(() => document.querySelector(".hs-prog")?.getAnimations().some(a=>a.playState==="running"));
+          await page.evaluate(() => { const a=document.querySelector(".hs-prog").getAnimations()[0]; if(a) a.playbackRate=24; });
+          await page.waitForFunction(old => document.querySelector(".hs-link")?.getAttribute("href")!==old,previous,{timeout:8000});
+          observed.add(await project());
+        }
+        assert.equal(await project(),first,"Showcase did not wrap to its start");
+        assert.equal(observed.size,count,"Showcase omitted projects");
+        await page.locator(".hs-canvas").hover();
+        await page.waitForFunction(() => document.querySelector(".hero-show")?.hasAttribute("data-paused"));
+        const held=await project();
+        await page.waitForTimeout(700);
+        assert.equal(await project(),held,"Hovered showcase advanced");
+        await page.mouse.move(1,1);
+        await page.waitForFunction(() => !document.querySelector(".hero-show")?.hasAttribute("data-paused"));
+        await capture(page,name+"-hero-cycle.png");
+        const reel=page.locator(".contact-showreel").first();
+        if(await reel.count()) {
+          await reel.scrollIntoViewIfNeeded();
+          await page.mouse.move(1,1);
+          await page.waitForFunction(() => document.querySelector(".contact-showreel[data-running]"));
+          const initial=await reel.getAttribute("data-index");
+          await page.waitForFunction(old => document.querySelector(".contact-showreel")?.getAttribute("data-index")!==old,initial,{timeout:8000});
+          const pause=reel.getByRole("button",{name:"Pause project preview"});
+          await pause.click();
+          await page.waitForFunction(() => !document.querySelector(".contact-showreel")?.hasAttribute("data-running"));
+          const current=await reel.getAttribute("data-index");
+          await page.waitForTimeout(3100);
+          assert.equal(await reel.getAttribute("data-index"),current,"Paused contact reel advanced");
+          await capture(page,name+"-contact-paused.png");
+        }
+        report.push({engine:name,check:"motion",projects:count,visited:observed.size,passed:true});
+      } catch(e) { problems.push({engine:name,check:"motion",error:e.message}); }
+      finally {if(context) await context.close();}
+    } catch(e) { problems.push({engine:name,error:e.message}); }
+    finally {if(browser) await browser.close();}
+  }
+  await fs.writeFile(path.join(out,"report.json"),JSON.stringify({report,problems},null,2));
+  console.log(JSON.stringify({report,problems},null,2));
+  if(problems.length) process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1;});
