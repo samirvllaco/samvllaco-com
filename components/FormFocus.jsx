@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { finePointer } from "../lib/motion";
+import { finePointer, reduced } from "../lib/motion";
 
 // Ready to type (owner, 29 Nov 2026: "when you click on any tool or any form, always focus the first field so the
 // user can type immediately"). 1) A page that opens with a form on its first screen (the free audit, the Slop Score,
@@ -30,8 +30,9 @@ export default function FormFocus() {
     // Only contact and message forms take the caret on load (owner, Loom 1 Dec 2026: "we should not focus immediately
     // ... on insights or other parts, only on contact and messaging"); search fields and tools wait for a click.
     if (!/^\/(free-audit|book)\/?$/.test(path || "")) return undefined;
+    const initial = document.activeElement;
     const t = setTimeout(() => {
-      if (typing() || window.scrollY > 120) return;
+      if (document.activeElement !== initial || (initial !== document.body && initial !== document.documentElement) || typing() || window.scrollY > 120) return;
       const f = fields().filter((el) => el.type !== "search" && !el.closest("[role='search'], .ig-search, .dir-search"))[0];
       if (f) f.focus({ preventScroll: true });
     }, 350);
@@ -44,9 +45,10 @@ export default function FormFocus() {
     const before = (e) => {
       if (e.target.closest && e.target.closest(".site-header, .site-footer, dialog, [role='dialog'], .ask")) return;
       const had = new Set(fields());
+      const initial = document.activeElement;
       clearTimeout(t);
       t = setTimeout(() => {
-        if (typing()) return;
+        if (typing() || (document.activeElement !== initial && document.activeElement !== document.body)) return;
         const f = fields().find((x) => !had.has(x));
         if (f) f.focus({ preventScroll: true });
       }, 450);
@@ -54,7 +56,7 @@ export default function FormFocus() {
     document.addEventListener("click", before, true);
     document.addEventListener("submit", before, true);
     return () => { clearTimeout(t); document.removeEventListener("click", before, true); document.removeEventListener("submit", before, true); };
-  }, []);
+  }, [path]);
   // 3) The keyboard never covers the field (owner, 1 Dec 2026). On touch screens, once the keyboard is up, the
   // focused field (with its label and button) moves into the middle of what is left of the screen: below the sticky
   // header and clear of the keyboard and its suggestion bar. Fields in fixed panels (the chat) handle themselves.
@@ -73,7 +75,7 @@ export default function FormFocus() {
       const bottom = (vv ? vv.offsetTop + vv.height : innerHeight) - 72; // 72: room for the iOS suggestion bar
       if (r.top >= top && r.bottom <= bottom) return;
       const want = top + Math.max(0, (bottom - top - r.height) / 2);
-      window.scrollBy({ top: r.top - want, behavior: "smooth" });
+      window.scrollBy({ top: r.top - want, behavior: reduced() ? "instant" : "smooth" });
     };
     const soon = () => { clearTimeout(t); t = setTimeout(fit, 320); };
     const onFocus = (e) => { if (e.target.matches && e.target.matches(`${FIELD}, select`)) soon(); };
