@@ -63,7 +63,7 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
                 const w=Math.min(a.right,b.right)-Math.max(a.left,b.left), h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
                 if(w>1 && h>1) overlaps.push([a.name,b.name,w,h]);
               }
-              return { gap:parseFloat(style.gap), shadow:style.boxShadow, top:parseFloat(style.borderTopWidth), bottom:parseFloat(style.borderBottomWidth), nextBorder:ns?.borderImageSource, cellBorders:cells.filter(c=>c.borders.some(v=>v>0)), overlaps, left:rect.left, right:rect.right };
+              return { gap:parseFloat(style.gap), shadow:style.boxShadow, top:parseFloat(style.borderTopWidth), bottom:parseFloat(style.borderBottomWidth), nextBorder:ns?.borderImageSource, nextTopWidth:ns?.borderTopWidth, nextImageTop:ns?.borderImageWidth.split(/\s+/)[0], cellBorders:cells.filter(c=>c.borders.some(v=>v>0)), overlaps, left:rect.left, right:rect.right };
             });
             metrics.bentoSeams = seams;
             const resourcesSeam = await page.evaluate(() => {
@@ -86,7 +86,7 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
 
             if (resourcesSeam && (resourcesSeam.bottom !== 1 || resourcesSeam.image === "none" || resourcesSeam.linkGap === null || Math.abs(resourcesSeam.linkGap - resourcesSeam.expectedGap) > 1)) add("resources-closing-seam", resourcesSeam);
 
-            if (seams && (seams.gap !== 1 || seams.shadow !== "none" || seams.top !== 1 || seams.bottom !== 1 || (seams.nextBorder != null && seams.nextBorder !== "none") || seams.cellBorders.length || seams.overlaps.length)) add("bento-seams", seams);
+            if (seams && (seams.gap !== 1 || seams.shadow !== "none" || seams.top !== 1 || seams.bottom !== 1 || (parseFloat(seams.nextTopWidth || "0") > 0 || (seams.nextBorder != null && seams.nextBorder !== "none" && parseFloat(seams.nextImageTop || "0") > 0)) || seams.cellBorders.length || seams.overlaps.length)) add("bento-seams", seams);
 
             if (!rhythm) add("section-rhythm", { reason: "missing homepage rhythm root" });
             else for (const s of rhythm.sections) {
