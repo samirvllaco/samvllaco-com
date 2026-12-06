@@ -289,3 +289,16 @@ test("thumbnail cards share the title and action rhythm and text cards inherit r
   assert.match(css, /padding: var\(--card-media-title-gap\) var\(--card-pad-media\) var\(--card-pad-media\)/);
   assert.match(css, /> \.card-go \{ margin-top: calc\(var\(--gap-action\) - var\(--gap-intro\)\);/);
 });
+
+
+test("mobile AI compacts the empty state without focusing an editable control on open", () => {
+  const css = read("app/globals.css"), ui = read("components/AskSam.jsx");
+  const mobile = css.slice(css.indexOf("/* Full-screen mobile AI:"), css.indexOf("/* Responsive bento:"));
+  assert.match(mobile, /gap: 8px;/);
+  assert.match(mobile, /grid-template-columns: 48px minmax\(0, 1fr\)/);
+  assert.match(mobile, /\.ask-orb \.ask-ball\.ai-sphere \{ width: 48px; \}/);
+  assert.match(mobile, /:has\(\.ask-form input:focus\) \.ask-chips \{ display: none; \}/);
+  assert.match(mobile, /font-size: 1rem/);
+  assert.match(ui, /if \(mobile\) \{\s*\/\/ Focus a non-editable control:[^\n]*\n\s*el\.querySelector\("\.ask-x"\)\?\.focus/);
+  assert.match(read("scripts/ux-browser.cjs"), /mobile-ai-compact/);
+});

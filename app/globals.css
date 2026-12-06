@@ -12554,8 +12554,8 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   :root:root:root:root #ask-panel {
     position: fixed; inset: var(--ask-top, 0px) 0 auto; width: 100%; max-width: none;
     height: var(--ask-vh, 100dvh); max-height: none; box-sizing: border-box;
-    translate: none; border-radius: 0; z-index: 250; gap: 16px;
-    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    translate: none; border-radius: 0; z-index: 250; gap: 8px;
+    padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     box-shadow: none; overflow: hidden; animation: ask-full-in .28s var(--ease-out) both;
   }
   :root:root:root:root #ask-panel.is-closing { animation: ask-full-out .2s var(--ease-in) both; }
@@ -12569,6 +12569,23 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   #ask-panel .ask-form input { font-size: 1rem; }
   #ask-panel > .ask-ts { margin-top: 0; }
   #ask-panel .ask-next button { min-height: 44px; }
+  /* Owner, 6 Dec: keep the AI identity without sacrificing the mobile conversation.
+     In the empty state the sphere and greeting share one row; typing takes precedence. */
+  :root:root:root #ask-panel .ask-head { gap: 8px; }
+  #ask-panel .ask-badge, #ask-panel .ask-badge img { width: 32px; height: 32px; }
+  #ask-panel:not(.has-msgs) > .ask-list { grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 8px; }
+  #ask-panel .ask-orb { height: 48px; }
+  #ask-panel .ask-orb .ask-ball.ai-sphere { width: 48px; }
+  #ask-panel .ask-orb::before, #ask-panel .ask-orb::after { display: none; }
+  :root:root:root #ask-panel:not(.has-msgs) .ask-hello { padding: 0; background: none; line-height: 1.5; }
+  #ask-panel.has-msgs .ask-hello { display: none; }
+  #ask-panel .ask-chips :is(button, a) { padding-inline: 12px; }
+  #ask-panel .ask-form { padding-left: 12px; }
+  #ask-panel:not(.has-msgs):has(.ask-form input:focus) > .ask-list { grid-template-columns: minmax(0, 1fr); }
+  #ask-panel:not(.has-msgs):has(.ask-form input:focus) .ask-orb,
+  #ask-panel:not(.has-msgs):has(.ask-form input:focus) .ask-chips { display: none; }
+  #ask-panel .ask-foot a { display: inline-flex; align-items: center; min-height: 24px; }
+
   @keyframes ask-full-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @keyframes ask-full-out { to { opacity: 0; transform: translateY(16px); } }
 }
