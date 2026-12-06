@@ -269,6 +269,8 @@ async function geometry(page) {
         await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
         await page.waitForFunction(()=>document.querySelector(".to-top")?.classList.contains("is-on"));
         await page.waitForFunction(()=>!document.querySelector(".site-footer")?.classList.contains("fp-on"));
+        // Measure the final resting position, not the first frame of the 250ms entrance.
+        await page.locator(".to-top").evaluate(async el=>{await new Promise(requestAnimationFrame); await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));});
         const inset=await page.locator(".to-top").evaluate(el=>{const r=el.getBoundingClientRect(); return {right:innerWidth-r.right,bottom:innerHeight-r.bottom};});
         assert(inset.right>=15 && inset.bottom>=15,"Back-to-top control clipped: "+JSON.stringify(inset));
         await capture(page,name+"-work-footer.png");
@@ -286,7 +288,11 @@ async function geometry(page) {
         aiChromeContext=await browser.newContext({viewport:{width:1440,height:960},reducedMotion:"no-preference"});
         const page=await aiChromeContext.newPage();
         await page.route("**/api/ask/status",r=>r.fulfill({json:{ready:true,siteKey:null}}));
+        await page.addInitScript(()=>{try{sessionStorage.setItem("sv:intro","1");sessionStorage.setItem("ask:peek","1");}catch{}});
         await page.goto(origin+"/about/",{waitUntil:"domcontentloaded"});
+        // The production widget intentionally checks readiness only after scrolling 200px.
+        await page.evaluate(()=>window.scrollTo(0,400));
+        await page.waitForFunction(()=>scrollY>=200);
         const pill=page.locator(".ask-pill");
         await pill.waitFor({state:"visible"});
         await pill.click();
