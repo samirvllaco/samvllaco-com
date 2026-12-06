@@ -12,12 +12,14 @@ So the question isn't which one is better. It's how much work you have, and how 
 
 ## Freelance designer vs agency at a glance
 
-- **Cost:** Freelance product designer: You pay for one person's time. Small projects are possible: one flow, one audit; Design agency: You pay for a team and the people who manage it. Minimums are higher.
-- **Speed:** Freelance product designer: Quick to start and quick to decide. Capped by one person's hours; Design agency: Slower to kick off. Can put several people on the work at once.
-- **Who you talk to:** Freelance product designer: The person doing the design; Design agency: Often a project or account manager. Ask who joins your calls.
-- **Range of skills:** Freelance product designer: Deep in a few areas. The rest comes from you or from people they bring in; Design agency: Research, UX, UI, brand, motion and often development in one place.
-- **Risk:** Freelance product designer: One person. No backup if they're sick or overbooked; Design agency: Cover if someone leaves. Check that the seniors who pitched you do the work.
-- **After launch:** Freelance product designer: You own the files. Follow-up depends on their calendar; Design agency: Retainers are common. The team can outlast any one person.
+| | Freelance product designer | Design agency |
+| --- | --- | --- |
+| Cost | You pay for one person's time. Small projects are possible: one flow, one audit | You pay for a team and the people who manage it. Minimums are higher. |
+| Speed | Quick to start and quick to decide. Capped by one person's hours | Slower to kick off. Can put several people on the work at once. |
+| Who you talk to | The person doing the design | Often a project or account manager. Ask who joins your calls. |
+| Range of skills | Deep in a few areas. The rest comes from you or from people they bring in | Research, UX, UI, brand, motion and often development in one place. |
+| Risk | One person. No backup if they're sick or overbooked | Cover if someone leaves. Check that the seniors who pitched you do the work. |
+| After launch | You own the files. Follow-up depends on their calendar | Retainers are common. The team can outlast any one person. |
 
 ## What UI/UX design costs
 

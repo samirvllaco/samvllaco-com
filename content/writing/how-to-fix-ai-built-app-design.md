@@ -94,11 +94,13 @@ And if only your landing page looks off, don't hire me yet. Start with option 1.
 
 ## The four options side by side
 
-- **What you get:** Prompt the AI again: Another version of the same screen; The ebook: 27 prompts in 59 pages, four rules files, a private 15 to 30 minute video, weekly updates; A recorded review: $49: a 20 to 30 minute Loom, a steps document, the book. $99: a 45 minute to 1 hour Loom, a score out of 10, an action plan, custom prompts, branding tips, the book; Hire me: A review of every main screen, redesigned screens, a DESIGN.md file, fixes in your code on request.
-- **Who decides what "better" means:** Prompt the AI again: The AI; The ebook: You, with my rules; A recorded review: Me. You apply it; Hire me: Me, with you.
-- **Your effort:** Prompt the AI again: Unknown. You stop when you give up or get lucky; The ebook: 30 minutes for the quick start, about an hour per page for all 27 steps; A recorded review: Send your link and notes, then make the fixes yourself; Hire me: A 15-minute call, then feedback as the work is shared.
-- **Cost:** Prompt the AI again: Your time; The ebook: $12.99, one-time, money-back guarantee; A recorded review: $49 or $99, one-time; Hire me: From $5,000, fixed price in writing after the first conversation.
-- **Best when:** Prompt the AI again: The fix is one small thing you can name exactly; The ebook: The problem is visual and you like doing it yourself; A recorded review: You can do the work but not the diagnosis; Hire me: The app earns money or is about to, and the problem is on many screens.
+| | Prompt the AI again | The ebook | A recorded review | Hire me |
+| --- | --- | --- | --- | --- |
+| What you get | Another version of the same screen | 27 prompts in 59 pages, four rules files, a private 15 to 30 minute video, weekly updates | $49: a 20 to 30 minute Loom, a steps document, the book. $99: a 45 minute to 1 hour Loom, a score out of 10, an action plan, custom prompts, branding tips, the book | A review of every main screen, redesigned screens, a DESIGN.md file, fixes in your code on request. |
+| Who decides what "better" means | The AI | You, with my rules | Me. You apply it | Me, with you. |
+| Your effort | Unknown. You stop when you give up or get lucky | 30 minutes for the quick start, about an hour per page for all 27 steps | Send your link and notes, then make the fixes yourself | A 15-minute call, then feedback as the work is shared. |
+| Cost | Your time | $12.99, one-time, money-back guarantee | $49 or $99, one-time | From $5,000, fixed price in writing after the first conversation. |
+| Best when | The fix is one small thing you can name exactly | The problem is visual and you like doing it yourself | You can do the work but not the diagnosis | The app earns money or is about to, and the problem is on many screens. |
 
 ## What happens when you hire me, step by step
 
