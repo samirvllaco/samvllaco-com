@@ -15,13 +15,16 @@ const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Jus
 export default function ContactSwitch({ call, aside }) {
   const [tab, setTab] = useState("call");
   const [offer, setOffer] = useState("");
+  const [intentReady, setIntentReady] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Fractional design partnership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
-    const picked = choices[q.get("offer")];
+    const key = q.get("offer");
+    const picked = Object.hasOwn(choices, key) ? choices[key] : null;
     if (picked) { setOffer(picked); setTab("message"); }
     if (q.get("contact") === "message") setTab("message");
     else if (q.get("contact") === "call") setTab("call");
+    setIntentReady(true);
   }, []);
   const [moved, setMoved] = useState(false); // the slide plays only after a switch, never on load
   const go = (t) => { setMoved(true); setTab(t); };
@@ -50,15 +53,15 @@ export default function ContactSwitch({ call, aside }) {
   }
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
-    <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`}>
+    <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`} data-intent-ready={intentReady ? "" : undefined}>
       <div className="cs-switch" role="tablist" aria-label="How to reach me">
         {tabs.map(([id, label]) => (
-          <button key={id} type="button" role="tab" id={`cs-tab-${id}`} aria-controls={`cs-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
+          <button key={id} type="button" role="tab" id={`cs-tab-${id}`} aria-controls={`cs-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1} disabled={!intentReady}
             onClick={() => go(id)}
             onKeyDown={(e) => {
               const n = e.key === "Home" ? "call" : e.key === "End" ? "message" : e.key === "ArrowRight" || e.key === "ArrowLeft" ? (id === "call" ? "message" : "call") : null;
               if (!n) return;
-              e.preventDefault(); go(n); document.getElementById(`cs-tab-${n}`)?.focus();
+              e.preventDefault(); go(n); document.getElementById(`cs-tab-${n}`)?.focus({ preventScroll: true });
             }}>
             {label}
           </button>
@@ -78,11 +81,12 @@ export default function ContactSwitch({ call, aside }) {
           </div>
         ) : (
           <form className="fa-form" onSubmit={submit}>
-            {offer ? <p className="fa-small">Interested in: <b>{offer}</b></p> : null}
+            {offer ? <p className="fa-small" data-contact-offer="">Interested in: <b>{offer}</b></p> : null}
             <div className="fa-grid">
               <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
               <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
               <label className="fa-f fa-wide"><span>Company or product <em>Optional</em></span><input className="sx-input" name="company" placeholder="Company name or yoursite.com" maxLength={200} /></label>
+              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, what is your biggest challenge, and what would success look like?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
               <details className="fa-wide contact-options"><summary>Project scope, budget and timeline (optional)</summary>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>What do you need? <em>Optional</em></legend>
@@ -97,7 +101,6 @@ export default function ContactSwitch({ call, aside }) {
                 <div className="cs-chips">{TIMES.map((n) => <label key={n} className="cs-chip"><input type="radio" name="timeline" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
               </details>
-              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, what is your biggest challenge, and what would success look like?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
               <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
             </div>
             <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
