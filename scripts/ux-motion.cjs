@@ -6,13 +6,17 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const origin = process.env.UX_ORIGIN || "http://localhost:4173";
 const out = path.join(process.env.UX_OUT || "artifacts/ux", "motion");
-const widths = [320, 390, 768, 1024, 1440, 1920];
+const widths = [320, 390, 768, 1024, 1440, 1920, 2560];
 const report = [];
 const problems = [];
 async function capture(page, file) { await page.screenshot({ path: path.join(out, file), animations: "allow" }); }
 async function prepare(browser, width, motion) {
   const context = await browser.newContext({viewport: {width,height:width <= 390 ? 844 : 960}, reducedMotion: motion, hasTouch: width <= 390});
   const page = await context.newPage();
+  if (width <= 767) {
+    await page.route("**/api/ask/status", route => route.fulfill({json:{ready:true,siteKey:null}}));
+    await page.addInitScript(() => { try { sessionStorage.setItem("ask:sid","qa-mobile"); } catch {} });
+  }
   await page.addInitScript(() => { try { sessionStorage.setItem("sv:intro","1"); } catch {} });
   await page.goto(origin + "/", {waitUntil:"domcontentloaded"});
   await page.locator("main").waitFor();
@@ -70,6 +74,48 @@ async function checkFixesGeometry(page, name, width) {
   await page.keyboard.press("Home");
   assert.equal(await tabs.first().getAttribute("aria-selected"),"true","Problem tabs must support Home");
 }
+async function checkMobileBento(page, width) {
+  if (width > 1099) return;
+  const info = await page.locator(".bx2-grid").evaluate(grid => {
+    const b = e => e.getBoundingClientRect();
+    const inside = (a,z) => a.left >= z.left-1 && a.right <= z.right+1 && a.top >= z.top-1 && a.bottom <= z.bottom+1;
+    const promise = grid.querySelector(".bx2-a"), socket = promise.querySelector(".bs-socket");
+    const cells = [...grid.querySelectorAll(":scope > .bx2-c")];
+    return {count:cells.length,socketInside:inside(b(socket),b(promise)),
+      cardsFit:cells.every(cell => inside(b(cell),b(grid))),
+      previewsFit:cells.filter(cell=>cell.matches(".bx2-half")).every(cell=>inside(b(cell.querySelector(".bx2-hd")),b(cell))&&inside(b(cell.querySelector(".dp2-card,.bp2-card")),b(cell))&&inside(b(cell.querySelector(".bx2-cap")),b(cell))),
+      columns:getComputedStyle(grid).gridTemplateColumns.split(" ").length};
+  });
+  assert(info.count===7 && info.socketInside && info.cardsFit && info.previewsFit && info.columns===(width<=719?1:2),"Mobile bento geometry "+width+": "+JSON.stringify(info));
+}
+async function checkMobileChat(page, name, width) {
+  const sphere=page.getByRole("button",{name:"Ask Sam’s AI",exact:true});
+  await sphere.scrollIntoViewIfNeeded();
+  await page.locator(".ask-pill").waitFor({state:"visible"});
+  await page.waitForFunction(()=>document.querySelector(".bx2.is-in"));
+  await sphere.tap();
+  const modal=page.locator("#ask-panel"), input=modal.locator("#ask-in"), close=modal.locator(".ask-x");
+  await modal.waitFor({state:"visible"});
+  await page.waitForFunction(()=>document.activeElement?.classList.contains("ask-x"));
+  assert.equal(await modal.getAttribute("aria-modal"),"true");
+  assert.equal(await input.evaluate(el=>el===document.activeElement),false,"Mobile chat opened keyboard");
+  const full=await modal.evaluate(el=>{const r=el.getBoundingClientRect(),vv=window.visualViewport;return Math.abs(r.left)<2 && Math.abs(r.top-(vv?.offsetTop||0))<2 && Math.abs(r.width-innerWidth)<2 && Math.abs(r.height-(vv?.height||innerHeight))<2;});
+  assert(full,"Chat must cover the full mobile visual viewport");
+  assert.equal(await page.locator("main").evaluate(el=>el.inert),true,"Background must be inert");
+  await capture(page,name+"-"+width+"-mobile-ai.png");
+  await input.tap();
+  assert.equal(await input.evaluate(el=>el===document.activeElement),true,"Tap must focus composer");
+  await input.fill("Test draft");
+  await close.tap();
+  await modal.waitFor({state:"detached"});
+  assert.equal(await page.locator("main").evaluate(el=>el.inert),false,"Closing must unlock background");
+  await sphere.scrollIntoViewIfNeeded();
+  await sphere.tap();
+  await modal.waitFor({state:"visible"});
+  assert.equal(await input.inputValue(),"Test draft","Closing chat should preserve draft");
+  await close.tap();
+  await modal.waitFor({state:"detached"});
+}
 async function geometry(page) {
   return await page.evaluate(() => {
     const viewport = document.documentElement.clientWidth;
@@ -102,6 +148,8 @@ async function geometry(page) {
           assert(after.controls.every(c => c.left >= -1 && c.right <= after.viewport + 1),"Clipped scrolled header");
           if(width >= 1261) assert(after.edge.some(e => e.name.includes("edge-top") && Number(e.opacity)>0.95),"Top blur not visible after scrolling");
           await checkFixesGeometry(page,name,width);
+          await checkMobileBento(page,width);
+          if (width <= 390) await checkMobileChat(page,name,width);
           if (width === 390 || width === 1440) {
             await checkTimezone(page);
             await capture(page,name+"-"+width+"-timezone-home.png");
@@ -159,9 +207,10 @@ async function geometry(page) {
       let breakpointContext;
       try {
         const setup=await prepare(browser,560,"reduce"); breakpointContext=setup.context;
-        for (const width of [360,414,560,561,1100,1101,1280]) {
+        for (const width of [360,414,560,561,719,720,767,768,1099,1100,1101,1280]) {
           await setup.page.setViewportSize({width,height:900});
           await checkFixesGeometry(setup.page,name,width);
+          await checkMobileBento(setup.page,width);
         }
       } catch(e) { problems.push({engine:name,check:"responsive-breakpoint-overlap",error:e.message}); }
       finally { if(breakpointContext) await breakpointContext.close(); }
