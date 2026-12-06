@@ -8,7 +8,7 @@ export const metadata = { title: "UI/UX Design Pricing and Ways to Work Together
 export default function Pricing() {
   return <div className="wrap page stack-lg">
     <Crumbs items={[{ name: "Pricing", href: "/pricing/" }]} />
-    <header className="case-head ph-std"><h1 id="engagement-h">Design pricing, <span className="t2">without guesswork</span></h1><p className="lede">Choose the right level of commitment. You work directly with me, with scope, deliverables and timing agreed before work begins.</p></header>
+    <header className="case-head ph-std"><h1 id="engagement-h">Design pricing, <span className="t2">without guesswork</span></h1><p className="lede">Start with a trial week, plan a fixed-scope project or get ongoing senior design support. All prices are in USD. Scope, deliverables and timing are agreed before work begins.</p></header>
     <Engagements standalone />
     <section className="stack" aria-labelledby="terms-h"><h2 id="terms-h">Before I start</h2>
       <div className="grid">
