@@ -68,6 +68,8 @@ export function DesignPlay() {
   return (
     <div className="dp2" ref={root}>
       <div className="dp2-card">
+        <div className="bx-instrument-head" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 1 15 8 8 15 1 8Z" fill="currentColor"/></svg> Component</span><span>{String(PARTS.findIndex(p => p.id === sel) + 1).padStart(2, "0")} / 03</span></div>
+        <div className="bx-instrument-canvas" aria-hidden="true" />
         {PARTS.map((p) => (
           <button key={p.id} type="button" className={`dp2-${p.id}${sel === p.id ? " is-sel" : ""}`} data-part={p.id} style={p.id === "btn" ? { borderRadius: radius } : undefined} aria-pressed={sel === p.id}
             aria-label={p.id === "input" ? "you@company.com, select input layer" : p.id === "btn" ? "Continue, select button layer" : "Select heading layer"} onPointerEnter={e => { if (e.pointerType === "mouse") pick(p.id); }} onFocus={() => pick(p.id)} onClick={() => pick(p.id)}>
@@ -113,6 +115,7 @@ export function BuildPlay() {
     // under a hairline, since it is a calculated result.
     <div className="bp2">
       <div className="bp2-card">
+      <div className="bx-instrument-head" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3 0 8l5 5 1.5-1.5L3 8l3.5-3.5ZM11 3l-1.5 1.5L13 8l-3.5 3.5L11 13l5-5Z" fill="currentColor"/></svg> Live component</span><span className="bx-instrument-state"><i />Synced</span></div>
       <p className="bp2-row"><span>{layer === "title" ? "Heading selected" : layer === "input" ? "Input selected" : "Button radius"}</span><b>r {r}</b></p>
       <div className="bp2-stage">
         <span className="bp2-pad" aria-hidden="true">{side}</span>
@@ -126,7 +129,7 @@ export function BuildPlay() {
         <input type="range" min="0" max="24" step="4" value={r} onChange={(e) => changeRadius(+e.target.value)} aria-label="Button corner radius" aria-valuetext={`Radius ${r}, side padding ${side} pixels`} />
         <span className="bp2-scale" aria-hidden="true">{STEPS.map((s) => <em key={s} className={s === r ? "is-on" : ""}>{s}</em>)}</span>
       </label>
-      <output className="bp2-out"><span>Side padding</span><b>{side}px</b><em>16 + {r} × .215 → 4px grid</em></output>
+      <output className="bp2-out"><span>Side padding</span><b>{side}px</b><em>border-radius: {r}px;</em></output>
       </div>
     </div>
   );
