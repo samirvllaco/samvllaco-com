@@ -1,4 +1,3 @@
-import { PROJECT_FROM, usd } from "../../lib/plans";
 import CalFrame from "../../components/CalFrame";
 import { BookAlt } from "../../components/BookBand";
 import ContactSwitch from "../../components/ContactSwitch";
@@ -7,7 +6,7 @@ import { PROOF, LOGOS, WORKSHOTS, WALL_SHOTS } from "../../lib/proof";
 import { SITE, BOOKING_URL, EMAIL } from "../../lib/site";
 
 const TITLE = "Start a project with Sam Vllaco";
-const DESC = `Book a free 15-minute call or send a message. Fixed-scope projects start at ${usd(PROJECT_FROM)}.`;
+const DESC = "Book a free 15-minute call or send a message to discuss your product, scope and next steps." ;
 
 export const metadata = {
   title: "Start a project",
@@ -25,7 +24,7 @@ export default function Book() {
     <div className="wrap page pg svc">
       <header className="case-head ph-std">
         <h1>Let’s talk about your <span className="t2">product</span></h1>
-        <p className="lede">Book a free 15-minute call or send me a message. I’ll help you define the scope and the next step. Fixed-scope projects start at {usd(PROJECT_FROM)}.</p>
+        <p className="lede">Book a free 15-minute call or send me a message. I’ll help you define the scope and the next step.</p>
         <p className="fa-small">Prefer not to use the calendar? <a href="/book/?contact=message">Send a message instead</a> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>{BOOKING_URL ? <> · <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open calendar directly</a></> : null}</p>
       </header>
       <div className="book-split is-full">
