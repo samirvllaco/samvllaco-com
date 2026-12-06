@@ -34,6 +34,42 @@ async function checkTimezone(page) {
   });
   assert(fit,"Timezone card rows must fit without overlapping");
 }
+// Check every interactive state, including intentional absolute chart annotations
+// which the general adjacent-text audit cannot see.
+async function checkFixesGeometry(page, name, width) {
+  const frame = page.locator(".fx-frame");
+  const tabs = frame.getByRole("tab");
+  await frame.scrollIntoViewIfNeeded();
+  const states = [];
+  for (let i=0;i<await tabs.count();i++) {
+    await tabs.nth(i).click();
+    await page.waitForFunction(k=>document.querySelector("#fx-tab-"+k)?.getAttribute("aria-selected")==="true",i);
+    const result=await frame.evaluate(el=>{
+      const panel=el.querySelector(".fx-out"), chart=panel.querySelector(".fx-chart");
+      const tags=[...panel.querySelectorAll(".fx-methods .fx-how:not(.fx-ghost) button")];
+      const box=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height,width:r.width};};
+      const inside=(a,b)=>a.left>=b.left-1 && a.right<=b.right+1 && a.top>=b.top-1 && a.bottom<=b.bottom+1;
+      const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+      const p=box(panel), g=box(chart), copy=box(panel.querySelector(".fx-ocopy")), methods=box(panel.querySelector(".fx-methods"));
+      const t=tags.map(box), marks=[...chart.querySelectorAll(".fx-mark,.fx-pt,.fx-sc-m,.fx-sc-l")].map(box);
+      return {panel:p,chart:g,copy,methods,tags:t,marks,
+        gap:g.top-methods.bottom,
+        fits:inside(g,p)&&inside(copy,p)&&inside(methods,p)&&t.every(r=>inside(r,p))&&marks.every(r=>inside(r,g)),
+        collisions:t.some((r,k)=>overlap(r,g)||overlap(r,copy)||t.slice(k+1).some(q=>overlap(r,q)))||marks.some((r,k)=>marks.slice(k+1).some(q=>overlap(r,q))),
+        overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+        frameHeight:el.getBoundingClientRect().height};
+    });
+    assert(result.fits && !result.collisions && result.gap>=15 && result.overflow<=2,"Outcome layout collision at "+width+"px, tab "+i+": "+JSON.stringify(result));
+    states.push(result.frameHeight);
+    if(i===1) await frame.screenshot({path:path.join(out,name+"-"+width+"-retention.png"),animations:"disabled"});
+  }
+  assert(Math.max(...states)-Math.min(...states)<=2,"Outcome panel changes height when switching tabs: "+JSON.stringify(states));
+  await tabs.first().focus();
+  await page.keyboard.press("End");
+  assert.equal(await tabs.last().getAttribute("aria-selected"),"true","Problem tabs must support End");
+  await page.keyboard.press("Home");
+  assert.equal(await tabs.first().getAttribute("aria-selected"),"true","Problem tabs must support Home");
+}
 async function geometry(page) {
   return await page.evaluate(() => {
     const viewport = document.documentElement.clientWidth;
@@ -65,6 +101,7 @@ async function geometry(page) {
           const after=await geometry(page);
           assert(after.controls.every(c => c.left >= -1 && c.right <= after.viewport + 1),"Clipped scrolled header");
           if(width >= 1261) assert(after.edge.some(e => e.name.includes("edge-top") && Number(e.opacity)>0.95),"Top blur not visible after scrolling");
+          await checkFixesGeometry(page,name,width);
           if (width === 390 || width === 1440) {
             await checkTimezone(page);
             await capture(page,name+"-"+width+"-timezone-home.png");
@@ -118,6 +155,16 @@ async function geometry(page) {
         } catch (e) { problems.push({engine:name,width,check:"visual",error:e.message}); }
         finally { if(context) await context.close(); }
       }
+      // Test both sides of the actual component breakpoints, not just device presets.
+      let breakpointContext;
+      try {
+        const setup=await prepare(browser,560,"reduce"); breakpointContext=setup.context;
+        for (const width of [360,414,560,561,1100,1101,1280]) {
+          await setup.page.setViewportSize({width,height:900});
+          await checkFixesGeometry(setup.page,name,width);
+        }
+      } catch(e) { problems.push({engine:name,check:"responsive-breakpoint-overlap",error:e.message}); }
+      finally { if(breakpointContext) await breakpointContext.close(); }
       // First-visit intro: exercise the real loader, not the usual sessionStorage bypass.
       let introContext;
       try {

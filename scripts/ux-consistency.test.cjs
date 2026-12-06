@@ -209,3 +209,26 @@ test("first-visit loader reuses the brand signature and preserves upward column 
   assert.match(css, /\.intro-logo::after \{ animation: brand-square-load 1\.35s/);
   assert.match(layout, /prefers-reduced-motion: reduce/);
 });
+
+
+test("outcome graphs own their layout row and every method state reserves space", () => {
+  const styles = read("app/globals.css"), source = read("components/Fixes.jsx");
+  assert.match(styles, /\.fx-chart \{ position: relative; align-self: stretch;/);
+  assert.match(styles, /\.fx-out \{[^}]*grid-template-rows: auto auto minmax\(168px, 1fr\)/);
+  assert.match(source, /className="fx-methods"/);
+  assert.match(source, /className="fx-how fx-ghost"/);
+  assert.match(source, /if \(!live \|\| held \|\| reduced\(\)\) return;/);
+  assert.match(read("scripts/ux-motion.cjs"), /checkFixesGeometry/);
+});
+
+
+test("graphite bento keeps neutral visuals and respects user interaction and reduced motion", () => {
+  const styles = read("app/globals.css");
+  const play = read("components/BentoPlay.jsx");
+  const run = read("components/BentoRun.jsx");
+  assert.match(styles, /--bx-blue: var\(--gray-350\)/);
+  assert.match(styles, /--bento-motion: \.65s cubic-bezier/);
+  assert.match(run, /hsl\(0 0%/);
+  assert.match(play, /seen && live && !document\.hidden && !touched\.current && !reduced\(\)/);
+  assert.match(play, /r\.addEventListener\("focusin", cancel\)/);
+});
