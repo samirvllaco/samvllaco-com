@@ -33,6 +33,7 @@ export default function MegaShell({ id, label, href, children }) {
   const handoff = useRef(false);
   const wrap = useRef(null);
   const timer = useRef(null);
+  const enterT = useRef(null);
   const focusFirst = useRef(false);
   const path = usePathname();
   const wasOpen = useRef(false);
@@ -81,7 +82,7 @@ export default function MegaShell({ id, label, href, children }) {
     focusFirst.current = false;
     document.getElementById(id)?.querySelector("a[href], button:not([disabled])")?.focus();
   }, [open, shown, on, id]);
-  useEffect(() => () => { clearTimeout(hideT.current); clearTimeout(timer.current); }, []);
+  useEffect(() => () => { clearTimeout(hideT.current); clearTimeout(timer.current); clearTimeout(enterT.current); }, []);
   // While a big menu is out, the floating extras (avatar bubble, book widget, buy bar, back to top) step aside.
   useEffect(() => {
     if (!shown) return;
@@ -91,7 +92,7 @@ export default function MegaShell({ id, label, href, children }) {
   }, [shown]);
   // Moving from one menu to the next swaps them at once, with no close animation in between.
   useEffect(() => {
-    const swap = (e) => { if (e.detail === id) return; clearTimeout(timer.current); clearTimeout(hideT.current); handoff.current = true; setOpen(false); setOn(false); setShown(false); };
+    const swap = (e) => { if (e.detail === id) return; clearTimeout(enterT.current); clearTimeout(timer.current); clearTimeout(hideT.current); handoff.current = true; setOpen(false); setOn(false); setShown(false); };
     window.addEventListener("pop:open", swap);
     return () => window.removeEventListener("pop:open", swap);
   }, [id]);
@@ -107,18 +108,26 @@ export default function MegaShell({ id, label, href, children }) {
   }, [open]);
 
   const hoverable = () => window.matchMedia && window.matchMedia("(hover: hover) and (min-width: 1261px)").matches;
-  function enter() { if (hoverable()) { clearTimeout(timer.current); setOpen(true); } }
+  function enter() {
+    if (!hoverable()) return;
+    clearTimeout(timer.current); clearTimeout(enterT.current);
+    if (open) return;
+    enterT.current = setTimeout(() => { if (wrap.current?.matches(":hover")) setOpen(true); }, 120);
+  }
   function leave() {
+    clearTimeout(enterT.current);
     if (hoverable()) {
       clearTimeout(timer.current);
       timer.current = setTimeout(() => {
+        if (wrap.current?.matches(":hover")) return;
         if (document.getElementById(id)?.contains(document.activeElement) && document.activeElement?.matches(":focus-visible")) return;
         setOpen(false);
-      }, 180);
+      }, 280);
     }
   }
   function handleKey(e) {
     if (e.key !== "ArrowDown") return;
+    clearTimeout(enterT.current);
     e.preventDefault();
     clearTimeout(timer.current);
     if (open && shown && on) document.getElementById(id)?.querySelector("a[href], button:not([disabled])")?.focus();
