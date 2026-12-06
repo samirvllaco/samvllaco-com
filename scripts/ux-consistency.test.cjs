@@ -184,3 +184,13 @@ test("bento structural dividers have one owner and no duplicate closing stroke",
   assert.match(css, /\.home-rhythm > \.bx2 > \.bx2-grid \{\s*gap: 1px;/);
   assert.match(read("scripts/ux-browser.cjs"), /bento-seams/);
 });
+
+test("inquiry requires message before optional details and preserves native tab keyboard behavior", () => {
+  const source = read("components/ContactSwitch.jsx");
+  const message = source.indexOf('name="message"');
+  const optional = source.indexOf('className="fa-wide contact-options"');
+  assert.ok(message >= 0 && optional > message);
+  assert.match(source, /\["ArrowRight", "ArrowLeft", "Home", "End"\]/);
+  assert.match(source, /e\.preventDefault\(\);\s*const n = e\.key === "Home"/);
+  assert.match(source, /Object\.hasOwn\(choices, key\)/);
+});
