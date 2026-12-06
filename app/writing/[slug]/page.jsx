@@ -49,7 +49,7 @@ export default async function Article({ params }) {
   const blocks = parseMd(fs.readFileSync(path.join(process.cwd(), "content", "writing", `${slug}.md`), "utf8"));
   const lede = blocks[0].t === "p" ? blocks[0].text.replace(/^_|_$/g, "") : p.description;
   const body = blocks[0].t === "p" ? blocks.slice(1) : blocks;
-  const words = body.reduce((n, b) => n + (b.text || (b.items || []).join(" ")).split(/\s+/).length, 0);
+  const words = body.reduce((n, b) => n + (b.text || (b.items || []).join(" ") || (b.rows ? [b.head, ...b.rows].flat().join(" ") : "")).split(/\s+/).length, 0);
   // FAQPage schema from the article's own "Questions people ask" section (28 Nov 2026): each h3 question with the
   // paragraphs under it, links and marks stripped, so the schema always matches the visible text.
   const plain = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*|`/g, "").replace(/(^|\s)_([^_]+)_/g, "$1$2");

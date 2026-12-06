@@ -25,6 +25,14 @@ export default function ArticleBody({ blocks, post }) {
     if (b.t === "quote") return <blockquote key={i}><p><T text={b.text} /></p></blockquote>;
     if (b.t === "ul") return <ul key={i}>{b.items.map((x) => <li key={x}><T text={x} /></li>)}</ul>;
     if (b.t === "ol") return <ol key={i}>{b.items.map((x) => <li key={x}><T text={x} /></li>)}</ol>;
+    if (b.t === "table") return (
+      <div key={i} className="art-table" role="region" aria-label="Comparison table" tabIndex={0}>
+        <table>
+          <thead><tr>{b.head.map((h, j) => <th key={j} scope="col"><T text={h} /></th>)}</tr></thead>
+          <tbody>{b.rows.map((r, ri) => <tr key={ri}>{r.map((c, ci) => ci === 0 ? <th key={ci} scope="row"><T text={c} /></th> : <td key={ci}><T text={c} /></td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    );
     if (b.t === "code") return <CopyBlock key={i} text={b.text} />;
     // eslint-disable-next-line @next/next/no-img-element
     if (b.t === "photo") return <figure key={i} className="art-fig"><img src={b.src} width="1400" height="788" alt={b.alt} loading="lazy" decoding="async" /></figure>;

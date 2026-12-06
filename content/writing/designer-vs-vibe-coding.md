@@ -14,12 +14,14 @@ None of this is a bug. Give the tool specific decisions and it follows them. The
 
 ## Hiring a designer vs vibe coding at a glance
 
-- **Cost:** Vibe code the design yourself: A tool subscription and your own hours; Hire a designer: A project fee. Mine start at $5,000.
-- **Speed:** Vibe code the design yourself: A screen in seconds. A first version as fast as you can prompt; Hire a designer: Slower. I can usually start within one to two weeks of the first call.
-- **Who you talk to:** Vibe code the design yourself: A prompt box. It does what you ask; Hire a designer: A person who asks about your users and tells you what they'd change.
-- **Range of skills:** Vibe code the design yourself: Wide: layout, components, copy and code. Average by default; Hire a designer: Narrower: flows, hierarchy, states and brand. Specific to your product.
-- **Risk:** Vibe code the design yourself: It looks like every other AI-built app, and you can't say why; Hire a designer: You spend money before you know the idea works.
-- **After launch:** Vibe code the design yourself: You keep prompting. Without written rules, each new screen drifts; Hire a designer: You get files and rules to build from. New screens still need someone to design them.
+| | Vibe code the design yourself | Hire a designer |
+| --- | --- | --- |
+| Cost | A tool subscription and your own hours | A project fee. Mine start at $5,000. |
+| Speed | A screen in seconds. A first version as fast as you can prompt | Slower. I can usually start within one to two weeks of the first call. |
+| Who you talk to | A prompt box. It does what you ask | A person who asks about your users and tells you what they'd change. |
+| Range of skills | Wide: layout, components, copy and code. Average by default | Narrower: flows, hierarchy, states and brand. Specific to your product. |
+| Risk | It looks like every other AI-built app, and you can't say why | You spend money before you know the idea works. |
+| After launch | You keep prompting. Without written rules, each new screen drifts | You get files and rules to build from. New screens still need someone to design them. |
 
 ## Vibe code it yourself when
 
