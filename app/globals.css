@@ -11789,15 +11789,16 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 /* Conversion phase 2: clear, comparable engagement cards. */
 .engagement-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .engagement-card { display: flex; flex-direction: column; min-width: 0; gap: 16px; padding: 24px; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--r-card); }
-.engagement-card h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.engagement-card h3 { margin: 0; font-size: 1.25rem; line-height: 28px; text-wrap: balance; }
 .engagement-card p { margin: 0; }
-.engagement-card .engagement-fit, .engagement-card .engagement-terms, .engagement-note, .hero-price-note { color: var(--content-secondary); font-size: .875rem; }
+.engagement-card .engagement-fit { color: var(--content-secondary); font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.engagement-card .engagement-terms, .engagement-note, .hero-price-note { color: var(--content-secondary); font-size: .875rem; line-height: 20px; }
 .engagement-price { display: grid; gap: 4px; }
 .engagement-price b { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
 .engagement-price span { font-size: .875rem; color: var(--content-secondary); }
 .engagement-card ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; }
 .engagement-card .engagement-terms { margin-top: auto; }
-.engagement-card .hero2-btn { align-self: start; max-width: 100%; white-space: normal; }
+.engagement-card .hero2-btn { align-self: stretch; width: 100%; max-width: 100%; white-space: normal; }
 :root:root .hero-l .hero-price-note { margin: 12px 0 0; text-align: inherit; line-height: 1.5; }
 .engagement-note a, .hero-price-note a { text-decoration: underline; text-underline-offset: 3px; }
 @media(max-width: 900px) { .engagement-grid { grid-template-columns: 1fr; } .engagement-card { padding: 16px; } }
