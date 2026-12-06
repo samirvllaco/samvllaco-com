@@ -41,3 +41,10 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Changed: `/admin/analytics/` now opens with the last period in words, a visit to booking funnel and a copy report button. Admin token rotated by Sam in Cloudflare; value is not recorded anywhere.
 - Expected outcome: Sam reads the weekly numbers on one page without a terminal.
 - Judged by: whether Sam opens the page weekly; no conversion metric is claimed from it.
+
+## 2026-12-06 SEO pass: comparison tables and a design subscription article
+- Changed: articles can render tables (scrollable, keyboard reachable). Four high-intent articles (5 best agencies, freelance vs agency, designer vs vibe coding, fix an AI-built app) now carry real comparison tables instead of bullet lists. New numbered article "7 best design subscriptions for SaaS (2026)" with prices checked on 6 Dec 2026 from vendor pages, vendor comparison pages marked as such.
+- Finding: measured, from the build. No article had a table and FAQs existed on 39 of 41. Assumption: tables and a clear "best for / look elsewhere if" structure are easier for search and AI answers to quote. Analytics could not be read in this session (no read token, no analytics MCP), so no page performance is claimed.
+- Keyword map: "design subscription for SaaS" belongs to the new article; "UI/UX design agency" to best-ui-ux-design-agencies; "freelancer vs agency" to freelance-designer-vs-agency. No other article targets these.
+- Expected outcome: more impressions and clicks on the three comparison terms, and booking clicks from /writing/ pages.
+- Judged by: Search Console impressions and clicks for these pages (Sam reads it), plus `get_page_performance` booking clicks for the four edited articles and the new one, 30 and 90 days after 6 Dec 2026.
