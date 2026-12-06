@@ -104,7 +104,9 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <BookBand />
         <Footer />
-        {/* No fixed blur over readable content or interactive controls. */}
+        {/* Decorative viewport edges, below floating and sticky controls. */}
+        <div className="edge-blur" aria-hidden="true"><i /><i /></div>
+        <div className="edge-blur edge-top" aria-hidden="true"><i /><i /></div>
         <LazyExtras />
         <ConversionEvents />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
