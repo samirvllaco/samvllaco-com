@@ -11913,6 +11913,12 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root:root:root .home-rhythm { padding-block-end: calc(var(--home-section-space) / 2); }
 :root:root:root:root .home-rhythm :is(.hres-head,.wd-head,.fx-head,.hw-head) { gap: var(--home-heading-space); margin-block-end: var(--home-content-space); }
 :root:root:root:root .home-rhythm :is(.hres-head,.wd-head,.fx-head,.hw-head) > * { margin-block: 0 !important; }
+/* The process header is inside a grid, unlike the other section headers.
+   Count that grid gap once so the title-to-steps rhythm matches the rest of the home page. */
+:root:root:root:root .home-rhythm .hw-side { gap: var(--home-card-gap); }
+:root:root:root:root .home-rhythm .hw-side > .hw-head { margin-block-end: calc(var(--home-content-space) - var(--home-card-gap)); }
+:root:root:root:root .home-rhythm .hw-side > :is(.hw-steps,.hw-gets,.hw-go) { margin-block: 0; }
+
 :root:root:root:root .home-rhythm .client-proof { gap: var(--home-card-gap); }
 :root:root:root:root .home-rhythm .proof-heading { gap: var(--home-heading-space); margin-block-end: calc(var(--home-content-space) - var(--home-card-gap)); }
 :root:root:root:root .home-rhythm .bx2 > .bx-title { margin-block: 0 var(--home-content-space) !important; }
