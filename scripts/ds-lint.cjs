@@ -85,7 +85,9 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
           const s = getComputedStyle(e), rad = parseFloat(s.borderTopLeftRadius) || 0, h = e.offsetHeight;
           const isBox = s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.boxShadow !== "none" || s.borderStyle !== "none";
           if (!isBox) continue;
-          if (rad && Number.isInteger(rad) && !ok.has(rad) && !(rad >= h / 2 - 1 && h < 22) && !s.borderTopLeftRadius.includes("%") && rad < 9999) out.push(["one-off-radius", (e.className || e.tagName).toString().slice(0, 50), `${rad}px`]);
+          // The interactive radius specimen intentionally demonstrates seven explicit radius values.
+          const radiusSpecimen = e.matches(".dp2-card > button.dp2-btn[data-part=btn]") && [0,4,8,12,16,20,24].includes(rad);
+          if (!radiusSpecimen && rad && Number.isInteger(rad) && !ok.has(rad) && !(rad >= h / 2 - 1 && h < 22) && !s.borderTopLeftRadius.includes("%") && rad < 9999) out.push(["one-off-radius", (e.className || e.tagName).toString().slice(0, 50), `${rad}px`]);
           if (Math.abs(e.offsetWidth - e.offsetHeight) > 1) for (const k of ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "rowGap", "columnGap"]) { const v = parseFloat(s[k]); if (v > 2 && Math.abs(v - Math.round(v / 4) * 4) > 0.05 && (e.matches("a, button") || e.matches("[class*=card]"))) { out.push(["off-grid", (e.className || e.tagName).toString().slice(0, 50), `${k} ${v}px`]); break; } }
         }
         // off-grid on chips, pills, badges and tags (spans included): padding and gap must land on the 4px grid,
