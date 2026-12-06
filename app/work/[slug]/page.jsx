@@ -109,6 +109,7 @@ export default function CaseStudy({ params }) {
   const w = i >= 0 ? WORK[i] : WORK_SAMPLES.find((x) => x.slug === params.slug);
   if (!w) notFound();
   const st = STUDIES[w.slug];
+  const designOutcome = st?.glance?.find(g => g.label === "Outcome")?.text;
   // Industry pages that list this case study (interlinking, 28 Nov 2026): only real matches from lib/industries.js.
   const inds = INDUSTRIES.filter((x) => x.work.includes(w.slug));
   const indLine = inds.length ? (
@@ -138,9 +139,11 @@ export default function CaseStudy({ params }) {
   const rest = ms.slice(sizes.reduce((a, b) => a + b, 0));
   for (let k = 0; k < rest.length; k += 3) chunks.push(rest.slice(k, k + 3));
   }
+  const firstScreenBand = chunks.findIndex(g => g.length > 0);
+  const screenAnchor = firstScreenBand >= 0 ? "#case-study" : st?.chapters?.[0]?.id ? `#${st.chapters[0].id}` : "#about";
   const bandLayout = (g) => (g.length === 2 && STD(g[0]) && STD(g[1]) ? ["case-shot is-half", "case-shot is-half"] : shotLayout(g));
   const Band = ({ i: n }) => (chunks[n] && chunks[n].length ? (
-    <div className="case-section case-band" id={n === 0 ? "case-study" : undefined}>
+    <div className="case-section case-band" id={n === firstScreenBand ? "case-study" : undefined}>
       <div className="case-shots">
         {(() => { const lay = bandLayout(chunks[n]); return chunks[n].map((s, j) => (
           <figure className={lay[j]} key={s.src}>
@@ -205,7 +208,7 @@ export default function CaseStudy({ params }) {
           {st ? (
             <div className="btn-row case-cta-row">
               <a className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></a>
-              <a className="hero2-btn hero2-btn-light" href={w.moreScreens && w.moreScreens.length ? "#case-study" : `#${st.chapters[0].id}`}>See the screens</a>
+              <a className="hero2-btn hero2-btn-light" href={screenAnchor}>See the screens</a>
             </div>
           ) : null}
           {st ? (
@@ -237,7 +240,7 @@ export default function CaseStudy({ params }) {
             {/* The numbers sit under the hero when the head carries the outcome (2 Dec 2026). */}
             {st.glance ? (
               <section className="case-section case-glance" aria-labelledby="glance-h">
-                <h2 id="glance-h" className="sr-only">In numbers</h2>
+                <h2 id="glance-h" className="sr-only">Design scope and interface details</h2>
                 <dl className="case-glance-grid">
                   {st.facts.map((f) => <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
                 </dl>
@@ -373,10 +376,11 @@ export default function CaseStudy({ params }) {
 
             <section className="case-section case-close">
               <h2>{st.cta.title}</h2>
+              {designOutcome ? <p><strong>Design outcome:</strong> {designOutcome}</p> : null}
               <p>{st.cta.text}{indLine}</p>
               <div className="btn-row">
                 <a className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></a>
-                <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/services/">See services</Link>
+                <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/book/?offer=project&amp;contact=call">Book a free intro call</Link>
               </div>
             </section>
           </>
