@@ -34,6 +34,19 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           await page.screenshot({ path: path.join(out, file), fullPage: true, animations: motion === "reduce" ? "disabled" : "allow", timeout: 45000 });
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
+          if (route === "/pricing/") {
+            const card = page.locator(".membership-card");
+            try {
+              if (await card.count() !== 1) throw new Error("Expected one membership card");
+              if (await card.locator('a[href="/book/?offer=monthly"]').count() !== 1) throw new Error("Membership CTA missing or duplicated");
+              const geometry = await card.evaluate(el => {
+                const r = el.getBoundingClientRect(), mast = el.querySelector(".membership-masthead"), cta = el.querySelector(".hero2-btn"), m = mast.getBoundingClientRect(), c = cta.getBoundingClientRect();
+                return { viewport: document.documentElement.clientWidth, left:r.left, right:r.right, mastOverflow:mast.scrollWidth > mast.clientWidth + 1, cardOverflow:el.scrollWidth > el.clientWidth + 1, mastTop:m.top, mastBottom:m.bottom, ctaTop:c.top, ctaHeight:c.height };
+              });
+              if (geometry.left < -1 || geometry.right > geometry.viewport + 1 || geometry.mastOverflow || geometry.cardOverflow || geometry.mastBottom > geometry.ctaTop || geometry.ctaHeight < 44) throw new Error(JSON.stringify(geometry));
+              metrics.membershipCard = geometry;
+            } catch(e) { add("membership-card-geometry", String(e.message)); }
+          }
           const headerBounds = await page.evaluate(() => {
             const view = document.documentElement.clientWidth;
             return [...document.querySelectorAll(".head-row :is(.brand-me,.head-cta,.mm-btn)")].filter(el => el.getBoundingClientRect().width > 1 && getComputedStyle(el).visibility === "visible" && getComputedStyle(el).display !== "none").map(el => { const r = el.getBoundingClientRect(); return { name: el.className, left: r.left, right: r.right, viewport: view }; }).filter(r => r.left < -1 || r.right > view + 1);

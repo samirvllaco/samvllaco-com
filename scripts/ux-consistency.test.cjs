@@ -236,6 +236,19 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
   assert.match(play, /r\.addEventListener\("focusin", cancel\)/);
 });
 
+test("standalone pricing has one branded membership with approved price, terms and inquiry", () => {
+  const engagement = read("components/Engagements.jsx"), css = read("app/globals.css");
+  const standalone = engagement.slice(engagement.indexOf('className="engagements stack membership-section"'));
+  assert.match(standalone, /className="membership-brand"/);
+  assert.match(standalone, /Availability on request/);
+  assert.doesNotMatch(standalone, /spots left|spots available|limited time/i);
+  assert.match(standalone, /\{usd\(MONTHLY_FROM\)\}/);
+  assert.match(standalone, /\{MONTHLY_TERMS\}/);
+  assert.equal((standalone.match(/href="\/book\/\?offer=monthly"/g) || []).length, 1);
+  assert.match(css, /\.membership-masthead::before[^}]*pointer-events:none/);
+  assert.match(read("scripts/ux-browser.cjs"), /membership-card-geometry/);
+});
+
 test("pricing remains discoverable without dominating the portfolio", () => {
   const home = read("app/page.jsx"), engagement = read("components/Engagements.jsx"), footer = read("components/Footer.jsx");
   assert.doesNotMatch(home, /hero-price-note|usd\(PROJECT_FROM\)/);

@@ -6,7 +6,7 @@ export const metadata = { title: "Monthly UI/UX Design Membership", description:
 export default function Pricing() {
   return <div className="wrap page stack-lg membership-page">
     <Crumbs items={[{ name: "Pricing", href: "/pricing/" }]} />
-    <header className="case-head ph-std"><h1 id="engagement-h">Your designer, <span className="t2">month to month.</span></h1><p className="lede">Ongoing product design without the commitment of a full-time hire.</p></header>
+    <header className="case-head ph-std"><h1 id="engagement-h">Design <span className="t2">membership</span></h1></header>
     <Engagements standalone />
   </div>;
 }
