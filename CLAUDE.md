@@ -16,7 +16,7 @@ New owner rules go into the matching file in `.claude/rules/` (with the date), n
 ## Always
 - Every page stays at PageSpeed 95 to 100 (Performance 95+, Accessibility 100, Best Practices 100, SEO 100). How to check and the rules: `.claude/rules/speed.md`.
 - Sam speaks as I, me and my, never we, our or us.
-- Publish small updates as soon as each one is checked; do not batch.
+- Follow [shared release and agent coordination](docs/AGENT-COORDINATION.md), owner direction 6 Dec 2026. Publish small, coherent, checked PRs; group dependent changes in one release, never intermediate pushes to main. Claude owns analytics, performance and Loom; ChatGPT owns UI/UX and conversion.
 - Design system is enforced (owner, 29 Nov 2026): `docs/COMPONENTS.md` says when and how to use each component and token. Use semantic tokens (`--content-tertiary`, `--surface-card`, `--action-primary`...), never a raw colour. `npm run build` fails on new raw colours or off-scale corners (`scripts/ds-css.cjs`); run `npm run lint:ds:strict` with the local server for blocking browser checks before merging. Use `npm run lint:ds` only for exploratory reports; run `npm run test:ux` for source contracts. DESIGN.md is authoritative when older historical rules disagree.
 - When Sam shares a page as a reference, build its full structure in one pass: every section in its order, its labels, its pricing and trust parts and its motion, taking the style and feel, not a copy (owner, 30 Nov 2026: "too many things not finished"). Then compare it with the reference section by section before calling it done. For an effect (a hover, a texture, a light), put a screenshot of yours next to the reference and match density, size, brightness and placement before shipping (owner, 1 Dec 2026: "why this was not done", after a faint first pass).
 - `scripts/tasks/` holds scripts for the scheduled tasks. They are not part of the site; a run that only uses them does not need the design rules.
@@ -27,6 +27,7 @@ New owner rules go into the matching file in `.claude/rules/` (with the date), n
 - Share images: `node scripts/og.cjs` (with `npx serve out -l 4173` running) rebuilds `public/og/*.jpg`. New case studies need it.
 
 ## Git
+- Work on a separate branch and merge only after Release preflight passes. Verify production before the next release. See the shared release contract above.
 - Commit messages are plain: no Co-Authored-By, Claude-Session or other trailers (owner, 13 Nov 2026).
 - The default branch is `main`, not `master`. Push with `git push origin "$(git branch --show-current)"`.
 
