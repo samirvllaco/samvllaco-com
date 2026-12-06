@@ -12542,3 +12542,71 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   .bx2 :is(.dp2-sel,.dp2-m,.dp2-cur,.bp2-btn,.bp2-btn > i,.bp2-btn > u) { transition: none; }
   :root:root .bx2 .dp2-card > .dp2-btn { transition: none; }
 }
+
+/* Full-screen mobile AI: visual viewport follows the keyboard only after explicit input focus.
+   The header, composer and footer are fixed flex rows; only the conversation scrolls. */
+@media (max-width: 767px) {
+  html:has(#ask-panel), body:has(#ask-panel) { overflow: hidden; overscroll-behavior: none; }
+  :root:root:root:root #ask-panel {
+    position: fixed; inset: var(--ask-top, 0px) 0 auto; width: 100%; max-width: none;
+    height: var(--ask-vh, 100dvh); max-height: none; box-sizing: border-box;
+    translate: none; border-radius: 0; z-index: 250; gap: 12px;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    box-shadow: none; overflow: hidden; animation: ask-full-in .28s var(--ease-out) both;
+  }
+  :root:root:root:root #ask-panel.is-closing { animation: ask-full-out .2s var(--ease-in) both; }
+  :root:root:root #ask-panel::before, #ask-panel .ask-handle { display: none; }
+  :root:root:root #ask-panel .ask-head { padding: 0; touch-action: auto; }
+  #ask-panel .ask-clear { min-height: 44px; }
+  #ask-panel .ask-badge { margin-top: 0; }
+  #ask-panel .ask-x { margin: 0; }
+  #ask-panel > .ask-list { flex: 1 1 0; min-height: 0; margin: 0; padding: 4px 0; mask-image: none; -webkit-mask-image: none; }
+  :root:root:root #ask-panel .ask-chips { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; mask-image: none; -webkit-mask-image: none; }
+  #ask-panel .ask-form input { font-size: 1rem; }
+  #ask-panel > .ask-ts { margin-top: 0; }
+  #ask-panel .ask-next button { min-height: 44px; }
+  @keyframes ask-full-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes ask-full-out { to { opacity: 0; transform: translateY(16px); } }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  :root:root:root:root #ask-panel, :root:root:root:root #ask-panel.is-closing { animation: none; }
+}
+
+/* Responsive bento: the desktop socket spans cards; on narrower screens it belongs to the
+   promise card. This removes the collision and asymmetric empty space in Design and Build. */
+@media (max-width: 1099px) {
+  :root:root:root:root .home-rhythm .bx2 .bx2-a {
+    --sock: 200px; --moat: 12px; padding: 24px 16px 32px; gap: 24px;
+    align-content: start; justify-items: center;
+  }
+  :root:root:root:root .home-rhythm .bx2 .bs-socket {
+    position: relative; inset: auto; translate: none; width: min(var(--sock), 100%); flex: none;
+  }
+  :root:root:root:root .home-rhythm .bx2 .bx2-half {
+    padding: var(--bento-pad); min-height: 0; grid-template-rows: auto auto auto;
+    align-content: start; justify-items: stretch; gap: 16px;
+  }
+  :root:root:root:root .home-rhythm .bx2 .bx2-hd {
+    max-width: none; margin-inline: 0; grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas: "i t"; align-items: center; text-align: left;
+  }
+  :root:root:root:root .home-rhythm .bx2 .bx2-hd > .bx2-txt { justify-items: start; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-hd > .bx2-tr { display: none; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2,.bp2) { align-self: center; justify-self: center; justify-items: center; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-half > .bx2-cap { text-align: left; }
+}
+@media (max-width: 719px) {
+  :root:root:root:root .home-rhythm .bx2 { --bento-visual: 144px; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-a .bx2-txt h3 { font-size: 1.5rem; line-height: 32px; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-nx { align-content: start; gap: 16px; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-s { gap: 12px; }
+}
+
+/* Responsive outcome footer: reserve the same rows for every selected problem.
+   A variable-length service link must not trigger flex wrapping and move the next section. */
+@media (max-width: 1100px) {
+  :root:root .fx-by { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-items: start; }
+  :root:root .fx-by .fx-me { width: 100%; }
+  :root:root .fx-by .hero2-btn { min-height: 56px; max-width: 100%; height: auto; white-space: normal; }
+  :root:root .fx-by .hero2-btn svg { flex: none; }
+}

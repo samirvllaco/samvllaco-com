@@ -156,6 +156,13 @@ export default function AskSam() {
   const [on, setOn] = useState(null); // { siteKey } once the API is ready
   const [show, setShow] = useState(false);
   const [open, setOpen] = useState(false);
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setMobile(mq.matches);
+    sync(); mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const [peek, setPeek] = useState(false);
   const [closing, setClosing] = useState(false);
   const [msgs, setMsgs] = useState([]);
@@ -183,14 +190,22 @@ export default function AskSam() {
   // Close with an exit animation (iOS sheet curve), then unmount. Reduced motion closes at once.
   const shut = (focusPill) => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const done = () => { setClosing(false); setOpen(false); if (focusPill) pill.current?.focus({ preventScroll: true }); };
+    const done = () => { setClosing(false); setOpen(false); if (focusPill && !mobile) pill.current?.focus({ preventScroll: true }); };
     if (calm) return done();
     setClosing(true);
     setTimeout(done, 200);
   };
   useOnePop("ask", open, () => { if (open) shut(false); });
   // Anything on the page can open the chat (the bento ball, Loom feedback 4 Dec 2026: "if I click this ... AI opens").
-  useEffect(() => { const go = () => setOpen(true); window.addEventListener("ask:open", go); return () => window.removeEventListener("ask:open", go); }, []);
+  useEffect(() => {
+    let active = true;
+    const go = () => {
+      setOpen(true);
+      if (!show) fetch("/api/ask/status").then(r => r.ok ? r.json() : null).then(j => { if (active && j?.ready) { setOn(j); setShow(true); } }).catch(() => {});
+    };
+    window.addEventListener("ask:open", go);
+    return () => { active = false; window.removeEventListener("ask:open", go); };
+  }, [show]);
 
   const asked = useRef(0);
   const fresh = useRef(-1);
@@ -218,14 +233,47 @@ export default function AskSam() {
   }, []);
 
   useEffect(() => {
-    if (!open || !show) return;
-    input.current?.focus();
-    const key = (e) => { if (e.key === "Escape") shut(true); };
-    const out = (e) => { if (panel.current && !panel.current.contains(e.target) && !pill.current?.contains(e.target)) shut(false); };
+    if (!open || !show || HIDE.some(h => path.startsWith(h))) return;
+    const el = panel.current;
+    if (!el) return;
+    const opener = document.activeElement;
+    const inerted = [];
+    if (mobile) {
+      // Focus a non-editable control: opening the modal must never summon the software keyboard.
+      el.querySelector(".ask-x")?.focus({ preventScroll: true });
+      // Exclude the modal itself while making the rest of the page unavailable to assistive technology.
+      for (let node = el; node.parentElement && node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement.children) {
+          if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert && !sibling.matches("script, style, link")) {
+            sibling.inert = true; inerted.push(sibling);
+          }
+        }
+      }
+    } else input.current?.focus({ preventScroll: true });
+    const key = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); shut(true); return; }
+      if (!mobile || e.key !== "Tab") return;
+      const items = [...el.querySelectorAll("button, a[href], input, textarea, select, [tabindex]")]
+        .filter(n => !n.disabled && n.tabIndex >= 0 && n.getClientRects().length && getComputedStyle(n).visibility !== "hidden" && !n.closest("[hidden], [inert]"));
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1], active = document.activeElement;
+      if (e.shiftKey && (active === first || !el.contains(active))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (active === last || !el.contains(active))) { e.preventDefault(); first.focus(); }
+    };
+    const out = (e) => { if (!mobile && !el.contains(e.target) && !pill.current?.contains(e.target)) shut(false); };
     window.addEventListener("keydown", key);
     document.addEventListener("pointerdown", out);
-    return () => { window.removeEventListener("keydown", key); document.removeEventListener("pointerdown", out); };
-  }, [open, show]);
+    return () => {
+      window.removeEventListener("keydown", key); document.removeEventListener("pointerdown", out);
+      inerted.forEach(n => { n.inert = false; });
+      if (mobile) requestAnimationFrame(() => {
+        if (!document.getElementById("ask-panel")) {
+          const target = opener instanceof HTMLElement && opener.isConnected && opener !== document.body ? opener : pill.current;
+          target?.focus({ preventScroll: true });
+        }
+      });
+    };
+  }, [open, show, mobile, path]);
 
   useEffect(() => {
     if (!open || text) return;
@@ -235,7 +283,7 @@ export default function AskSam() {
 
   // Phones: drag the sheet down by its top edge to close it. It follows the finger and springs back if let go early.
   const grab = (e) => {
-    if (e.pointerType === "mouse" || e.target.closest("button")) return;
+    if (mobile || e.pointerType === "mouse" || e.target.closest("button")) return;
     drag.current = { y: e.clientY, t: performance.now(), dy: 0 };
     panel.current.style.transition = "none";
     e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -257,7 +305,7 @@ export default function AskSam() {
       setTimeout(() => { setOpen(false); pill.current?.focus({ preventScroll: true }); }, 220);
     } else el.style.transform = "";
   };
-  const clear = () => { setMsgs([]); setNote(""); asked.current = 0; fresh.current = -1; input.current?.focus(); };
+  const clear = () => { setMsgs([]); setNote(""); asked.current = 0; fresh.current = -1; if (!mobile) input.current?.focus({ preventScroll: true }); else panel.current?.querySelector(".ask-x")?.focus({ preventScroll: true }); };
 
   // A new question brings the list to its end (owner, 28 Nov 2026: "when a new answer comes, scroll to the bottom of
   // the answer so we read"); the answer then types out and the list follows it down.
@@ -275,7 +323,7 @@ export default function AskSam() {
   // Phones: keep the panel above the on-screen keyboard and inside what's visible (owner, 25 Nov 2026).
   useEffect(() => {
     const vv = typeof window !== "undefined" && window.visualViewport;
-    if (!open || !vv) return;
+    if (!open || !show || !vv) return;
     let raf = 0;
     const fit = () => {
       raf = 0;
@@ -283,7 +331,9 @@ export default function AskSam() {
       if (!el) return;
       const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
       el.style.setProperty("--kb", `${kb}px`);
-      el.style.setProperty("--ask-max", `${Math.round(vv.height - (kb > 0 ? 16 : window.innerWidth <= 640 ? 24 : 96))}px`); // phones: a near-full sheet over the header
+      el.style.setProperty("--ask-max", `${Math.max(0, Math.round(vv.height - (kb > 0 ? 16 : 96)))}px`);
+      el.style.setProperty("--ask-vh", `${Math.round(vv.height)}px`);
+      el.style.setProperty("--ask-top", `${Math.round(vv.offsetTop)}px`);
       if (kb > 0 && list.current) list.current.scrollTop = list.current.scrollHeight;
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(fit); };
@@ -291,7 +341,7 @@ export default function AskSam() {
     vv.addEventListener("resize", on);
     vv.addEventListener("scroll", on);
     return () => { vv.removeEventListener("resize", on); vv.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
-  }, [open]);
+  }, [open, show]);
 
   // Sunrise glow while the answer is being prepared (owner, 4 Dec 2026, after the transfer-modal clip: "do this effect
   // for AI chat when sending or receiving"): it rises from the panel foot on send and fades upward as the answer lands.
@@ -386,7 +436,7 @@ export default function AskSam() {
         <span className="ask-sheen" aria-hidden="true" />
       </button>
       {open ? (
-        <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}${thinking ? " is-thinking" : ""}${msgs.length ? " has-msgs" : ""}`} role="dialog" aria-modal="false" aria-labelledby="ask-h" data-lenis-prevent="">
+        <section ref={panel} id="ask-panel" className={`ask-panel${closing ? " is-closing" : ""}${busy ? " is-busy" : ""}${thinking ? " is-thinking" : ""}${msgs.length ? " has-msgs" : ""}`} role="dialog" aria-modal={mobile} aria-labelledby="ask-h" data-lenis-prevent="">
           <i ref={sunEl} className={`ask-sun${sun}`} aria-hidden="true"><RippleGlow state={sun} /><b /><b /><b /><b className="ask-core" />{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => <em key={k} />)}</i>
           <header className="ask-head" onPointerDown={grab} onPointerMove={pull} onPointerUp={drop} onPointerCancel={drop}>
             <i className="ask-handle" aria-hidden="true" />
