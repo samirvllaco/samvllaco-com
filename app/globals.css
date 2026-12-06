@@ -12463,3 +12463,46 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 @media (prefers-reduced-motion: reduce) { .cmp-before, .cmp-bar, .cmp-knob { transition: none; } }
 .case-compare .cmp-wrap { width: min(100%, 360px); }
 @media (min-width: 900px) { .case-compare { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 48px; align-items: start; } .case-compare > h2, .case-compare > p { grid-column: 1; } .case-compare .cmp-wrap { grid-column: 2; grid-row: 1 / span 3; } }
+
+/* Graphite bento (owner reference, 6 Dec): neutral layered instrument faces,
+   restrained spectral edges and shared slow easing. Keep the structural rails and socket. */
+.bx2 {
+  --bx-blue: var(--gray-350);
+  --bx-blue-deep: var(--gray-600);
+  --bento-motion: .65s cubic-bezier(.22, 1, .36, 1);
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a) {
+  background: var(--grain) 0 0 / 160px 160px, linear-gradient(145deg, var(--alpha-white-04), transparent 70%), var(--gray-850);
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-a {
+  background: var(--grain) 0 0 / 160px 160px, radial-gradient(ellipse at 50% 100%, var(--alpha-white-06), transparent 70%), var(--gray-900);
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2-card,.bp2-card) {
+  background: linear-gradient(180deg, var(--alpha-white-04), transparent 60%), var(--gray-950);
+  box-shadow: inset 0 0 0 1px var(--border-subtle), 0 0 0 4px var(--alpha-white-04), 0 16px 32px -24px var(--alpha-black-80);
+}
+.bx2 .dp2-sel {
+  box-shadow: inset 0 0 0 1px var(--gray-300), 0 0 12px -4px var(--alpha-white-20);
+  transition: translate var(--bento-motion), width var(--bento-motion), height var(--bento-motion);
+}
+.bx2 .dp2-sel > b, .bx2 .dp2-cur b { background: var(--gray-350); color: var(--gray-950); }
+.bx2 .dp2-m { background: var(--gray-400); transition: top var(--bento-motion), height var(--bento-motion), left var(--bento-motion); }
+.bx2 .dp2-m > b { color: var(--gray-300); background: var(--gray-950); }
+.bx2 .dp2-cur { transition: translate var(--bento-motion); }
+:root:root .bx2 .dp2-card > .dp2-btn { transition: border-radius var(--bento-motion), background-color var(--bento-motion); }
+.bx2 .bp2-btn { color: var(--gray-950); background: var(--gray-300); box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 8px 24px -16px var(--alpha-white-20); }
+.bx2 .bp2-btn, .bx2 .bp2-btn > i, .bx2 .bp2-btn > u { transition-duration: .65s; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.bx2 :is(.bp2-pad,.bp2-out em,.bx-instrument-head svg) { color: var(--gray-350); }
+.bx2 .bx-instrument-state i { background: var(--gray-350); box-shadow: 0 0 8px var(--alpha-white-20); }
+:root:root:root .bx2 .bd-you i { box-shadow: 0 0 0 2px var(--gray-350), 0 0 12px var(--alpha-white-20); }
+.bx2 .bx2-spots i { background: var(--status-live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-live) 20%, transparent); }
+.bx2 .bx2-tr::after { animation-duration: 5.6s; }
+:root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a)::after { transition: opacity var(--bento-motion); }
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a):hover::after { opacity: .6; }
+}
+.bs-socket:has(.bs-ball:focus-visible) .bs-tip { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) {
+  .bx2 :is(.dp2-sel,.dp2-m,.dp2-cur,.bp2-btn,.bp2-btn > i,.bp2-btn > u) { transition: none; }
+  :root:root .bx2 .dp2-card > .dp2-btn { transition: none; }
+}
