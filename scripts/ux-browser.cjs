@@ -96,6 +96,23 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               return { section: section.className, gap: n.top - g.bottom, expected: parseFloat(getComputedStyle(section).getPropertyValue("--home-card-gap")) };
             }).filter(Boolean));
             metrics.gridFooterSpacing = footerSpacing;
+            const processRhythm = await page.evaluate(() => {
+              const side = document.querySelector(".home-rhythm .hw-side");
+              const head = side?.querySelector(".hw-head"), steps = side?.querySelector(".hw-steps");
+              if (!head || !steps) return null;
+              return { actual: steps.getBoundingClientRect().top - head.getBoundingClientRect().bottom, expected: parseFloat(getComputedStyle(side).getPropertyValue("--home-content-space")) };
+            });
+            metrics.processRhythm = processRhythm;
+            if (processRhythm && Math.abs(processRhythm.actual - processRhythm.expected) > 1) add("process-heading-spacing", processRhythm);
+            const instruments = await page.evaluate(() => {
+              const design = document.querySelector(".bx2 .dp2-card"), build = document.querySelector(".bx2 .bp2-card"), marker = document.querySelector(".bx2 .bd-you");
+              if (!design || !build || !marker) return null;
+              const inspect = el => ({ width: el.clientWidth, scroll: el.scrollWidth, canvas: !!el.querySelector(".bx-instrument-canvas") });
+              return { design: inspect(design), build: inspect(build), markerPosition: getComputedStyle(marker).position };
+            });
+            metrics.bentoInstruments = instruments;
+            if (instruments && (!instruments.design.canvas || !instruments.build.canvas || instruments.markerPosition !== "absolute" || instruments.design.scroll > instruments.design.width + 2 || instruments.build.scroll > instruments.build.width + 2)) add("bento-instrument-geometry", instruments);
+
             for (const item of footerSpacing) if (Math.abs(item.gap - item.expected) > 1 || item.expected % 4 !== 0) add("grid-footer-spacing", item);
 
             if (resourcesSeam && (resourcesSeam.bottom !== 1 || resourcesSeam.image === "none" || resourcesSeam.linkGap === null || Math.abs(resourcesSeam.linkGap - resourcesSeam.expectedGap) > 1)) add("resources-closing-seam", resourcesSeam);
