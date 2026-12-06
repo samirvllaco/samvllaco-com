@@ -5715,7 +5715,7 @@ html.on-light .ask-me svg { background: var(--white); }
 .fx-me > span { display: grid; line-height: 1.35; }
 .fx-me b { font-size: .9375rem; font-weight: 500; color: var(--gray-50); }
 .fx-me > span > span { font-size: .8125rem; color: var(--gray-500); }
-.fx-out { position: relative; display: grid; align-content: center; justify-items: center; gap: 8px; min-height: 336px; padding: 40px 24px 120px; overflow: hidden; text-align: center; }
+.fx-out { position: relative; display: grid; grid-template-rows: auto auto minmax(168px, 1fr); align-content: stretch; justify-items: center; gap: 16px; min-width: 0; padding: 32px 0 0; overflow: hidden; text-align: center; }
 :root:root .fx-o { margin: 0; font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); line-height: 1.05; font-weight: 500; letter-spacing: -.04em; background: linear-gradient(180deg, var(--white), #b9c8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 :root:root .fx-oc { margin: 0; max-width: 22ch; font-size: .9375rem; line-height: 1.5; color: var(--gray-500); }
 .fx-curve { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 42%; filter: drop-shadow(0 0 8px var(--alpha-blue-35)); }
@@ -8186,7 +8186,7 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 }
 .hx-plan > .hx-row:last-child, .hx-cal > .hx-slots { margin-bottom: calc((1lh - round(2.2em, 4px)) / 2); } /* the last row takes back its own inner space, so the text sits as far from the foot as the label from the top */
 /* Fixes chart and light (senior designer's Loom, 30 Nov 2026) */
-.fx-chart { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; --px: 68%; --py: 48.57%; }
+.fx-chart { position: relative; align-self: stretch; width: 100%; min-width: 0; min-height: 168px; --px: 68%; --py: 48.57%; }
 .fx-chart .fx-curve { position: absolute; inset: 0; width: 100%; height: 100%; filter: none; }
 .fx-line { filter: drop-shadow(0 0 6px var(--alpha-blue-35)); }
 .fx-pt { position: absolute; left: var(--px); top: var(--py); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px var(--alpha-blue-35), 0 0 16px var(--blue-300); }
@@ -9306,7 +9306,30 @@ a.ig-see { text-decoration: none; }
 :root:root .fx-how { position: relative; z-index: 2; }
 /* the three method tags sit on one line (owner, 3 Dec 2026: "when i hover on last one i cant go on top 2 because it hides
    them"): the 30ch cap wrapped the third tag under the first two, and its tip then covered them. */
-:root:root .fx-how { max-width: none; margin-inline: -24px; }
+:root:root .fx-how { max-width: 100%; margin: 0; padding: 0; min-width: 0; }
+.fx-out > .fx-ocopy, .fx-out > .fx-methods { width: 100%; min-width: 0; padding-inline: 16px; box-sizing: border-box; }
+.fx-methods { display: grid; }
+.fx-methods > * { grid-area: 1 / 1; align-self: start; }
+.fx-methods > .fx-ghost { visibility: hidden; pointer-events: none; }
+:root:root .fx-how :is(button,.fx-method-ghost) { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; max-width: 100%; padding: 4px 8px; border-radius: var(--r-sm); font: inherit; font-size: .75rem; line-height: 1rem; text-align: center; overflow-wrap: anywhere; }
+.fx-how button::after { inset: 0; }
+.fx-chart.fx-scale { min-width: 0; }
+.fx-sc-l { gap: 8px; }
+.fx-me, .fx-me > span, .fx-role-w { min-width: 0; }
+.fx-me img { flex: none; }
+.fx-role { overflow-wrap: anywhere; }
+.fx-by > .hero2-btn { max-width: 100%; height: auto; white-space: normal; }
+@media (max-width: 1100px) {
+  .fx-out { grid-template-rows: auto auto clamp(168px, 28vw, 224px); }
+}
+@media (max-width: 560px) {
+  .fx-panel { padding: 24px 16px; }
+  .fx-tabs button { padding: 16px; min-height: 64px; }
+  .fx-out { padding-block-start: 24px; }
+  .fx-out > .fx-ocopy, .fx-out > .fx-methods { padding-inline: 12px; }
+  :root:root .fx-how :is(button,.fx-method-ghost) { min-height: 44px; }
+  .fx-chart.fx-scale { padding-inline: 16px; }
+}
 
 /* Title to content (--gap-title), the trim: the last line of a section intro ends at its baseline, so the eye sees the
    token, not the token plus the font's leading and descent. Browsers without text-box keep the box gap (a few px more). */
