@@ -1,0 +1,49 @@
+name: Production deployment verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-verification-main
+  cancel-in-progress: true
+jobs:
+  verify-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify the public deployment revision
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          const origin = "https://samvllaco.com";
+          const expected = process.env.EXPECTED_SHA;
+          const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+          let observed = "not available";
+          let matched = false;
+          for (let attempt = 1; attempt <= 30; attempt++) {
+            try {
+              const response = await fetch(origin + "/", {
+                headers: { "cache-control": "no-cache" },
+                signal: AbortSignal.timeout(12000)
+              });
+              const html = await response.text();
+              const tag = html.match(/<meta\b[^>]*\bname=["']deployment-revision["'][^>]*>/i)?.[0];
+              observed = tag?.match(/\bcontent=["']([a-f0-9]{40})["']/i)?.[1] || "missing revision";
+              console.log("Attempt", attempt, "HTTP", response.status, "live revision", observed);
+              if (response.ok && observed === expected) { matched = true; break; }
+            } catch (error) { console.log("Attempt", attempt, error.message); }
+            if (attempt < 30) await wait(15000);
+          }
+          if (!matched) throw new Error("Production revision mismatch: expected " + expected + ", observed " + observed);
+          for (const route of ["/work/", "/services/", "/resources/", "/writing/", "/book/", "/pricing/"]) {
+            const response = await fetch(origin + route, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(12000) });
+            const html = await response.text();
+            const revision = html.match(/<meta\b[^>]*\bname=["']deployment-revision["'][^>]*>/i)?.[0]?.match(/\bcontent=["']([a-f0-9]{40})["']/i)?.[1];
+            console.log(route, response.status, revision || "missing revision");
+            if (!response.ok || revision !== expected || !html.includes('id="main"')) throw new Error("Production smoke check failed: " + route);
+          }
+          console.log("Verified exact production deployment:", expected);
+          NODE
