@@ -47,21 +47,33 @@ export function DesignPlay() {
     ro.observe(r);
     return () => ro.disconnect();
   }, [sel]);
-  // Once, when the cell is first on screen after the first interaction: the selection walks the card top to bottom and
-  // rests on the button (choreograph: one pass, no loop). Pointing at the card ends it.
+  // A slow, repeating preview like the owner's motion reference. It rests on the
+  // final layer between cycles and permanently yields to the visitor's first interaction.
   useEffect(() => {
     const r = root.current;
     if (!r || reduced()) return;
-    const timers = [];
-    let seen = false, live = false, done = false;
-    const play = () => {
-      if (done || !seen || !live) return;
-      done = true;
-      [["title", 0], ["input", 700], ["btn", 1400]].forEach(([id, ms]) => timers.push(setTimeout(() => { if (!touched.current && seen && !document.hidden) setSel(id); }, ms + 300)));
+    const sequence = ["title", "input", "btn"];
+    let timer = 0, index = 0, seen = false, live = false;
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const allowed = () => seen && live && !document.hidden && !touched.current && !reduced();
+    const tick = () => {
+      timer = 0;
+      if (!allowed()) return;
+      const id = sequence[index];
+      setSel(id);
+      index = (index + 1) % sequence.length;
+      timer = setTimeout(tick, id === "btn" ? 3000 : 1800);
     };
-    const off1 = watch(r, (on) => { seen = on; play(); }, { threshold: 0.5 });
-    const off2 = onLive(() => { live = true; play(); });
-    return () => { off1(); off2?.(); timers.forEach(clearTimeout); };
+    const sync = () => { if (!allowed()) stop(); else if (!timer) timer = setTimeout(tick, 700); };
+    const cancel = () => { touched.current = true; stop(); };
+    const off1 = watch(r, (on) => { seen = on; sync(); }, { threshold: 0.5 });
+    const off2 = onLive(() => { live = true; sync(); });
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    document.addEventListener("visibilitychange", sync);
+    mq.addEventListener("change", sync);
+    r.addEventListener("pointerdown", cancel);
+    r.addEventListener("focusin", cancel);
+    return () => { stop(); off1(); off2?.(); document.removeEventListener("visibilitychange", sync); mq.removeEventListener("change", sync); r.removeEventListener("pointerdown", cancel); r.removeEventListener("focusin", cancel); };
   }, []);
   const pick = (id) => { touched.current = true; setSel(id); };
   const part = PARTS.find((p) => p.id === sel);
