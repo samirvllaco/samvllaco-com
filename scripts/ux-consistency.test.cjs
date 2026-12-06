@@ -485,3 +485,9 @@ test("startup work is reduced without removing portfolio content or chrome motio
   assert.match(layout, /min-width: 768px\) and \(pointer: fine\)/);
   assert.match(layout, /h.classList.add\("intro-css","intro-out"\)/);
 });
+
+
+test("hero review link accessible name contains the visible rating and review count", () => {
+  const hero = read("components/HeroReviews.jsx");
+  assert.match(hero, /aria-label=\{\x60\$\{PUBLIC_PROOF.rating\} \$\{PUBLIC_PROOF.reviewCount\} reviews \$\{services \? "of my design services" : "worldwide"\}/);
+});
