@@ -12,7 +12,7 @@ const OPTIONS = [
 
 export default function Engagements({ standalone = false }) {
   return (
-    <section className="engagements stack" id="engagements" aria-labelledby="engagement-h">
+    <section className="engagements stack" id="engagements" aria-labelledby={standalone ? undefined : "engagement-h"} aria-label={standalone ? "Engagement options" : undefined}>
       {standalone ? null : <header><h2 id="engagement-h">Choose how to <span className="t2">work with me</span></h2><p className="work-lede">Start small, get a fixed quote for a project, or keep a senior designer on your team.</p></header>}
       <div className="engagement-grid">
         {OPTIONS.map(o => <article key={o.id} className="engagement-card">
