@@ -196,3 +196,15 @@ test("contact inquiry places required message first and validates URL intent", (
   assert.match(source, /disabled=\{!intentReady\}/);
   assert.match(source, /focus\(\{ preventScroll: true \}\)/);
 });
+
+
+test("graphite bento keeps neutral visuals and respects user interaction and reduced motion", () => {
+  const styles = read("app/globals.css");
+  const play = read("components/BentoPlay.jsx");
+  const run = read("components/BentoRun.jsx");
+  assert.match(styles, /--bx-blue: var\(--gray-350\)/);
+  assert.match(styles, /--bento-motion: \.65s cubic-bezier/);
+  assert.match(run, /hsl\(0 0%/);
+  assert.match(play, /seen && live && !document\.hidden && !touched\.current && !reduced\(\)/);
+  assert.match(play, /r\.addEventListener\("focusin", cancel\)/);
+});
