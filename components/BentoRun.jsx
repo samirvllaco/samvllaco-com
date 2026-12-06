@@ -182,7 +182,7 @@ export default function BentoRun({ at }) {
           const needle = gauge.querySelector(".bg-needle"), halo = gauge.querySelector(".bg-halo"), tip = needle.querySelector("circle"), grad = gauge.querySelector("#bg-glow");
           const yearEl = gauge.querySelector(".bg-year"), factEl = gauge.querySelector(".bg-fact"), cap = gauge.querySelector(".bg-cap");
           const SPAN = LAST_YEAR - FIRST_YEAR, rotOf = (y) => ((y - FIRST_YEAR) / SPAN) * 180 - 90;
-          const DIM = "rgba(255,255,255,0.16)", state = ticks.map(() => "");
+          const DIM = "rgba(255,255,255,0.16)", activeInk = getComputedStyle(sec).getPropertyValue("--gray-350").trim(), state = ticks.map(() => "");
           let shown = LAST_YEAR, ready = false;
           g.set(ticks, { stroke: DIM }); g.set(glows, { opacity: 0 }); g.set(halo, { opacity: 0 });
           g.set(needle, { rotation: -90, svgOrigin: "110 108" });
@@ -199,7 +199,7 @@ export default function BentoRun({ at }) {
               const s2 = k === act ? "hot" : (k / 26) * 180 - 90 <= a + 0.5 ? "on" : "off";
               if (s2 === state[k]) return;
               state[k] = s2;
-              g.to(tk, { stroke: s2 === "hot" ? "#ffffff" : s2 === "on" ? getComputedStyle(sec).getPropertyValue("--gray-350").trim() : DIM, duration: 0.25, overwrite: true });
+              g.to(tk, { stroke: s2 === "hot" ? "#ffffff" : s2 === "on" ? activeInk : DIM, duration: 0.25, overwrite: true });
               g.to(glows[k], { opacity: s2 === "hot" ? 1 : s2 === "on" ? 0.55 : 0, duration: 0.3, overwrite: true });
             });
             if (grad) grad.setAttribute("cx", `${(8 + t * 84).toFixed(1)}%`);
