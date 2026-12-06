@@ -2828,7 +2828,7 @@ html.is-end .vid { bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
 }
 /* Footer side space (owner, 13 Nov 2026): roomier gutters, bottom row clear of the floating buttons */
 .site-footer > .wrap { padding-left: max(clamp(24px, 5vw, 80px), env(safe-area-inset-left, 0px)) !important; padding-right: max(clamp(24px, 5vw, 80px), env(safe-area-inset-right, 0px)) !important; }
-.site-footer .foot-map { grid-template-columns: 1.2fr repeat(5, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); }
+.site-footer .foot-map { grid-template-columns: 1.2fr repeat(5, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); column-gap: round(clamp(24px, 3vw, 48px), 4px); }
 @media (min-width: 901px) { .site-footer > .wrap > .foot-links { margin-right: 64px; } }
 @media (max-width: 1100px) { .site-footer .foot-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .site-footer .foot-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -4017,7 +4017,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .ph > *:first-child { margin-top: 0; }
 .rv-ty .ph { justify-items: center; }
 .rv-ty .rv-me { justify-content: center; margin-bottom: 20px; }
-.ph > h1 + p, .case-head.ph-std > h1 + .lede { margin-top: 16px !important; }
+.ph > h1 + p, .case-head.ph-std > h1 + .lede { margin-top: var(--gap-intro, 8px) !important; }
 .book-split .ph { justify-items: start; text-align: left; margin: 0; padding-top: 0; }
 .book-split .ph > p { margin-left: 0 !important; }
 .bw-s b { font-weight: 500; color: var(--text); }
@@ -4250,9 +4250,13 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
   --fs-subhead: clamp(1.25rem, 1.162rem + .376vw, 1.5rem);
   --fs-card: 1.25rem;
   --fs-lede: clamp(1.0625rem, 1.04rem + .094vw, 1.125rem);
-  --gap-intro: 12px;
-  --gap-grid: 20px;
+  /* Shared spacing roles: use these rather than new component-specific constants. */
+  --gap-intro: 8px;
+  --gap-grid: 16px;
+  --card-pad: 24px;
+  --gap-action: 24px;
 }
+@media (max-width: 767px) { :root { --card-pad: 16px; } }
 :root:root .wrap { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 
 /* Display: every page h1 */
@@ -4951,10 +4955,10 @@ html.is-live .ask-pill::before { animation-play-state: running; }
 /* ==========================================================================
    Layout system, strict (owner, 26 Nov 2026: "do full layout check, make sure we follow it strictly").
    Checked by scripts/layout.cjs. Inside every section:
-     12px  between eyebrow, title and lede (--gap-intro)
+      8px  between eyebrow, title and lede (--gap-intro)
      40px  from the intro to the content, between content groups, and from the content to its button (48 until 27 Nov 2026)
            (--gap-content, 32px on phones)
-     20px  between cards, and between a card grid and the chips or filters that belong to it (--gap-grid)
+     16px  between cards, and between a card grid and the chips or filters that belong to it (--gap-grid)
      card padding on the scale: 24px for cards, 32px for large panels
    Every panel, grid and card row spans the 1200px content box or starts at its left edge; only text is centered narrower.
    ========================================================================== */
@@ -9071,13 +9075,14 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
      A low panel with a hairline, 12px round a 4:3 thumbnail, then title (20/500), one muted line and the card link
      ("See the case study", "Open the tool"...), blue square hover. Owner picked "Panel, like home" and the text link.
    2 Story card: articles (Writing, Insights). Open, no panel: a 16:9 cover (a designed image), category, title, line.
-   3 Text card: no picture (services list, resources). Panel, 24px inside, title 20/500, muted text, blue hover.
+   3 Text card: no picture (services list, resources). Panel, 24px inside (16px on mobile), title 20/500, muted text, blue hover.
    Menu tiles in the big menus are their own compact pattern and are not cards. */
-:root { --card-pad: 12px; --card-pad-text: 24px; --thumb-ratio: 4 / 3; --cover-ratio: 16 / 9; --card-title: 1.25rem; --card-line: .9375rem; }
-:root:root :is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a) { display: flex; flex-direction: column; gap: 0; padding: var(--card-pad); border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); text-decoration: none; }
+:root { --card-pad-media: 12px; --card-pad-text: var(--card-pad); --card-media-title-gap: 16px; --thumb-ratio: 4 / 3; --cover-ratio: 16 / 9; --card-title: 1.25rem; --card-line: .9375rem; }
+:root:root :is(.wc-link, .work-card, .wd-card, .hres-card, .tl-list a) { display: flex; flex-direction: column; gap: 0; padding: var(--card-pad-media); border-radius: var(--r-card); background: var(--card-low); box-shadow: inset 0 0 0 1px var(--alpha-white-08); color: var(--text); text-decoration: none; }
 :root:root :is(.wc-media, .work-card .work-media, .wd-vis, .hres-thumb, .tl-thumb) { display: block; width: 100%; aspect-ratio: var(--thumb-ratio); border-radius: var(--r-inner); overflow: hidden; }
 :root:root :is(.wc-media, .work-card .work-media, .hres-thumb, .tl-thumb) > img { width: 100%; height: 100%; object-fit: cover; }
-:root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 20px 12px 12px; flex: 1; }
+:root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) { display: grid; align-content: start; justify-items: start; gap: var(--gap-intro); padding: var(--card-media-title-gap) var(--card-pad-media) var(--card-pad-media); flex: 1; min-width: 0; }
+:root:root :is(.wc-body, .work-card .work-meta, .wd-txt, .hres-body, .tl-body) > .card-go { margin-top: calc(var(--gap-action) - var(--gap-intro)); }
 :root:root :is(.wc-t, .work-card .work-title, .wd-txt h3, .hres-t, .tl-body b) { margin: 0; font-size: var(--card-title); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
 :root:root :is(.wc-s, .work-card .work-sub, .wd-txt p, .hres-p, .tl-body em) { margin: 0; font-size: var(--card-line); line-height: 1.6; font-style: normal; color: var(--muted); }
 .card-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 24px; font-size: var(--card-line); font-weight: 500; color: var(--text); text-decoration: none; }
@@ -11814,8 +11819,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .contact-options > summary:focus-visible { outline: 2px solid var(--accent-highlight); outline-offset: 2px; }
 
 /* Conversion phase 2: clear, comparable engagement cards. */
-.engagement-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.engagement-card { display: flex; flex-direction: column; min-width: 0; gap: 16px; padding: 24px; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--r-card); }
+.engagement-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--gap-grid); }
+.engagement-card { display: flex; flex-direction: column; min-width: 0; gap: var(--gap-grid); padding: var(--card-pad); background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--r-card); }
 .engagement-card h3 { margin: 0; font-size: 1.25rem; line-height: 28px; text-wrap: balance; }
 /* The title link reads as a heading, not a blue underlined link (owner, 6 Dec 2026: "remove text underline its not active and dont keep it blue"). The card is the hover target; keyboard focus keeps its ring. */
 :root:root:root .engagement-card h3 a { color: var(--content-primary); text-decoration: none; }
@@ -11830,9 +11835,9 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .engagement-card .hero2-btn { align-self: stretch; width: 100%; max-width: 100%; white-space: normal; }
 :root:root .hero-l .hero-price-note { margin: 12px 0 0; text-align: inherit; line-height: 1.5; }
 .engagement-note a, .hero-price-note a { text-decoration: underline; text-underline-offset: 3px; }
-@media(max-width: 900px) { .engagement-grid { grid-template-columns: 1fr; } .engagement-card { padding: 16px; } }
+@media(max-width: 900px) { .engagement-grid { grid-template-columns: 1fr; } }
 
-.solutions-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; gap: 16px; }
+.solutions-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; gap: var(--gap-grid); }
 .solutions-grid .engagement-card { padding: 16px; gap: 12px; }
 .solution-art { display: block; border-radius: var(--r-inner); overflow: hidden; background: var(--surface-sunken); pointer-events: none; }
 .solution-art img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; }
@@ -11930,10 +11935,10 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   --home-heading-space: 8px;
   --home-content-space: 32px;
   --home-card-gap: 16px;
-  --home-card-pad: 24px;
+  --home-card-pad: var(--card-pad);
 }
 @media (max-width: 1099px) { .home-rhythm { --home-section-space: 96px; } }
-@media (max-width: 767px) { .home-rhythm { --home-section-space: 64px; --home-content-space: 24px; --home-card-pad: 16px; } }
+@media (max-width: 767px) { .home-rhythm { --home-section-space: 64px; --home-content-space: 24px; } }
 :root:root:root:root .home-rhythm > section:not(.hero2) {
   margin-block: var(--home-section-space) 0 !important;
   padding-block: 0;
@@ -12159,10 +12164,9 @@ html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
 
 /* Bento polish: shared surfaces, visual baselines and existing chrome material. */
 .bx2 {
-  --bento-pad: 24px;
+  --bento-pad: var(--home-card-pad, var(--card-pad));
   --bento-visual: 184px;
 }
-@media (max-width: 767px) { .bx2 { --bento-pad: 16px; } }
 :root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a) {
   padding: var(--bento-pad);
   --bp: var(--bento-pad);
@@ -12444,7 +12448,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
    but are neither painted nor exposed to assistive technology. */
 :root:root:root:root .home-rhythm .review-carousel { gap: 16px; text-align: center; }
 .review-stage { display: grid; width: 100%; max-width: 760px; margin-inline: auto; }
-.review-slide { grid-area: 1 / 1; min-width: 0; margin: 0; display: grid; align-content: center; justify-items: center; gap: 24px; visibility: hidden; pointer-events: none; }
+.review-slide { grid-area: 1 / 1; min-width: 0; margin: 0; display: grid; align-content: center; justify-items: center; gap: var(--gap-action); visibility: hidden; pointer-events: none; }
 .review-slide.is-active { visibility: visible; pointer-events: auto; animation: review-appear .45s var(--ease-out) both; }
 .review-rating { display: grid; place-items: center; min-height: 24px; }
 .review-slide .proof-stars { justify-content: center; }
@@ -12550,7 +12554,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   :root:root:root:root #ask-panel {
     position: fixed; inset: var(--ask-top, 0px) 0 auto; width: 100%; max-width: none;
     height: var(--ask-vh, 100dvh); max-height: none; box-sizing: border-box;
-    translate: none; border-radius: 0; z-index: 250; gap: 12px;
+    translate: none; border-radius: 0; z-index: 250; gap: 16px;
     padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     box-shadow: none; overflow: hidden; animation: ask-full-in .28s var(--ease-out) both;
   }
@@ -12576,7 +12580,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
    promise card. This removes the collision and asymmetric empty space in Design and Build. */
 @media (max-width: 1099px) {
   :root:root:root:root .home-rhythm .bx2 .bx2-a {
-    --sock: 200px; --moat: 12px; padding: 24px 16px 32px; gap: 24px;
+    --sock: 200px; --moat: 12px; padding: var(--bento-pad); gap: var(--gap-action);
     align-content: start; justify-items: center;
   }
   :root:root:root:root .home-rhythm .bx2 .bs-socket {
