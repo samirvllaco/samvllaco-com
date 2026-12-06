@@ -31,7 +31,7 @@ export function DesignPlay() {
     const el = card?.querySelector(`[data-part="${id}"]`);
     if (!el) return;
     const k = PARTS.findIndex((p) => p.id === id);
-    const prev = k > 0 ? card.querySelector(`[data-part="${PARTS[k - 1].id}"]`) : null;
+    const prev = k > 0 ? card.querySelector(`[data-part="${PARTS[k - 1].id}"]`) : card.querySelector(".bx-instrument-head");
     const next = k < PARTS.length - 1 ? card.querySelector(`[data-part="${PARTS[k + 1].id}"]`) : null;
     const top = el.offsetTop, bot = top + el.offsetHeight;
     const a = prev ? prev.offsetTop + prev.offsetHeight : 0, b = next ? next.offsetTop : card.clientHeight;
@@ -116,7 +116,8 @@ export function BuildPlay() {
     <div className="bp2">
       <div className="bp2-card">
       <div className="bx-instrument-head" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3 0 8l5 5 1.5-1.5L3 8l3.5-3.5ZM11 3l-1.5 1.5L13 8l-3.5 3.5L11 13l5-5Z" fill="currentColor"/></svg> Live component</span><span className="bx-instrument-state"><i />Synced</span></div>
-      <p className="bp2-row"><span>{layer === "title" ? "Heading selected" : layer === "input" ? "Input selected" : "Button radius"}</span><b>r {r}</b></p>
+      <div className="bx-instrument-canvas" aria-hidden="true" />
+      <p className="bp2-row"><span>{layer === "title" ? "Heading selected" : layer === "input" ? "Input selected" : "Button radius"}</span><b>{layer === "title" ? "20px" : layer === "input" ? "44px" : `r ${r}`}</b></p>
       <div className="bp2-stage">
         <span className="bp2-pad" aria-hidden="true">{side}</span>
         <span className="bp2-btn" style={{ "--r": `${r}px`, "--sx": `${side}px`, "--c": `${Math.min(r, 22) * 2}px` }}><i aria-hidden="true" />Continue<i aria-hidden="true" /><u aria-hidden="true" /></span>
