@@ -84,10 +84,26 @@ export default function Delight() {
     };
     const scan = () => { tag(); document.querySelectorAll("[data-reveal]:not(.is-shown)").forEach((e) => { if (!seen.has(e)) { seen.add(e); io.observe(e); } }); };
     scan();
-    let queued = false;
-    const mo = new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; scan(); }); });
+    let scanFrame = 0;
+    const selector = `${AUTO}, [data-reveal]`;
+    const pending = new Set();
+    // Counters, video status and animated headings mutate DOM too. Only
+    // inspect newly inserted elements which could actually contain reveals.
+    const mo = new MutationObserver(records => {
+      for (const record of records) for (const node of record.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches(selector) || node.querySelector(selector)) pending.add(node);
+      }
+      if (!pending.size || scanFrame) return;
+      scanFrame = requestAnimationFrame(() => {
+        scanFrame = 0;
+        const relevant = [...pending].some(node => node.isConnected);
+        pending.clear();
+        if (relevant) scan();
+      });
+    });
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
+    return () => { cancelAnimationFrame(scanFrame); pending.clear(); io.disconnect(); mo.disconnect(); };
   }, []);
   useEffect(() => {
     function onToast(e) {

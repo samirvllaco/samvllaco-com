@@ -506,3 +506,13 @@ test("decorative case and bento motion waits for interaction or viewport proximi
   assert.match(bento, /onceNear\(\(\) => loadGsap\(\)/);
   assert.match(bento, /onceNear\(\(\) => \{ if \(!gone\) offLive = onLive\(go\)/);
 });
+
+
+test("global reveal observer ignores unrelated text mutations and cancels queued work on cleanup", () => {
+  const reveal = read("components/Delight.jsx");
+  assert.match(reveal, /node\.nodeType !== 1/);
+  assert.match(reveal, /node\.matches\(selector\) \|\| node\.querySelector\(selector\)/);
+  assert.match(reveal, /if \(!pending.size \|\| scanFrame\) return/);
+  assert.match(reveal, /node => node.isConnected/);
+  assert.match(reveal, /cancelAnimationFrame\(scanFrame\); pending.clear\(\)/);
+});
