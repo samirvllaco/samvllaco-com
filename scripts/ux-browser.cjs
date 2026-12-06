@@ -170,6 +170,26 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               metrics.bentoSync = true;
             } catch (e) { metrics.bentoSync = false; add("bento-sync", String(e.message)); }
           }
+          // Reproduce the end-of-cycle race with motion enabled, independently of reduced-motion screenshots.
+          if (route === "/" && width === 1440) {
+            const motionPage = await browser.newPage({ viewport: { width, height: 960 }, reducedMotion: "no-preference" });
+            try {
+              await motionPage.goto(new URL("/", origin).href, { waitUntil: "domcontentloaded" });
+              await motionPage.locator(".hero-show").waitFor({ state: "visible" });
+              await motionPage.evaluate(() => document.documentElement.classList.add("is-live"));
+              await motionPage.waitForFunction(() => document.querySelector(".hero-show")?.hasAttribute("data-live"));
+              const name = motionPage.locator(".hs-status .hs-meta:not(.hs-meta-ghost) .hs-name");
+              const before = await name.textContent();
+              await motionPage.getByRole("button", { name: "Pause project rotation" }).click();
+              await motionPage.waitForFunction(() => document.querySelector(".hero-show")?.hasAttribute("data-paused"));
+              await motionPage.locator(".hero-show .hs-prog").dispatchEvent("animationend", { animationName: "hs-fill" });
+              if (await name.textContent() !== before) throw new Error("Paused rotation advanced");
+              await motionPage.getByRole("button", { name: "Resume project rotation" }).click();
+              await motionPage.waitForFunction(previous => document.querySelector(".hs-status .hs-meta:not(.hs-meta-ghost) .hs-name")?.textContent !== previous, before, { timeout: 2500 });
+              metrics.heroRotationResume = true;
+            } catch (e) { metrics.heroRotationResume = false; add("hero-rotation-resume", String(e.message)); }
+            finally { await motionPage.close(); }
+          }
           for (const e of errors) add("page-error", e);
           report.pages.push({ route, width, screenshot: file, metrics, focus, issueCount: issues.length });
         } catch (e) { add("audit-failed", String(e.message)); report.pages.push({ route, width, issueCount: issues.length }); }
