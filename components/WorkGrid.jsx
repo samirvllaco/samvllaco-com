@@ -11,7 +11,7 @@ import { INDUSTRIES } from "../lib/industries";
 import FollowTag from "./FollowTag";
 import CardGo from "./CardGo";
 import WorkBadge from "./WorkBadge";
-import { centerChip, loadPlugins, onLive, reduced } from "../lib/motion";
+import { loadPlugins, onLive, reduced } from "../lib/motion";
 import { BRANDS } from "../lib/brands";
 
 const DARK = ["room-editor", "language-player", "mobile-banking"];
@@ -95,6 +95,36 @@ export default function WorkGrid({ cap = false, feat = null }) {
   // One filter bar instead of the panel (owner, 4 Dec 2026: "do the after version"; replaces the open panel of 28 Nov and
   // its folded phone version of 2 Dec): the same stuck bar as Insights and Resources, counts in a small tile.
   const refs = useRef({});
+  const chipRail = useRef(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  useEffect(() => {
+    const el = chipRail.current;
+    if (!el) return;
+    const sync = () => {
+      const left = el.scrollLeft > 2;
+      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      setEdges(old => old.left === left && old.right === right ? old : { left, right });
+    };
+    sync();
+    el.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
+    ro?.observe(el);
+    Array.from(el.children).forEach(child => ro?.observe(child));
+    document.fonts?.ready.then(sync);
+    return () => { el.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); ro?.disconnect(); };
+  }, []);
+  const moveChips = direction => {
+    const el = chipRail.current;
+    if (el) el.scrollBy({ left: direction * Math.max(88, el.clientWidth * .75), behavior: reduced() ? "instant" : "smooth" });
+  };
+  const revealChip = el => {
+    const rail = chipRail.current;
+    if (!rail || !el) return;
+    const r = rail.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const delta = b.left < r.left + 4 ? b.left - r.left - 4 : b.right > r.right - 4 ? b.right - r.right + 4 : 0;
+    if (delta) rail.scrollBy({ left: delta, behavior: reduced() ? "instant" : "smooth" });
+  };
   const seenList = useSeen();
   const okTab = (w, t) => t === "all" || w.tags.includes(t);
   const okDev = (w, d) => d === "all" || w.platform === d;
@@ -123,7 +153,8 @@ export default function WorkGrid({ cap = false, feat = null }) {
     e.preventDefault();
     flip();
     setTab(TABS[n].id);
-    refs.current[TABS[n].id]?.focus();
+    refs.current[TABS[n].id]?.focus({ preventScroll: true });
+    revealChip(refs.current[TABS[n].id]);
   }
 
   // The featured project can be a link-only sample (owner, 4 Dec 2026: "feature it on /work as main big one", the Library
@@ -153,7 +184,9 @@ export default function WorkGrid({ cap = false, feat = null }) {
     <>
       {TABS.length > 2 && WORK.length > 1 ? (
       <div className="ig2-bar wf2">
-        <div className="dir-chips ig2-chips" role="tablist" aria-label="Industry and type" data-drag="" onClick={centerChip}>
+        <div className="wf2-rail" data-overflow={edges.left || edges.right ? "yes" : "no"}>
+          <button className="wf2-arrow" type="button" aria-label="Scroll categories left" aria-controls="work-categories" disabled={!edges.left} onClick={() => moveChips(-1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div ref={chipRail} id="work-categories" className="dir-chips ig2-chips" role="tablist" aria-label="Industry and type" data-drag="">
           {TABS.map((t, i) => (
             <button
               key={t.id}
@@ -164,12 +197,15 @@ export default function WorkGrid({ cap = false, feat = null }) {
               aria-selected={tab === t.id}
               aria-controls="work-panel"
               tabIndex={tab === t.id ? 0 : -1}
-              onClick={() => pick(() => setTab(tab === t.id ? "all" : t.id))}
+              onClick={(e) => { const next = tab === t.id ? "all" : t.id; pick(() => setTab(next)); revealChip(refs.current[next]); }}
+              onFocus={e => revealChip(e.currentTarget)}
               onKeyDown={(e) => onKey(e, i)}
             >
               {t.label} <Count n={nTab(t.id)} />
             </button>
           ))}
+        </div>
+          <button className="wf2-arrow" type="button" aria-label="Scroll categories right" aria-controls="work-categories" disabled={!edges.right} onClick={() => moveChips(1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
         <div className="wf2-sw">
           <div className="wf2-seg" role="group" aria-label="Device">
