@@ -360,3 +360,24 @@ test("live owner review is opt-in, revision-aware and non-disruptive", () => {
   assert.match(layout, /sv:live-review-attempt:/);
   assert.match(layout, /location.reload\(\)/);
 });
+
+
+test("membership explains the queue and quotes a matching monthly budget in the inquiry", () => {
+  const card = read("components/Engagements.jsx"), contact = read("components/ContactSwitch.jsx");
+  assert.match(card, /Unlimited queued requests, one active at a time/);
+  assert.match(card, /Most requests back in about 48 hours; larger work in stages/);
+  assert.match(contact, /const monthly = offer === "Monthly design membership"/);
+  assert.match(contact, /const budgetOptions = monthly \? \[\x60\$\{usd\(MONTHLY_FROM\)\}\/month\x60/);
+  assert.match(contact, /budgetOptions\.map/);
+  assert.match(contact, /monthly \? "Monthly budget" : "Budget"/);
+});
+
+test("About reading words reuse the AI liquid chrome material with motion and contrast fallbacks", () => {
+  const css = read("app/globals.css");
+  const chrome = css.slice(css.indexOf("/* 1 Reading point:"), css.indexOf("/* 2 The portrait's layers"));
+  assert.match(chrome, /conic-gradient\(from var\(--ask-a\), var\(--chrome-liquid\)\)/);
+  assert.match(chrome, /animation: ask-spin/);
+  assert.match(chrome, /prefers-reduced-motion: no-preference/);
+  assert.match(chrome, /forced-colors: none/);
+  assert.match(chrome, /-webkit-background-clip: text/);
+});

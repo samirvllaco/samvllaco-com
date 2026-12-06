@@ -18,11 +18,11 @@ export default function Engagements({ standalone = false }) {
             <span className="membership-status">Availability on request</span>
           </div>
           <h2>Monthly membership</h2>
-          <p className="engagement-fit">Your senior design partner, month to month.</p>
+          <p className="engagement-fit">For product teams that need ongoing design without hiring full time.</p>
         </header>
         <div className="engagement-price"><span>Starting at · USD</span><div className="membership-rate"><b>{usd(MONTHLY_FROM)}</b><span>/ month</span></div></div>
         <ul className="membership-features">
-          {["Ongoing UI/UX and product design","One active request at a time","Shared request board and regular updates","Developer-ready Figma files and handover","Month-to-month flexibility"].map(item=><li key={item}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>{item}</span></li>)}
+          {["Product UI/UX, new features and design systems","Unlimited queued requests, one active at a time","Most requests back in about 48 hours; larger work in stages","Shared request board and weekly check-in","Developer-ready Figma files you own"].map(item=><li key={item}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>{item}</span></li>)}
         </ul>
         <Link prefetch={false} href="/book/?offer=monthly" className="hero2-btn hero2-btn-primary">Discuss membership<CallIcon /></Link>
         <p className="engagement-terms">{MONTHLY_TERMS}</p>
