@@ -9,18 +9,18 @@ export default function DotGlobe() {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current; if (!cv) return;
-    const ctx = cv.getContext("2d");
+    const ctx = cv.getContext("2d"); if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, stop = null, on = false; const t0 = performance.now();
     const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
     // Reads as a solid ball (owner, 2 Dec 2026: "keep globe same but make it more 3D and noticeable that it is 3D"): a dark
-    // body lit from the top left with a soft blue rim, the far side's dots faint through it, front dots that grow and
+    // body lit from the top left with a soft monochrome rim, the far side's dots faint through it, front dots that grow and
     // brighten toward the viewer and the light, and a small glint.
     const L = [-0.5, 0.55, 0.67];
     const draw = (now) => {
       const lon = -10 + ((now - t0) / 1000) * 4, c0 = 24 * RAD, R = w * 0.46, cx = w / 2, cy = h / 2;
       ctx.clearRect(0, 0, w, h);
-      const ink = getComputedStyle(cv).color;
+      const ink = "#d6d6d6";
       const pts = [];
       for (let i = 0; i < DOTS.length; i++) {
         const p = DOTS[i][0] * RAD, l = (DOTS[i][1] - lon) * RAD;
@@ -38,11 +38,11 @@ export default function DotGlobe() {
       // the body: lit from the top left, dark at the limb
       ctx.globalAlpha = 1;
       const body = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.05, cx, cy, R);
-      body.addColorStop(0, "rgba(64, 68, 78, .55)"); body.addColorStop(0.55, "rgba(22, 23, 28, .72)"); body.addColorStop(1, "rgba(8, 8, 10, .9)");
+      body.addColorStop(0, "rgba(68, 68, 68, .55)"); body.addColorStop(0.55, "rgba(23, 23, 23, .72)"); body.addColorStop(1, "rgba(8, 8, 8, .9)");
       ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-      // atmosphere: a thin blue rim that fades out
+      // atmosphere: a thin neutral rim that fades out
       const rim = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.08);
-      rim.addColorStop(0, "rgba(98, 193, 253, 0)"); rim.addColorStop(0.45, "rgba(98, 193, 253, .22)"); rim.addColorStop(1, "rgba(98, 193, 253, 0)");
+      rim.addColorStop(0, "rgba(255, 255, 255, 0)"); rim.addColorStop(0.45, "rgba(255, 255, 255, .12)"); rim.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R * 1.08, 0, 7); ctx.fill();
       // near side: size and light by depth and by the angle to the light
       ctx.fillStyle = ink;
