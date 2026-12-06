@@ -1,0 +1,43 @@
+name: Release preflight
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-preflight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-source-contracts:
+    name: Build and source contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Design token gate
+        run: node scripts/ds-css.cjs
+      - name: UI source contracts
+        run: npm run test:ux
+      - name: Production export
+        env:
+          CF_PAGES_COMMIT_SHA: ${{ github.sha }}
+        run: npm run build
+      - name: Export sanity
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          for (const route of ['', 'work/', 'services/', 'resources/', 'writing/', 'book/', 'pricing/']) {
+            const html = fs.readFileSync('out/'+route+'index.html','utf8');
+            assert.ok(html.includes('id="main"'), 'Missing main: /'+route);
+            const tag = html.match(/<meta\b[^>]*\bname=["']deployment-revision["'][^>]*>/i)?.[0];
+            assert.ok(tag?.includes(process.env.GITHUB_SHA), 'Missing build revision: /'+route);
+          }
+          console.log('All seven exported routes contain the expected revision and main landmark.');
+          NODE
