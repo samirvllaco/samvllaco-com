@@ -26,15 +26,23 @@ export default function DragScroll() {
     const up = () => { if (row) row.classList.remove("is-drag"); row = null; };
     // Links and images in a draggable row would start the browser's own drag; the row drags instead.
     const nodrag = (e) => { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); };
-    const reveal = (e, smooth) => {
-      const item = e.target.closest?.("button, a[href], [role=tab], [role=radio]");
-      const r = item?.closest(SEL);
-      if (r && !item.matches(":disabled,[aria-disabled=true]")) revealHorizontal(r, item, smooth);
+    const REVEAL = SEL + ", [data-reveal-row]";
+    const reveal = (item, smooth) => {
+      const r = item?.closest(REVEAL);
+      if (r && !r.hasAttribute("data-reveal-own") && !item.matches(":disabled,[aria-disabled=true]")) revealHorizontal(r, item, smooth);
     };
-    const focus = e => reveal(e, false);
+    // Pointer focus precedes click: moving the row at that moment can move the
+    // target away from the pointer. Keyboard focus still reveals immediately.
+    const focus = e => {
+      const item = e.target.closest?.("button, a[href], [role=tab], [role=radio]");
+      if (item?.matches(":focus-visible")) reveal(item, false);
+    };
     const click = (e) => {
       if (moved && e.detail !== 0 && e.target.closest?.(SEL)) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
-      if (e.target.closest?.("button,[role=tab],[role=radio]")) reveal(e, true);
+      const item = e.target.closest?.("button,[role=tab],[role=radio]");
+      // The component keeps ownership of activation. Read the final geometry after
+      // its own click handler has run; never delay navigation or submit twice.
+      if (item) requestAnimationFrame(() => { if (item.isConnected) reveal(item, true); });
     };
     document.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
