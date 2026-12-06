@@ -75,8 +75,9 @@
   color: var(--content-secondary);
 }
 :root:root:root:root .home-rhythm .bx2 .bx2-compare-link {
-  display: inline-block;
-  min-height: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   line-height: 20px;
   text-shadow: none;
   text-decoration-color: var(--border-subtle);
