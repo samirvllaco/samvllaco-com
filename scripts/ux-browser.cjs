@@ -54,6 +54,24 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
             await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
           }
           if (route === "/") {
+            try {
+              const directory = page.locator(".fo-directory");
+              const summary = directory.locator("summary");
+              const links = directory.locator(".foot-map a[href]");
+              if (await directory.getAttribute("open") !== null) throw new Error("Directory must start collapsed");
+              if (await links.count() < 20) throw new Error("Missing server-rendered directory links");
+              if (await links.first().isVisible()) throw new Error("Collapsed links are visible");
+              if (!await directory.locator('a[href="/pricing/"]').count()) throw new Error("Pricing link lost");
+              await summary.focus();
+              await page.keyboard.press("Enter");
+              await links.first().waitFor({ state: "visible" });
+              const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2);
+              if (overflow) throw new Error("Expanded directory overflows viewport");
+              await summary.focus();
+              await page.keyboard.press("Enter");
+              await links.first().waitFor({ state: "hidden" });
+              await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
+            } catch(e) { add("footer-directory", String(e.message)); }
             const rhythm = await page.evaluate(() => {
               const root = document.querySelector(".home-rhythm");
               if (!root) return null;
