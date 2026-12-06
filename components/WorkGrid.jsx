@@ -62,7 +62,7 @@ function FeatCard({ w, feat }) {
       <span className="wk-feat-im">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {feat.img ? (
-          <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.bigW}w`} sizes="(max-width: 900px) 100vw, 720px" width={w.w} height={w.h} alt={w.alt} loading="eager" fetchPriority="high" />
+          <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.w}w`} sizes="(max-width: 900px) 100vw, 720px" width={w.w} height={w.h} alt={w.alt} loading="eager" fetchPriority="high" />
         ) : (
           <img src={`/work/${w.slug}-device.webp?v=1`} srcSet={`/work/${w.slug}-device-1080.webp?v=1 1080w, /work/${w.slug}-device.webp?v=1 1600w`} sizes="(max-width: 900px) 100vw, 720px" width="1600" height="1200" alt={w.alt} loading="eager" fetchPriority="high" />
         )}
