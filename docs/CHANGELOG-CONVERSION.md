@@ -2,6 +2,12 @@
 
 One entry per significant UI, UX, SEO or conversion change: date, what changed, the measured finding behind it (or "assumption"), the expected outcome, and the metric and window that will judge it. Newest first. Evaluate only after enough data (see `.claude/rules/business-intelligence.md`).
 
+## 2026-12-06 Contact and interaction reliability
+- Changed: preserve the visible offer context on desktop, guard against concurrent inquiry submissions, support Home/End and arrow navigation between contact tabs, make the bento AI sphere a keyboard-accessible button, and focus the chat input after the chat becomes available.
+- Finding: the browser integration test timed out on the hidden selected offer at 1440px; the other improvements follow source inspection, not measured conversion data. Anonymous analytics were unavailable in this session.
+- Expected outcome: fewer accidental duplicate inquiries and less friction for visitors using the keyboard or switching between booking and messaging.
+- Judged by: browser regression checks at 390px and 1440px, and directional trends in contact_submitted and booking_submitted after at least 30 days. No conversion lift is claimed.
+
 ## 2026-12-06 Analytics gets page paths and referrers
 - Changed: conversion events now carry the page path (no query) and, on the first view of a visit, the referring site host. Read-only summary endpoint and analytics MCP added.
 - Finding: assumption. Before this, the data had event types and times only, so no page or source could be judged.
