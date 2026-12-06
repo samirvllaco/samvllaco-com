@@ -6329,7 +6329,12 @@ html.on-light:root:root:root .ask-pill svg { fill: #2a2a31; }
 /* About motion (owner, 28 Nov 2026; AboutMotion.jsx sets the values, GSAP eases them) */
 /* 1 The words being read right now turn blue for a moment */
 .ab-text span { transition: opacity .25s linear, color .35s var(--ease-out); }
-.ab-text span.is-now { color: var(--blue-300); }
+.ab-text span.is-now { color: var(--gray-100); }
+@supports (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ab-text span.is-now { background: linear-gradient(110deg, var(--gray-350), var(--white) 35%, var(--gray-200) 50%, var(--white) 65%, var(--gray-350)); background-clip: text; color: transparent; }
+  }
+}
 /* 2 The portrait's layers draw in, left to right, one after another, as --lp goes from 0 to 1 */
 .ap-layers { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .25s var(--ease-out); }
 .ap-l { --k: clamp(0, (var(--lp, 0) - var(--s)) * 8, 1); position: absolute; box-shadow: inset 0 0 0 1.5px var(--alpha-blue-70); border-radius: 2px; clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0); }
@@ -6587,7 +6592,7 @@ html:has(.bw .bw-tab) body:not(:has(.case-fab)) .ask-pill.is-side { --ask-left: 
 :root:root .ab-year { position: relative; justify-items: start; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--r-sm); }
 :root:root .ab-year:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 6px; }
 .ab-year-n { transition: color .25s var(--ease-out); }
-:root:root .ab-year.is-drag .ab-year-n, :root:root .ab-year:focus-visible .ab-year-n { color: var(--blue-300); }
+:root:root .ab-year.is-drag .ab-year-n, :root:root .ab-year:focus-visible .ab-year-n { color: var(--gray-50); }
 .ab-year-hint { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ab-year-hint::before { content: "\2194"; font-size: .875rem; letter-spacing: 0; }
 @media (hover: none) { .ab-year-hint { display: none; } }
@@ -10364,8 +10369,8 @@ body {
 .ab-ticks { position: relative; flex: 1; display: flex; justify-content: space-between; align-items: flex-end; height: 20px; }
 .ab-ticks i { width: 2px; height: 8px; border-radius: 1px; background: var(--alpha-white-20); }
 .ab-ticks i:first-child, .ab-ticks i:nth-last-child(2) { height: 16px; }
-.ab-ticks b { position: absolute; bottom: -4px; left: calc(var(--yp, 1) * (100% - 4px)); width: 4px; height: 24px; border-radius: 2px; background: var(--blue-300); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-300) 20%, transparent); }
-:root:root .ab-year.is-drag .ab-ticks b { box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue-300) 25%, transparent); }
+.ab-ticks b { position: absolute; bottom: -4px; left: calc(var(--yp, 1) * (100% - 4px)); width: 4px; height: 24px; border-radius: 2px; background: linear-gradient(90deg, var(--gray-400), var(--white), var(--gray-300)); box-shadow: 0 0 0 3px var(--alpha-white-12); }
+:root:root .ab-year.is-drag .ab-ticks b { box-shadow: 0 0 0 4px var(--alpha-white-20); }
 @media (hover: none) { :root:root .ab-year-hint { display: inline-flex; } }
 @media (min-width: 1261px) { .ab-ruler { width: min(100%, 320px); } }
 .ab-year-n { order: 0; } .ab-ruler { order: 1; } .ab-year-t { order: 2; } .ab-year-hint { order: 3; } /* the ruler sits right under the number it moves */
@@ -10799,12 +10804,12 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 .bdg-qr-btn { position: relative; perspective: 240px; }
 .bdg-qr { transform-style: preserve-3d; }
 .bdg-qr-fx { position: absolute; inset: -6px; pointer-events: none; }
-.bdg-qr-fx b { position: absolute; width: 12px; height: 12px; opacity: 0; border: 2px solid var(--blue-500); }
+.bdg-qr-fx b { position: absolute; width: 12px; height: 12px; opacity: 0; border: 2px solid var(--gray-400); }
 .bdg-qr-fx b:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 4px; transform-origin: 100% 100%; }
 .bdg-qr-fx b:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 4px; transform-origin: 0 100%; }
 .bdg-qr-fx b:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 4px; transform-origin: 100% 0; }
 .bdg-qr-fx b:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 4px; transform-origin: 0 0; }
-.bdg-qr-fx em { position: absolute; left: 4px; right: 4px; top: 4px; height: 4px; opacity: 0; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--blue-500), transparent); box-shadow: 0 0 8px var(--alpha-blue-60); }
+.bdg-qr-fx em { position: absolute; left: 4px; right: 4px; top: 4px; height: 4px; opacity: 0; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--gray-400), var(--white), var(--gray-300), transparent); box-shadow: 0 0 8px var(--alpha-white-50); }
 
 /* Ask Sam's AI: the bento's liquid-metal ball greets you in the empty chat (owner, 3 Dec 2026: "this should be the liquid
    metal we have in bento"). Same three.js scene (it swells toward the pointer, wobbles, ripples on a click, brightens on
@@ -12732,7 +12737,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 :root:root:root .site-footer { --footer-row-space: 24px; padding-bottom: max(48px, calc(env(safe-area-inset-bottom, 0px) + 32px)); }
 :root:root:root .site-footer .fo-top { padding-bottom: var(--footer-row-space); }
 :root:root:root .site-footer .fo-primary { padding-block: var(--footer-row-space); }
-:root:root:root .site-footer .fo-bottom { padding-top: var(--footer-row-space); padding-bottom: 16px; }
+:root:root:root .site-footer .fo-bottom { padding-top: var(--footer-row-space); padding-bottom: 24px; }
 @media (max-width: 640px) {
   :root:root:root .site-footer { --footer-row-space: 16px; }
   :root:root:root .site-footer .fo-top { gap: 8px; }
