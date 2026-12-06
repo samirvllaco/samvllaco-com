@@ -12390,3 +12390,8 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 /* A video never hides the still until its first playable frame. */
 .hero-show .hs-slide video { opacity: 0; }
 .hero-show .hs-slide video.is-playing { opacity: 1; }
+
+/* The poster owns the layout; the optional clip cannot shift the surrounding page. */
+.case-hero-media { display: block; position: relative; }
+.case-hero .case-hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
+.case-hero .case-hero-media video.is-playing { opacity: 1; }
