@@ -56,6 +56,9 @@ jobs:
           exit 1
       - name: Browser inquiry and booking integration tests
         run: node scripts/ux-flows.cjs
+      - name: Clipped control click and tap regression
+        if: ${{ !cancelled() && steps.serve_site.outcome == 'success' }}
+        run: node scripts/ux-reveal.cjs
       - name: Browser accessibility and screenshot report
         if: ${{ !cancelled() && steps.serve_site.outcome == 'success' }}
         run: UX_STRICT=1 npm run audit:ux
