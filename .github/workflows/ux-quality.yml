@@ -38,6 +38,8 @@ jobs:
         run: |
           mkdir -p artifacts/ux/security
           npm audit --json > artifacts/ux/security/npm-audit.json
+      - name: Validate design tokens before build
+        run: node scripts/ds-css.cjs
       - run: npm run test:ux
       - run: node --test slopscore/test/*.test.js
       - run: npm run build
@@ -46,6 +48,7 @@ jobs:
           npm install --no-save --package-lock=false playwright @axe-core/playwright serve
           npx playwright install --with-deps chromium
       - name: Serve exported site
+        id: serve_site
         run: |
           ./node_modules/.bin/serve out -l 4173 > /tmp/ux-server.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://localhost:4173/ > /dev/null && exit 0; sleep 1; done
@@ -54,10 +57,10 @@ jobs:
       - name: Browser inquiry and booking integration tests
         run: node scripts/ux-flows.cjs
       - name: Browser accessibility and screenshot report
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.serve_site.outcome == 'success' }}
         run: UX_STRICT=1 npm run audit:ux
       - name: Computed design system check
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.serve_site.outcome == 'success' }}
         run: |
           mkdir -p artifacts/ux
           set -o pipefail
