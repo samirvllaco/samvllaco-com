@@ -50,6 +50,24 @@ async function geometry(page) {
           const after=await geometry(page);
           assert(after.controls.every(c => c.left >= -1 && c.right <= after.viewport + 1),"Clipped scrolled header");
           if(width >= 1261) assert(after.edge.some(e => e.name.includes("edge-top") && Number(e.opacity)>0.95),"Top blur not visible after scrolling");
+          if (width === 1440) {
+            const reviews = page.locator(".review-carousel");
+            await reviews.scrollIntoViewIfNeeded();
+            const initial = await reviews.getAttribute("data-active");
+            assert.equal(await reviews.getAttribute("data-running"),null,"Reduced motion must not rotate reviews");
+            await reviews.getByRole("button",{name:"Next review"}).click();
+            await page.waitForFunction(old=>document.querySelector(".review-carousel")?.getAttribute("data-active")!==old,initial);
+            assert.equal(await reviews.locator(".review-slide[aria-hidden='false']").count(),1,"Exactly one review must be exposed");
+            await reviews.getByRole("button",{name:"Previous review"}).click();
+            await page.waitForFunction(old=>document.querySelector(".review-carousel")?.getAttribute("data-active")===old,initial);
+            const sphere = page.getByRole("button",{name:"Ask Sam’s AI",exact:true});
+            await sphere.scrollIntoViewIfNeeded();
+            await page.waitForFunction(()=>document.querySelector(".bx2.is-in"));
+            await page.evaluate(()=>window.addEventListener("ask:open",()=>{document.documentElement.dataset.qaBentoOpened="true";},{once:true}));
+            await sphere.focus();
+            await page.keyboard.press("Enter");
+            await page.waitForFunction(()=>document.documentElement.dataset.qaBentoOpened==="true");
+          }
           report.push({engine:name,width,before,after,passed:true});
         } catch (e) { problems.push({engine:name,width,check:"visual",error:e.message}); }
         finally { if(context) await context.close(); }
