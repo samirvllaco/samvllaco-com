@@ -43,12 +43,13 @@ export default function Services() {
           then SEO and audits, then marketing materials, as four numbered steps that jump to their group. */}
       <header className="case-head ph-std">
         <p className="case-eyebrow">UI/UX design services</p>
-        <h1>UI/UX design, <span className="t2">then built in code</span></h1>
-        <p className="lede">Start with what your product needs today: better UI/UX or a working build. Get a clear scope and fixed price in writing before work begins.</p>
+        <h1>Product UI/UX design. <span className="t2">Development when you need it.</span></h1>
+        <p className="lede">Redesign an existing product, design a new app or website, or bring finished designs into production. Work directly with me, with a clear scope and fixed quote before work begins.</p>
         <div className="btn-row case-cta-row">
-          <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
+          <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
           <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Get a free UX review</Link>
         </div>
+        <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Compare engagement options</Link></p>
       </header>
       <Solutions />
       <ol className="sv-steps" aria-label="How the work runs">
@@ -68,7 +69,7 @@ export default function Services() {
           work"): the same carousel as the home page, every project, then the service groups. */}
       <section id="work" className="stack work svc-work" aria-labelledby="svc-work-h">
         <h2 id="svc-work-h">Selected <span className="t2">work</span></h2>
-        <p className="work-lede">Explore my product design, interfaces and development work.</p>
+        <p className="work-lede">See how I approach real product problems, from the first screen to the finished interface.</p>
         <WorkCarousel items={WORK.map((w) => ({ slug: w.slug, title: w.title, sub: w.sub, alt: w.alt, small: w.small }))} />
         <div className="wc-all"><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">View all work</Link></div>
       </section>
