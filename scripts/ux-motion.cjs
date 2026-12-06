@@ -109,12 +109,13 @@ async function checkMobileBento(page, width) {
     const inside = (a,z) => a.left >= z.left-1 && a.right <= z.right+1 && a.top >= z.top-1 && a.bottom <= z.bottom+1;
     const promise = grid.querySelector(".bx2-a"), socket = promise.querySelector(".bs-socket");
     const cells = [...grid.querySelectorAll(":scope > .bx2-c")];
-    return {count:cells.length,socketInside:inside(b(socket),b(promise)),
+    const compare=grid.querySelector(".bx2-compare"), preview=compare?.querySelector(".cmp");
+    return {count:cells.length,compareFits:!!preview && inside(b(preview),b(compare)),socketInside:inside(b(socket),b(promise)),
       cardsFit:cells.every(cell => inside(b(cell),b(grid))),
       previewsFit:cells.filter(cell=>cell.matches(".bx2-half")).every(cell=>inside(b(cell.querySelector(".bx2-hd")),b(cell))&&inside(b(cell.querySelector(".dp2-card,.bp2-card")),b(cell))&&inside(b(cell.querySelector(".bx2-cap")),b(cell))),
       columns:getComputedStyle(grid).gridTemplateColumns.split(" ").length};
   });
-  assert(info.count===7 && info.socketInside && info.cardsFit && info.previewsFit && info.columns===(width<=719?1:2),"Mobile bento geometry "+width+": "+JSON.stringify(info));
+  assert(info.count===8 && info.compareFits && info.socketInside && info.cardsFit && info.previewsFit && info.columns===(width<=719?1:2),"Mobile bento geometry "+width+": "+JSON.stringify(info));
 }
 async function checkMobileChat(page, name, width) {
   const sphere=page.getByRole("button",{name:"Ask Sam’s AI",exact:true});
