@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { loadPlugins, reduced } from "../lib/motion";
+import { loadPlugins, onLive, reduced } from "../lib/motion";
 
 // Case study motion (owner, 28 Nov 2026: "use GSAP animation on single work as well to reveal work and show them in
 // creative layouts"). The screens sit in even rows (one full, then two pairs of equal height; owner, 29 Nov 2026: "no
@@ -16,7 +16,7 @@ export default function CaseMotion() {
     if (!media.length) return;
     let gone = false, mm = null, batch = [];
     const capOf = (m) => m.parentElement && m.parentElement.querySelector(":scope > figcaption");
-    loadPlugins("ScrollTrigger").then((g) => {
+    const off = onLive(() => loadPlugins("ScrollTrigger").then((g) => {
       if (!g || gone) return;
       const ST = window.ScrollTrigger;
       const wait = media.filter((m) => m.getBoundingClientRect().top > innerHeight * 0.92);
@@ -45,8 +45,8 @@ export default function CaseMotion() {
         });
         return () => frames.forEach((f) => f.classList.remove("is-gs"));
       });
-    });
-    return () => { gone = true; batch.forEach((t) => t.kill()); if (mm) mm.revert(); };
+    }));
+    return () => { gone = true; off(); batch.forEach((t) => t.kill()); if (mm) mm.revert(); };
   }, []);
   return null;
 }
