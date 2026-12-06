@@ -15,6 +15,7 @@ const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Jus
 export default function ContactSwitch({ call, aside }) {
   const [tab, setTab] = useState("call");
   const [offer, setOffer] = useState("");
+  const [intentReady, setIntentReady] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Fractional design partnership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
@@ -23,6 +24,7 @@ export default function ContactSwitch({ call, aside }) {
     if (picked) { setOffer(picked); setTab("message"); }
     if (q.get("contact") === "message") setTab("message");
     else if (q.get("contact") === "call") setTab("call");
+    setIntentReady(true);
   }, []);
   const [moved, setMoved] = useState(false); // the slide plays only after a switch, never on load
   const go = (t) => { setMoved(true); setTab(t); };
@@ -47,10 +49,10 @@ export default function ContactSwitch({ call, aside }) {
   }
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
-    <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`}>
+    <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`} data-intent-ready={intentReady ? "" : undefined}>
       <div className="cs-switch" role="tablist" aria-label="How to reach me">
         {tabs.map(([id, label]) => (
-          <button key={id} type="button" role="tab" id={`cs-tab-${id}`} aria-controls={`cs-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
+          <button key={id} type="button" role="tab" id={`cs-tab-${id}`} aria-controls={`cs-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1} disabled={!intentReady}
             onClick={() => go(id)}
             onKeyDown={(e) => {
               if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
@@ -62,7 +64,7 @@ export default function ContactSwitch({ call, aside }) {
           </button>
         ))}
       </div>
-      {/* Both panels share one cell, so switching never changes the page height: the other one fades and slides away. */}
+      {/* Both panels share one grid cell. The inactive panel is inert and takes no layout space. */}
       <div className="cs-stack">
       <div id="cs-panel-call" role="tabpanel" aria-labelledby="cs-tab-call" className={`cs-pane${tab === "call" ? " is-on" : ""}`} inert={tab !== "call"} aria-hidden={tab !== "call"}>{call}</div>
       <div id="cs-panel-message" role="tabpanel" aria-labelledby="cs-tab-message" className={`cs-pane cs-msg${tab === "message" ? " is-on" : ""}`} inert={tab !== "message"} aria-hidden={tab !== "message"}>
@@ -76,7 +78,7 @@ export default function ContactSwitch({ call, aside }) {
           </div>
         ) : (
           <form className="fa-form" onSubmit={submit}>
-            {offer ? <p className="fa-small">Interested in: <b>{offer}</b></p> : null}
+            {offer ? <p className="fa-small" data-contact-offer="">Interested in: <b>{offer}</b></p> : null}
             <div className="fa-grid">
               <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
               <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
