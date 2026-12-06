@@ -218,14 +218,14 @@ export default function AskSam() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !show) return;
     input.current?.focus();
     const key = (e) => { if (e.key === "Escape") shut(true); };
     const out = (e) => { if (panel.current && !panel.current.contains(e.target) && !pill.current?.contains(e.target)) shut(false); };
     window.addEventListener("keydown", key);
     document.addEventListener("pointerdown", out);
     return () => { window.removeEventListener("keydown", key); document.removeEventListener("pointerdown", out); };
-  }, [open]);
+  }, [open, show]);
 
   useEffect(() => {
     if (!open || text) return;
