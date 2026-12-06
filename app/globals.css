@@ -12448,8 +12448,6 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 .cmp.is-drag .cmp-before, .cmp.is-drag .cmp-bar, .cmp.is-drag .cmp-knob { transition: none; }
 .cmp-tag { position: absolute; top: 12px; padding: 4px 8px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--page) 72%, transparent); color: var(--gray-100); font-size: .75rem; line-height: 1rem; pointer-events: none; }
 .cmp-l { left: 12px; } .cmp-r { right: 12px; }
-.cmp-cell { display: grid; place-items: center; margin-top: auto; padding: 24px 0 0; }
-.cmp-cell .cmp { width: 256px; max-width: 100%; -webkit-mask-image: linear-gradient(to bottom, black 84%, transparent); mask-image: linear-gradient(to bottom, black 84%, transparent); }
 @media (prefers-reduced-motion: reduce) { .cmp-before, .cmp-bar, .cmp-knob { transition: none; } }
 .case-compare .cmp { width: min(100%, 360px); }
 @media (min-width: 900px) { .case-compare { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 48px; align-items: start; } .case-compare > h2, .case-compare > p { grid-column: 1; } .case-compare .cmp { grid-column: 2; grid-row: 1 / span 3; } }
