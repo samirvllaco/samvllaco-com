@@ -417,3 +417,15 @@ test("sitewide motion follows client navigation and public UI audits use generat
   assert.match(audit, /\[390,1440\]/);
   assert.match(audit, /checks\.length!==report\.expected/);
 });
+
+
+test("shared process scenes and form focus remain safe across route changes", () => {
+  const scene = read("components/HxPlay.jsx"), focus = read("components/FormFocus.jsx");
+  assert.match(scene, /const pathname = usePathname\(\)/);
+  assert.match(scene, /\}, \[pathname\]\)/);
+  assert.match(scene, /abort\.abort\(\)/);
+  assert.match(scene, /signal: abort\.signal/);
+  assert.match(scene, /Math\.min\(di, days\.length - 1\)/);
+  assert.match(focus, /document\.activeElement !== initial/);
+  assert.match(focus, /behavior: reduced\(\) \? "instant" : "smooth"/);
+});
