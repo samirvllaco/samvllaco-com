@@ -55,8 +55,17 @@ export default function HeroShow({ items: LIST }) {
   }, [i, live, seen, visible, paused, focused]);
 
   const w = LIST[i];
-  const next = () => { if (seen && visible && !paused && !focused) setI(v => (v + 1) % LIST.length); };
-  const move = delta => { setPaused(true); setWait(false); setI(v => (v + delta + LIST.length) % LIST.length); };
+  // Remember a completed progress cycle even if focus or visibility changes on its last frame.
+  // An animationend event only fires once; dropping it would leave the preview frozen until manual navigation.
+  const [cycleComplete, setCycleComplete] = useState(false);
+  const rotating = live && seen && visible && !paused && !focused;
+  useEffect(() => {
+    if (!cycleComplete || !rotating) return;
+    setCycleComplete(false);
+    setI(v => (v + 1) % LIST.length);
+  }, [cycleComplete, rotating, LIST.length]);
+  const next = () => setCycleComplete(true);
+  const move = delta => { setCycleComplete(false); setPaused(true); setWait(false); setI(v => (v + delta + LIST.length) % LIST.length); };
   return (
     <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && visible && !paused && !focused ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
       <div className="hs-canvas">
