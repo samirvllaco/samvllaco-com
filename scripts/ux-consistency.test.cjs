@@ -196,3 +196,14 @@ test("contact inquiry places required message first and validates URL intent", (
   assert.match(source, /disabled=\{!intentReady\}/);
   assert.match(source, /focus\(\{ preventScroll: true \}\)/);
 });
+
+
+test("outcome graphs own their layout row and every method state reserves space", () => {
+  const styles = read("app/globals.css"), source = read("components/Fixes.jsx");
+  assert.match(styles, /\.fx-chart \{ position: relative; align-self: stretch;/);
+  assert.match(styles, /\.fx-out \{[^}]*grid-template-rows: auto auto minmax\(168px, 1fr\)/);
+  assert.match(source, /className="fx-methods"/);
+  assert.match(source, /className="fx-how fx-ghost"/);
+  assert.match(source, /if \(!live \|\| held \|\| reduced\(\)\) return;/);
+  assert.match(read("scripts/ux-motion.cjs"), /checkFixesGeometry/);
+});
