@@ -338,3 +338,13 @@ test("outcome controls respect manual selection and proof shows fractional ratin
   assert.match(read("app/services/page.jsx"), /Explore design membership/);
   assert.match(read("components/PageHead.jsx"), /<h1>/);
 });
+
+test("comparison preview and focus use shared dimensions and user-controlled motion", () => {
+  const ui = read("components/CompareSlider.jsx");
+  assert.match(ui, /onFocus=\{interact\}/);
+  assert.match(ui, /onLostPointerCapture=\{up\}/);
+  assert.match(ui, /entry\.intersectionRatio >= 0\.6/);
+  assert.match(ui, /!touched\.current && seen && !document\.hidden && !mq\.matches/);
+  assert.match(read("app/bento-chrome.css"), /\.bx2-comparison\.cmp-wrap \{ width: min\(100%, 224px\)/);
+  assert.match(read("app/globals.css"), /\.cmp-knob:focus-visible \{ outline: 3px solid var\(--blue-300\); outline-offset: -4px/);
+});
