@@ -62,9 +62,11 @@ async function geometry(page) {
             await page.waitForFunction(old=>document.querySelector(".review-carousel")?.getAttribute("data-active")===old,initial);
             const gauge = page.getByRole("slider",{name:"Years in design"});
             await gauge.scrollIntoViewIfNeeded();
+            await page.locator(".bg-gauge[data-gauge-ready]").waitFor({state:"visible"});
             await gauge.focus();
             await page.keyboard.press("Home");
             await page.waitForFunction(()=>{const el=document.querySelector(".bg-gauge");return el?.getAttribute("aria-valuenow")===el?.getAttribute("aria-valuemin");});
+            assert.equal(await gauge.locator(".bg-year").textContent(),await gauge.getAttribute("aria-valuemin"),"Visible gauge year must follow keyboard input");
             await page.keyboard.press("End");
             await page.waitForFunction(()=>{const el=document.querySelector(".bg-gauge");return el?.getAttribute("aria-valuenow")===el?.getAttribute("aria-valuemax");});
             const sphere = page.getByRole("button",{name:"Ask Sam’s AI",exact:true});
