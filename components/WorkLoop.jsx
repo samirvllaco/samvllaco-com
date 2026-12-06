@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import FollowTag from "./FollowTag";
 import CardGo from "./CardGo";
 import WorkBadge from "./WorkBadge";
@@ -13,16 +13,29 @@ import WorkBadge from "./WorkBadge";
 export default function WorkLoop({ items }) {
   const track = useRef(null);
   const n = items.length;
+  const [expanded, setExpanded] = useState(false);
+  const initialScroll = useRef(0);
   useEffect(() => {
     const t = track.current;
-    if (!t || n < 2) return undefined;
+    if (!t || n < 2 || expanded) return;
+    const expand = () => { initialScroll.current = t.scrollLeft; setExpanded(true); };
+    if (!("IntersectionObserver" in window)) { expand(); return; }
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); expand(); }
+    }, { rootMargin: "300px 0px" });
+    io.observe(t);
+    return () => io.disconnect();
+  }, [n, expanded]);
+  useLayoutEffect(() => {
+    const t = track.current;
+    if (!t || n < 2 || !expanded) return undefined;
     // Set up when the row nears the screen, not on load: reading its widths and moving the scroll forced a layout while the
     // first screen was still hydrating (speed pass, 6 Dec 2026). Before that it simply shows its first copy.
     let stop = () => {};
     const init = () => {
       const span = () => (t.children[n] ? t.children[n].offsetLeft - t.children[0].offsetLeft : 0);
       // Start on the middle copy so the row can move both ways from the first frame.
-      const s = span(); if (s) t.scrollLeft = s;
+      const s = span(); if (s) t.scrollLeft = s + initialScroll.current;
       const wrap = () => {
         if (t.matches(":focus-within")) return;
         const w = span(); if (!w) return;
@@ -41,19 +54,17 @@ export default function WorkLoop({ items }) {
       ro?.observe(t);
       stop = () => { ro?.disconnect(); t.removeEventListener("scroll", wrap); };
     };
-    if (typeof IntersectionObserver === "undefined") { init(); return () => stop(); }
-    const io = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) { io.disconnect(); init(); } }, { rootMargin: "300px 0px" });
-    io.observe(t);
-    return () => { io.disconnect(); stop(); };
-  }, [n]);
+    init();
+    return () => stop();
+  }, [n, expanded]);
 
-  const all = n > 1 ? [...items, ...items, ...items] : items;
+  const all = expanded && n > 1 ? [...items, ...items, ...items] : items;
   return (
     <ul className="wl" ref={track} data-drag="" aria-label="Work">
       {all.map((o, i) => {
-        const copy = n > 1 && (i < n || i >= 2 * n); // only the middle copy is read out and focusable
+        const copy = expanded && n > 1 && (i < n || i >= 2 * n); // only the middle copy is read out and focusable
         return (
-          <li key={`${o.slug}-${i}`} aria-hidden={copy || undefined}>
+          <li key={`${o.slug}-${!expanded && n > 1 ? i + n : i}`} aria-hidden={copy || undefined}>
             <Link prefetch={false} href={`/work/${o.slug}/`} className="work-card" tabIndex={copy ? -1 : undefined} draggable={false}>
               <span className="work-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

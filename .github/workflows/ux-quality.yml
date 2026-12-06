@@ -21,8 +21,9 @@ permissions:
   contents: read
 concurrency:
   group: ux-quality-${{ github.ref }}
-  # Finish main-branch evidence even when new commits arrive; PR runs can be superseded.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Verify the current revision rather than keeping a queue of obsolete builds.
+  # PR and main refs remain isolated; the newest run still executes every gate.
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest

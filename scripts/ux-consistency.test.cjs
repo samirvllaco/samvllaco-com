@@ -466,3 +466,28 @@ test("work intro uses the shared heading and lede without one-off verb chips", (
   assert.match(work, /<WorkLoop items=\{ITEMS\}/);
   assert.match(work, /<span className="t2">sign-up<\/span>/);
 });
+
+
+test("release verification checks every public smoke route during edge propagation", () => {
+  const workflow = read(".github/workflows/production-verification.yml");
+  assert.match(workflow, /const results = await Promise.all\(routes.map\(check\)\)/);
+  assert.match(workflow, /revision === expected/);
+  assert.match(workflow, /if \(!matched\) throw new Error/);
+  assert.match(workflow, /html.includes\('id="main"'\)/);
+});
+
+test("startup work is reduced without removing portfolio content or chrome motion", () => {
+  const sections = read("components/SectionColors.jsx"), loop = read("components/WorkLoop.jsx"), layout = read("app/layout.jsx");
+  assert.match(sections, /const rects = new Map\(els.map/);
+  assert.match(sections, /const foot = rects.get\(b\).bottom/);
+  assert.match(loop, /const all = expanded && n > 1/);
+  assert.match(loop, /initialScroll.current/);
+  assert.match(layout, /min-width: 768px\) and \(pointer: fine\)/);
+  assert.match(layout, /h.classList.add\("intro-css","intro-out"\)/);
+});
+
+
+test("hero review link accessible name contains the visible rating and review count", () => {
+  const hero = read("components/HeroReviews.jsx");
+  assert.match(hero, /aria-label=\{\x60\$\{PUBLIC_PROOF.rating\} \$\{PUBLIC_PROOF.reviewCount\} reviews \$\{services \? "of my design services" : "worldwide"\}/);
+});
