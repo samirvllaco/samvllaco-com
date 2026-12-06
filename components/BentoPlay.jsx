@@ -18,7 +18,7 @@ export function DesignPlay() {
   const [sel, setSel] = useState("btn");
   const [radius, setRadius] = useState(20);
   useEffect(() => {
-    const sync = e => setRadius(e.detail.radius);
+    const sync = e => { if (!STEPS.includes(e.detail?.radius)) return; setRadius(e.detail.radius); touched.current = true; setSel("btn"); };
     window.addEventListener("sv:bento-radius", sync);
     return () => window.removeEventListener("sv:bento-radius", sync);
   }, []);
@@ -57,7 +57,7 @@ export function DesignPlay() {
     const play = () => {
       if (done || !seen || !live) return;
       done = true;
-      [["title", 0], ["input", 700], ["btn", 1400]].forEach(([id, ms]) => timers.push(setTimeout(() => { if (!touched.current) setSel(id); }, ms + 300)));
+      [["title", 0], ["input", 700], ["btn", 1400]].forEach(([id, ms]) => timers.push(setTimeout(() => { if (!touched.current && seen && !document.hidden) setSel(id); }, ms + 300)));
     };
     const off1 = watch(r, (on) => { seen = on; play(); }, { threshold: 0.5 });
     const off2 = onLive(() => { live = true; play(); });
@@ -70,7 +70,7 @@ export function DesignPlay() {
       <div className="dp2-card">
         {PARTS.map((p) => (
           <button key={p.id} type="button" className={`dp2-${p.id}${sel === p.id ? " is-sel" : ""}`} data-part={p.id} style={p.id === "btn" ? { borderRadius: radius } : undefined} aria-pressed={sel === p.id}
-            aria-label={p.id === "input" ? "you@company.com, select input layer" : p.id === "btn" ? "Continue, select button layer" : "Select heading layer"} onPointerEnter={() => pick(p.id)} onFocus={() => pick(p.id)} onClick={() => pick(p.id)}>
+            aria-label={p.id === "input" ? "you@company.com, select input layer" : p.id === "btn" ? "Continue, select button layer" : "Select heading layer"} onPointerEnter={e => { if (e.pointerType === "mouse") pick(p.id); }} onFocus={() => pick(p.id)} onClick={() => pick(p.id)}>
             {p.id === "title" ? <><i /><i /></> : p.id === "input" ? <span>you@company.com</span> : <span>Continue</span>}
           </button>
         ))}
@@ -105,7 +105,7 @@ export function BuildPlay() {
     window.addEventListener("sv:bento-layer", sync);
     return () => window.removeEventListener("sv:bento-layer", sync);
   }, []);
-  const changeRadius = value => { setR(value); window.dispatchEvent(new CustomEvent("sv:bento-radius", { detail: { radius: value } })); };
+  const changeRadius = value => { setR(value); setLayer("btn"); window.dispatchEvent(new CustomEvent("sv:bento-radius", { detail: { radius: value } })); };
   const px = 16, side = Math.round((px + r * 0.215) / 4) * 4;
   return (
     // In a card like Design's (owner /polish, 4 Dec 2026: "put it inside the card to better elaborate the radius rule"):
