@@ -12610,3 +12610,44 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   :root:root .fx-by .hero2-btn { min-height: 56px; max-width: 100%; height: auto; white-space: normal; }
   :root:root .fx-by .hero2-btn svg { flex: none; }
 }
+
+/* Quiet portfolio footer and engagement overview. The complete directory stays
+   in the server-rendered HTML inside a native, keyboard-operable disclosure. */
+:root:root:root .site-footer .fo-primary {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-block: 16px; min-width: 0;
+}
+.fo-primary-pages, .fo-primary-social { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+:root:root .fo-primary a { display: inline-flex; align-items: center; min-height: 44px; color: var(--content-secondary); text-decoration: none; }
+:root:root .fo-primary a:hover { color: var(--content-primary); }
+.fo-primary-social { gap: 4px; }
+:root:root .fo-primary-social a { width: 44px; justify-content: center; border-radius: var(--r-sm); }
+.fo-primary-social svg { width: 20px; height: 20px; fill: currentColor; }
+:root:root:root .site-footer .fo-body .fo-right { padding: 0; gap: 0; border: 0; }
+.fo-directory { min-width: 0; border-top: 1px solid var(--fo-line); }
+.fo-directory > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 44px; padding-block: 12px; list-style: none;
+  cursor: pointer; color: var(--content-secondary); font-size: .875rem;
+}
+.fo-directory > summary::-webkit-details-marker { display: none; }
+.fo-directory > summary svg { width: 20px; height: 20px; flex: none; transition: transform .2s var(--ease-out); }
+.fo-directory[open] > summary svg { transform: rotate(180deg); }
+.fo-directory > summary:hover { color: var(--content-primary); }
+.fo-directory > summary:focus-visible, .fo-primary a:focus-visible { outline: 2px solid var(--action-primary); outline-offset: -2px; }
+:root:root:root .site-footer .fo-directory > .fo-cols { margin: 0; padding: 24px 0; border: 0; }
+:root:root:root .site-footer .fo-directory .fo-ai-row { margin: 0; padding: 16px 0 24px; border-top: 1px solid var(--fo-line); }
+:root:root .fo-bottom .foot-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+:root:root .fo-bottom .foot-links > a { display: inline-flex; align-items: center; min-height: 44px; }
+:root:root:root:root .home-rhythm .engagement-compact .engagement-simple {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; padding: 0;
+}
+.engagement-simple li { min-width: 0; display: grid; align-content: start; gap: 8px; padding: 16px; border-top: 1px solid var(--border-subtle); }
+.engagement-simple h3 { margin: 0; font-size: 1.25rem; line-height: 28px; font-weight: 500; }
+.engagement-simple p { margin: 0; color: var(--content-secondary); line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  :root:root:root:root .home-rhythm .engagement-compact .engagement-simple { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .engagement-simple li { padding: 16px 0; }
+  .fo-primary-pages { gap: 4px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .fo-directory > summary svg { transition: none; } }
