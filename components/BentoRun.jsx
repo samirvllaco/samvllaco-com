@@ -100,6 +100,44 @@ export default function BentoRun({ at }) {
       ro.observe(dc);
       offs.push(() => ro.disconnect());
     }
+    // Reduced motion still keeps the experience gauge interactive; only the animated sweep is disabled.
+    if (still) {
+      const gauge = sec.querySelector(".bg-gauge");
+      if (gauge) {
+        const needle = gauge.querySelector(".bg-needle");
+        const yearEl = gauge.querySelector(".bg-year"), factEl = gauge.querySelector(".bg-fact");
+        const svg = gauge.querySelector("svg");
+        let year = LAST_YEAR;
+        const setYear = value => {
+          year = Math.max(FIRST_YEAR, Math.min(LAST_YEAR, value));
+          const angle = (year - FIRST_YEAR) / (LAST_YEAR - FIRST_YEAR) * 180 - 90;
+          needle?.setAttribute("transform", `rotate(${angle} 110 108)`);
+          if (yearEl) yearEl.textContent = year;
+          if (factEl) factEl.textContent = factOf(year);
+          gauge.setAttribute("aria-valuenow", year);
+          gauge.setAttribute("aria-valuetext", `${year}: ${factOf(year)}`);
+        };
+        const key = e => {
+          const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+          if (!d && e.key !== "Home" && e.key !== "End") return;
+          e.preventDefault();
+          setYear(e.key === "Home" ? FIRST_YEAR : e.key === "End" ? LAST_YEAR : year + d);
+        };
+        const point = e => {
+          if (!svg) return;
+          const r = svg.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          let angle = Math.atan2(e.clientY - r.top - r.height * 108 / 112, e.clientX - r.left - r.width / 2) * 180 / Math.PI;
+          if (angle > 0) angle = angle > 90 ? -180 : 0;
+          setYear(Math.round(FIRST_YEAR + (angle + 180) / 180 * (LAST_YEAR - FIRST_YEAR)));
+        };
+        gauge.addEventListener("keydown", key);
+        gauge.addEventListener("pointerdown", point);
+        const move = e => { if (e.pointerType === "mouse" || e.buttons === 1) point(e); };
+        gauge.addEventListener("pointermove", move);
+        offs.push(() => { gauge.removeEventListener("keydown", key); gauge.removeEventListener("pointerdown", point); gauge.removeEventListener("pointermove", move); });
+      }
+    }
     if (!still) {
       let gone = false;
       offs.push(() => { gone = true; });
