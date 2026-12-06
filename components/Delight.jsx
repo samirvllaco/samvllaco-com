@@ -67,14 +67,21 @@ export default function Delight() {
     // and a second entrance on the same title made people wait twice (owner, 1 Dec 2026, /choreograph "do all").
     // Siblings follow on a wave whose gaps shrink (0, 90, 160, 210, 240...), never an even beat.
     const AUTO = "main section > p, main details, main .card, .eb article, .eb-steps > div, .eb-pages img, .eb-offer, .eb-author, .eb-faq > div, .eb-tools, .ab-wrap section, .trust, .hw-start > li, .hw-grid > li, .hw-steps > li, .fx-row, .pn-cards > li";
-    const tag = () => document.querySelectorAll(AUTO).forEach((e) => {
-      if (e.dataset.rv || e.hasAttribute("data-reveal") || e.closest("[data-reveal], [data-choreo], .site-footer, .site-header")) return; // the home page runs its own choreography (HomeChoreo)
-      e.dataset.rv = "1";
-      if (e.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-      const sibs = e.parentElement ? Array.from(e.parentElement.children).filter((c) => c.matches(AUTO)) : [];
-      e.style.setProperty("--rd", `${WAVE[Math.min(Math.max(sibs.indexOf(e), 0), WAVE.length - 1)]}ms`);
-      e.setAttribute("data-reveal", "auto");
-    });
+    const tag = () => {
+      // Batch geometry reads before any attributes/styles are written. On
+      // content-heavy pages, interleaving these forced repeated synchronous layouts.
+      const candidates = [...document.querySelectorAll(AUTO)].filter(e =>
+        !e.dataset.rv && !e.hasAttribute("data-reveal") && !e.closest("[data-reveal], [data-choreo], .site-footer, .site-header"));
+      const positions = candidates.map(e => [e, e.getBoundingClientRect().top]);
+      const fold = window.innerHeight * 0.92;
+      positions.forEach(([e, top]) => {
+        e.dataset.rv = "1";
+        if (top < fold || e.closest("[data-reveal]")) return;
+        const sibs = e.parentElement ? Array.from(e.parentElement.children).filter(c => c.matches(AUTO)) : [];
+        e.style.setProperty("--rd", `${WAVE[Math.min(Math.max(sibs.indexOf(e), 0), WAVE.length - 1)]}ms`);
+        e.setAttribute("data-reveal", "auto");
+      });
+    };
     const scan = () => { tag(); document.querySelectorAll("[data-reveal]:not(.is-shown)").forEach((e) => { if (!seen.has(e)) { seen.add(e); io.observe(e); } }); };
     scan();
     let queued = false;
