@@ -12055,7 +12055,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .site-footer:has(.wall) .wall { position: relative; z-index: 1; }
 .site-footer:has(.wall) > .wrap { position: relative; z-index: 2; isolation: isolate; }
 :root:root:root .site-footer:has(.wall) > .wrap::after {
-  top: 0; bottom: 0; width: 100vw; height: auto; max-width: none;
+  display: block; top: 0; bottom: 0; width: 100vw; height: auto; max-width: none;
   background: var(--bg); z-index: -1; pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) { html.js .site-footer.fp-on:has(.wall) > .wrap { translate: none; } }
@@ -12724,4 +12724,16 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   .membership-card { padding:16px; gap:16px; }
   .membership-masthead { padding:12px; }
   .membership-card .engagement-price b { font-size:2.5rem; line-height:48px; }
+}
+
+
+/* Compact footer navigation: equal spacing on both sides of each divider.
+   Keep a single bottom reserve for the fixed controls, including safe areas. */
+:root:root:root .site-footer { --footer-row-space: 24px; padding-bottom: max(48px, calc(env(safe-area-inset-bottom, 0px) + 32px)); }
+:root:root:root .site-footer .fo-top { padding-bottom: var(--footer-row-space); }
+:root:root:root .site-footer .fo-primary { padding-block: var(--footer-row-space); }
+:root:root:root .site-footer .fo-bottom { padding-top: var(--footer-row-space); padding-bottom: 16px; }
+@media (max-width: 640px) {
+  :root:root:root .site-footer { --footer-row-space: 16px; }
+  :root:root:root .site-footer .fo-top { gap: 8px; }
 }
