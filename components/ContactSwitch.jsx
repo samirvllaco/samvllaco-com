@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
 import { BUDGETS } from "../lib/plans";
 import Swap from "./Swap";
@@ -28,13 +28,16 @@ export default function ContactSwitch({ call, aside }) {
   const [state, setState] = useState("idle");
   const [err, setErr] = useState("");
   const [sentTo, setSentTo] = useState("");
+  const submitting = useRef(false);
   async function submit(e) {
     e.preventDefault();
+    if (submitting.current) return;
     const fd = new FormData(e.currentTarget);
     const body = Object.fromEntries(fd.entries());
     body.needs = fd.getAll("needs");
     if (String(body.message || "").trim().length < 10) { setErr("Tell me a little more, a sentence or two."); setState("error"); return; }
     if (offer) body.message = `Interested in: ${offer}\n\n${body.message}`;
+    submitting.current = true;
     setState("sending"); setErr("");
     try {
       const r = await fetch("/api/message", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -43,6 +46,7 @@ export default function ContactSwitch({ call, aside }) {
       setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "message" ? "Tell me a little more, a sentence or two." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
       setState("error");
     } catch { setErr("fallback"); setState("error"); }
+    finally { submitting.current = false; }
   }
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
@@ -51,7 +55,11 @@ export default function ContactSwitch({ call, aside }) {
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`cs-tab-${id}`} aria-controls={`cs-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
             onClick={() => go(id)}
-            onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = id === "call" ? "message" : "call"; go(n); document.getElementById(`cs-tab-${n}`)?.focus(); } }}>
+            onKeyDown={(e) => {
+              const n = e.key === "Home" ? "call" : e.key === "End" ? "message" : e.key === "ArrowRight" || e.key === "ArrowLeft" ? (id === "call" ? "message" : "call") : null;
+              if (!n) return;
+              e.preventDefault(); go(n); document.getElementById(`cs-tab-${n}`)?.focus();
+            }}>
             {label}
           </button>
         ))}
