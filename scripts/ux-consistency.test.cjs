@@ -232,3 +232,15 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
   assert.match(play, /seen && live && !document\.hidden && !touched\.current && !reduced\(\)/);
   assert.match(play, /r\.addEventListener\("focusin", cancel\)/);
 });
+
+test("shared spacing roles cannot collide with the compact media card inset", () => {
+  const css = read("app/globals.css");
+  const declarations = name => [...css.matchAll(new RegExp(name + ":\\s*([^;{}]+);", "g"))].map(m => m[1].trim());
+  assert.deepEqual(declarations("--card-pad"), ["24px", "16px"]);
+  assert.deepEqual(declarations("--card-pad-media"), ["12px"]);
+  assert.deepEqual(declarations("--gap-intro"), ["8px", "var(--home-heading-space)"]);
+  assert.deepEqual(declarations("--gap-grid"), ["16px", "var(--home-card-gap)"]);
+  assert.match(css, /--home-card-pad: var\(--card-pad\)/);
+  assert.match(css, /padding: var\(--card-pad-media\)/);
+  assert.match(read("scripts/ux-motion.cjs"), /checkSharedSpacing/);
+});
