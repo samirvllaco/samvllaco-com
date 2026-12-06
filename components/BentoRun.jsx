@@ -75,7 +75,7 @@ export default function BentoRun({ at }) {
     // and unique"): the grid starts zoomed in on the first few clients as big dots and zooms out to all 573 while the
     // number counts; every dot has its own shade of the blue. Dot 574 is "you", a link to book a call (Bento.jsx).
     const dot = { w: 0, h: 0, dpr: 1, ctx: dc ? dc.getContext("2d") : null, p: 1, wave: -1, z: 1 };
-    const shade = (n) => { const u = ((n * 2654435761) >>> 0) % 1000 / 1000; return `hsl(223 100% ${(64 + u * 14).toFixed(1)}%)`; };
+    const shade = (n) => { const u = ((n * 2654435761) >>> 0) % 1000 / 1000; return `hsl(0 0% ${(57 + u * 23).toFixed(1)}%)`; };
     const fitDots = () => { if (!dc) return; dot.dpr = Math.min(2, window.devicePixelRatio || 1); dot.w = dc.clientWidth; dot.h = dc.clientHeight; dc.width = Math.round(dot.w * dot.dpr); dc.height = Math.round(dot.h * dot.dpr); };
     const paintDots = () => {
       const { ctx, w, h, dpr } = dot;
@@ -89,7 +89,7 @@ export default function BentoRun({ at }) {
         if (x - r > w || y - r > h) continue;
         const t = (c / COLS) * 0.85 + (rw / ROWS) * 0.15, near = Math.abs(dot.wave - t);
         let fill = n < CLIENTS ? shade(n) : "rgba(255,255,255,.14)", rr = r;
-        if (n < CLIENTS && near < 0.04) { fill = "#d8f0ff"; rr = r * (1.35 - near * 8); }
+        if (n < CLIENTS && near < 0.04) { fill = "#f5f5f5"; rr = r * (1.35 - near * 8); }
         ctx.fillStyle = fill;
         ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
       }
@@ -182,7 +182,7 @@ export default function BentoRun({ at }) {
           const needle = gauge.querySelector(".bg-needle"), halo = gauge.querySelector(".bg-halo"), tip = needle.querySelector("circle"), grad = gauge.querySelector("#bg-glow");
           const yearEl = gauge.querySelector(".bg-year"), factEl = gauge.querySelector(".bg-fact"), cap = gauge.querySelector(".bg-cap");
           const SPAN = LAST_YEAR - FIRST_YEAR, rotOf = (y) => ((y - FIRST_YEAR) / SPAN) * 180 - 90;
-          const DIM = "rgba(255,255,255,0.16)", state = ticks.map(() => "");
+          const DIM = "rgba(255,255,255,0.16)", activeInk = getComputedStyle(sec).getPropertyValue("--gray-350").trim(), state = ticks.map(() => "");
           let shown = LAST_YEAR, ready = false;
           g.set(ticks, { stroke: DIM }); g.set(glows, { opacity: 0 }); g.set(halo, { opacity: 0 });
           g.set(needle, { rotation: -90, svgOrigin: "110 108" });
@@ -199,13 +199,13 @@ export default function BentoRun({ at }) {
               const s2 = k === act ? "hot" : (k / 26) * 180 - 90 <= a + 0.5 ? "on" : "off";
               if (s2 === state[k]) return;
               state[k] = s2;
-              g.to(tk, { stroke: s2 === "hot" ? "#ffffff" : s2 === "on" ? "#6d97ff" : DIM, duration: 0.25, overwrite: true });
+              g.to(tk, { stroke: s2 === "hot" ? "#ffffff" : s2 === "on" ? activeInk : DIM, duration: 0.25, overwrite: true });
               g.to(glows[k], { opacity: s2 === "hot" ? 1 : s2 === "on" ? 0.55 : 0, duration: 0.3, overwrite: true });
             });
             if (grad) grad.setAttribute("cx", `${(8 + t * 84).toFixed(1)}%`);
             show(Math.round(FIRST_YEAR + t * SPAN));
           };
-          const turn = g.quickTo(needle, "rotation", { duration: 0.55, ease: "power3.out", onUpdate: light });
+          const turn = g.quickTo(needle, "rotation", { duration: 0.7, ease: "power3.out", onUpdate: light });
           const go = (y) => { y = Math.max(FIRST_YEAR, Math.min(LAST_YEAR, y)); turn(rotOf(y)); };
           let back = 0;
           const yearAt = (e) => {
@@ -236,7 +236,7 @@ export default function BentoRun({ at }) {
             g.set(needle, { rotation: -90, svgOrigin: "110 108" });
             light(); shown = 0;
             sweepTl = g.timeline({ onComplete: () => { ready = true; } })
-              .to(needle, { rotation: 90, svgOrigin: "110 108", duration: 2.4, ease: "power2.inOut", onUpdate: light })
+              .to(needle, { rotation: 90, svgOrigin: "110 108", duration: 2.8, ease: "power2.inOut", onUpdate: light })
               .to(halo, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0.3)
               .fromTo(tip, { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.8, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, ">-0.1");
             tls.push(sweepTl);
@@ -272,7 +272,7 @@ export default function BentoRun({ at }) {
           const off = watch(dc, (on) => {
             if (!on) return; off();
             zoom(() => {
-              shimmer = g.timeline({ repeat: -1, repeatDelay: 5, paused: true }).fromTo(dot, { wave: -0.1 }, { wave: 1.15, duration: 1.6, ease: "none", onUpdate: paintDots, onComplete: () => { dot.wave = -1; paintDots(); } });
+              shimmer = g.timeline({ repeat: -1, repeatDelay: 5, paused: true }).fromTo(dot, { wave: -0.1 }, { wave: 1.15, duration: 2.8, ease: "sine.inOut", onUpdate: paintDots, onComplete: () => { dot.wave = -1; paintDots(); } });
               tls.push(shimmer);
               let v = true, lv = false;
               const sync = () => { if (v && lv) shimmer.play(); else shimmer.pause(); };
