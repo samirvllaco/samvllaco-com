@@ -45,7 +45,7 @@ export default function CompareSlider({ before, after, width, height, beforeAlt,
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="cmp-img cmp-before" src={before} width={width} height={height} alt={beforeAlt} loading="lazy" decoding="async" draggable="false" />
       <span className="cmp-bar" aria-hidden="true" />
-      <button type="button" className="cmp-knob" role="slider" aria-label="Compare before and after" aria-orientation="horizontal" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p} aria-valuetext={p > 50 ? `${p}% before` : p < 50 ? `${100 - p}% after` : "Half before, half after"} onKeyDown={key}>
+      <button type="button" className="sd-btn cmp-knob" role="slider" aria-label="Compare before and after" aria-orientation="horizontal" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p} aria-valuetext={p > 50 ? `${p}% before` : p < 50 ? `${100 - p}% after` : "Half before, half after"} onKeyDown={key}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
     </div>
