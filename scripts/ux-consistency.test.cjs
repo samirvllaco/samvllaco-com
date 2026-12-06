@@ -141,7 +141,7 @@ test("menu current location and hover use distinct shared states", () => {
   assert.match(read("components/MegaShell.jsx"), /"mega-services": \["\/services\/", "\/pricing\/"\]/);
 });
 
-test("client proof keeps full quotes, one active review, and separate neutral local time", () => {
+test("client proof keeps full quotes, one active review, and neutral local time in the original card", () => {
   const s = read("components/Testimonials.jsx");
   assert.match(s, /<blockquote>“\{item.quote\}”<\/blockquote>/);
   assert.match(s, /active=\{i===active\}/);
@@ -150,7 +150,8 @@ test("client proof keeps full quotes, one active review, and separate neutral lo
   assert.match(s, /prefers-reduced-motion/);
   assert.match(s, /Pause reviews/);
   assert.doesNotMatch(s, /proof-more|proof-editorial|proof-grid|proof-reasons/);
-  assert.match(s, /className="bx-sec review-timezone"/);
+  assert.match(s, /<section className="bx-sec client-proof review-section" id="reviews"[\s\S]*className="proof-world review-timezone"[\s\S]*<DotGlobe \/>[\s\S]*<\/section>/);
+  assert.doesNotMatch(s, /<section[^>]*review-timezone/);
   assert.match(s, /Prizren, Kosovo/);
   assert.match(s, /tz="Europe\/Belgrade"/);
   assert.doesNotMatch(read("components/DotGlobe.jsx"), /rgba\(98, 193, 253/);
