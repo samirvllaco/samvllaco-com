@@ -181,7 +181,7 @@ export default function Home() {
         <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
         <div className="faq-mail"><CopyEmailInline icon /></div>
       </Faq>
-      <section className="home-close" aria-labelledby="home-close-h" data-bg="#0e0e10">
+      <section className="home-close" aria-labelledby="home-close-h" data-bg="var(--gray-950)">
         <div className="home-close-card">
           <div className="home-close-gallery" aria-hidden="true">
             {[WORK.slice(0, 5), WORK.slice(5, 10)].map((row, i) => (
