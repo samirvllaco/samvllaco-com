@@ -36,7 +36,7 @@ export default function ServicesMenu() {
               <div className="mx-col" key={c.k}>
                 <p className="mx-k">{c.k}</p>
                 <ul>
-                  {c === MENU_COLS[0] ? <li><Link prefetch={false} href="/pricing/" aria-current={path === "/pricing/" ? "page" : undefined} onClick={close}>Ways to work together</Link></li> : null}
+                  {c === MENU_COLS[0] ? <li><Link prefetch={false} href="/pricing/" aria-current={path === "/pricing/" ? "page" : undefined} onClick={close}>Design membership</Link></li> : null}
                   {c.ids.map((sid) => {
                     const it = ITEMS.find((x) => x.id === sid);
                     if (!it) return null;
