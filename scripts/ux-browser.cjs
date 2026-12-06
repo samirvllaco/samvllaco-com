@@ -6,8 +6,8 @@ const path = require("node:path");
 const origin = process.env.UX_ORIGIN || "http://localhost:4173";
 const out = process.env.UX_OUT || "artifacts/ux";
 const routes = process.argv.slice(2);
-const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/writing/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
-const widths = [320, 390, 768, 1024, 1440, 1920];
+const pages = routes.length ? routes : ["/","/services/","/work/","/work/marketing-dashboard/","/about/","/writing/","/resources/","/tools/","/free-audit/","/slop-score/","/book/","/pricing/","/products/","/privacy/","/locations/","/locations/us/","/locations/ca/toronto/","/locations/au/perth/","/work/mobile-banking/","/services/ux-audit/","/writing/ux-audit-checklist/","/tools/contrast-checker/"];
+const widths = [320, 390, 768, 1024, 1440, 1920, 2560];
 const motion = process.env.UX_MOTION === "normal" ? "no-preference" : "reduce";
 const report = { origin, motion, date: new Date().toISOString(), pages: [], findings: [], providerFindings: [] };
 const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home";
@@ -34,6 +34,19 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           await page.screenshot({ path: path.join(out, file), fullPage: true, animations: motion === "reduce" ? "disabled" : "allow", timeout: 45000 });
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
+          if (route === "/pricing/") {
+            const card = page.locator(".membership-card");
+            try {
+              if (await card.count() !== 1) throw new Error("Expected one membership card");
+              if (await card.locator('a[href="/book/?offer=monthly"]').count() !== 1) throw new Error("Membership CTA missing or duplicated");
+              const geometry = await card.evaluate(el => {
+                const r = el.getBoundingClientRect(), mast = el.querySelector(".membership-masthead"), cta = el.querySelector(".hero2-btn"), m = mast.getBoundingClientRect(), c = cta.getBoundingClientRect();
+                return { viewport: document.documentElement.clientWidth, left:r.left, right:r.right, mastOverflow:mast.scrollWidth > mast.clientWidth + 1, cardOverflow:el.scrollWidth > el.clientWidth + 1, mastTop:m.top, mastBottom:m.bottom, ctaTop:c.top, ctaHeight:c.height };
+              });
+              if (geometry.left < -1 || geometry.right > geometry.viewport + 1 || geometry.mastOverflow || geometry.cardOverflow || geometry.mastBottom > geometry.ctaTop || geometry.ctaHeight < 44) throw new Error(JSON.stringify(geometry));
+              metrics.membershipCard = geometry;
+            } catch(e) { add("membership-card-geometry", String(e.message)); }
+          }
           const headerBounds = await page.evaluate(() => {
             const view = document.documentElement.clientWidth;
             return [...document.querySelectorAll(".head-row :is(.brand-me,.head-cta,.mm-btn)")].filter(el => el.getBoundingClientRect().width > 1 && getComputedStyle(el).visibility === "visible" && getComputedStyle(el).display !== "none").map(el => { const r = el.getBoundingClientRect(); return { name: el.className, left: r.left, right: r.right, viewport: view }; }).filter(r => r.left < -1 || r.right > view + 1);
@@ -54,6 +67,24 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
             await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
           }
           if (route === "/") {
+            try {
+              const directory = page.locator(".fo-directory");
+              const summary = directory.locator("summary");
+              const links = directory.locator(".foot-map a[href]");
+              if (await directory.getAttribute("open") !== null) throw new Error("Directory must start collapsed");
+              if (await links.count() < 20) throw new Error("Missing server-rendered directory links");
+              if (await links.first().isVisible()) throw new Error("Collapsed links are visible");
+              if (!await directory.locator('a[href="/pricing/"]').count()) throw new Error("Pricing link lost");
+              await summary.focus();
+              await page.keyboard.press("Enter");
+              await links.first().waitFor({ state: "visible" });
+              const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2);
+              if (overflow) throw new Error("Expanded directory overflows viewport");
+              await summary.focus();
+              await page.keyboard.press("Enter");
+              await links.first().waitFor({ state: "hidden" });
+              await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
+            } catch(e) { add("footer-directory", String(e.message)); }
             const rhythm = await page.evaluate(() => {
               const root = document.querySelector(".home-rhythm");
               if (!root) return null;
@@ -191,6 +222,37 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               if ((await design.getAttribute("aria-pressed")) !== "true") add("bento-sync-selection", "Radius change did not select the design button");
               metrics.bentoSync = true;
             } catch (e) { metrics.bentoSync = false; add("bento-sync", String(e.message)); }
+          }
+          // Mobile AI uses a mocked status only; no question, lead or real booking is submitted.
+          if (route === "/" && width <= 390) {
+            const aiPage = await context.newPage();
+            try {
+              await aiPage.route("**/api/ask/status", r => r.fulfill({ json: { ready: true, siteKey: null } }));
+              await aiPage.goto(new URL("/", origin).href, { waitUntil: "domcontentloaded" });
+              await aiPage.waitForFunction(() => {
+                window.dispatchEvent(new Event("ask:open"));
+                return !!document.querySelector("#ask-panel");
+              }, null, { timeout: 15000, polling: 250 });
+              const panel = aiPage.locator("#ask-panel");
+              await panel.waitFor({ state: "visible" });
+              await aiPage.waitForFunction(() => document.activeElement?.classList.contains("ask-x"));
+              const ball = await panel.locator(".ask-ball").boundingBox();
+              if (!ball || Math.abs(ball.width - 48) > 1) throw new Error("Greeting sphere is not compact");
+              const chips = panel.locator(".ask-chips");
+              if (!await chips.isVisible()) throw new Error("Quick questions unavailable at rest");
+              await aiPage.screenshot({ path: path.join(out, "ai-compact-" + width + ".png"), animations: "disabled" });
+              await panel.locator("#ask-in").focus();
+              await chips.waitFor({ state: "hidden" });
+              await panel.locator(".ask-orb").waitFor({ state: "hidden" });
+              if (!await panel.locator(".ask-form").isVisible()) throw new Error("Composer is hidden while typing");
+              await aiPage.screenshot({ path: path.join(out, "ai-typing-" + width + ".png"), animations: "disabled" });
+              await panel.locator(".ask-x").focus();
+              await chips.waitFor({ state: "visible" });
+              await panel.locator(".ask-x").click();
+              await panel.waitFor({ state: "hidden" });
+              metrics.mobileAiCompact = true;
+            } catch(e) { metrics.mobileAiCompact = false; add("mobile-ai-compact", String(e.message)); }
+            finally { await aiPage.close(); }
           }
           // Reproduce the end-of-cycle race with motion enabled, independently of reduced-motion screenshots.
           if (route === "/" && width === 1440) {

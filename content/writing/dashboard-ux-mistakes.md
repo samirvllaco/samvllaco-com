@@ -77,7 +77,7 @@ It will not make design decisions for you. It will not know which metric matters
 
 If you recognised more than three of these, the dashboard needs a rethink more than a patch. [That is what I do](/services/dashboard-design/): I start from the questions your users open the screen with and work back to the layout. You can see the approach in [Kestrel, a marketing dashboard concept](/work/marketing-dashboard/).
 
-[Book a 30-minute call](/book/) and bring your worst screen.
+[Book a 15-minute call](/book/) and bring your worst screen.
 
 For the full picture, read the [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) and [how to design a data table](/writing/data-table-design/). For a budget, see [what dashboard design costs](/writing/dashboard-design-cost/).
 

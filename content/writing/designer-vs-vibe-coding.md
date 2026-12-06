@@ -60,7 +60,7 @@ If you're not sure, start at step 0 or 1. Move up when you get stuck, not before
 
 It's only me. I take the call, do the work and hand over the files myself.
 
-A project starts with a 30 minute call. After it you get a fixed price and a timeline in writing. I can usually start within one to two weeks, and I take 1 or 2 new projects at a time.
+A project starts with a 15 minute call. After it you get a fixed price and a timeline in writing. I can usually start within one to two weeks, and I take 1 or 2 new projects at a time.
 
 You get a shared Figma file, short written updates and a review call when there's something to decide. At the end you own all of it: the files, the components and the notes for developers. If you want your AI tool to keep following the rules after that, [a design system with a DESIGN.md file](/services/design-systems/) is built for it.
 
@@ -70,7 +70,7 @@ I've designed products for 10 years. You can see [the work](/work/) and [the ser
 
 Start where the risk is lowest. Get the ebook, run the 30-minute quick start and see how far it takes you.
 
-Want a designer's eyes on it instead? [Book a 30 minute call](/book/). Bring the screen that worries you most.
+Want a designer's eyes on it instead? [Book a 15 minute call](/book/). Bring the screen that worries you most.
 
 ## Questions people ask
 

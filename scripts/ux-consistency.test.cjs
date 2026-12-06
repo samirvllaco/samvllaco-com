@@ -65,7 +65,10 @@ test("mobile services and keyboard menu behavior follow shared contracts", () =>
 
 test("approved engagement options are public and share the existing price source", () => {
   const card = read("components/Engagements.jsx"), pricing = read("app/pricing/page.jsx");
-  for (const token of ["TRIAL_WEEK", "PROJECT_FROM", "MONTHLY_FROM", "TRIAL_REFUND_PCT"]) assert.ok(card.includes(token));
+  assert.ok(card.includes("MONTHLY_FROM"));
+  assert.doesNotMatch(card, /TRIAL_WEEK|PROJECT_FROM|TRIAL_REFUND_PCT/);
+  assert.match(card, /href="\/book\/\?offer=monthly"/);
+  assert.doesNotMatch(pricing, /reviews|Loom|trial week|fixed-scope/i);
   assert.match(pricing, /<Engagements standalone/);
   assert.doesNotMatch(read("public/_redirects"), /^\/pricing\/?\s+\/book\//m);
   assert.match(read("app/sitemap.js"), /"\/pricing\/"/);
@@ -244,4 +247,71 @@ test("service offers retain intent and reviews retain their original evidence", 
   assert.doesNotMatch(detail + group, /TESTIMONIALS\[.*%|aria-label="Rated 5 out of 5"/);
   assert.match(data, /TESTIMONIALS\.find\(item => item\.project === REVIEW_PROJECT\[id\]\)/);
   assert.match(detail, /work\.length \? <a[^>]*href="#sv-work"/);
+});
+
+test("standalone pricing has one branded membership with approved price, terms and inquiry", () => {
+  const engagement = read("components/Engagements.jsx"), css = read("app/globals.css");
+  const standalone = engagement.slice(engagement.indexOf('className="engagements stack membership-section"'));
+  assert.match(standalone, /className="membership-brand"/);
+  assert.match(standalone, /Availability on request/);
+  assert.doesNotMatch(standalone, /spots left|spots available|limited time/i);
+  assert.match(standalone, /\{usd\(MONTHLY_FROM\)\}/);
+  assert.match(standalone, /\{MONTHLY_TERMS\}/);
+  assert.equal((standalone.match(/href="\/book\/\?offer=monthly"/g) || []).length, 1);
+  assert.match(css, /\.membership-masthead::before[^}]*pointer-events:none/);
+  assert.match(read("scripts/ux-browser.cjs"), /membership-card-geometry/);
+});
+
+test("pricing remains discoverable without dominating the portfolio", () => {
+  const home = read("app/page.jsx"), engagement = read("components/Engagements.jsx"), footer = read("components/Footer.jsx");
+  assert.doesNotMatch(home, /hero-price-note|usd\(PROJECT_FROM\)/);
+  const compact = engagement.slice(engagement.indexOf("if (!standalone)"), engagement.indexOf('className="engagements stack membership-section"'));
+  assert.match(compact, /href="\/pricing\/"/);
+  assert.doesNotMatch(compact, /o\.price|engagement-price/);
+  assert.match(engagement, /className="engagement-price"/);
+  assert.match(footer, /<details className="fo-directory">[\s\S]*<summary>Explore all pages[\s\S]*<FootMap \/>/);
+  assert.match(footer, /<a href=\{href\}/);
+  assert.match(footer, /INDUSTRIES\.map/);
+});
+
+test("international pages use real editorial records, canonical routes and existing service links", () => {
+  const markets=read("lib/markets.js"), sitemap=read("app/sitemap.js"), country=read("app/locations/[country]/page.jsx"), city=read("app/locations/[country]/[city]/page.jsx");
+  assert.match(markets,/export const MARKET_PATHS/);
+  assert.match(sitemap,/\.\.\.MARKET_PATHS/);
+  for(const source of [country,city]) { assert.match(source,/generateStaticParams/); assert.match(source,/canonical:url/); assert.match(source,/areaServed/); assert.doesNotMatch(source,/LocalBusiness|streetAddress/); assert.match(source,/svcHref/); }
+  assert.match(read("components/Footer.jsx"),/\["International design services", "\/locations\/"\]/);
+  assert.match(read("app/services/page.jsx"),/href="\/locations\/"/);
+});
+
+test("shared spacing roles cannot collide with the compact media card inset", () => {
+  const css = read("app/globals.css");
+  const declarations = name => [...css.matchAll(new RegExp(name + ":\\s*([^;{}]+);", "g"))].map(m => m[1].trim());
+  assert.deepEqual(declarations("--card-pad"), ["24px", "16px"]);
+  assert.deepEqual(declarations("--card-pad-media"), ["12px"]);
+  assert.deepEqual(declarations("--gap-intro"), ["8px", "var(--home-heading-space)"]);
+  assert.deepEqual(declarations("--gap-grid"), ["16px", "var(--home-card-gap)"]);
+  assert.match(css, /--home-card-pad: var\(--card-pad\)/);
+  assert.match(css, /padding: var\(--card-pad-media\)/);
+  assert.match(read("scripts/ux-motion.cjs"), /checkSharedSpacing/);
+});
+
+test("thumbnail cards share the title and action rhythm and text cards inherit responsive padding", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /--card-pad-text: var\(--card-pad\)/);
+  assert.match(css, /--card-media-title-gap: 16px/);
+  assert.match(css, /padding: var\(--card-media-title-gap\) var\(--card-pad-media\) var\(--card-pad-media\)/);
+  assert.match(css, /> \.card-go \{ margin-top: calc\(var\(--gap-action\) - var\(--gap-intro\)\);/);
+});
+
+
+test("mobile AI compacts the empty state without focusing an editable control on open", () => {
+  const css = read("app/globals.css"), ui = read("components/AskSam.jsx");
+  const mobile = css.slice(css.indexOf("/* Full-screen mobile AI:"), css.indexOf("/* Responsive bento:"));
+  assert.match(mobile, /gap: 8px;/);
+  assert.match(mobile, /grid-template-columns: 48px minmax\(0, 1fr\)/);
+  assert.match(mobile, /\.ask-orb \.ask-ball\.ai-sphere \{ width: 48px; \}/);
+  assert.match(mobile, /:has\(\.ask-form input:focus\) \.ask-chips \{ display: none; \}/);
+  assert.match(mobile, /font-size: 1rem/);
+  assert.match(ui, /if \(mobile\) \{\s*\/\/ Focus a non-editable control:[^\n]*\n\s*el\.querySelector\("\.ask-x"\)\?\.focus/);
+  assert.match(read("scripts/ux-browser.cjs"), /mobile-ai-compact/);
 });

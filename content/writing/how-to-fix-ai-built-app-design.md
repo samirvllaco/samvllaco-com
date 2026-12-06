@@ -96,13 +96,13 @@ And if only your landing page looks off, don't hire me yet. Start with option 1.
 
 - **What you get:** Prompt the AI again: Another version of the same screen; The ebook: 27 prompts in 59 pages, four rules files, a private 15 to 30 minute video, weekly updates; A recorded review: $49: a 20 to 30 minute Loom, a steps document, the book. $99: a 45 minute to 1 hour Loom, a score out of 10, an action plan, custom prompts, branding tips, the book; Hire me: A review of every main screen, redesigned screens, a DESIGN.md file, fixes in your code on request.
 - **Who decides what "better" means:** Prompt the AI again: The AI; The ebook: You, with my rules; A recorded review: Me. You apply it; Hire me: Me, with you.
-- **Your effort:** Prompt the AI again: Unknown. You stop when you give up or get lucky; The ebook: 30 minutes for the quick start, about an hour per page for all 27 steps; A recorded review: Send your link and notes, then make the fixes yourself; Hire me: A 30-minute call, then feedback as the work is shared.
+- **Your effort:** Prompt the AI again: Unknown. You stop when you give up or get lucky; The ebook: 30 minutes for the quick start, about an hour per page for all 27 steps; A recorded review: Send your link and notes, then make the fixes yourself; Hire me: A 15-minute call, then feedback as the work is shared.
 - **Cost:** Prompt the AI again: Your time; The ebook: $12.99, one-time, money-back guarantee; A recorded review: $49 or $99, one-time; Hire me: From $5,000, fixed price in writing after the first conversation.
 - **Best when:** Prompt the AI again: The fix is one small thing you can name exactly; The ebook: The problem is visual and you like doing it yourself; A recorded review: You can do the work but not the diagnosis; Hire me: The app earns money or is about to, and the problem is on many screens.
 
 ## What happens when you hire me, step by step
 
-1. **You book a 30-minute call.** Pick a time and tell me what you're building and your rough budget. I read it before we talk. The call is with me, and I'm the one who does the work.
+1. **You book a 15-minute call.** Pick a time and tell me what you're building and your rough budget. I read it before we talk. The call is with me, and I'm the one who does the work.
 2. **You get the scope in writing.** A fixed price and a timeline, after that first call. I usually start within one to two weeks of it, and I take one or two new projects at a time.
 3. **I review every main screen.** Each one is checked against the 25 fixes, so we both know what is wrong and why before anything changes.
 4. **I redesign the screens.** Spacing, type, color, states and copy. The structure of your app stays. You watch the work in a shared Figma file as it happens, with short written updates and a call when there is something to decide.
@@ -154,7 +154,7 @@ Not sure which one you are? Ask me. I'd rather send you to the $12.99 option tha
 ## Pick your next step
 
 - **Tonight, for free:** copy two prompts from the book and run them on your app.
-- **Done for you:** book a 30-minute call. Bring the screen you're least happy with. After the call you get a fixed price and a timeline in writing.
+- **Done for you:** book a 15-minute call. Bring the screen you're least happy with. After the call you get a fixed price and a timeline in writing.
 
 Not sure how much there is to fix? Run the live app through the free [AI slop checker](/ai-slop-checker/) first. I also measured how common each problem is in [AI slop statistics from 100 new launches](/writing/ai-slop-statistics/). If the app was built in Lovable, read [when to hire a Lovable designer](/writing/hire-lovable-designer/).
 

@@ -185,7 +185,12 @@ const BTN_OK = [".dsp-kit" /* the design-system demo kit: its controls are the d
         // panel-gap: computed even while the panel is closed.
         for (const e of document.querySelectorAll(".ask-panel, [data-panel]")) {
           const s = getComputedStyle(e);
-          const bad = ["rowGap", "paddingTop", "paddingLeft", "paddingRight", "paddingBottom"].filter((k) => parseFloat(s[k]) !== 20);
+          // Fullscreen mobile chat uses the page inset; safe-area padding may be larger.
+          const fullscreen = e.id === "ask-panel" && matchMedia("(max-width: 767px)").matches;
+          const bad = ["rowGap", "paddingTop", "paddingLeft", "paddingRight", "paddingBottom"].filter((k) => {
+            const v = parseFloat(s[k]);
+            return fullscreen ? (k === "rowGap" ? v !== 16 : v < 16) : v !== 20;
+          });
           if (bad.length) out.push(["panel-gap", (e.className || e.tagName).toString().slice(0, 40), bad.map((k) => `${k} ${s[k]}`).join(", ")]);
         }
         // disabled-plain (learn-taste, 2 Dec 2026: "disabled should not have stroke, it should be gray", "should not be

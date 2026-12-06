@@ -8,8 +8,8 @@ const SOLUTIONS = [
   { title: "Go from design to launch", problem: "Your approved designs need to become a working front end.", deliver: "Responsive implementation, interface states and handover.", id: "website-development", offer: "build", art: "/media/glass-slab-spectral.svg?v=1" },
 ];
 
-export default function Solutions() {
-  return <section className="hres solutions" aria-labelledby="solutions-h">
+export default function Solutions({ light = false }) {
+  return <section className={`hres solutions${light ? " band-light" : ""}`} data-bg={light ? "#ffffff" : undefined} aria-labelledby="solutions-h">
     <header className="hres-head"><h2 id="solutions-h">What do you need <span className="t2">to solve?</span></h2><p>Start with the problem. I agree the right scope and price with you before you commit.</p></header>
     <ul className="solutions-grid">
       {SOLUTIONS.map(s => <li className="engagement-card" key={s.id}>
@@ -18,6 +18,6 @@ export default function Solutions() {
         <Link className="hero2-btn hero2-btn-light" href={`/book/?offer=${s.offer}`} prefetch={false} aria-label={`Discuss scope: ${s.title}`}>Discuss scope</Link>
       </li>)}
     </ul>
-    <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link> · <Link prefetch={false} href="/pricing/">Compare ways to work together</Link></p>
+    <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link></p>
   </section>;
 }

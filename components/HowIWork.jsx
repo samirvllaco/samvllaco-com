@@ -18,7 +18,7 @@ import { Booking, Board, Figma } from "./HowMocks";
 // and the delivered screens in the client's own Figma. The old five steps (Audit to Hand over) were replaced at the
 // owner's request; their screen images stay in public/work/hw/.
 const STEPS = [
-  ["Book a call", "30 minutes on your product. You get a fixed price in writing."],
+  ["Book a call", "15 minutes on your product. You get a fixed price in writing."],
   ["Send your requests", "Add them to the shared board: a Loom, a doc or a sketch is enough."],
   ["Review your screens", "Most small design requests are ready within 48 hours, with a Loom walkthrough."],
 ];

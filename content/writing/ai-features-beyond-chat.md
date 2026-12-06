@@ -99,7 +99,7 @@ Most products need two or three of these, not all seven. Pick the task where you
 
 [Kestrel](/work/marketing-dashboard/) is a marketing dashboard concept with the assistant built into the workflow. The [language player](/work/language-player/) is a concept where help arrives when you tap a word in a subtitle, at the moment you need it and nowhere else.
 
-If you are adding AI to a product and want it to feel built in, [that is the work I do](/services/ai-product-ux/). [Book a 30-minute call](/book/) and bring the feature nobody opens.
+If you are adding AI to a product and want it to feel built in, [that is the work I do](/services/ai-product-ux/). [Book a 15-minute call](/book/) and bring the feature nobody opens.
 
 ## Questions people ask
 

@@ -87,7 +87,7 @@ export function render(step, d) {
       "Hi,",
       "Last email from me about your report.",
       `If you'd rather not fix it yourself, I redesign the problem screens in a one-week trial for ${usd(TRIAL_WEEK)}. You get Figma files and a build-ready handoff, and I work with your developer or AI builder.`,
-      `${link(`${SITE}/book/`, "Book a 30-minute call")} and bring your report. If it's not a fit, I'll tell you on the call.`,
+      `${link(`${SITE}/book/`, "Book a 15-minute call")} and bring your report. If it's not a fit, I'll tell you on the call.`,
       sign,
     ],
   };

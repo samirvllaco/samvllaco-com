@@ -23,7 +23,6 @@ import HomeResources from "../components/HomeResources";
 import Fixes from "../components/Fixes";
 import Engagements from "../components/Engagements";
 import Solutions from "../components/Solutions";
-import { PROJECT_FROM, usd } from "../lib/plans";
 import HeroReviews from "../components/HeroReviews";
 import HeroShow from "../components/HeroShow";
 import { preload } from "react-dom";
@@ -119,7 +118,6 @@ export default function Home() {
           {/* Facts with icons and one clear order (Loom feedback, 4 Dec 2026: "better icons and better hierarchy"): a filled
               icon tile, the fact in full ink, its label quiet under it. */}
           {/* The facts strip under the buttons is gone (owner, 4 Dec 2026: "remove this, it's too cluttered"). */}
-          <p className="hero-price-note">Projects from {usd(PROJECT_FROM)} · <Link href="/pricing/" prefetch={false}>View pricing</Link></p>
           <div className="hero-proof">
             <p className="hero-award"><span>Independent</span><span>Design and development</span></p>
             <i className="hp-div" aria-hidden="true" />
@@ -146,7 +144,7 @@ export default function Home() {
       {/* The wall of screens moved to the top of the footer, behind the closing call (owner, 27 Nov 2026). */}
 
       {/* GrowthSystem ("One designer, end to end") is off (owner, 27 Nov 2026: "hide"); the component stays in components/. */}
-      <Solutions />
+      <Solutions light />
 
       <WhatIDo />
 
@@ -198,7 +196,7 @@ export default function Home() {
             <h2 id="home-close-h">Your next product <span className="t2">starts with a conversation.</span></h2>
             <p>Tell me what you’re building, where users get stuck and what you want to achieve. We’ll identify the right scope and next step.</p>
             <a className="hero2-btn hero2-btn-primary" href="/book/">Book a free intro call<CallIcon /></a>
-            <span className="home-close-note">30 minutes · No commitment</span>
+            <span className="home-close-note">15 minutes · No commitment</span>
           </div>
         </div>
       </section>

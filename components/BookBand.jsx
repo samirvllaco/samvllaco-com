@@ -48,7 +48,7 @@ export default function BookBand() {
       {/* The closing call (owner, 3 Dec 2026: "apply all", after Notion, OpenTable and The Leap on Mobbin): one line over
           the calendar, the trial week as the quiet second way in. The calendar is the action, so no extra button. */}
       <header className="bb-close-head">
-        <h2 id="bb-h">Pick a time for a <span className="t2">30-min call</span></h2>
+        <h2 id="bb-h">Pick a time for a <span className="t2">15-min call</span></h2>
         <p>You get a plan and a fixed price in writing before any work starts. Or start small with <a href="/book/?offer=trial">a {usd(TRIAL_WEEK)} trial week</a>.</p>
         <p>Prefer not to use the embedded calendar? <a href="/book/?contact=message">Send a message instead</a> or <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">open the calendar directly<span className="sr-only"> (opens in a new tab)</span></a>.</p>
       </header>

@@ -1,30 +1,32 @@
 import Link from "next/link";
 import CallIcon from "./CallIcon";
-import { PROJECT_FROM, TRIAL_WEEK, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from "../lib/plans";
-
-// The three engagement models are distinct from the service catalog. Prices come
-// from the existing approved offer, not from speculative package pricing.
-const OPTIONS = [
-  { id: "trial", title: "Trial week", price: usd(TRIAL_WEEK), unit: "for one week", fit: "Try working with me before committing to a project.", items: ["One agreed product problem", "Visible progress in Figma", "Keep the work from the week"], terms: `${TRIAL_REFUND_PCT}% back if it is not a fit.`, cta: "Discuss a trial week" },
-  { id: "project", title: "Fixed-scope project", price: `From ${usd(PROJECT_FROM)}`, unit: "per project", fit: "You have a defined launch, redesign or product milestone.", items: ["Scope and timeline agreed in writing", "Design and delivery for the agreed scope", "Organized files and handover"], terms: "A fixed quote before work begins.", cta: "Discuss your project" },
-  { id: "monthly", title: "Fractional design partnership", price: `From ${usd(MONTHLY_FROM)}`, unit: "per month", fit: "Get ongoing senior design support without a full-time hire.", items: ["One active design request at a time", "Shared request board and regular updates", "Ongoing product and UX improvements"], terms: "Pause or cancel monthly, as agreed in writing.", cta: "Discuss monthly support" },
-];
+import { MONTHLY_FROM, MONTHLY_TERMS, usd } from "../lib/plans";
 
 export default function Engagements({ standalone = false }) {
+  if (!standalone) return (
+    <section className="engagements engagement-compact stack" id="engagements" aria-labelledby="engagement-h">
+      <header><h2 id="engagement-h">Need ongoing <span className="t2">design support?</span></h2><p className="work-lede">Work directly with me as your senior design partner, month to month.</p></header>
+      <p className="engagement-note"><Link prefetch={false} href="/pricing/">Explore the design membership</Link></p>
+    </section>
+  );
   return (
-    <section className="engagements stack" id="engagements" aria-labelledby={standalone ? undefined : "engagement-h"} aria-label={standalone ? "Engagement options" : undefined}>
-      {standalone ? null : <header><h2 id="engagement-h">Choose how to <span className="t2">work with me</span></h2><p className="work-lede">Start small, get a fixed quote for a project, or keep a senior designer on your team.</p></header>}
-      <div className="engagement-grid">
-        {OPTIONS.map(o => <article key={o.id} className="engagement-card">
-          <h3>{o.title}</h3>
-          <p className="engagement-fit">{o.fit}</p>
-          <div className="engagement-price"><b>{o.price}</b><span>{o.unit}</span></div>
-          <ul>{o.items.map(item => <li key={item}>{item}</li>)}</ul>
-          <p className="engagement-terms">{o.terms}</p>
-          <Link prefetch={false} href={`/book/?offer=${o.id}`} className={`hero2-btn ${o.id === "project" ? "hero2-btn-primary" : "hero2-btn-light"}`}>{o.cta}<CallIcon /></Link>
-        </article>)}
-      </div>
-      <p className="engagement-note">Not sure which option fits? <Link href="/book/?contact=call" prefetch={false}>Book a free 30-minute call</Link>.{standalone ? null : <> <Link href="/pricing/" prefetch={false}>Compare all options.</Link></>}</p>
+    <section className="engagements stack membership-section" id="engagements" aria-label="Monthly design membership">
+      <article className="engagement-card membership-card">
+        <header className="membership-masthead">
+          <div className="membership-identity">
+            <span className="membership-brand" aria-label="Sam Vllaco">Sam<span aria-hidden="true" /></span>
+            <span className="membership-status">Availability on request</span>
+          </div>
+          <h2>Monthly membership</h2>
+          <p className="engagement-fit">Your senior design partner, month to month.</p>
+        </header>
+        <div className="engagement-price"><span>Starting at · USD</span><div className="membership-rate"><b>{usd(MONTHLY_FROM)}</b><span>/ month</span></div></div>
+        <ul className="membership-features">
+          {["Ongoing UI/UX and product design","One active request at a time","Shared request board and regular updates","Developer-ready Figma files and handover","Month-to-month flexibility"].map(item=><li key={item}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>{item}</span></li>)}
+        </ul>
+        <Link prefetch={false} href="/book/?offer=monthly" className="hero2-btn hero2-btn-primary">Discuss membership<CallIcon /></Link>
+        <p className="engagement-terms">{MONTHLY_TERMS}</p>
+      </article>
     </section>
   );
 }

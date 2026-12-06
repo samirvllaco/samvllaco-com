@@ -64,7 +64,7 @@ You don't have to pick one forever.
 
 It's only me. I take the call, do the work and hand over the files myself. No account managers and no junior handoffs. I take 1 or 2 new projects at a time.
 
-Every project starts with a 30 minute call. After it you get a fixed price and a timeline in writing. I can usually start within one to two weeks.
+Every project starts with a 15 minute call. After it you get a fixed price and a timeline in writing. I can usually start within one to two weeks.
 
 During the project you get a shared Figma file, short written updates and a review call when there's something to decide. I'm in Central European Time and take calls in US business hours. If you have a team, I join your tools and follow your design system.
 
@@ -76,7 +76,7 @@ What I don't have is a team behind me.
 
 ## Next step
 
-Still not sure which side you're on? [Book a 30 minute call](/book/). Show me the product and you leave with a scope, a timeline and one clear next step.
+Still not sure which side you're on? [Book a 15 minute call](/book/). Show me the product and you leave with a scope, a timeline and one clear next step.
 
 Or [look at everything I do](/services/) first.
 

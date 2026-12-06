@@ -86,7 +86,7 @@ That is a different job. If you built the product with Cursor, Lovable or v0 and
 
 ## Bring the feature nobody opens
 
-[Book a 30-minute call](/book/). Show me the AI feature and its usage. You leave with a scope, a timeline and one next step.
+[Book a 15-minute call](/book/). Show me the AI feature and its usage. You leave with a scope, a timeline and one next step.
 
 ## Questions people ask
 

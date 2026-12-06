@@ -74,6 +74,34 @@ async function checkFixesGeometry(page, name, width) {
   await page.keyboard.press("Home");
   assert.equal(await tabs.first().getAttribute("aria-selected"),"true","Problem tabs must support Home");
 }
+// Measure shared spacing tokens and the actual four edges, not just source declarations.
+async function checkSharedSpacing(page, width) {
+  const info = await page.evaluate(() => {
+    const root = getComputedStyle(document.documentElement);
+    const home = getComputedStyle(document.querySelector(".home-rhythm"));
+    const bento = document.querySelector(".bx2");
+    const card = bento.querySelector(".bx2-a");
+    const padding = el => {
+      const s = getComputedStyle(el);
+      return ["paddingTop","paddingRight","paddingBottom","paddingLeft"].map(k => parseFloat(s[k]));
+    };
+    const token = (s, k) => parseFloat(s.getPropertyValue(k));
+    return {
+      intro: token(root, "--gap-intro"), grid: token(root, "--gap-grid"),
+      cardPad: token(root, "--card-pad"), action: token(root, "--gap-action"),
+      homePad: token(home, "--home-card-pad"), bentoPad: token(getComputedStyle(bento), "--bento-pad"),
+      promise: padding(card),
+      instrument: [...bento.querySelectorAll(".bx2-half")].map(padding)
+    };
+  });
+  const expected = width <= 767 ? 16 : 24;
+  assert(info.intro === 8 && info.grid === 16 && info.action === 24, "Shared spacing tokens drifted: " + JSON.stringify(info));
+  assert(info.cardPad === expected && info.homePad === expected && info.bentoPad === expected, "Card padding tokens disagree at " + width + ": " + JSON.stringify(info));
+  if(width <= 1099) {
+    assert(info.promise.every(p => Math.abs(p-expected)<.1), "Unequal promise card padding at " + width + ": " + JSON.stringify(info));
+    assert(info.instrument.every(p => p.every(v => Math.abs(v-expected)<.1)), "Unequal instrument card padding at " + width + ": " + JSON.stringify(info));
+  }
+}
 async function checkMobileBento(page, width) {
   if (width > 1099) return;
   const info = await page.locator(".bx2-grid").evaluate(grid => {
@@ -149,6 +177,7 @@ async function geometry(page) {
           if(width >= 1261) assert(after.edge.some(e => e.name.includes("edge-top") && Number(e.opacity)>0.95),"Top blur not visible after scrolling");
           await checkFixesGeometry(page,name,width);
           await checkMobileBento(page,width);
+          await checkSharedSpacing(page,width);
           if (width <= 390) await checkMobileChat(page,name,width);
           if (width === 390 || width === 1440) {
             await checkTimezone(page);
@@ -211,6 +240,7 @@ async function geometry(page) {
           await setup.page.setViewportSize({width,height:900});
           await checkFixesGeometry(setup.page,name,width);
           await checkMobileBento(setup.page,width);
+          await checkSharedSpacing(setup.page,width);
         }
       } catch(e) { problems.push({engine:name,check:"responsive-breakpoint-overlap",error:e.message}); }
       finally { if(breakpointContext) await breakpointContext.close(); }
