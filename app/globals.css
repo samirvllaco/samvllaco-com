@@ -5801,7 +5801,7 @@ html.on-light .ask-me svg { background: var(--white); }
 /* The footer under the wall: the site map runs the full width when the call moved into the wall. */
 .fo-body:not(:has(.fo-lead)) { grid-template-columns: minmax(0, 1fr); }
 .fo-body:not(:has(.fo-lead)) .fo-right { padding-left: 0; border-left: 0; }
-.site-footer:has(.wall-foot) > .wrap::after { display: none; }
+/* The full-bleed opaque footer backing is required during the wall reveal. */
 
 /* Hero status badge (owner, 27 Nov 2026: "more clean on what's going on"): a blue status dot, "Available for" in small
    tracked capitals and a round blue outline chip with the role that rotates. The one place tracked capitals sit outside
@@ -12064,7 +12064,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 
 /* Foreground footer reveal: opaque full-bleed panel slides upward over the wall. */
 .site-footer:has(.wall) .wall { position: relative; z-index: 1; }
-.site-footer:has(.wall) > .wrap { position: relative; z-index: 2; isolation: isolate; }
+.site-footer:has(.wall) > .wrap { position: relative; z-index: 2; isolation: isolate; background-color: var(--bg); }
 :root:root:root .site-footer:has(.wall) > .wrap::after {
   display: block; top: 0; bottom: 0; width: 100vw; height: auto; max-width: none;
   background: var(--bg); z-index: -1; pointer-events: none;
