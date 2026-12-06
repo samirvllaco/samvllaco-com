@@ -239,7 +239,7 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
 test("pricing remains discoverable without dominating the portfolio", () => {
   const home = read("app/page.jsx"), engagement = read("components/Engagements.jsx"), footer = read("components/Footer.jsx");
   assert.doesNotMatch(home, /hero-price-note|usd\(PROJECT_FROM\)/);
-  const compact = engagement.slice(engagement.indexOf("if (!standalone)"), engagement.indexOf('className="engagements stack"'));
+  const compact = engagement.slice(engagement.indexOf("if (!standalone)"), engagement.indexOf('className="engagements stack membership-section"'));
   assert.match(compact, /href="\/pricing\/"/);
   assert.doesNotMatch(compact, /o\.price|engagement-price/);
   assert.match(engagement, /className="engagement-price"/);
