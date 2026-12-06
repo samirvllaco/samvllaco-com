@@ -11,7 +11,7 @@ import { INDUSTRIES } from "../lib/industries";
 import FollowTag from "./FollowTag";
 import CardGo from "./CardGo";
 import WorkBadge from "./WorkBadge";
-import { loadPlugins, onLive, reduced } from "../lib/motion";
+import { loadPlugins, onLive, reduced, revealHorizontal } from "../lib/motion";
 import { BRANDS } from "../lib/brands";
 
 const DARK = ["room-editor", "language-player", "mobile-banking"];
@@ -118,13 +118,7 @@ export default function WorkGrid({ cap = false, feat = null }) {
     const el = chipRail.current;
     if (el) el.scrollBy({ left: direction * Math.max(88, el.clientWidth * .75), behavior: reduced() ? "instant" : "smooth" });
   };
-  const revealChip = el => {
-    const rail = chipRail.current;
-    if (!rail || !el) return;
-    const r = rail.getBoundingClientRect(), b = el.getBoundingClientRect();
-    const delta = b.left < r.left + 4 ? b.left - r.left - 4 : b.right > r.right - 4 ? b.right - r.right + 4 : 0;
-    if (delta) rail.scrollBy({ left: delta, behavior: reduced() ? "instant" : "smooth" });
-  };
+  const revealChip = (el, smooth = true) => revealHorizontal(chipRail.current, el, smooth);
   const seenList = useSeen();
   const okTab = (w, t) => t === "all" || w.tags.includes(t);
   const okDev = (w, d) => d === "all" || w.platform === d;
@@ -186,7 +180,7 @@ export default function WorkGrid({ cap = false, feat = null }) {
       <div className="ig2-bar wf2">
         <div className="wf2-rail" data-overflow={edges.left || edges.right ? "yes" : "no"}>
           <button className="sd-btn wf2-arrow" type="button" aria-label="Scroll categories left" aria-controls="work-categories" disabled={!edges.left} onClick={() => moveChips(-1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-        <div ref={chipRail} id="work-categories" className="dir-chips ig2-chips" role="tablist" aria-label="Industry and type" data-drag="">
+        <div ref={chipRail} id="work-categories" className="dir-chips ig2-chips" role="tablist" aria-label="Industry and type" data-drag="" data-reveal-own="">
           {TABS.map((t, i) => (
             <button
               key={t.id}
@@ -197,8 +191,8 @@ export default function WorkGrid({ cap = false, feat = null }) {
               aria-selected={tab === t.id}
               aria-controls="work-panel"
               tabIndex={tab === t.id ? 0 : -1}
-              onClick={(e) => { const next = tab === t.id ? "all" : t.id; pick(() => setTab(next)); revealChip(refs.current[next]); }}
-              onFocus={e => revealChip(e.currentTarget)}
+              onClick={(e) => { const next = tab === t.id ? "all" : t.id; pick(() => setTab(next)); requestAnimationFrame(() => revealChip(refs.current[next])); }}
+              onFocus={e => { if (e.currentTarget.matches(":focus-visible")) revealChip(e.currentTarget, false); }}
               onKeyDown={(e) => onKey(e, i)}
             >
               {t.label} <Count n={nTab(t.id)} />
