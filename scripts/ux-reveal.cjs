@@ -61,6 +61,17 @@ const cases = [
           record.label = target.label;
           record.before = target.before;
           record.after = await page.locator(selector).first().evaluate(el => el.scrollLeft);
+          if (route === "/fix-ai-slop-ui/") {
+            const tabs = page.locator(selector).getByRole("tab");
+            await page.locator(selector).locator('[aria-selected="true"]').focus();
+            await page.keyboard.press("End");
+            await page.waitForFunction(sel => document.querySelector(sel).lastElementChild.getAttribute("aria-selected")==="true", selector);
+            if (await tabs.last().getAttribute("tabindex") !== "0") throw Error("Last comparison tab not keyboard active");
+            await page.keyboard.press("Home");
+            await page.waitForFunction(sel => document.querySelector(sel).firstElementChild.getAttribute("aria-selected")==="true", selector);
+            if (await tabs.first().getAttribute("tabindex") !== "0") throw Error("First comparison tab not keyboard active");
+            record.keyboardPassed = true;
+          }
           record.passed = true;
         } catch (e) {
           record.passed = false;
