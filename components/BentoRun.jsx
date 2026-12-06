@@ -135,7 +135,8 @@ export default function BentoRun({ at }) {
         gauge.addEventListener("pointerdown", point);
         const move = e => { if (e.pointerType === "mouse" || e.buttons === 1) point(e); };
         gauge.addEventListener("pointermove", move);
-        offs.push(() => { gauge.removeEventListener("keydown", key); gauge.removeEventListener("pointerdown", point); gauge.removeEventListener("pointermove", move); });
+        gauge.dataset.gaugeReady = "";
+        offs.push(() => { delete gauge.dataset.gaugeReady; gauge.removeEventListener("keydown", key); gauge.removeEventListener("pointerdown", point); gauge.removeEventListener("pointermove", move); });
       }
     }
     if (!still) {
