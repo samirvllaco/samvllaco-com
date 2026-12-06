@@ -491,3 +491,14 @@ test("hero review link accessible name contains the visible rating and review co
   const hero = read("components/HeroReviews.jsx");
   assert.match(hero, /aria-label=\{\x60\$\{PUBLIC_PROOF.rating\} \$\{PUBLIC_PROOF.reviewCount\} reviews \$\{services \? "of my design services" : "worldwide"\}/);
 });
+
+
+test("decorative case and bento motion waits for interaction or viewport proximity", () => {
+  const hero = read("components/CaseHero.jsx"), aside = read("components/CaseAside.jsx"), bento = read("components/BentoRun.jsx");
+  assert.match(hero, /onLive\(\(\) => Promise.all\(\[loadPlugins\("ScrollTrigger"\), settled\]/);
+  assert.match(hero, /stopLive\(\); cancelSettle\(\)/);
+  assert.match(aside, /onLive\(\(\) => loadGsap\(\)/);
+  assert.match(bento, /rootMargin: "600px 0px"/);
+  assert.match(bento, /onceNear\(\(\) => loadGsap\(\)/);
+  assert.match(bento, /onceNear\(\(\) => \{ if \(!gone\) offLive = onLive\(go\)/);
+});
