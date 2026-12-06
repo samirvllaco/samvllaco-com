@@ -12300,3 +12300,6 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .wf2-rail .dir-chips button:focus-visible { outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) { .wf2-arrow:not(:disabled):hover { background: var(--interaction-menu-fill); } }
 @media (max-width: 720px) { .wf2-rail { flex: 0 0 auto; width: 100%; } }
+
+/* Resources owns a bottom-only separator; no border-image can paint across the bento exit. */
+:root:root:root:root:root .home-rhythm > .bx2 + .hres:has(+ .band-light) { border-image: none; border-top: 0; border-bottom: 1px solid var(--rule); position: relative; }
