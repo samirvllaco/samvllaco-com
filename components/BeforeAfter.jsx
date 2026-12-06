@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { revealHorizontal } from "../lib/motion";
 import { BOOK_URL } from "../lib/site";
 
 // Before and after sliders, one per niche. Sample products drawn for this page; the dashboard after is the Kestrel case study screen.
@@ -36,9 +37,9 @@ export default function BeforeAfter() {
     <section className="eb-sec ba" aria-labelledby="ba-h">
       <div className="eb-cov-h"><h2 id="ba-h">Before and <span className="t2">after</span></h2><img className="eb-cov" src="/book-cover.webp?v=3" width="300" height="400" alt="" loading="lazy" aria-hidden="true" /></div>
       <p className="eb-why-lede"><b className="ba-promise">Same app. Same features. Better design decisions.</b> Four sample products in four niches. Left is the first AI draft, breaking every rule in DESIGN.md. Right is the same screen with the rules applied. <em className="scr">Drag to compare.</em></p>
-      <div className="ba-tabs" data-reveal-row="" role="tablist" aria-label="Pick a niche">
+      <div className="ba-tabs" role="tablist" aria-label="Pick a niche">
         {PAIRS.map((p) => (
-          <button key={p.id} type="button" role="tab" id={`ba-t-${p.id}`} aria-selected={tab === p.id} aria-controls="ba-panel" onClick={() => setTab(p.id)}>{p.label}</button>
+          <button key={p.id} type="button" role="tab" id={`ba-t-${p.id}`} aria-selected={tab === p.id} aria-controls="ba-panel" onClick={e => { const item = e.currentTarget, row = item.parentElement; setTab(p.id); requestAnimationFrame(() => { if (item.isConnected) revealHorizontal(row, item); }); }} onFocus={e => { if (e.currentTarget.matches(":focus-visible")) revealHorizontal(e.currentTarget.parentElement, e.currentTarget, false); }}>{p.label}</button>
         ))}
       </div>
       <div className="ba-list" id="ba-panel" role="tabpanel" aria-labelledby={`ba-t-${tab}`}>
