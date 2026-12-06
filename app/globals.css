@@ -12398,7 +12398,8 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 
 /* One centered testimonial. Inactive slides reserve the largest quote's space
    but are neither painted nor exposed to assistive technology. */
-:root:root:root:root .home-rhythm .review-carousel { gap: 16px; text-align: center; }
+:root:root:root:root .home-rhythm .review-section { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; gap: var(--home-card-gap); }
+.review-carousel { display: grid; align-content: center; gap: 16px; min-width: 0; text-align: center; padding-block: 24px; }
 .review-stage { display: grid; width: 100%; max-width: 760px; margin-inline: auto; }
 .review-slide { grid-area: 1 / 1; min-width: 0; margin: 0; display: grid; align-content: center; justify-items: center; gap: 24px; visibility: hidden; pointer-events: none; }
 .review-slide.is-active { visibility: visible; pointer-events: auto; animation: review-appear .45s var(--ease-out) both; }
@@ -12414,15 +12415,19 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 .review-counter { font-size: .75rem; line-height: 20px; font-variant-numeric: tabular-nums; }
 @keyframes review-appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .review-slide.is-active { animation: none; } }
-/* Separate, quiet timezone strip. No blue tint or coloured atmosphere. */
-.review-timezone { position: relative; isolation: isolate; overflow: hidden; min-height: 200px; display: grid; align-content: center; }
-.review-timezone .timezone-copy { position: relative; z-index: 1; display: grid; gap: 8px; max-width: 100%; }
-.review-timezone .timezone-copy h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; line-height: 1.3; }
-.review-timezone .timezone-copy p { margin: 0; color: var(--content-secondary); line-height: 24px; }
-.review-timezone .timezone-clock { font-variant-numeric: tabular-nums; color: var(--content-primary); display: inline-block; min-width: 6ch; }
-.review-timezone .timezone-label { font-size: .875rem; }
-.review-timezone .dg { z-index: -1; color: var(--content-primary); width: 320px; height: 320px; top: 50%; right: 0; transform: translateY(-50%); opacity: .6; }
+/* Restore the original bordered timezone card alongside the review, using the same card tokens. */
+.review-section .review-timezone { min-height: 240px; text-align: left; align-content: center; }
+.review-timezone .proof-world-info { gap: 8px; justify-items: start; }
+.review-timezone .proof-world-info p { margin: 0; color: var(--content-secondary); line-height: 24px; }
+.review-timezone .proof-world-info .timezone-clock { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--content-primary); min-height: 40px; }
+.review-timezone .proof-world-info .timezone-label { font-size: .875rem; }
+.review-section .proof-world .dg { width: 280px; height: 280px; top: 50%; right: -80px; transform: translateY(-50%); opacity: .45; }
+@media (max-width: 800px) {
+  :root:root:root:root .home-rhythm .review-section { grid-template-columns: minmax(0, 1fr); }
+  .review-carousel { padding-block: 16px; }
+  .review-section .review-timezone { min-height: 200px; }
+}
 @media (max-width: 640px) {
   .review-slide { gap: 16px; }
-  .review-timezone .dg { width: 240px; height: 240px; right: -88px; opacity: .3; }
+  .review-section .proof-world .dg { width: 240px; height: 240px; right: -88px; opacity: .3; }
 }
