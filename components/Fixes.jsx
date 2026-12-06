@@ -68,7 +68,7 @@ export default function Fixes() {
   const play = () => { const t = tw.current; if (t) (hold.current.seen && !hold.current.hover && !hold.current.tip ? t.play() : t.pause()); };
 
   useEffect(() => {
-    if (!live || held) return;
+    if (!live || held || reduced()) return;
     let dead = false, el = null;
     loadGsap().then((g) => {
       if (!g || dead || !root.current) return;
@@ -126,6 +126,15 @@ export default function Fixes() {
   // A click opens that problem and starts its timer again from zero; the rotation carries on from there (senior
   // designer's Loom, 30 Nov 2026; replaces "a click stops the rotation").
   const pick = (k) => { setI(k); setRun((n) => n + 1); };
+  const tabKey = (e, k) => {
+    const delta = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    const next = e.key === "Home" ? 0 : e.key === "End" ? FIXES.length - 1 : delta ? (k + delta + FIXES.length) % FIXES.length : null;
+    if (next === null) return;
+    e.preventDefault();
+    pick(next);
+    root.current?.querySelector(`#fx-tab-${next}`)?.focus({ preventScroll: true });
+  };
+
   // The dot follows the pointer along the line (mouse only) and rests on its point when the pointer leaves. Both the dot
   // and the middle panel's soft light ease toward the pointer (owner, 1 Dec 2026: "more smooth gsap style"): each frame closes
   // part of the gap, like gsap.quickTo, so they glide and never jump.
@@ -156,7 +165,7 @@ export default function Fixes() {
   };
   const untrack = (e) => { const box = e.currentTarget; box.classList.remove("is-on"); if (CHARTS[i].pt) glide("pt", box, place, CHARTS[i].pt[0], CHARTS[i].pt[1]); };
   const lit = (e, snap) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); glide("lx", e.currentTarget, light, e.clientX - r.left, e.clientY - r.top, snap); };
-  const next = () => setI((v) => (v + 1) % FIXES.length);
+  const next = () => { if (!reduced()) setI((v) => (v + 1) % FIXES.length); };
   const x = FIXES[i], c = CHARTS[i];
   // A switch starts the dot from the new chart's own point.
   useEffect(() => { delete ease.current.pt; }, [i]);
@@ -216,7 +225,7 @@ export default function Fixes() {
       <div className="fx-frame" onPointerEnter={() => { hold.current.hover = true; play(); }} onPointerLeave={() => { hold.current.hover = false; play(); }}>
         <div className="fx-tabs" role="tablist" aria-label="Design problems">
           {FIXES.map((f, k) => (
-            <button key={f.t} type="button" role="tab" id={`fx-tab-${k}`} aria-selected={k === i} aria-controls="fx-panel" className={k === i ? "is-on" : undefined} onClick={() => pick(k)}>
+            <button key={f.t} type="button" role="tab" id={`fx-tab-${k}`} aria-selected={k === i} tabIndex={k === i ? 0 : -1} onKeyDown={e => tabKey(e,k)} aria-controls="fx-panel" className={k === i ? "is-on" : undefined} onClick={() => pick(k)}>
               <span className="fx-n">{String(k + 1).padStart(2, "0")}</span>
               <span className="fx-tt">{f.t}</span>
               <i aria-hidden="true" onAnimationEnd={k === i && !gs ? next : undefined} />
@@ -256,6 +265,7 @@ export default function Fixes() {
           </div>
         {/* The methods, each one opening a small real screen of it (Loom: "this label can be removed, just show the
             tags, and they open a beautiful tooltip"). Hover or focus shows it; a tap toggles it on touch. */}
+        <div className="fx-methods">
         {x.how ? (
           <p className="fx-how">
             <span className="sr-only">Measured with </span>
@@ -267,6 +277,9 @@ export default function Fixes() {
             ))}
           </p>
         ) : null}
+        {/* Reserve the tallest wrapped method row across every state without duplicate focus targets. */}
+        {FIXES.map(f => <p className="fx-how fx-ghost" key={f.t} aria-hidden="true">{f.how.map(h => <span className="fx-method-ghost" key={h}>{h}</span>)}</p>)}
+        </div>
           {c.scale ? (
             <div className="fx-chart fx-scale" key="sc" aria-hidden="true">
               <span className="fx-sc-w">
