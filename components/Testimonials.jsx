@@ -14,7 +14,7 @@ function Review({ item, active }) {
   return <figure className={`review-slide${active ? " is-active" : ""}`} aria-hidden={!active}>
     <div className="review-rating"><Stars rating={item.rating} /></div>
     <blockquote>“{item.quote}”</blockquote>
-    <figcaption>{item.project}, client review</figcaption>
+    <figcaption>{item.project} · Client review · {item.when}</figcaption>
   </figure>;
 }
 export default function Testimonials() {
@@ -45,12 +45,12 @@ export default function Testimonials() {
     return ()=>clearInterval(timer);
   },[running,count]);
   const move = n => { setPaused(true); setActive(i=>(i+n+count)%count); };
-  return <>
-    <section className="bx-sec client-proof review-carousel" id="reviews" aria-labelledby="tm-h" aria-roledescription="carousel" data-bg="#0e0e10" ref={root}
+  return <section className="bx-sec client-proof review-section" id="reviews" aria-labelledby="tm-h" data-bg="#0e0e10">
+    <h2 id="tm-h" className="sr-only">Client reviews</h2>
+    <div className="review-carousel" role="group" aria-label="Client reviews" aria-roledescription="carousel" ref={root}
       data-active={active} data-running={running ? "" : undefined}
       onPointerEnter={e=>{if(e.pointerType==="mouse")setHovered(true);}} onPointerLeave={()=>setHovered(false)}
       onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
-      <h2 id="tm-h" className="sr-only">Client reviews</h2>
       <div className="review-stage" aria-live={running ? "off" : "polite"}>
         {TESTIMONIALS.map((item,i)=><Review item={item} active={i===active} key={item.project} />)}
       </div>
@@ -60,14 +60,15 @@ export default function Testimonials() {
         {!reduce ? <button type="button" aria-label={paused ? "Resume reviews" : "Pause reviews"} onClick={()=>{setPaused(v=>!v);setFocused(false);}}>{paused ? <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m7 4 10 6-10 6Z" fill="currentColor"/></svg> : <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6 4h3v12H6zm5 0h3v12h-3z" fill="currentColor"/></svg>}</button> : null}
         <button type="button" aria-label="Next review" onClick={()=>move(1)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m8 5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
       </div> : null}
-    </section>
-    <section className="bx-sec review-timezone" aria-labelledby="review-timezone-h">
-      <div className="timezone-copy">
-        <h2 id="review-timezone-h">My time zone</h2>
-        <p>Prizren, Kosovo · <span className="timezone-clock"><LocalClock tz="Europe/Belgrade" /></span></p>
+    </div>
+    <div className="proof-world review-timezone" role="group" aria-labelledby="review-timezone-h">
+      <div className="proof-world-info">
+        <h3 id="review-timezone-h">My time zone</h3>
+        <p>Prizren, Kosovo</p>
+        <p className="timezone-clock"><LocalClock tz="Europe/Belgrade" /></p>
         <p className="timezone-label">Central European time</p>
       </div>
       <DotGlobe />
-    </section>
-  </>;
+    </div>
+  </section>;
 }
