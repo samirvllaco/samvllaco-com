@@ -14,7 +14,7 @@ function Review({ item, active }) {
   return <figure className={`review-slide${active ? " is-active" : ""}`} aria-hidden={!active}>
     <div className="review-rating"><Stars rating={item.rating} /></div>
     <blockquote>“{item.quote}”</blockquote>
-    <figcaption>{item.project}, client review</figcaption>
+    <figcaption>{item.project} · Client review · {item.when}</figcaption>
   </figure>;
 }
 export default function Testimonials() {
