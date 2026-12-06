@@ -9980,8 +9980,7 @@ body {
    side (nothing touches its edge, so nothing reads clipped) and 40 under the lede; the search well is engraved (dark
    top inner shadow, light foot); labels are small caps; one story large and four under it two by two between two side
    lists of seven lines that end level; each topic is a full-width row with Show all. */
-.ig2 { --ig2-top: calc(var(--head-h, 72px) + 8px); }
-.ig2-bar { position: sticky; top: var(--ig2-top); z-index: 30; display: flex; align-items: center; gap: 12px; margin-top: var(--gap-content); padding: 8px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-06), 0 0 0 8px var(--bg); } /* the 8px page-coloured ring fills the gap down to the stuck topic head, so no cover shows between them (owner /polish, 3 Dec 2026) */
+.ig2-bar { position: relative; display: flex; align-items: center; gap: 12px; margin-top: var(--gap-content); padding: 8px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-06); }
 .ig2-find { position: relative; flex: 0 0 auto; width: 360px; }
 .ig2-bar .ig-search { position: relative; width: 100%; min-height: 44px; margin: 0; background: var(--bg); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 -1px 0 var(--alpha-white-06), inset 0 0 0 1px var(--alpha-white-06); }
 .ig2-bar .ig-search:focus-within { box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 0 0 1px var(--blue-300); }
@@ -10032,8 +10031,7 @@ body {
 .ig2-meta svg { flex: none; fill: currentColor; opacity: .8; }
 .ig-card .ig2-meta { margin-top: 8px; }
 .ig2-tsec { margin-top: 64px; }
-:root:root:root .ig2-tsec > .ig2-h { position: sticky; top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px); z-index: 20; margin-inline: -8px; padding-inline: 32px; border-radius: 0 0 calc(var(--r-card) + 8px) calc(var(--r-card) + 8px); background: transparent; box-shadow: none; }
-:root:root:root .ig2-tsec > .ig2-h.is-stuck { background: var(--bg); box-shadow: 0 -12px 0 var(--bg); } /* painted only while stuck (owner, 4 Dec 2026) */
+:root:root:root .ig2-tsec > .ig2-h { position: relative; padding-inline: 24px; background: transparent; }
 .ig2-tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 24px; }
 .ig2-tgrid:not(.is-open) > :nth-child(n+5) { display: none; }
 .ig2-tgrid.is-open > :nth-child(n+5) { animation: ig2-open .35s var(--ease-out) both; }
@@ -10046,8 +10044,7 @@ body {
   .ig2-tgrid:not(.is-open) > :nth-child(n+4) { display: none; }
 }
 @media (max-width: 720px) {
-  .ig2-bar { flex-direction: column; align-items: stretch; --ig2-top: calc(var(--head-h, 64px) + 4px); }
-  .ig2 { --ig2-top: calc(var(--head-h, 64px) + 4px); }
+  .ig2-bar { flex-direction: column; align-items: stretch; }
   .ig2-find { width: 100%; }
   .ig2-top, .ig2-four { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .ig2-four { gap: 16px; }
@@ -10057,7 +10054,6 @@ body {
   .ig2-tgrid:not(.is-open) > :nth-child(n+3) { display: none; }
 }
 @media (max-width: 479px) { .ig2-tgrid { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 1261px) { :root:root .ig2 { --ig2-top: 92px; } } /* right under the floating header (16 + 64 + 12) */
 @media (prefers-reduced-motion: reduce) { .ig2-ph-w em, .ig2-sug, .ig2-tgrid.is-open > * { animation: none; } }
 /* Rows quiet each other on hover like every card grid (DESIGN.md, Cards); the chip row drags with a mouse. */
 @media (hover: hover) and (pointer: fine) {
@@ -10306,7 +10302,7 @@ body {
 /* Resources search follows the scroll like Insights (owner, 2 Dec 2026: "make resources also follow search on scroll like
    insights"): the search and the category row stick under the header on a page-tinted blur; the chips become one
    draggable row so the bar stays one line on desktop and two on phones. */
-:root:root .dir-tools { position: sticky; top: calc(var(--head-h, 72px) + 8px); z-index: 30; display: flex; align-items: center; gap: 12px; padding: 8px 0; background: color-mix(in srgb, var(--page) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+:root:root .dir-tools { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; background: color-mix(in srgb, var(--page) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 :root:root .dir-tools .dir-search { flex: 0 0 auto; width: 320px; min-height: 44px; margin: 0; }
 :root:root .dir-tools .dir-search input { min-height: 40px; font-size: .9375rem; }
 :root:root .dir-tools .dir-chips { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); }
@@ -10315,11 +10311,10 @@ body {
 .dir-tools .dir-chips button { flex: none; white-space: nowrap; }
 .dir-tools:not(:has(.dir-chips)) .dir-search { width: min(100%, 640px); }
 @media (max-width: 720px) {
-  :root:root:root .dir-tools { flex-direction: column; align-items: stretch; top: calc(var(--head-h, 64px) + 4px); }
+  :root:root:root .dir-tools { flex-direction: column; align-items: stretch; }
   :root:root .dir-tools .dir-chips { width: 100%; }
   :root:root .dir-tools .dir-search { width: 100%; }
 }
-@media (min-width: 1261px) { :root:root:root .dir-tools { top: 92px; } }
 /* About year (owner, 2 Dec 2026: "middle align year to ID and make obvious it's swipeable or draggable"): the year sits
    centred under the ID card at every width, with a ruler under it (one tick per year, 2013 to today, a blue thumb at
    the year) and step arrows either side, so it reads as a slider before anyone touches it. The hint shows on touch too. */
@@ -10755,7 +10750,7 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 }
 /* Resources search panel matches Insights (owner, 3 Dec 2026): the directory bar wears the Insights bar (solid card,
    8px inside, page-coloured ring, engraved 44px search well 360 wide, chips that fade at the end instead of being cut). */
-:root:root:root .dir-tools.ig2-bar { --ig2-top: calc(var(--head-h, 72px) + 8px); top: var(--ig2-top); padding: 8px; margin-top: var(--gap-content); background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px var(--alpha-white-06), 0 0 0 8px var(--bg); }
+:root:root:root .dir-tools.ig2-bar { padding: 8px; margin-top: var(--gap-content); background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px var(--alpha-white-06); }
 :root:root:root .dir-tools.ig2-bar .dir-search { width: 360px; min-height: 44px; }
 :root:root:root .dir-tools.ig2-bar .dir-chips { -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 64px), transparent); }
 :root:root:root:root .rs-dir { margin-top: 0; padding-top: 0; } :root:root .rs-dir > .dir { margin-top: 0; }
@@ -10938,7 +10933,6 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 
 /* Work page after version (owner, 4 Dec 2026: "do the after version", artifact https://claude.ai/artifact/6Jv4dcxFH1oPqgjGg7guF6).
    1 The filter bar is the Insights / Resources bar: chips with counts, then two sunken switches (device, look). */
-.pg-work .work { --ig2-top: calc(var(--head-h, 72px) + 8px); }
 :root:root .wf2 { margin-top: 0; }
 .wf2 .dir-chips button span.is-0 { opacity: .5; }
 .wf2-sw { display: flex; flex: none; gap: 8px; }
@@ -11581,22 +11575,6 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .mega-veil i:nth-child(3) { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask: linear-gradient(to bottom, var(--black) 0 30%, transparent 65%); mask: linear-gradient(to bottom, var(--black) 0 30%, transparent 65%); }
 .mega-veil i:nth-child(4) { -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); -webkit-mask: linear-gradient(to bottom, var(--black) 0 18%, transparent 45%); mask: linear-gradient(to bottom, var(--black) 0 18%, transparent 45%); }
 @media (prefers-reduced-transparency: reduce) { .mega-veil i { display: none; } }
-/* Stuck search bars go compact (owner, 4 Dec 2026: "on scroll make it compact so it doesn't occupy space, same for all
-   pages that have a following fixed panel"): Insights and Resources bars (.ig2-bar, StickCompact.jsx) trim their
-   padding and drop the search and chips to 36px once stuck. The bar's box keeps its height (nothing below moves); its
-   panel is painted by ::before and ends --cut higher, so the freed strip shows the page. Topic heads follow it up. */
-.ig2-bar { --cut: 0px; }
-:root:root:root:root .ig2-bar { background: none; box-shadow: none; }
-:root:root:root:root .ig2-bar::before { content: ""; position: absolute; inset: 0 0 var(--cut) 0; z-index: -1; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--alpha-white-06), 0 0 0 8px var(--bg); pointer-events: none; transition: bottom .2s var(--ease-out); }
-.ig2-bar, .ig2-bar :is(.ig-search, .ig-search input, .dir-search, .dir-search input, .dir-chips button) { transition: padding .2s var(--ease-out), min-height .2s var(--ease-out), font-size .2s var(--ease-out); }
-:root:root:root:root .ig2-bar.is-stuck { --cut: 16px; padding: 4px 4px 20px; align-items: flex-start; }
-:root:root:root:root .ig2-bar.is-stuck :is(.ig-search, .ig-search input, .dir-search, .dir-search input, .dir-chips button) { min-height: 36px; font-size: .875rem; }
-:root:root:root .ig2:has(> .ig2-bar.is-stuck) .ig2-tsec > .ig2-h { top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px - 16px); }
-@media (max-width: 720px) {
-  :root:root:root:root .ig2-bar.is-stuck { --cut: 24px; padding: 4px 4px 28px; align-items: stretch; }
-  :root:root:root .ig2:has(> .ig2-bar.is-stuck) .ig2-tsec > .ig2-h { top: calc(var(--ig2-top) + var(--ig2-bar-h, 60px) + 8px - 24px); }
-}
-@media (prefers-reduced-motion: reduce) { .ig2-bar, .ig2-bar::before, .ig2-bar :is(.ig-search, .ig-search input, .dir-search, .dir-search input, .dir-chips button) { transition: none; } }
 /* Glass tag, clear and compact (owner, 4 Dec 2026: "more realistic, not purple gradient but more glassy white
    transparent, just like the reference, way smaller and compact"): 32px of white frosted glass that brightens what is
    behind it (so dark covers read as light glass too), a bright top specular and a soft lit lower rim, dark ink label;

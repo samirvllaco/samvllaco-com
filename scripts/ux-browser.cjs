@@ -6,7 +6,7 @@ const path = require("node:path");
 const origin = process.env.UX_ORIGIN || "http://localhost:4173";
 const out = process.env.UX_OUT || "artifacts/ux";
 const routes = process.argv.slice(2);
-const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
+const pages = routes.length ? routes : ["/", "/services/", "/work/", "/work/marketing-dashboard/", "/about/", "/writing/", "/resources/", "/tools/", "/free-audit/", "/slop-score/", "/book/", "/pricing/", "/products/", "/privacy/"];
 const widths = [320, 390, 768, 1024, 1440, 1920];
 const motion = process.env.UX_MOTION === "normal" ? "no-preference" : "reduce";
 const report = { origin, motion, date: new Date().toISOString(), pages: [], findings: [], providerFindings: [] };
@@ -34,6 +34,8 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           await page.screenshot({ path: path.join(out, file), fullPage: true, animations: motion === "reduce" ? "disabled" : "allow", timeout: 45000 });
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
+          const pinnedFilters = await page.evaluate(() => [...document.querySelectorAll(".ig2-bar,.dir-tools,.ig2-tsec > .ig2-h")].filter(el => ["sticky","fixed"].includes(getComputedStyle(el).position)).map(el => el.className));
+          if (pinnedFilters.length) add("pinned-search-or-filter", pinnedFilters);
           if (route === "/") {
             const rhythm = await page.evaluate(() => {
               const root = document.querySelector(".home-rhythm");

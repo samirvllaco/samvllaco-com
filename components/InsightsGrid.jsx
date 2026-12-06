@@ -1,6 +1,6 @@
 "use client";
 import ChipRail from "./ChipRail";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
 import Verified from "./Verified";
@@ -122,7 +122,6 @@ export default function InsightsGrid({ head, meta = {} }) {
   const tryP = rolled ? (tryN + TRY.length - 1) % TRY.length : tryN;
   const [focus, setFocus] = useState(false);
   const [open, setOpen] = useState({});
-  const bar = useRef(null);
   // A tag link (/writing/?q=Lovable) opens Insights already searched.
   useEffect(() => { try { const v = new URLSearchParams(location.search).get("q"); if (v) setQ(v); } catch {} }, []);
   useEffect(() => {
@@ -130,21 +129,6 @@ export default function InsightsGrid({ head, meta = {} }) {
     const id = setInterval(() => { setRolled(true); setTryN((n) => (n + 1) % TRY.length); }, 4000);
     return () => clearInterval(id);
   }, [q, focus]);
-  // The topic heads stick right under the bar, so the bar's height is kept as a variable.
-  useEffect(() => {
-    const b = bar.current; if (!b) return undefined;
-    const set = () => b.parentElement.style.setProperty("--ig2-bar-h", `${b.offsetHeight}px`);
-    set(); const ro = new ResizeObserver(set); ro.observe(b); return () => ro.disconnect();
-  }, []);
-  // A topic head is painted only while it is stuck under the bar (owner, 4 Dec 2026: "at default this should not be
-  // highlighted"); at rest it sits on the page like any section label.
-  useEffect(() => {
-    let raf = 0;
-    const run = () => { raf = 0; document.querySelectorAll(".ig2-tsec > .ig2-h").forEach((h) => { const top = parseFloat(getComputedStyle(h).top) || 0; const r = h.getBoundingClientRect(), sec = h.parentElement.getBoundingClientRect(); h.classList.toggle("is-stuck", r.top <= top + 1 && sec.top < top - 1); }); };
-    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
-    run(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
-    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
-  }, []);
   useSearchLog(q, "insights");
   // "Most read" replaces Start here once at least three stories have been read in the last 30 days (real counts).
   const [top, setTop] = useState([]);
@@ -179,7 +163,7 @@ export default function InsightsGrid({ head, meta = {} }) {
       <PageHead {...head} />
       <section className="ig2" aria-labelledby="ig2-h">
       <h2 id="ig2-h" className="sr-only">Browse stories</h2>
-      <div className="ig2-bar" id="ig2-bar" ref={bar}>
+      <div className="ig2-bar" id="ig2-bar">
         <div className="ig2-find">
           <label className="dir-search ig-search">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.75" /><path d="M15.5 15.5 21 21" /></svg>
