@@ -189,17 +189,18 @@ A round end eats space. Equal padding on both sides looks wrong in two ways: the
 
 ## Cards (locked, owner, 1 Dec 2026)
 
-Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card system"): `--card-pad-media` 12px, `--card-pad-text` 24px, `--card-pad` 24px (16px at 767px and below for bento and engagement cards), `--thumb-ratio` 4/3, `--cover-ratio` 16/9, `--card-title` 1.25rem, `--card-line` .9375rem. The card link is `components/CardGo.jsx`. A new card is one of these three or it is not built.
+Three kinds of card, each locked to its use. Tokens in `app/globals.css` ("Card system"): `--card-pad-media` 12px, `--card-pad-text` inherits `--card-pad`, 24px (16px at 767px and below for text, bento and engagement cards), `--thumb-ratio` 4/3, `--cover-ratio` 16/9, `--card-title` 1.25rem, `--card-line` .9375rem. The card link is `components/CardGo.jsx`. A new card is one of these three or it is not built.
 
 | Kind | Used for | Look | Action |
 | --- | --- | --- | --- |
 | Thumbnail card | Work (home carousel, /work, a case study's More work), services (What I do), tools (home, /tools) | `--card-low` panel with a hairline, `--r-card`; a 4:3 thumbnail 12px in, `--r-inner`; title 20/500; one muted line | The whole card is the link; ends with the card link ("See the case study", "See web design", "Open the tool") whose arrow nudges 3px; blue square hover; work thumbnails also carry the follow tag (arrow only) |
 | Story card | Articles (Writing, Insights) | Open, no panel: a 16:9 designed cover, `--r-inner`; category, title, one line | The whole card is the link; the follow tag (arrow only) |
-| Text card | Cards without a picture (services list, resources) | Panel, 24px in, `--r-card`; optional icon tile; title 20/500; muted text | The whole card is the link; arrow top right; blue square hover |
+| Text card | Cards without a picture (services list, resources) | Panel, 24px in (16px on phones), `--r-card`; optional icon tile; title 20/500; muted text | The whole card is the link; arrow top right; blue square hover |
 
 - Never a big 3D button inside a card: cards end with the card link, so a section keeps one primary button. <!-- 2026-12-01: "Text link + arrow" -->
 - Work cards show title, one line and the card link; tag chips are for the filters, not the card face. <!-- 2026-12-01: "Panel, like home" -->
 - Standard card rows and grids use `--gap-grid` (16px). Structural bento seams and intentional compact or swipe layouts have their own spacing.
+- Thumbnail card text blocks use `--card-media-title-gap` (16px) above the title, 8px between title and copy, and 24px between copy and the card action.
 - **Cards in one section are the same size, phones included:** a phone card takes the desktop card's frame and fits the phone in a box as tall as a 4:3 screen at that width. <!-- 2026-12-01: "all same size please" (About work) -->
 - **A "see all" link at the right of a section head is always `SeeAll` (`components/SeeAll.jsx`, the `.ig-see` look): quiet grey words, a filled arrow that nudges 2px on hover, no underline, never the blue link colour.** Same on Insights divisions, More work and More articles. Why: one action, one look. <!-- 2026-12-01: "make all work consistent like all insights, no link" -->
 - **Every grid of link cards (work, What I do, tools, services) quiets the others when one is hovered: pictures go grey and dim, every word drops to `--gray-500`.** <!-- 2026-12-02: "when we highlight a card, I have a pattern to dehighlight others, why is this not present here" -->
