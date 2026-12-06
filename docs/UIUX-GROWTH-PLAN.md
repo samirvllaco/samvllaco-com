@@ -15,7 +15,7 @@ Goal: premium independent senior product design, with a measurable path to 100 G
 
 ## Productized positioning and conversion
 
-Preserve current hero positioning (senior product design partner) and existing prices. Offer ladder is free review -> $1,500 trial week -> fixed scope from $5,000 -> fractional support from $5,000/month, sourced from lib/plans.js. Do not add unapproved prices, fake urgency or guarantees. For each offer show fit, concrete deliverables, what is excluded, process and next step. Use real projects as proof linked to relevant service. Suggested journey: practical resource -> tool -> specific service -> case study -> scope call. Add concise proof on service pages only when the testimonial/project is genuinely relevant. Track qualified inquiries separately from raw clicks with Claude's existing measurement; no invented uplift.
+Preserve current hero positioning (senior product design partner) and existing prices. Offer ladder is free review -> $1,500 trial week -> fixed scope from $5,000 -> fractional support from $3,500/month, sourced from lib/plans.js. Do not add unapproved prices, fake urgency or guarantees. For each offer show fit, concrete deliverables, what is excluded, process and next step. Use real projects as proof linked to relevant service. Suggested journey: practical resource -> tool -> specific service -> case study -> scope call. Add concise proof on service pages only when the testimonial/project is genuinely relevant. Track qualified inquiries separately from raw clicks with Claude's existing measurement; no invented uplift.
 
 ## Search and interlinking
 

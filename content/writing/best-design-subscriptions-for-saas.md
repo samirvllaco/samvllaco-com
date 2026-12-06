@@ -1,4 +1,4 @@
-_The best design subscriptions for a SaaS or AI product in 2026 are the ones that cover product UI and UX, not only graphics. My shortlist of seven: Sam Vllaco, Designjoy, Eleken, Duck.design, Penji, ManyPixels and Superside. Prices run from $699 a month to more than $10,000, and the cheaper plans mostly skip product design._
+_The best design subscriptions for a SaaS or AI product in 2026 are the ones that cover product UI and UX, not only graphics. My shortlist of seven: Sam Vllaco, Designjoy, Eleken, Duck.design, Penji, ManyPixels and Superside. Prices run from $699 a month to $6,600 and up, and the cheaper plans mostly skip product design._
 
 I run one of these plans, so you should know that before you read on. I list it first and say plainly who it is not for. For the other six I use only what each company publishes, and where a price comes from a list written by a competitor I say so. Prices were checked on 6 December 2026 and change often, so confirm before you buy.
 
@@ -10,7 +10,7 @@ So the useful question is not "is it unlimited?" but "how many requests will I r
 
 ## 1. Sam Vllaco: product UI and UX from one senior designer
 
-My monthly plan starts at $5,000 a month. You work with me directly, add requests to a shared board and get most of them back in about 48 hours as Figma files. Changes are included until you are happy, you own the files and you can pause or cancel monthly, as agreed in writing before we start. A one-week trial is $1,500, with half back if it is not a fit.
+My monthly plan starts at $3,500 a month. You work with me directly, add requests to a shared board and get most of them back in about 48 hours as Figma files. Changes are included until you are happy, you own the files and you can pause or cancel monthly, as agreed in writing before we start. A one-week trial is $1,500, with half back if it is not a fit.
 
 - **Best for:** SaaS and AI teams that want one senior product designer on call for flows, dashboards, design systems and landing pages.
 - **Look elsewhere if:** you need several requests worked on in parallel, a team of specialists, or a lot of graphics and social posts at a low price.
@@ -52,22 +52,22 @@ ManyPixels lists its entry plan at $699 a month on its own [blog](https://www.ma
 
 ## 7. Superside: enterprise creative at scale
 
-Superside does not publish a price. Comparison pages written by two competitors disagree: one says about $5,000 a month and the other says from $15,000. Both describe commitment-based terms. Ask for a quote.
+Superside's pricing page, read on 6 December 2026, lists Pro from $499 a month (self-serve, with creative work paid per task), Teams from $6,000 a month on a month-to-month term and an Enterprise tier with no listed price. Teams includes a creative budget from $4,500 and a dedicated creative lead. Unused Teams budget rolls over for up to three months. Comparison posts from August to October 2026 quote $15,000 a month on an annual term, so the plans have changed. Confirm before you buy.
 
-- **Best for:** large companies with big creative volume across brand, marketing and product.
-- **Look elsewhere if:** you are a startup that wants to start small and learn fast.
+- **Best for:** marketing-led companies with a lot of creative volume across brand, campaigns and product.
+- **Look elsewhere if:** you want one named senior designer who learns your product screen by screen.
 
 ## The seven at a glance
 
 | Service | Price from | Product UI and UX | Works on | Notice |
 | --- | --- | --- | --- | --- |
-| Sam Vllaco | $5,000 a month | Yes, the main job | One request at a time | Pause or cancel monthly, as agreed in writing |
+| Sam Vllaco | $3,500 a month | Yes, the main job | One request at a time | Pause or cancel monthly, as agreed in writing |
 | Designjoy | $4,995 a month | Yes, plus Webflow | One request at a time | 75% back in the first week |
 | Eleken | $4,599 a month, per Eleken | Yes, the main job | A dedicated designer | Two-month minimum, per Eleken |
 | Duck.design | $1,199 a month | From the $1,899 plan | A queue, business days | 7-day money-back guarantee |
 | Penji | $995 a month | Not listed as an inclusion | 2 to 4 active projects | 30-day money-back guarantee |
 | ManyPixels | $699 a month, per ManyPixels | At entry tier, per ManyPixels | One output a business day | Queue slows with heavy revisions |
-| Superside | Quote only | Yes | A team | Commitment-based |
+| Superside | $6,000 a month for Teams, per Superside | Among many services | A team with a creative lead | Month-to-month on Teams |
 
 ## How to choose between them
 
@@ -89,7 +89,7 @@ You can add as many as you like. You cannot get an unlimited number finished. Wo
 
 ### How much does a design subscription cost?
 
-Graphic-focused plans start under $1,000 a month. Plans that cover product UI and UX from a senior designer mostly sit between about $4,500 and $6,600 a month, and dedicated teams cost more. My own monthly plan starts at $5,000.
+Graphic-focused plans start under $1,000 a month. Plans that cover product UI and UX from a senior designer mostly sit between about $3,500 and $6,600 a month, and dedicated teams cost more. My own monthly plan starts at $3,500.
 
 ### Is a design subscription better than hiring a freelancer?
 

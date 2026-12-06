@@ -48,3 +48,9 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Keyword map: "design subscription for SaaS" belongs to the new article; "UI/UX design agency" to best-ui-ux-design-agencies; "freelancer vs agency" to freelance-designer-vs-agency. No other article targets these.
 - Expected outcome: more impressions and clicks on the three comparison terms, and booking clicks from /writing/ pages.
 - Judged by: Search Console impressions and clicks for these pages (Sam reads it), plus `get_page_performance` booking clicks for the four edited articles and the new one, 30 and 90 days after 6 Dec 2026.
+
+## 2026-12-06 Monthly plan from $3,500 a month (was $5,000)
+- Changed: `MONTHLY_FROM` in `lib/plans.js` is now 3500 (owner request, to be more competitive). The pricing page, the offer ladder, the Ask Sam's AI facts and two articles read the new price. Project and trial week prices are unchanged.
+- Finding: assumption. The $5,000 plan sat above Designjoy at $4,995 and the same level as Eleken's full-time plan; $3,500 sits under both. No measured data on monthly plan interest was readable in this session.
+- Expected outcome: more clicks on `/book/?offer=monthly` and more monthly plan inquiries.
+- Judged by: `booking_clicked` and `contact_submitted` events from pages that link to the monthly offer, 30 and 90 days after 6 Dec 2026. Revenue is not measured, so average project value cannot be judged.

@@ -87,7 +87,7 @@ For an established SaaS team with an engineering backlog but no senior designer,
 
 Agree on monthly capacity, decision ownership, engineering handoff and measurable outcomes before choosing. For onboarding, measure activation or time to first value; for internal tools, measure task completion or support requests. Establish a baseline before promising improvements.
 
-My [fractional design partnership](/pricing/) starts at $5,000 per month. For a defined launch or redesign, explore [SaaS product design services](/services/saas-product-design/) and [selected case studies](/work/). You can [discuss ongoing design support](/book/?offer=monthly) directly with me.
+My [fractional design partnership](/pricing/) starts at $3,500 per month. For a defined launch or redesign, explore [SaaS product design services](/services/saas-product-design/) and [selected case studies](/work/). You can [discuss ongoing design support](/book/?offer=monthly) directly with me.
 
 ## Start with one paid week
 
