@@ -118,6 +118,27 @@ async function geometry(page) {
         } catch (e) { problems.push({engine:name,width,check:"visual",error:e.message}); }
         finally { if(context) await context.close(); }
       }
+      // First-visit intro: exercise the real loader, not the usual sessionStorage bypass.
+      let introContext;
+      try {
+        introContext=await browser.newContext({viewport:{width:1440,height:960},reducedMotion:"no-preference"});
+        const page=await introContext.newPage();
+        await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+        const info=await page.evaluate(()=>({
+          started:document.documentElement.classList.contains("intro-brand"),
+          columns:document.querySelectorAll(".intro-col").length,
+          logo:document.querySelector(".intro-logo")?.textContent,
+          old:document.querySelectorAll(".intro-photo,.intro-frame,.intro-pct").length,
+          animation:getComputedStyle(document.querySelector(".intro-logo")).animationName
+        }));
+        assert(info.started && info.columns===10 && info.logo==="Sam" && info.old===0,"Wrong first-visit loader: "+JSON.stringify(info));
+        assert.equal(info.animation,"brand-chrome-load","Loader must use the header logo keyframes");
+        await page.waitForFunction(()=>document.documentElement.classList.contains("no-intro"),null,{timeout:5000});
+        assert.equal(await page.locator(".intro").isVisible(),false,"Intro overlay must clear");
+        await page.reload({waitUntil:"domcontentloaded"});
+        assert.equal(await page.locator(".intro").isVisible(),false,"Intro must not replay in the same session");
+      } catch(e) { problems.push({engine:name,check:"logo-intro",error:e.message}); }
+      finally { if(introContext) await introContext.close(); }
       let context;
       try {
         const setup=await prepare(browser,1440,"no-preference"); context=setup.context; const {page}=setup;
