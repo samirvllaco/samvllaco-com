@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { reduced } from "../lib/motion";
+import RatingStars from "./RatingStars";
 
 // Free audit, right side (owner, 1 Dec 2026: "make it left and right, right should be an image, something like this",
 // after grafit.agency's proof panel): a dark panel with a dot texture, one real client review at a time (word for word
@@ -23,6 +24,8 @@ export default function FaProof({ items, logos, work = [], wall = [] }) {
     return () => clearTimeout(t);
   }, [i, run, hold, items.length]);
   const it = items[i];
+  // Keep this portfolio example independent of testimonial selection: no implied client match.
+  const featured = work[0];
   return (
     <aside className={`fap${wall.length ? " has-wall" : ""}`} aria-label="What clients say">
       <p className="fap-k"><span>What clients say</span><span className="fap-k-r">Selected client reviews</span></p>
@@ -30,23 +33,22 @@ export default function FaProof({ items, logos, work = [], wall = [] }) {
         {items.map((t) => (
           <div key={`g-${t.project}`} className="fap-q fap-ghost" aria-hidden="true">
             <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-            <p className="fap-cap"><span className="fap-stars">{t.rating ? "★".repeat(Math.max(0, Math.min(5, Math.round(Number(t.rating) || 0)))) : ""}</span>{t.project}, {t.when}</p>
+            <p className="fap-cap"><RatingStars rating={t.rating} className="fap-stars" />{t.project}, {t.when}</p>
           </div>
         ))}
         <figure className={`fap-q${run || i ? " is-swap" : ""}`} key={i}>
           <blockquote>&ldquo;{it.quote}&rdquo;</blockquote>
-          <figcaption>{it.rating ? <span className="fap-stars" role="img" aria-label={`Rated ${it.rating} out of 5`}>{"★".repeat(Math.max(0, Math.min(5, Math.round(Number(it.rating) || 0))))}</span> : null}{it.project}, {it.when}</figcaption>
+          <figcaption>{it.rating ? <RatingStars rating={it.rating} className="fap-stars" /> : null}{it.project}, {it.when}</figcaption>
         </figure>
       </div>
-      {/* The work under the reviews: one project per tab, it changes with the review (owner, 1 Dec 2026). All three sit in
-          one cell, so nothing moves when they swap. */}
-      {work.length ? (
-        <a className="fap-work" href={`/work/${work[i % work.length].slug}/`} style={{ background: work[i % work.length].bg }}>
-          {work.map((w, k) => (
+      {/* Independent portfolio example, not attributed to the reviewer. */}
+      {featured ? (
+        <a className="fap-work" href={`/work/${featured.slug}/`} style={{ background: featured.bg }}>
+          {[featured].map((w) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={w.slug} className={k === i % work.length ? "is-on" : undefined} src={w.src} width={w.w} height={w.h} alt={k === i % work.length ? w.alt : ""} loading="lazy" decoding="async" />
+            <img key={w.slug} className="is-on" src={w.src} width={w.w} height={w.h} alt={w.alt} loading="lazy" decoding="async" />
           ))}
-          <span className="fap-work-cap"><b>{work[i % work.length].title}</b>See the case study</span>
+          <span className="fap-work-cap"><b>{featured.title}</b>Portfolio example</span>
         </a>
       ) : null}
       <div className="fap-tabs" role="group" aria-label="Choose a client review">

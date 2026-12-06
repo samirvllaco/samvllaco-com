@@ -1,4 +1,5 @@
 "use client";
+import { PUBLIC_PROOF } from "../lib/stats";
 import { useEffect } from "react";
 import { onLive, loop as clock, watch } from "../lib/motion";
 import { loadGsap } from "../lib/gsapLoad";
@@ -10,7 +11,7 @@ import { FIRST_YEAR, LAST_YEAR, factOf } from "../lib/years";
 //    words keep their contrast. 2) 576 dots, 573 of them lit, one per client, lighting up with the count.
 // The section gets .is-in once in view (the gauge and the line draw in CSS). Loops run only after the first
 // interaction (html.is-live) and while on screen; reduced motion keeps the end state.
-const CLIENTS = 573, COLS = 48, ROWS = 12;
+const CLIENTS = PUBLIC_PROOF.clients, COLS = 48, ROWS = 12;
 
 export default function BentoRun({ at }) {
   useEffect(() => {

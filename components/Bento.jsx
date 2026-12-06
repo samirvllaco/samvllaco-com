@@ -1,3 +1,4 @@
+import { PUBLIC_PROOF } from "../lib/stats";
 import { LAST_YEAR, FIRST_YEAR, factOf } from "../lib/years";
 import Link from "next/link";
 import Toolbox from "./Toolbox";
@@ -144,7 +145,7 @@ export default function Bento() {
               <p className="bg-cap" aria-hidden="true"><b className="bg-year">{LAST_YEAR}</b><span className="bg-fact">{factOf(LAST_YEAR)}</span></p>
             </div>
           </div>
-          <p className="bx2-n"><CountUp to={10} ms={900} /><span>Years of experience</span></p>
+          <p className="bx2-n"><CountUp to={PUBLIC_PROOF.experienceYears} ms={900} /><span>Years of experience</span></p>
         </div>
         <div className="bx2-c bx2-s bx2-cl">
           <p className="bx2-k">Clients</p>
@@ -153,10 +154,10 @@ export default function Bento() {
             {/* The next dot is you (owner, 28 Nov 2026: "next can be you, add a dot for them, interactive to book a call"). */}
             <div className="bd-wrap">
               <canvas className="bd-dots" aria-hidden="true" />
-              <a className="bd-you" href="/book/" style={{ left: `${((573 % 48) + 0.5) / 48 * 100}%`, top: `${(Math.floor(573 / 48) + 0.5) / 12 * 100}%` }}><i aria-hidden="true" /><span>Client 574 could be you. Book a call</span></a>
+              <a className="bd-you" href="/book/" style={{ left: `${((PUBLIC_PROOF.clients % 48) + 0.5) / 48 * 100}%`, top: `${(Math.floor(PUBLIC_PROOF.clients / 48) + 0.5) / 12 * 100}%` }}><i aria-hidden="true" /><span>Discuss your project. Book a call</span></a>
             </div>
           </div>
-          <p className="bx2-n"><CountUp to={573} ms={2200} curve="inout" /><span>Clients served, one dot each</span></p>
+          <p className="bx2-n"><CountUp to={PUBLIC_PROOF.clients} ms={2200} curve="inout" /><span>Clients served, one dot each</span></p>
         </div>
         {/* The toolbox takes the Turnaround cell (owner, 2 Dec 2026: "instead of 48h add toolstack here"), one row less. */}
         <Toolbox cell />
@@ -176,7 +177,7 @@ export default function Bento() {
               </Link></li>
             ))}
           </ul>
-          <p className="bx2-spots"><i aria-hidden="true" />2 project spots open</p>
+          <p className="bx2-spots"><i aria-hidden="true" />Availability on request</p>
           <div className="bx2-go">
             <Link prefetch={false} className="hero2-btn hero2-btn-primary bx2-book" href="/book/">Discuss your project<span aria-hidden="true"> →</span></Link>
             <Link prefetch={false} className="bx2-alt" href="/free-audit/">Free UX audit<span aria-hidden="true"> →</span></Link>

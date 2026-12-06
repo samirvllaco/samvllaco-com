@@ -5,8 +5,8 @@ import { MONTHLY_FROM, MONTHLY_TERMS, usd } from "../lib/plans";
 export default function Engagements({ standalone = false }) {
   if (!standalone) return (
     <section className="engagements engagement-compact stack" id="engagements" aria-labelledby="engagement-h">
-      <header><h2 id="engagement-h">Need ongoing <span className="t2">design support?</span></h2><p className="work-lede">Work directly with me as your senior design partner, month to month.</p></header>
-      <p className="engagement-note"><Link prefetch={false} href="/pricing/">Explore the design membership</Link></p>
+      <header><h2 id="engagement-h">Need ongoing <span className="t2">design support?</span></h2><p className="work-lede">A dedicated senior designer for your product backlog, without a full-time hire.</p></header>
+      <p className="engagement-note"><Link prefetch={false} href="/pricing/">See how the design membership works</Link></p>
     </section>
   );
   return (

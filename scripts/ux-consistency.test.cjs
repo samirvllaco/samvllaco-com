@@ -329,7 +329,7 @@ test("footer wall reveal stays opaque and About uses opt-in chrome accents", () 
 });
 
 test("outcome controls respect manual selection and proof shows fractional ratings", () => {
-  const f = read("components/Fixes.jsx"), t = read("components/Testimonials.jsx");
+  const f = read("components/Fixes.jsx"), t = read("components/RatingStars.jsx");
   assert.match(f, /const pick = \(k\) => \{ setHeld\(true\)/);
   assert.match(f, /Pause rotation/);
   assert.match(f, /Resume rotation/);
@@ -394,4 +394,15 @@ test("decorative motion defers expensive work and batches geometry on startup", 
   assert.match(caseVideo, /mq\.addEventListener\("change", sync\)/);
   assert.match(caseVideo, /fetchPriority="high"/);
   assert.match(caseMotion, /onLive\(\(\) => loadPlugins\("ScrollTrigger"\)/);
+});
+
+
+test("conversion proof shares real ratings and avoids implied client matches", () => {
+  const hero = read("components/HeroReviews.jsx"), panel = read("components/FaProof.jsx"), bento = read("components/Bento.jsx");
+  assert.match(hero, /href="\/#reviews"/);
+  assert.match(hero, /PUBLIC_PROOF\.rating/);
+  assert.match(panel, /const featured = work\[0\]/);
+  assert.doesNotMatch(panel, /work\[i % work\.length\]/);
+  assert.match(bento, /Availability on request/);
+  assert.match(bento, /PUBLIC_PROOF\.clients/);
 });

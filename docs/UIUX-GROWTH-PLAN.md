@@ -42,3 +42,10 @@ References: https://www.nngroup.com/articles/ten-usability-heuristics/ ; https:/
 - P1 comparison preview: use the same 224px maximum as the Design instrument, remove redundant outer depth, keep the endpoint focus ring inside the image, cancel the one-time demonstration on keyboard focus or pointer interaction and stop off-screen/hidden/reduced-motion changes. Browser regressions added; validation pending.
 
 - Release coordination: PR #30 merged into main at `95178d0`; PR #31 retargeted to main and requires fresh preflight and browser verification against the updated base. Keep all production gates intact.
+
+## Conversion checkpoint: 6 Dec 2026
+- Shared fractional rating renderer in hero, testimonials, service detail and inquiry proof. Hero proof links to selected reviews (external review URL is not documented). Existing aggregate numbers remain owner-reported, not independently verified.
+- Separate the booking proof project's example from testimonial selection to avoid implying a client relationship; no unapproved logos, projects, testimonials or outcomes.
+- Centralize the bento client and experience figures for the visible counter and canvas, replace hardcoded availability with availability on request.
+- Clarify the intro call and compact membership positioning without adding another price or a second primary CTA.
+- Pending: owner-approved project publication, review platform source links, outcome measurement details, membership workflow demo, conversion analytics baseline. Do not expose hidden or link-only projects automatically.
