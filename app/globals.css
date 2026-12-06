@@ -12379,3 +12379,14 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   .client-proof .proof-editorial .proof-world .dg { width: min(72%, 280px); }
   :root:root:root:root .home-rhythm .proof-editorial > .proof-heading { padding-block: 0 8px; }
 }
+
+/* At 320px the three header controls must fit without losing the 44px menu target. */
+@media (max-width: 359px) {
+  :root:root:root .site-header .wrap.head-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: 4px; }
+  :root:root:root .site-header .head-end { min-width: 0; gap: 4px; }
+  :root:root:root .site-header .head-end .head-cta { margin-left: 0; }
+  :root:root:root .site-header .head-end .mm-btn { flex: 0 0 44px; margin-left: 0; }
+}
+/* A video never hides the still until its first playable frame. */
+.hero-show .hs-slide video { opacity: 0; }
+.hero-show .hs-slide video.is-playing { opacity: 1; }
