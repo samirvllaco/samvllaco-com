@@ -1,0 +1,85 @@
+name: Technical quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'content/**'
+      - 'scripts/qa-*'
+      - 'package*.json'
+      - 'next.config.*'
+      - '.github/workflows/technical-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: technical-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  technical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install temporary QA tools
+        run: |
+          npm install --no-save --package-lock=false parse5 playwright lighthouse serve
+          npx playwright install --with-deps chromium
+      - name: Static export link and asset integrity
+        run: node scripts/qa-export.mjs
+      - name: Serve production export
+        id: serve
+        if: ${{ !cancelled() }}
+        run: |
+          ./node_modules/.bin/serve out -l 4173 >/tmp/qa-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:4173/ >/dev/null && exit 0; sleep 1; done
+          cat /tmp/qa-server.log
+          exit 1
+      - name: Slow connection and layout stability
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/qa-slow.cjs
+      - name: Lighthouse mobile and desktop
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: |
+          mkdir -p artifacts/technical/lighthouse
+          export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
+          failed=0
+          for route in / /services/ /work/ /work/marketing-dashboard/ /book/; do
+            name="$(echo "$route" | sed 's@^/@@;s@/$@@;s@/@-@g')"
+            name="${name:-home}"
+            for device in mobile desktop; do
+              preset=""
+              if [ "$device" = desktop ]; then preset="--preset=desktop"; fi
+              ./node_modules/.bin/lighthouse "http://localhost:4173$route" $preset --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="artifacts/technical/lighthouse/$name-$device.json" || failed=1
+            done
+          done
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const dir='artifacts/technical/lighthouse';
+          const report=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(file=>{
+            const d=JSON.parse(fs.readFileSync(dir+'/'+file,'utf8'));
+            const scores=Object.fromEntries(Object.entries(d.categories||{}).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)]));
+            const metrics=Object.fromEntries(['first-contentful-paint','largest-contentful-paint','speed-index','total-blocking-time','cumulative-layout-shift'].map(k=>[k,d.audits?.[k]?.numericValue??null]));
+            return {file,scores,metrics,runtimeError:d.runtimeError||null,meetsTargets:scores.performance>=95&&scores.accessibility===100&&scores['best-practices']===100&&scores.seo===100};
+          });
+          fs.writeFileSync('artifacts/technical/lighthouse-summary.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          if(report.length!==10||report.some(r=>!r.meetsTargets||r.runtimeError)) process.exitCode=1;
+          NODE
+          test "$failed" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: technical-evidence
+          path: artifacts/technical/
+          if-no-files-found: warn
+          retention-days: 14
