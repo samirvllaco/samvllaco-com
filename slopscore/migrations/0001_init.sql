@@ -39,6 +39,8 @@ CREATE TABLE IF NOT EXISTS events (
   id TEXT PRIMARY KEY,
   report_id TEXT,
   type TEXT NOT NULL,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  path TEXT, -- page address without query or hash; added 6 Dec 2026 (the API adds the column itself on an older table)
+  ref TEXT   -- referring site host on the first page view of a visit, '' when direct, NULL on later views and clicks
 );
 CREATE INDEX IF NOT EXISTS events_created ON events (created_at);

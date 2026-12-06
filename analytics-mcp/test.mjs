@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { handle, TOOLS } from "./src/index.js";
+const env = { MCP_TOKEN: "m".repeat(32), ANALYTICS_READ_TOKEN: "r".repeat(32) };
+const seen = [];
+const fake = async (url, init) => { seen.push([url, init.headers.authorization]); return Response.json({ days: 30, windows: {}, events: { current: { site_page_viewed: 200, booking_started: 10, booking_submitted: 2, offer_selected: 1, contact_submitted: 1, free_review_requested: 1 }, previous: { site_page_viewed: 100, booking_started: 4, booking_submitted: 1, offer_selected: 0, contact_submitted: 0, free_review_requested: 0 } }, submissions: { current: {}, previous: {} }, change_pct: { events: {} }, pages: {}, sources: {}, coverage: { not_measured: ["revenue"] } }); };
+const rq = (body, token = env.MCP_TOKEN, method = "POST") => new Request("https://x/mcp", { method, headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: method === "POST" ? JSON.stringify(body) : undefined });
+assert.equal((await handle(rq({}, "wrong"), env, fake)).status, 401);
+assert.equal((await handle(rq({}, env.MCP_TOKEN, "GET"), env, fake)).status, 405);
+assert.equal((await handle(rq({}), { MCP_TOKEN: "short" }, fake)).status, 503);
+const init = await (await handle(rq({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } }), env, fake)).json();
+assert.equal(init.result.protocolVersion, "2025-06-18");
+assert.equal((await handle(rq({ jsonrpc: "2.0", method: "notifications/initialized" }), env, fake)).status, 202);
+const list = await (await handle(rq({ jsonrpc: "2.0", id: 2, method: "tools/list" }), env, fake)).json();
+assert.equal(list.result.tools.length, TOOLS.length); assert.ok(list.result.tools.every((t) => t.annotations.readOnlyHint));
+const call = async (name, args) => (await (await handle(rq({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name, arguments: args } }), env, fake)).json()).result;
+const b = JSON.parse((await call("get_booking_stats", { days: 7 })).content[0].text);
+assert.equal(b.current.booking_click_rate_pct, 5); assert.equal(b.previous.booking_click_rate_pct, 4); assert.equal(b.current.booking_submit_per_click_pct, 20);
+assert.ok(seen[0][0].endsWith("days=7")); assert.equal(seen[0][1], `Bearer ${env.ANALYTICS_READ_TOKEN}`);
+assert.equal((await call("get_period_comparison", {})).content.length, 1);
+assert.equal((await call("nope", {})).isError, true);
+const bad = await call("get_data_coverage", {}); assert.ok(JSON.parse(bad.content[0].text).not_measured);
+assert.ok(!JSON.stringify(list).includes("admin")); // no admin tool is offered
+console.log("mcp ok");

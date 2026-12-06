@@ -1,6 +1,6 @@
 // Slop Score API on Cloudflare Pages Functions. Routed from functions/api/slop-score/[[path]].js.
 // Bindings: SCANNER (service binding to the samvllaco-scanner Worker, which holds Browser Rendering; or BROWSER directly), DB (D1 "slop_score"), CACHE (KV).
-// Secrets: ANTHROPIC_API_KEY, TURNSTILE_SECRET_KEY, RESEND_API_KEY and BREVO_API_KEY (report and follow-up emails; Brevo when Resend is full), WHOP_API_KEY, WHOP_WEBHOOK_SECRET, ADMIN_TOKEN.
+// Secrets: ANTHROPIC_API_KEY, TURNSTILE_SECRET_KEY, RESEND_API_KEY and BREVO_API_KEY (report and follow-up emails; Brevo when Resend is full), WHOP_API_KEY, WHOP_WEBHOOK_SECRET, ADMIN_TOKEN, ANALYTICS_READ_TOKEN (read-only analytics summary, 24+ characters).
 // Variables: TURNSTILE_SITE_KEY, STRIPE_REPORT_LINK ($5 report Payment Link; secret STRIPE_WEBHOOK_SECRET), WHOP_ACCOUNT_ID, WHOP_REPORT_PLAN_ID (optional: WHOP_API_BASE, SLOP_MODEL).
 import { SLOP } from "../config.js";
 import { checkUrl } from "./url.js";
@@ -25,7 +25,14 @@ async function logFail(env, stage, code, detail, url) {
     await env.DB.prepare("INSERT INTO scan_errors (id, stage, code, detail, host, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(newId(), stage, code, String(detail || "").slice(0, 160), host, new Date().toISOString()).run();
   } catch { /* logging never breaks a scan */ }
 }
-async function ensureSchema(env) { if (schemaReady || !env.DB) return; await env.DB.exec(SCHEMA); schemaReady = true; }
+// An events table made before 6 Dec 2026 has no path or ref column: add them once (a second run only errors, which is ignored).
+async function ensureSchema(env) {
+  if (schemaReady || !env.DB) return;
+  await env.DB.exec(SCHEMA);
+  for (const col of ["path", "ref"]) { try { await env.DB.prepare(`ALTER TABLE events ADD COLUMN ${col} TEXT`).run(); } catch { /* column exists */ } }
+  try { await env.DB.prepare("CREATE INDEX IF NOT EXISTS events_type_created ON events (type, created_at)").run(); } catch { /* index exists */ }
+  schemaReady = true;
+}
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
 // App errors use 4xx: Cloudflare replaces a 502 or 503 body from a Function with its own "error code" page.
@@ -344,9 +351,23 @@ async function event({ request, env }) {
     if ((await bump(env, `conversion:${ip}`, 90000)) > 240) return fail("limit", 429);
     b.id = null;
   }
-  await env.DB.prepare("INSERT INTO events (id, report_id, type, created_at) VALUES (?, ?, ?, ?)").bind(newId(), /^[A-Za-z0-9]{10}$/.test(b.id || "") ? b.id : null, b.type, new Date().toISOString()).run();
+  // Page address and referring site, anonymous conversion events only (owner, 6 Dec 2026: track which pages lead to bookings).
+  // The path loses its query and hash, the referrer is a bare host, and neither is tied to a visitor.
+  const conv = CONVERSION_TYPES.includes(b.type);
+  const path = conv ? cleanPath(b.path) : null, ref = conv && typeof b.ref === "string" ? cleanRef(b.ref, new URL(request.url).hostname) : null;
+  await env.DB.prepare("INSERT INTO events (id, report_id, type, created_at, path, ref) VALUES (?, ?, ?, ?, ?, ?)").bind(newId(), /^[A-Za-z0-9]{10}$/.test(b.id || "") ? b.id : null, b.type, new Date().toISOString(), path, ref).run();
   return json({ ok: true });
 }
+export const cleanPath = (p) => {
+  const s = String(p || "").split(/[?#]/)[0].toLowerCase();
+  return /^\/[a-z0-9\/_.-]{0,119}$/.test(s) ? (s.length > 1 && !s.endsWith("/") ? s + "/" : s) : null;
+};
+// "" = the visit came straight in, a host = another site sent it, null = the value was not a host (stored as direct).
+export const cleanRef = (r, own) => {
+  const h = String(r || "").toLowerCase().replace(/^www\./, "");
+  if (!h) return "";
+  return /^[a-z0-9][a-z0-9.-]{0,78}\.[a-z]{2,24}$/.test(h) && h !== own.replace(/^www\./, "") ? h : "";
+};
 
 async function checkout({ request, env }) {
   if (!payments(env)) return fail("setup", 409);
@@ -408,6 +429,43 @@ async function scansList(env) {
   return json({ count: rows.length, reports: reports.results.length, rows });
 }
 
+// Read-only business numbers for Claude (owner, 6 Dec 2026). GET /api/slop-score/analytics/summary?days=7|30|90 with
+// Authorization: Bearer <ANALYTICS_READ_TOKEN>. A separate token from ADMIN_TOKEN, because the admin token also opens the
+// lead and email lists. Counts only: no emails, no IDs, no rows. Compares the window with the one just before it.
+function reader(request, env) {
+  const want = `Bearer ${env.ANALYTICS_READ_TOKEN || ""}`, got = request.headers.get("authorization") || "";
+  if (!env.ANALYTICS_READ_TOKEN || env.ANALYTICS_READ_TOKEN.length < 24 || got.length !== want.length) return false;
+  let d = 0; for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ got.charCodeAt(i);
+  return d === 0;
+}
+const pct = (a, b) => (b ? Math.round(((a - b) / b) * 1000) / 10 : null);
+const FORMS = [["free_ux_reviews", "audits"], ["contact_inquiries", "messages"], ["newsletter_signups", "subscribers"], ["slop_scans", "reports"], ["slop_leads", "leads"], ["slop_report_purchases", "purchases"]];
+async function analyticsSummary(env, request) {
+  const days = [7, 30, 90].includes(Number(new URL(request.url).searchParams.get("days"))) ? Number(new URL(request.url).searchParams.get("days")) : 30;
+  const now = Date.now(), iso = (t) => new Date(t).toISOString();
+  const win = { current: [iso(now - days * 864e5), iso(now)], previous: [iso(now - 2 * days * 864e5), iso(now - days * 864e5)] };
+  const run = async (sql, ...a) => { try { return (await env.DB.prepare(sql).bind(...a).all()).results; } catch { return []; } };
+  const out = { days, windows: { current: { from: win.current[0], to: win.current[1] }, previous: { from: win.previous[0], to: win.previous[1] } }, events: {}, submissions: {}, pages: {}, sources: {} };
+  for (const [name, [from, to]] of Object.entries(win)) {
+    const [types, pages, entries, forms] = await Promise.all([
+      run("SELECT type, COUNT(*) n FROM events WHERE created_at >= ? AND created_at < ? AND type IN (" + CONVERSION_TYPES.map(() => "?").join(",") + ") GROUP BY type", from, to, ...CONVERSION_TYPES),
+      run("SELECT path, type, COUNT(*) n FROM events WHERE created_at >= ? AND created_at < ? AND path IS NOT NULL GROUP BY path, type ORDER BY n DESC LIMIT 600", from, to),
+      run("SELECT ref, COUNT(*) n FROM events WHERE type = 'site_page_viewed' AND ref IS NOT NULL AND created_at >= ? AND created_at < ? GROUP BY ref ORDER BY n DESC LIMIT 30", from, to),
+      Promise.all(FORMS.map(([k, t]) => run(`SELECT COUNT(*) n FROM ${t} WHERE created_at >= ? AND created_at < ?`, from, to).then((r) => [k, (r[0] && r[0].n) || 0]))),
+    ]);
+    out.events[name] = Object.fromEntries(CONVERSION_TYPES.map((t) => [t, (types.find((r) => r.type === t) || {}).n || 0]));
+    out.submissions[name] = Object.fromEntries(forms);
+    const byPath = new Map();
+    for (const r of pages) { const o = byPath.get(r.path) || { path: r.path }; o[r.type] = r.n; byPath.set(r.path, o); }
+    out.pages[name] = [...byPath.values()].map((o) => ({ ...o, views: o.site_page_viewed || 0, booking_clicks: o.booking_started || 0, booking_click_rate_pct: o.site_page_viewed ? Math.round(((o.booking_started || 0) / o.site_page_viewed) * 1000) / 10 : null })).sort((a, b) => b.views - a.views).slice(0, 25);
+    out.sources[name] = { visits_with_source_data: entries.reduce((n, r) => n + r.n, 0), direct: (entries.find((r) => r.ref === "") || {}).n || 0, referrers: entries.filter((r) => r.ref).map((r) => ({ host: r.ref, visits: r.n })) };
+  }
+  out.change_pct = { events: Object.fromEntries(CONVERSION_TYPES.map((t) => [t, pct(out.events.current[t], out.events.previous[t])])), submissions: Object.fromEntries(FORMS.map(([k]) => [k, pct(out.submissions.current[k], out.submissions.previous[k])])) };
+  const [first] = await run("SELECT MIN(created_at) a FROM events"), [firstPath] = await run("SELECT MIN(created_at) a FROM events WHERE path IS NOT NULL"), [firstRef] = await run("SELECT MIN(created_at) a FROM events WHERE ref IS NOT NULL");
+  out.coverage = { events_since: (first && first.a) || null, page_paths_since: (firstPath && firstPath.a) || null, referrers_since: (firstRef && firstRef.a) || null, not_measured: ["revenue and order values", "average project value", "Google Search Console clicks and queries", "Core Web Vitals", "unique visitors and sessions", "visitors who set Do Not Track or Global Privacy Control"], note: "Events are anonymous counts. A window before page_paths_since has no per-page numbers. Visits = first page views of a visit (the visits_with_source_data figure). Treat small counts as noise." };
+  return json(out);
+}
+
 async function leadsCsv(env) {
   const { results } = await env.DB.prepare("SELECT email, url, report_id, consent_marketing, created_at FROM leads ORDER BY created_at DESC").all();
   const rows = ["email,url,report_id,consent_marketing,created_at", ...results.map((r) => [r.email, r.url, r.report_id, r.consent_marketing, r.created_at].map(csv).join(","))];
@@ -439,6 +497,7 @@ export async function handleApi(ctx) {
     if (path === "lead" && m === "POST") return await lead(ctx);
     if (path === "unsubscribe" && (m === "GET" || m === "POST")) return await unsubscribe(request, env);
     if (path === "event" && m === "POST") return await event(ctx);
+    if (path === "analytics/summary" && m === "GET") { if (!reader(request, env)) return fail("unauthorized", 401); if (!env.DB) return fail("setup", 409); return await analyticsSummary(env, request); }
     if (path === "checkout" && m === "POST") return await checkout(ctx);
     if (path === "whop-webhook" && m === "POST") return await webhook(ctx);
     if (path === "stripe-session" && m === "POST") return await stripeSession(ctx);

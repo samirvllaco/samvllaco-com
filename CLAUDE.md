@@ -3,12 +3,13 @@
 Read DESIGN.md before any UI work, including its Spectral Chrome material specification before adding or changing reflective borders, hover effects, navigation strokes or illustrations.
 
 ## Where the rules are (split on 28 Nov 2026 so small jobs do not load every design rule)
-The detailed rules live in `.claude/rules/`. Each file loads by itself when you open a file it covers (`app/`, `components/`, `lib/`, `public/`, `content/`). Before any change to a page, a component, copy, prices or styles, make sure you have read all five; if they did not load, open them yourself:
+The detailed rules live in `.claude/rules/`. Each file loads by itself when you open a file it covers (`app/`, `components/`, `lib/`, `public/`, `content/`). Before any change to a page, a component, copy, prices or styles, make sure you have read all six; if they did not load, open them yourself:
 - `.claude/rules/speed.md`: Speed standard: Lighthouse targets, images, JS, first paint, layout, caching.
 - `.claude/rules/design-system.md`: One theme, type and spacing, layout check, feel consistency, buttons.
 - `.claude/rules/offer-and-slop-score.md`: Offer and prices, Slop Score, Ask Sam's AI, the offer ladder.
 - `.claude/rules/pages-2026-11-27.md`: Owner decisions of 27 Nov 2026: hero, services menu, industries, articles, home, about, work, reviews.
 - `.claude/rules/pages-2026-11-28.md`: Owner decisions of 28 Nov 2026: footers, menus, articles, case studies, Slop Score page, white bands.
+- `.claude/rules/business-intelligence.md`: Owner brief of 6 Dec 2026: read the anonymous analytics (analytics MCP or `scripts/tasks/analytics.py`) before any major UI, UX, SEO or conversion change; what is and is not measured.
 
 New owner rules go into the matching file in `.claude/rules/` (with the date), not into this file. Keep this file short.
 

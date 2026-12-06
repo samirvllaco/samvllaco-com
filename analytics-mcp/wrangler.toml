@@ -1,0 +1,8 @@
+name = "samvllaco-analytics-mcp"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+SITE = "https://samvllaco.com"
+# Secrets (set with `npx wrangler secret put <NAME>`, never in this file): MCP_TOKEN, ANALYTICS_READ_TOKEN

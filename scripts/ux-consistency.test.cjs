@@ -84,7 +84,9 @@ test("inquiries preserve context, accessible errors and confirmed success", () =
 });
 test("aggregate conversion payloads exclude personal information and honor privacy signals", () => {
   const helper = read("lib/conversion.js"), api = read("slopscore/src/api.js");
-  assert.match(helper, /JSON\.stringify\(\{ type \}\)/);
+  assert.match(helper, /JSON\.stringify\(body\)/);
+  assert.match(helper, /path: location\.pathname/); // the pathname only: no query, hash or full URL
+  assert.doesNotMatch(helper, /location\.(search|href|hash)/);
   assert.match(helper, /globalPrivacyControl/);
   assert.match(helper, /doNotTrack/);
   assert.match(api, /CONVERSION_TYPES\.includes\(b\.type\)/);
