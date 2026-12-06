@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
 import Swap from "./Swap";
 import { conversion } from "../lib/conversion";
@@ -10,10 +10,13 @@ export default function FreeAuditForm() {
   const [state, setState] = useState("idle"); // idle | sending | done | error
   const [err, setErr] = useState("");
   const [sentTo, setSentTo] = useState("");
+  const submitting = useRef(false);
   async function submit(e) {
     e.preventDefault();
+    if (submitting.current) return;
     const f = new FormData(e.currentTarget);
     const body = Object.fromEntries(f.entries());
+    submitting.current = true;
     setState("sending"); setErr("");
     try {
       const r = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -22,6 +25,7 @@ export default function FreeAuditForm() {
       setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "url" ? "Add your product's address, like yoursite.com." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
       setState("error");
     } catch { setErr("fallback"); setState("error"); }
+    finally { submitting.current = false; }
   }
   if (state === "done") {
     return (
