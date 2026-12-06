@@ -21,6 +21,7 @@ export default function ContactSwitch({ call, aside }) {
     const picked = choices[q.get("offer")];
     if (picked) { setOffer(picked); setTab("message"); }
     if (q.get("contact") === "message") setTab("message");
+    else if (q.get("contact") === "call") setTab("call");
   }, []);
   const [moved, setMoved] = useState(false); // the slide plays only after a switch, never on load
   const go = (t) => { setMoved(true); setTab(t); };
@@ -74,7 +75,7 @@ export default function ContactSwitch({ call, aside }) {
               <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
               <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
               <label className="fa-f fa-wide"><span>Company or product <em>Optional</em></span><input className="sx-input" name="company" placeholder="Company name or yoursite.com" maxLength={200} /></label>
-              <details className="fa-wide contact-options" open={offer ? true : undefined}><summary>Project scope, budget and timeline (optional)</summary>
+              <details className="fa-wide contact-options"><summary>Project scope, budget and timeline (optional)</summary>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>What do you need? <em>Optional</em></legend>
                 <div className="cs-chips">{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>)}</div>
