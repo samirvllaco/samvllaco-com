@@ -12426,3 +12426,28 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   .review-slide { gap: 16px; }
   .review-timezone .dg { width: 240px; height: 240px; right: -88px; opacity: .3; }
 }
+
+/* Loop video (portfolio-video-editor, 6 Dec 2026): a poster, a clip that fades in over it, one 44px pause button. */
+.lv { position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--r-inner); background: var(--page); }
+.lv img, .lv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lv video { opacity: 0; transition: opacity .35s var(--ease-out); }
+.lv video.is-on { opacity: 1; }
+.lv-btn { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--alpha-white-12); border-radius: var(--r-inner); background: color-mix(in srgb, var(--page) 72%, transparent); color: var(--white); cursor: pointer; }
+.lv-btn:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 2px; }
+@media (hover: hover) { .lv-btn:hover { background: color-mix(in srgb, var(--page) 88%, transparent); } }
+
+/* Before and after slider (6 Dec 2026): the before image sits on top and is cut at the line; the knob is a 44px target. */
+.cmp { position: relative; width: 100%; overflow: hidden; border-radius: var(--r-card); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.cmp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top; pointer-events: none; }
+.cmp-before { clip-path: inset(0 calc(100% - var(--p)) 0 0); transition: clip-path .7s var(--ease-out); }
+.cmp-bar { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--white); pointer-events: none; transition: left .7s var(--ease-out); }
+.cmp-knob { position: absolute; top: 50%; left: var(--p); display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 1px solid var(--alpha-white-12); border-radius: 50%; background: color-mix(in srgb, var(--page) 72%, transparent); color: var(--white); cursor: ew-resize; transition: left .7s var(--ease-out); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cmp-knob:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 2px; }
+.cmp.is-drag .cmp-before, .cmp.is-drag .cmp-bar, .cmp.is-drag .cmp-knob { transition: none; }
+.cmp-tag { position: absolute; top: 12px; padding: 4px 8px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--page) 72%, transparent); color: var(--gray-100); font-size: .75rem; line-height: 1rem; pointer-events: none; }
+.cmp-l { left: 12px; } .cmp-r { right: 12px; }
+.cmp-cell { display: grid; place-items: center; margin-top: auto; padding: 24px 0 0; }
+.cmp-cell .cmp { width: 256px; max-width: 100%; -webkit-mask-image: linear-gradient(to bottom, black 84%, transparent); mask-image: linear-gradient(to bottom, black 84%, transparent); }
+@media (prefers-reduced-motion: reduce) { .cmp-before, .cmp-bar, .cmp-knob { transition: none; } }
+.case-compare .cmp { width: min(100%, 360px); }
+@media (min-width: 900px) { .case-compare { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 48px; align-items: start; } .case-compare > h2, .case-compare > p { grid-column: 1; } .case-compare .cmp { grid-column: 2; grid-row: 1 / span 3; } }
