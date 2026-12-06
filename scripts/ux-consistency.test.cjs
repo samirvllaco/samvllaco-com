@@ -406,3 +406,14 @@ test("conversion proof shares real ratings and avoids implied client matches", (
   assert.match(bento, /Availability on request/);
   assert.match(bento, /PUBLIC_PROOF\.clients/);
 });
+
+
+test("sitewide motion follows client navigation and public UI audits use generated sitemap", () => {
+  const loops = read("components/WidgetLoops.jsx"), audit = read("scripts/ux-all-pages.cjs");
+  assert.match(loops, /const pathname = usePathname\(\)/);
+  assert.match(loops, /\}, \[pathname\]\)/);
+  assert.match(loops, /secs\.forEach\(s => s\.removeAttribute\("data-off"\)\)/);
+  assert.match(audit, /out\/sitemap\.xml/);
+  assert.match(audit, /\[390,1440\]/);
+  assert.match(audit, /checks\.length!==report\.expected/);
+});
