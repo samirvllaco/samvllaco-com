@@ -12651,3 +12651,16 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   .fo-primary-pages { gap: 4px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .fo-directory > summary svg { transition: none; } }
+
+/* International service guides use the existing portfolio typography, tokens and spacing. */
+.market-city-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:0; list-style:none; }
+.market-city-grid li { min-width:0; display:grid; align-content:start; gap:8px; padding:24px; border:1px solid var(--border-subtle); border-radius:var(--r-card); background:var(--surface-card); }
+.market-city-grid h3,.market-city-grid p { margin:0; }
+.market-city-grid h3 { font-size:1.25rem; line-height:28px; font-weight:500; }
+.market-city-grid p,.market-copy p { color:var(--content-secondary); line-height:1.6; }
+.market-city-grid a { min-height:44px; display:inline-flex; align-items:center; }
+.market-copy { display:grid; gap:16px; }
+.market-copy > :is(h2,h3,p) { margin:0; }
+.market-copy > h3 { margin-top:8px; font-weight:500; }
+@media(max-width:1024px){.market-city-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:767px){.market-city-grid{grid-template-columns:minmax(0,1fr);}.market-city-grid li{padding:16px;}}
