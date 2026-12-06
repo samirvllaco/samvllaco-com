@@ -1,6 +1,5 @@
 import CopyEmailInline from "../components/HirePanelCopy";
 import HomeChoreo from "../components/HomeChoreo";
-import Link from "next/link";
 import { WORK } from "../lib/work";
 import SkyPhoto from "../components/SkyPhoto";
 import fs from "fs";
