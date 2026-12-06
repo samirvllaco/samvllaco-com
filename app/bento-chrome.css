@@ -1,0 +1,56 @@
+/* Home bento: shared chrome material, existing one-pixel grid and live instruments. */
+:root:root:root:root .home-rhythm .bx2 > .bx2-grid {
+  grid-template-areas: "b a a c" "e x y k" "compare compare compare compare";
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a) {
+  background: radial-gradient(ellipse at 50% 0%, var(--alpha-white-04), transparent 68%), var(--gray-900);
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-a {
+  background: radial-gradient(ellipse at 50% 90%, var(--alpha-white-06), transparent 66%), var(--gray-950);
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2-card,.bp2-card) {
+  background: linear-gradient(155deg, var(--alpha-white-06), transparent 36%), var(--gray-950);
+  box-shadow: inset 0 0 0 1px var(--border-subtle), inset 0 1px 0 var(--alpha-white-20), 0 12px 24px -16px var(--alpha-black-80);
+}
+.home-rhythm .bx2 .bx2-ic {
+  background: linear-gradient(145deg, var(--gray-600), var(--gray-950) 44%, var(--gray-850));
+  box-shadow: inset 0 0 0 1px var(--alpha-white-12), inset 0 1px 0 var(--alpha-white-20);
+}
+.home-rhythm .bx2 .bx2-ic svg { fill: var(--gray-200); }
+:root:root .home-rhythm .bx2 .dp2-card > .dp2-btn,
+:root:root .home-rhythm .bx2 .bp2-btn {
+  background: linear-gradient(165deg, var(--gray-600), var(--gray-800) 46%, var(--gray-700));
+  color: var(--white);
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-12);
+}
+:root:root:root:root .home-rhythm .bx2 .bx2-compare {
+  grid-area: compare;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  overflow: hidden;
+}
+.bx2-compare-copy { display: grid; gap: 8px; align-content: center; justify-items: start; min-width: 0; max-width: 40ch; justify-self: center; }
+.bx2-compare-copy > h3 { margin: 0; font-size: 1.5rem; line-height: 32px; font-weight: 500; }
+.bx2-compare-art { display: block; width: 128px; height: 80px; object-fit: contain; }
+.bx2-compare-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--content-primary); text-decoration: underline; text-underline-offset: 4px; text-shadow: none; }
+.bx2-comparison.cmp-wrap { width: min(100%, 224px); justify-self: center; gap: 8px; }
+.bx2-comparison .cmp { background: var(--gray-950); box-shadow: 0 0 0 1px var(--border-subtle), 0 16px 32px -24px var(--alpha-black-80); }
+.bx2-comparison .cmp-knob { left: clamp(22px, var(--p), calc(100% - 22px)); background: linear-gradient(145deg, var(--gray-600), var(--gray-900)); box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-20); }
+.bx2-comparison .cmp-cap { color: var(--content-secondary); }
+@media (max-width: 1099px) {
+  :root:root:root:root .home-rhythm .bx2 > .bx2-grid { grid-template-areas: "a a" "x y" "compare compare" "b c" "e k"; }
+}
+@media (max-width: 719px) {
+  :root:root:root:root .home-rhythm .bx2 > .bx2-grid { grid-template-areas: "a" "x" "y" "compare" "b" "c" "e" "k"; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-compare { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: var(--bento-pad); }
+  .bx2-compare-copy { justify-self: start; }
+  .bx2-compare-art { width: 96px; height: 60px; }
+  .bx2-comparison.cmp-wrap { width: min(100%, 192px); }
+}
+@media (prefers-reduced-motion: reduce) { .bx2-comparison .cmp-knob { transition: none; } }
+/* Keep the light service CTA label crisp; container depth is independent. */
+:root:root:root:root .home-rhythm .solutions .engagement-card .hero2-btn-light { text-shadow: none; }

@@ -1,6 +1,7 @@
 import ConversionEvents from "../components/ConversionEvents";
 import LazyExtras from "../components/LazyExtras";
 import "./globals.css";
+import "./bento-chrome.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BookBand from "../components/BookBand";

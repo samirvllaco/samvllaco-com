@@ -209,6 +209,14 @@ async function geometry(page) {
             await sphere.focus();
             await page.keyboard.press("Enter");
             await page.waitForFunction(()=>document.documentElement.dataset.qaBentoOpened==="true");
+            const bentoCompare=page.locator(".bx2-compare").getByRole("slider",{name:"Compare before and after",exact:true});
+            await bentoCompare.scrollIntoViewIfNeeded();
+            await bentoCompare.focus();
+            await page.keyboard.press("Home");
+            await page.waitForFunction(()=>document.querySelector(".bx2-compare .cmp-knob")?.getAttribute("aria-valuenow")==="0");
+            await page.keyboard.press("End");
+            await page.waitForFunction(()=>document.querySelector(".bx2-compare .cmp-knob")?.getAttribute("aria-valuenow")==="100");
+            assert.equal(await page.locator(".bx2-compare .cmp-img").count(),2,"Bento comparison must reuse both images");
             await page.goto(origin+"/work/room-editor/",{waitUntil:"domcontentloaded"});
             const comparison=page.getByRole("slider",{name:"Compare before and after",exact:true});
             await comparison.scrollIntoViewIfNeeded();

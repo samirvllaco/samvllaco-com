@@ -6,6 +6,9 @@ import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
 import { DesignPlay, BuildPlay } from "./BentoPlay";
 import AiSphere from "./AiSphere";
+import CompareSlider from "./CompareSlider";
+
+const ROOM_COMPARE = WORK.find(w => w.slug === "room-editor")?.compare;
 import fs from "node:fs";
 import path from "node:path";
 import { ORBIT_CHIPS } from "../lib/orbit";
@@ -112,6 +115,18 @@ export default function Bento() {
           <BuildPlay />
           <p className="bx2-cap">The same design, translated into working code.</p>
         </div>
+        {ROOM_COMPARE ? (
+          <div className="bx2-c bx2-compare">
+            <div className="bx2-compare-copy">
+              <img className="bx2-compare-art" src="/media/glass-panes-spectral.svg?v=1" width="800" height="500" alt="" loading="lazy" decoding="async" />
+              <p className="bx2-k">Before &amp; after</p>
+              <h3>See the difference.</h3>
+              <p className="bx2-cap">One product card, redesigned. Drag the handle to compare the original and refined interface.</p>
+              <Link prefetch={false} className="bx2-compare-link" href="/work/room-editor/">Explore the 3D room editor <span aria-hidden="true">→</span></Link>
+            </div>
+            <CompareSlider before={ROOM_COMPARE.before} after={ROOM_COMPARE.after} width={ROOM_COMPARE.w} height={ROOM_COMPARE.h} beforeAlt={ROOM_COMPARE.beforeAlt} afterAlt={ROOM_COMPARE.afterAlt} className="bx2-comparison" />
+          </div>
+        ) : null}
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>
           {/* Each stat links to its proof (owner, 3 Dec 2026: "apply all", after Threads and Linear on Mobbin). */}
