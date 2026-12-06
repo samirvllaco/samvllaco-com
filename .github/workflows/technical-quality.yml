@@ -40,9 +40,39 @@ jobs:
         id: serve
         if: ${{ !cancelled() }}
         run: |
-          ./node_modules/.bin/serve out -l 4173 >/tmp/qa-server.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://localhost:4173/ >/dev/null && exit 0; sleep 1; done
-          cat /tmp/qa-server.log
+          # The static export does not include Cloudflare Pages Functions.
+          # Mock only the analytics POST, which is already mocked in UX flow tests.
+          # Other requests retain their real status, including unexpected 404s.
+          ./node_modules/.bin/serve out -l tcp://127.0.0.1:4174 >/tmp/qa-static.log 2>&1 &
+          cat >/tmp/qa-proxy.cjs <<'JS'
+          const http = require('node:http');
+          http.createServer((req, res) => {
+            if (req.method === 'POST' && req.url === '/api/slop-score/event') {
+              req.resume();
+              req.on('end', () => {
+                res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+                res.end('{"ok":true}');
+              });
+              return;
+            }
+            const upstream = http.request({ hostname: '127.0.0.1', port: 4174, path: req.url,
+              method: req.method, headers: { ...req.headers, host: '127.0.0.1:4174' } }, response => {
+              res.writeHead(response.statusCode, response.headers);
+              response.pipe(res);
+            });
+            upstream.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); });
+            req.pipe(upstream);
+          }).listen(4173);
+          JS
+          node /tmp/qa-proxy.cjs >/tmp/qa-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:4173/ >/dev/null; then
+              curl -fsS -X POST -H 'Content-Type: application/json' -d '{"type":"site_page_viewed","path":"/"}' http://localhost:4173/api/slop-score/event
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/qa-server.log /tmp/qa-static.log
           exit 1
       - name: Slow connection and layout stability
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
