@@ -4,7 +4,7 @@ import Toolbox from "./Toolbox";
 import CountUp from "./CountUp";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
-import { DesignPlay, BuildPlay } from "./BentoPlay";
+import { DesignPlay } from "./BentoPlay";
 import AiSphere from "./AiSphere";
 import CompareSlider from "./CompareSlider";
 
@@ -110,21 +110,13 @@ export default function Bento() {
           <DesignPlay />
           <p className="bx2-cap">Reusable Figma components and a design system you own.</p>
         </div>
-        <div className="bx2-c bx2-half bx2-y">
-          <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0Zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4l4.3-4.3-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Build</p></div><i className="bx2-tr" aria-hidden="true" /></div>
-          <BuildPlay />
-          <p className="bx2-cap">The same design, translated into working code.</p>
-        </div>
+        {/* The slider takes the Build cell's place (owner, 6 Dec 2026: "replace before vs after with bento on left and remove bento on left",
+            then "Slider replaces left cell"): same frame as Design, with the same lit trace into the ball. */}
         {ROOM_COMPARE ? (
-          <div className="bx2-c bx2-compare">
-            <div className="bx2-compare-copy">
-              <img className="bx2-compare-art" src="/media/glass-panes-spectral.svg?v=1" width="800" height="500" alt="" loading="lazy" decoding="async" />
-              <p className="bx2-k">Before &amp; after</p>
-              <h3>See the difference.</h3>
-              <p className="bx2-cap">One product card, redesigned. Drag the handle to compare the original and refined interface.</p>
-              <Link prefetch={false} className="bx2-compare-link" href="/work/room-editor/">Explore the 3D room editor <span aria-hidden="true">→</span></Link>
-            </div>
+          <div className="bx2-c bx2-half bx2-y bx2-compare">
+            <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 3h2v18h-2V3Zm-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4v-2H5V8h4V6Zm6 0v2h4v8h-4v2h4a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Before &amp; after</p></div><i className="bx2-tr" aria-hidden="true" /></div>
             <CompareSlider before={ROOM_COMPARE.before} after={ROOM_COMPARE.after} width={ROOM_COMPARE.w} height={ROOM_COMPARE.h} beforeAlt={ROOM_COMPARE.beforeAlt} afterAlt={ROOM_COMPARE.afterAlt} className="bx2-comparison" />
+            <p className="bx2-cap">One product card, redesigned. <Link prefetch={false} className="bx2-compare-link" href="/work/room-editor/">See the 3D room editor<span aria-hidden="true"> →</span></Link></p>
           </div>
         ) : null}
         <div className="bx2-c bx2-s bx2-b">

@@ -141,13 +141,13 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
             metrics.processRhythm = processRhythm;
             if (processRhythm && Math.abs(processRhythm.actual - processRhythm.expected) > 1) add("process-heading-spacing", processRhythm);
             const instruments = await page.evaluate(() => {
-              const design = document.querySelector(".bx2 .dp2-card"), build = document.querySelector(".bx2 .bp2-card"), marker = document.querySelector(".bx2 .bd-you");
-              if (!design || !build || !marker) return null;
+              const design = document.querySelector(".bx2 .dp2-card"), marker = document.querySelector(".bx2 .bd-you");
+              if (!design || !marker) return null;
               const inspect = el => ({ width: el.clientWidth, scroll: el.scrollWidth, canvas: !!el.querySelector(".bx-instrument-canvas") });
-              return { design: inspect(design), build: inspect(build), markerPosition: getComputedStyle(marker).position };
+              return { design: inspect(design), markerPosition: getComputedStyle(marker).position };
             });
             metrics.bentoInstruments = instruments;
-            if (instruments && (!instruments.design.canvas || !instruments.build.canvas || instruments.markerPosition !== "absolute" || instruments.design.scroll > instruments.design.width + 2 || instruments.build.scroll > instruments.build.width + 2)) add("bento-instrument-geometry", instruments);
+            if (instruments && (!instruments.design.canvas || instruments.markerPosition !== "absolute" || instruments.design.scroll > instruments.design.width + 2)) add("bento-instrument-geometry", instruments);
 
             for (const item of footerSpacing) if (Math.abs(item.gap - item.expected) > 1 || item.expected % 4 !== 0) add("grid-footer-spacing", item);
 
@@ -208,20 +208,6 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               return { tag: e.tagName, label: (e.getAttribute("aria-label") || e.textContent || "").trim().slice(0,80), x: r.x, y: r.y, w: r.width, h: r.height, hidden: !r.width || !r.height || s.visibility === "hidden" || s.display === "none" || !!e.closest("[inert],[aria-hidden=true]") };
             });
             if (f) { focus.push(f); if (f.hidden) add("hidden-keyboard-focus", f); }
-          }
-          if (route === "/") {
-            try {
-              const design = page.locator(".bx2 .dp2-btn");
-              const radius = page.locator(".bx2 .bp2-ruler input");
-              await radius.scrollIntoViewIfNeeded();
-              await radius.focus();
-              await radius.press("Home");
-              await page.waitForFunction(() => document.querySelector(".bx2 .dp2-btn")?.style.borderRadius === "0px");
-              await radius.press("End");
-              await page.waitForFunction(() => document.querySelector(".bx2 .dp2-btn")?.style.borderRadius === "24px");
-              if ((await design.getAttribute("aria-pressed")) !== "true") add("bento-sync-selection", "Radius change did not select the design button");
-              metrics.bentoSync = true;
-            } catch (e) { metrics.bentoSync = false; add("bento-sync", String(e.message)); }
           }
           // Mobile AI uses a mocked status only; no question, lead or real booking is submitted.
           if (route === "/" && width <= 390) {
