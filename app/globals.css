@@ -8576,6 +8576,8 @@ html.intro-css.intro-out :is(.intro-mark, .intro-tag, .intro-pct, .intro-rail, .
   :root:root .fa-split .sx-input:not(textarea) { height: 44px; }
   :root:root .fa-split .fa-ta { height: 88px; min-height: 88px; resize: none; }
   :root:root .fa-split .fa-small { display: none; }
+  /* Keep the selected offer visible when visitors switch from calendar to message. */
+  :root:root .cs-msg .fa-form > .fa-small { display: block; }
   :root:root .fa-split .fa-steps { margin-top: 4px; gap: 16px; } /* right under the button (owner, 1 Dec 2026: "make them compact") */
   :root:root .fa-split .fa-steps li { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: center; }
   :root:root .fa-split .fa-steps b { width: 24px; height: 24px; font-size: .75rem; }
