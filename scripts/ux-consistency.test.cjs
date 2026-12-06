@@ -256,3 +256,23 @@ test("international pages use real editorial records, canonical routes and exist
   assert.match(read("components/Footer.jsx"),/\["International design services", "\/locations\/"\]/);
   assert.match(read("app/services/page.jsx"),/href="\/locations\/"/);
 });
+
+test("shared spacing roles cannot collide with the compact media card inset", () => {
+  const css = read("app/globals.css");
+  const declarations = name => [...css.matchAll(new RegExp(name + ":\\s*([^;{}]+);", "g"))].map(m => m[1].trim());
+  assert.deepEqual(declarations("--card-pad"), ["24px", "16px"]);
+  assert.deepEqual(declarations("--card-pad-media"), ["12px"]);
+  assert.deepEqual(declarations("--gap-intro"), ["8px", "var(--home-heading-space)"]);
+  assert.deepEqual(declarations("--gap-grid"), ["16px", "var(--home-card-gap)"]);
+  assert.match(css, /--home-card-pad: var\(--card-pad\)/);
+  assert.match(css, /padding: var\(--card-pad-media\)/);
+  assert.match(read("scripts/ux-motion.cjs"), /checkSharedSpacing/);
+});
+
+test("thumbnail cards share the title and action rhythm and text cards inherit responsive padding", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /--card-pad-text: var\(--card-pad\)/);
+  assert.match(css, /--card-media-title-gap: 16px/);
+  assert.match(css, /padding: var\(--card-media-title-gap\) var\(--card-pad-media\) var\(--card-pad-media\)/);
+  assert.match(css, /> \.card-go \{ margin-top: calc\(var\(--gap-action\) - var\(--gap-intro\)\);/);
+});
