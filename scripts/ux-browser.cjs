@@ -210,6 +210,37 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
               metrics.bentoSync = true;
             } catch (e) { metrics.bentoSync = false; add("bento-sync", String(e.message)); }
           }
+          // Mobile AI uses a mocked status only; no question, lead or real booking is submitted.
+          if (route === "/" && width <= 390) {
+            const aiPage = await context.newPage();
+            try {
+              await aiPage.route("**/api/ask/status", r => r.fulfill({ json: { ready: true, siteKey: null } }));
+              await aiPage.goto(new URL("/", origin).href, { waitUntil: "domcontentloaded" });
+              await aiPage.waitForFunction(() => {
+                window.dispatchEvent(new Event("ask:open"));
+                return !!document.querySelector("#ask-panel");
+              }, null, { timeout: 15000, polling: 250 });
+              const panel = aiPage.locator("#ask-panel");
+              await panel.waitFor({ state: "visible" });
+              await aiPage.waitForFunction(() => document.activeElement?.classList.contains("ask-x"));
+              const ball = await panel.locator(".ask-ball").boundingBox();
+              if (!ball || Math.abs(ball.width - 48) > 1) throw new Error("Greeting sphere is not compact");
+              const chips = panel.locator(".ask-chips");
+              if (!await chips.isVisible()) throw new Error("Quick questions unavailable at rest");
+              await aiPage.screenshot({ path: path.join(out, "ai-compact-" + width + ".png"), animations: "disabled" });
+              await panel.locator("#ask-in").focus();
+              await chips.waitFor({ state: "hidden" });
+              await panel.locator(".ask-orb").waitFor({ state: "hidden" });
+              if (!await panel.locator(".ask-form").isVisible()) throw new Error("Composer is hidden while typing");
+              await aiPage.screenshot({ path: path.join(out, "ai-typing-" + width + ".png"), animations: "disabled" });
+              await panel.locator(".ask-x").focus();
+              await chips.waitFor({ state: "visible" });
+              await panel.locator(".ask-x").click();
+              await panel.waitFor({ state: "hidden" });
+              metrics.mobileAiCompact = true;
+            } catch(e) { metrics.mobileAiCompact = false; add("mobile-ai-compact", String(e.message)); }
+            finally { await aiPage.close(); }
+          }
           // Reproduce the end-of-cycle race with motion enabled, independently of reduced-motion screenshots.
           if (route === "/" && width === 1440) {
             const motionPage = await browser.newPage({ viewport: { width, height: 960 }, reducedMotion: "no-preference" });
