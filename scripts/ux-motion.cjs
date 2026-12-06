@@ -253,6 +253,32 @@ async function geometry(page) {
         }
       } catch(e) { problems.push({engine:name,check:"responsive-breakpoint-overlap",error:e.message}); }
       finally { if(breakpointContext) await breakpointContext.close(); }
+      // The work footer must cover the project wall during reveal and settle at the bottom.
+      let footerContext;
+      try {
+        const setup=await prepare(browser,1440,"no-preference"); footerContext=setup.context; const page=setup.page;
+        await page.goto(origin+"/work/",{waitUntil:"domcontentloaded"});
+        const footer=page.locator(".site-footer > .wrap");
+        await footer.waitFor();
+        await page.evaluate(()=>{const el=document.querySelector(".site-footer > .wrap"); window.scrollTo(0,el.getBoundingClientRect().top+scrollY-innerHeight+120);});
+        await page.waitForTimeout(600);
+        const reveal=await footer.evaluate(el=>({display:getComputedStyle(el,"::after").display,background:getComputedStyle(el,"::after").backgroundColor}));
+        assert.equal(reveal.display,"block","Footer reveal background was disabled");
+        assert(!["transparent","rgba(0, 0, 0, 0)"].includes(reveal.background),"Footer reveal must be opaque");
+        await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+        await page.waitForFunction(()=>document.querySelector(".to-top")?.classList.contains("is-on"));
+        await page.waitForFunction(()=>!document.querySelector(".site-footer")?.classList.contains("fp-on"));
+        const inset=await page.locator(".to-top").evaluate(el=>{const r=el.getBoundingClientRect(); return {right:innerWidth-r.right,bottom:innerHeight-r.bottom};});
+        assert(inset.right>=15 && inset.bottom>=15,"Back-to-top control clipped: "+JSON.stringify(inset));
+        await capture(page,name+"-work-footer.png");
+        await page.goto(origin+"/about/",{waitUntil:"domcontentloaded"});
+        const chrome=await page.evaluate(()=>({markers:[...document.querySelectorAll(".ab .mk-o linearGradient")].length,story:document.querySelector(".ab-text")!==null}));
+        assert(chrome.story,"About story missing");
+        await page.waitForFunction(()=>document.querySelector(".ab .mk-o linearGradient"));
+        await capture(page,name+"-about-chrome.png");
+        report.push({engine:name,check:"footer-about-chrome",passed:true});
+      } catch(e) { problems.push({engine:name,check:"footer-about-chrome",error:e.message}); }
+      finally { if(footerContext) await footerContext.close(); }
       // First-visit intro: exercise the real loader, not the usual sessionStorage bypass.
       let introContext;
       try {
