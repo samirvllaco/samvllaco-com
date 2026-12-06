@@ -348,3 +348,15 @@ test("comparison preview and focus use shared dimensions and user-controlled mot
   assert.match(read("app/bento-chrome.css"), /\.bx2-comparison\.cmp-wrap \{ width: min\(100%, 224px\)/);
   assert.match(read("app/globals.css"), /\.cmp-knob:focus-visible \{ outline: 3px solid var\(--blue-300\); outline-offset: -4px/);
 });
+
+
+test("live owner review is opt-in, revision-aware and non-disruptive", () => {
+  const layout = read("app/layout.jsx");
+  assert.match(layout, /get\("live"\)/);
+  assert.match(layout, /mode==="0"/);
+  assert.match(layout, /if\(!enabled\)return/);
+  assert.match(layout, /cache:"no-store"/);
+  assert.match(layout, /next===current\|\|document.hidden\|\|editing\(\)/);
+  assert.match(layout, /sv:live-review-attempt:/);
+  assert.match(layout, /location.reload\(\)/);
+});
