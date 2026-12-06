@@ -185,7 +185,7 @@ export default function WorkGrid({ cap = false, feat = null }) {
       {TABS.length > 2 && WORK.length > 1 ? (
       <div className="ig2-bar wf2">
         <div className="wf2-rail" data-overflow={edges.left || edges.right ? "yes" : "no"}>
-          <button className="wf2-arrow" type="button" aria-label="Scroll categories left" aria-controls="work-categories" disabled={!edges.left} onClick={() => moveChips(-1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button className="sd-btn wf2-arrow" type="button" aria-label="Scroll categories left" aria-controls="work-categories" disabled={!edges.left} onClick={() => moveChips(-1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
         <div ref={chipRail} id="work-categories" className="dir-chips ig2-chips" role="tablist" aria-label="Industry and type" data-drag="">
           {TABS.map((t, i) => (
             <button
@@ -205,7 +205,7 @@ export default function WorkGrid({ cap = false, feat = null }) {
             </button>
           ))}
         </div>
-          <button className="wf2-arrow" type="button" aria-label="Scroll categories right" aria-controls="work-categories" disabled={!edges.right} onClick={() => moveChips(1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button className="sd-btn wf2-arrow" type="button" aria-label="Scroll categories right" aria-controls="work-categories" disabled={!edges.right} onClick={() => moveChips(1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
         <div className="wf2-sw">
           <div className="wf2-seg" role="group" aria-label="Device">
