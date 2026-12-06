@@ -36,7 +36,8 @@ export default function GradHover() {
     if (!finePointer()) return clearRims;
     const still = reduced();
     let g = null;
-    const ready = loadGsap().then((x) => { g = x; return x; });
+    let pending = null;
+    const ready = () => pending || (pending = loadGsap().then((x) => { g = x; return x; }));
     // Each lit card is tracked, and fades on its own pointerleave (reliable, unlike a delegated pointerout), when the
     // page scrolls it out from under a still pointer, or when the window loses the pointer (owner, 29 Nov 2026: "the
     // blue hover sometimes stays when the mouse leaves").
@@ -95,7 +96,7 @@ export default function GradHover() {
         delete card.dataset.gl;
         if (g) { g.killTweensOf(card); g.to(card, { "--gh-o": 0, duration: 0.15, ease: "power2.out" }); } else card.style.setProperty("--gh-o", "0");
       }, { once: true });
-      ready.then((x) => { if (!x || !card.dataset.gl) return; x.to(card, { "--gh-o": 1, duration: 0.15, ease: "power2.out" }); });
+      ready().then((x) => { if (!x || !card.dataset.gl) return; x.to(card, { "--gh-o": 1, duration: 0.15, ease: "power2.out" }); });
     };
     document.addEventListener("pointerover", glassOver);
     // The emblem beside a case study title floats slowly while the pointer is on the title row.
@@ -105,7 +106,7 @@ export default function GradHover() {
       if (!em || em.dataset.fl) return;
       em.dataset.fl = "1";
       row.addEventListener("pointerleave", () => { delete em.dataset.fl; if (g) { g.killTweensOf(em); g.to(em, { y: 0, rotation: 0, duration: 0.15, ease: "power2.out" }); } }, { once: true });
-      ready.then((x) => { if (x && em.dataset.fl && !still) x.fromTo(em, { y: 2, rotation: -3 }, { y: -4, rotation: 3, duration: 2, ease: "sine.inOut", repeat: -1, yoyo: true }); });
+      ready().then((x) => { if (x && em.dataset.fl && !still) x.fromTo(em, { y: 2, rotation: -3 }, { y: -4, rotation: 3, duration: 2, ease: "sine.inOut", repeat: -1, yoyo: true }); });
     };
     document.addEventListener("pointerover", emblemOver);
     const over = (e) => {
@@ -113,7 +114,7 @@ export default function GradHover() {
       if (!card || lit.has(card)) return;
       lit.add(card);
       card.addEventListener("pointerleave", () => off(card), { once: true });
-      ready.then((x) => {
+      ready().then((x) => {
         if (!x || !lit.has(card)) return; // left before GSAP was ready: never light it late
         x.killTweensOf(card);
         // Enter: the blue fades up while the square field wipes in from the top edge down, then the stars start.

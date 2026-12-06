@@ -381,3 +381,15 @@ test("About reading words reuse the AI liquid chrome material with motion and co
   assert.match(chrome, /forced-colors: none/);
   assert.match(chrome, /-webkit-background-clip: text/);
 });
+
+
+test("decorative motion defers expensive work and batches geometry on startup", () => {
+  const hover = read("components/GradHover.jsx"), reveal = read("components/Delight.jsx");
+  const caseVideo = read("components/CaseHeroVideo.jsx"), caseMotion = read("components/CaseMotion.jsx");
+  assert.match(hover, /const ready = \(\) => pending \|\|/);
+  assert.match(hover, /ready\(\)\.then/);
+  assert.match(reveal, /const positions = candidates\.map\(e => \[e, e\.getBoundingClientRect\(\)\.top\]\)/);
+  assert.match(caseVideo, /live && allowed && \(visible \|\| playing\)/);
+  assert.match(caseVideo, /fetchPriority="high"/);
+  assert.match(caseMotion, /onLive\(\(\) => loadPlugins\("ScrollTrigger"\)/);
+});
