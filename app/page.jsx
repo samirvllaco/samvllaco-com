@@ -109,7 +109,7 @@ export default function Home() {
               don't look horizontally and vertically aligned"). */}
           <div className="hero-l">
           <h1 className="h3-plain">Your senior product<br /> <span className="t2">design partner.</span></h1>
-          <p className="hero2-sub">I help SaaS and product teams turn complex workflows into intuitive interfaces that convert, retain and scale. From strategy to production, work directly with me.</p>
+          <p className="hero2-sub">I design SaaS dashboards, web apps and mobile products that make complex tasks easier. Need it built, too? I can take the approved design into responsive code.</p>
           <div className="hero2-cta btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">Explore case studies</a>
@@ -196,7 +196,7 @@ export default function Home() {
               <span>Sam Vllaco <small>Independent product designer</small></span>
             </div>
             <h2 id="home-close-h">Your next product <span className="t2">starts with a conversation.</span></h2>
-            <p>Tell me what you’re building. We’ll explore the right approach, scope and next steps together.</p>
+            <p>Tell me what you’re building, where users get stuck and what you want to achieve. We’ll identify the right scope and next step.</p>
             <a className="hero2-btn hero2-btn-primary" href="/book/">Book a free intro call<CallIcon /></a>
             <span className="home-close-note">30 minutes · No commitment</span>
           </div>
