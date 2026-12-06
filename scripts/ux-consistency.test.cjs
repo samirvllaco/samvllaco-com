@@ -429,3 +429,20 @@ test("shared process scenes and form focus remain safe across route changes", ()
   assert.match(focus, /document\.activeElement !== initial/);
   assert.match(focus, /behavior: reduced\(\) \? "instant" : "smooth"/);
 });
+
+
+test("all-page QA isolates route errors and keeps the internal preview accessible", () => {
+  const audit = read("scripts/ux-all-pages.cjs"), preview = read("app/testimonials-preview/page.jsx");
+  assert.match(audit, /await page.waitForLoadState\("load"/);
+  assert.match(audit, /stack:e.stack/);
+  assert.match(audit, /await page.close\(\)/);
+  assert.match(preview, /<h1 className="sr-only">Client testimonials preview<\/h1>/);
+  assert.match(preview, /index: false, follow: false/);
+});
+
+test("brand avatar stops hover motion when the preference changes or tab is hidden", () => {
+  const brand = read("components/BrandFace.jsx");
+  assert.match(brand, /mq.addEventListener\("change", sync\)/);
+  assert.match(brand, /mq.matches \|\| document.hidden/);
+  assert.match(brand, /document.removeEventListener\("visibilitychange", sync\)/);
+});
