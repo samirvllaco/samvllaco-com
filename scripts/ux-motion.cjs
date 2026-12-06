@@ -60,6 +60,13 @@ async function geometry(page) {
             assert.equal(await reviews.locator(".review-slide[aria-hidden='false']").count(),1,"Exactly one review must be exposed");
             await reviews.getByRole("button",{name:"Previous review"}).click();
             await page.waitForFunction(old=>document.querySelector(".review-carousel")?.getAttribute("data-active")===old,initial);
+            const gauge = page.getByRole("slider",{name:"Years in design"});
+            await gauge.scrollIntoViewIfNeeded();
+            await gauge.focus();
+            await page.keyboard.press("Home");
+            await page.waitForFunction(()=>{const el=document.querySelector(".bg-gauge");return el?.getAttribute("aria-valuenow")===el?.getAttribute("aria-valuemin");});
+            await page.keyboard.press("End");
+            await page.waitForFunction(()=>{const el=document.querySelector(".bg-gauge");return el?.getAttribute("aria-valuenow")===el?.getAttribute("aria-valuemax");});
             const sphere = page.getByRole("button",{name:"Ask Sam’s AI",exact:true});
             await sphere.scrollIntoViewIfNeeded();
             await page.waitForFunction(()=>document.querySelector(".bx2.is-in"));
@@ -67,6 +74,19 @@ async function geometry(page) {
             await sphere.focus();
             await page.keyboard.press("Enter");
             await page.waitForFunction(()=>document.documentElement.dataset.qaBentoOpened==="true");
+            await page.goto(origin+"/work/room-editor/",{waitUntil:"domcontentloaded"});
+            const comparison=page.getByRole("slider",{name:"Compare before and after",exact:true});
+            await comparison.scrollIntoViewIfNeeded();
+            await comparison.focus();
+            await page.keyboard.press("ArrowRight");
+            await page.waitForFunction(()=>document.querySelector(".cmp-knob")?.getAttribute("aria-valuenow")==="55");
+            assert(new URL(page.url()).pathname==="/work/room-editor/","Comparison arrow key navigated away from case study");
+            await page.keyboard.press("Home");
+            await page.waitForFunction(()=>document.querySelector(".cmp-knob")?.getAttribute("aria-valuenow")==="0");
+            await page.keyboard.press("End");
+            await page.waitForFunction(()=>document.querySelector(".cmp-knob")?.getAttribute("aria-valuenow")==="100");
+            assert.equal(await page.locator(".case-head .case-emblem").count(),0,"Removed decorative emblem returned");
+            await capture(page,name+"-case-comparison.png");
           }
           report.push({engine:name,width,before,after,passed:true});
         } catch (e) { problems.push({engine:name,width,check:"visual",error:e.message}); }
