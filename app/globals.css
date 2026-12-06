@@ -5860,11 +5860,11 @@ html.on-light .edge-blur { opacity: 0; }
    and active page; when they scroll up show full navigation again"). Desktop floating bar only; phones already show
    just the photo, the call and the menu. */
 @media (min-width: 1261px) {
-  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:has(:focus-visible)) { max-width: 560px; }
-  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:has(:focus-visible)):not(:has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current)) { max-width: 340px; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav > a:not([aria-current]),
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav > .mega-wrap:not(:has(.mega-btn.is-current)) { display: none; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav { animation: nav-compact .35s var(--ease-out) both; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)) { max-width: 560px; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):not(:has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current)) { max-width: 340px; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav > a:not([aria-current]),
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav > .mega-wrap:not(:has(.mega-btn.is-current)) { display: none; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav { animation: nav-compact .35s var(--ease-out) both; }
 }
 @keyframes nav-compact { from { opacity: 0; } to { opacity: 1; } }
 /* Expanding back (scrolling up, or hovering the compact bar): the links wait until the bar has its width, so they never
@@ -6214,9 +6214,9 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
 /* Compact header: the page you are on sits right next to the name with a hairline between them, "Sam | Work"
    (owner, 28 Nov 2026: "put Work closer to Sam and add | to make the UI better and more compact"). */
 @media (min-width: 1261px) {
-  html.is-scrolled.is-down:not(.mega-open) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current) { grid-template-columns: auto auto 1fr; max-width: 460px; column-gap: 12px; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav { background: none; padding: 0; gap: 0; }
-  html.is-scrolled.is-down:not(.mega-open) .head-row:not(:has(:focus-visible)) .head-nav:has(> a[aria-current], .mega-btn.is-current)::before { content: ""; flex: none; width: 1px; height: 20px; margin-right: 4px; background: rgba(245, 245, 247, .2); }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current) { grid-template-columns: auto auto 1fr; max-width: 460px; column-gap: 12px; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav { background: none; padding: 0; gap: 0; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav:has(> a[aria-current], .mega-btn.is-current)::before { content: ""; flex: none; width: 1px; height: 20px; margin-right: 4px; background: rgba(245, 245, 247, .2); }
 }
 
 /* Footer parallax (owner, 28 Nov 2026, like digitalmakers.nl/about-us). FootParallax.jsx sets --fp while the footer
@@ -12239,4 +12239,15 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) .glass-bloom { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; mix-blend-mode: screen; opacity: 0; filter: blur(24px) brightness(1.5) saturate(2.4); -webkit-mask-image: radial-gradient(closest-side, var(--black) 55%, transparent 100%); mask-image: radial-gradient(closest-side, var(--black) 55%, transparent 100%); }
   :root:root:root .case-emblem, :root:root:root .svc-head .svc-glass { transition: filter .15s var(--ease-out), background-color .15s var(--ease-out); }
   :root:root:root .case-title:hover .case-emblem, :root:root:root .svc-head .svc-glass:hover { filter: brightness(1.25) saturate(1.9) contrast(1.12); background: radial-gradient(closest-side, var(--alpha-white-12), transparent); }
+}
+
+/* Keep the compact header divider clear of the brand square. Hover expands the
+   row independently of dropdown state, so the trigger cannot resize its own hit area. */
+@media (min-width: 1261px) {
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .head-row:not(:has(:focus-visible)) .head-nav:has(> a[aria-current], .mega-btn.is-current)::before {
+    margin-inline: 8px 12px; flex: 0 0 1px; pointer-events: none;
+  }
+  html.is-scrolled .site-header .brand-me { flex-shrink: 0; white-space: nowrap; }
+  html.is-scrolled .site-header .brand-word { overflow: visible; }
+  html.is-scrolled.nav-hover .site-header .head-nav > :is(a, .mega-wrap) { animation: none; }
 }
