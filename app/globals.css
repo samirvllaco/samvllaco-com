@@ -12344,11 +12344,12 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 /* The top edge fills the breathing room above the floating desktop navigation.
    No tint, no layout shift, no new stacking context on the header itself. */
 .edge-blur.edge-top { display: none; inset: 0 0 auto; height: clamp(40px, 6vh, 64px); opacity: 0; --edge-direction: to top; --edge-soft: 2px; --edge-deep: 8px; }
-@media (min-width: 1261px) and (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+@media (min-width: 1261px) {
   .edge-blur.edge-top { display: block; }
   html.is-scrolled:not(.hw-hide):not(.mega-open):not(.mm-open) .edge-blur.edge-top { opacity: 1; }
   html.is-down:has(.sx-rpage) .edge-blur.edge-top { opacity: 0; }
 }
 /* Never soften active form fields or keyboard-focused page controls. */
-html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, textarea:focus, select:focus)) .edge-blur { opacity: 0; }
+html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, textarea:focus, select:focus)) .edge-blur { visibility: hidden; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) { .edge-blur, .edge-blur.edge-top { display: none; } }
 @media (prefers-reduced-motion: reduce) { .edge-blur { transition: none; } }
