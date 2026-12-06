@@ -2,6 +2,12 @@
 
 One entry per significant UI, UX, SEO or conversion change: date, what changed, the measured finding behind it (or "assumption"), the expected outcome, and the metric and window that will judge it. Newest first. Evaluate only after enough data (see `.claude/rules/business-intelligence.md`).
 
+## 2026-12-06 Offer presentation and navigation consistency
+- Changed: shared pricing and solution card typography and full-width actions, clearer booking and bento copy, accessible solution action names, free audit submission protection, and keyboard/reduced-motion navigation for comparisons and case studies.
+- Finding: source inspection identified inconsistent card body typography and navigation behavior; no anonymous analytics were available.
+- Expected outcome: easier comparison of offers and fewer accidental submissions or navigation barriers.
+- Judged by: browser and design system checks, and directional contact, booking and free review submission counts after at least 30 days. No measured conversion lift claimed.
+
 ## 2026-12-06 Contact and interaction reliability
 - Changed: preserve the visible offer context on desktop, guard against concurrent inquiry submissions, support Home/End and arrow navigation between contact tabs, make the bento AI sphere a keyboard-accessible button, and focus the chat input after the chat becomes available.
 - Finding: the browser integration test timed out on the hidden selected offer at 1440px; the other improvements follow source inspection, not measured conversion data. Anonymous analytics were unavailable in this session.
