@@ -65,7 +65,10 @@ test("mobile services and keyboard menu behavior follow shared contracts", () =>
 
 test("approved engagement options are public and share the existing price source", () => {
   const card = read("components/Engagements.jsx"), pricing = read("app/pricing/page.jsx");
-  for (const token of ["TRIAL_WEEK", "PROJECT_FROM", "MONTHLY_FROM", "TRIAL_REFUND_PCT"]) assert.ok(card.includes(token));
+  assert.ok(card.includes("MONTHLY_FROM"));
+  assert.doesNotMatch(card, /TRIAL_WEEK|PROJECT_FROM|TRIAL_REFUND_PCT/);
+  assert.match(card, /href="\/book\/\?offer=monthly"/);
+  assert.doesNotMatch(pricing, /reviews|Loom|trial week|fixed-scope/i);
   assert.match(pricing, /<Engagements standalone/);
   assert.doesNotMatch(read("public/_redirects"), /^\/pricing\/?\s+\/book\//m);
   assert.match(read("app/sitemap.js"), /"\/pricing\/"/);
@@ -236,7 +239,7 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
 test("pricing remains discoverable without dominating the portfolio", () => {
   const home = read("app/page.jsx"), engagement = read("components/Engagements.jsx"), footer = read("components/Footer.jsx");
   assert.doesNotMatch(home, /hero-price-note|usd\(PROJECT_FROM\)/);
-  const compact = engagement.slice(engagement.indexOf("if (!standalone)"), engagement.indexOf('className="engagements stack"'));
+  const compact = engagement.slice(engagement.indexOf("if (!standalone)"), engagement.indexOf('className="engagements stack membership-section"'));
   assert.match(compact, /href="\/pricing\/"/);
   assert.doesNotMatch(compact, /o\.price|engagement-price/);
   assert.match(engagement, /className="engagement-price"/);

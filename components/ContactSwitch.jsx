@@ -18,7 +18,7 @@ export default function ContactSwitch({ call, aside }) {
   const [intentReady, setIntentReady] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Fractional design partnership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
+    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Monthly design membership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
     const key = q.get("offer");
     const picked = Object.hasOwn(choices, key) ? choices[key] : null;
     if (picked) { setOffer(picked); setTab("message"); }
