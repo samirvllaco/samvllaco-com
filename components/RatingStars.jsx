@@ -1,12 +1,12 @@
 "use client";
 import { useId } from "react";
 
-export default function RatingStars({ rating, className = "", showValue = true }) {
+export default function RatingStars({ rating, className = "", showValue = true, decorative = false }) {
   const id = useId().replace(/:/g, "");
   if (rating == null || rating === "" || !Number.isFinite(Number(rating))) return null;
   const value = Math.max(0, Math.min(5, Number(rating)));
   const star = "m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z";
-  return <span className={`proof-stars ${className}`.trim()} role="img" aria-label={`Rated ${rating} out of 5`}>
+  return <span className={`proof-stars ${className}`.trim()} role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : `Rated ${rating} out of 5`}>
     {Array.from({length:5}, (_,i) => {
       const fraction = Math.max(0, Math.min(1, value - i));
       const clip = `${id}-rating-${i}`;
