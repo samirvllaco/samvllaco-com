@@ -12753,16 +12753,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 :root:root:root .tl-page > section.stack + section.stack { margin-top: var(--sec) !important; }
 :root:root:root .tl-page section.stack > p + .btn-row { margin-top: var(--gap-content) !important; }
 :root:root:root .privacy-page > section.stack + section.stack { margin-top: var(--sec) !important; }
-:root:root:root .svc-start { margin-block-start: var(--sec) !important; }
 @media (max-width: 860px) { :root:root:root .svc-start .btn-row { margin-top: 8px; } }
 
-:root:root:root .home-rhythm #work,
-:root:root:root .home-rhythm #how,
-:root:root:root .home-rhythm .bx-sec,
-:root:root:root .home-rhythm .faq { margin-block-start: var(--sec) !important; }
 
 
-/* Resolve later section-band rules on the two remaining measured transitions. */
-:root:root:root:root:root .home-rhythm > #how + .bx-sec,
-:root:root:root:root:root .home-rhythm > .hres + #faq { margin-block-start: var(--home-section-space) !important; }
-:root:root:root:root:root .page > #development.svc-group.band-light + .svc-start { margin-block-start: var(--sec) !important; }
