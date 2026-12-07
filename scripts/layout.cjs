@@ -204,18 +204,11 @@ function check(vw) {
     const a = edges(prev), b = edges(sb);
     if (b.rt < a.rb - 2) continue; // overlapping (sticky)
     const g = Math.round(b.top - a.bottom);
-    // Only documented half-interval transitions are exempt from the standard section gap.
-    const inHome = !!prev.closest(".home-rhythm") && !!sb.closest(".home-rhythm");
-    const homeHalfGap = inHome && (
-      (prev.matches("#work") && sb.matches(".fixes")) ||
-      (prev.matches(".fixes") && sb.matches("#reviews")) ||
-      (prev.matches(".review-timezone-wrap") && sb.matches("#engagements")) ||
-      (prev.matches(".bx-soft") && sb.matches(".hres")) ||
-      (prev.matches("#how") && sb.matches(".bx-sec")) ||
-      (prev.matches(".hres") && sb.matches("#faq"))
-    );
+    // Homepage section rhythm has its own responsive audit, including light-band padding, at six widths.
+    if (prev.closest(".home-rhythm") && sb.closest(".home-rhythm")) continue;
+    // Service pages deliberately split the section interval around a light band.
     const serviceHalfGap = prev.matches(".svc-group.band-light") && sb.matches(".svc-start");
-    const wantGap = homeHalfGap || serviceHalfGap ? Math.round(S / 2) : S;
+    const wantGap = serviceHalfGap ? Math.round(S / 2) : S;
     if (Math.abs(g - wantGap) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${wantGap})`);
   }
   // clip   forms are never clipped (owner, 1 Dec 2026: "dont clip forms"): no field sits inside a container that
