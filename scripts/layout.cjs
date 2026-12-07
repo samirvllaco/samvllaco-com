@@ -204,7 +204,11 @@ function check(vw) {
     const a = edges(prev), b = edges(sb);
     if (b.rt < a.rb - 2) continue; // overlapping (sticky)
     const g = Math.round(b.top - a.bottom);
-    if (Math.abs(g - S) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${S})`);
+    // Homepage and service pages intentionally use a half section gap between selected adjacent blocks.
+    const halfGap = (prev.closest(".home-rhythm") && sb.closest(".home-rhythm")) ||
+      (prev.matches(".svc-group.band-light") && sb.matches(".svc-start"));
+    const wantGap = halfGap ? Math.round(S / 2) : S;
+    if (Math.abs(g - wantGap) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${wantGap})`);
   }
   // clip   forms are never clipped (owner, 1 Dec 2026: "dont clip forms"): no field sits inside a container that
   //        clips (overflow hidden or clip) closer than its 6px focus ring.
