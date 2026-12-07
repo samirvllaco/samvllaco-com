@@ -368,10 +368,10 @@ test("membership explains the queue and quotes a matching monthly budget in the 
   const card = read("components/Engagements.jsx"), contact = read("components/ContactSwitch.jsx");
   assert.match(card, /Unlimited queued requests, one active at a time/);
   assert.match(card, /Most requests back in about 48 hours; larger work in stages/);
-  assert.match(contact, /const monthly = offer === "Monthly design membership"/);
-  assert.match(contact, /const budgetOptions = monthly \? \[\x60\$\{usd\(MONTHLY_FROM\)\}\/month\x60/);
+  assert.match(contact, /"Monthly design membership": MONTHLY_FROM, "Managed accessibility": MANAGED_FROM/);
+  assert.match(contact, /const budgetOptions = monthlyFrom \? \[\x60\$\{usd\(monthlyFrom\)\}\/month\x60/);
   assert.match(contact, /budgetOptions\.map/);
-  assert.match(contact, /monthly \? "Monthly budget" : "Budget"/);
+  assert.match(contact, /monthlyFrom \? "Monthly budget" : "Budget"/);
 });
 
 test("About reading words reuse the AI liquid chrome material with motion and contrast fallbacks", () => {

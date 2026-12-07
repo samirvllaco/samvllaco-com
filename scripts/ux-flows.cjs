@@ -135,6 +135,14 @@ const origin = new URL(process.env.UX_ORIGIN || "http://localhost:4173").origin;
       await page.waitForURL("**/slop-score/r/browser-test");
       assert.deepEqual(sent, [{ url: "example.invalid", token: "retry-token", stream: true }]);
       console.log("Passed scanner readiness, expiry recovery, URL retention and single submission at 390px");
+      await page.setViewportSize({ width: 320, height: 780 });
+      for (const [path, label] of [["/tools/design-md-generator/", "Accent color"], ["/tools/contrast-checker/", "Text color"]]) {
+        await page.goto(origin + path);
+        assert.ok(await page.getByRole("textbox", { name: label, exact: true }).isVisible());
+        const fields = await page.locator(".cc-ins").evaluate((el) => ({ width: el.clientWidth, scrollWidth: el.scrollWidth }));
+        assert.ok(fields.scrollWidth <= fields.width + 1, `Color inputs overflow at 320px on ${path}`);
+      }
+      console.log("Passed named color inputs and internal reflow at 320px");
     } finally {
       await scanContext.close();
     }

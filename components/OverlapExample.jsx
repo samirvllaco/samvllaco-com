@@ -11,5 +11,5 @@ export default function OverlapExample({ city, zone }) {
     const at = (timeZone) => new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit", timeZone }).format(date);
     setExample(`${at(zone)} in ${city} is ${at("Europe/Tirane")} in Tirana today.`);
   }, [city, zone]);
-  return example ? <p className="fa-small">Example call time. {example} <a href="/book/">See available times</a>.</p> : null;
+  return <p className="fa-small">{example ? `Example call time. ${example}` : "Compare your local time with mine in Tirana."} <a href="/book/">See available times</a>.</p>;
 }

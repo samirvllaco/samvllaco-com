@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
-import { BUDGETS, MONTHLY_FROM, usd } from "../lib/plans";
+import { BUDGETS, MANAGED_FROM, MONTHLY_FROM, usd } from "../lib/plans";
 import Swap from "./Swap";
 import { conversion } from "../lib/conversion";
 
@@ -53,8 +53,8 @@ export default function ContactSwitch({ call, aside }) {
     } catch { setErr("fallback"); setState("error"); }
     finally { submitting.current = false; }
   }
-  const monthly = offer === "Monthly design membership";
-  const budgetOptions = monthly ? [`${usd(MONTHLY_FROM)}/month`, `Above ${usd(MONTHLY_FROM)}/month`, "Not sure yet"] : [...BUDGETS, "Not sure yet"];
+  const monthlyFrom = { "Monthly design membership": MONTHLY_FROM, "Managed accessibility": MANAGED_FROM }[offer];
+  const budgetOptions = monthlyFrom ? [`${usd(monthlyFrom)}/month`, `Above ${usd(monthlyFrom)}/month`, "Not sure yet"] : [...BUDGETS, "Not sure yet"];
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
     <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`} data-intent-ready={intentReady ? "" : undefined}>
@@ -97,8 +97,8 @@ export default function ContactSwitch({ call, aside }) {
                 <div className="cs-chips">{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>)}</div>
               </fieldset>
               <fieldset className="fa-f fa-wide cs-set">
-                <legend>{monthly ? "Monthly budget" : "Budget"} <em>Optional</em></legend>
-                <div className="cs-chips">{budgetOptions.map((n) => <label key={n} className="cs-chip"><input type="radio" name="budget" value={n} /><span>{monthly ? n : n.replace(/,000/g, "k")}</span></label>)}</div>
+                <legend>{monthlyFrom ? "Monthly budget" : "Budget"} <em>Optional</em></legend>
+                <div className="cs-chips">{budgetOptions.map((n) => <label key={n} className="cs-chip"><input type="radio" name="budget" value={n} /><span>{monthlyFrom ? n : n.replace(/,000/g, "k")}</span></label>)}</div>
               </fieldset>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>Timeline <em>Optional</em></legend>
