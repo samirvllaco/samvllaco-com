@@ -12759,13 +12759,3 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 
 
 
-
-/* Half intervals close light and dense homepage sections; keep the visual rhythm at 64/48/32px. */
-:root:root:root:root:root .home-rhythm > #work + .fixes,
-:root:root:root:root:root .home-rhythm > .fixes + #reviews,
-:root:root:root:root:root .home-rhythm > .review-timezone-wrap + #engagements,
-:root:root:root:root:root .home-rhythm > .bx-sec.bx-soft + .hres,
-:root:root:root:root:root .home-rhythm > #how + .bx-sec,
-:root:root:root:root:root .home-rhythm > .hres + #faq {
-  margin-block-start: calc(var(--home-section-space) / 2) !important;
-}
