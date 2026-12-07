@@ -12724,3 +12724,41 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 }
 .hr-stars.proof-stars { min-height: 0; }
 .fap-stars.proof-stars { min-height: 20px; }
+
+
+/* Full-route spacing audit fixes (7 Dec 2026). Keep repeated templates on the same rhythm. */
+:root:root:root .dir-grid,
+:root:root:root .case-more-grid,
+:root:root:root .eb-stats { gap: 16px; }
+
+:root:root:root:root .dir-suggest h2 + p,
+:root:root:root:root .dir-sec > h2 + p,
+:root:root:root:root .eb-risk-card > h2 + p { margin-top: 8px !important; }
+
+:root:root:root .case-close { gap: 8px; }
+:root:root:root:root .case-close > p { margin: 0 !important; }
+:root:root:root:root .case-close > p + p { margin-top: calc(var(--gap-content) - 8px) !important; }
+:root:root:root .case-close > .btn-row { margin-top: calc(var(--gap-content) - 8px); }
+
+:root:root:root .market-copy { row-gap: var(--gap-title) !important; }
+:root:root:root:root .market-copy > :is(h2, h3, p) { margin: 0 !important; }
+:root:root:root:root .market-copy > h2 + p { margin-top: calc(8px - var(--gap-title)) !important; }
+:root:root:root:root .sv-sec > h2 + .market-copy { margin-top: -8px !important; }
+
+:root:root:root:root .membership-masthead > h2 + .engagement-fit { margin-top: 0 !important; }
+
+:root:root:root .tl-page > .tl-list + section.stack,
+:root:root:root .tl-page > section.stack + section.stack { margin-top: var(--sec) !important; }
+:root:root:root .tl-page section.stack > p + .btn-row { margin-top: var(--gap-content) !important; }
+:root:root:root .privacy-page > section.stack + section.stack { margin-top: var(--sec) !important; }
+:root:root:root .svc-group + .svc-start { margin-top: calc(var(--sec) / 2) !important; }
+
+:root:root:root .home-rhythm > .hres.solutions + #work,
+:root:root:root .home-rhythm > #engagements + #how,
+:root:root:root .home-rhythm > #how + .bx-sec,
+:root:root:root .home-rhythm > .hres:not(.solutions) + .faq { margin-top: calc(var(--sec) / 2) !important; }
+
+@media (min-width: 768px) {
+  :root:root:root .market-copy > p + h3,
+  :root:root:root .market-copy > p + p { margin-top: 0 !important; }
+}
