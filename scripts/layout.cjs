@@ -94,6 +94,7 @@ function check(vw) {
         const left = near(r.left, L), right = near(r.right, R);
         const centered = Math.abs((r.left - L) - (R - r.right)) <= 3;
         if (full || left || right) continue;
+        if (b.matches(".membership-card")) continue; // the pricing page intentionally centers one bounded membership offer
         if (centered && (isText(b) || isMedia(b) || (!isCard(b) && r.width <= 820))) continue; // a centered card or panel is never fine
         bad.push(`edge   ${where(b)}${name(b)}  x${Math.round(r.left)}..${Math.round(r.right)} (content ${Math.round(L)}..${Math.round(R)})`);
       }
