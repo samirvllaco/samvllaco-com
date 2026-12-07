@@ -81,3 +81,7 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Change: the phone menu shows a swipe row of 8 UX case studies with an "All work" link. Spacing on all pages now matches the layout check (card gaps 16px, title to text 8px, location pages, case study closing panel, tools, services).
 - Expected outcome: more case study views from the menu on phones; no change to desktop navigation.
 - Judged by: page counts for `/work/<slug>/` pages in the 30 days after 7 Dec 2026, against the 30 days before. Per-device and menu-source numbers are not measured, so this is an estimate only. No result yet.
+
+## 2026-12-07 Menu carousel made compact and self-moving
+- Change: cards in the phone menu strip are half the size and drift sideways on their own; touch stops them.
+- Expected outcome: more of the strip visible at once, so more case study views from the menu. Same metric and window as the entry above. No result yet.

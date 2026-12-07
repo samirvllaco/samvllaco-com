@@ -40,6 +40,72 @@ const LINKS = [
   // Free tools live inside Resources, as on desktop (owner, 28 Nov 2026: "fix all half things"; it was listed twice).
 ];
 
+// Project strip under the menu links. It drifts sideways by itself while the menu is open, loops without a jump
+// (the list is shown twice, the copy hidden from screen readers and the tab order), stops the moment a finger,
+// wheel or key touches it and picks up again after 2.5 s. No drift for people who asked for reduced motion.
+function MenuWork({ projects, open, onGo }) {
+  const row = useRef(null);
+  useEffect(() => {
+    const el = row.current;
+    if (!open || !el || !projects.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const SPEED = 28; // px per second
+    let pos = el.scrollLeft, last = 0, raf = 0, hold = true, timer = 0, mine = 0;
+    const half = () => { const k = el.children[projects.length]; return k ? k.offsetLeft - el.children[0].offsetLeft : 0; };
+    const stop = () => { hold = true; clearTimeout(timer); };
+    const go = (ms) => { clearTimeout(timer); hold = true; timer = setTimeout(() => { pos = el.scrollLeft; hold = false; }, ms); };
+    const tick = (t) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(t - last, 64) : 0; last = t;
+      if (hold || !el.offsetParent) return;
+      const h = half();
+      if (!h) return;
+      pos += (SPEED * dt) / 1000;
+      if (pos >= h) pos -= h;
+      mine = Math.round(pos);
+      el.scrollLeft = mine;
+    };
+    // A scroll we did not cause (finger fling, keyboard focus) keeps the drift paused until it settles.
+    const onScroll = () => { if (Math.abs(el.scrollLeft - mine) > 2) go(2500); };
+    const onDown = () => stop();
+    const onUp = () => go(2500);
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    el.addEventListener("wheel", onUp, { passive: true });
+    el.addEventListener("focusin", onDown);
+    el.addEventListener("focusout", onUp);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    go(900);
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf); clearTimeout(timer);
+      el.removeEventListener("pointerdown", onDown); el.removeEventListener("pointerup", onUp); el.removeEventListener("pointercancel", onUp);
+      el.removeEventListener("wheel", onUp); el.removeEventListener("focusin", onDown); el.removeEventListener("focusout", onUp); el.removeEventListener("scroll", onScroll);
+    };
+  }, [open, projects.length]);
+  if (!projects.length) return null;
+  const card = (w, copy) => (
+    <li key={(copy ? "c-" : "") + w.slug} aria-hidden={copy || undefined}>
+      <Link prefetch={false} href={`/work/${w.slug}/`} tabIndex={copy ? -1 : undefined} onClick={onGo}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={w.img} width={w.w} height={w.h} alt="" loading="lazy" decoding="async" draggable="false" />
+        <b>{w.title}</b>
+        <em>{w.tag}</em>
+      </Link>
+    </li>
+  );
+  return (
+    <div className="mm-work">
+      <div className="mm-work-head"><span>UX case studies</span><Link prefetch={false} href="/work/" onClick={onGo}>All work</Link></div>
+      <ul ref={row} data-drag aria-label="UX case studies">
+        {projects.map((w) => card(w, false))}
+        {projects.map((w) => card(w, true))}
+      </ul>
+    </div>
+  );
+}
+
 // Hamburger menu for phones and small tablets. The desktop nav is hidden at the same width.
 export default function MobileMenu({ projects = [] }) {
   const [open, setOpen] = useState(false);
@@ -162,23 +228,7 @@ export default function MobileMenu({ projects = [] }) {
               })}
             </ul>
           </nav>
-          {projects.length ? (
-            <div className="mm-work">
-              <div className="mm-work-head"><span>UX case studies</span><Link prefetch={false} href="/work/" onClick={() => setOpen(false)}>All work</Link></div>
-              <ul data-drag aria-label="UX case studies">
-                {projects.map((w) => (
-                  <li key={w.slug}>
-                    <Link prefetch={false} href={`/work/${w.slug}/`} onClick={() => setOpen(false)}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={w.img} width={w.w} height={w.h} alt="" loading="lazy" decoding="async" draggable="false" />
-                      <b>{w.title}</b>
-                      <em>{w.tag}</em>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <MenuWork projects={projects} open={open} onGo={() => setOpen(false)} />
           <div className="mm-cta">
             {onBook
               ? <a className="hero2-btn hero2-btn-primary" href={BOOK_URL} target="_blank" rel="noopener">Buy the e-book for $12.99</a>
