@@ -12827,3 +12827,51 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 :root:root:root .fap .fap-trust { padding-bottom: 24px; }
 @media (max-width: 1100px) { :root:root:root .fap .fap-trust { padding-bottom: 24px; } }
 :root:root:root .fa-split .fap .fap-trust { padding-bottom: 16px; }
+
+/* Design and Code cells, colour, depth and height (owner /polish, 7 Dec 2026: "use colors depth /polish height").
+   Height: the two cards are one build, so they match to the pixel: 224 wide, padding 20, fields 16 apart, the button 24
+   under the last field (16 + 8), the title block 36 (20 + 16), 264 tall, and both start at the top of their picture row so
+   their edges line up across the cells. Colour: one restrained brand blue on the graphite faces, never a flat fill: the
+   primary button is lit (blue-500 top to blue-550 foot, a white top edge, a blue-tinted shadow), focus and the Design
+   selection, gaps and active state chip use the same blue lifted for dark ground (blue-400). Depth: each card face is lit
+   from the top, carries a faint blue wash at its foot, a 1px top highlight and a soft shadow tinted with the blue. */
+:root:root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2, .cp2) { align-self: start; margin: 0; }
+:root:root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2-card, .cp2-card) {
+  width: 224px; max-width: 100%; box-sizing: border-box; padding: 20px; gap: 16px;
+  background: radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--blue-500) 10%, transparent), transparent 70%), linear-gradient(180deg, var(--alpha-white-06), transparent 45%), var(--gray-950);
+  box-shadow: inset 0 0 0 1px var(--border-subtle), inset 0 1px 0 var(--alpha-white-12), 0 0 0 4px var(--alpha-white-04), 0 24px 48px -24px color-mix(in srgb, var(--blue-550) 40%, var(--alpha-black-80));
+}
+:root:root:root:root:root .home-rhythm .bx2 .dp2-card > .dp2-title i:first-child { height: 12px; }
+:root:root:root:root:root .home-rhythm .bx2 .dp2-card > :is(.dp2-input, .dp2-btn) { height: 44px; }
+:root:root:root:root:root .home-rhythm .bx2 .dp2-card[data-step] > .dp2-btn, :root:root:root:root:root .home-rhythm .bx2 .cp2-btn { margin-top: 8px; }
+/* Fields: engraved wells, a quiet inner shadow at the top. */
+:root:root:root:root:root .home-rhythm .bx2 .dp2-card > .dp2-input, .bx2 .cp2-f input { background: var(--gray-900); box-shadow: inset 0 0 0 1px var(--line), inset 0 2px 4px var(--alpha-black-35); }
+.bx2 .cp2-f input:focus-visible, .bx2 .cp2-card[data-state="focus"] .cp2-f-email input { box-shadow: inset 0 0 0 1px var(--blue-400), 0 0 0 4px color-mix(in srgb, var(--blue-400) 24%, transparent); }
+/* The primary button, lit blue in both cards. */
+:root:root:root:root:root .home-rhythm .bx2 .dp2-card > .dp2-btn, :root:root:root:root:root .home-rhythm .bx2 .cp2-btn {
+  background: linear-gradient(180deg, var(--blue-500), var(--blue-550)) !important; color: var(--white) !important;
+  box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 8px 20px -10px color-mix(in srgb, var(--blue-550) 70%, transparent);
+}
+.bx2 .cp2-card[data-state="hover"] .cp2-btn, :root:root:root:root:root .home-rhythm .bx2 .dp2-card > .dp2-btn.is-sel { filter: brightness(1.1); }
+@media (hover: hover) and (pointer: fine) { :root:root:root:root:root .home-rhythm .bx2 .cp2-btn:hover { filter: brightness(1.1); } }
+.bx2 .cp2-btn:focus-visible { box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 0 0 2px var(--gray-950), 0 0 0 4px var(--blue-400); }
+:root:root:root:root:root .home-rhythm .bx2 .cp2-card[data-state="loading"] .cp2-btn { filter: saturate(.7) brightness(.9); }
+.bx2 .cp2-spin { border-color: var(--alpha-white-20); border-top-color: var(--white); }
+/* Design selection, its gaps and the active state chip share the lifted blue. */
+.bx2 .dp2-sel { box-shadow: inset 0 0 0 1.5px var(--blue-400), 0 0 16px -4px color-mix(in srgb, var(--blue-400) 60%, transparent); }
+.bx2 .dp2-sel > i { box-shadow: inset 0 0 0 1.5px var(--blue-400); }
+.bx2 .dp2-sel > b, .bx2 .dp2-cur b { background: var(--blue-550); color: var(--white); }
+.bx2 .dp2-cur svg { fill: var(--blue-500); }
+.bx2 .dp2-m { background: var(--blue-400); }
+.bx2 .dp2-m > b { color: var(--blue-300); background: var(--gray-950); }
+.bx2 .cp2-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--blue-500) 20%, var(--gray-850)); color: var(--white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue-400) 40%, transparent); }
+.bx2 .cp2-chip:focus-visible { outline-color: var(--blue-400); }
+:root:root:root:root:root .home-rhythm .bx2 .cp2-head { gap: 0; }
+/* Title 16 on 20, the site's 8 under a heading, then the line 12 on 16: a 44 block, matched by the Design card's bars. */
+:root:root:root:root:root .home-rhythm .bx2 .cp2-h { margin: 0; font-size: 1rem; line-height: 20px; }
+:root:root:root:root:root .home-rhythm .bx2 .cp2-s { display: block; min-height: 16px; font-size: .75rem; line-height: 16px; }
+:root:root:root:root:root .home-rhythm .bx2 .dp2-card > .dp2-title { height: 44px; gap: 12px !important; }
+.bx2 .cp2 .bx-instrument-state i { background: var(--status-live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-live) 20%, transparent); }
+/* The Code card's gap marks match the Design card's (one spec per repeated element). */
+.bx2 .cp2-m { background: var(--blue-400); }
+.bx2 .cp2-m > b { color: var(--blue-300); background: var(--gray-950); }

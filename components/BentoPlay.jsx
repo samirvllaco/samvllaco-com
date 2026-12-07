@@ -135,9 +135,9 @@ export function DesignPlay() {
 const TOUR = ["hover", "focus", "error", "loading", "rest"];
 const STATES = [["hover", "Hover"], ["focus", "Focus"], ["error", "Error"], ["loading", "Loading"]];
 const SPEC = {
-  rest: "rest · 44 · r20 · --gray-700",
-  hover: "hover · fill --gray-600 · 250ms",
-  focus: "focus · ring 2 · --gray-300",
+  rest: "rest · 44 · r20 · --blue-550",
+  hover: "hover · lift 10% · 250ms",
+  focus: "focus · ring 4 · --blue-400",
   error: "error · ring 2 · --rose-400",
   loading: "loading · disabled · same 44",
 };
@@ -202,6 +202,8 @@ export function CodePlay() {
   return (
     <div className="cp2" ref={root}>
       <form className="cp2-card" data-state={st} data-fault={fault} noValidate aria-label="Sign in card" aria-busy={st === "loading"} onSubmit={submit}>
+        {/* The same chrome bar as the Design card, so the two cards are one height (owner /polish, 7 Dec 2026). */}
+        <div className="bx-instrument-head" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3 0 8l5 5 1.5-1.5L3 8l3.5-3.5ZM11 3l-1.5 1.5L13 8l-3.5 3.5L11 13l5-5Z" fill="currentColor"/></svg> Shipped</span><span className="bx-instrument-state"><i />Live</span></div>
         <div className="cp2-head" data-part="title"><h4 className="cp2-h">Welcome back</h4><p className="cp2-s">Sign in to continue</p></div>
         <label className="cp2-f cp2-f-email" data-part="email"><span className="sr-only">Email</span><input type="email" name="email" placeholder="you@company.com" autoComplete="off" aria-invalid={st === "error" && fault === "email" ? "true" : undefined} onInput={() => st === "error" && setSt("rest")} /><span className="cp2-note" aria-hidden="true">Add an email</span></label>
         <label className="cp2-f cp2-f-pass" data-part="pass"><span className="sr-only">Password</span><input type="password" name="pass" placeholder="Password" autoComplete="off" aria-invalid={st === "error" && fault === "pass" ? "true" : undefined} onInput={() => st === "error" && setSt("rest")} /><span className="cp2-note" aria-hidden="true">8+ characters</span></label>
