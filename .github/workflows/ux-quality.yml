@@ -66,6 +66,9 @@ jobs:
       - name: Browser accessibility and screenshot report
         if: ${{ !cancelled() && steps.serve_site.outcome == 'success' }}
         run: UX_STRICT=1 npm run audit:ux
+      - name: Full public route spacing audit
+        if: ${{ !cancelled() && steps.serve_site.outcome == 'success' }}
+        run: node scripts/layout.cjs
       - name: Computed design system check
         if: ${{ !cancelled() && steps.serve_site.outcome == 'success' }}
         run: |
