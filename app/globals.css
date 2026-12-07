@@ -9047,10 +9047,8 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
   :root:root .wd-grid:has(.wd-card:hover) .wd-card:not(:hover) .wd-txt :is(h3, p, a) { color: var(--gray-500); }
 }
 /* The same quiet on every other grid of link cards (DESIGN.md, Cards; owner, 2 Dec 2026): home resources, About apps,
-   the Resources directory, the tools list. Mouse only. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-thumb img, .pa-slide img, .dir-logo, .tl-thumb img) { transition: filter .45s var(--ease-out); }
-  :is(.hres-t, .hres-p, .hres-card .card-go, .pa-txt b, .pa-txt span, .pa-go, .dir-card b, .dir-card em, .dir-tag, .tl-body b, .tl-body em, .tl-body .card-go) { transition: color .25s var(--ease-out); }
+   the Resources directory and tools list. Hover feedback remains available with reduced motion; only transitions are removed. */
+@media (hover: hover) and (pointer: fine) {
   :root:root .hres-grid:has(> li:hover) > li:not(:hover) .hres-thumb img,
   :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) .pa-slide img,
   :root:root .dir-grid:has(.dir-card:hover) .dir-card:not(:hover) .dir-logo,
@@ -9059,6 +9057,10 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
   :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) :is(.pa-txt b, .pa-txt span, .pa-go),
   :root:root .dir-grid:has(.dir-card:hover) .dir-card:not(:hover) :is(b, em, .dir-tag),
   :root:root .tl-list:has(a:hover) li:not(:has(a:hover)) .tl-body :is(b, em, .card-go) { color: var(--gray-500); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-thumb img, .pa-slide img, .dir-logo, .tl-thumb img) { transition: filter .45s var(--ease-out); }
+  :is(.hres-t, .hres-p, .hres-card .card-go, .pa-txt b, .pa-txt span, .pa-go, .dir-card b, .dir-card em, .dir-tag, .tl-body b, .tl-body em, .tl-body .card-go) { transition: color .25s var(--ease-out); }
 }
 
 /* Loops sleep off screen (owner, 1 Dec 2026, /find-animation-opportunities "do all"): a section scrolled out of view
@@ -12757,3 +12759,13 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 
 
 
+
+/* Half intervals close light and dense homepage sections; keep the visual rhythm at 64/48/32px. */
+:root:root:root:root:root .home-rhythm > #work + .fixes,
+:root:root:root:root:root .home-rhythm > .fixes + #reviews,
+:root:root:root:root:root .home-rhythm > .review-timezone-wrap + #engagements,
+:root:root:root:root:root .home-rhythm > .bx-sec.bx-soft + .hres,
+:root:root:root:root:root .home-rhythm > #how + .bx-sec,
+:root:root:root:root:root .home-rhythm > .hres + #faq {
+  margin-block-start: calc(var(--home-section-space) / 2) !important;
+}
