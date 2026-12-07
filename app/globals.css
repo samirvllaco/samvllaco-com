@@ -12820,3 +12820,10 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 @media (prefers-reduced-motion: reduce) { .cp2-card[data-state="loading"] .cp2-spin { animation: none; } .cp2-f input, .cp2-note, .cp2-btn, .cp2-chip, .cp2-spin { transition: none; } }
 /* Code sits in the mirrored cell: its card and chips centre, its words stay right-aligned like Build was. */
 :root:root:root:root .home-rhythm .bx2 .bx2-code .cp2 { align-self: center; justify-self: center; }
+
+/* Reviews panel (owner, 7 Dec 2026: "still clipped, not happy"): the "Read more client reviews" link sat flush on the
+   panel's bottom edge (padding-bottom 0), so its text touched the border and read as cut. The panel keeps no padding so the
+   photo can bleed; the link itself carries 24px under it (16 on the compact split), on every page that shows the panel. */
+:root:root:root .fap .fap-trust { padding-bottom: 24px; }
+@media (max-width: 1100px) { :root:root:root .fap .fap-trust { padding-bottom: 24px; } }
+:root:root:root .fa-split .fap .fap-trust { padding-bottom: 16px; }
