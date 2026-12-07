@@ -12788,3 +12788,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 .dashboard-preview { width: min(100%, 640px); margin: 16px auto 0; padding: 16px; text-align: left; background: var(--surface-card); border-radius: var(--r-card); border: 1px solid var(--border-subtle); }
 .dashboard-preview ol { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .dashboard-preview li { padding: 12px; background: var(--surface-raised); border-radius: var(--r-sm); }
+
+.pricing-ways > .pr-plans { margin-block-start: var(--gap-title); }
+:root:root:root .membership-page > .pricing-ways + .membership-section { margin-block-start: var(--space-section) !important; }
+:root:root .svc-directory + .svc-start { margin-block-start: calc(var(--space-section) / 2); }

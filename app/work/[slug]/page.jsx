@@ -230,6 +230,7 @@ export default function CaseStudy({ params }) {
               <dl className="case-facts case-glance-head">
                 {[summary[0], ["My role", w.role], ...summary.slice(1)].map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
               </dl>
+              {w.tools ? <p className="fa-small">Tools used · {w.tools}</p> : null}
               {w.screens?.length ? <div className="btn-row case-cta-row"><a className="hero2-btn hero2-btn-light" href="#screens">See the screens</a></div> : null}
             </>
           ) : (

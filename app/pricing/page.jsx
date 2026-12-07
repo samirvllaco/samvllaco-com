@@ -20,7 +20,7 @@ export default function Pricing() {
     <header className="case-head ph-std"><h1>Design pricing <span className="t2">and membership</span></h1>
       <p className="lede">Pick the scope that fits. I confirm the deliverables and price in writing before work starts.</p>
     </header>
-    <section className="stack" aria-labelledby="pricing-ways">
+    <section className="stack pricing-ways" aria-labelledby="pricing-ways">
       <h2 id="pricing-ways">Ways to work with me</h2>
       <ul className="pr-plans">
         {OPTIONS.map((item) => <li key={item.name} className="pr-plan">
