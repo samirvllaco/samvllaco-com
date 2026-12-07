@@ -89,3 +89,7 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 ## 2026-12-07 Before and after slider handle made smaller
 - Change: the drag handle on the compare slider (home bento, case study pages) is a small see-through circle instead of a 44px block. Touch area unchanged.
 - Expected outcome: the card behind the handle stays readable, so more visitors drag the slider. No event measures slider use, so no result can be read.
+
+## 2026-12-07 Design cell builds the card from atoms
+- Change: the home Design cell plays icon button, field, card, then shows the spacing (16px between fields, 24px before the button). The card has a password field now, so the cell is 46px taller on desktop.
+- Expected outcome: shows the spacing and hierarchy thinking at a glance. No event measures it; judged by eye only.

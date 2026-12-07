@@ -278,6 +278,7 @@ body { background-image: url(/stars-b.svg), url(/stars-a.svg); background-size: 
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
   --ease-out: cubic-bezier(.23, 1, .32, 1);        /* things entering (owner, 29 Nov 2026: Emil Kowalski's strong ease-out) */
   --ease-in: cubic-bezier(.23, 1, .32, 1);          /* things leaving: ease-out too, never a slow start (owner, 29 Nov 2026, Emil Kowalski's rules) */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);   /* things that move on screen (Emil Kowalski's strong ease-in-out) */
   --ease-sheet: cubic-bezier(.32, .72, 0, 1);      /* iOS sheet and panel curve */
   --spring: cubic-bezier(.34, 1.45, .64, 1);       /* soft overshoot, follow-through */
   --hl: rgba(140, 180, 230, .16);                  /* highlight fill */
@@ -12773,3 +12774,31 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 }
 :root:root:root .page > .svc-group.band-light + .svc-start { margin-top: var(--sec) !important; }
 @media (max-width: 860px) { :root:root:root .svc-start { row-gap: var(--gap-content); } }
+
+/* Design cell: the card builds itself from atoms (owner, 7 Dec 2026: "icon button, then field, then this becomes a card ... inputs
+   16px away from each other but button 24 or 32px"). data-step: 0 empty, 1 icon button, 2 field, 3 the card forms, 4 built.
+   Entrances overlap (heading, then the second field 80 ms later, the button widens 120 ms in, its label lands at 300 ms) and
+   everything leaves together, shorter. Fields are 16px apart, the button 24px away (16 gap + 8). */
+:root:root:root:root:root .home-rhythm .bx2 .bx2-half .dp2-card[data-step] { background: none; box-shadow: none; }
+.dp2-chrome { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 1; transition: opacity .4s var(--ease-out); background: linear-gradient(180deg, var(--alpha-white-04), transparent 60%), var(--gray-950); box-shadow: inset 0 0 0 1px var(--border-subtle), 0 0 0 4px var(--alpha-white-04), 0 16px 32px -24px var(--alpha-black-80); }
+:is([data-step="0"], [data-step="1"], [data-step="2"]) > .dp2-chrome { opacity: 0; transition-duration: .24s; }
+:root:root:root:root .bx2 .dp2-card[data-step] > .dp2-btn { position: relative; margin-top: 8px; white-space: nowrap; }
+:root:root:root:root .bx2 .dp2-card[data-step] > :is(.dp2-title, .dp2-input, .dp2-btn) { opacity: 1; translate: 0 0; scale: 1; transition: opacity .4s var(--ease-out), translate .4s var(--ease-out), scale .4s var(--ease-out), width .4s var(--ease-in-out), color .25s var(--ease-out), border-radius var(--bento-motion), background-color var(--bento-motion); }
+:root:root:root:root .bx2 .dp2-card[data-step="3"] > .dp2-pass { transition-delay: .08s; }
+:root:root:root:root .bx2 .dp2-card[data-step="3"] > .dp2-btn { transition-delay: 0s, 0s, 0s, .12s, 0s, 0s, 0s; }
+/* what is not there yet, and what leaves in the reset */
+:root:root:root:root .bx2 .dp2-card[data-step="0"] > :is(.dp2-title, .dp2-input, .dp2-btn),
+:root:root:root:root .bx2 .dp2-card[data-step="1"] > :is(.dp2-title, .dp2-input),
+:root:root:root:root .bx2 .dp2-card[data-step="2"] > :is(.dp2-title, .dp2-pass) { opacity: 0; translate: 0 8px; scale: .96; pointer-events: none; transition-duration: .24s; transition-delay: 0s; }
+/* the icon button: the same button before it is wide */
+:root:root:root:root .bx2 .dp2-card[data-step="0"] > .dp2-btn,
+:root:root:root:root .bx2 .dp2-card[data-step="1"] > .dp2-btn,
+:root:root:root:root .bx2 .dp2-card[data-step="2"] > .dp2-btn { width: 44px; }
+.dp2-ic, .dp2-lbl { transition: opacity .24s var(--ease-out); }
+.dp2-ic { position: absolute; inset: 0; margin: auto; opacity: 1; }
+.dp2-lbl { opacity: 1; transition-delay: .3s; }
+:is([data-step="0"], [data-step="1"], [data-step="2"]) > .dp2-btn .dp2-lbl { opacity: 0; transition-delay: 0s; }
+:is([data-step="3"], [data-step="4"]) > .dp2-btn .dp2-ic { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .dp2-chrome, .dp2-ic, .dp2-lbl, :root:root:root:root .bx2 .dp2-card[data-step] > :is(.dp2-title, .dp2-input, .dp2-btn) { transition: none; }
+}
