@@ -71,3 +71,8 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Change: on phones the home "What do you need to solve?" cards and the "Free tools to improve your product" cards are one swipeable row (next card peeks in) instead of a long stack. The "Fix confusing UX" card now uses the glass lens picture, because the free audit picture was shown twice on the home page.
 - Expected outcome: less scrolling before the tools and the contact steps on phones, and more taps on the second and third card.
 - Judged by: `tool_open`, `audit_start` and `cta_click` page counts for `/` on phones, compared over 30 days after 6 Dec 2026. Per-device numbers are not measured, so the whole-page counts are the only read. No result yet.
+
+## 2026-12-07 Home adapt pass: 44px touch targets
+- Change: four home controls smaller than 44px on touch screens got a 44px hit area (hero reviews link, 3D room edit link, one demo tab bar, reel pause). Looks are unchanged. No sideways overflow found at 9 widths from 320 to 1920.
+- Expected outcome: fewer missed taps on phones; no change to desktop.
+- Judged by: not measurable with the anonymous events (no per-device data). Checked by script only.

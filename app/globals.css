@@ -12724,3 +12724,12 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 }
 .hr-stars.proof-stars { min-height: 0; }
 .fap-stars.proof-stars { min-height: 20px; }
+
+/* Adapt pass, home (owner, 7 Dec 2026): phone controls under 44px get a 44px hit area without changing how they look. */
+@media (pointer: coarse) {
+  .hr-rev { min-height: 44px; align-content: center; }
+  .bx2-compare-link, .dp2-title { position: relative; }
+  .bx2-compare-link::after { content: ""; position: absolute; inset: -12px -4px; }
+  .dp2-title::after { content: ""; position: absolute; inset: -8px 0; }
+  .contact-reel-pause::after { content: ""; position: absolute; inset: -6px; }
+}
