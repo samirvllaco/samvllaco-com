@@ -262,15 +262,6 @@ function check(vw) {
   let total = 0;
   for (const vw of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const ctx = await b.newContext({ viewport: vw, reducedMotion: "reduce" });
-    for (const u of list) {
-      const p = await ctx.newPage();
-      try { await p.goto(BASE + u, { waitUntil: "networkidle", timeout: 30000 }); } catch { await p.close(); continue; }
-      await p.evaluate(async () => {
-  const list = process.argv.slice(2).length ? process.argv.slice(2) : pages();
-  const b = await chromium.launch();
-  let total = 0;
-  for (const vw of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-    const ctx = await b.newContext({ viewport: vw, reducedMotion: "reduce" });
     const p = await ctx.newPage();
     for (let i = 0; i < list.length; i++) {
       const u = list[i];
