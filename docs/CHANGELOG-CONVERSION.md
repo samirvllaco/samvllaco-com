@@ -85,3 +85,7 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 ## 2026-12-07 Menu carousel made compact and self-moving
 - Change: cards in the phone menu strip are half the size and drift sideways on their own; touch stops them.
 - Expected outcome: more of the strip visible at once, so more case study views from the menu. Same metric and window as the entry above. No result yet.
+
+## 2026-12-07 Before and after slider handle made smaller
+- Change: the drag handle on the compare slider (home bento, case study pages) is a small see-through circle instead of a 44px block. Touch area unchanged.
+- Expected outcome: the card behind the handle stays readable, so more visitors drag the slider. No event measures slider use, so no result can be read.
