@@ -34,7 +34,7 @@ export default function Resources() {
       <JsonLd data={schema} />
       {/* Same head and search panel as Insights (owner, 3 Dec 2026: "insights hero and search looks great, make sure
           resources does the same, currently it clips things"): PageHead left, then the directory's bar as the panel. */}
-      <PageHead left crumb="Resources" href="/resources/" a={`${DIR.length} free design resources`} b="I use on client work" lede="Figma plugins, tools, icons, illustrations, design systems and inspiration, plus my own resources at the top. Picked by hand, grouped so you find the right one fast." />
+      <PageHead left crumb="Resources" href="/resources/" a={`${DIR.length} free design resources`} b="I use on client work" lede="The list has 64 free picks from other makers, plus four of my own tools and resources at the top. Search by name or browse a category." />
 
       {/* Design resource directory (owner, 30 Nov 2026: "resources can be like this so that we earn from SEO"). */}
       <section className="sv-sec dir-sec rs-dir" aria-label="Design resources">

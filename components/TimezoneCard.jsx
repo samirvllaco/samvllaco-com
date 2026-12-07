@@ -6,7 +6,7 @@ export default function TimezoneCard() {
     <aside className="proof-world review-timezone" aria-label="Working across time zones">
       <div className="proof-world-info">
         <h3>Working across time zones</h3>
-        <TimeStrip city="Prizren" tz="Europe/Belgrade" />
+        <TimeStrip city="Tirana" tz="Europe/Tirane" />
       </div>
       <DotGlobe />
     </aside>
