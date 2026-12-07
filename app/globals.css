@@ -9047,10 +9047,8 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
   :root:root .wd-grid:has(.wd-card:hover) .wd-card:not(:hover) .wd-txt :is(h3, p, a) { color: var(--gray-500); }
 }
 /* The same quiet on every other grid of link cards (DESIGN.md, Cards; owner, 2 Dec 2026): home resources, About apps,
-   the Resources directory, the tools list. Mouse only. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-thumb img, .pa-slide img, .dir-logo, .tl-thumb img) { transition: filter .45s var(--ease-out); }
-  :is(.hres-t, .hres-p, .hres-card .card-go, .pa-txt b, .pa-txt span, .pa-go, .dir-card b, .dir-card em, .dir-tag, .tl-body b, .tl-body em, .tl-body .card-go) { transition: color .25s var(--ease-out); }
+   the Resources directory and tools list. Hover feedback remains available with reduced motion; only transitions are removed. */
+@media (hover: hover) and (pointer: fine) {
   :root:root .hres-grid:has(> li:hover) > li:not(:hover) .hres-thumb img,
   :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) .pa-slide img,
   :root:root .dir-grid:has(.dir-card:hover) .dir-card:not(:hover) .dir-logo,
@@ -9059,6 +9057,10 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
   :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) :is(.pa-txt b, .pa-txt span, .pa-go),
   :root:root .dir-grid:has(.dir-card:hover) .dir-card:not(:hover) :is(b, em, .dir-tag),
   :root:root .tl-list:has(a:hover) li:not(:has(a:hover)) .tl-body :is(b, em, .card-go) { color: var(--gray-500); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.hres-thumb img, .pa-slide img, .dir-logo, .tl-thumb img) { transition: filter .45s var(--ease-out); }
+  :is(.hres-t, .hres-p, .hres-card .card-go, .pa-txt b, .pa-txt span, .pa-go, .dir-card b, .dir-card em, .dir-tag, .tl-body b, .tl-body em, .tl-body .card-go) { transition: color .25s var(--ease-out); }
 }
 
 /* Loops sleep off screen (owner, 1 Dec 2026, /find-animation-opportunities "do all"): a section scrolled out of view
@@ -12733,3 +12735,35 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   .dp2-title::after { content: ""; position: absolute; inset: -8px 0; }
   .contact-reel-pause::after { content: ""; position: absolute; inset: -6px; }
 }
+
+/* Full-route spacing audit fixes (7 Dec 2026). Keep repeated templates on the same rhythm. */
+:root:root:root .dir-grid,
+:root:root:root .case-more-grid,
+:root:root:root .eb-stats { gap: 16px; }
+
+:root:root:root:root .dir-suggest h2 + p,
+:root:root:root:root .dir-sec > h2 + p { margin-top: 8px !important; }
+:root:root:root .eb-risk-card { row-gap: 8px; }
+:root:root:root:root .eb-risk-card > h2 + p { margin-top: 0 !important; }
+
+:root:root:root .case-close { gap: 8px; }
+:root:root:root:root .case-close > p { margin: 0 !important; }
+:root:root:root:root .case-close > p + p { margin-top: calc(var(--gap-content) - 8px) !important; }
+:root:root:root .case-close > .btn-row { margin-top: calc(var(--gap-content) - 8px); }
+
+:root:root:root .market-copy { row-gap: var(--gap-title) !important; }
+:root:root:root:root .market-copy > :is(h2, h3, p) { margin: 0 !important; }
+:root:root:root:root .market-copy > #city-problem + p,
+:root:root:root:root .market-copy > #city-remote + p { margin-top: calc(8px - var(--gap-title)) !important; }
+:root:root:root:root .sv-sec > #market-process + .market-copy { margin-top: 0 !important; }
+
+:root:root:root:root .membership-masthead > h2 + .engagement-fit { margin-top: 0 !important; }
+
+:root:root:root .tl-page > .tl-list + section.stack,
+:root:root:root .tl-page > section.stack + section.stack { margin-top: var(--sec) !important; }
+:root:root:root .tl-page section.stack > p + .btn-row { margin-top: var(--gap-content) !important; }
+:root:root:root .privacy-page > section.stack + section.stack { margin-top: var(--sec) !important; }
+@media (max-width: 860px) { :root:root:root .svc-start .btn-row { margin-top: 8px; } }
+
+
+

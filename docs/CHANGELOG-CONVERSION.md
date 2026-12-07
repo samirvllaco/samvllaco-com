@@ -1,5 +1,11 @@
 # Conversion changelog
 
+## 2026-12-07 Clear project filters, counts and signup paths
+- Changed: the featured Library UX case study now appears when its tags match the selected work filters, and filter counts include it; the Resources intro explains its 64 free curated picks plus four links to Sam's own tools and resources; the About time card now reflects Tirana; the free audit form labels email as required and uses a shorter focus prompt; removed the second newsletter signup at the bottom of Insights, keeping the in-list signup.
+- Finding: these were observed usability and consistency issues during a public page review. Analytics were not available through a connected analytics tool in this session, so no conversion change is claimed.
+- Expected outcome: visitors can trust filter counts, understand what is included, complete the audit form with less ambiguity and see one clear newsletter signup.
+- Judged by: work-filter matches and counts, free audit completion, and newsletter signups over 30 days after the changes are live. Treat this as an assumption until measured.
+
 One entry per significant UI, UX, SEO or conversion change: date, what changed, the measured finding behind it (or "assumption"), the expected outcome, and the metric and window that will judge it. Newest first. Evaluate only after enough data (see `.claude/rules/business-intelligence.md`).
 
 ## 2026-12-06 Strict SEO rules, last updated dates, AI crawler access and home load time

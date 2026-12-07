@@ -28,7 +28,7 @@ async function checkTimezone(page) {
   assert.equal(await card.count(),1,"Expected one shared timezone card");
   await card.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => [...document.querySelectorAll(".review-timezone .ts-t")].length === 4 && [...document.querySelectorAll(".review-timezone .ts-t")].every(el=>el.textContent.trim()));
-  assert.deepEqual(await card.locator(".ts-n").allTextContents(),["Prizren","New York","San Francisco","Your time"]);
+  assert.deepEqual(await card.locator(".ts-n").allTextContents(),["Tirana","New York","San Francisco","Your time"]);
   const fit = await card.evaluate(el => {
     const outer = el.getBoundingClientRect();
     return [...el.querySelectorAll(".ts-row")].every(row=>{
