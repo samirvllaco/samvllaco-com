@@ -3,12 +3,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { finePointer, reduced } from "../lib/motion";
 
-// Ready to type (owner, 29 Nov 2026: "when you click on any tool or any form, always focus the first field so the
-// user can type immediately"). 1) A page that opens with a form on its first screen (the free audit, the Slop Score,
-// each free tool) puts the caret in its first field, on desktop (on phones a keyboard popping up on load would cover
-// the page). 2) Anywhere, when a click or a submit brings new fields into view (Send message on /book/, the next
-// Slop Score step), the first of them gets the caret. Never scrolls the page, never takes focus from a field the
-// visitor is already in, never touches the header, footer, chat or dialogs.
+// Leave focus on the page when a visitor opens the audit or a tool. The desktop message form may take focus,
+// and controls revealed by an explicit click or submit can take focus without moving the page.
 const FIELD = 'input:not([type]), input[type="text"], input[type="email"], input[type="url"], input[type="search"], input[type="tel"], input[type="number"], textarea';
 
 const usable = (el) => {
@@ -29,7 +25,7 @@ export default function FormFocus() {
     if (!finePointer() || location.hash) return undefined;
     // Only contact and message forms take the caret on load (owner, Loom 1 Dec 2026: "we should not focus immediately
     // ... on insights or other parts, only on contact and messaging"); search fields and tools wait for a click.
-    if (!/^\/(free-audit|book)\/?$/.test(path || "")) return undefined;
+    if (!/^\/(book)\/?$/.test(path || "")) return undefined;
     const initial = document.activeElement;
     const t = setTimeout(() => {
       if (document.activeElement !== initial || (initial !== document.body && initial !== document.documentElement) || typing() || window.scrollY > 120) return;

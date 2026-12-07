@@ -139,7 +139,7 @@ export default function MegaShell({ id, label, href, children }) {
     <span className="mega-wrap" ref={wrap} onMouseEnter={enter} onMouseLeave={leave} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) { clearTimeout(timer.current); setOpen(false); } }}>
       {href ? (
         // A real link to the section page; hover (or ArrowDown on the keyboard) opens the panel.
-        <Link prefetch={false} href={href} className={`mega-btn${open ? " is-open" : ""}${cur}`} aria-expanded={open} aria-controls={built ? id : undefined}
+        <Link prefetch={false} href={href} className={`mega-btn${open ? " is-open" : ""}${cur}`} aria-expanded={open} aria-controls={built ? id : undefined} aria-current={here === href ? "page" : cur ? "true" : undefined}
           onKeyDown={handleKey}
           onClick={(e) => { if (!hoverable() && !open) { e.preventDefault(); setOpen(true); } else setOpen(false); }}>
           <Roll>{label}</Roll>

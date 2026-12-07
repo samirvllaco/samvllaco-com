@@ -61,7 +61,7 @@ const origin = new URL(process.env.UX_ORIGIN || "http://localhost:4173").origin;
         await page.locator('.cs[data-intent-ready] #cs-tab-call[aria-selected="true"]').waitFor({state:"visible"});
         await page.locator('#cs-tab-message').click();
         await page.locator('#cs-panel-message .fa-form').waitFor({state:"visible"});
-        await page.locator('#cs-panel-message .fa-form').getByText("Fixed-scope project",{exact:true}).waitFor();
+        await page.locator('[data-contact-offer]').getByText("Fixed-scope project",{exact:true}).waitFor({state:"visible"});
         assert.equal(await page.locator('#cs-panel-message .contact-options').evaluate(el=>el.open),false,"Optional questions should not expand before a visitor asks");
         const draft = page.locator('#cs-panel-message textarea[name="message"]');
         await draft.fill("Draft retained when switching contact methods.");
@@ -96,6 +96,55 @@ const origin = new URL(process.env.UX_ORIGIN || "http://localhost:4173").origin;
         }
         console.log("Passed inquiry error/retry/success, context preservation, booking deduplication and event privacy at "+width+"px");
       } finally { await ctx.close(); }
+    }
+
+    // The verification service and scan endpoint are simulated only on this local export.
+    const scanContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+    try {
+      const sent = [];
+      await scanContext.route("**/turnstile/v0/api.js?render=explicit", route => route.fulfill({
+        contentType: "application/javascript",
+        body: `window.turnstile = {
+          render(host, options) { window.mockVerification = options; return "qa-widget"; },
+          reset() { window.mockVerification?.callback("retry-token"); },
+          remove() {},
+        };`,
+      }));
+      await scanContext.route(`${origin}/api/slop-score/**`, (route) => {
+        if (route.request().url().endsWith("/status")) {
+          return route.fulfill({ json: { ready: true, siteKey: "local-browser-test" } });
+        }
+        if (route.request().url().endsWith("/scan")) {
+          sent.push(route.request().postDataJSON());
+          return route.fulfill({ json: { id: "browser-test" } });
+        }
+        return route.fulfill({ json: { ok: true } });
+      });
+      const page = await scanContext.newPage();
+      await page.goto(origin + "/slop-score/");
+      await page.waitForFunction(() => Boolean(window.mockVerification));
+      const input = page.getByRole("textbox", { name: "Your website" });
+      const scan = page.getByRole("button", { name: "Check my site" });
+      await input.fill("example.invalid");
+      assert.equal(await scan.isEnabled(), false);
+      assert.equal(sent.length, 0);
+      await page.evaluate(() => window.mockVerification["expired-callback"]());
+      await page.getByRole("button", { name: "Retry verification" }).click();
+      assert.equal(await input.inputValue(), "example.invalid");
+      await scan.click();
+      await page.waitForURL("**/slop-score/r/browser-test");
+      assert.deepEqual(sent, [{ url: "example.invalid", token: "retry-token", stream: true }]);
+      console.log("Passed scanner readiness, expiry recovery, URL retention and single submission at 390px");
+      await page.setViewportSize({ width: 320, height: 780 });
+      for (const [path, label] of [["/tools/design-md-generator/", "Accent color"], ["/tools/contrast-checker/", "Text color"]]) {
+        await page.goto(origin + path);
+        assert.ok(await page.getByRole("textbox", { name: label, exact: true }).isVisible());
+        const fields = await page.locator(".cc-ins").evaluate((el) => ({ width: el.clientWidth, scrollWidth: el.scrollWidth }));
+        assert.ok(fields.scrollWidth <= fields.width + 1, `Color inputs overflow at 320px on ${path}`);
+      }
+      console.log("Passed named color inputs and internal reflow at 320px");
+    } finally {
+      await scanContext.close();
     }
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

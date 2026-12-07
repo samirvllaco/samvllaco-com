@@ -23,9 +23,9 @@ export default function FreeAudit() {
     <div className="wrap page pg fa-split">
     <div className="fa">
       <header className="fa-head">
-        <p className="fa-badge"><i aria-hidden="true" />Free, reviewed by me, not a bot</p>
+        <p className="fa-badge"><i aria-hidden="true" />Free personal review</p>
         <h1>I&apos;ll find what&apos;s holding your product back. <span className="t2">For free</span></h1>
-        <p className="fa-lede">Send a link to your website, web app or mobile app. I record a 2 to 3 minute Loom showing what to fix first in your UX and conversion, and how I would fix it.</p>
+        <p className="fa-lede">Send your product link and I’ll email a 2 to 3 minute Loom. I’ll show what to fix first, such as a checkout step people could miss, and walk through a way to improve it.</p>
       </header>
       <FreeAuditForm />
       <ol className="fa-steps" aria-label="How it works">

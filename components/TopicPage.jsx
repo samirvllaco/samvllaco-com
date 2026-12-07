@@ -11,7 +11,7 @@ import { GET_ICONS } from "../lib/service-pages";
 const Ico = ({ d }) => <i className="tg-ico sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i>;
 const A = ({ href, children }) => (href.startsWith("/") ? <Link prefetch={false} href={href}>{children}</Link> : <a href={href}>{children}</a>);
 
-export default function TopicPage({ crumbs, a, b, lede, schema, primary, secondary, points, steps, prompt, faq, faqB = "people ask", end, more }) {
+export default function TopicPage({ crumbs, a, b, lede, schema, primary, secondary, example, points, steps, prompt, faq, faqB = "people ask", end, more }) {
   return (
     <div className="wrap page pg ax-page tp-page">
       {schema ? <JsonLd data={schema} /> : null}
@@ -19,6 +19,7 @@ export default function TopicPage({ crumbs, a, b, lede, schema, primary, seconda
       <header className="ph">
         <h1>{a} <span className="t2">{b}</span></h1>
         <p>{lede}</p>
+        {example}
         <div className="btn-row">
           <a className="hero2-btn hero2-btn-primary" href={primary.href}>{primary.label}{primary.call ? <CallIcon /> : null}</a>
           {secondary ? <a className="hero2-btn hero2-btn-light" href={secondary.href}>{secondary.label}</a> : null}

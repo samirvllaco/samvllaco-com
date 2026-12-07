@@ -94,6 +94,7 @@ function check(vw) {
         const left = near(r.left, L), right = near(r.right, R);
         const centered = Math.abs((r.left - L) - (R - r.right)) <= 3;
         if (full || left || right) continue;
+        if (b.matches(".membership-card")) continue; // the pricing page intentionally centers one bounded membership offer
         if (centered && (isText(b) || isMedia(b) || (!isCard(b) && r.width <= 820))) continue; // a centered card or panel is never fine
         bad.push(`edge   ${where(b)}${name(b)}  x${Math.round(r.left)}..${Math.round(r.right)} (content ${Math.round(L)}..${Math.round(R)})`);
       }
@@ -203,7 +204,12 @@ function check(vw) {
     const a = edges(prev), b = edges(sb);
     if (b.rt < a.rb - 2) continue; // overlapping (sticky)
     const g = Math.round(b.top - a.bottom);
-    if (Math.abs(g - S) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${S})`);
+    // Homepage section rhythm has its own responsive audit, including light-band padding, at six widths.
+    if (prev.closest(".home-rhythm") && sb.closest(".home-rhythm")) continue;
+    // Service pages deliberately split the section interval around a light band.
+    const serviceHalfGap = prev.matches(".svc-group.band-light") && sb.matches(".svc-start");
+    const wantGap = serviceHalfGap ? Math.round(S / 2) : S;
+    if (Math.abs(g - wantGap) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${wantGap})`);
   }
   // clip   forms are never clipped (owner, 1 Dec 2026: "dont clip forms"): no field sits inside a container that
   //        clips (overflow hidden or clip) closer than its 6px focus ring.
@@ -262,23 +268,35 @@ function check(vw) {
   let total = 0;
   for (const vw of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const ctx = await b.newContext({ viewport: vw, reducedMotion: "reduce" });
-    for (const u of list) {
-      const p = await ctx.newPage();
-      try { await p.goto(BASE + u, { waitUntil: "networkidle", timeout: 30000 }); } catch { await p.close(); continue; }
+    const p = await ctx.newPage();
+    for (let i = 0; i < list.length; i++) {
+      const u = list[i];
+      try {
+        await p.goto(BASE + u, { waitUntil: "domcontentloaded", timeout: 15000 });
+      } catch (e) {
+        console.log(`${vw.width} ${u}  route failed to load: ${e.message}`);
+        total++;
+        continue;
+      }
       await p.evaluate(async () => {
         document.documentElement.classList.add("is-live");
-        for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); }
+        for (let y = 0; y < document.body.scrollHeight; y += 700) {
+          scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 20));
+        }
         scrollTo(0, 0);
         const st = document.createElement("style");
         st.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}[data-reveal]{transform:none!important;scale:none!important;translate:none!important;opacity:1!important}";
         document.head.appendChild(st);
-        document.querySelectorAll("[data-reveal], .is-shown, .rv").forEach((e) => { e.style.transform = "none"; e.style.translate = "none"; e.style.scale = "none"; });
-        await new Promise((r) => setTimeout(r, 400));
+        document.querySelectorAll("[data-reveal], .is-shown, .rv").forEach((e) => {
+          e.style.transform = "none"; e.style.translate = "none"; e.style.scale = "none";
+        });
+        await new Promise((r) => setTimeout(r, 120));
       });
       const bad = await p.evaluate(check, vw.width);
       for (const x of bad) console.log(`${vw.width} ${u}  ${x}`);
       total += bad.length;
-      await p.close();
+      if ((i + 1) % 20 === 0 || i + 1 === list.length) console.log(`Spacing audit ${vw.width}px: ${i + 1}/${list.length} routes`);
     }
     await ctx.close();
   }

@@ -1,13 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
 import CopyBlock from "../CopyBlock";
+import { contrastColor, contrastRatio, contrastingInk, normalizeHex } from "../../lib/color-contrast.mjs";
 
 // DESIGN.md generator (28 Nov 2026): the template from /writing/design-md-template/, filled with the visitor's
 // own values. Everything runs in the browser; nothing is sent anywhere.
-const hex = (v) => { let s = v.trim().replace("#", ""); if (s.length === 3) s = s.split("").map((c) => c + c).join(""); return /^[0-9a-f]{6}$/i.test(s) ? "#" + s.toUpperCase() : null; };
-const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { let c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-
 const TYPES = {
   dash: ["SaaS dashboard", `## Dashboard rules
 - The first screen answers one question: the decision a user makes here.
@@ -39,10 +36,10 @@ const THEMES = {
   dark: ["Dark", { text: "#F5F5F7", text2: "#A1A1AA", border: "#27272A", bg: "#0E0E10", surface: "#18181B" }],
 };
 
-function build({ product, type, accent, font, shape, theme }) {
+function build({ product, type, accent, link, indicator, font, shape, theme }) {
   const t = THEMES[theme][1];
   const [, r1, r2] = SHAPES[shape];
-  const onAccent = ratio(accent, "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#0F172A";
+  const onAccent = contrastingInk(accent);
   return `# DESIGN.md
 
 Read this before any UI work. If a request would break a rule here, say which rule and ask first.
@@ -62,10 +59,12 @@ ${product.trim() || "One sentence: who uses this app and the one job it does for
 - Weights: 400 for text, 600 for headings and buttons. Nothing heavier.
 
 ## Color
-- --accent ${accent}: primary buttons, links, the active nav item and focus rings only. Text on the accent: ${onAccent}.
+- --accent ${accent}: primary button fill. Text on the accent: ${onAccent}.
+- --link ${link}: underline links and use this for active navigation text.
+- --indicator ${indicator}: focus rings, meaningful icons and primary button outlines where the fill does not reach 3:1 against its surroundings.
 - --text ${t.text}, --text-2 ${t.text2}, --border ${t.border}, --bg ${t.bg}, --surface ${t.surface}.
 - --danger #DC2626, --success #16A34A: only for errors and confirmations.
-- No gradients. No second accent. Text keeps 4.5:1 contrast on its background.
+- No gradients. Use the role colors above on the specified backgrounds. Recheck 4.5:1 for text and 3:1 for meaningful indicators on any additional surface.
 
 ## Shape
 - Radius: ${r1} for buttons and inputs, ${r2} for cards and dialogs. Nothing else.
@@ -73,7 +72,7 @@ ${product.trim() || "One sentence: who uses this app and the one job it does for
 
 ## Components
 - Buttons: one primary per screen, filled --accent. Secondary: --bg with a 1px --border. Height 40, padding 0 16.
-- Every button has default, hover, focus (2px --accent ring, 2px offset), disabled and loading states.
+- Every button has default, hover, focus (2px --indicator ring, 2px offset), disabled and loading states.
 - Inputs: visible label above, 40 high, error message under the field in --danger.
 - Tables: numbers right-aligned with tabular figures, header row sticky, 48 row height.
 
@@ -105,13 +104,25 @@ function Seg({ legend, opts, value, set }) {
 export default function DesignMdGen() {
   const [product, setProduct] = useState("");
   const [type, setType] = useState("dash");
-  const [accIn, setAcc] = useState("#2563EB");
+  const [accIn, setAccIn] = useState("#2563EB");
+  const [accent, setAccent] = useState("#2563EB");
+  function changeAccent(value) {
+    setAccIn(value);
+    const color = normalizeHex(value);
+    if (color) setAccent(color);
+  }
   const [font, setFont] = useState("Inter");
   const [shape, setShape] = useState("balanced");
   const [theme, setTheme] = useState("light");
-  const accent = hex(accIn) || "#2563EB";
-  const md = useMemo(() => build({ product, type, accent, font, shape, theme }), [product, type, accent, font, shape, theme]);
-  const bgRatio = ratio(accent, THEMES[theme][1].bg);
+  const { bg, surface } = THEMES[theme][1];
+  const link = contrastColor(accent, [bg, surface], 4.5);
+  const indicator = contrastColor(accent, [bg, surface], 3);
+  const md = useMemo(() => build({ product, type, accent, link, indicator, font, shape, theme }), [product, type, accent, link, indicator, font, shape, theme]);
+  const validAccent = Boolean(normalizeHex(accIn));
+  const bgRatio = contrastRatio(accent, bg);
+  const colorNote = !validAccent ? "Enter a 3- or 6-digit hex color. The draft uses the last valid color."
+    : link === accent ? `Your accent has ${bgRatio.toFixed(2)}:1 contrast on the page and passes for link text.`
+    : `Your accent has ${bgRatio.toFixed(2)}:1 contrast on the page. The draft uses ${link} for text links${indicator === accent ? "." : ` and ${indicator} for icons and focus rings.`}`;
   return (
     <div className="tl-box dm-tool">
       <div className="cc2-in">
@@ -120,16 +131,16 @@ export default function DesignMdGen() {
         </label>
         <Seg legend="What are you building?" opts={TYPES} value={type} set={setType} />
         <div className="cc-ins">
-          <label><span>Accent color</span>
-            <span className="cc-in"><input type="color" value={accent} onChange={(e) => setAcc(e.target.value)} aria-label="Accent color picker" /><input type="text" value={accIn} onChange={(e) => setAcc(e.target.value)} spellCheck="false" aria-invalid={!hex(accIn)} /></span>
-          </label>
+          <div className="cc-field"><label htmlFor="accent-hex">Accent color</label>
+            <span className="cc-in"><input type="color" value={accent} onChange={(e) => changeAccent(e.target.value)} aria-label="Accent color picker" /><input id="accent-hex" type="text" value={accIn} onChange={(e) => changeAccent(e.target.value)} spellCheck="false" aria-invalid={!validAccent} aria-describedby="accent-contrast" /></span>
+          </div>
           <label><span>Font</span>
             <span className="cc-in"><input type="text" value={font} onChange={(e) => setFont(e.target.value)} spellCheck="false" /></span>
           </label>
         </div>
         <Seg legend="Corners" opts={SHAPES} value={shape} set={setShape} />
         <Seg legend="Theme" opts={THEMES} value={theme} set={setTheme} />
-        <p className="dm-note" aria-live="polite">{bgRatio >= 3 ? `Your accent has ${bgRatio.toFixed(1)}:1 contrast on the page background, enough for buttons and icons.` : `Your accent has only ${bgRatio.toFixed(1)}:1 contrast on the page background. Buttons and links need at least 3:1; pick a stronger color.`}</p>
+        <p id="accent-contrast" className="dm-note" aria-live="polite">{colorNote}</p>
       </div>
       <h2 className="dm-out-h">Your DESIGN.md</h2>
       <CopyBlock text={md} />

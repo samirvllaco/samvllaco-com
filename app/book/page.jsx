@@ -30,7 +30,7 @@ export default function Book() {
       <div className="book-split is-full">
       {BOOKING_URL ? (
         <section className="book-cal" id="calendar" aria-label="Book a call or send a message">
-          <ContactSwitch aside={<FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} wall={WALL_SHOTS} />} call={<><CalFrame src={`${BOOKING_URL}?embed=true&theme=dark&layout=month_view&ui.color-scheme=dark`} /><BookAlt /></>} />
+          <ContactSwitch aside={<FaProof items={PROOF} logos={LOGOS} work={WORKSHOTS} wall={WALL_SHOTS} />} call={<><CalFrame accessibleDirect src={`${BOOKING_URL}?embed=true&theme=dark&layout=month_view&ui.color-scheme=dark`} /><BookAlt /></>} />
         </section>
       ) : null}
       </div>

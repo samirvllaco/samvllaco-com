@@ -33,7 +33,7 @@ const withBrand = () => {
     cssVarsPerTheme: { dark: { ...UI.cssVarsPerTheme.dark, "cal-brand": blue, "cal-brand-emphasis": sky || blue, "cal-brand-text": white } } };
 };
 
-export default function CalFrame({ src }) {
+export default function CalFrame({ src, accessibleDirect = false }) {
   const ref = useRef(null);
   // The calendar (about 5 MB from Cal.com) loads only when the frame is about a screen away, not with the page: on a slow
   // phone connection it held the page's load for 15 s (QA on throttled 3G, 29 Nov 2026). The frame keeps its height.
@@ -97,7 +97,7 @@ export default function CalFrame({ src }) {
   const direct = src ? src.split("?")[0] : "";
   return (
     <div className="cal-clip">
-      <iframe ref={ref} src={near ? src + pre : undefined} title="Booking calendar" loading="lazy" />
+      <iframe ref={ref} src={near ? src + pre : undefined} title="Booking calendar" loading="lazy" aria-hidden={accessibleDirect ? "true" : undefined} tabIndex={accessibleDirect ? -1 : undefined} />
       {ready ? null : (
         <div className={`cal-wait${stuck ? " is-stuck" : ""}`} role="status">
           {stuck ? (

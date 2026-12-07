@@ -1,3 +1,4 @@
+import HeaderNavLink from "./HeaderNavLink";
 import Link from "next/link";
 import CallIcon from "./CallIcon";
 import SoundToggle from "./SoundToggle";
@@ -41,11 +42,11 @@ export default function Header() {
           <ServicesMenu />
           {NAV.flatMap((n) => {
             const link = (
-              <Link prefetch={false} key={n.href} href={n.href}>
+              <HeaderNavLink key={n.href} href={n.href}>
                 {n.dot ? <i className="nav-dot" aria-hidden="true" /> : null}
                 <Roll>{n.label}</Roll>
                 {n.badge ? <span className="top-badge">{n.badge}</span> : null}
-              </Link>
+              </HeaderNavLink>
             );
             return n.href === "/about/" ? [<ResourcesMenu key="res" />, link] : [link];
           })}

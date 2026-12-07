@@ -56,7 +56,7 @@ export default async function IndustryPage({ params }) {
           <p className="sv-lede">{x.lede}</p>
           <div className="sv-cta">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
-            {work.length ? <a className="hero2-btn hero2-btn-light" href="#sv-work">See the work</a> : null}
+            {hero ? <Link prefetch={false} className="hero2-btn hero2-btn-light" href={`/work/${hero.slug}/`}>See the featured case</Link> : null}
           </div>
         </div>
         {hero ? (

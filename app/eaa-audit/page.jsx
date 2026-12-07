@@ -6,11 +6,11 @@ import Faq from "../../components/Faq";
 import SkyPhoto from "../../components/SkyPhoto";
 import { SITE } from "../../lib/site";
 import { share, PERSON_ID } from "../../lib/seo";
-import { TRIAL_WEEK, EAA_AUDIT_PRICE, usd } from "../../lib/plans";
+import { TRIAL_WEEK, EAA_AUDIT_PRICE, EAA_AUDIT_WINDOW, usd } from "../../lib/plans";
 import { SRC, CHECKS, EAA_FAQ } from "../../lib/accessibility";
 
 const TITLE = "EAA Audit: WCAG 2.2 Accessibility Audit for Europe";
-const DESC = "An EAA audit for teams selling in Europe: a WCAG 2.2 AA accessibility audit of your site or app in 5 days, then design and code fixes in weekly sprints.";
+const DESC = `Get an EAA accessibility audit of your site or app against WCAG 2.2 AA in ${EAA_AUDIT_WINDOW}. Design and implementation are quoted separately.`;
 
 export const metadata = {
   title: TITLE,
@@ -21,18 +21,18 @@ export const metadata = {
 
 const OFFERS = [
   {
-    k: "EAA Audit", price: usd(EAA_AUDIT_PRICE), per: "5 working days", lead: "Know exactly where you stand.",
+    k: "EAA Audit", intent: "eaa-audit", cta: "Discuss the audit", price: usd(EAA_AUDIT_PRICE), per: EAA_AUDIT_WINDOW, lead: "Know exactly where you stand.",
     items: ["Up to 10 key pages or templates: home, product, sign-up, checkout, account and so on", "Keyboard-only testing and screen reader testing with VoiceOver and NVDA", "An automated axe scan, checked by hand so your team doesn't chase false alarms", "Contrast, focus, touch targets, forms, error messages, images and motion", "A ranked fix list mapped to WCAG 2.2 AA and EN 301 549", "A draft accessibility statement you can publish", "A 30-minute walkthrough call"],
   },
   {
-    k: "Fix Sprint", price: `From ${usd(TRIAL_WEEK)}`, per: "one fixed price", hot: true, lead: "The fixes, designed and shipped.",
+    k: "Fix Sprint", intent: "fix-sprint", cta: "Discuss a fix sprint", price: `From ${usd(TRIAL_WEEK)}`, per: "one fixed price", hot: true, lead: "The fixes, designed and shipped.",
     items: ["I design every fix in Figma, from color tokens to focus states", "I can code front-end fixes myself, or hand your team dev-ready tickets with the WCAG reference and clear acceptance criteria", "I update your design system so new screens ship accessible", "I re-test after it ships and update your report"],
   },
 ];
 
 const STEPS = [
   { t: "Book a call", d: "You show me the product. I tell you what I'd check first." },
-  { t: "Audit", d: "Five working days later you get the report and a walkthrough." },
+  { t: "Audit", d: `You get the report and a walkthrough in ${EAA_AUDIT_WINDOW}.` },
   { t: "Fix", d: "I scope the fixes from the report and give you one fixed price. Then I re-test everything." },
 ];
 
@@ -63,12 +63,12 @@ export default function EaaAudit() {
   return (
     <div className="wrap page pg ax-page">
       <JsonLd data={schema} />
-      <PageHead crumb="EAA audit" href="/eaa-audit/" a="Find where your product fails the EAA." b="Fix it in a week" lede="I check your site or app against WCAG 2.2 AA, show you exactly what blocks people, and design the fixes with your team. A plain report, real fixes, no overlay widgets.">
+      <PageHead crumb="EAA audit" href="/eaa-audit/" a="Get a prioritized accessibility audit" b={`in ${EAA_AUDIT_WINDOW}`} lede="I check your site or app against WCAG 2.2 AA and give you a ranked list of barriers to fix. If you want help implementing the fixes, I quote a separate sprint.">
         <div className="btn-row">
-          <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
-          <a className="hero2-btn hero2-btn-light" href="/slop-score/">Check my site for free</a>
+          <a className="hero2-btn hero2-btn-primary" href="/book/?offer=eaa-audit">Discuss the audit<CallIcon /></a>
+          <a className="hero2-btn hero2-btn-light" href="/slop-score/">Try the automated preview</a>
         </div>
-        <p className="ax-small">Not legal advice. I work alongside your legal team.</p>
+        <p className="ax-small">The preview flags some issues on one public page. The full audit includes manual testing. I work alongside your legal team.</p>
       </PageHead>
 
       <section className="sub-sec lite ax-now" aria-labelledby="ax-now-h">
@@ -96,7 +96,7 @@ export default function EaaAudit() {
               <p className="pr-price">{p.price}<span>{p.per}</span></p>
               <p className="pr-lead">{p.lead}</p>
               <ul className="pr-items">{p.items.map((t) => <li key={t}>{t}</li>)}</ul>
-              <a className={`hero2-btn ${p.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href="/book/">Start a project<span className="sr-only"> about the {p.k.replace("Audit", "audit").replace("Sprint", "sprint")}</span><CallIcon /></a>
+              <a className={`hero2-btn ${p.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href={`/book/?offer=${p.intent}`}>{p.cta}<CallIcon /></a>
             </li>
           ))}
         </ul>
@@ -135,15 +135,15 @@ export default function EaaAudit() {
       <div className="sv-sec sv-faqwrap">
         <Faq items={EAA_FAQ} a="Questions" b="about the EAA" bg="#0e0e10">
           <SkyPhoto className="faq-photo" />
-          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></p>
+          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/?offer=eaa-audit">Discuss the audit<CallIcon /></a></p>
           <div className="faq-mail"><CopyEmailInline icon /></div>
         </Faq>
       </div>
 
       <section className="sv-sec sv-end" aria-labelledby="ax-end-h">
-        <h2 id="ax-end-h">Know where you stand <span className="t2">in a week</span></h2>
+        <h2 id="ax-end-h">Know where you stand <span className="t2">in {EAA_AUDIT_WINDOW}</span></h2>
         <p>Book a short call. If an audit isn't what you need, I'll tell you.</p>
-        <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></div>
+        <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/?offer=eaa-audit">Discuss the audit<CallIcon /></a></div>
       </section>
     </div>
   );

@@ -138,8 +138,7 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <BookBand />
         <Footer />
-        {/* Decorative viewport edges, below floating and sticky controls. */}
-        <div className="edge-blur" aria-hidden="true"><i /><i /></div>
+        {/* Glass behind the floating desktop navigation. */}
         <div className="edge-blur edge-top" aria-hidden="true"><i /><i /></div>
         <LazyExtras />
         <ConversionEvents />

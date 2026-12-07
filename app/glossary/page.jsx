@@ -18,6 +18,12 @@ const FAQ = [
 ];
 export default function Page() {
   const sorted = [...GLOSSARY].sort((x, y) => x.term.localeCompare(y.term));
+  const groups = [
+    ["a-f", "A to F", /^[A-F]/i],
+    ["g-l", "G to L", /^[G-L]/i],
+    ["m-r", "M to R", /^[M-R]/i],
+    ["s-z", "S to Z", /^[S-Z]/i],
+  ].map(([id, name, pattern]) => ({ id, name, terms: sorted.filter((term) => pattern.test(term.term)) }));
   const schema = { "@context": "https://schema.org", "@type": "DefinedTermSet", name: "UI/UX design glossary", url: `${SITE.url}/glossary/`, hasDefinedTerm: sorted.map((t) => ({ "@type": "DefinedTerm", name: t.term, url: `${SITE.url}/glossary/${t.id}/` })) };
   return (
     <div className="wrap page pg ax-page tp-page">
@@ -25,11 +31,16 @@ export default function Page() {
       <PageHead crumb="Glossary" href="/glossary/" a="UI/UX design glossary," b="in plain words" lede={`${GLOSSARY.length} design terms, each with a definition, an example and the rule I use on real products.`} />
       <section className="sv-sec" aria-labelledby="gl-all-h">
         <h2 id="gl-all-h">All <span className="t2">terms</span></h2>
-        <ul className="sv-get cb-3 tp-list">
-          {sorted.map((t) => (
-            <li key={t.id}><b><Link prefetch={false} href={`/glossary/${t.id}/`}>{t.term}</Link></b><p>{t.def}</p></li>
-          ))}
-        </ul>
+        <nav className="term-jumps" aria-label="Browse by letter">
+          {groups.map((group) => <a key={group.id} href={`#terms-${group.id}`}>{group.name}</a>)}
+        </nav>
+        {groups.map((group) => <div className="term-group" key={group.id} id={`terms-${group.id}`}>
+          <h3>{group.name}</h3>
+          <ul className="sv-get cb-3 tp-list">
+            {group.terms.map((t) => <li key={t.id}><b><Link prefetch={false} href={`/glossary/${t.id}/`}>{t.term}</Link></b><p>{t.def}</p></li>)}
+          </ul>
+        </div>)}
+
       </section>
       <div className="sv-sec sv-faqwrap">
         <Faq items={FAQ} a="Questions" b="about the glossary" bg="#0e0e10">

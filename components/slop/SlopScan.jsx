@@ -31,7 +31,7 @@ export const ERRORS = {
   rate_day: "You've used your scans for today. Leave your email below and I'll send your result tomorrow.",
   cap: "Slop Score is busy today. Leave your email below and I'll send your result tomorrow.",
   busy: "All checkers are busy right now. Try again in a minute.",
-  turnstile: "Please finish the quick check above the button, then try again.",
+  turnstile: "The previous verification could not be used. Try again when verification is ready.",
   review: "The design review didn't finish. Try again in a minute.",
   email: "Add your email so I can send you the score and its top fixes.",
   server: "Something went wrong on my side. Try again in a minute.",
@@ -144,8 +144,14 @@ export default function SlopScan() {
   const setErr = setCode;
   const [wait, setWait] = useState({ email: "", sent: false, sending: false });
   const timers = useRef([]);
+  const scanning = useRef(false);
   // A single URL form; email is offered on the result page.
-  const ts = useTurnstile(status?.ready ? status.siteKey : null);
+  const ts = useTurnstile(status?.ready && !owner ? status.siteKey : null);
+  const verificationReady = owner || (ts.state === "ready" && Boolean(ts.token));
+  const retryVerification = ts.state === "expired" || ts.state === "error" || (status?.ready && !status.siteKey);
+  const verificationText = ts.state === "expired" ? "Verification expired."
+    : retryVerification ? "Verification didn’t load."
+    : ts.state === "loading" ? "Loading verification…" : "Complete the verification if prompted.";
 
   useEffect(() => {
     try { const q = new URLSearchParams(location.search).get("url"); if (q) setUrl(q.slice(0, 300)); } catch { /* optional */ }
@@ -163,9 +169,11 @@ export default function SlopScan() {
 
   const scan = async (e) => {
     e.preventDefault();
+    if (scanning.current || !status?.ready) return;
     setErr("");
     if (!url.trim() || !/\./.test(url)) { setErr("invalid"); return; }
-    if (!ts.token && !owner) { setErr("turnstile"); return; }
+    if (!verificationReady) return;
+    scanning.current = true;
     setBusy(true); setStep(0); setShot(""); setLong(""); setSecs(0);
     play("on"); buzz(12);
     const t0 = Date.now();
@@ -209,6 +217,7 @@ export default function SlopScan() {
       setErr(ERRORS[j.error] ? j.error : "server");
     } catch { setErr("server"); }
     timers.current.forEach(clearInterval);
+    scanning.current = false;
     setBusy(false); ts.reset();
   };
 
@@ -247,10 +256,20 @@ export default function SlopScan() {
             <label className="sx-label" htmlFor="sx-url">Your website</label>
             <input id="sx-url" className="sx-input" type="text" inputMode="url" autoComplete="url" placeholder="yoursite.com" value={url} onChange={(e) => setUrl(e.target.value)} aria-describedby="sx-err sx-hint" aria-invalid={code === "invalid" ? true : undefined} />
             <p id="sx-hint" className="sx-note">Free score and top 3 fixes. No email required. Takes about a minute.</p>
-            <div className="sx-ts" ref={ts.box} />
-            <p id="sx-err" className="sx-err" role="alert">{err}</p>
+            {!owner ? <div>
+              <div className="sx-ts" ref={ts.box} />
+              <p id="sx-verify" className="sx-note" role="status">{verificationReady ? "" : verificationText}</p>
+              {retryVerification ? <button type="button" className="hero2-btn hero2-btn-light" onClick={() => {
+                setErr("");
+                if (!status?.siteKey) {
+                  setStatus(null);
+                  fetch("/api/slop-score/status").then((r) => (r.ok ? r.json() : { ready: false })).then(setStatus).catch(() => setStatus({ ready: false }));
+                } else ts.reset();
+              }}>Retry verification</button> : null}
+            </div> : null}
+            <p id="sx-err" className="sx-err" role="alert">{code === "turnstile" && verificationReady ? "Verification is ready. Check your site again." : err}</p>
             <div className="sx-go">
-              <button className="hero2-btn hero2-btn-primary" type="submit" disabled={!status}>Check my site<CallIcon /></button>
+              <button className="hero2-btn hero2-btn-primary" type="submit" disabled={!status?.ready || !verificationReady} aria-describedby={owner ? undefined : "sx-verify"}>Check my site<CallIcon /></button>
               <p className="sx-note">Your score appears on screen. Email it to yourself afterwards if you want.</p>
             </div>
             {owner ? <p className="sx-note" role="status">Owner mode: no captcha, no daily limit. Turn off with #owner-off.</p> : null}

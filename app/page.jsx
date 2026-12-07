@@ -123,6 +123,7 @@ export default function Home() {
             <HeroReviews />
             {/* Client avatars and "Trusted by" row hidden until real client photos are added. */}
           </div>
+          <p className="fa-small hero-example"><a href="/work/marketing-dashboard/">See how I brought six key numbers into one dashboard view</a>.</p>
           <figure className="hero-quote" id="hq">
             <blockquote><p><span className="hq-t" suppressHydrationWarning>&ldquo;Good design is good business.&rdquo;</span></p></blockquote>
             <figcaption><span className="hq-by" suppressHydrationWarning>Thomas J. Watson Jr., IBM</span></figcaption>
