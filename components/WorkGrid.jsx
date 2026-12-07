@@ -123,11 +123,16 @@ export default function WorkGrid({ cap = false, feat = null }) {
   const okTab = (w, t) => t === "all" || w.tags.includes(t);
   const okDev = (w, d) => d === "all" || w.platform === d;
   const okLook = (w, l) => l === "all" || (DARK.includes(w.slug) ? "dark" : "light") === l;
-  const items = WORK.filter((w) => okTab(w, tab) && okDev(w, device) && okLook(w, look));
-  // How many projects each choice would show, given the other filters (owner, 28 Nov 2026: "show how many items each has").
-  const nTab = (t) => WORK.filter((w) => okTab(w, t) && okDev(w, device) && okLook(w, look)).length;
-  const nDev = (d) => WORK.filter((w) => okTab(w, tab) && okDev(w, d) && okLook(w, look)).length;
-  const nLook = (l) => WORK.filter((w) => okTab(w, tab) && okDev(w, device) && okLook(w, l)).length;
+  // The featured UX audit stays outside the regular grid, but participates in matching filters and their counts.
+  const featW = feat ? [...WORK, ...WORK_SAMPLES].find((w) => w.slug === feat.slug) : null;
+  const matches = (w, t, d, l) => okTab(w, t) && okDev(w, d) && okLook(w, l);
+  const items = WORK.filter((w) => matches(w, tab, device, look));
+  const showFeat = !!featW && matches(featW, tab, device, look);
+  const resultCount = items.length + Number(showFeat);
+  // Counts describe every result shown for the selected category, device and look.
+  const nTab = (t) => WORK.filter((w) => matches(w, t, device, look)).length + Number(!!featW && matches(featW, t, device, look));
+  const nDev = (d) => WORK.filter((w) => matches(w, tab, d, look)).length + Number(!!featW && matches(featW, tab, d, look));
+  const nLook = (l) => WORK.filter((w) => matches(w, tab, device, l)).length + Number(!!featW && matches(featW, tab, device, l));
   const Count = ({ n }) => <span className={n ? undefined : "is-0"}>{n}<span className="sr-only"> {n === 1 ? "project" : "projects"}</span></span>;
   // Filters always show every match; the cap only applies to the unfiltered list.
   const capped = cap && !more && tab === "all" && device === "all" && look === "all";
@@ -155,8 +160,6 @@ export default function WorkGrid({ cap = false, feat = null }) {
 
   // The featured project can be a link-only sample (owner, 4 Dec 2026: "feature it on /work as main big one", the Library
   // UX audit); it stays off the grid, the sitemap and Ask AI, and its page stays noindex.
-  const featW = feat ? [...WORK, ...WORK_SAMPLES].find((w) => w.slug === feat.slug) : null;
-  const showFeat = !!featW && tab === "all" && device === "all" && look === "all";
   const ind = INDUSTRIES.find((x) => x.name === tab);
   // Filtering moves the cards instead of swapping the grid (owner, 28 Nov 2026, GSAP "do all"): GSAP Flip records where
   // every card is, the filter changes, and the cards that stay glide to their new places while the new ones open from
@@ -224,12 +227,12 @@ export default function WorkGrid({ cap = false, feat = null }) {
             <button type="button" aria-pressed={look === "dark"} onClick={() => pick(() => setLook(look === "dark" ? "all" : "dark"))}>Dark<span className="sr-only"> designs</span> <Count n={nLook("dark")} /></button>
           </div>
         </div>
-        <p className="sr-only" aria-live="polite">{items.length} {items.length === 1 ? "project" : "projects"}</p>
+        <p className="sr-only" aria-live="polite">{resultCount} {resultCount === 1 ? "project" : "projects"}</p>
       </div>
       ) : null}
-      {showFeat && items.length ? <FeatCard w={featW} feat={feat} /> : null}
+      {showFeat ? <FeatCard w={featW} feat={feat} /> : null}
       <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${TABS.findIndex((t) => t.id === tab)}`} className="work-panel" key={device === "mobile" && items.length && items.every((w) => PHONE_APPS[w.slug]) ? "phones" : device === "desktop" && items.length ? "desks" : "grid"}>
-        {items.length === 0 ? (
+        {items.length === 0 && !showFeat ? (
           <div className="work-empty">
             <p>No projects match these filters.</p>
             <button type="button" className="hero2-btn hero2-btn-light" onClick={resetFilters}>Clear filters</button>

@@ -40,9 +40,9 @@ export default function FreeAuditForm() {
     <form className="fa-form" onSubmit={submit}>
       <div className="fa-grid">
         <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
-        <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "audit-error" : undefined} /></label>
+        <label className="fa-f"><span>Email <em>Required</em></span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required aria-required="true" maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "audit-error" : undefined} /></label>
         <label className="fa-f"><span>Product or website address</span><input className="sx-input" name="url" inputMode="url" autoComplete="url" placeholder="yoursite.com or an App Store link" required maxLength={300} aria-invalid={err.startsWith("Add your product") || undefined} aria-describedby={err.startsWith("Add your product") ? "audit-error" : undefined} /></label>
-        <label className="fa-f"><span>What should I look at? <em>Optional</em></span><input className="sx-input" name="focus" placeholder="Onboarding, pricing page, checkout" maxLength={200} /></label>
+        <label className="fa-f"><span>What should I look at? <em>Optional</em></span><input className="sx-input" name="focus" placeholder="Checkout or onboarding" maxLength={200} /></label>
         <label className="fa-f fa-wide"><span>Anything I should know? <em>Optional</em></span><textarea className="sx-input fa-ta" name="details" rows={5} placeholder="Who it's for, what's not working, links to screenshots or a Figma file" maxLength={2000} /></label>
         <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
       </div>

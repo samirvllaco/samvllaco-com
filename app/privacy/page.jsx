@@ -4,7 +4,7 @@ import { EMAIL } from "../../lib/site";
 export const metadata = { title: "Privacy and site data", description: "How contact requests, free reviews, site tools and aggregate conversion events are handled.", alternates: { canonical: "/privacy/" } };
 
 export default function Privacy() {
-  return <div className="wrap page stack-lg">
+  return <div className="wrap page stack-lg privacy-page">
     <Crumbs items={[{ name: "Privacy", href: "/privacy/" }]} />
     <header className="case-head ph-std"><h1>Privacy and <span className="t2">site data</span></h1><p className="lede">What information this site uses when you contact me or use its tools.</p></header>
     <section className="stack"><h2>Contact and free reviews</h2><p>If you submit a message or review request, the information you enter is used to respond to your request. The site can save a copy and send it by email. Please share only material you have permission to share, and do not submit passwords, payment details or confidential customer data.</p></section>
