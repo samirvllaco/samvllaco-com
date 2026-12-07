@@ -6843,7 +6843,7 @@ html:not(.is-live) .bs-traces .flow, .bx2:not(.is-in) .bs-traces .flow { animati
 .bs-chip { position: absolute; z-index: 3; padding: 4px 12px; min-height: 32px; display: inline-flex; align-items: center; border-radius: var(--r-sm); background: var(--gray-850); box-shadow: inset 0 0 0 1px var(--alpha-white-12); color: var(--text); font-size: .8125rem; line-height: 1.385; font-weight: 500; letter-spacing: -.011em; white-space: nowrap; will-change: transform; }
 /* Stat cells */
 :root:root .bx2 .bx2-s { display: flex; flex-direction: column; gap: 16px; min-height: 280px; }
-:root:root .bx2 .bx2-b { grid-area: b; } :root:root .bx2 .bx2-cl { grid-area: c; } :root:root .bx2 .bx2-d { grid-area: d; } :root:root .bx2 .bx2-e { grid-area: e; }
+:root:root .bx2 .bx2-b { grid-area: b; } :root:root .bx2 .bx2-d { grid-area: d; } :root:root .bx2 .bx2-e { grid-area: e; }
 .bx2-k { margin: 0; font-size: .875rem; line-height: 1.43; font-weight: 500; letter-spacing: -.011em; color: var(--muted); }
 .bx2-vis { position: relative; flex: 1; display: grid; place-items: center; min-height: 96px; }
 .bx2-n { margin: 0; display: grid; gap: 4px; }
@@ -6857,7 +6857,6 @@ html:not(.is-live) .bs-traces .flow, .bx2:not(.is-in) .bs-traces .flow { animati
 .bg-end { position: absolute; bottom: 0; font-size: .75rem; line-height: 1.333; color: var(--muted); }
 .bg-l { left: 0; } .bg-r { right: 0; }
 /* Dots */
-.bd-dots { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; }
 /* Line */
 .bx2.is-in :is(.bl-area, .bl-dot) { opacity: 1; transform: none; }
 /* Timeline */
@@ -7162,7 +7161,6 @@ html.intro-css .intro-rail, html.intro-css .intro-line { animation: intro-lines 
 :root:root .bg-gauge .bg-end { bottom: 0; }
 :root:root .bg-gauge .bg-l { left: 0; } :root:root .bg-gauge .bg-r { right: 0; }
 /* Dots: centred in the box */
-:root:root .bx2 .bx2-cl .bd-dots { width: 100%; max-height: 100%; }
 /* Timeline: a lit head runs from request to "back to you", where a ring opens */
 :root:root .bx2 .bt-time { display: block; width: 100%; margin: 0; }
 .bt-head { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--blue-300); box-shadow: 0 0 0 4px var(--alpha-blue-22), 0 0 16px var(--alpha-blue-80); opacity: 0; }
@@ -7196,20 +7194,8 @@ html.intro-css .intro-rail, html.intro-css .intro-line { animation: intro-lines 
 .bg-cap { display: grid; justify-items: center; gap: 4px; margin: 8px 0 0; text-align: center; max-width: 100%; }
 .bg-year { font-size: 1.125rem; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
 .bg-fact { font-size: .8125rem; line-height: 1.35; color: var(--muted); text-wrap: balance; max-width: 100%; } /* wraps instead of cutting "10,000+ screens" at the cell edge (polish, 4 Dec 2026) */
-.bd-wrap { position: relative; width: 100%; }
-.bd-you { position: absolute; z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; text-decoration: none; }
-.bd-you i { position: relative; display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 2px var(--blue-300), 0 0 12px var(--alpha-blue-90); }
-.bd-you i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--alpha-blue-80); animation: bd-you 2s ease-out infinite; }
-@keyframes bd-you { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
-.bd-you span { position: absolute; right: -8px; bottom: calc(100% + 8px); padding: 6px 10px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 500; line-height: 1.3; white-space: nowrap; color: var(--gray-50); background: var(--gray-800); box-shadow: inset 0 0 0 1px var(--alpha-white-10), 0 12px 24px -12px var(--alpha-black-80); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
-.bd-you:is(:hover, :focus-visible) span { opacity: 1; transform: none; }
-.bd-you:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
-.bx2.gs:not(.you-on) .bd-you { opacity: 0; transform: scale(.4); pointer-events: none; }
-.bx2.gs .bd-you { transition: opacity .4s var(--ease-out), transform .5s var(--spring); }
-@media (prefers-reduced-motion: reduce) { .bd-you i::after { animation: none; } }
 
-/* A click in the Experience or Clients cell plays its animation again (owner, 28 Nov 2026). */
-.bx2.gs :is(.bx2-b, .bx2-cl) { cursor: pointer; }
+.bx2.gs .bx2-b { cursor: pointer; }
 .bx2.gs .bx2-b .bg-gauge { cursor: ew-resize; }
 
 /* The header steps out of the way while How I work passes the top of the screen (owner, 28 Nov 2026: "hide completely").
@@ -8381,9 +8367,8 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 /* E. Touch targets (phones and tablets): every tap target is at least 44px tall. Rows that must keep their look get
    an invisible hit area that reaches 44px (the footer site map, breadcrumbs, review tags, inline banner link). */
 @media (pointer: coarse), (max-width: 1100px) {
-  :root:root .foot-map li > a, :root:root .crumbs a, :root:root .tg-btn, :root:root .ax-banner a, :root:root .bd-you { position: relative; }
-  :root:root .foot-map li > a::after, :root:root .crumbs a::after, :root:root .tg-btn::after, :root:root .ax-banner a::after, :root:root .bd-you::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; min-width: 44px; translate: 0 -50%; }
-  :root:root .bd-you::after { left: 50%; right: auto; width: 44px; translate: -50% -50%; }
+  :root:root .foot-map li > a, :root:root .crumbs a, :root:root .tg-btn, :root:root .ax-banner a { position: relative; }
+  :root:root .foot-map li > a::after, :root:root .crumbs a::after, :root:root .tg-btn::after, :root:root .ax-banner a::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; min-width: 44px; translate: 0 -50%; }
   :root:root .top-note { min-height: 44px; }
   :root:root .tags button, :root:root .device-switch button, :root:root .fp-copy { min-height: 44px; }
 }
@@ -10614,9 +10599,9 @@ html.no-intro .case-hero:not(.ch-done) .case-hero-sheen { animation: ch-sheen 1.
    the circle), the well with its turning ring inside. Experience and Clients stand at the sides, the toolbox and the next
    step at the bottom corners. Lines go from each lower cell's icon to the moat and carry light toward the ball. */
 .bx2 { --sock: 272px; --moat: 16px; }
-.bx2-grid { grid-template-areas: "b a a c" "e x y k"; }
-@media (max-width: 1099px) { .bx2 { --sock: 256px; } .bx2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "x y" "b c" "e k"; } }
-@media (max-width: 719px) { .bx2 { --sock: 224px; } .bx2-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "x" "y" "b" "c" "e" "k"; } }
+.bx2-grid { grid-template-areas: "b a a k" "e x y k"; }
+@media (max-width: 1099px) { .bx2 { --sock: 256px; } .bx2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "x y" "b e" "k k"; } }
+@media (max-width: 719px) { .bx2 { --sock: 224px; } .bx2-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "x" "y" "b" "e" "k"; } }
 :root:root .bx2 .bx2-a { display: grid; align-content: start; justify-items: center; gap: 0; padding: 40px 32px calc(var(--sock) / 2 + var(--moat) + 24px); text-align: center; z-index: 4; }
 :root:root .bx2 .bx2-a .bx2-txt { justify-items: center; }
 :root:root .bx2 .bx2-a .bx2-txt h3 { font-size: 2rem; line-height: 40px; }
@@ -11162,8 +11147,6 @@ html.mega-open body::after { content: ""; position: fixed; inset: 0; right: 0; b
 @media (min-width: 720px) { :root:root:root:root .bx2 .hero2-btn { min-height: 40px; height: 40px; font-size: .875rem; } }
 /* F10 one blue, cont.: gauge ticks, their glow and the Client 574 ring use the bento blue too */
 :root:root:root .bx2 .bg-gauge .bg-ticks line, :root:root:root .bx2 .bg-gauge .bg-ticks-glow line { stroke: var(--bx-blue); }
-:root:root:root .bx2 .bd-you i { box-shadow: 0 0 0 2px var(--bx-blue), 0 0 12px color-mix(in srgb, var(--blue-500) 90%, transparent); }
-:root:root:root .bx2 .bd-you i::after { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bx-blue) 80%, transparent); }
 /* F11 cont.: the tools in two rows drifting opposite ways, edge to edge in the cell */
 .bx2 .tb-rows { display: grid; gap: 4px; min-width: 0; margin-inline: -24px; }
 .bx2 .tb-rows .tb-view { width: 100%; }
@@ -12344,8 +12327,6 @@ html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
 .bx2 .bp2-out em { color:var(--blue-300); }
 .bx2 .bg-arc { isolation:isolate; }
 .bx2 .bg-arc::before { content:""; position:absolute; inset:8px 12px 0; border-radius:50% 50% 0 0; background:repeating-radial-gradient(ellipse at 50% 100%,var(--alpha-white-04) 0 1px,transparent 1px 16px); pointer-events:none; z-index:-1; mask-image:linear-gradient(var(--black),transparent); }
-.bx2 .bd-wrap { isolation:isolate; }
-.bx2 .bd-wrap::before { content:""; position:absolute; inset:-8px; border-radius:var(--r-card); box-shadow:inset 0 0 0 1px var(--alpha-white-06); pointer-events:none; }
 .bx2 .bx2-shots a { transition:box-shadow .25s var(--ease-out); }
 @media (hover:hover) and (pointer:fine) { .bx2 .bx2-shots a:hover { box-shadow:inset 0 0 0 1px var(--blue-300); } }
 @media (prefers-reduced-motion:reduce) { .bx2 .dp2-card > .dp2-btn { transition:none; } }
@@ -12360,9 +12341,6 @@ html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
 .bx2 .bp2-stage { max-width: 100%; min-width: 0; }
 .bx2 .bp2-pad { min-width: 24px; padding-inline: 4px; }
 .bx2 .dp2-card > button { cursor: pointer; }
-:root:root:root .bx2 .bd-you { position: absolute; }
-.bx2 .bd-you span { width: max-content; max-width: 152px; white-space: normal; text-wrap: balance; padding: 8px; }
-.bx2.gs:not(.you-on) .bd-you:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
 @media (max-width: 719px) {
   :root:root:root:root .home-rhythm .bx2 .bx2-half :is(.dp2,.bp2) { justify-items: center; }
   :root:root:root:root .home-rhythm .bx2 .bx2-half .bx2-cap { max-width: 32ch; text-wrap: pretty; }
@@ -12514,7 +12492,6 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 .bx2 .bp2-btn, .bx2 .bp2-btn > i, .bx2 .bp2-btn > u { transition-duration: .65s; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
 .bx2 :is(.bp2-pad,.bp2-out em,.bx-instrument-head svg) { color: var(--gray-350); }
 .bx2 .bx-instrument-state i { background: var(--gray-350); box-shadow: 0 0 8px var(--alpha-white-20); }
-:root:root:root .bx2 .bd-you i { box-shadow: 0 0 0 2px var(--gray-350), 0 0 12px var(--alpha-white-20); }
 .bx2 .bx2-spots i { background: var(--status-live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-live) 20%, transparent); }
 .bx2 .bx2-tr::after { animation-duration: 5.6s; }
 :root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a)::after { transition: opacity var(--bento-motion); }
@@ -12730,8 +12707,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 /* Adapt pass, home (owner, 7 Dec 2026): phone controls under 44px get a 44px hit area without changing how they look. */
 @media (pointer: coarse) {
   .hr-rev { min-height: 44px; align-content: center; }
-  .bx2-compare-link, .dp2-title { position: relative; }
-  .bx2-compare-link::after { content: ""; position: absolute; inset: -12px -4px; }
+  .dp2-title { position: relative; }
   .dp2-title::after { content: ""; position: absolute; inset: -8px 0; }
   .contact-reel-pause::after { content: ""; position: absolute; inset: -6px; }
 }
@@ -12802,3 +12778,45 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 @media (prefers-reduced-motion: reduce) {
   .dp2-chrome, .dp2-ic, .dp2-lbl, :root:root:root:root .bx2 .dp2-card[data-step] > :is(.dp2-title, .dp2-input, .dp2-btn) { transition: none; }
 }
+
+/* Code cell (owner, 7 Dec 2026: "show how it looks fully coded version with annotations, states etc, make it a real card 100%,
+   say code on the right"; BentoPlay.jsx CodePlay). The Design card as it ships: a real form on the same graphite card, the
+   measured gaps (16, 16, 24) drawn in its margins and one spec line for the state shown. Hover, Focus, Error and Loading are
+   forced with the chips (a real hover or focus looks the same). Tokens only; nothing moves layout between states. */
+.cp2 { position: relative; display: grid; justify-items: center; align-content: center; gap: 12px; width: 100%; min-width: 0; }
+.cp2-card { position: relative; isolation: isolate; display: grid; gap: 16px; box-sizing: border-box; width: min(100%, 224px); padding: 16px; border-radius: var(--r-card); background: linear-gradient(180deg, var(--alpha-white-04), transparent 60%), var(--gray-950); box-shadow: inset 0 0 0 1px var(--border-subtle), 0 0 0 4px var(--alpha-white-04), 0 16px 32px -24px var(--alpha-black-80); }
+.cp2-head { display: grid; gap: 0; }
+.cp2-h { margin: 0; font-size: .875rem; line-height: 20px; font-weight: 500; letter-spacing: 0; color: var(--content-primary); }
+.cp2-s { margin: 0; font-size: .75rem; line-height: 16px; letter-spacing: 0; color: var(--content-secondary); }
+.cp2-f { position: relative; display: block; }
+.cp2-f input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--line); color: var(--content-primary); font: inherit; font-size: .75rem; line-height: 16px; letter-spacing: 0; outline: 0; transition: box-shadow .25s var(--ease-out); }
+.cp2-f input::placeholder { color: var(--content-tertiary); opacity: 1; }
+.cp2-f input:focus-visible, .cp2-card[data-state="focus"] .cp2-f-email input { box-shadow: inset 0 0 0 1px var(--gray-300), 0 0 0 3px var(--alpha-white-12); }
+.cp2-note { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font-size: .75rem; line-height: 16px; color: var(--rose-400); opacity: 0; pointer-events: none; transition: opacity .25s var(--ease-out); }
+.cp2-card[data-state="error"][data-fault="pass"] .cp2-f-pass input, .cp2-card[data-state="error"][data-fault="email"] .cp2-f-email input { box-shadow: inset 0 0 0 1px var(--rose-400), 0 0 0 3px color-mix(in srgb, var(--rose-400) 20%, transparent); }
+.cp2-card[data-state="error"][data-fault="pass"] .cp2-f-pass .cp2-note, .cp2-card[data-state="error"][data-fault="email"] .cp2-f-email .cp2-note { opacity: 1; }
+.cp2-card[data-state="error"] .cp2-f input::placeholder { color: transparent; }
+.cp2-btn { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 44px; margin: 8px 0 0; padding: 0 16px; border: 0; background: var(--gray-700); color: var(--gray-50); font: inherit; font-size: .8125rem; line-height: 16px; font-weight: 500; letter-spacing: 0; cursor: pointer; box-shadow: inset 0 1px 0 var(--alpha-white-20); outline: 0; transition: background-color .25s var(--ease-out), scale .16s var(--ease-out); }
+.cp2-btn:focus-visible { box-shadow: inset 0 1px 0 var(--alpha-white-20), 0 0 0 2px var(--gray-950), 0 0 0 4px var(--gray-300); }
+.cp2-btn:active { scale: .97; }
+.cp2-card[data-state="hover"] .cp2-btn { background: var(--gray-600); }
+@media (hover: hover) and (pointer: fine) { .cp2-btn:hover { background: var(--gray-600); } }
+.cp2-btn:disabled { cursor: default; scale: 1; }
+.cp2-spin { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--alpha-white-20); border-top-color: var(--gray-50); opacity: 0; transition: opacity .2s var(--ease-out); }
+.cp2-card[data-state="loading"] .cp2-spin { opacity: 1; animation: cp2-spin .8s linear infinite; }
+@keyframes cp2-spin { to { rotate: 360deg; } }
+.cp2-m { position: absolute; top: var(--my); right: 24px; width: 1px; height: var(--mh); background: var(--gray-400); pointer-events: none; }
+.cp2-m::before, .cp2-m::after { content: ""; position: absolute; left: -4px; width: 9px; height: 1px; background: inherit; }
+.cp2-m::before { top: 0; } .cp2-m::after { bottom: 0; }
+.cp2-m > b { position: absolute; top: 50%; right: 8px; translate: 0 -50%; padding: 0 4px; border-radius: 2px; background: var(--gray-950); color: var(--gray-300); font: 500 .625rem/16px ui-monospace, Menlo, monospace; }
+.cp2-states { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: min(100%, 256px); }
+.cp2-chip { position: relative; height: 32px; margin: 0; padding: 0 4px; border: 0; border-radius: var(--r-sm); background: var(--fill); color: var(--content-secondary); font: inherit; font-size: .75rem; line-height: 16px; font-weight: 500; letter-spacing: 0; cursor: pointer; transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
+.cp2-chip::after { content: ""; position: absolute; inset: -6px -2px; }
+.cp2-chip[aria-pressed="true"] { background: var(--gray-700); color: var(--content-primary); box-shadow: inset 0 0 0 1px var(--border-default); }
+.cp2-chip:focus-visible { outline: 2px solid var(--gray-300); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .cp2-chip:not([aria-pressed="true"]):hover { background: var(--fill-hover); color: var(--content-primary); } }
+.cp2-spec { margin: 0; min-height: 16px; max-width: 100%; font: 500 .625rem/16px ui-monospace, Menlo, monospace; letter-spacing: 0; color: var(--content-secondary); text-align: center; white-space: nowrap; }
+@media (pointer: coarse) { .cp2-f input { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .cp2-card[data-state="loading"] .cp2-spin { animation: none; } .cp2-f input, .cp2-note, .cp2-btn, .cp2-chip, .cp2-spin { transition: none; } }
+/* Code sits in the mirrored cell: its card and chips centre, its words stay right-aligned like Build was. */
+:root:root:root:root .home-rhythm .bx2 .bx2-code .cp2 { align-self: center; justify-self: center; }

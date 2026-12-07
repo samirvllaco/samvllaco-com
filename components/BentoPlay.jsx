@@ -128,6 +128,96 @@ export function DesignPlay() {
   );
 }
 
+// The Design card as it ships (owner, 7 Dec 2026: "show how it looks fully coded version with annotations, states etc, make
+// it a real card 100%, say code on the right"). Real form, real fields, a real button: type in it, press Continue. The
+// state chips force Hover, Focus, Error and Loading so each state can be read side by side; the measured gaps (16, 16 and
+// 24) and one spec line say what each state is made of. First view plays the states once; the first touch ends the tour.
+const TOUR = ["hover", "focus", "error", "loading", "rest"];
+const STATES = [["hover", "Hover"], ["focus", "Focus"], ["error", "Error"], ["loading", "Loading"]];
+const SPEC = {
+  rest: "rest · 44 · r20 · --gray-700",
+  hover: "hover · fill --gray-600 · 250ms",
+  focus: "focus · ring 2 · --gray-300",
+  error: "error · ring 2 · --rose-400",
+  loading: "loading · disabled · same 44",
+};
+const BTN_R = 20; // the same button radius as the Design card above it
+
+export function CodePlay() {
+  const root = useRef(null);
+  const [st, setSt] = useState("rest");
+  const [fault, setFault] = useState("pass");
+  const [gaps, setGaps] = useState([]);
+  const touched = useRef(false);
+  const done = useRef(0);
+  const measure = () => {
+    const card = root.current?.querySelector(".cp2-card");
+    if (!card) return;
+    const el = [...card.querySelectorAll("[data-part]")];
+    const out = [];
+    for (let i = 0; i < el.length - 1; i++) { const y = el[i].offsetTop + el[i].offsetHeight; out.push([y, el[i + 1].offsetTop - y]); }
+    setGaps(out);
+  };
+  useLayoutEffect(() => {
+    measure();
+    const r = root.current;
+    if (!r || !("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(r);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => () => clearTimeout(done.current), []);
+  // One pass through the states when the card is first on screen after the first interaction; any touch ends it.
+  useEffect(() => {
+    const r = root.current;
+    if (!r || reduced()) return;
+    let timer = 0, i = 0, seen = false, live = false, ran = false;
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const step = () => {
+      timer = 0;
+      if (touched.current || ran || !seen || !live || document.hidden) return;
+      setSt(TOUR[i]); setFault("pass"); i++;
+      if (i < TOUR.length) timer = setTimeout(step, 1400); else ran = true;
+    };
+    const sync = () => { if (ran || touched.current) return; if (seen && live && !document.hidden) { if (!timer) timer = setTimeout(step, 800); } else stop(); };
+    const off1 = watch(r, (on) => { seen = on; sync(); }, { threshold: 0.6 });
+    const off2 = onLive(() => { live = true; sync(); });
+    document.addEventListener("visibilitychange", sync);
+    const cancel = () => { if (touched.current) return; touched.current = true; stop(); setSt((v) => (TOUR.includes(v) && v !== "loading" ? "rest" : v)); };
+    r.addEventListener("pointerdown", cancel, true);
+    r.addEventListener("focusin", cancel, true);
+    return () => { stop(); off1(); off2?.(); document.removeEventListener("visibilitychange", sync); r.removeEventListener("pointerdown", cancel, true); r.removeEventListener("focusin", cancel, true); };
+  }, []);
+  const pick = (id) => { touched.current = true; setFault("pass"); setSt((v) => (v === id ? "rest" : id)); };
+  const submit = (e) => {
+    e.preventDefault();
+    touched.current = true;
+    const f = e.currentTarget;
+    if (!/^\S+@\S+\.\S+$/.test(f.elements.email.value.trim())) { setFault("email"); setSt("error"); return; }
+    if (f.elements.pass.value.length < 8) { setFault("pass"); setSt("error"); return; }
+    setSt("loading");
+    clearTimeout(done.current);
+    done.current = setTimeout(() => setSt("rest"), 1400);
+  };
+  return (
+    <div className="cp2" ref={root}>
+      <form className="cp2-card" data-state={st} data-fault={fault} noValidate aria-label="Sign in card" aria-busy={st === "loading"} onSubmit={submit}>
+        <div className="cp2-head" data-part="title"><h4 className="cp2-h">Welcome back</h4><p className="cp2-s">Sign in to continue</p></div>
+        <label className="cp2-f cp2-f-email" data-part="email"><span className="sr-only">Email</span><input type="email" name="email" placeholder="you@company.com" autoComplete="off" aria-invalid={st === "error" && fault === "email" ? "true" : undefined} onInput={() => st === "error" && setSt("rest")} /><span className="cp2-note" aria-hidden="true">Add an email</span></label>
+        <label className="cp2-f cp2-f-pass" data-part="pass"><span className="sr-only">Password</span><input type="password" name="pass" placeholder="Password" autoComplete="off" aria-invalid={st === "error" && fault === "pass" ? "true" : undefined} onInput={() => st === "error" && setSt("rest")} /><span className="cp2-note" aria-hidden="true">8+ characters</span></label>
+        <button className="cp2-btn" type="submit" data-part="btn" style={{ borderRadius: BTN_R }} disabled={st === "loading"}><i className="cp2-spin" aria-hidden="true" /><span>{st === "loading" ? "Signing in" : "Continue"}</span></button>
+        {gaps.map(([y, h], k) => (
+          <span key={k} className="cp2-m" aria-hidden="true" style={{ "--my": `${y}px`, "--mh": `${h}px` }}><b>{Math.round(h)}</b></span>
+        ))}
+      </form>
+      <div className="cp2-states" role="group" aria-label="Component states">
+        {STATES.map(([id, label]) => <button key={id} type="button" className="cp2-chip" aria-pressed={st === id} onClick={() => pick(id)}>{label}</button>)}
+      </div>
+      <p className="cp2-spec" aria-hidden="true">{SPEC[st]}</p>
+    </div>
+  );
+}
+
 // Pill padding: the curve of a round end eats into the text side, so the text side gets back r x (1 - pi / 4) x r / h,
 // about r x .215 on a full pill (DESIGN.md, nested corners and pills). Rounded to the 4px grid. The radius is set on a
 // tick ruler like the Experience gauge: ticks up to the value are lit blue, the rest stay grey.

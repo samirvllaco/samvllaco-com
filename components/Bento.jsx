@@ -5,11 +5,9 @@ import Toolbox from "./Toolbox";
 import CountUp from "./CountUp";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
-import { DesignPlay } from "./BentoPlay";
+import { DesignPlay, CodePlay } from "./BentoPlay";
 import AiSphere from "./AiSphere";
-import CompareSlider from "./CompareSlider";
 
-const ROOM_COMPARE = WORK.find(w => w.slug === "room-editor")?.compare;
 import fs from "node:fs";
 import path from "node:path";
 import { ORBIT_CHIPS } from "../lib/orbit";
@@ -111,15 +109,15 @@ export default function Bento() {
           <DesignPlay />
           <p className="bx2-cap">Reusable Figma components and a design system you own.</p>
         </div>
-        {/* The slider takes the Build cell's place (owner, 6 Dec 2026: "replace before vs after with bento on left and remove bento on left",
-            then "Slider replaces left cell"): same frame as Design, with the same lit trace into the ball. */}
-        {ROOM_COMPARE ? (
-          <div className="bx2-c bx2-half bx2-y bx2-compare">
-            <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 3h2v18h-2V3Zm-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4v-2H5V8h4V6Zm6 0v2h4v8h-4v2h4a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Before &amp; after</p></div><i className="bx2-tr" aria-hidden="true" /></div>
-            <CompareSlider before={ROOM_COMPARE.before} after={ROOM_COMPARE.after} width={ROOM_COMPARE.w} height={ROOM_COMPARE.h} beforeAlt={ROOM_COMPARE.beforeAlt} afterAlt={ROOM_COMPARE.afterAlt} className="bx2-comparison" />
-            <p className="bx2-cap">One product card, redesigned. <Link prefetch={false} className="bx2-compare-link" href="/work/room-editor/">See the 3D room editor<span aria-hidden="true"> →</span></Link></p>
-          </div>
-        ) : null}
+        {/* Code takes the slider's place (owner, 7 Dec 2026: "dont add before vs after, just the component we designed on right
+            show how it looks fully coded version with annotations, states etc, make it a real card 100% and say code on
+            right"): the Design card as it ships, a real form with Hover, Focus, Error and Loading to switch, the measured gaps
+            and one spec line. Same frame as Design, with the same lit trace into the ball. */}
+        <div className="bx2-c bx2-half bx2-y bx2-code">
+          <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.447 3.026a.75.75 0 0 1 .527.921l-4.5 16.5a.75.75 0 0 1-1.448-.394l4.5-16.5a.75.75 0 0 1 .921-.527ZM16.72 6.22a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06L21.44 12l-4.72-4.72a.75.75 0 0 1 0-1.06Zm-9.44 0a.75.75 0 0 1 0 1.06L2.56 12l4.72 4.72a.75.75 0 0 1-1.06 1.06L.97 12.53a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 0 1 1.06 0Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Code</p></div><i className="bx2-tr" aria-hidden="true" /></div>
+          <CodePlay />
+          <p className="bx2-cap">The same card, shipped. Real fields, states and tokens.</p>
+        </div>
         <div className="bx2-c bx2-s bx2-b">
           <p className="bx2-k">Experience</p>
           {/* Each stat links to its proof (owner, 3 Dec 2026: "apply all", after Threads and Linear on Mobbin). */}
@@ -146,18 +144,6 @@ export default function Bento() {
             </div>
           </div>
           <p className="bx2-n"><CountUp to={PUBLIC_PROOF.experienceYears} ms={900} /><span>Years of experience</span></p>
-        </div>
-        <div className="bx2-c bx2-s bx2-cl">
-          <p className="bx2-k">Clients</p>
-          <a className="bx2-more" href="#reviews">Reviews<span aria-hidden="true"> →</span></a>
-          <div className="bx2-vis">
-            {/* The next dot is you (owner, 28 Nov 2026: "next can be you, add a dot for them, interactive to book a call"). */}
-            <div className="bd-wrap">
-              <canvas className="bd-dots" aria-hidden="true" />
-              <a className="bd-you" href="/book/" style={{ left: `${((PUBLIC_PROOF.clients % 48) + 0.5) / 48 * 100}%`, top: `${(Math.floor(PUBLIC_PROOF.clients / 48) + 0.5) / 12 * 100}%` }}><i aria-hidden="true" /><span>Discuss your project. Book a call</span></a>
-            </div>
-          </div>
-          <p className="bx2-n"><CountUp to={PUBLIC_PROOF.clients} ms={2200} curve="inout" /><span>Clients served, one dot each</span></p>
         </div>
         {/* The toolbox takes the Turnaround cell (owner, 2 Dec 2026: "instead of 48h add toolstack here"), one row less. */}
         <Toolbox cell />

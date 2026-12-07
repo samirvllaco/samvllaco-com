@@ -106,7 +106,7 @@ async function checkMobileBento(page, width) {
   if (width > 1099) {
     const optical = await page.locator(".bx2-grid").evaluate(grid => {
       const rect = selector => grid.querySelector(selector).getBoundingClientRect();
-      const design = rect(".dp2-card"), comparison = rect(".bx2-compare .cmp");
+      const design = rect(".dp2-card"), comparison = rect(".cp2-card");
       const designCell = rect(".bx2-x"), compareCell = rect(".bx2-y");
       const socket = rect(".bs-socket");
       const center = r => r.top + r.height / 2;
@@ -131,13 +131,13 @@ async function checkMobileBento(page, width) {
     const inside = (a,z) => a.left >= z.left-1 && a.right <= z.right+1 && a.top >= z.top-1 && a.bottom <= z.bottom+1;
     const promise = grid.querySelector(".bx2-a"), socket = promise.querySelector(".bs-socket");
     const cells = [...grid.querySelectorAll(":scope > .bx2-c")];
-    const compare=grid.querySelector(".bx2-compare"), preview=compare?.querySelector(".cmp");
+    const compare=grid.querySelector(".bx2-code"), preview=compare?.querySelector(".cp2-card");
     return {count:cells.length,compareFits:!!preview && inside(b(preview),b(compare)),socketInside:inside(b(socket),b(promise)),
       cardsFit:cells.every(cell => inside(b(cell),b(grid))),
-      previewsFit:cells.filter(cell=>cell.matches(".bx2-half")).every(cell=>inside(b(cell.querySelector(".bx2-hd")),b(cell))&&inside(b(cell.querySelector(".dp2-card,.cmp")),b(cell))&&inside(b(cell.querySelector(".bx2-cap")),b(cell))),
+      previewsFit:cells.filter(cell=>cell.matches(".bx2-half")).every(cell=>inside(b(cell.querySelector(".bx2-hd")),b(cell))&&inside(b(cell.querySelector(".dp2-card,.cp2-card")),b(cell))&&inside(b(cell.querySelector(".bx2-cap")),b(cell))),
       columns:getComputedStyle(grid).gridTemplateColumns.split(" ").length};
   });
-  assert(info.count===7 && info.compareFits && info.socketInside && info.cardsFit && info.previewsFit && info.columns===(width<=719?1:2),"Mobile bento geometry "+width+": "+JSON.stringify(info));
+  assert(info.count===6 && info.compareFits && info.socketInside && info.cardsFit && info.previewsFit && info.columns===(width<=719?1:2),"Mobile bento geometry "+width+": "+JSON.stringify(info));
 }
 async function checkMobileChat(page, name, width) {
   const sphere=page.getByRole("button",{name:"Ask Sam’s AI",exact:true});
@@ -232,24 +232,16 @@ async function geometry(page) {
             await sphere.focus();
             await page.keyboard.press("Enter");
             await page.waitForFunction(()=>document.documentElement.dataset.qaBentoOpened==="true");
-            const bentoCompare=page.locator(".bx2-compare").getByRole("slider",{name:"Compare before and after",exact:true});
-            await bentoCompare.scrollIntoViewIfNeeded();
-            await bentoCompare.focus();
-            const focusedValue = await bentoCompare.getAttribute("aria-valuenow");
-            await page.waitForTimeout(2100);
-            assert.equal(await bentoCompare.getAttribute("aria-valuenow"),focusedValue,"Comparison hint moved a focused control");
-            await page.keyboard.press("Home");
-            await page.waitForFunction(()=>document.querySelector(".bx2-compare .cmp-knob")?.getAttribute("aria-valuenow")==="0");
-            await page.keyboard.press("End");
-            await page.waitForFunction(()=>document.querySelector(".bx2-compare .cmp-knob")?.getAttribute("aria-valuenow")==="100");
-            assert.equal(await page.locator(".bx2-compare .cmp-img").count(),2,"Bento comparison must reuse both images");
-            const endpoint=await bentoCompare.evaluate(async el=>{
-              await new Promise(requestAnimationFrame);
-              await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));
-              const r=el.getBoundingClientRect(), parent=el.closest(".cmp").getBoundingClientRect(), style=getComputedStyle(el);
-              return {fits:r.left>=parent.left-1&&r.right<=parent.right+1,outline:parseFloat(style.outlineOffset)};
-            });
-            assert(endpoint.fits && endpoint.outline<0,"Slider endpoint focus ring must stay inside the image: "+JSON.stringify(endpoint));
+            const codeCard=page.locator(".bx2-code .cp2-card");
+            await codeCard.scrollIntoViewIfNeeded();
+            await page.locator(".bx2-code .cp2-chip",{hasText:"Error"}).click();
+            assert.equal(await codeCard.getAttribute("data-state"),"error","Code cell Error chip must force the error state");
+            await page.locator(".bx2-code .cp2-chip",{hasText:"Error"}).click();
+            assert.equal(await codeCard.getAttribute("data-state"),"rest","Pressing an active state chip must return to rest");
+            await page.locator(".bx2-code input[name=email]").fill("not-an-email");
+            await page.locator(".bx2-code .cp2-btn").click();
+            assert.equal(await codeCard.getAttribute("data-state"),"error","Code cell must show the error state on a bad email");
+            assert.equal(await page.locator(".bx2-code .cp2-m").count(),3,"Code cell must annotate its three gaps");
             await page.goto(origin+"/work/room-editor/",{waitUntil:"domcontentloaded"});
             const comparison=page.getByRole("slider",{name:"Compare before and after",exact:true});
             await comparison.scrollIntoViewIfNeeded();

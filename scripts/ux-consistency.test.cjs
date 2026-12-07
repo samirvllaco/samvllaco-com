@@ -231,7 +231,8 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
   const run = read("components/BentoRun.jsx");
   assert.match(styles, /--bx-blue: var\(--gray-350\)/);
   assert.match(styles, /--bento-motion: \.65s cubic-bezier/);
-  assert.match(run, /hsl\(0 0%/);
+  assert.doesNotMatch(run, /PUBLIC_PROOF|bd-dots|you-on/, "Clients cell is removed for good (owner, 7 Dec 2026)");
+  assert.match(play, /export function CodePlay/);
   assert.match(play, /seen && live && !document\.hidden && !touched\.current && !reduced\(\)/);
   assert.match(play, /r\.addEventListener\("focusin", cancel\)/);
 });
@@ -345,7 +346,7 @@ test("comparison preview and focus use shared dimensions and user-controlled mot
   assert.match(ui, /onLostPointerCapture=\{up\}/);
   assert.match(ui, /entry\.intersectionRatio >= 0\.6/);
   assert.match(ui, /!touched\.current && seen && !document\.hidden && !mq\.matches/);
-  assert.match(read("app/bento-chrome.css"), /\.bx2-comparison\.cmp-wrap \{ width: min\(100%, 224px\)/);
+  assert.match(read("app/globals.css"), /\.cp2-card \{[^}]*width: min\(100%, 224px\)/);
   assert.match(read("app/globals.css"), /\.cmp-knob:focus-visible \{ outline: 3px solid var\(--blue-300\); outline-offset: -4px/);
 });
 
@@ -404,7 +405,7 @@ test("conversion proof shares real ratings and avoids implied client matches", (
   assert.match(panel, /const featured = work\[0\]/);
   assert.doesNotMatch(panel, /work\[i % work\.length\]/);
   assert.match(bento, /Availability on request/);
-  assert.match(bento, /PUBLIC_PROOF\.clients/);
+  assert.doesNotMatch(bento, /bx2-cl\b|bd-wrap|PUBLIC_PROOF\.clients/, "Clients cell is removed for good (owner, 7 Dec 2026)");
 });
 
 

@@ -93,3 +93,7 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 ## 2026-12-07 Design cell builds the card from atoms
 - Change: the home Design cell plays icon button, field, card, then shows the spacing (16px between fields, 24px before the button). The card has a password field now, so the cell is 46px taller on desktop.
 - Expected outcome: shows the spacing and hierarchy thinking at a glance. No event measures it; judged by eye only.
+
+## 2026-12-07 Home bento: Code cell replaces Before & after, Clients removed
+- Change: the Before & after slider cell is now a Code cell with the Design card as a real form (states, measured gaps, spec line). The Clients cell is gone and Next step spans both rows on desktop.
+- Expected outcome: shows that the design ships as working code. Judged by `cta_click` and `contact_start` share of home visits over 30 days after deploy against the 30 days before; the analytics window covers only the days since page paths were recorded, so a per-page comparison may not be possible.

@@ -1,6 +1,6 @@
 /* Home bento: shared chrome material, existing one-pixel grid and live instruments. */
 :root:root:root:root .home-rhythm .bx2 > .bx2-grid {
-  grid-template-areas: "b a a c" "e x y k";
+  grid-template-areas: "b a a k" "e x y k";
 }
 :root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a) {
   background: radial-gradient(ellipse at 50% 0%, var(--alpha-white-04), transparent 68%), var(--gray-900);
@@ -24,19 +24,12 @@
   text-shadow: none;
   box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-12);
 }
-.bx2-compare-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--content-primary); text-decoration: underline; text-underline-offset: 4px; text-shadow: none; }
-.bx2-comparison.cmp-wrap { width: min(100%, 224px); min-width: 0; gap: 8px; align-self: center; justify-self: end; }
-.bx2-comparison .cmp { background: var(--gray-950); box-shadow: inset 0 0 0 1px var(--border-subtle); }
-.bx2-comparison .cmp-knob { left: clamp(22px, var(--p), calc(100% - 22px)); background: linear-gradient(145deg, var(--gray-600), var(--gray-900)); box-shadow: inset 0 1px 0 var(--alpha-white-20), inset 0 0 0 1px var(--alpha-white-20); }
-.bx2-comparison .cmp-cap { color: var(--content-secondary); }
 @media (max-width: 1099px) {
-  :root:root:root:root .home-rhythm .bx2 > .bx2-grid { grid-template-areas: "a a" "x y" "b c" "e k"; }
+  :root:root:root:root .home-rhythm .bx2 > .bx2-grid { grid-template-areas: "a a" "x y" "b e" "k k"; }
 }
 @media (max-width: 719px) {
-  :root:root:root:root .home-rhythm .bx2 > .bx2-grid { grid-template-areas: "a" "x" "y" "b" "c" "e" "k"; }
-  .bx2-comparison.cmp-wrap { justify-self: center; }
+  :root:root:root:root .home-rhythm .bx2 > .bx2-grid { grid-template-areas: "a" "x" "y" "b" "e" "k"; }
 }
-@media (prefers-reduced-motion: reduce) { .bx2-comparison .cmp-knob { transition: none; } }
 /* Keep the light service CTA label crisp; container depth is independent. */
 :root:root:root:root .home-rhythm .solutions .engagement-card .hero2-btn-light { text-shadow: none; }
 
@@ -54,17 +47,11 @@
   justify-items: stretch;
   gap: 16px;
 }
-:root:root:root:root .home-rhythm .bx2 .bx2-half > .dp2 {
+:root:root:root:root .home-rhythm .bx2 .bx2-half > :is(.dp2, .cp2) {
   align-self: center;
   justify-self: center;
   justify-items: center;
   padding-bottom: 24px;
-}
-:root:root:root:root .home-rhythm .bx2 .bx2-comparison.cmp-wrap {
-  max-width: var(--bento-preview-width);
-  align-self: center;
-  justify-self: center;
-  gap: 8px;
 }
 :root:root:root:root .home-rhythm .bx2 .bx2-half > .bx2-cap {
   align-self: start;
@@ -73,17 +60,6 @@
   max-width: 28ch;
   text-wrap: balance;
   color: var(--content-secondary);
-}
-:root:root:root:root .home-rhythm .bx2 .bx2-compare-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  line-height: 20px;
-  text-shadow: none;
-  text-decoration-color: var(--border-subtle);
-}
-:root:root:root:root .home-rhythm .bx2 .bx2-compare-link:focus-visible {
-  outline-offset: 4px;
 }
 :root:root:root:root .home-rhythm .bx2 .bx2-te > .tb-rows {
   gap: 16px;
@@ -104,17 +80,13 @@
 :root:root:root:root .home-rhythm .bx2 .bx2-c:not(.bx2-a) {
   background: radial-gradient(ellipse at 50% 20%, var(--alpha-white-04), transparent 76%), var(--gray-900);
 }
-:root:root:root:root .home-rhythm .bx2 .bx2-comparison .cmp {
-  border-radius: var(--r-card);
-  box-shadow: inset 0 0 0 1px var(--border-subtle), 0 12px 24px -16px var(--alpha-black-80);
-}
 @media (min-width: 1100px) {
   :root:root:root:root .home-rhythm .bx2 .bx2-half {
     grid-template-rows: 40px minmax(calc(var(--bento-stage) + 48px), 1fr) minmax(44px, auto);
   }
   /* Keep both previews beneath the overlapping sphere's lower edge. */
   :root:root:root:root .home-rhythm .bx2 .bx2-half > .dp2,
-  :root:root:root:root .home-rhythm .bx2 .bx2-comparison.cmp-wrap {
+  :root:root:root:root .home-rhythm .bx2 .bx2-half > .cp2 {
     margin-top: 48px;
   }
   :root:root:root:root .home-rhythm .bx2 .bx2-te > .bx2-txt > .bx2-k,
@@ -134,7 +106,6 @@
     grid-template-rows: 40px auto auto;
     gap: 16px;
   }
-  :root:root:root:root .home-rhythm .bx2 .bx2-half > .dp2 { padding-bottom: 0; }
-  :root:root:root:root .home-rhythm .bx2 .bx2-comparison.cmp-wrap { max-width: 144px; }
+  :root:root:root:root .home-rhythm .bx2 .bx2-half > :is(.dp2, .cp2) { padding-bottom: 0; }
   :root:root:root:root .home-rhythm .bx2 .bx2-half > .bx2-cap { text-align: left; justify-self: start; }
 }

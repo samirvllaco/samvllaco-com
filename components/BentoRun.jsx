@@ -1,5 +1,4 @@
 "use client";
-import { PUBLIC_PROOF } from "../lib/stats";
 import { useEffect } from "react";
 import { onLive, loop as clock, watch } from "../lib/motion";
 import { loadGsap } from "../lib/gsapLoad";
@@ -8,10 +7,9 @@ import { FIRST_YEAR, LAST_YEAR, factOf } from "../lib/years";
 // Motion for the home bento (owner, 28 Nov 2026: "bento grid like this with our context", after grafit.agency).
 // 1) A dithered sphere: square pixels against a 4x4 Bayer matrix, lit from the top left, with bands that turn slowly.
 //    The work's parts orbit it as chips; a chip behind the sphere is hidden by its solid disc, never faded, so its
-//    words keep their contrast. 2) 576 dots, 573 of them lit, one per client, lighting up with the count.
+//    words keep their contrast. 
 // The section gets .is-in once in view (the gauge and the line draw in CSS). Loops run only after the first
 // interaction (html.is-live) and while on screen; reduced motion keeps the end state.
-const CLIENTS = PUBLIC_PROOF.clients, COLS = 48, ROWS = 12;
 
 export default function BentoRun({ at }) {
   useEffect(() => {
@@ -73,40 +71,9 @@ export default function BentoRun({ at }) {
 
     // Stat cells (owner, 28 Nov 2026: "improve animation here + alignment + use GSAP to add effects, depth and make it
     // feel super smooth"). With GSAP: a light follows the pointer in each cell; the gauge's needle sweeps from 2013 to
-    // today and lights each tick as it passes, with a soft glow and halo under the arc; the client dots light in a wave
-    // from left to right with a bright front, and a faint shimmer runs across them now and then; the turnaround line
+    // today and lights each tick as it passes, with a soft glow and halo under the arc; the turnaround line
     // runs a lit head from request to "back to you", where a ring opens. Loops wait for the first interaction and
     // pause off screen; reduced motion and no GSAP show the end state.
-    const dc = sec.querySelector(".bd-dots");
-    // Clients (owner, 28 Nov 2026: "make the first dots super big then go smaller to give a feeling of more clients, count
-    // and unique"): the grid starts zoomed in on the first few clients as big dots and zooms out to all 573 while the
-    // number counts; every dot has its own shade of the blue. Dot 574 is "you", a link to book a call (Bento.jsx).
-    const dot = { w: 0, h: 0, dpr: 1, ctx: dc ? dc.getContext("2d") : null, p: 1, wave: -1, z: 1 };
-    const shade = (n) => { const u = ((n * 2654435761) >>> 0) % 1000 / 1000; return `hsl(0 0% ${(57 + u * 23).toFixed(1)}%)`; };
-    const fitDots = () => { if (!dc) return; dot.dpr = Math.min(2, window.devicePixelRatio || 1); dot.w = dc.clientWidth; dot.h = dc.clientHeight; dc.width = Math.round(dot.w * dot.dpr); dc.height = Math.round(dot.h * dot.dpr); };
-    const paintDots = () => {
-      const { ctx, w, h, dpr } = dot;
-      if (!ctx || !w) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      const z = dot.z, sx = (w / COLS) * z, sy = (h / ROWS) * z, r = Math.min(w / COLS, h / ROWS) * 0.3 * Math.min(z, 1 + (z - 1) * 0.55);
-      for (let n = 0; n < COLS * ROWS; n++) {
-        if (n === CLIENTS) continue; // the "you" dot is a link drawn over the canvas
-        const c = n % COLS, rw = Math.floor(n / COLS), x = (c + 0.5) * sx, y = (rw + 0.5) * sy;
-        if (x - r > w || y - r > h) continue;
-        const t = (c / COLS) * 0.85 + (rw / ROWS) * 0.15, near = Math.abs(dot.wave - t);
-        let fill = n < CLIENTS ? shade(n) : "rgba(255,255,255,.14)", rr = r;
-        if (n < CLIENTS && near < 0.04) { fill = "#f5f5f5"; rr = r * (1.35 - near * 8); }
-        ctx.fillStyle = fill;
-        ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
-      }
-    };
-    if (dc) {
-      fitDots(); paintDots();
-      const ro = new ResizeObserver(() => { fitDots(); paintDots(); });
-      ro.observe(dc);
-      offs.push(() => ro.disconnect());
-    }
     // Reduced motion still keeps the experience gauge interactive; only the animated sweep is disabled.
     if (still) {
       const gauge = sec.querySelector(".bg-gauge");
@@ -255,37 +222,6 @@ export default function BentoRun({ at }) {
           const off = watch(gauge, (on) => {
             if (!on) return; off();
             sweep();
-          }, { threshold: 0.5 });
-          offs.push(off);
-        }
-        // Client dots: start zoomed in on the first clients as big dots, zoom out to all of them in step with the
-        // count, then "you" appears as the next dot. A faint shimmer runs across them now and then.
-        if (dc) {
-          dot.z = 7; paintDots();
-          let shimmer = null;
-          let zoomTw = null;
-          const zoom = (first) => {
-            if (zoomTw) zoomTw.kill();
-            sec.classList.remove("you-on");
-            dot.z = 7; dot.wave = -1; paintDots();
-            zoomTw = g.to(dot, { z: 1, duration: 2.2, ease: "power3.inOut", onUpdate: paintDots, onComplete: () => { sec.classList.add("you-on"); if (first) first(); } });
-            tls.push(zoomTw);
-          };
-          // A click in the Clients cell zooms in on the first clients and counts again (owner, 28 Nov 2026).
-          const cellC = dc.closest(".bx2-s");
-          const replayC = (e) => { if (e.target.closest("a")) return; zoom(); const n = cellC.querySelector(".bx2-n > b"); if (n) n.dispatchEvent(new Event("cu-replay")); };
-          cellC.addEventListener("click", replayC);
-          offs.push(() => cellC.removeEventListener("click", replayC));
-          const off = watch(dc, (on) => {
-            if (!on) return; off();
-            zoom(() => {
-              shimmer = g.timeline({ repeat: -1, repeatDelay: 5, paused: true }).fromTo(dot, { wave: -0.1 }, { wave: 1.15, duration: 2.8, ease: "sine.inOut", onUpdate: paintDots, onComplete: () => { dot.wave = -1; paintDots(); } });
-              tls.push(shimmer);
-              let v = true, lv = false;
-              const sync = () => { if (v && lv) shimmer.play(); else shimmer.pause(); };
-              offs.push(onLive(() => { lv = true; sync(); }));
-              offs.push(watch(dc, (x) => { v = x; sync(); }));
-            });
           }, { threshold: 0.5 });
           offs.push(off);
         }
