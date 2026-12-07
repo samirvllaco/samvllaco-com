@@ -1,4 +1,3 @@
-import CallIcon from "./CallIcon";
 import HowIWorkMotion from "./HowIWorkMotion";
 import { Booking, Board, Figma } from "./HowMocks";
 
@@ -53,10 +52,7 @@ export default function HowIWork() {
           ))}
         </ul>
 
-        <div className="hw-go">
-          <span className="hw-btnw"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></span>
-          <p>You get a plan and a fixed price before any work starts.</p>
-        </div>
+
       </div>
 
       <div className="hw-main">

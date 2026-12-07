@@ -30,7 +30,11 @@ export default async function DashPage({ params }) {
     <TopicPage
       crumbs={[{ name: "Dashboards", href: "/dashboards/" }, { name: d.name, href: url }]}
       a={`${w1} ${rest.slice(0, -1).join(" ")}`.trim()} b="dashboard design" lede={d.lede} schema={schema}
-      primary={{ href: "/book/", label: "Start a project", call: true }} secondary={{ href: "/work/marketing-dashboard/", label: "See a dashboard I designed" }}
+      example={<figure className="dashboard-preview">
+        <figcaption>Example layout for a {d.name.toLowerCase()}</figcaption>
+        <ol>{d.layout.map((row) => <li key={row.t}>{row.t}</li>)}</ol>
+      </figure>}
+      primary={{ href: "#tp-steps-h", label: "See how to lay it out" }} secondary={{ href: "/work/marketing-dashboard/", label: "See a dashboard I designed" }}
       points={{ a: "The six metrics", b: "to show", items: d.metrics }}
       steps={{ a: "The layout,", b: "row by row", items: d.layout }}
       prompt={{ a: "Build it", b: "with an AI tool", note: "Paste this into Cursor, Claude Code or Lovable, then replace the sample numbers with your own data.", text: dashPrompt(d) }}

@@ -6,7 +6,7 @@ export default function Engagements({ standalone = false }) {
   if (!standalone) return (
     <section className="engagements engagement-compact stack" id="engagements" aria-labelledby="engagement-h">
       <header><h2 id="engagement-h">Need ongoing <span className="t2">design support?</span></h2><p className="work-lede">A dedicated senior designer for your product backlog, without a full-time hire.</p></header>
-      <p className="engagement-note"><Link prefetch={false} href="/pricing/">See how the design membership works</Link></p>
+      <p className="engagement-note"><Link prefetch={false} href="/pricing/">Compare design options</Link></p>
     </section>
   );
   return (

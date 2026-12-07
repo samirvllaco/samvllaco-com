@@ -60,9 +60,10 @@ export default async function ComboPage({ params }) {
           <p className="case-eyebrow">{x.eyebrow}</p>
           <h1>{name} <span className="t2">{x.tail}</span></h1>
           <p className="sv-lede">{c.lede}</p>
+          <p className="fa-small"><a href="#cb-what-h">See how I approach {lower(c.points[0][0])}</a></p>
           <div className="sv-cta">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
-            {work.length ? <a className="hero2-btn hero2-btn-light" href="#sv-work">See the work</a> : null}
+            {hero ? <Link prefetch={false} className="hero2-btn hero2-btn-light" href={`/work/${hero.slug}/`}>See the featured case</Link> : null}
           </div>
         </div>
         {hero ? (

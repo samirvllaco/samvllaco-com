@@ -1,6 +1,6 @@
 "use client";
 import ChipRail from "./ChipRail";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useSearchLog } from "../lib/searchLog";
 import Link from "next/link";
 import { DIR, DIR_CATS } from "../lib/directory";
@@ -15,6 +15,7 @@ const MINE = RESOURCE_MENU.map((r) => ({ name: r.title, text: r.text, href: r.hr
 // site in a new tab. `cat` locks the grid to one category (the /resources/<id>/ pages) and hides the chips.
 export default function DirGrid({ cat = null, heading = true }) {
   const [q, setQ] = useState("");
+  const searchInput = useRef(null);
   useSearchLog(q, "resources");
   const [pick, setPick] = useState(cat || "all");
   const base = cat ? DIR.filter((d) => d.cat === cat) : DIR;
@@ -22,6 +23,9 @@ export default function DirGrid({ cat = null, heading = true }) {
     const s = q.trim().toLowerCase();
     return base.filter((d) => (pick === "all" || d.cat === pick) && (!s || `${d.name} ${d.text} ${d.cat}`.toLowerCase().includes(s)));
   }, [q, pick, base]);
+  const ownMatches = cat || pick !== "all" ? [] : MINE.filter((m) =>
+    `${m.name} ${m.text}`.toLowerCase().includes(q.trim().toLowerCase())
+  );
   const name = (id) => DIR_CATS.find((c) => c.id === id)?.name || id;
   return (
     <div className="dir">
@@ -29,7 +33,7 @@ export default function DirGrid({ cat = null, heading = true }) {
         <label className={cat ? "dir-search" : "dir-search ig-search"}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M0 0ZM10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" /></svg>
           <span className="sr-only">Search resources</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={cat ? `Search ${name(cat).toLowerCase()}...` : "Search resources"} />
+          <input type="search" ref={searchInput} value={q} onChange={(e) => setQ(e.target.value)} placeholder={cat ? `Search ${name(cat).toLowerCase()}...` : "Search resources"} />
         </label>
         {cat ? null : (
           <ChipRail label="Filter by category">
@@ -48,7 +52,7 @@ export default function DirGrid({ cat = null, heading = true }) {
       ) : null}
       {/* A new category is a new list, not the old cards sliding into place (layout shift audit, 2 Dec 2026). */}
       <ul className="dir-grid" aria-live="polite" key={pick}>
-        {cat || (pick !== "all") ? null : MINE.filter((m) => !q.trim() || `${m.name} ${m.text}`.toLowerCase().includes(q.trim().toLowerCase())).map((m) => (
+        {ownMatches.map((m) => (
           <li key={m.href}>
             <Link prefetch={false} className="dir-card is-mine" href={m.href}>
               <span className="dir-logo dir-logo-mine"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={m.icon} /></svg></span>
@@ -72,7 +76,10 @@ export default function DirGrid({ cat = null, heading = true }) {
           </li>
         ))}
       </ul>
-      {list.length ? null : <p className="dir-none">Nothing matches &ldquo;{q}&rdquo;. Try a shorter word.</p>}
+      {list.length || ownMatches.length ? null : <div className="dir-none">
+        <p role="status">Nothing matches &ldquo;{q}&rdquo; in this list.</p>
+        <button type="button" className="hero2-btn hero2-btn-light" onClick={() => { setQ(""); searchInput.current?.focus(); }}>Clear search</button>
+      </div>}
     </div>
   );
 }

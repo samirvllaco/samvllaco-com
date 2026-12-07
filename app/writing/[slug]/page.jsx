@@ -87,6 +87,16 @@ export default async function Article({ params }) {
         <header className="case-head art-head" id="intro">
           <h1>{p.title}</h1>
           <p className="lede">{lede}</p>
+          {toc.length > 1 ? <details className="art-jump">
+            <summary>On this page</summary>
+            <ul>{toc.slice(1).map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>
+          </details> : null}
+        {TLDR[slug] ? (
+          <aside className="art-tldr" aria-labelledby="tldr-h">
+            <p className="art-tldr-h" id="tldr-h"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M0 0ZM2.625 6.75a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Zm4.875 0A.75.75 0 0 1 8.25 6h12a.75.75 0 0 1 0 1.5h-12a.75.75 0 0 1-.75-.75ZM2.625 12a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0ZM7.5 12a.75.75 0 0 1 .75-.75h12a.75.75 0 0 1 0 1.5h-12A.75.75 0 0 1 7.5 12Zm-4.875 5.25a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Zm4.875 0a.75.75 0 0 1 .75-.75h12a.75.75 0 0 1 0 1.5h-12a.75.75 0 0 1-.75-.75Z" /></svg>Key takeaways</p>
+            <ul>{TLDR[slug].map((t) => <li key={t}>{t}</li>)}</ul>
+          </aside>
+        ) : null}
           {/* Tags (owner, 3 Dec 2026 Loom: "tags as well for the taxonomy"): each opens Insights searched for it. */}
           <ul className="art-tags" aria-label="Tags">
             <li><Link prefetch={false} href={`/writing/?q=${encodeURIComponent(p.category)}`}>{p.category}</Link></li>
@@ -106,16 +116,10 @@ export default async function Article({ params }) {
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0ZM12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" /></svg>{p.minutes} min read</span>
               </p>
             </div>
-            <ArticleTools title={p.title} url={`${SITE.url}/writing/${slug}/`} />
           </div>
         </header>
 
-        {TLDR[slug] ? (
-          <aside className="art-tldr" aria-labelledby="tldr-h">
-            <p className="art-tldr-h" id="tldr-h"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M0 0ZM2.625 6.75a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Zm4.875 0A.75.75 0 0 1 8.25 6h12a.75.75 0 0 1 0 1.5h-12a.75.75 0 0 1-.75-.75ZM2.625 12a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0ZM7.5 12a.75.75 0 0 1 .75-.75h12a.75.75 0 0 1 0 1.5h-12A.75.75 0 0 1 7.5 12Zm-4.875 5.25a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Zm4.875 0a.75.75 0 0 1 .75-.75h12a.75.75 0 0 1 0 1.5h-12a.75.75 0 0 1-.75-.75Z" /></svg>TL;DR</p>
-            <ul>{TLDR[slug].map((t) => <li key={t}>{t}</li>)}</ul>
-          </aside>
-        ) : null}
+
 
         <div className="case-hero art-cover">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -125,6 +129,7 @@ export default async function Article({ params }) {
         <div className="art-body">
           <ArticleBody blocks={shown} post={p} />
         </div>
+        <div className="art-bar"><ArticleTools title={p.title} url={`${SITE.url}/writing/${slug}/`} /></div>
         <ArticleView slug={slug} />
         <EndMark kind="article" date={fmt(p.published)} minutes={p.minutes} />
 

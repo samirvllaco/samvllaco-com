@@ -14,7 +14,8 @@ const SHOTS = {
 };
 export default function CostCalc() {
   const [type, setType] = useState("site");
-  const [pages, setPages] = useState(5);
+  const [counts, setCounts] = useState({ site: TYPES.site[1], app: TYPES.app[1] });
+  const pages = counts[type] ?? 1;
   const [brand, setBrand] = useState(false);
   const [build, setBuild] = useState(false);
   const label = type === "app" ? "Screens" : "Pages";
@@ -32,7 +33,7 @@ export default function CostCalc() {
         </fieldset>
         {/* Always in place: a landing page hides the slider but keeps its row, so the checkboxes and the picture never jump
             (layout shift audit, 2 Dec 2026). */}
-        <label className={`cc2-range${type === "landing" ? " is-off" : ""}`} aria-hidden={type === "landing" || undefined}><span>{label}: <b>{pages}</b></span><input type="range" min="1" max={type === "app" ? 40 : 20} value={pages} disabled={type === "landing"} onChange={(e) => setPages(+e.target.value)} /></label>
+        <label className={`cc2-range${type === "landing" ? " is-off" : ""}`} aria-hidden={type === "landing" || undefined}><span>{label}: <b>{pages}</b></span><input type="range" min="1" max={type === "app" ? 40 : 20} value={pages} disabled={type === "landing"} onChange={(e) => { const value = Number(e.target.value); setCounts((prev) => ({ ...prev, [type]: value })); }} /></label>
         <label className="cc2-chk"><input type="checkbox" checked={brand} onChange={(e) => setBrand(e.target.checked)} /> Logo and brand identity</label>
         <label className="cc2-chk"><input type="checkbox" checked={build} onChange={(e) => setBuild(e.target.checked)} /> Build it too (front end)</label>
       </div>
@@ -48,8 +49,8 @@ export default function CostCalc() {
       <div className="cc2-out" aria-live="polite">
         <p className="cc2-k">Estimated cost</p>
         <p className="cc2-price">{f(low)}<span> to {f(high)}</span></p>
-        <p className="cc2-w">About {weeks} {weeks === 1 ? "week" : "weeks"} of design work</p>
-        <p className="cc2-n">A rough guide, not a quote. Projects start at $5,000 and you get a fixed price in writing first.</p>
+        <p className="cc2-w">About {weeks} {weeks === 1 ? "week" : "weeks"} for the selected scope</p>
+        <p className="cc2-n">Includes {count} {type === "app" ? (count === 1 ? "screen" : "screens") : (count === 1 ? "page" : "pages")}{brand ? ", brand identity" : ""}{build ? " and front-end development" : ""}. Brand identity and development add time when selected. The {f(PROJECT_FROM)} project minimum applies.</p>
       </div>
     </div>
   );

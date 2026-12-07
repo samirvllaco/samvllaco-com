@@ -20,7 +20,7 @@ export default function ContactSwitch({ call, aside }) {
   const [intentReady, setIntentReady] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Monthly design membership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
+    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Monthly design membership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch", "eaa-audit": "EAA accessibility audit", "fix-sprint": "Accessibility fix sprint", "accessibility-monthly": "Managed accessibility" };
     const key = q.get("offer");
     const picked = Object.hasOwn(choices, key) ? choices[key] : null;
     if (picked) { setOffer(picked); setTab("message"); }
@@ -58,6 +58,7 @@ export default function ContactSwitch({ call, aside }) {
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
     <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`} data-intent-ready={intentReady ? "" : undefined}>
+      {offer ? <p className="fa-small" data-contact-offer="">Interested in <b>{offer}</b></p> : null}
       <div className="cs-switch" role="tablist" aria-label="How to reach me">
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`cs-tab-${id}`} aria-controls={`cs-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1} disabled={!intentReady}
@@ -85,7 +86,6 @@ export default function ContactSwitch({ call, aside }) {
           </div>
         ) : (
           <form className="fa-form" onSubmit={submit}>
-            {offer ? <p className="fa-small" data-contact-offer="">Interested in: <b>{offer}</b></p> : null}
             <div className="fa-grid">
               <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
               <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
@@ -113,7 +113,7 @@ export default function ContactSwitch({ call, aside }) {
             </div>
             <button type="submit" className="hero2-btn hero2-btn-primary fa-go" disabled={state === "sending"}><Swap on={state === "sending"} a="Send message" b="Sending" /></button>
             <div className="fa-note">
-              <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I reply by email. Please don’t include passwords or confidential information. <a href="/privacy/">How your information is used</a>.</p>
+              <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. I reply by email. Please don’t include passwords or confidential information. <a href="/privacy/#contact-data">How your information is used</a>.</p>
               <p className="fa-err" role="alert" id="contact-error">{err === "fallback" ? <>Your message didn&apos;t send. Email the same to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I&apos;ll reply from there.</> : err}</p>
               <p className="fa-err is-off" aria-hidden="true">Your message didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll reply from there.</p>
             </div>

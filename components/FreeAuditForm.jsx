@@ -39,11 +39,16 @@ export default function FreeAuditForm() {
   return (
     <form className="fa-form" onSubmit={submit}>
       <div className="fa-grid">
-        <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
-        <label className="fa-f"><span>Email <em>Required</em></span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required aria-required="true" maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "audit-error" : undefined} /></label>
-        <label className="fa-f"><span>Product or website address</span><input className="sx-input" name="url" inputMode="url" autoComplete="url" placeholder="yoursite.com or an App Store link" required maxLength={300} aria-invalid={err.startsWith("Add your product") || undefined} aria-describedby={err.startsWith("Add your product") ? "audit-error" : undefined} /></label>
-        <label className="fa-f"><span>What should I look at? <em>Optional</em></span><input className="sx-input" name="focus" placeholder="Checkout or onboarding" maxLength={200} /></label>
-        <label className="fa-f fa-wide"><span>Anything I should know? <em>Optional</em></span><textarea className="sx-input fa-ta" name="details" rows={5} placeholder="Who it's for, what's not working, links to screenshots or a Figma file" maxLength={2000} /></label>
+        <label className="fa-f"><span>Product or website address <em>Required</em></span><input className="sx-input" name="url" inputMode="url" autoComplete="url" placeholder="yoursite.com or an App Store link" required maxLength={300} aria-invalid={err.startsWith("Add your product") || undefined} aria-describedby={err.startsWith("Add your product") ? "audit-error" : undefined} /></label>
+        <label className="fa-f"><span>Email <em>Required</em></span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "audit-error" : undefined} /></label>
+        <details className="fa-wide contact-options">
+          <summary>Add context (optional)</summary>
+          <div className="fa-grid">
+            <label className="fa-f"><span>Name</span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
+            <label className="fa-f"><span>What should I look at?</span><input className="sx-input" name="focus" placeholder="Checkout or onboarding" maxLength={200} /></label>
+            <label className="fa-f fa-wide"><span>Anything else?</span><textarea className="sx-input fa-ta" name="details" rows={4} maxLength={2000} /></label>
+          </div>
+        </details>
         <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>
       </div>
       {/* The button never moves: a problem shows under it, not above it, and its label keeps one width. */}
@@ -51,7 +56,7 @@ export default function FreeAuditForm() {
       {/* One note cell under the button: the quiet line, or the problem in its place, in a box already as tall as the
           longest message, so nothing under the form moves when a problem shows (layout shift audit, 2 Dec 2026). */}
       <div className="fa-note">
-        <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. If you want the fixes done after, I&apos;ll tell you what it takes. <a href="/privacy/">How your information is used</a>.</p>
+        <p className={`fa-small${err ? " is-off" : ""}`}>No call needed. If you want the fixes done after, I&apos;ll tell you what it takes. <a href="/privacy/#contact-data">How your information is used</a>.</p>
         <p className="fa-err" role="alert" id="audit-error">{err === "fallback" ? <>Your request didn&apos;t send. Email the same to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I&apos;ll do the audit from there.</> : err}</p>
         <p className="fa-err is-off" aria-hidden="true">Your request didn&apos;t send. Email the same to <b>{EMAIL}</b> and I&apos;ll do the audit from there.</p>
       </div>

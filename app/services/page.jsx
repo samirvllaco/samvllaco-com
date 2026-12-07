@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Crumbs from "../../components/Crumbs";
 import CallIcon from "../../components/CallIcon";
-import { PUBLIC_SERVICES as SERVICES, svcHref } from "../../lib/services";
+import { GROUP_PAGES, PUBLIC_SERVICES as SERVICES, SERVICE_PATHS, SERVICES as SERVICE_CATALOG, svcHref } from "../../lib/services";
 import { EMAIL } from "../../lib/site";
 import { WORK } from "../../lib/work";
 import WorkCarousel from "../../components/WorkCarousel";
@@ -34,6 +34,13 @@ const DELIVERABLES = {
   "mvp-build": "A scoped front-end MVP with agreed integrations",
 };
 
+const coreRoutes = new Set(SERVICES.flatMap((group) => group.items.map((item) => svcHref(item.id).split("#")[0])));
+const serviceNames = Object.fromEntries(SERVICE_CATALOG.flatMap((group) => group.items.map((item) => [item.id, item.name])));
+const specialistRoutes = SERVICE_PATHS.filter((href) => !coreRoutes.has(href)).map((href) => {
+  const id = href.split("/")[2];
+  return { href, name: GROUP_PAGES[id]?.name ?? serviceNames[id] };
+});
+
 export default function Services() {
   return (
     <div className="wrap page svc">
@@ -49,7 +56,7 @@ export default function Services() {
           <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
           <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Get a free UX review</Link>
         </div>
-        <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Explore design membership</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
+        <p className="fa-small"><Link prefetch={false} href="#service-directory">Browse all services</Link> · <Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Explore design membership</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
       </header>
       {/* The category cards below already use the glass panes and slab, so these two take tool pictures (a picture is never shown twice on one page, owner 6 Dec 2026). */}
       <Solutions art={{ "saas-product-design": "/tools/thumb/contrast-checker-spectral.svg?v=1", "website-development": "/tools/thumb/slop-score-spectral.svg?v=1" }} />
@@ -98,6 +105,14 @@ export default function Services() {
           </ul>
         </section>
       ))}
+      <section className="sv-sec svc-directory" id="service-directory" aria-labelledby="svc-directory-h">
+        <h2 id="svc-directory-h">Browse all <span className="t2">services</span></h2>
+        <p>Start with a core service or explore a specialist option for your project.</p>
+        <ul className="case-services">
+          {SERVICES.flatMap((group) => group.items).map((item) => <li key={item.id}><Link prefetch={false} href={svcHref(item.id)}>{item.name}</Link></li>)}
+          {specialistRoutes.map((item) => <li key={item.href}><Link prefetch={false} href={item.href}>{item.name}</Link></li>)}
+        </ul>
+      </section>
       <section className="svc-start" aria-labelledby="svc-start-h">
         <div>
           <h2 id="svc-start-h">Not sure what to start with?</h2>

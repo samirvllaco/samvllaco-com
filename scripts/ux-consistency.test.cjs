@@ -68,7 +68,9 @@ test("approved engagement options are public and share the existing price source
   assert.ok(card.includes("MONTHLY_FROM"));
   assert.doesNotMatch(card, /TRIAL_WEEK|PROJECT_FROM|TRIAL_REFUND_PCT/);
   assert.match(card, /href="\/book\/\?offer=monthly"/);
-  assert.doesNotMatch(pricing, /reviews|Loom|trial week|fixed-scope/i);
+  assert.match(pricing, /import \{ LADDER \} from/);
+  for (const key of ["trial", "project", "monthly"]) assert.ok(pricing.includes(`["${key}"`));
+  assert.doesNotMatch(pricing, /\$[0-9]/);
   assert.match(pricing, /<Engagements standalone/);
   assert.doesNotMatch(read("public/_redirects"), /^\/pricing\/?\s+\/book\//m);
   assert.match(read("app/sitemap.js"), /"\/pricing\/"/);
@@ -82,7 +84,7 @@ test("inquiries preserve context, accessible errors and confirmed success", () =
     assert.match(ui, /err\.startsWith\("Email needs"\)/);
     assert.match(ui, /aria-describedby/);
     assert.ok(ui.includes('if (r.ok && j.ok) { conversion("' + event + '")'));
-    assert.match(ui, /href="\/privacy\/"/);
+    assert.match(ui, /href="\/privacy\/#contact-data"/);
   }
 });
 test("aggregate conversion payloads exclude personal information and honor privacy signals", () => {
@@ -515,4 +517,29 @@ test("global reveal observer ignores unrelated text mutations and cancels queued
   assert.match(reveal, /if \(!pending.size \|\| scanFrame\) return/);
   assert.match(reveal, /node => node.isConnected/);
   assert.match(reveal, /cancelAnimationFrame\(scanFrame\); pending.clear\(\)/);
+});
+
+
+test("generated link text and controls pass separately on both theme surfaces", async () => {
+  const { contrastRatio, contrastColor, contrastingInk, normalizeHex } = await import("../lib/color-contrast.mjs");
+  assert.equal(normalizeHex("#abc"), "#AABBCC");
+  assert.equal(normalizeHex("888xyz"), null);
+  assert.ok(contrastRatio("#949494", "#FFFFFF") < 4.5);
+  for (const theme of [["#FFFFFF", "#F8FAFC"], ["#0E0E10", "#18181B"]]) {
+    for (const accent of ["#949494", "#FFFF00", "#000000", "#FFFFFF", "#2563EB", "#777777"]) {
+      for (const threshold of [3, 4.5]) {
+        const result = contrastColor(accent, theme, threshold);
+        assert.ok(theme.every((surface) => contrastRatio(result, surface) >= threshold), `${accent} on ${theme.join(", ")} at ${threshold}:1`);
+      }
+      assert.ok(contrastRatio(contrastingInk(accent), accent) >= 4.5);
+    }
+  }
+});
+
+test("scanner submits only after verification and offers a visible recovery path", () => {
+  const scanner = read("components/slop/SlopScan.jsx");
+  assert.match(scanner, /if \(!verificationReady\) return/);
+  assert.match(scanner, /disabled=\{!status\?\.ready \|\| !verificationReady\}/);
+  assert.match(scanner, /Retry verification/);
+  assert.match(scanner, /state === "ready" && Boolean\(ts.token\)/);
 });

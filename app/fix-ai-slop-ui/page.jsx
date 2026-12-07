@@ -164,14 +164,14 @@ export default function Ebook() {
 
       <header className="eb-hero" data-bg="#0e0e10">
         <div className="eb-copy">
-          <p className="eb-sale"><b>25% OFF</b><span><s aria-label={`was ${WAS}`}>{WAS}</s> now {PRICE}</span></p>
-          <p className="eb-kick">Designed, not generated.</p>
-          <h1 className="eb-h1"><span className="eb-27">27 copy-paste prompts</span> to fix <span className="t2">AI slop UI</span></h1>
-          <p className="eb-sub">You built it fast. It works. Then you open it next to a real product and something feels off: the purple gradient, the three little cards, the glow. Visitors notice it <em className="scr">before they read a word.</em> These prompts fix that, one step at a time, without rebuilding anything.</p>
+          <h1 className="eb-h1">27 copy-paste prompts <span className="t2">to fix AI slop UI</span></h1>
+          <p className="eb-sub">Fix the typography, spacing and awkward states in your AI-built app, one prompt at a time. Includes a DESIGN.md rules file.</p>
           <div className="btn-row">
-            <Buy label={<>Get the book for <span className="eb-pill"><s aria-label={`was ${WAS}`}>{WAS}</s> {PRICE}</span></>} />
+            <Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} />
             <a className="hero2-btn hero2-btn-light" href="#inside">Peek inside</a>
           </div>
+          <p className="fa-small"><a href="#options">Compare paid reviews</a></p>
+          <p className="eb-sale"><b>25% OFF</b><span><s aria-label={`was ${WAS}`}>{WAS}</s> now {PRICE}</span></p>
           <HeroReviews className="hr-left" services />
           <p className="pn-trust eb-guar"><span className="pn-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M0 0ZM12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" /></svg></span><span><b>Money-back guarantee.</b> Not happy with the book? Full refund, no questions.</span></p>
           <ul className="eb-ticks eb-ico">
@@ -184,7 +184,7 @@ export default function Ebook() {
         <div className="eb-cover eb-stage">
           {/* Only the book (owner, 28 Nov 2026: "keep only the book"); the before and after shots are gone from the hero. */}
           {/* The 3D book (owner, 28 Nov 2026, after spectup.com): still on load, turns toward the pointer */}
-          <Book3D className="eb-b3" still eager src="/ebook/cover.webp?v=3" srcSet="/ebook/cover-520.webp?v=3 520w, /ebook/cover.webp?v=3 936w" sizes="(max-width: 720px) 220px, 340px" alt="Cover of 27 Copy-Paste Prompts to Fix AI Slop UI" />
+          <Book3D className="eb-b3" still eager src="/ebook/cover.webp?v=3" srcSet="/ebook/cover-520.webp?v=3 520w, /ebook/cover.webp?v=3 936w" sizes="(max-width: 720px) 180px, 340px" alt="Cover of 27 Copy-Paste Prompts to Fix AI Slop UI" />
         </div>
       </header>
 
@@ -491,7 +491,7 @@ export default function Ebook() {
       <section className="eb-sec eb-pk eb-band" id="options" aria-labelledby="eb-pk-h">
         <p className="eb-eyebrow">Pricing</p>
         <h2 id="eb-pk-h">Pick what <span className="t2">fits you</span></h2>
-        <p className="eb-why-lede">Some founders want to fix it on their own. Others want a senior designer to look at their product and say honestly what works and what doesn't. Either way, you can start fixing today.</p>
+        <p className="eb-why-lede">Use the book on your own, get a recorded review of your biggest UX issues, or ask for a full review with branding and custom prompts. Both reviews include the book and check out on Whop.</p>
         <div className="eb-pk-grid">
           <article className="eb-pk-card is-main dark-island">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -507,7 +507,7 @@ export default function Ebook() {
             <Buy label={<>Get the book for <span className="eb-pill">{PRICE}</span></>} />
             <p className="eb-pk-small">One-time purchase. Downloadable files you can keep and reuse.</p>
           </article>
-          <article className="eb-pk-card dark-island">
+          <article className="eb-pk-card dark-island" id="focused-review">
             <div className="eb-pk-me">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/me/ai/ai5-128.webp?v=1" width="128" height="128" alt="Sam Vllaco" loading="lazy" />
@@ -526,7 +526,7 @@ export default function Ebook() {
             <a className="hero2-btn hero2-btn-light" href={PERSONAL_REVIEW_URL} target="_blank" rel="noopener">Get my review</a>
             <p className="eb-pk-small">Your Loom arrives in under 12 hours. Full refund if it does not help.</p>
           </article>
-          <article className="eb-pk-card dark-island">
+          <article className="eb-pk-card dark-island" id="all-inclusive-review">
             <div className="eb-pk-me">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/me/ai/ai5-128.webp?v=1" width="128" height="128" alt="Sam Vllaco" loading="lazy" />

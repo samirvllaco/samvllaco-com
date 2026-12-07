@@ -36,7 +36,8 @@ export default async function HirePage({ params }) {
     <TopicPage
       crumbs={[{ name: "AI-built app design fix", href: "/services/ai-app-design-fix/" }, { name: `${t.tool} designer`, href: url }]}
       a={`Hire a ${t.tool} designer`} b="without a rebuild" lede={t.lede} schema={schema}
-      primary={{ href: "/book/", label: "Start a project", call: true }} secondary={{ href: "/free-audit/", label: "Get a free UX audit" }}
+      example={<p className="fa-small">The handoff includes rules for {t.tool}. <a href={t.article[0]}>See the rules in my {t.tool} guide</a>.</p>}
+      primary={{ href: "/book/", label: "Discuss a redesign", call: true }} secondary={{ href: "/fix-ai-slop-ui/#options", label: "Compare paid reviews" }}
       points={{ a: `What changes in a ${t.tool} app`, b: "and what stays", items: t.points }}
       steps={{ a: "Three ways", b: "to start", items: [
         { t: "Fix it yourself", d: `Use the prompts in my ${t.tool} guide and check the result with the free AI slop checker.` },

@@ -92,6 +92,27 @@ export default function WorkGrid({ cap = false, feat = null }) {
   const grid = useRef(null);
   const [device, setDevice] = useState("all");
   const [look, setLook] = useState("all");
+  const [filtersLoaded, setFiltersLoaded] = useState(false);
+  useEffect(() => {
+    if (cap) return;
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+    const savedDevice = params.get("device");
+    const savedLook = params.get("look");
+    if (TABS.some((item) => item.id === category)) setTab(category);
+    if (savedDevice === "desktop" || savedDevice === "mobile") setDevice(savedDevice);
+    if (savedLook === "light" || savedLook === "dark") setLook(savedLook);
+    setFiltersLoaded(true);
+  }, [cap]);
+  useEffect(() => {
+    if (!filtersLoaded || cap) return;
+    const url = new URL(window.location.href);
+    for (const [key, value] of [["category", tab], ["device", device], ["look", look]]) {
+      if (value === "all") url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }, [cap, filtersLoaded, tab, device, look]);
   // One filter bar instead of the panel (owner, 4 Dec 2026: "do the after version"; replaces the open panel of 28 Nov and
   // its folded phone version of 2 Dec): the same stuck bar as Insights and Resources, counts in a small tile.
   const refs = useRef({});
@@ -230,14 +251,20 @@ export default function WorkGrid({ cap = false, feat = null }) {
         <p className="sr-only" aria-live="polite">{resultCount} {resultCount === 1 ? "project" : "projects"}</p>
       </div>
       ) : null}
-      {showFeat ? <FeatCard w={featW} feat={feat} /> : null}
       <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${TABS.findIndex((t) => t.id === tab)}`} className="work-panel" key={device === "mobile" && items.length && items.every((w) => PHONE_APPS[w.slug]) ? "phones" : device === "desktop" && items.length ? "desks" : "grid"}>
+        {showFeat ? <FeatCard w={featW} feat={feat} /> : null}
         {items.length === 0 && !showFeat ? (
           <div className="work-empty">
             <p>No projects match these filters.</p>
+            {device !== "all" || look !== "all" ? (
+              <button type="button" className="hero2-btn hero2-btn-light" onClick={() => {
+                pick(() => { setDevice("all"); setLook("all"); });
+                requestAnimationFrame(() => refs.current[tab]?.focus({ preventScroll: true }));
+              }}>Keep category, clear device and look</button>
+            ) : null}
             <button type="button" className="hero2-btn hero2-btn-light" onClick={resetFilters}>Clear filters</button>
           </div>
-        ) : device === "mobile" && items.every((w) => PHONE_APPS[w.slug]) ? (
+        ) : items.length === 0 ? null : device === "mobile" && items.every((w) => PHONE_APPS[w.slug]) ? (
           <PhoneApps items={items} />
         ) : device === "desktop" ? (
           <PhoneApps items={items} desk />

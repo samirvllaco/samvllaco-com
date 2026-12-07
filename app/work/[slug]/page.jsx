@@ -19,7 +19,7 @@ import { WORK, WORK_SAMPLES } from "../../../lib/work";
 import { SeenMarker } from "../../../components/Seen";
 import CaseAside from "../../../components/CaseAside";
 import CaseFab from "../../../components/CaseFab";
-import { STUDIES } from "../../../lib/work-studies";
+import { GALLERY_SUMMARIES, STUDIES } from "../../../lib/work-studies";
 import { EMAIL, SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
 import JsonLd from "../../../components/JsonLd";
@@ -110,6 +110,7 @@ export default function CaseStudy({ params }) {
   const w = i >= 0 ? WORK[i] : WORK_SAMPLES.find((x) => x.slug === params.slug);
   if (!w) notFound();
   const st = STUDIES[w.slug];
+  const summary = GALLERY_SUMMARIES[w.slug];
   const designOutcome = st?.glance?.find(g => g.label === "Outcome")?.text;
   // Industry pages that list this case study (interlinking, 28 Nov 2026): only real matches from lib/industries.js.
   const inds = INDUSTRIES.filter((x) => x.work.includes(w.slug));
@@ -224,6 +225,13 @@ export default function CaseStudy({ params }) {
                 ))}
               </dl>
             )
+          ) : summary ? (
+            <>
+              <dl className="case-facts case-glance-head">
+                {[summary[0], ["My role", w.role], ...summary.slice(1)].map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
+              </dl>
+              {w.screens?.length ? <div className="btn-row case-cta-row"><a className="hero2-btn hero2-btn-light" href="#screens">See the screens</a></div> : null}
+            </>
           ) : (
             <dl className="case-meta">
               <div><dt>Role</dt><dd>{w.role}</dd></div>

@@ -1,5 +1,12 @@
 # Conversion changelog
 
+## 2026-12-07 Complete public UX audit fixes
+
+- Changed: wait for scan verification and provide a recovery action. Validate generated text and control colors separately, label hex fields, and remove the bottom viewport blur. Put the book offer first on phones, separate accessibility audit and sprint terms, expose distinct review tiers, and move required audit fields up.
+- Changed: make the full service catalogue reachable, preserve Work filters across navigation, clarify outcomes on short case studies, compare approved prices, and improve entry points for long articles, glossary terms, dashboard layouts and remote collaboration.
+- Finding: observed browser behavior and content hierarchy across 218 public routes. Anonymous conversion counts were unavailable, so expected improvements are hypotheses.
+- Evaluate over 30 days using scan completions, free-audit requests, pricing and review-tier clicks, qualified inquiries and confirmed bookings where those events are available.
+
 ## 2026-12-07 Clear project filters, counts and signup paths
 - Changed: the featured Library UX case study now appears when its tags match the selected work filters, and filter counts include it; the Resources intro explains its 64 free curated picks plus four links to Sam's own tools and resources; the About time card now reflects Tirana; the free audit form labels email as required and uses a shorter focus prompt; removed the second newsletter signup at the bottom of Insights, keeping the in-list signup.
 - Finding: these were observed usability and consistency issues during a public page review. Analytics were not available through a connected analytics tool in this session, so no conversion change is claimed.

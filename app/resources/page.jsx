@@ -3,7 +3,7 @@ import PageHead from "../../components/PageHead";
 import CallIcon from "../../components/CallIcon";
 import JsonLd from "../../components/JsonLd";
 import { ARTICLES, SITE, articleLink } from "../../lib/site";
-import { RESOURCES } from "../../lib/resources";
+import { RESOURCES, RESOURCE_MENU } from "../../lib/resources";
 import { share, PERSON_ID } from "../../lib/seo";
 import DirGrid from "../../components/DirGrid";
 import DirSuggest from "../../components/DirSuggest";
@@ -34,10 +34,12 @@ export default function Resources() {
       <JsonLd data={schema} />
       {/* Same head and search panel as Insights (owner, 3 Dec 2026: "insights hero and search looks great, make sure
           resources does the same, currently it clips things"): PageHead left, then the directory's bar as the panel. */}
-      <PageHead left crumb="Resources" href="/resources/" a={`${DIR.length} free design resources`} b="I use on client work" lede="The list has 64 free picks from other makers, plus four of my own tools and resources at the top. Search by name or browse a category." />
+      <PageHead left crumb="Resources" href="/resources/" a={`${DIR.length} free design resources`} b="I use on client work" lede={`The library has ${DIR.length} curated picks and ${RESOURCE_MENU.length} resources I make myself. Browse by category or search by name.`}>
+        <p className="fa-small"><Link prefetch={false} href="#resource-library">Browse the resource library</Link> · <Link prefetch={false} href="/tools/">Run a free design tool</Link></p>
+      </PageHead>
 
       {/* Design resource directory (owner, 30 Nov 2026: "resources can be like this so that we earn from SEO"). */}
-      <section className="sv-sec dir-sec rs-dir" aria-label="Design resources">
+      <section className="sv-sec dir-sec rs-dir" id="resource-library" aria-label="Design resources">
         <DirGrid />
         <DirSuggest />
       </section>

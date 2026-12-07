@@ -33,11 +33,11 @@ export default async function TermPage({ params }) {
     <TopicPage
       crumbs={[{ name: "Glossary", href: "/glossary/" }, { name: t.term, href: url }]}
       a={t.term} b="in UI/UX design" lede={t.def} schema={schema}
-      primary={{ href: "/free-audit/", label: "Get a free UX audit", call: true }} secondary={{ href: "/glossary/", label: "All terms" }}
+      primary={{ href: "#tp-points-h", label: "See an example" }} secondary={{ href: "/glossary/", label: "All terms" }}
       points={{ a: "What it is", b: "and how to use it", items: [["Why it matters", t.why], ["An example", t.example], ["The rule I use", t.rule]] }}
       faq={[
         { q: `What does ${low} mean?`, a: `${t.def} ${t.why}` },
-        { q: `Where can I learn more about ${low}?`, a: `${t.links.map(([h, n]) => `[${n}](${h})`).join(" and ")} ${t.links.length > 1 ? "go" : "goes"} deeper. The [full glossary](/glossary/) has ${GLOSSARY.length} more terms.` },
+        { q: `Where can I learn more about ${low}?`, a: `${t.links.map(([h, n]) => `[${n}](${h})`).join(" and ")} ${t.links.length > 1 ? "go" : "goes"} deeper. The [full glossary](/glossary/) has ${GLOSSARY.length - 1} more terms.` },
       ]}
       faqB={`about ${low}`}
       end={{ a: "Not sure your product", b: "gets this right?", p: "Send me your site or app. I look at it myself and reply with a Loom of what I would change first.", links: t.links, cta: { href: "/free-audit/", label: "Get a free UX audit" } }}
