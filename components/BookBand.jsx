@@ -53,7 +53,7 @@ export default function BookBand() {
         <p>Prefer not to use the embedded calendar? <a href="/book/?contact=message">Send a message instead</a> or <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">open the calendar directly<span className="sr-only"> (opens in a new tab)</span></a>.</p>
       </header>
       <div className="book-cal">
-        <CalFrame src={`${BOOKING_URL}?embed=true&theme=dark&layout=month_view&ui.color-scheme=dark`} />
+        <CalFrame accessibleDirect src={`${BOOKING_URL}?embed=true&theme=dark&layout=month_view&ui.color-scheme=dark`} />
       </div>
       <BookAlt />
     </section>
