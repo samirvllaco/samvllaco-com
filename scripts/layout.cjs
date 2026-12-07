@@ -204,10 +204,18 @@ function check(vw) {
     const a = edges(prev), b = edges(sb);
     if (b.rt < a.rb - 2) continue; // overlapping (sticky)
     const g = Math.round(b.top - a.bottom);
-    // Homepage and service pages intentionally use a half section gap between selected adjacent blocks.
-    const halfGap = (prev.closest(".home-rhythm") && sb.closest(".home-rhythm")) ||
-      (prev.matches(".svc-group.band-light") && sb.matches(".svc-start"));
-    const wantGap = halfGap ? Math.round(S / 2) : S;
+    // Only documented half-interval transitions are exempt from the standard section gap.
+    const inHome = !!prev.closest(".home-rhythm") && !!sb.closest(".home-rhythm");
+    const homeHalfGap = inHome && (
+      (prev.matches("#work") && sb.matches(".fixes")) ||
+      (prev.matches(".fixes") && sb.matches("#reviews")) ||
+      (prev.matches(".review-timezone-wrap") && sb.matches("#engagements")) ||
+      (prev.matches(".bx-soft") && sb.matches(".hres")) ||
+      (prev.matches("#how") && sb.matches(".bx-sec")) ||
+      (prev.matches(".hres") && sb.matches("#faq"))
+    );
+    const serviceHalfGap = prev.matches(".svc-group.band-light") && sb.matches(".svc-start");
+    const wantGap = homeHalfGap || serviceHalfGap ? Math.round(S / 2) : S;
     if (Math.abs(g - wantGap) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${wantGap})`);
   }
   // clip   forms are never clipped (owner, 1 Dec 2026: "dont clip forms"): no field sits inside a container that
