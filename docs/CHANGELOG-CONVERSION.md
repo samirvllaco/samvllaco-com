@@ -96,4 +96,4 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 
 ## 2026-12-07 Home bento: Code cell replaces Before & after, Clients removed
 - Change: the Before & after slider cell is now a Code cell with the Design card as a real form (states, measured gaps, spec line). The Clients cell is gone and Next step spans both rows on desktop.
-- Expected outcome: shows that the design ships as working code. Judged by `cta_click` and `contact_start` share of home visits over 30 days after deploy against the 30 days before; the analytics window covers only the days since page paths were recorded, so a per-page comparison may not be possible.
+- Expected outcome: shows that the design ships as working code. Judged by `booking_started` and `contact_submitted` counts relative to `site_page_viewed` on the home page over 30 days after deploy against the 30 days before; the analytics window covers only the days since page paths were recorded, so a per-page comparison may not be possible.
