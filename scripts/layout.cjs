@@ -266,19 +266,40 @@ function check(vw) {
       const p = await ctx.newPage();
       try { await p.goto(BASE + u, { waitUntil: "networkidle", timeout: 30000 }); } catch { await p.close(); continue; }
       await p.evaluate(async () => {
+  const list = process.argv.slice(2).length ? process.argv.slice(2) : pages();
+  const b = await chromium.launch();
+  let total = 0;
+  for (const vw of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const ctx = await b.newContext({ viewport: vw, reducedMotion: "reduce" });
+    const p = await ctx.newPage();
+    for (let i = 0; i < list.length; i++) {
+      const u = list[i];
+      try {
+        await p.goto(BASE + u, { waitUntil: "domcontentloaded", timeout: 15000 });
+      } catch (e) {
+        console.log(`${vw.width} ${u}  route failed to load: ${e.message}`);
+        total++;
+        continue;
+      }
+      await p.evaluate(async () => {
         document.documentElement.classList.add("is-live");
-        for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); }
+        for (let y = 0; y < document.body.scrollHeight; y += 700) {
+          scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 20));
+        }
         scrollTo(0, 0);
         const st = document.createElement("style");
         st.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}[data-reveal]{transform:none!important;scale:none!important;translate:none!important;opacity:1!important}";
         document.head.appendChild(st);
-        document.querySelectorAll("[data-reveal], .is-shown, .rv").forEach((e) => { e.style.transform = "none"; e.style.translate = "none"; e.style.scale = "none"; });
-        await new Promise((r) => setTimeout(r, 400));
+        document.querySelectorAll("[data-reveal], .is-shown, .rv").forEach((e) => {
+          e.style.transform = "none"; e.style.translate = "none"; e.style.scale = "none";
+        });
+        await new Promise((r) => setTimeout(r, 120));
       });
       const bad = await p.evaluate(check, vw.width);
       for (const x of bad) console.log(`${vw.width} ${u}  ${x}`);
       total += bad.length;
-      await p.close();
+      if ((i + 1) % 20 === 0 || i + 1 === list.length) console.log(`Spacing audit ${vw.width}px: ${i + 1}/${list.length} routes`);
     }
     await ctx.close();
   }
