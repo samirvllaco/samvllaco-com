@@ -11,10 +11,15 @@ import MobileMenu from "./MobileMenu";
 import { MAIN_NAV } from "../lib/nav";
 import Roll from "./Roll";
 import NavGlow from "./NavGlow";
+import { WORK } from "../lib/work";
 
 // Short nav (owner, 27 Nov 2026: "some items can be only on footer, nav can have a direct link to insights"): Services,
 // Work, Insights, Resources (a menu, owner 28 Nov 2026) and About; the button starts a project.
 const NAV = MAIN_NAV.filter((n) => !n.menu);
+// Phone menu carousel (owner, 7 Dec 2026: "on navigation show carousel of projects for ux"): the UX case studies from WORK,
+// only what the card needs, so the menu does not carry the long case study text.
+const MENU_WORK = WORK.filter((w) => !w.tags.includes("Social media")).slice(0, 8)
+  .map((w) => ({ slug: w.slug, title: w.title, tag: w.tags[0], img: w.small, w: w.smallW, h: Math.round((w.smallW * w.h) / w.w) }));
 
 export default function Header() {
   return (
@@ -53,7 +58,7 @@ export default function Header() {
         <div className="head-end">
           <SoundToggle />
           <HeadCta />
-          <MobileMenu />
+          <MobileMenu projects={MENU_WORK} />
         </div>
       </div>
     </header>

@@ -41,7 +41,7 @@ const LINKS = [
 ];
 
 // Hamburger menu for phones and small tablets. The desktop nav is hidden at the same width.
-export default function MobileMenu() {
+export default function MobileMenu({ projects = [] }) {
   const [open, setOpen] = useState(false);
   const path = usePathname() || "";
   const btn = useRef(null);
@@ -162,6 +162,23 @@ export default function MobileMenu() {
               })}
             </ul>
           </nav>
+          {projects.length ? (
+            <div className="mm-work">
+              <div className="mm-work-head"><span>UX case studies</span><Link prefetch={false} href="/work/" onClick={() => setOpen(false)}>All work</Link></div>
+              <ul data-drag aria-label="UX case studies">
+                {projects.map((w) => (
+                  <li key={w.slug}>
+                    <Link prefetch={false} href={`/work/${w.slug}/`} onClick={() => setOpen(false)}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={w.img} width={w.w} height={w.h} alt="" loading="lazy" decoding="async" draggable="false" />
+                      <b>{w.title}</b>
+                      <em>{w.tag}</em>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <div className="mm-cta">
             {onBook
               ? <a className="hero2-btn hero2-btn-primary" href={BOOK_URL} target="_blank" rel="noopener">Buy the e-book for $12.99</a>

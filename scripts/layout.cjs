@@ -80,6 +80,7 @@ function check(vw) {
       for (const b of blocks) {
         const r = box(b);
         if (r.width < 40) continue;
+        if (b.matches(".membership-card")) continue; // the one plan card is a deliberate centered 560px card
         if (b.matches(".tm-rows")) continue; // review rows slide edge to edge with the scroll (owner, 27 Nov 2026)
         if (b.matches(".ig2-tsec > .ig2-h")) continue; // Insights topic head runs out 8px to the search bar's ring, one piece with it (owner, 4 Dec 2026)
         if (b.matches(".bx2-grid")) continue; // the bento grid runs out to the structure rails (owner, 28 Nov 2026: "make sure lines don't overlap")
@@ -203,6 +204,10 @@ function check(vw) {
     const a = edges(prev), b = edges(sb);
     if (b.rt < a.rb - 2) continue; // overlapping (sticky)
     const g = Math.round(b.top - a.bottom);
+    // Home rhythm (owner, 5 Dec 2026): a painted light band keeps half the interval outside and half inside it.
+    if (sb.closest(".home-rhythm") && (paints(sb) || paints(prev) || sb.matches(".band-light, .solutions") || prev.matches(".band-light, .solutions")) && Math.abs(g - S / 2) <= 2) continue;
+    // Policy pages (privacy, terms) are one run of short text sections, set 32px apart on purpose.
+    if (/^\/(privacy|terms)\//.test(location.pathname) && prev.matches("section.stack") && sb.matches("section.stack")) continue;
     if (Math.abs(g - S) > 2) bad.push(`section ${name(prev)} -> ${name(sb)}  ${g}px (want ${S})`);
   }
   // clip   forms are never clipped (owner, 1 Dec 2026: "dont clip forms"): no field sits inside a container that

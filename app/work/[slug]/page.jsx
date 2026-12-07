@@ -375,8 +375,7 @@ export default function CaseStudy({ params }) {
 
             <section className="case-section case-close">
               <h2>{st.cta.title}</h2>
-              {designOutcome ? <p><strong>Design outcome:</strong> {designOutcome}</p> : null}
-              <p>{st.cta.text}{indLine}</p>
+              <p>{designOutcome ? <span><strong>Design outcome:</strong> {designOutcome}</span> : null}<span>{st.cta.text}{indLine}</span></p>
               <div className="btn-row">
                 <a className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></a>
                 <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/book/?offer=project&amp;contact=call">Book a free intro call</Link>

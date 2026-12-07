@@ -526,7 +526,7 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .case-more { padding-top: 48px; border-top: 1px solid var(--line); padding-bottom: 48px; border-bottom: 1px solid var(--line); margin-bottom: 48px; } /* closing hairline after More work: owner, 30 Nov 2026 */
 .case-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .case-more-head a:not(.ig-see) { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
-.case-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.case-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .case-overview { grid-template-columns: minmax(0, 1fr); } .case-section { margin-top: 64px; } }
 @media (max-width: 620px) { .case-more-grid { grid-template-columns: minmax(0, 1fr); } .case-shots { gap: 40px; } }
 
@@ -7371,7 +7371,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 
 /* More work on a case study: the three projects sit in one row on wide screens (owner, 29 Nov 2026), two on tablets,
    one on phones. */
-:root:root .case-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+:root:root .case-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1024px) { :root:root .case-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { :root:root .case-more-grid { grid-template-columns: minmax(0, 1fr); } }
 
@@ -7871,7 +7871,7 @@ dialog.sz.is-zoomed .sz-stage { touch-action: none; }
 .dir-other { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .dir-other a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); }
 /* Ebook numbers row (owner, 30 Nov 2026): four equal tiles, big number, short label. */
-.eb-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.eb-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .eb-stats li { display: grid; gap: 8px; padding: 24px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: center; }
 .eb-stats b { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; color: var(--text); }
 .eb-stats li > span { color: var(--muted); font-size: .9375rem; }
@@ -8230,17 +8230,17 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 .ig-more { display: flex; justify-content: center; margin-top: 32px; }
 /* /writing/ and /resources/ rhythm (layout check, 30 Nov 2026): title to lede 12, head to chips 40 (32 on phones),
    grid to Show all 40 (32), sections 96 apart (56 on phones), card grids 20 apart. */
-:root:root .ig-news h2 + p, :root:root .dir-sec > h2 + p { margin-top: 12px !important; }
+:root:root .ig-news h2 + p, :root:root .dir-sec > h2 + p { margin-top: var(--gap-intro) !important; }
 :root:root .ig-chips { margin-top: 16px; }
 :root:root .ig-more { margin-top: 16px; }
 :root:root .ig-all { margin-top: 48px; padding-top: 48px; }
-:root:root .dir-grid { gap: 20px; }
+:root:root .dir-grid { gap: 16px; }
 @media (max-width: 620px) {
   :root:root .ig-chips, :root:root .ig-more { margin-top: 8px; }
   :root:root .ig-all { margin-top: 24px; padding-top: 32px; }
   :root:root .ig-news { margin-top: 56px; gap: 20px; }
 }
-:root:root .dir-suggest h2 + p { margin-top: 12px !important; }
+:root:root .dir-suggest h2 + p { margin-top: var(--gap-intro) !important; }
 /* Screen viewer never crops (owner, 30 Nov 2026: "when I click on portfolio it zooms in and crops the bottom part"):
    the stage has one definite row, so the screen's max-height: 100% holds and a tall slide fits whole at 100%. */
 :root:root .sz-stage { grid-template-rows: minmax(0, 1fr); padding-block: 16px; }
@@ -12660,7 +12660,7 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 .market-city-grid a { min-height:44px; display:inline-flex; align-items:center; }
 .market-copy { display:grid; gap:16px; }
 .market-copy > :is(h2,h3,p) { margin:0; }
-.market-copy > h3 { margin-top:8px; font-weight:500; }
+.market-copy > h3 { margin-top:0; font-weight:500; }
 @media(max-width:1024px){.market-city-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:767px){.market-city-grid{grid-template-columns:minmax(0,1fr);}.market-city-grid li{padding:16px;}}
 
@@ -12733,3 +12733,42 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   .dp2-title::after { content: ""; position: absolute; inset: -8px 0; }
   .contact-reel-pause::after { content: ""; position: absolute; inset: -6px; }
 }
+
+/* Spacing consistency pass (owner, 7 Dec 2026: "everything consistent"): the layout check is the standard.
+   Title to lede is 8px, intro to content is --gap-title, a closing panel keeps --gap-content to its button row. */
+:root:root:root:root .case-close { gap: var(--gap-intro); }
+:root:root:root:root .case-close > h2 + p { margin: 0 !important; }
+:root:root:root:root .case-close p span { display: block; }
+:root:root:root:root .case-close p span + span { margin-top: 12px; }
+:root:root:root:root .case-close > .btn-row { margin-top: calc(var(--gap-content) - var(--gap-intro)); }
+:root:root:root:root .eb .eb-risk-card { gap: var(--gap-intro); }
+:root:root:root:root .eb .eb-risk-card > h2 + p { margin-top: 0 !important; }
+:root:root:root:root .eb-stats-sec > h2 { margin-bottom: var(--gap-title); }
+:root:root:root:root .sv-sec.market-copy { gap: 16px; }
+:root:root:root:root .sv-sec.market-copy > :is(h2, h3, p) { margin: 0 !important; }
+:root:root:root:root .sv-sec.market-copy > h2 + p { margin-top: calc(var(--gap-intro) - 16px) !important; }
+:root:root:root:root .sv-sec.market-copy > h3 { margin-top: calc(var(--gap-title) - 16px) !important; }
+:root:root:root:root .sv-sec.market-copy > p + p { margin-top: calc(var(--gap-title) - 16px) !important; }
+:root:root:root:root .tl-page section.stack > p + .btn-row { margin-top: var(--gap-content) !important; }
+:root:root:root:root .sv-sec > h2:has(+ .market-copy) { margin-bottom: var(--gap-title); }
+:root:root:root:root .membership-card h2 + .engagement-fit { margin-top: 0 !important; }
+:root:root:root:root .tl-page > :is(.tl-list + section.stack, section.stack + section.stack) { margin-top: var(--space-section); }
+
+/* Phone menu: UX case study carousel (owner, 7 Dec 2026: "on navigation show carousel of projects for ux"). A swipe row under the links, as on the reference menu. */
+.mm-work { display: none; }
+@media (max-width: 1260px) {
+  .mm-work { display: grid; gap: 12px; padding-top: 8px; }
+  .mm-work-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  .mm-work-head span { font-size: .8125rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .mm-work-head a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: .9375rem; font-weight: 500; text-decoration: none; }
+  .mm-work ul { list-style: none; margin: 0 -16px; padding: 0 16px 4px; display: grid; grid-auto-flow: column; grid-auto-columns: min(72%, 280px); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .mm-work ul::-webkit-scrollbar { display: none; }
+  .mm-work li { scroll-snap-align: start; border: 0; }
+  .mm-work li + li { border-top: 0; }
+  .mm-sheet .mm-work li a { display: grid; align-content: start; gap: 4px; min-height: 0; padding: 0; font-size: 1rem; font-weight: 500; text-decoration: none; color: var(--text); }
+  .mm-work img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--r-inner); box-shadow: inset 0 0 0 1px var(--alpha-white-12); background: var(--surface-card); margin-bottom: 8px; }
+  .mm-work b { font-weight: 500; line-height: 1.25rem; }
+  .mm-work em { font-style: normal; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
+}
+:root:root:root .page > .svc-group.band-light + .svc-start { margin-top: var(--sec) !important; }
+@media (max-width: 860px) { :root:root:root .svc-start { row-gap: var(--gap-content); } }

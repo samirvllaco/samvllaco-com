@@ -76,3 +76,8 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Change: four home controls smaller than 44px on touch screens got a 44px hit area (hero reviews link, 3D room edit link, one demo tab bar, reel pause). Looks are unchanged. No sideways overflow found at 9 widths from 320 to 1920.
 - Expected outcome: fewer missed taps on phones; no change to desktop.
 - Judged by: not measurable with the anonymous events (no per-device data). Checked by script only.
+
+## 2026-12-07 Menu project carousel and spacing consistency
+- Change: the phone menu shows a swipe row of 8 UX case studies with an "All work" link. Spacing on all pages now matches the layout check (card gaps 16px, title to text 8px, location pages, case study closing panel, tools, services).
+- Expected outcome: more case study views from the menu on phones; no change to desktop navigation.
+- Judged by: page counts for `/work/<slug>/` pages in the 30 days after 7 Dec 2026, against the 30 days before. Per-device and menu-source numbers are not measured, so this is an estimate only. No result yet.
