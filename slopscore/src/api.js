@@ -554,12 +554,26 @@ async function ask(ctx) {
   if (lim) return keep(fail(lim, 429));
   await ensureSchema(env);
   if (!(await take(env, EST.ask))) return keep(fail("cap", 429)); // free credit guard
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  // A busy or briefly failing model must not read as "offline" (owner, 9 Dec 2026: "assistant is offline on ai chat, fix it"):
+  // one more try after a short wait on 429, 5xx and 529, then the fallback model, and the real status goes to the log.
+  const call = (model) => fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: env.ASK_MODEL || ASK.model, max_tokens: ASK.maxTokens, stream: true, system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral", ttl: "1h" } }], messages: msgs }),
+    body: JSON.stringify({ model, max_tokens: ASK.maxTokens, stream: true, system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral", ttl: "1h" } }], messages: msgs }),
   });
-  if (!res.ok || !res.body) { console.error(JSON.stringify({ ask: res.status })); await settle(env, EST.ask, ASK.model, {}); return keep(fail("model", 422)); }
+  const model0 = env.ASK_MODEL || ASK.model;
+  let res = null, again = true;
+  for (const model of [model0, model0, ASK.fallback]) {
+    if (model === model0 && res && !again) continue; // the same model is retried only for a busy or failing server
+    if (res) await new Promise((r) => setTimeout(r, 700));
+    try { res = await call(model); } catch (e) { res = null; again = true; console.error(JSON.stringify({ ask: "fetch", model, err: String(e && e.message).slice(0, 80) })); continue; }
+    if (res.ok && res.body) break;
+    let why = ""; try { why = (await res.text()).slice(0, 160); } catch { /* body unreadable */ }
+    console.error(JSON.stringify({ ask: res.status, model, why }));
+    again = res.status === 429 || res.status >= 500;
+    if (res.status === 401 || res.status === 403) break; // a bad key is not fixed by trying again
+  }
+  if (!res || !res.ok || !res.body) { await settle(env, EST.ask, ASK.model, {}); return keep(fail("model", 422)); }
   const question = msgs[msgs.length - 1].content, page = String(b.page || "").slice(0, 200), src = b.src === "chip" ? "chip" : "typed";
   const log = (answer, meta) => {
     const id = newId(), at = new Date().toISOString(), u = (meta && meta.usage) || {}, model = (meta && meta.model) || ASK.model;

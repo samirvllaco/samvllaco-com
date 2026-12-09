@@ -56,6 +56,7 @@ const ERR = {
   cap: "The assistant is busy today. Start a project or email Sam.",
   turnstile: "Please finish the quick check below, then send again.",
   invalid: "That message didn't go through. Try a shorter question.",
+  model: "The assistant is busy for a moment. Send it again, or email Sam.",
 };
 const OFF = `The assistant is offline right now. Email ${EMAIL} or book a call.`;
 

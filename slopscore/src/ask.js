@@ -18,6 +18,7 @@ import { GLOSSARY } from "../../lib/glossary.js";
 
 export const ASK = {
   model: "claude-haiku-5-5", // fast and cheap; override with the ASK_MODEL variable
+  fallback: "claude-sonnet-5-5", // tried once when the main model keeps failing (busy, retired or refused)
   maxTokens: 450,
   maxTurns: 10, // messages sent to the model, newest last
   maxChars: 800, // per visitor message
