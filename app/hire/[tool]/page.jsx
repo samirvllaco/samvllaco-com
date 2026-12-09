@@ -36,7 +36,7 @@ export default async function HirePage({ params }) {
     <TopicPage
       crumbs={[{ name: "AI-built app design fix", href: "/services/ai-app-design-fix/" }, { name: `${t.tool} designer`, href: url }]}
       a={`Hire a ${t.tool} designer`} b="without a rebuild" lede={t.lede} schema={schema}
-      primary={{ href: "/book/", label: "Start a project", call: true }} secondary={{ href: "/free-audit/", label: "Get a free UX audit" }}
+      primary={{ href: "/book/", label: "Discuss your project", call: true }} secondary={{ href: "/free-audit/", label: "Free UX audit" }}
       points={{ a: `What changes in a ${t.tool} app`, b: "and what stays", items: t.points }}
       steps={{ a: "Three ways", b: "to start", items: [
         { t: "Fix it yourself", d: `Use the prompts in my ${t.tool} guide and check the result with the free AI slop checker.` },
@@ -44,7 +44,7 @@ export default async function HirePage({ params }) {
         { t: "Have it redesigned", d: `Every main screen redesigned in Figma, the states included, and a rules file for ${t.tool}. From ${usd(PROJECT_FROM)}, or a ${usd(TRIAL_WEEK)} trial week.` },
       ] }}
       faq={faq} faqB={`about hiring a ${t.tool} designer`}
-      end={{ a: "Send me", b: "your app", p: "I look at it myself and reply with a Loom of what I would change first.", links: [t.article, ["/services/ai-app-design-fix/", "AI-built app design fix"], ["/writing/hire-lovable-designer/", "Hire a Lovable designer"], ["/writing/how-to-fix-ai-built-app-design/", "How to fix the design of an AI-built app"]], cta: { href: "/free-audit/", label: "Get a free UX audit" } }}
+      end={{ a: "Send me", b: "your app", p: "I look at it myself and reply with a Loom of what I would change first.", links: [t.article, ["/services/ai-app-design-fix/", "AI-built app design fix"], ["/writing/hire-lovable-designer/", "Hire a Lovable designer"], ["/writing/how-to-fix-ai-built-app-design/", "How to fix the design of an AI-built app"]], cta: { href: "/free-audit/", label: "Free UX audit" } }}
       more={{ label: "Designers for other tools", items: [["/writing/hire-lovable-designer/", "Lovable designer"], ...HIRE_TOOLS.filter((o) => o.id !== id).map((o) => [`/hire/${o.id}/`, `${o.tool} designer`])] }}
     />
   );

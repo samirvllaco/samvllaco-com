@@ -457,7 +457,7 @@ export default function SlopResult() {
               <p className="pr-k">Fix it for me</p>
               <p className="pr-price">{usd(TRIAL_WEEK)}<span>trial week</span></p>
               <p className="pr-lead">I redesign the problem screens in a one-week trial. Full projects start at {usd(PROJECT_FROM)}.</p>
-              <a className="hero2-btn hero2-btn-primary" href="/book/" onClick={() => track("sprint_click", r.id)}>Start a project<CallIcon /></a>
+              <a className="hero2-btn hero2-btn-primary" href="/book/" onClick={() => track("sprint_click", r.id)}>Discuss your project<CallIcon /></a>
             </li>
           </ul>
         </section>

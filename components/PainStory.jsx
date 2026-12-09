@@ -32,7 +32,7 @@ export default function PainStory({ light = false }) {
           <p className="pn-me-line">The process of an agency, without the handoffs. You talk to me from the first call to the last file. <span className="pn-sign scr">Sam</span></p>
         </div>
         <div className="pn-cta">
-          <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
+          <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
           <p className="pn-note">You get a plan and a fixed price before any work starts.</p>
         </div>
       </div>

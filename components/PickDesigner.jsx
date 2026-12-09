@@ -89,7 +89,7 @@ export default function PickDesigner() {
         <ul className="pk-skills" aria-label="What is included">{SKILLS.map((x) => <li key={x}>{x}</li>)}</ul>
         <p className="pk-price"><b>From {usd(PROJECT_FROM)}</b> or a {usd(TRIAL_WEEK)} trial week first. Taking 1 to 2 new projects at a time.</p>
         <div className="btn-row">
-          <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
+          <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
           <a className="hero2-btn hero2-btn-light" href="/work/">See my work</a>
         </div>
       </div>

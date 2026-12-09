@@ -95,7 +95,7 @@ export default async function ServicePage({ params }) {
           <h1>{s.name} <span className="t2">{p.tail}</span></h1>
           <p className="sv-lede">{d.for ? `Made for ${d.for.charAt(0).toLowerCase()}${d.for.slice(1)}` : s.text}</p>
           <div className="sv-cta">
-            <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a>
+            <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
             {work.length ? <a className="hero2-btn hero2-btn-light" href="#sv-work">See the work</a> : <a className="hero2-btn hero2-btn-light" href="#sv-start">See ways to start</a>}
           </div>
           <ul className="sv-proof">
@@ -161,7 +161,7 @@ export default async function ServicePage({ params }) {
         <ul className="pr-plans pr-two">
           {[
             { k: "Trial week", offer: "trial", price: usd(TRIAL_WEEK), per: "one week", lead: "One week on a real problem in your product.", cta: "Start a trial week", items: ["You see how I think, how fast I move and what the files look like", "Figma files your team can build from", "You keep everything I made that week", "If it fits, the full project starts from there"] },
-            { k: "Full project", offer: "project", price: `From ${usd(PROJECT_FROM)}`, per: "one fixed price", hot: true, lead: "Scoped with you on a 15-minute call.", cta: "Start a project", items: ["A scope, a timeline and a fixed price before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
+            { k: "Full project", offer: "project", price: `From ${usd(PROJECT_FROM)}`, per: "one fixed price", hot: true, lead: "Scoped with you on a 15-minute call.", cta: "Discuss your project", items: ["A scope, a timeline and a fixed price before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
           ].map((o) => (
             <li key={o.k} className={`pr-plan${o.hot ? " is-hot" : ""}`}>
               <p className="pr-k">{o.k}</p>
@@ -172,7 +172,7 @@ export default async function ServicePage({ params }) {
             </li>
           ))}
         </ul>
-        <p className="ax-banner">Not ready to talk yet? <Link prefetch={false} href="/free-audit/">Get a free UX audit</Link></p>
+        <p className="ax-banner">Not ready to talk yet? <Link prefetch={false} href="/free-audit/">Free UX audit</Link></p>
         {INDUSTRIES.some((x) => x.help.includes(id)) ? (
           <p className="ax-also sv-for">Who I do this for: {INDUSTRIES.filter((x) => x.help.includes(id)).map((x, i) => <span key={x.id}>{i ? ", " : ""}<Link prefetch={false} href={`/for/${x.id}/`}>{x.name}</Link></span>)}</p>
         ) : null}
@@ -189,7 +189,7 @@ export default async function ServicePage({ params }) {
       <div className="sv-sec sv-faqwrap">
         <Faq items={[...((SEO[id] || {}).faq || []), ...SVC_FAQ]} a="Questions" b="before you book" bg="#0e0e10">
           <SkyPhoto className="faq-photo" />
-          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></p>
+          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
           <div className="faq-mail"><CopyEmailInline icon /></div>
         </Faq>
       </div>
@@ -197,7 +197,7 @@ export default async function ServicePage({ params }) {
       <section className="sv-sec sv-end" aria-labelledby="sv-end-h">
         <h2 id="sv-end-h">Tell me about your <span className="t2">{lower} project</span></h2>
         <p>15 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
-        <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></div>
+        <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></div>
       </section>
 
       {guides.length ? (

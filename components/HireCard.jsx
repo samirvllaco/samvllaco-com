@@ -23,7 +23,7 @@ export default function HireCard({ wide = false }) {
           </div>
         </div>
         <p className="hire-text">Need a product designed like this? Tell me what you are building.</p>
-        <a className="hero2-btn hero2-btn-primary hire-btn" href="/book/">Start a project<CallIcon /></a>
+        <a className="hero2-btn hero2-btn-primary hire-btn" href="/book/">Discuss your project<CallIcon /></a>
         <button type="button" className="hire-copy" onClick={copy}>
           <span>{EMAIL}</span>
           <span className="sr-only">Copy email</span>{chip}

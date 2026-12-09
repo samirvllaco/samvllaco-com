@@ -17,7 +17,7 @@ import { loadGsap } from "../lib/gsapLoad";
 // The fourth field marks the four chips kept on phones (owner, 28 Nov 2026: "make it more breathable, remove or simplify
 // AI features so it's more usable"): the rest hide there, and all chips step aside once the chat has started.
 const CHIPS = [
-  ["Start a project", null, "/book/"],
+  ["Discuss your project", null, "/book/"],
   ["Pricing", "What does it cost to work with you?", null, 1],
   ["UX audit", "What do I get from a UX audit?", null, 1],
   ["UI/UX sprint", "What does a weekly sprint include?"],
@@ -52,8 +52,8 @@ function Thinking() {
 // hide AI, put it somewhere else, so it doesn't interfere").
 const HIDE = ["/fix-ai-slop-ui/", "/book/", "/free-audit/", "/slop-score/", "/tools/"];
 const ERR = {
-  rate: "You've asked a lot this hour. Start a project and Sam answers you himself.",
-  cap: "The assistant is busy today. Start a project or email Sam.",
+  rate: "You've asked a lot this hour. Discuss your project and Sam answers you himself.",
+  cap: "The assistant is busy today. Discuss your project or email Sam.",
   turnstile: "Please finish the quick check below, then send again.",
   invalid: "That message didn't go through. Try a shorter question.",
   model: "The assistant is busy for a moment. Send it again, or email Sam.",
@@ -473,7 +473,7 @@ export default function AskSam() {
                 {m.role === "assistant" && m.content && !(busy && i === msgs.length - 1) ? <p className="ask-meta" aria-hidden="true">Sam&apos;s AI · Just now</p> : null}
               </div>
             ))}
-            {answered && msgs.length >= 2 ? <MailMe sid={sid.current} page={path} /> : null}
+            {answered && msgs.length >= 4 ? <MailMe sid={sid.current} page={path} /> : null}
           </div>
           <ul className="ask-chips" aria-label="Quick questions" onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; }}>
             {CHIPS.map(([label, q, href, m], k) => (
@@ -492,9 +492,9 @@ export default function AskSam() {
           {answered ? (
             <div className="ask-cta">
               <p><b>Want Sam on it?</b>Free 15-min call</p>
-              <a className="hero2-btn hero2-btn-primary" href="/book/">Start a project</a>
+              <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project</a>
             </div>
-          ) : <p className="ask-foot">Rather talk to Sam? <a href="/book/">Start a project</a></p>}
+          ) : <p className="ask-foot">Rather talk to Sam? <a href="/book/">Discuss your project</a></p>}
         </section>
       ) : null}
     </>

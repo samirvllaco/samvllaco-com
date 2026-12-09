@@ -10,12 +10,12 @@ import { TRIAL_WEEK, usd } from "../lib/plans";
 // The QR opens with GSAP (owner, 28 Nov 2026: "open qr code with gsap animation, smooth"): the small code flies from its
 // place in the row to the middle of the screen while it grows, the white card opens round it and the words follow;
 // closing flies it back. Reduced motion opens and closes at once.
-export function BookAlt() {
+export function BookAlt({ direct }) {
   const { pic, open, dialog } = useQrZoom();
   return (
     <div className="bb-alt">
       <div className="bb-alt-l">
-        <p className="bb-alt-h"><b>Prefer to write?</b> <span><a href="/book/?contact=message">Send a message</a> or email me directly.</span></p>
+        <p className="bb-alt-h"><b>Prefer to write?</b> <span><a href="/book/?contact=message">Send a message</a> or email me directly.{direct && BOOKING_URL ? <> Calendar not showing? <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open it directly<span className="sr-only"> (opens in a new tab)</span></a>.</> : null}</span></p>
         <div className="bb-alt-row">
           <a className="bb-x" href={SITE.links.x} target="_blank" rel="me noopener noreferrer"><i className="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path style={{ fill: "#fff", stroke: "none" }} d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78zm-1.08 16.2h1.7L7.4 4.73H5.58z" /></svg></i>Message me on X<span className="sr-only"> (opens in a new tab)</span></a>
           <CopyEmailInline icon />

@@ -30,13 +30,13 @@ export default async function DashPage({ params }) {
     <TopicPage
       crumbs={[{ name: "Dashboards", href: "/dashboards/" }, { name: d.name, href: url }]}
       a={`${w1} ${rest.slice(0, -1).join(" ")}`.trim()} b="dashboard design" lede={d.lede} schema={schema}
-      primary={{ href: "/book/", label: "Start a project", call: true }} secondary={{ href: "/work/marketing-dashboard/", label: "See a dashboard I designed" }}
+      primary={{ href: "/book/", label: "Discuss your project", call: true }} secondary={{ href: "/work/marketing-dashboard/", label: "See a dashboard I designed" }}
       points={{ a: "The six metrics", b: "to show", items: d.metrics }}
       steps={{ a: "The layout,", b: "row by row", items: d.layout }}
       prompt={{ a: "Build it", b: "with an AI tool", note: "Paste this into Cursor, Claude Code or Lovable, then replace the sample numbers with your own data.", text: dashPrompt(d) }}
       faq={[...d.faq, { q: "Can you design this dashboard for my product?", a: "Yes. I design dashboards for SaaS and data products, with your real data, every state and the phone layout. See [dashboard design](/services/dashboard-design/)." }]}
       faqB={`about ${d.name.toLowerCase()} design`}
-      end={{ a: "Want yours", b: "designed with you?", p: "15 minutes, just you and me. You leave with a scope, a timeline and a fixed price.", links: [["/writing/saas-dashboard-design-guide/", "SaaS dashboard design guide"], ["/writing/dashboard-ux-mistakes/", "9 dashboard UX mistakes"], ["/writing/data-table-design/", "Data table design"], ["/services/dashboard-design/", "Dashboard design"]], cta: { href: "/book/", label: "Start a project" } }}
+      end={{ a: "Want yours", b: "designed with you?", p: "15 minutes, just you and me. You leave with a scope, a timeline and a fixed price.", links: [["/writing/saas-dashboard-design-guide/", "SaaS dashboard design guide"], ["/writing/dashboard-ux-mistakes/", "9 dashboard UX mistakes"], ["/writing/data-table-design/", "Data table design"], ["/services/dashboard-design/", "Dashboard design"]], cta: { href: "/book/", label: "Discuss your project" } }}
       more={{ label: "Other dashboard types", items: [["/dashboards/", "All dashboards"], ...DASHBOARDS.filter((o) => o.id !== id).map((o) => [`/dashboards/${o.id}/`, o.name])] }}
     />
   );

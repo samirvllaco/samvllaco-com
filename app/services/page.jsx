@@ -47,7 +47,7 @@ export default function Services() {
         <p className="lede">Redesign an existing product, design a new app or website, or bring finished designs into production. Work directly with me, with a clear scope and fixed quote before work begins.</p>
         <div className="btn-row case-cta-row">
           <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
-          <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Get a free UX review</Link>
+          <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Free UX audit</Link>
         </div>
         <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Explore design membership</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
       </header>
@@ -104,7 +104,7 @@ export default function Services() {
           <p>Show me where your product feels stuck. I can point to the first problem to solve before you commit to a full project.</p>
         </div>
         <div className="btn-row">
-          <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/free-audit/">Get a free UX review</Link>
+          <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/free-audit/">Free UX audit</Link>
           <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/book/">Discuss your project</Link>
         </div>
       </section>

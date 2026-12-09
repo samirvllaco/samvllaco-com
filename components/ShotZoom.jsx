@@ -157,7 +157,7 @@ export default function ShotZoom() {
         <button type="button" class="sz-arrow sz-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="sz-arrow sz-next" aria-label="Next screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="sz-thumbs" role="tablist" aria-label="All screens"></div>
-        <div class="sz-end" hidden><p class="sz-end-t">That's every screen. Like this work?</p><a class="sz-end-btn is-primary" href="/book/">Start a project</a><a class="sz-end-btn sz-end-next" href="/work/" hidden><span>Next:</span> <b></b><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sz-end-btn sz-end-all" href="/work/">All work</a></div>`;
+        <div class="sz-end" hidden><p class="sz-end-t">That's every screen. Like this work?</p><a class="sz-end-btn is-primary" href="/book/">Discuss your project</a><a class="sz-end-btn sz-end-next" href="/work/" hidden><span>Next:</span> <b></b><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sz-end-btn sz-end-all" href="/work/">All work</a></div>`;
       const strip = dlg.querySelector(".sz-thumbs");
       if (set.length < 2) dlg.classList.add("is-one");
       set.forEach((s, k) => {

@@ -42,7 +42,7 @@ export default function Page() {
       </section>
       <div className="sv-sec sv-faqwrap">
         <Faq items={FAQ} a="Questions" b="about dashboard design" bg="#0e0e10">
-          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Start a project<CallIcon /></a></p>
+          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
         </Faq>
       </div>
     </div>
