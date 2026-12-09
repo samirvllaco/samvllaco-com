@@ -37,10 +37,12 @@ export default function ContactSwitch({ call, aside }) {
   async function submit(e) {
     e.preventDefault();
     if (submitting.current) return;
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const focusBad = () => setTimeout(() => { const bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); }, 60);
+    const fd = new FormData(form);
     const body = Object.fromEntries(fd.entries());
     body.needs = fd.getAll("needs");
-    if (String(body.message || "").trim().length < 10) { setErr("Tell me a little more, a sentence or two."); setState("error"); return; }
+    if (String(body.message || "").trim().length < 10) { setErr("Tell me a little more, a sentence or two."); setState("error"); focusBad(); return; }
     if (offer) body.message = `Interested in: ${offer}\n\n${body.message}`;
     submitting.current = true;
     setState("sending"); setErr("");
@@ -49,7 +51,7 @@ export default function ContactSwitch({ call, aside }) {
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { conversion("contact_submitted"); setSentTo(String(body.email || "")); setState("done"); return; }
       setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "message" ? "Tell me a little more, a sentence or two." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
-      setState("error");
+      setState("error"); focusBad();
     } catch { setErr("fallback"); setState("error"); }
     finally { submitting.current = false; }
   }
@@ -88,9 +90,9 @@ export default function ContactSwitch({ call, aside }) {
             {offer ? <p className="fa-small" data-contact-offer="">Interested in: <b>{offer}</b></p> : null}
             <div className="fa-grid">
               <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
-              <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} /></label>
+              <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} />{err.startsWith("Email needs") ? <small className="fa-fe" aria-hidden="true">{err}</small> : null}</label>
               <label className="fa-f fa-wide"><span>Company or product <em>Optional</em></span><input className="sx-input" name="company" placeholder="Company name or yoursite.com" maxLength={200} /></label>
-              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, what is your biggest challenge, and what would success look like?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} /></label>
+              <label className="fa-f fa-wide"><span>Message</span><textarea className="sx-input fa-ta" name="message" rows={4} required minLength={10} placeholder="What are you building, what is your biggest challenge, and what would success look like?" maxLength={4000} aria-invalid={err.startsWith("Tell me") || undefined} aria-describedby={err.startsWith("Tell me") ? "contact-error" : undefined} />{err.startsWith("Tell me") ? <small className="fa-fe" aria-hidden="true">{err}</small> : null}</label>
               <details className="fa-wide contact-options"><summary>Project scope, budget, timeline and how you found me (optional)</summary>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>What do you need? <em>Optional</em></legend>

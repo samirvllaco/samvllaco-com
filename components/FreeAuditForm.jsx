@@ -14,7 +14,8 @@ export default function FreeAuditForm() {
   async function submit(e) {
     e.preventDefault();
     if (submitting.current) return;
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const body = Object.fromEntries(f.entries());
     submitting.current = true;
     setState("sending"); setErr("");
@@ -24,6 +25,8 @@ export default function FreeAuditForm() {
       if (r.ok && j.ok) { conversion("free_review_requested"); setSentTo(String(body.email || "")); setState("done"); return; }
       setErr(j.error === "email" ? "Email needs an @ and a domain, like you@company.com." : j.error === "url" ? "Add your product's address, like yoursite.com." : j.error === "limit" ? "You've reached today's limit. Email me at sam@samvllaco.com instead." : "fallback");
       setState("error");
+      // The problem field takes focus and scrolls into view, so the message and the field are on screen together (CX audit, 9 Dec 2026).
+      setTimeout(() => { const bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); }, 60);
     } catch { setErr("fallback"); setState("error"); }
     finally { submitting.current = false; }
   }
@@ -40,8 +43,8 @@ export default function FreeAuditForm() {
     <form className="fa-form" onSubmit={submit}>
       <div className="fa-grid">
         <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
-        <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "audit-error" : undefined} /></label>
-        <label className="fa-f"><span>Product or website address</span><input className="sx-input" name="url" inputMode="url" autoComplete="url" placeholder="yoursite.com or an App Store link" required maxLength={300} aria-invalid={err.startsWith("Add your product") || undefined} aria-describedby={err.startsWith("Add your product") ? "audit-error" : undefined} /></label>
+        <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "audit-error" : undefined} />{err.startsWith("Email needs") ? <small className="fa-fe" aria-hidden="true">{err}</small> : null}</label>
+        <label className="fa-f"><span>Product or website address</span><input className="sx-input" name="url" inputMode="url" autoComplete="url" placeholder="yoursite.com or an App Store link" required maxLength={300} aria-invalid={err.startsWith("Add your product") || undefined} aria-describedby={err.startsWith("Add your product") ? "audit-error" : undefined} />{err.startsWith("Add your product") ? <small className="fa-fe" aria-hidden="true">{err}</small> : null}</label>
         <label className="fa-f"><span>What should I look at? <em>Optional</em></span><input className="sx-input" name="focus" placeholder="Onboarding, pricing page, checkout" maxLength={200} /></label>
         <label className="fa-f fa-wide"><span>Anything I should know? <em>Optional</em></span><textarea className="sx-input fa-ta" name="details" rows={5} placeholder="Who it's for, what's not working, links to screenshots or a Figma file" maxLength={2000} /></label>
         <label className="fa-hp" aria-hidden="true">Leave this empty<input name="website2" tabIndex={-1} autoComplete="off" /></label>

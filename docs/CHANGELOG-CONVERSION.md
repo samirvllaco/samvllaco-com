@@ -97,3 +97,10 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 ## 2026-12-07 Home bento: Code cell replaces Before & after, Clients removed
 - Change: the Before & after slider cell is now a Code cell with the Design card as a real form (states, measured gaps, spec line). The Clients cell is gone and Next step spans both rows on desktop.
 - Expected outcome: shows that the design ships as working code. Judged by `booking_started` and `contact_submitted` counts relative to `site_page_viewed` on the home page over 30 days after deploy against the 30 days before; the analytics window covers only the days since page paths were recorded, so a per-page comparison may not be possible.
+
+## 9 Dec 2026: CX and UX audit, five small fixes
+- Free audit and contact forms: a field the server rejects takes focus, shows the 2px marker and its message under the field (the note under the button stays for screen readers). Expected outcome: fewer abandoned sends after one error. Metric: `free_review_requested` and `contact_submitted` against form starts, 30 days. Not measurable before page paths exist for form errors, so judged by the count of both events per day.
+- Bottom blur is 16px on screens under 700px tall (was 56px), so the first button is not blurred on small phones.
+- Toolbox names and footer column headings 12px (were 9 and 11); "Work directly with the designer" in sentence case; footer link targets 44px wide.
+- Waiting for the owner's pick: one name per action, booking page paths, dim headline tone, body tracking, home length, motion switch, header strip.
+
