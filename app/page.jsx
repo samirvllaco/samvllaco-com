@@ -15,7 +15,6 @@ import { STATS } from "../lib/stats";
 import SectionColors from "../components/SectionColors";
 import { MEDIUM_PATH } from "../lib/medium-logo";
 import ArticleMark from "../components/ArticleMark";
-import HeroQuote, { QUOTE_DAY } from "../components/HeroQuote";
 import HowIWork from "../components/HowIWork";
 import WhatIDo from "../components/WhatIDo";
 import HomeResources from "../components/HomeResources";
@@ -124,12 +123,7 @@ export default function Home() {
             <HeroReviews />
             {/* Client avatars and "Trusted by" row hidden until real client photos are added. */}
           </div>
-          <figure className="hero-quote" id="hq">
-            <blockquote><p><span className="hq-t" suppressHydrationWarning>&ldquo;Good design is good business.&rdquo;</span></p></blockquote>
-            <figcaption><span className="hq-by" suppressHydrationWarning>Thomas J. Watson Jr., IBM</span></figcaption>
-          </figure>
-          <script dangerouslySetInnerHTML={{ __html: QUOTE_DAY }} />
-          <HeroQuote />
+          {/* The quote of the day moved to About (owner, 9 Dec 2026: "add quotes on about page or services page remove from home"). */}
           </div>
           {/* The hero is complete: phones may now show the work window under the words (see the hero-show rule in globals.css). */}
           <script dangerouslySetInnerHTML={{ __html: "document.currentScript.parentNode.classList.add('hero-done')" }} />

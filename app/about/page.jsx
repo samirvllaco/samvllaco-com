@@ -14,6 +14,7 @@ import CallIcon from "../../components/CallIcon";
 import PhoneApps from "../../components/PhoneApps";
 import { WORK } from "../../lib/work";
 import TimezoneCard from "../../components/TimezoneCard";
+import HeroQuote, { QUOTE_DAY } from "../../components/HeroQuote";
 
 export const metadata = {
   title: { absolute: "About Sam Vllaco, Product Designer" },
@@ -71,9 +72,19 @@ export default function About() {
             </section>
           );
         })}
-        <p className="ab-end">
-          <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/">Tell me what you're building</Link>
-        </p>
+        {/* Quote of the day (owner, 9 Dec 2026: "add quotes on about page or services page remove from home"): moved from
+            the home hero, the same daily rotation (HeroQuote.jsx, public/quotes.json), closing the story before the CTA. */}
+        <div className="ab-close">
+          <figure className="hero-quote ab-quote" id="hq">
+            <blockquote><p><span className="hq-t" suppressHydrationWarning>&ldquo;Good design is good business.&rdquo;</span></p></blockquote>
+            <figcaption><span className="hq-by" suppressHydrationWarning>Thomas J. Watson Jr., IBM</span></figcaption>
+          </figure>
+          <script dangerouslySetInnerHTML={{ __html: QUOTE_DAY }} />
+          <HeroQuote />
+          <p className="ab-end">
+            <Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/">Tell me what you're building</Link>
+          </p>
+        </div>
       </div>
       </div>
 

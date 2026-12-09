@@ -13008,3 +13008,11 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 }
 /* The clay stage builds itself once on load, like .intro (one-shot, not an ambient loop); only the running light and the ping wait for html.is-live. */
 html.js:not(.is-live) :is(.hs-gl line, .hs-cells rect, .hs-wire, .hs-node, .hs-desk, .hs-phone) { animation-play-state: running !important; }
+/* Quote of the day on About (owner, 9 Dec 2026: "add quotes on about page or services page remove from home"): the same
+   figure the home hero had, left aligned under the story with its 2px rule, 48 above it and 32 before the CTA. */
+.ab-wrap .ab-quote { margin: 0; max-width: 62ch; min-height: 0; padding-left: 16px; text-align: left; box-shadow: inset 2px 0 0 var(--alpha-white-14); }
+.ab-wrap .ab-quote p { font-style: italic; text-wrap: pretty; }
+/* The sound switch now follows the header CTA: an 8px step from the button, its circle on the row's right edge. */
+.head-end .head-cta + .snd { margin-left: 4px; }
+:root:root:root .ab > .ab-close { margin-top: calc(var(--gap-content) - var(--sec)); }
+:root:root:root .ab-close > .ab-end { margin-top: 32px; }   /* the quote and the CTA read as one closing pair */
