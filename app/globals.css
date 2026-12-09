@@ -1448,7 +1448,7 @@ html.js .foot-sig-w[data-reveal], .foot-sig-w { opacity: 1; transform: translate
 /* Animations card: the screen itself, cropped clean, floating on the card */
 
 /* Two-tone titles: first part in the text colour, second part in light grey */
-.t2 { color: #86868b; }
+.t2 { color: var(--muted); }
 
 /* Buttons: no white or socket ring around them */
 /* Work cards: no outline on hover, soft lift and shadow; no "Viewed" badge */
@@ -12880,3 +12880,32 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 
 /* CX audit, 9 Dec 2026: the bottom blur is 16px on screens under 700px tall, so the first button never loads half blurred (at 320x568 it sat under a 56px band). */
 @media (max-height: 700px) { :root:root .edge-blur:not(.edge-top) { height: 16px; } }
+
+/* CX audit, 9 Dec 2026 (P1): on phones and tablets the top note rides off the top while the page scrolls down and returns on the first scroll up, so reading gets 44px more screen. Desktop already folds it into pills above. Never while the menu is open or a control inside the header has keyboard focus. */
+@media (max-width: 1260px) {
+  .site-header { transition: transform .25s var(--ease-out); }
+  html.is-scrolled.is-down:not(.mm-open) .site-header:not(:has(:focus-visible)) { transform: translateY(-44px); }
+}
+/* The header's primary button waits while the hero has the same one in view (V1). It keeps its place, so nothing moves. */
+.head-cta.is-held { opacity: 0; visibility: hidden; pointer-events: none; }
+.head-cta { transition: background-color .25s var(--ease-out), opacity .2s var(--ease-out), visibility .2s; }
+
+/* Work filters on phones (CX audit, 9 Dec 2026): industry row first, device and look under one disclosure. */
+.wf2-more { display: none; }
+@media (max-width: 640px) {
+  .wf2-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--content-secondary); font: inherit; font-size: .9375rem; cursor: pointer; }
+  .wf2-more svg { transition: rotate .25s var(--ease-out); }
+  .wf2-more[aria-expanded="true"] svg { rotate: 180deg; }
+  .wf2-more:focus-visible { outline: 2px solid var(--action-primary); outline-offset: 2px; }
+  .wf2-sw[data-open="no"] { display: none; }
+}
+
+/* Stop motion (D3): CSS motion off for a visitor who chose it. Scripts read the same choice through the boot script in layout.jsx. */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+.mm-motion { margin: 12px 0 0; text-align: center; }
+
+/* Reading comfort (CX audit, D1 and C3, 9 Dec 2026; replaces the 27 Nov "negative tracking everywhere" for running text): headings, cards and
+   labels keep their tight tracking; paragraphs, lists and quotes sit at 0 so letters are not crowded for dyslexic readers. The
+   dim half of a headline uses --muted (7.9 to 1 on the page colour) instead of the old grey (5.3 to 1). */
+:root body { letter-spacing: 0; }
+:root:root:root :is(p, li, dd, figcaption, blockquote):not(.foot-map-h, .ask-ai-t, .case-eyebrow, .fap-k, .ig2-sub-k, .case-toc-label, .mx-k) { letter-spacing: 0; }

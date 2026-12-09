@@ -1,3 +1,4 @@
+import MotionSwitch from "./MotionSwitch";
 import FootParallax from "./FootParallax";
 import Link from "next/link";
 import AskAI from "./AskAI";
@@ -203,7 +204,7 @@ export default function Footer() {
           </RouteHide>
           <div className="fo-bottom">
             <p>© {new Date().getFullYear()} Sam Vllaco<span className="foot-tagline">, your close design partner</span></p>
-            <div className="foot-links"><Link href="/privacy/" prefetch={false}>Privacy</Link><CopyEmail /></div>
+            <div className="foot-links"><Link href="/privacy/" prefetch={false}>Privacy</Link><MotionSwitch /><CopyEmail /></div>
           </div>
         </div>
       </div>

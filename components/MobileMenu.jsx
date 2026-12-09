@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BOOK_URL } from "../lib/site";
 import CallIcon from "./CallIcon";
+import MotionSwitch from "./MotionSwitch";
 import { FEATURED } from "./ServicesMenu";
 import { PUBLIC_SERVICES as SERVICES, svcHref } from "../lib/services";
 import { RESOURCE_MENU } from "../lib/resources";
@@ -234,6 +235,7 @@ export default function MobileMenu({ projects = [] }) {
               ? <a className="hero2-btn hero2-btn-primary" href={BOOK_URL} target="_blank" rel="noopener">Buy the e-book for $12.99</a>
               : <a className="hero2-btn hero2-btn-primary" href="/book/" onClick={() => setOpen(false)}>Discuss your project<CallIcon /></a>}
           </div>
+          <p className="mm-motion"><MotionSwitch /></p>
         </div>
       </div>, document.body) : null}
     </>

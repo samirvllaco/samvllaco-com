@@ -104,3 +104,9 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Toolbox names and footer column headings 12px (were 9 and 11); "Work directly with the designer" in sentence case; footer link targets 44px wide.
 - Waiting for the owner's pick: one name per action, booking page paths, dim headline tone, body tracking, home length, motion switch, header strip.
 
+## 9 Dec 2026: CX and UX audit, the 12 waiting items
+- One name per action (Discuss your project, Free UX audit) on 25 files; booking page keeps one "Prefer to write" line; Ask AI email form after the second answer (was after the first). Expected: more Ask AI chats reach a second question; fewer leads from the form before it. Metric: `ask_lead` count against Ask AI chats started, 30 days; judged with `site_page_viewed` counts.
+- Home: header button holds while the hero button is on screen. Expected: the hero button gets the clicks on `/`. Metric: `booking_started` from `/` by source, 30 days (page paths exist only after the analytics coverage date).
+- Phones: header top note rides off while scrolling down; work filters collapse; running text at 0 tracking; lighter dim headline tone; Stop motion switch. Judged by reading time and `booking_started` per `site_page_viewed`, not by a single number.
+- Not done: shortening the home page (D2). The standing rule is to refine, not remove, sections.
+

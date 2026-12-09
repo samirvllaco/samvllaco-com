@@ -92,6 +92,8 @@ export default function WorkGrid({ cap = false, feat = null }) {
   const grid = useRef(null);
   const [device, setDevice] = useState("all");
   const [look, setLook] = useState("all");
+  // On phones the device and look filters sit under one disclosure, so the first case study starts sooner (CX audit, 9 Dec 2026).
+  const [devMore, setDevMore] = useState(false);
   // One filter bar instead of the panel (owner, 4 Dec 2026: "do the after version"; replaces the open panel of 28 Nov and
   // its folded phone version of 2 Dec): the same stuck bar as Insights and Resources, counts in a small tile.
   const refs = useRef({});
@@ -210,7 +212,11 @@ export default function WorkGrid({ cap = false, feat = null }) {
         </div>
           <button className="sd-btn wf2-arrow" type="button" aria-label="Scroll categories right" aria-controls="work-categories" disabled={!edges.right} onClick={() => moveChips(1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
-        <div className="wf2-sw">
+        <button type="button" className="wf2-more" aria-expanded={devMore} aria-controls="work-more" onClick={() => setDevMore(!devMore)}>
+          Device and look{device !== "all" || look !== "all" ? <span className="wf2-on"> · on</span> : null}
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <div className="wf2-sw" id="work-more" data-open={devMore ? "yes" : "no"}>
           <div className="wf2-seg" role="group" aria-label="Device">
             <button type="button" aria-pressed={device === "desktop"} onClick={() => pick(() => setDevice(device === "desktop" ? "all" : "desktop"))}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M0 0ZM2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3v.257c0 .597.237 1.17.659 1.591l.621.622a.75.75 0 0 1-.53 1.28h-9a.75.75 0 0 1-.53-1.28l.621-.622a2.25 2.25 0 0 0 .659-1.59V18h-3a3 3 0 0 1-3-3V5.25Z" /></svg><span className="sr-only">Desktop</span><Count n={nDev("desktop")} />

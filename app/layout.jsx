@@ -69,6 +69,9 @@ const personSchema = {
 
 // One theme only (owner, 22 Nov 2026): clears any theme saved by the old switch.
 const THEME_BOOT = `document.documentElement.classList.add("js");try{localStorage.removeItem("sv:theme");sessionStorage.removeItem("sv:theme")}catch(e){}`;
+// Stop motion (owner pick of the CX audit, 9 Dec 2026): a visitor who chose it gets `data-motion="off"` (CSS motion stops) and every
+// reduced-motion check in the page's scripts answers "reduce", before anything else runs.
+const MOTION_BOOT = `(function(){try{if(localStorage.getItem("sv:motion")==="off"){document.documentElement.setAttribute("data-motion","off");var m=window.matchMedia;window.matchMedia=function(q){var r=m.call(window,q),s=String(q);if(/prefers-reduced-motion/.test(s)){var on=/motion: ?reduce/.test(s);return{matches:on,media:s,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}}}return r}}}catch(e){}})();`;
 // First homepage visit: reuse the header's Sam. chrome signature, then the existing
 // ten-column upward reveal. CSS starts immediately; GSAP owns the exit when available.
 const INTRO_BOOT = `(function(){
@@ -128,7 +131,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT + INTRO_BOOT + LIVE_REVIEW_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT + MOTION_BOOT + INTRO_BOOT + LIVE_REVIEW_BOOT }} />
         <div className="intro" aria-hidden="true">
           {Array.from({ length: 10 }, (_, i) => <i key={i} className="intro-col" style={{ "--c": i }} />)}
           <span className="intro-logo">Sam</span>
