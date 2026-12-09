@@ -56,8 +56,11 @@ export default function Header() {
           })}
         </nav>
         <div className="head-end">
-          <SoundToggle />
+          {/* The sound switch sits last on the row (owner, 9 Dec 2026: "sound is not aligned and is floating"): on the home
+              page the CTA holds its place invisibly while the hero's button shows, which left the switch floating in front of
+              an empty slot. Last, it always sits on the row's right edge. */}
           <HeadCta />
+          <SoundToggle />
           <MobileMenu projects={MENU_WORK} />
         </div>
       </div>
