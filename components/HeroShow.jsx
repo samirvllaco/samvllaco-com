@@ -11,6 +11,39 @@ import { useLive } from "../lib/motion";
 // First frame is a still image; videos load and the projects advance only after the first interaction (html.is-live),
 // everything pauses off screen, and with reduced motion it stays on the first project.
 // The page passes only the fields this needs, so lib/work.js stays out of the bundle.
+// Clay stage (owner, 9 Dec 2026: "make portfolio hero like this show mobile and desktop mockups simple white or clay,
+// animated and grid line behind animations", after a wallet-credentials hero video): the reel plays on a clay desktop,
+// my mobile banking screens play on a clay phone beside it, and a dashed grid with two ring nodes and one wire sits
+// behind both. The phone screens are cut from the banking case study (public/hero-phone-*.webp), so the reel above
+// leaves that project out. Nothing here hides the first slide, so the LCP image paints at once.
+const PHONE = [
+  { src: "/hero-phone-home.webp", alt: "" },
+  { src: "/hero-phone-spend.webp", alt: "" },
+  { src: "/hero-phone-send.webp", alt: "" },
+];
+const GRID_X = [80, 160, 240, 320, 400, 480, 560];
+const GRID_Y = [30, 110, 190, 270, 350, 430, 510];
+const WIRE = "M0 430H160V510H440";
+
+// The grid is one SVG on a 640 by 540 board, the same ratio as the stage, so a cell is always the same part of it.
+// Strokes keep their pixel width (non-scaling), the wire carries one light that runs from the left edge to the phone.
+function HeroGrid() {
+  return (
+    <svg className="hs-grid" viewBox="0 0 640 540" aria-hidden="true" focusable="false">
+      <g className="hs-gl">
+        {GRID_X.map((x, i) => <line key={`x${x}`} style={{ "--i": i }} x1={x} y1="0" x2={x} y2="540" />)}
+        {GRID_Y.map((y, i) => <line key={`y${y}`} style={{ "--i": i }} x1="0" y1={y} x2="640" y2={y} />)}
+      </g>
+      <g className="hs-cells"><rect x="80" y="430" width="80" height="80" /><rect x="480" y="30" width="80" height="80" /></g>
+      <path className="hs-wire" d={WIRE} />
+      <path className="hs-flow" d={WIRE} pathLength="1000" />
+      <circle className="hs-node" cx="160" cy="430" r="10" />
+      <circle className="hs-node" cx="440" cy="510" r="10" />
+      <circle className="hs-ping" cx="440" cy="510" r="10" />
+    </svg>
+  );
+}
+
 export default function HeroShow({ items: LIST }) {
   const [i, setI] = useState(0);
   const live = useLive();
@@ -65,11 +98,21 @@ export default function HeroShow({ items: LIST }) {
     setCycleComplete(false);
     setI(v => (v + 1) % LIST.length);
   }, [cycleComplete, rotating, LIST.length]);
+  // The phone turns to its next screen every 3.6 seconds while the reel is running (same rules: after the first
+  // interaction, on screen, not paused, not hovered), and stays on the first screen otherwise.
+  const [pi, setPi] = useState(0);
+  useEffect(() => {
+    if (!rotating) return;
+    const t = setInterval(() => setPi(v => (v + 1) % PHONE.length), 3600);
+    return () => clearInterval(t);
+  }, [rotating]);
   const next = () => setCycleComplete(true);
   const move = delta => { setCycleComplete(false); setPaused(true); setWait(false); setI(v => (v + delta + LIST.length) % LIST.length); };
   return (
     <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && visible && !paused && !focused && !hovered ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
-      <div className="hs-canvas" onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)}>
+      <div className="hs-canvas hs-stage" onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)}>
+        <HeroGrid />
+        <div className="hs-desk">
         <Link prefetch={false} className="hs-frame" href={`/work/${w.slug}/`} tabIndex={-1} aria-hidden="true">
           {LIST.map((x, k) => {
             const nearby = k === i || (live && (k === (i + 1) % LIST.length || k === (i - 1 + LIST.length) % LIST.length));
@@ -84,6 +127,16 @@ export default function HeroShow({ items: LIST }) {
           })}
           <i className="hs-prog" aria-hidden="true" key={`p${i}`} onAnimationEnd={next} />
           {live && wait ? <span className="hs-spin" aria-hidden="true" /> : null}
+        </Link>
+        <i className="hs-neck" aria-hidden="true" /><i className="hs-foot" aria-hidden="true" />
+        </div>
+        <Link prefetch={false} className="hs-phone" href="/work/mobile-banking/" tabIndex={-1} aria-hidden="true">
+          <span className="hs-pscreen">
+            {PHONE.map((x, k) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={x.src} className={k === pi ? "is-on" : undefined} src={x.src} width="440" height="988" alt={x.alt} loading="eager" fetchPriority="low" decoding="async" />
+            ))}
+          </span>
         </Link>
       </div>
       <div className="hs-status">

@@ -113,3 +113,8 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 ## 9 Dec 2026: fields never zoom the page
 - The Insights and Resources search fields were 15px, so iOS zoomed the page into them on focus and left it shifted. Now 16px with search attributes (no AutoFill bar), a 16px floor on touch for the home Code card, and a scroll margin clear of the header. Guard: build check plus `scripts/field-size.cjs` over all 217 pages. Expected: no sideways shift on focus. Metric: none in the analytics (focus is not measured); judged by checking on a phone.
 
+## 9 Dec 2026: home hero clay stage
+- The home hero now shows the work reel on a clay desktop and my mobile banking screens on a clay phone, with a dashed grid and a wire behind them. Words, CTAs and the reel controls did not change.
+- Expected outcome: more people see that I design both web and mobile products in the first screen, so more of them open a case study or the Discuss your project button from the hero. Measure: `hero` CTA clicks and `site_page_viewed` to `booking_started` per visit on `/`, 7 and 30 days after the deploy, compared with the 30 days before.
+- Not measured: the analytics read token was not set in this session, so no numbers were read before the change. There is no measured basis for the change, it is a design call.
+

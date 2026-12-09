@@ -73,8 +73,9 @@ function W({ t }) {
 // and the words glide apart to make room. The words move with transform only, measured against the final
 // layout, so nothing shifts in layout (no CLS). Reduced motion shows the final headline at once.
 // Hero work window: all public case studies in portfolio order. Hidden and link-only
-// samples remain excluded. Pass only the fields needed by the preview.
-const HERO_SHOW = WORK.map(w => ({
+// samples remain excluded. Mobile banking plays on the hero's phone instead (HeroShow, PHONE), so it is not in this list.
+// Pass only the fields needed by the preview.
+const HERO_SHOW = WORK.filter(w => w.slug !== "mobile-banking").map(w => ({
   slug: w.slug, title: w.title, tags: w.tags, small: w.small,
   smallW: w.smallW, w: w.w, h: w.h, video: w.video,
 }));
