@@ -86,26 +86,49 @@ const REMOTE_CITIES = [["New York", "America/New_York"], ["San Francisco", "Amer
 // leads each row so it reads as times at a glance, and the last row is the visitor's own time (senior designer's
 // Loom, 30 Nov 2026: "add the clock icons in front ... and say your time right now"; dots smaller and round).
 const Clock = () => <svg className="ts-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M0 0ZM12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" /></svg>;
+// "9 AM", "3:30 PM": an hour on the 24 hour clock, as the visitor reads it.
+const hourLabel = (h) => { const m = Math.round((((h % 24) + 24) % 24 % 1) * 60); const hh = Math.floor((((h % 24) + 24) % 24) + (m === 60 ? 1 : 0)) % 24; return `${hh % 12 || 12}${m && m < 60 ? ":" + String(m).padStart(2, "0") : ""} ${hh < 12 ? "AM" : "PM"}`; };
 export function TimeStrip({ city = "Tirana", tz = "Europe/Tirane" } = {}) {
   const [now, setNow] = useState(null);
+  const [mine, setMine] = useState("");
+  const [seen, setSeen] = useState(false);
+  const ref = useRef(null);
   const cities = [[city, tz], ...REMOTE_CITIES];
   useEffect(() => {
-    let mine = null; try { mine = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { mine = null; }
-    const list = [[city, tz], ...REMOTE_CITIES, ["Your time", mine || undefined]]; // undefined = the browser's own zone
-    const f = () => setNow(list.map(([n, tz]) => ({ n, t: fmt(tz), h: hourIn(tz), you: n === "Your time" })));
+    let me = null; try { me = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { me = null; }
+    const list = [[city, tz], ...REMOTE_CITIES, ["Your time", me || undefined]]; // undefined = the browser's own zone
+    const f = () => {
+      setNow(list.map(([n, z]) => ({ n, t: fmt(z), h: hourIn(z), you: n === "Your time" })));
+      // My 9 to 18 in the visitor's own hours (computed, never typed): the answer to "when can I reach him".
+      let d = hourIn(me || undefined) - hourIn(tz); d = ((d + 36) % 24) - 12;
+      setMine(Math.abs(d) < 0.01 ? "Same time zone as me" : `My working hours, in your time: ${hourLabel(9 + d)} to ${hourLabel(18 + d)}`);
+    };
     f(); const id = setInterval(f, 20000); return () => clearInterval(id);
   }, [city, tz]);
+  // The bars fill and the dots slide in the first time the card is on screen, not while it is still below the fold.
+  useEffect(() => {
+    const el = ref.current; if (!el) return undefined;
+    if (!("IntersectionObserver" in window)) { setSeen(true); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <span className="ts" aria-label={`Current time in ${city}, New York, San Francisco and where you are`}>
+    <span ref={ref} className={`ts${seen ? " is-in" : ""}`} aria-label={`Current time in ${city}, New York, San Francisco and where you are`}>
+      {/* The note line is always drawn (empty until the browser's zone is known) so the card does not grow when it fills. */}
+      <span className="ts-note" suppressHydrationWarning>{mine || "\u00a0"}</span>
       {/* The server already draws the "Your time" row (empty), so the strip has its final height before the times arrive
           (fix-layout-shift, 2 Dec 2026: the fourth row used to push the card 26px taller after load). */}
-      {(now || [...cities, ["Your time"]].map(([n]) => ({ n, t: "", h: 12, you: n === "Your time" }))).map((c) => (
-        <span className={`ts-row${c.you ? " is-you" : ""}`} key={c.n}>
-          <span className="ts-n"><Clock />{c.n}</span>
-          <span className="ts-bar"><i style={{ left: `${(c.h / 24) * 100}%` }} className={c.h >= 9 && c.h < 18 ? "is-work" : undefined} /></span>
-          <span className="ts-t" suppressHydrationWarning>{c.t}</span>
-        </span>
-      ))}
+      {(now || [...cities, ["Your time"]].map(([n]) => ({ n, t: "", h: 12, you: n === "Your time" }))).map((c, i) => {
+        const work = c.h >= 9 && c.h < 18;
+        return (
+          <span className={`ts-row${c.you ? " is-you" : ""}`} key={c.n} style={{ "--i": i, "--p": seen ? +((c.h / 24) * 100).toFixed(2) : 0 }}>
+            <span className="ts-n"><Clock />{c.n}</span>
+            <span className="ts-bar"><i className={work ? "is-work" : undefined} /></span>
+            <span className="ts-t" suppressHydrationWarning>{c.t}{work && c.t ? <span className="sr-only">, working hours</span> : null}</span>
+          </span>
+        );
+      })}
     </span>
   );
 }
