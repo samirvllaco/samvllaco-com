@@ -10,7 +10,7 @@ import { review } from "./ai.js";
 import { createCheckout, verifyWebhook, paymentOf } from "./whop.js";
 import { SCHEMA } from "./schema.js";
 import { view } from "./view.js";
-import { ASK, SYSTEM, cleanMessages, sseToText } from "./ask.js";
+import { ASK, SYSTEM, cleanMessages, sseToText, peekText } from "./ask.js";
 import { EST, take, settle, hasBudget, costOf, BUDGET } from "./budget.js";
 import { mailReady, runDrip, sendReportNow, sendToSam } from "./mail.js";
 import { verifyStripe, paidSession, sessionForm } from "./stripe.js";
@@ -562,18 +562,26 @@ async function ask(ctx) {
     body: JSON.stringify({ model, max_tokens: ASK.maxTokens, stream: true, system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral", ttl: "1h" } }], messages: msgs }),
   });
   const model0 = env.ASK_MODEL || ASK.model;
-  let res = null, again = true;
+  let stream = null, again = true, tried = 0;
   for (const model of [model0, model0, ASK.fallback]) {
-    if (model === model0 && res && !again) continue; // the same model is retried only for a busy or failing server
-    if (res) await new Promise((r) => setTimeout(r, 700));
-    try { res = await call(model); } catch (e) { res = null; again = true; console.error(JSON.stringify({ ask: "fetch", model, err: String(e && e.message).slice(0, 80) })); continue; }
-    if (res.ok && res.body) break;
+    if (model === model0 && tried && !again) continue; // the same model is retried only for a busy or failing server
+    if (tried) await new Promise((r) => setTimeout(r, 700));
+    tried++;
+    let res;
+    try { res = await call(model); } catch (e) { again = true; console.error(JSON.stringify({ ask: "fetch", model, err: String(e && e.message).slice(0, 80) })); continue; }
+    if (res.ok && res.body) {
+      // A 200 can still carry an error event instead of words (overloaded): that counts as a failed try, not an empty answer.
+      stream = await peekText(res.body);
+      if (stream) break;
+      again = true; console.error(JSON.stringify({ ask: "empty", model }));
+      continue;
+    }
     let why = ""; try { why = (await res.text()).slice(0, 160); } catch { /* body unreadable */ }
     console.error(JSON.stringify({ ask: res.status, model, why }));
     again = res.status === 429 || res.status >= 500;
     if (res.status === 401 || res.status === 403) break; // a bad key is not fixed by trying again
   }
-  if (!res || !res.ok || !res.body) { await settle(env, EST.ask, ASK.model, {}); return keep(fail("model", 422)); }
+  if (!stream) { await settle(env, EST.ask, ASK.model, {}); return keep(fail("model", 422)); }
   const question = msgs[msgs.length - 1].content, page = String(b.page || "").slice(0, 200), src = b.src === "chip" ? "chip" : "typed";
   const log = (answer, meta) => {
     const id = newId(), at = new Date().toISOString(), u = (meta && meta.usage) || {}, model = (meta && meta.model) || ASK.model;
@@ -587,7 +595,7 @@ async function ask(ctx) {
     ]).catch(() => {});
     if (ctx.waitUntil) ctx.waitUntil(p);
   };
-  return new Response(res.body.pipeThrough(sseToText(log)), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-ask-sid": sid } });
+  return new Response(stream.pipeThrough(sseToText(log)), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-ask-sid": sid } });
 }
 
 async function asksCsv(env) {

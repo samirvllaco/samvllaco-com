@@ -57,8 +57,11 @@ const ERR = {
   turnstile: "Please finish the quick check below, then send again.",
   invalid: "That message didn't go through. Try a shorter question.",
   model: "The assistant is busy for a moment. Send it again, or email Sam.",
+  server: "The assistant is busy for a moment. Send it again, or email Sam.",
 };
+// "Offline" is only for a page that cannot reach the site at all; a model that failed or stalled is "busy" (owner, 9 Dec 2026).
 const OFF = `The assistant is offline right now. Email ${EMAIL} or book a call.`;
+const SHOWN = new Set([...Object.values(ERR), OFF]);
 
 // Answers may hold [text](/path/) links to pages on this site and **bold** words; lines that start with "- " are a list
 // (owner, 1 Dec 2026: "easy to read, easy to reply, easy to scan, guide users to the end goal"). The model's last
@@ -410,17 +413,17 @@ export default function AskSam() {
       const rd = r.body.getReader(), dec = new TextDecoder();
       let a = "";
       // A stream that stalls for 30s ends the answer, so the chat never stays busy for good.
-      const idle = () => new Promise((_, no) => setTimeout(() => no(new Error(OFF)), 30000));
+      const idle = () => new Promise((_, no) => setTimeout(() => no(new Error(ERR.model)), 30000));
       for (;;) {
         const { value, done } = await Promise.race([rd.read(), idle()]).catch((e) => { rd.cancel().catch(() => {}); if (a) return { done: true }; throw e; });
         if (done) break;
         a += dec.decode(value, { stream: true });
         setMsgs([...next, { role: "assistant", content: a }]);
       }
-      if (!a) throw new Error(OFF);
+      if (!a) throw new Error(ERR.model);
     } catch (e) {
       setMsgs(next);
-      setNote(e.message && e.message.length > 20 ? e.message : OFF);
+      setNote(SHOWN.has(e.message) ? e.message : OFF);
     }
     setBusy(false);
   };

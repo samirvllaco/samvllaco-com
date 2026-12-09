@@ -141,6 +141,38 @@ export function cleanMessages(list) {
   return msgs;
 }
 
+// Reads the first events of an Anthropic stream before anything goes to the visitor. A busy or failing model can answer 200
+// and then put an error event in the stream; the page saw that as an empty answer and said "offline" (owner, 9 Dec 2026).
+// Returns the stream with the read chunks put back in front, or null when it failed or stalled before the first words.
+export async function peekText(body, waitMs = 15000) {
+  const reader = body.getReader(), dec = new TextDecoder(), held = [];
+  let buf = "", timer;
+  const stall = new Promise((r) => { timer = setTimeout(() => r({ stalled: true }), waitMs); });
+  try {
+    for (;;) {
+      const r = await Promise.race([reader.read(), stall]).catch(() => ({ done: true }));
+      if (r.stalled || r.done) { reader.cancel().catch(() => {}); return null; }
+      held.push(r.value);
+      buf += dec.decode(r.value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        let e;
+        try { e = JSON.parse(line.slice(5)); } catch { continue; }
+        if (e.type === "error") { reader.cancel().catch(() => {}); return null; }
+        if (e.type === "content_block_delta" && e.delta && typeof e.delta.text === "string" && e.delta.text) {
+          return new ReadableStream({
+            start(ctl) { for (const c of held) ctl.enqueue(c); },
+            async pull(ctl) { const n = await reader.read(); if (n.done) ctl.close(); else ctl.enqueue(n.value); },
+            cancel() { return reader.cancel(); },
+          });
+        }
+      }
+    }
+  } finally { clearTimeout(timer); }
+}
+
 // Anthropic server-sent events in, plain answer text out, chunk by chunk.
 export function sseToText(onDone) {
   const dec = new TextDecoder(), enc = new TextEncoder();
@@ -158,6 +190,8 @@ export function sseToText(onDone) {
         try { e = JSON.parse(line.slice(5)); } catch { continue; }
         if (e.type === "message_start" && e.message) { meta.model = e.message.model || ""; use(e.message.usage); }
         if (e.type === "message_delta") use(e.usage);
+        // An error after the first words ends the answer here; say so instead of leaving a sentence cut in half.
+        if (e.type === "error" && out) ctl.enqueue(enc.encode("\n\nThat answer was cut off. Send it again."));
         if (e.type === "content_block_delta" && e.delta && typeof e.delta.text === "string") {
           const t = e.delta.text.replace(/ ?\u2014 ?/g, ", ");
           out += t;
