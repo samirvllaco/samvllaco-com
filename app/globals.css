@@ -10001,8 +10001,8 @@ body {
 .ig2-find { position: relative; flex: 0 0 auto; width: 360px; }
 .ig2-bar .ig-search { position: relative; width: 100%; min-height: 44px; margin: 0; background: var(--bg); box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 -1px 0 var(--alpha-white-06), inset 0 0 0 1px var(--alpha-white-06); }
 .ig2-bar .ig-search:focus-within { box-shadow: inset 0 1px 2px var(--alpha-black-60), inset 0 0 0 1px var(--blue-300); }
-.ig2-bar .ig-search input { min-height: 44px; padding: 0; font-size: .9375rem; background: none; }
-.ig2-ph { position: absolute; left: 48px; right: 16px; top: 50%; translate: 0 -50%; display: flex; gap: 4px; align-items: center; overflow: hidden; white-space: nowrap; font-size: .9375rem; line-height: 20px; color: var(--muted); pointer-events: none; }
+.ig2-bar .ig-search input { min-height: 44px; padding: 0; font-size: 1rem; background: none; }
+.ig2-ph { position: absolute; left: 48px; right: 16px; top: 50%; translate: 0 -50%; display: flex; gap: 4px; align-items: center; overflow: hidden; white-space: nowrap; font-size: 1rem; line-height: 20px; color: var(--muted); pointer-events: none; }
 /* Rolling suggestion (owner, 3 Dec 2026: "make animation slower"): one gesture, the old word leaves up (400ms) while the
    new one rises in after it has started (600ms from 120ms), every 4s; both stack in one cell so nothing jumps. */
 .ig2-ph-w { display: inline-grid; height: 20px; overflow: hidden; }
@@ -10321,7 +10321,7 @@ body {
    draggable row so the bar stays one line on desktop and two on phones. */
 :root:root .dir-tools { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; background: color-mix(in srgb, var(--page) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 :root:root .dir-tools .dir-search { flex: 0 0 auto; width: 320px; min-height: 44px; margin: 0; }
-:root:root .dir-tools .dir-search input { min-height: 40px; font-size: .9375rem; }
+:root:root .dir-tools .dir-search input { min-height: 40px; font-size: 1rem; }
 :root:root .dir-tools .dir-chips { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, var(--black) calc(100% - 32px), transparent); }
 .dir-tools .dir-chips::-webkit-scrollbar { display: none; }
 :root:root .dir, :root:root .dir-tools { min-width: 0; } /* the one-line chip row must not widen the page */
@@ -12909,3 +12909,9 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
    dim half of a headline uses --muted (7.9 to 1 on the page colour) instead of the old grey (5.3 to 1). */
 :root body { letter-spacing: 0; }
 :root:root:root :is(p, li, dd, figcaption, blockquote):not(.foot-map-h, .ask-ai-t, .case-eyebrow, .fap-k, .ig2-sub-k, .case-toc-label, .mx-k) { letter-spacing: 0; }
+
+/* Fields never zoom or shift the page (CX audit, 9 Dec 2026: focusing the Insights search on an iPhone zoomed the page sideways).
+   iOS zooms into any field under 16px when it gets focus, so every field is 16px or more; the home Code card keeps its 12px
+   look on a mouse and takes 16px on touch. A focused field also scrolls to a place clear of the sticky header and the keyboard. */
+@media (pointer: coarse) { .cp2-f input { font-size: 1rem; } }
+:is(input, textarea, select) { scroll-margin-block: 140px 120px; }

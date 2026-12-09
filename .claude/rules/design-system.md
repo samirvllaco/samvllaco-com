@@ -88,3 +88,9 @@ Selected text is white on the button blue #2f6bff everywhere (`::selection` at t
 - "Stop motion" (`components/MotionSwitch.jsx`, footer and phone menu): saves `sv:motion=off`, reloads; `data-motion="off"` stops CSS animation and transitions, and the boot script in `app/layout.jsx` makes every `prefers-reduced-motion` check report reduce.
 - Form errors: the field the server rejects takes focus, has a 2px marker and its message under it (`.fa-fe`); the note under the button stays for screen readers.
 - Bottom blur is 16px under 700px tall. Work filters on phones: industry row first, device and look under "Device and look". Ask AI asks for an email after the second answer. Labels never go under 12px outside UI illustrations; no all-caps sentences.
+
+## Fields never zoom or shift the page (owner, 9 Dec 2026: "when typing or focusing on a field, how to not break or zoom the layout, fix everywhere")
+- Every input, textarea and select is 16px or more. Why: iOS zooms into any field under 16px when it gets focus and leaves the page shifted sideways (the Insights search was 15px). The page must never get `maximum-scale` or `user-scalable=no`: pinch zoom stays for people who need it (WCAG 1.4.4).
+- Enforced twice: `scripts/ds-css.cjs` fails the build on a field rule under 16px (the home Code card's `.cp2-f` is allowed because it takes 16px under `(pointer: coarse)`), and `node scripts/field-size.cjs` (with `npx serve out -l 4173`) checks every field on all pages at 390px wide. Run the second after any form, search or tool change.
+- Search fields: `type="search"`, `autoComplete="off"`, `autoCorrect="off"`, `autoCapitalize="off"`, `spellCheck={false}`, `enterKeyHint="search"`, so the iPhone shows no key, card and pin AutoFill bar over the page. Contact fields keep `autocomplete` for name, email and url on purpose.
+- A focused field scrolls to a place clear of the sticky header and the keyboard (`scroll-margin-block: 140px 120px` on every field).

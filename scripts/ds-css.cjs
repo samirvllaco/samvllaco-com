@@ -44,6 +44,15 @@ const promise = promiseFiles.reduce((n, f) => n + fs.readFileSync(f, "utf8").spl
 // because they lived in CSS. Checks, arrows and ticks stay strokes: those selectors are listed in OUTLINE_OK.
 const OUTLINE_OK = /\.eb-ticks|\.eb-why-us|\.pr-items|\.sx-steps|\.sx-unlock|\.hm-ok|\.hm-files|\.hx-ok/;
 const outlineIcon = CSS.split("\n").filter((l) => /url\("data:image\/svg\+xml[^"]*stroke=/.test(l) && !OUTLINE_OK.test(l)).length;
+// small-field: a rule for an input, textarea or select with a font size under 16px. iOS zooms the page into such a field when
+// it gets focus (CX audit, 9 Dec 2026: the Insights search at 15px). `.cp2-f` is allowed: the home Code card keeps 12px on a mouse
+// and takes 16px under (pointer: coarse).
+const smallField = [];
+for (const m of CSS.matchAll(/([^{}]*(?<![-.\w])(?:input|textarea|select)\b(?!-)[^{}]*)\{([^{}]*)\}/g)) {
+  const f = /(?:^|;|\s)font-size:\s*([\d.]+)(rem|em|px)/.exec(m[2]); if (!f) continue;
+  const px = f[2] === "px" ? +f[1] : +f[1] * 16; const sel = m[1].trim().split("\n").pop();
+  if (px < 16 && !/\.cp2-f/.test(sel)) smallField.push(`${sel.slice(0, 70)} (${px}px)`);
+}
 const BASE = path.join(__dirname, "ds-baseline.json");
 const base = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, "utf8")) : {};
 const bad = [];
@@ -60,6 +69,7 @@ if (thinProgress > 0) bad.push(`thin-progress: ${thinProgress} tab progress line
 // plus-deco: a "+" drawn in CSS as decoration (owner, 1 Dec 2026: "remove plus, never use as pattern / decoration").
 const plusDeco = CSS.split("\n").filter((l) => /content:\s*["']\+["']/.test(l)).length;
 if (plusDeco > 0) bad.push(`plus-deco: ${plusDeco} CSS rules draw a "+" as decoration. Never use plus marks as a pattern or corner decoration (DESIGN.md).`);
+if (smallField.length) bad.push(`small-field: ${smallField.length} field rules under 16px (iOS zooms the page when one gets focus). Use 1rem or more: ${smallField.slice(0, 3).join("; ")}`);
 if (outlineIcon > 0) bad.push(`outline-icon: ${outlineIcon} CSS icons drawn as strokes. Interface icons are filled Heroicons (DESIGN.md › Icons); only checks, arrows, chevrons, close and plus/minus stay strokes (add their selector to OUTLINE_OK).`);
 if (base.promise != null && promise > base.promise) bad.push(`promise: ${promise - base.promise} new refund or pause lines that don't use lib/plans.js. Read TRIAL_REFUND_PCT, MONTHLY_FROM or SLOP_REFUND; only Sam sets these terms.`);
 const next = { promise: Math.min(promise, base.promise ?? promise), warm: Math.min(warm, base.warm ?? warm), jsxColor: Math.min(jsxColor, base.jsxColor ?? jsxColor), rawColors: Math.min(raw, base.rawColors ?? raw), offRadii: Math.min(radii, base.offRadii ?? radii), hoverZoom: Math.min(hoverZoom, base.hoverZoom ?? hoverZoom), green: Math.min(green, base.green ?? green), note: "Counts in app/globals.css outside token definitions, plus hex strings in .jsx (jsxColor). They may only go down (scripts/ds-css.cjs, run before every build)." };

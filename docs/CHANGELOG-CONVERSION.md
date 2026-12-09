@@ -110,3 +110,6 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Phones: header top note rides off while scrolling down; work filters collapse; running text at 0 tracking; lighter dim headline tone; Stop motion switch. Judged by reading time and `booking_started` per `site_page_viewed`, not by a single number.
 - Not done: shortening the home page (D2). The standing rule is to refine, not remove, sections.
 
+## 9 Dec 2026: fields never zoom the page
+- The Insights and Resources search fields were 15px, so iOS zoomed the page into them on focus and left it shifted. Now 16px with search attributes (no AutoFill bar), a 16px floor on touch for the home Code card, and a scroll margin clear of the header. Guard: build check plus `scripts/field-size.cjs` over all 217 pages. Expected: no sideways shift on focus. Metric: none in the analytics (focus is not measured); judged by checking on a phone.
+
