@@ -96,4 +96,4 @@ Selected text is white on the button blue #2f6bff everywhere (`::selection` at t
 - A focused field scrolls to a place clear of the sticky header and the keyboard (`scroll-margin-block: 140px 120px` on every field).
 
 ## Ask AI sunrise glow stays long enough to be seen (owner, 9 Dec 2026: "bring back the blue glow that moves up the screen")
-- The blue glow that rises from the chat's foot on send (`.ask-sun`) stays in for at least 1.6s from the send, then lifts away over 0.8s, even when the model answers in under a second. The answer types over it. Why: it only ran while the answer was empty, and a fast model ended it almost at once, so it looked removed. Reduced motion keeps the quiet fade.
+- The blue glow that rises from the chat's foot on send (`.ask-sun`) stays in for at least 2.4s from the send (was 1.6s, made longer on 9 Dec 2026), then lifts away over 0.8s, even when the model answers in under a second. The answer types over it. Why: it only ran while the answer was empty, and a fast model ended it almost at once, so it looked removed. Reduced motion keeps the quiet fade.
