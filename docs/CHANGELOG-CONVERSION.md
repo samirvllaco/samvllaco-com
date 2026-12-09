@@ -117,4 +117,4 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - The home hero now shows the work reel on a clay desktop and my mobile banking screens on a clay phone, with a dashed grid and a wire behind them. Words, CTAs and the reel controls did not change.
 - Expected outcome: more people see that I design both web and mobile products in the first screen, so more of them open a case study or the Discuss your project button from the hero. Measure: `hero` CTA clicks and `site_page_viewed` to `booking_started` per visit on `/`, 7 and 30 days after the deploy, compared with the 30 days before.
 - Not measured: the analytics read token was not set in this session, so no numbers were read before the change. There is no measured basis for the change, it is a design call.
-
+- Round 2 the same night: the phone now follows the reel and a touch swipe on the stage changes both; the grid is wider and fades out at the edges; the grid opens as a ripple and two lights run along wires. Same metric and window as above. Analytics still unreadable (no token), so still a design call.
