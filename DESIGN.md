@@ -40,6 +40,8 @@ One icon style everywhere: a filled glyph, Heroicons solid on the 24 grid (fille
 
 - Body paragraphs are at least 17px (1.0625rem), line height 1.6. Ledes under section titles 17 to 19px. Small grey text only for labels and notes.
 
+- **Running text wraps with `text-wrap: pretty`; titles keep `balance`.** One rule for paragraphs, list items, quotes and captions: `:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }` in the last block of `app/globals.css`. It has no specificity, so a rule that sets `balance` on a lede or quote still wins, and it needs nothing per component. Why: it stops a single word or a short word pair sitting alone on the last line of a paragraph, which is the most visible ragged edge on a 390px phone and tires dyslexic and ADHD readers. Browsers that do not support it ignore it, so nothing breaks. <!-- 2026-12-09: "use text-wrap: pretty and place it on design md" -->
+
 - Sans-serif for all titles and body text. No em dashes in copy.
 - Script accent (Caveat, class `scr`): only for 2 to 5 words inside a paragraph to direct attention, at most one per paragraph and a few per page. Never in titles, buttons or navigation. Self-hosted in `public/fonts`.
 - Titles use the two-tone pattern: first part white, second part gray (`.t2`).

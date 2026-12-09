@@ -12915,3 +12915,6 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
    look on a mouse and takes 16px on touch. A focused field also scrolls to a place clear of the sticky header and the keyboard. */
 @media (pointer: coarse) { .cp2-f input { font-size: 1rem; } }
 :is(input, textarea, select) { scroll-margin-block: 140px 120px; }
+
+/* Running text wraps without a lonely last word (owner, 9 Dec 2026: "use text-wrap: pretty"; DESIGN.md, Type and copy). Zero specificity: any rule that sets balance on a lede or quote still wins. */
+:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
