@@ -216,6 +216,8 @@ function check(vw) {
     const fr = f.getBoundingClientRect(); if (!fr.width || !fr.height) continue;
     for (let e = f.parentElement; e && e !== document.body; e = e.parentElement) {
       const c = getComputedStyle(e); if (!/hidden|clip/.test(c.overflowX + c.overflowY)) continue;
+      // A tab that is not showing (visibility hidden, zero height) clips its fields on purpose: nobody can focus them (9 Dec 2026, the contact tabs).
+      if (c.visibility === "hidden") break;
       const er = e.getBoundingClientRect();
       if (fr.left - er.left < 6 || er.right - fr.right < 6 || fr.top - er.top < 6 || er.bottom - fr.bottom < 6) { bad.push(`clip   ${name(e)} clips ${name(f)}`); break; }
     }

@@ -72,7 +72,7 @@ export default function BoardLive() {
       <span className="hx-msg"><Face /><span>Send requests here. I research, test and design them, one at a time.</span></span>
       <span className="hx-card hx-plan">
         <span className="hx-k hx-qk"><span>Requests · {L}</span><span>Method</span></span>
-        <span data-hx="queue" className={`hx-q${ph === 2 ? " is-up" : ""}`} data-now={ph === 0 ? 2 : 3}>
+        <span data-hx="queue" className={`hx-q${ph === 2 ? " hx-up" : ""}`} data-now={ph === 0 ? 2 : 3}>
           <i className="hx-band" key={`b${n}`} />
           {rows.map((r, k) => {
             const s = state(k);
