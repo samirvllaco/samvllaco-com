@@ -4020,7 +4020,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 
 /* One hero standard on every inner page, matching the home hero: centred, same title scale and weight,
    same intro size and width, buttons centred (owner, 15 Nov 2026). Case studies, articles and the book keep their own layouts. */
-.ph, .case-head.ph-std { justify-items: center; text-align: center; gap: 0; margin: 0 auto clamp(40px, 5vw, 64px); padding-top: clamp(16px, 3vw, 40px); max-width: 980px; }
+.ph, .case-head.ph-std { justify-items: center; text-align: center; gap: 0; margin: 0 auto clamp(40px, 5vw, 64px); margin-bottom: round(clamp(40px, 5vw, 64px), 4px); padding-top: clamp(16px, 3vw, 40px); padding-top: round(clamp(16px, 3vw, 40px), 4px); max-width: 980px; } /* round(): the fluid values land on the 4pt grid at every width (tablet audit, 9 Dec 2026: 24.6px at 820); the first value is the fallback */
 .ph h1, .case-head.ph-std h1, .sv-hero h1 { font-size: clamp(2rem, 3.9vw, 3.75rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 500; text-wrap: balance; }
 .ph > p, .case-head.ph-std > .lede { margin: 16px auto 0 !important; max-width: 34em; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.5; color: var(--muted); }
 .ph .btn-row, .case-head.ph-std .btn-row { justify-content: center; margin-top: 32px; }
@@ -6059,7 +6059,7 @@ html.on-light .edge-blur:not(.edge-top) { opacity: 0; }
 .pa-slide { flex: 0 0 100%; display: grid; place-items: center; padding: 56px 24px 40px; scroll-snap-align: center; }
 .pa-slide img { display: block; width: auto; height: min(56vh, 460px); max-width: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 13% / 6%; }
 .pa-tag { position: absolute; z-index: 2; left: 16px; top: 16px; padding: 4px 12px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 500; color: var(--gray-300); background: var(--alpha-white-06); }
-.pa-dots { position: absolute; z-index: 2; right: 16px; top: 24px; display: flex; gap: 6px; }
+.pa-dots { position: absolute; z-index: 2; right: 16px; top: 24px; display: flex; gap: 8px; }
 .pa-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--alpha-white-25); transition: background .25s, width .25s var(--ease-out); }
 .pa-dots i.is-on { width: 16px; border-radius: 3px; background: var(--gray-50); }
 .pa-count { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; font-size: .75rem; color: var(--gray-400); font-variant-numeric: tabular-nums; }
@@ -6072,7 +6072,7 @@ html.on-light .edge-blur:not(.edge-top) { opacity: 0; }
 @media (hover: none) { .pa-arrow { display: none; } }
 .pa-meta { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 4px; border-radius: var(--r-inner); color: inherit; text-decoration: none; }
 .pa-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-bento); font-style: normal; font-size: 1.375rem; font-weight: 500; letter-spacing: -.03em; box-shadow: inset 0 0 0 1px var(--alpha-white-12); }
-.pa-txt { display: grid; gap: 2px; min-width: 0; }
+.pa-txt { display: grid; gap: 4px; min-width: 0; }
 .pa-txt b { font-size: 1.0625rem; font-weight: 500; color: var(--text); letter-spacing: -.015em; }
 .pa-txt > span { font-size: .9375rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pa-go { font-size: .875rem; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color .2s; }
@@ -11739,7 +11739,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root .hero-show .hs-tags { display: flex; gap: 4px; margin: 0; flex-wrap: wrap; }
 :root:root .hero-show .hs-tags span { height: auto; padding: 2px 0; background: none; box-shadow: none; font-size: .6875rem; line-height: 1.25; font-weight: 400; color: var(--gray-400); }
 .hero-show .hs-tags span + span::before { content: "·"; margin-right: 4px; }
-:root:root .hero-show .hs-controls { gap: 2px; }
+:root:root .hero-show .hs-controls { gap: 4px; }
 :root:root .hero-show .hs-link { justify-self: end; padding: 0 4px; gap: 4px; white-space: nowrap; font-size: .8125rem; }
 @media (max-width: 560px) {
   :root:root .hero-show .hs-canvas { padding: 8px; }
@@ -11764,7 +11764,7 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .hero-l .hero-proof .hp-div { flex: none; width: 1px; height: 32px; }
 .hero-l .hero-proof .hr-rev { justify-items: start; text-align: left; gap: 4px; font-size: .875rem; line-height: 1.25; }
 .hero-l .hero-proof .hr-top { gap: 8px; }
-.hero-l .hero-proof .hr-stars { gap: 2px; }
+.hero-l .hero-proof .hr-stars { gap: 4px; }
 .hero-l .hero-proof .hr-stars svg { width: 14px; height: 14px; filter: none; }
 .hero-l .hero-proof .hr-txt { font-size: .8125rem; }
 :root:root:root .hero-split .hero-l > .hero-quote {
@@ -12952,3 +12952,12 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 :root:root:root .review-timezone .ts-row { min-height: 28px; }
 :root:root:root .review-timezone .ts-cta { margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { .ts-bar::before, .ts-bar i { transition: none; } .ts-bar::before { transform: scaleX(1); } }
+
+/* Tablet spacing (owner, 9 Dec 2026: "fix spacing on tablet", screenshot of the contact panel at 894 wide): when the panel is wide (a single
+   column, 600px or more) the three showreel tiles fill their columns, 3:2, instead of sitting 107px wide in 266px columns with 160px gaps.
+   Asked of the panel's own width, so the narrow side panel at 1024 to 1179 keeps its small strip. */
+.faq-card { container-type: inline-size; }
+@container (min-width: 600px) {
+  .contact-work-stage { height: auto; }
+  .contact-reel-shot { width: 100%; max-height: none; aspect-ratio: 3 / 2; }
+}
