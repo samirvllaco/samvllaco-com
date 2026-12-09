@@ -123,4 +123,4 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - A Desktop / Mobile switch above the hero stage. Desktop plays the desktop case studies on a dark monitor; Mobile brings the phone to the middle with the banking screens. Mockups are now dark to match the page. The grid reveal is a GSAP timeline (lines grow, devices sharpen out of a blur, squares flicker); the blue running light is gone. The mobile projects (banking, golf) no longer play on the monitor.
 - Expected outcome: visitors who care about mobile find mobile work in one tap from the first screen, and more of them open a case study from the hero. Measure: hero Case study clicks and `booking_started` per visit on `/`, 7 and 30 days after the deploy, against the 30 days before. Switch use is not tracked yet.
 - Not measured: analytics were not readable in this session (no read token), so this is a design call.
-
+- Same night, follow-ups: Desktop now shows only the monitor and Mobile only the phones; switching animates the devices with GSAP; the grid is lighter (white 18%) and fades out at the stage edges. Same metric and window.

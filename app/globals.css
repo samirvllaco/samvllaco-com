@@ -12965,10 +12965,11 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 /* Hero stage (owner, 9 Dec 2026: "make portfolio hero like this show mobile and desktop mockups ... animated and grid line behind
    animations"; 10 Dec 2026: "add desktop or mobile switcher so they can switch between animations also add black mockups to match
    the bg", then "animate white grids like in this example dont add blue line animation doesnt make sense just have a good reveal
-   in use gsap"). Desktop: the reel on a dark monitor with a dark phone beside it. Mobile: the phone moves to the middle, its
-   neighbours fan out behind it and the dots under it run the mobile reel. The dashed grid fades out toward the edges; the reveal
+   in use gsap", then "desktop show only desktop not mobile"). Desktop: only the monitor, centred, playing the reel. Mobile: only
+   the phones, the main one in the middle, its neighbours fanned out behind it and the dots under it running the mobile reel. The dashed grid fades out toward the edges; the reveal
    is a GSAP timeline in HeroShow (lines grow, the devices come out of a blur, squares flicker, rings settle). Sizes are in cqw of
-   the stage. Corners nest (screen radius plus bezel = body radius). Before the reveal the monitor is blurred, never hidden, so the
+   the stage; the grid fades to nothing at the stage edges (owner, 10 Dec 2026: "fade grids"). Corners nest (screen radius plus
+   bezel = body radius). Before the reveal the monitor is blurred, never hidden, so the
    first slide still paints for LCP. */
 .hero-show { --hs-cap: 9999px; }
 @media (min-width: 1100px) {
@@ -12977,55 +12978,55 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 }
 :root:root:root .hero-show { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
 :root:root:root .hero-show .hs-canvas { display: block; padding: 0; gap: 0; background: none; }
-:root:root .hs-views { width: fit-content; margin: 0 0 16px; }
+:root:root .hs-views { width: fit-content; margin: 0 0 16px 8%; }
 :root:root .hs-views button { min-height: 40px; }
 @media (max-width: 1099px), (pointer: coarse) { :root:root .hs-views button { min-height: 44px; } }
+@media (max-width: 1099px) { :root:root .hs-views { margin-inline: auto; } }
 .hs-stage { position: relative; box-sizing: border-box; container-type: inline-size; touch-action: pan-y; width: 100%; aspect-ratio: 640 / 580; --bez: 8px; --pbez: 8px; --scr: 1.5cqw; --pscr: 4.4cqw; }
 @supports (width: round(1px, 1px)) { .hs-stage { --bez: clamp(4px, round(1.25cqw, 4px), 8px); --pbez: clamp(4px, round(1cqw, 4px), 8px); } }
 .hs-grid { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-.hs-m0 { fill: var(--black); }
-.hs-m1 { fill: var(--white); }
-.hs-px rect { fill: var(--alpha-white-06); opacity: 0; }
+.hs-s0 { stop-color: var(--black); }
+.hs-s1 { stop-color: var(--white); }
+.hs-px rect { fill: var(--alpha-white-05); opacity: 0; }
 .hs-gl line, .hs-cells rect { stroke-dasharray: 4 8; vector-effect: non-scaling-stroke; }
-.hs-gl line { stroke: var(--alpha-white-25); stroke-width: 1; }
-.hs-cells rect { fill: var(--alpha-white-04); stroke: var(--alpha-white-25); stroke-width: 1; }
-.hs-wire { stroke: var(--alpha-white-25); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hs-node { fill: var(--gray-900); stroke: var(--alpha-white-25); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hs-desk { position: absolute; z-index: 2; box-sizing: border-box; left: 0; top: 8cqw; width: 84cqw; padding: var(--bez); border-radius: calc(var(--scr) + var(--bez)); background: var(--gray-800);
-  box-shadow: inset 0 1px 0 var(--alpha-white-12), inset 0 0 0 1px var(--alpha-white-08), 0 2cqw 4cqw -2cqw var(--alpha-black-60);
-  transition: transform .8s var(--ease-in-out) .08s, opacity .5s var(--ease-out) .16s, visibility 0s; }
+.hs-gl line { stroke: var(--alpha-white-18); stroke-width: 1; }
+.hs-cells rect { fill: var(--alpha-white-03); stroke: var(--alpha-white-15); stroke-width: 1; }
+.hs-wire { stroke: var(--alpha-white-18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hs-node { fill: var(--gray-900); stroke: var(--alpha-white-18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hs-desk { position: absolute; z-index: 2; box-sizing: border-box; left: 0; right: 0; top: 8cqw; margin-inline: auto; width: 84cqw; padding: var(--bez); border-radius: calc(var(--scr) + var(--bez)); background: var(--gray-800);
+  box-shadow: inset 0 1px 0 var(--alpha-white-12), inset 0 0 0 1px var(--alpha-white-08), 0 2cqw 4cqw -2cqw var(--alpha-black-60); }
+/* Device show and hide run in GSAP (HeroShow, pick): --rx, --ry and --ro move and fade a device on top of its view's state. */
+.hs-desk, .hs-phone { --vo: 1; translate: var(--rx, 0%) var(--ry, 0px); opacity: calc(var(--vo) * var(--ro, 1)); }
 :root:root:root .hero-show .hs-frame { border-radius: var(--scr); background: var(--gray-950); box-shadow: 0 0 0 1px var(--alpha-black-45); }
 .hs-neck, .hs-foot { position: absolute; left: 50%; display: block; translate: -50% 0; }
 .hs-neck { top: calc(100% - 1px); width: 12cqw; height: 5cqw; border-radius: 0 0 1cqw 1cqw; background: var(--gray-750); }
 .hs-foot { top: calc(100% + 4cqw); width: 26cqw; height: 1.5cqw; border-radius: 1cqw; background: var(--gray-750); box-shadow: inset 0 1px 0 var(--alpha-white-12); }
 .hs-phone { position: absolute; z-index: 3; box-sizing: border-box; right: 0; bottom: 0; display: block; width: 29cqw; padding: var(--pbez); border-radius: calc(var(--pscr) + var(--pbez)); background: var(--gray-800);
-  box-shadow: inset 0 0 0 1px var(--alpha-white-15), inset 0 1px 0 var(--alpha-white-20), 0 3cqw 6cqw -3cqw var(--alpha-black-60);
-  transition: transform .8s var(--ease-in-out), opacity .5s var(--ease-out); }
-.hs-phone.is-side { z-index: 2; opacity: 0; pointer-events: none; transition: transform .6s var(--ease-in-out), opacity .35s var(--ease-out); }
+  box-shadow: inset 0 0 0 1px var(--alpha-white-15), inset 0 1px 0 var(--alpha-white-20), 0 3cqw 6cqw -3cqw var(--alpha-black-60); }
+.hs-phone.is-main, .hs-phone.is-side { --vo: 0; visibility: hidden; pointer-events: none; }
+.hs-phone.is-main { transform: translate(-35.5cqw, -21cqw) scale(1.12); }
+.hs-phone.is-side { z-index: 2; }
+.hs-phone.is-l { transform: translate(-62.5cqw, -21cqw) scale(.86); }
+.hs-phone.is-r { transform: translate(-8.5cqw, -21cqw) scale(.86); }
 .hs-pscreen { position: relative; display: block; aspect-ratio: 440 / 988; overflow: hidden; border-radius: var(--pscr); background: var(--black); box-shadow: 0 0 0 1px var(--black); }
 .hs-pscreen img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; translate: 14% 0; transition: opacity .45s var(--ease-out), translate .6s var(--ease-out); }
 .hs-pscreen img[data-side="on"] { opacity: 1; translate: 0 0; }
 .hs-pscreen img[data-side="l"] { translate: -14% 0; }
-.hs-stage[data-view="mobile"] .hs-desk { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(.94); transition: transform .7s var(--ease-in-out), opacity .4s var(--ease-out), visibility 0s linear .7s; }
-.hs-stage[data-view="mobile"] .hs-phone.is-main { transform: translate(-35.5cqw, -21cqw) scale(1.12); }
-.hs-stage[data-view="mobile"] .hs-phone.is-side { opacity: .45; pointer-events: auto; cursor: pointer; transition: transform .8s var(--ease-in-out) .06s, opacity .6s var(--ease-out) .12s; }
-.hs-stage[data-view="mobile"] .hs-phone.is-l { transform: translate(-62.5cqw, -21cqw) scale(.86); }
-.hs-stage[data-view="mobile"] .hs-phone.is-r { transform: translate(-8.5cqw, -21cqw) scale(.86); }
-@media (hover: hover) and (pointer: fine) { .hs-stage[data-view="mobile"] .hs-phone.is-side:hover { opacity: .7; } }
+.hs-stage[data-view="mobile"] .hs-desk { --vo: 0; visibility: hidden; pointer-events: none; }
+.hs-stage[data-view="mobile"] .hs-phone.is-main { --vo: 1; visibility: visible; pointer-events: auto; }
+.hs-stage[data-view="mobile"] .hs-phone.is-side { --vo: .45; visibility: visible; pointer-events: auto; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .hs-stage[data-view="mobile"] .hs-phone.is-side:hover { --vo: .7; } }
 .hs-dots { position: absolute; z-index: 4; left: 50%; top: 78cqw; display: flex; align-items: center; gap: 8px; translate: -50% -50%; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease-out); }
 .hs-stage[data-view="mobile"] .hs-dots { opacity: 1; transition-delay: .45s; }
 .hs-dots i { position: relative; display: block; width: 8px; height: 8px; overflow: hidden; border-radius: 4px; background: var(--alpha-white-25); transition: width .3s var(--ease-out); }
 .hs-dots i.is-on { width: 24px; background: var(--alpha-white-20); }
 .hs-dots b { position: absolute; inset: 0; background: var(--white); transform-origin: left; transform: scaleX(0); animation: hs-fill 5s linear forwards; }
 .hero-show[data-paused] .hs-dots b, :root:root .hs-stage[data-view="mobile"] .hs-prog { animation-play-state: paused; }
-:root:root:root .hero-show .hs-status { width: 84%; min-height: 52px; padding: 8px 0 0; background: none; box-shadow: none; }
+:root:root:root .hero-show .hs-status { width: 84%; margin-inline: auto; min-height: 52px; padding: 8px 0 0; background: none; box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
   html.js:not([data-motion="off"]) .hs-stage:not(.is-rev) :is(.hs-gl line, .hs-cells rect, .hs-wire, .hs-node) { opacity: 0; }
-  html.js:not([data-motion="off"]) .hs-stage:not(.is-rev) :is(.hs-desk, .hs-phone.is-main) { translate: 0 var(--ry); filter: blur(var(--rb)); transition: none; }
-  html.js:not([data-motion="off"]) .hs-stage:not(.is-rev) .hs-desk { --ry: 20px; --rb: 10px; }
-  html.js:not([data-motion="off"]) .hs-stage:not(.is-rev) .hs-phone.is-main { --ry: 48px; --rb: 16px; --ro: 0; opacity: var(--ro); }
+  html.js:not([data-motion="off"]) .hs-stage:not(.is-rev) .hs-desk { --ry: 20px; --rb: 10px; filter: blur(var(--rb)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:root .hs-stage :is(.hs-desk, .hs-phone) { transition-property: opacity, visibility; }
   .hs-pscreen img { transition: opacity .3s; translate: none; }
 }

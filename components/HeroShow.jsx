@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { flushSync } from "react-dom";
 import { useLive } from "../lib/motion";
 import { loadGsap } from "../lib/gsapLoad";
 
@@ -19,12 +20,13 @@ import { loadGsap } from "../lib/gsapLoad";
 // leaves that project out. Nothing here hides the first slide, so the LCP image paints at once.
 // Desktop or mobile (owner, 10 Dec 2026: "add desktop or mobile switcher so they can switch between animations also add
 // black mockups to match the bg", then "animate white grids like in this example dont add blue line animation ... just have
-// a good reveal in use gsap"). Desktop plays the desktop case studies on the monitor; Mobile brings the phone to the middle
-// with the mobile case studies, the neighbours fanned out behind it. The mockups are dark, the page's own ground.
+// a good reveal in use gsap"; then "desktop show only desktop not mobile"). Desktop shows only the monitor, centred, with the
+// desktop case studies; Mobile shows only the phones: the phone in the middle with its neighbours fanned out behind it.
+// The mockups are dark, the page's own ground.
 // The phone screens are cut from the mobile banking case study (public/hero-phone-*.webp); the page passes them with the title.
 
-// The board is 640 by 580 (the stage's own ratio). Lines sit 160 apart and a soft blurred ellipse in a mask fades them toward
-// the edges (no gradient). The reveal is one GSAP timeline: the lines grow out from the middle, the monitor and the phone come
+// The board is 640 by 580 (the stage's own ratio). Lines sit 160 apart at white 18%; two edge masks fade the outer 12% on each
+// side to nothing (owner, 10 Dec 2026: "fade grids ... make opacity lower"), so no line ends hard at the stage edge. The reveal is one GSAP timeline: the lines grow out from the middle, the monitor and the phone come
 // out of a blur, a scatter of 80-unit squares flickers on and off, then the two marked cells, the wires and their rings settle.
 // No light runs along the wires (owner: "doesnt make sense"). Switching views flickers a few squares again.
 const GRID_X = [80, 240, 400, 560];
@@ -46,13 +48,16 @@ function HeroGrid({ id }) {
   return (
     <svg className="hs-grid" viewBox="0 0 640 580" aria-hidden="true" focusable="false">
       <defs>
-        <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="64" /></filter>
-        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="580">
-          <rect width="640" height="580" className="hs-m0" />
-          <ellipse cx="320" cy="290" rx="470" ry="430" className="hs-m1" filter={`url(#${id}b)`} />
-        </mask>
+        <linearGradient id={`${id}x`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" className="hs-s0" /><stop offset="0.12" className="hs-s1" /><stop offset="0.88" className="hs-s1" /><stop offset="1" className="hs-s0" />
+        </linearGradient>
+        <linearGradient id={`${id}y`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" className="hs-s0" /><stop offset="0.12" className="hs-s1" /><stop offset="0.88" className="hs-s1" /><stop offset="1" className="hs-s0" />
+        </linearGradient>
+        <mask id={`${id}mx`} maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="580"><rect width="640" height="580" fill={`url(#${id}x)`} /></mask>
+        <mask id={`${id}my`} maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="580"><rect width="640" height="580" fill={`url(#${id}y)`} /></mask>
       </defs>
-      <g mask={`url(#${id}m)`}>
+      <g mask={`url(#${id}mx)`}><g mask={`url(#${id}my)`}>
         <g className="hs-px">{PX.map(([x, y]) => <rect key={`${x} ${y}`} x={x} y={y} width="80" height="80" />)}</g>
         <g className="hs-gl">
           {GRID_X.map(x => <line key={`x${x}`} className="is-v" x1={x} y1="0" x2={x} y2="580" />)}
@@ -64,11 +69,12 @@ function HeroGrid({ id }) {
         <circle className="hs-node" cx="80" cy="530" r="12" />
         <circle className="hs-node" cx="400" cy="530" r="12" />
         <circle className="hs-node" cx="560" cy="50" r="12" />
-      </g>
+      </g></g>
     </svg>
   );
 }
 
+const CLEAR = "filter,--rx,--ry,--ro";
 const DESK_ICON = "M0 0ZM2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3v.257c0 .597.237 1.17.659 1.591l.621.622a.75.75 0 0 1-.53 1.28h-9a.75.75 0 0 1-.53-1.28l.621-.622a2.25 2.25 0 0 0 .659-1.59V18h-3a3 3 0 0 1-3-3V5.25Zm1.5 0v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5Z";
 const PHONE_ICON = "M0 0ZM10.5 18.75a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3ZM8.625.75A3.375 3.375 0 0 0 5.25 4.125v15.75a3.375 3.375 0 0 0 3.375 3.375h6.75a3.375 3.375 0 0 0 3.375-3.375V4.125A3.375 3.375 0 0 0 15.375.75h-6.75ZM7.5 4.125C7.5 3.504 8.004 3 8.625 3H9.75v.375c0 .621.504 1.125 1.125 1.125h2.25c.621 0 1.125-.504 1.125-1.125V3h1.125c.621 0 1.125.504 1.125 1.125v15.75c0 .621-.504 1.125-1.125 1.125h-6.75A1.125 1.125 0 0 1 7.5 19.875V4.125Z";
 
@@ -134,7 +140,6 @@ export default function HeroShow({ items: LIST, phones: PH }) {
       tl.fromTo(q(".hs-gl .is-v"), { scaleY: 0, opacity: 0, transformOrigin: "50% 50%" }, { scaleY: 1, opacity: 1, duration: 1.2, stagger: { each: 0.08, from: "center" } }, 0)
         .fromTo(q(".hs-gl .is-h"), { scaleX: 0, opacity: 0, transformOrigin: "50% 50%" }, { scaleX: 1, opacity: 1, duration: 1.2, stagger: { each: 0.08, from: "center" } }, 0.1)
         .to(q(".hs-desk"), { "--ry": "0px", "--rb": "0px", duration: 1.1 }, 0.15)
-        .to(q(".hs-phone.is-main"), { "--ry": "0px", "--rb": "0px", "--ro": 1, duration: 1.3, ease: "expo.out" }, 0.4)
         .add(flicker(g, st, 24, 0.9), 0.45)
         .fromTo(q(".hs-cells rect"), { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.15 }, 1)
         .fromTo(q(".hs-wire.is-h"), { scaleX: 0, opacity: 0, transformOrigin: "0% 50%" }, { scaleX: 1, opacity: 1, duration: 0.8 }, 1.1)
@@ -171,21 +176,47 @@ export default function HeroShow({ items: LIST, phones: PH }) {
     setCycleComplete(false);
     if (mobile) setM(v => (v + 1) % N); else setI(v => (v + 1) % LIST.length);
   }, [cycleComplete, rotating, mobile, N, LIST.length]);
-  // On the monitor view the phone keeps turning with the reel; on the phone view it is the reel.
-  const pi = mobile ? m : i % N;
+  // Each view keeps its own place: the monitor reel and the phone reel never move each other.
+  const pi = m;
   const w = mobile ? PH[m] : LIST[i];
   const next = () => setCycleComplete(true);
   const move = delta => {
     setCycleComplete(false); setPaused(true); setWait(false);
     if (mobile) setM(v => (v + delta + N) % N); else setI(v => (v + delta + LIST.length) % LIST.length);
   };
+  // Switching views is a GSAP hand-off (owner, 10 Dec 2026: "use gsap to show devices"): the devices on screen lift and blur
+  // away, a few grid squares flicker, then the other view's devices come in out of a blur, the side phones sliding out from
+  // behind the middle one. CSS holds the end state of each view, so without GSAP (or with reduced motion) the switch is instant.
+  const shown = useRef("desktop");
+  const sw = useRef(null);
   const pick = v => {
-    if (v === view) return;
+    if (v === shown.current) return;
+    shown.current = v;
     setCycleComplete(false);
-    if (v === "mobile") setM(i % N);
-    setView(v);
-    const g = gs.current;
-    if (g && stage.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) flicker(g, stage.current, 10, 0.5);
+    const g = gs.current, st = stage.current;
+    if (sw.current) { sw.current.kill(); sw.current = null; }
+    const desk = st?.querySelector(".hs-desk"), main = st?.querySelector(".hs-phone.is-main");
+    const left = st?.querySelector(".hs-phone.is-l"), right = st?.querySelector(".hs-phone.is-r");
+    const all = [desk, main, left, right].filter(Boolean);
+    const still = !g || !st || matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off";
+    if (g) g.set(all, { clearProps: CLEAR });
+    if (still) { setView(v); return; }
+    const toMobile = v === "mobile";
+    const away = toMobile ? [desk] : [main, left, right];
+    const come = toMobile ? [main, left, right] : [desk];
+    const tl = g.timeline({ onComplete: () => { g.set(all, { clearProps: CLEAR }); sw.current = null; } });
+    sw.current = tl;
+    tl.fromTo(away, { "--ry": "0px", "--ro": 1, filter: "blur(0px)" }, { "--ry": "16px", "--ro": 0, filter: "blur(8px)", duration: 0.3, ease: "power2.out" }, 0)
+      .set(come, { "--ry": "32px", "--ro": 0, filter: "blur(14px)" }, 0)
+      .add(flicker(g, st, 12, 0.6), 0)
+      .call(() => flushSync(() => setView(v)), null, 0.3);
+    if (toMobile) {
+      tl.set(left, { "--rx": "40%" }, 0).set(right, { "--rx": "-40%" }, 0)
+        .to(main, { "--ry": "0px", "--ro": 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, 0.3)
+        .to([left, right], { "--rx": "0%", "--ry": "0px", "--ro": 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out", stagger: 0.06 }, 0.42);
+    } else {
+      tl.to(desk, { "--ry": "0px", "--ro": 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, 0.3);
+    }
   };
   // Swipe on the stage (touch or pen): left for next, right for previous. The page still scrolls up and down (touch-action pan-y),
   // and a swipe never opens the case study link under the finger.
