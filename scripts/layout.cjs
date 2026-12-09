@@ -17,6 +17,7 @@
 //           field's line box is never shorter than its text.
 //   h1      the page title is plain text: no image, icon or video inside it (owner, 1 Dec 2026).
 //   current every header and menu link to the page you are on carries aria-current="page" (owner, 1 Dec 2026).
+//   label   a full-width button (300px or wider) centres its label and icon as one group (owner, 9 Dec 2026).
 // Prints one line per problem and exits 1 when there are any. Desktop (1440) and phone (390).
 const fs = require("fs");
 const path = require("path");
@@ -260,18 +261,37 @@ function check(vw) {
     let u; try { u = new URL(a.getAttribute("href"), location.href); } catch { continue; }
     if (u.origin === location.origin && u.pathname === location.pathname && !u.hash && a.getAttribute("aria-current") !== "page") bad.push(`current ${name(a)} links here without aria-current`);
   }
+  // label   a full-width button (300px or wider) centres its label and icon as one group (owner, 9 Dec 2026: "button should be
+  //         middle aligned not left"). The group is the text and icons inside it; it must sit within 6px of the button's centre.
+  for (const btn of document.querySelectorAll("a[class*='btn'], button[class*='btn'], .btn, .hero2-btn")) {
+    if (!seen(btn) || btn.closest(".sr-only, [hidden], dialog:not([open])")) continue;
+    const r = box(btn);
+    if (r.width < 300) continue;
+    const parts = [];
+    const tw = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (!n.textContent.trim() || n.parentElement.closest(".sr-only")) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) if (q.width > 0 && q.height > 0) parts.push(q);
+    }
+    for (const i of btn.querySelectorAll("svg, img")) if (seen(i) && !i.closest(".sr-only")) parts.push(box(i));
+    if (!parts.length) continue;
+    const mid = (Math.min(...parts.map((q) => q.left)) + Math.max(...parts.map((q) => q.right))) / 2;
+    const off = Math.round(mid - (r.left + r.right) / 2);
+    if (Math.abs(off) > 6) bad.push(`label   ${where(btn)}${name(btn)} is ${Math.round(r.width)}px wide and its label sits ${off}px off centre`);
+  }
   return bad;
 }
 
 (async () => {
   const list = process.argv.slice(2).length ? process.argv.slice(2) : pages();
   const b = await chromium.launch();
-  let total = 0;
+  let total = 0, skipped = 0;
   for (const vw of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const ctx = await b.newContext({ viewport: vw, reducedMotion: "reduce" });
     for (const u of list) {
       const p = await ctx.newPage();
-      try { await p.goto(BASE + u, { waitUntil: "networkidle", timeout: 30000 }); } catch { await p.close(); continue; }
+      try { await p.goto(BASE + u, { waitUntil: "networkidle", timeout: 30000 }); } catch { console.log(`${vw.width} ${u}  did not load`); skipped++; await p.close(); continue; }
       await p.evaluate(async () => {
         document.documentElement.classList.add("is-live");
         for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); }
@@ -289,7 +309,7 @@ function check(vw) {
     }
     await ctx.close();
   }
-  console.log(`\n${total} layout problems, ${list.length} pages x 2 sizes`);
+  console.log(`\n${total} layout problems, ${list.length} pages x 2 sizes${skipped ? `, ${skipped} loads failed (is the server up?)` : ""}`);
   await b.close();
-  process.exit(total ? 1 : 0);
+  process.exit(total || skipped ? 1 : 0);
 })();
