@@ -118,3 +118,9 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Expected outcome: more people see that I design both web and mobile products in the first screen, so more of them open a case study or the Discuss your project button from the hero. Measure: `hero` CTA clicks and `site_page_viewed` to `booking_started` per visit on `/`, 7 and 30 days after the deploy, compared with the 30 days before.
 - Not measured: the analytics read token was not set in this session, so no numbers were read before the change. There is no measured basis for the change, it is a design call.
 - Round 2 the same night: the phone now follows the reel and a touch swipe on the stage changes both; the grid is wider and fades out at the edges; the grid opens as a ripple and two lights run along wires. Same metric and window as above. Analytics still unreadable (no token), so still a design call.
+
+## 10 Dec 2026: hero Desktop / Mobile switch, dark mockups, GSAP reveal
+- A Desktop / Mobile switch above the hero stage. Desktop plays the desktop case studies on a dark monitor; Mobile brings the phone to the middle with the banking screens. Mockups are now dark to match the page. The grid reveal is a GSAP timeline (lines grow, devices sharpen out of a blur, squares flicker); the blue running light is gone. The mobile projects (banking, golf) no longer play on the monitor.
+- Expected outcome: visitors who care about mobile find mobile work in one tap from the first screen, and more of them open a case study from the hero. Measure: hero Case study clicks and `booking_started` per visit on `/`, 7 and 30 days after the deploy, against the 30 days before. Switch use is not tracked yet.
+- Not measured: analytics were not readable in this session (no read token), so this is a design call.
+
