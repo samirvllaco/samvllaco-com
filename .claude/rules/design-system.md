@@ -94,3 +94,6 @@ Selected text is white on the button blue #2f6bff everywhere (`::selection` at t
 - Enforced twice: `scripts/ds-css.cjs` fails the build on a field rule under 16px (the home Code card's `.cp2-f` is allowed because it takes 16px under `(pointer: coarse)`), and `node scripts/field-size.cjs` (with `npx serve out -l 4173`) checks every field on all pages at 390px wide. Run the second after any form, search or tool change.
 - Search fields: `type="search"`, `autoComplete="off"`, `autoCorrect="off"`, `autoCapitalize="off"`, `spellCheck={false}`, `enterKeyHint="search"`, so the iPhone shows no key, card and pin AutoFill bar over the page. Contact fields keep `autocomplete` for name, email and url on purpose.
 - A focused field scrolls to a place clear of the sticky header and the keyboard (`scroll-margin-block: 140px 120px` on every field).
+
+## Ask AI sunrise glow stays long enough to be seen (owner, 9 Dec 2026: "bring back the blue glow that moves up the screen")
+- The blue glow that rises from the chat's foot on send (`.ask-sun`) stays in for at least 1.6s from the send, then lifts away over 0.8s, even when the model answers in under a second. The answer types over it. Why: it only ran while the answer was empty, and a fast model ended it almost at once, so it looked removed. Reduced motion keeps the quiet fade.

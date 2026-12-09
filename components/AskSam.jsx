@@ -369,12 +369,16 @@ export default function AskSam() {
     });
     return () => { dead = true; tws.forEach((t) => t.kill()); };
   }, [sun]);
+  // The glow stays in for at least 1.6s after a send (9 Dec 2026: "bring back the blue glow that moves up the screen"). A fast
+  // model answers in under a second, which cut the rise short and the glow barely showed; the answer now types over it and the
+  // glow lifts away when it has had its time.
+  const sunAt = useRef(0);
   useEffect(() => {
-    if (thinking) { setSun(" is-in"); return undefined; }
+    if (thinking) { sunAt.current = Date.now(); setSun(" is-in"); return undefined; }
     if (!sun) return undefined;
-    setSun(" is-out");
-    const t = setTimeout(() => setSun(""), 800);
-    return () => clearTimeout(t);
+    let t2 = 0;
+    const t1 = setTimeout(() => { setSun(" is-out"); t2 = setTimeout(() => setSun(""), 800); }, Math.max(0, 1600 - (Date.now() - sunAt.current)));
+    return () => { clearTimeout(t1); clearTimeout(t2); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thinking]);
   if (!show || HIDE.some((h) => path.startsWith(h))) return null;
