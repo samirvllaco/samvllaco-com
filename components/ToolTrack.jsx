@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { measure, mutate } from "../lib/frame";
 import { loop } from "../lib/motion";
 
 // Keeps the tools row drifting left to right, and lets you swipe, drag or scroll it by hand.
@@ -12,7 +13,7 @@ export default function ToolTrack({ children, reverse = false, label = "Design a
     let stop = null, held = false, focused = false, resume = 0, last = performance.now(), pos = 0, drag = null, on = true;
     const half = () => el.scrollWidth / 2;
     const wrap = () => { const h = half(); if (el.scrollLeft <= 1) el.scrollLeft += h; else if (el.scrollLeft >= h + 1) el.scrollLeft -= h; };
-    el.scrollLeft = half(); pos = el.scrollLeft;
+    measure(() => { const h = half(); mutate(() => { el.scrollLeft = h; pos = h; }); }); // read with every other load-time measure, written after them (lib/frame.js)
     const live = () => document.documentElement.classList.contains("is-live");
     // pos keeps the sub-pixel position itself: the browser rounds scrollLeft, so reading it back each frame stalls the drift.
     const step = (now) => {

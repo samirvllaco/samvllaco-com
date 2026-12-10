@@ -140,3 +140,11 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - What: the eight screens in the reel were fixed on detached copies in Figma (section "Showreel copies · polish 10 Dec 2026", originals untouched): gaps and paddings on the 4pt grid, explicit line heights, two font weights, concentric corners. The reel and its poster were rendered again from those copies (?v=3).
 - Expected: no change in behaviour; the same 30 s film, cleaner type and spacing.
 
+
+## 11 Dec 2026: home page main thread on phones
+- Measured first (local Lighthouse, mobile, same server): home Performance 57, Total Blocking Time 5,610 ms, Speed Index 8.9 s, Time to Interactive 10.7 s. /work/ 92, /services/ 79, /book/ 88. A trace showed the cause: about 2.8 s of restyling in 68 passes while the page loaded.
+- What: (1) one shared read-then-write frame for load-time measuring (`lib/frame.js`; the tool row, the section choreography and the section colours use it), (2) CSS defaults for `--head-h` and `--sec-bg` so scripts no longer write on `<html>` at load, (3) the white bands take their first state with no fade, because their inherited colour tokens restyled about 700 elements a frame for 0.9 s, (4) the header height is measured once fonts are ready, not twice.
+- After, same test: home Performance 73, Total Blocking Time 890 ms, Speed Index 4.6 s, Time to Interactive 5.8 s. Restyling in the trace 2.8 s to 2.1 s, long tasks 18 to 11. One run each, on a 2-core machine, so read the direction, not the exact numbers.
+- Still open: home is under the 95 target on phones. What is left is hydration of about 2,860 elements against a 983 KB stylesheet, two late stylesheet insertions and one repeating restyle of about 1,100 elements that is not traced yet.
+- /book/ copy: "we'll discuss" is now "I'll suggest" (Sam speaks as I).
+- Analytics before the change: not read (no read token in this session). Expected: lower bounce on phones from the home page; judge by home page views that lead to a second page, 30 days after against 30 before.

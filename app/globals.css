@@ -13048,3 +13048,8 @@ html:not(.is-live) .bx3 :is(.bx3-tr::after, .bx3-pulse, .dp2-card::after, .cp2-c
 @media (prefers-reduced-motion: reduce) { :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art)::before { transition: none; } }
 /* Header pill: the brand keeps its full width so the white mark clears the button by the row gap (owner, 10 Dec 2026: "improve spacing"). */
 @media (min-width: 1261px) { html.is-scrolled .site-header .brand-me { flex: none; width: max-content; } }
+/* Defaults for the two values scripts used to write on <html> at load, each of which restyled every element on the
+   page (speed pass, 11 Dec 2026): the header height as measured (115px to 1260px wide, 111px from 1261px) and the first
+   section colour. The scripts only write when the real value differs. */
+:root { --head-h: 115px; --sec-bg: #0e0e10; }
+@media (min-width: 1261px) { :root { --head-h: 111px; } }

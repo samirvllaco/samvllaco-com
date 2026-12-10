@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { reduced } from "../lib/motion";
+import { measure, mutate } from "../lib/frame";
 
 // Home page entrances, one choreography per section (owner, 1 Dec 2026: "/choreograph the full homepage each section").
 // Each section enters on one beat, the moment its title reaches 90% of the screen (the same trigger as the title's
@@ -42,9 +43,12 @@ export default function HomeChoreo() {
     };
     const wait = [];
     const mark = (el, kind, d) => { el.setAttribute("data-ch", kind); el.style.setProperty("--chd", `${d}ms`); };
-    // All positions are read before any mark is written: a read after a write forced a layout per section on load (speed pass, 6 Dec 2026).
+    // All positions are read before any mark is written: a read after a write forced a layout per section on load (speed pass, 6 Dec 2026),
+    // and in the frame every other load-time measure shares (lib/frame.js, 11 Dec 2026).
+    let gone = false;
+    measure(() => { if (gone) return;
     const found = SECS.map((c) => { const sec = root.querySelector(c.s); return sec ? [c, sec, sec.getBoundingClientRect().top] : null; }).filter(Boolean);
-    found.forEach(([c, sec, top]) => {
+    mutate(() => { if (gone) return; found.forEach(([c, sec, top]) => {
       if (top < innerHeight) return;
       let t = 200;
       if (c.lead) { const l = sec.querySelector(c.lead); if (l) mark(l, "lead", 0); }
@@ -57,7 +61,7 @@ export default function HomeChoreo() {
       }
       if (c.cta) sec.querySelectorAll(c.cta).forEach((el) => mark(el, "cta", Math.min(t + 80, 420)));
       wait.push([sec, sec.querySelector("h2") || sec]);
-    });
+    }); on(); }); });
     // Checked on scroll (inside one frame), not with an observer: a jump past a section (an anchor, a restored scroll,
     // a fast fling) must still open it, and an observer never reports a title that skips from below to above the screen.
     let raf = 0;
@@ -76,8 +80,8 @@ export default function HomeChoreo() {
     };
     root.addEventListener("focusin", revealFocus);
     addEventListener("resize", on, { passive: true });
-    on();
     return () => {
+      gone = true;
       removeEventListener("scroll", on);
       removeEventListener("resize", on);
       root.removeEventListener("focusin", revealFocus);

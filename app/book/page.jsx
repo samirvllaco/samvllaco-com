@@ -24,7 +24,7 @@ export default function Book() {
     <div className="wrap page pg svc">
       <header className="case-head ph-std">
         <h1>Let’s talk about your <span className="t2">product</span></h1>
-        <p className="lede">Tell me what you’re building and where users get stuck. In a free 15-minute call, we’ll discuss the right scope and next step. No commitment.</p>
+        <p className="lede">Tell me what you’re building and where users get stuck. In a free 15-minute call, I’ll suggest the right scope and next step. No commitment.</p>
       </header>
       <div className="book-split is-full">
       {BOOKING_URL ? (

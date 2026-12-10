@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { measure, mutate } from "../lib/frame";
 import { loadGsap } from "../lib/gsapLoad";
 
 // Fades the page background to the color of the section sitting at the 60% line of the screen.
@@ -39,7 +40,8 @@ export default function SectionColors() {
       loadGsap();
     };
 
-    const update = () => {
+    let first = true, boot = true;
+    const update = (defer) => {
       raf = 0;
       const line = window.innerHeight * 0.6;
       const y = window.scrollY, vh = window.innerHeight;
@@ -47,6 +49,8 @@ export default function SectionColors() {
       const rects = new Map(els.map(el => [el, el.getBoundingClientRect()]));
       const atEnd = vh + y >= document.documentElement.scrollHeight - 4;
       const depth = deep();
+      const base = first ? getComputedStyle(document.documentElement).getPropertyValue("--sec-bg").trim().toLowerCase() : "";
+      const apply = () => {
       let pick = els[0];
       if (y > 8) {
         for (const el of els) {
@@ -60,6 +64,9 @@ export default function SectionColors() {
       // White bands are dark until they reach the line, then animate to white (owner, 27 Nov 2026), and stay white once
       // you have scrolled past them, so the bent foot reads (owner, 28 Nov 2026: "on scroll the top section should stay
       // white, not go black"). Scrolling back above a band turns it dark again.
+      // First pass: the bands take their state with no transition. Their colour tokens are inherited, so the 0.9 s fade
+      // restyled every element inside all bands on every frame of the load (measured, 11 Dec 2026: about 700 elements a frame).
+      if (boot) { for (const b of bands) b.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { for (const b of bands) b.style.removeProperty("transition"); })); boot = false; }
       for (const b of bands) b.classList.toggle("is-dim", y <= 8 || rects.get(b).top > line);
       if (!reduce) {
         for (const b of bands) {
@@ -80,14 +87,17 @@ export default function SectionColors() {
       if (c !== current) {
         current = c;
         body.style.backgroundColor = c;
-        document.documentElement.style.setProperty("--sec-bg", c);
+        // The first colour is the CSS default (:root --sec-bg), so load does not restyle the whole page for it.
+        if (first && c.toLowerCase() === base) first = false; else { first = false; document.documentElement.style.setProperty("--sec-bg", c); }
       }
+      };
+      if (defer === true) mutate(apply); else apply();
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
 
-    update();
+    measure(() => update(true)); // first pass: read with the other load-time measures, write after them (lib/frame.js)
     requestAnimationFrame(() => { body.style.transition = reduce ? "none" : "background-color 900ms ease"; });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);

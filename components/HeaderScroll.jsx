@@ -58,12 +58,12 @@ export default function HeaderScroll() {
       if (pinned) root.classList.add("head-measure");
       const h = `${hd.offsetHeight}px`;
       if (pinned) root.classList.remove("head-measure");
-      if (root.style.getPropertyValue("--head-h") !== h) root.style.setProperty("--head-h", h);
+      // Compared with the CSS default too (:root --head-h), so a header at its usual height writes nothing on load.
+      if ((root.style.getPropertyValue("--head-h") || getComputedStyle(root).getPropertyValue("--head-h").trim()) !== h) root.style.setProperty("--head-h", h);
     };
     const measure = () => { if (!mRaf) mRaf = requestAnimationFrame(read); };
     remeasure = measure;
-    measure();
-    document.fonts?.ready.then(measure);
+    if (document.fonts) document.fonts.ready.then(measure); else measure();
     let rz = 0;
     const onResize = () => { clearTimeout(rz); rz = setTimeout(measure, 150); };
     window.addEventListener("resize", onResize);
