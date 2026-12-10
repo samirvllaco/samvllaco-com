@@ -74,7 +74,7 @@ function W({ t }) {
 // Hero work window: the 2026 showreel (owner, 10 Dec 2026: "use sound version on hero"). One 30 s film of four made-up
 // products; the items are its chapters in the order the film shows them. The first is the film itself (closing grid,
 // wordmark, opening; the still is that grid) and links to all work. `chapters` holds each item's start in seconds.
-const REEL = { src: "/work/showreel-2026-720.mp4?v=2", poster: "/work/showreel-2026-poster.webp?v=2", posterSet: "/work/showreel-2026-poster-800.webp?v=2 800w, /work/showreel-2026-poster.webp?v=2 1280w", sizes: "(max-width: 600px) calc(100vw - 48px), 592px", w: 1280, h: 720, dur: 30, start: 28.6, chapters: [27.4, 1.42, 8.9, 16.2, 22.9] };
+const REEL = { src: "/work/showreel-2026-720.mp4?v=3", poster: "/work/showreel-2026-poster.webp?v=3", posterSet: "/work/showreel-2026-poster-800.webp?v=3 800w, /work/showreel-2026-poster.webp?v=3 1280w", sizes: "(max-width: 600px) calc(100vw - 48px), 592px", w: 1280, h: 720, dur: 30, start: 28.6, chapters: [27.4, 1.42, 8.9, 16.2, 22.9] };
 const HERO_SHOW = [{ slug: "", title: "Showreel 2026", tags: ["Four products", "30 seconds"] },
   ...["marketing-dashboard", "mobile-banking", "freelance-marketplace", "room-editor"].map(slug => { const w = WORK.find(x => x.slug === slug); return { slug: w.slug, title: w.title, tags: w.tags }; })];
 const H1_FLIP = `(function(){var s=document.currentScript,h=s&&s.previousElementSibling;if(!h)return;

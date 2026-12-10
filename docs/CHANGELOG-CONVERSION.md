@@ -136,3 +136,7 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Judge by: share of saved messages and bookings that carry an "Interested in" line, 30 days.
 - Analytics before the change: not read (no read token in this session).
 
+## 10 Dec 2026: hero showreel re-rendered from polished screen copies
+- What: the eight screens in the reel were fixed on detached copies in Figma (section "Showreel copies · polish 10 Dec 2026", originals untouched): gaps and paddings on the 4pt grid, explicit line heights, two font weights, concentric corners. The reel and its poster were rendered again from those copies (?v=3).
+- Expected: no change in behaviour; the same 30 s film, cleaner type and spacing.
+
