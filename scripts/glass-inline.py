@@ -33,10 +33,20 @@ def doc(svg, kids):
     for n, r in enumerate([r for r in page if r.tag == T("rect")]): r.set("class", "ga-line ga-line%d" % (n + 1))
 
 def slab(svg, kids):
+    """The face (with its sheen and the code) is one group that presses into the side like a key; each glyph is its own
+    group so < / > type in one by one, part and spin (owner, 10 Dec 2026: "doesnt match detail and level of movement")."""
     sh, s = kids
     sh.set("class", "ga-shadow"); wrap(svg, s, "ga-part ga-slab")
-    list(s)[2].set("class", "ga-sheen")
-    for p in s.findall(T("path")): p.set("class", "ga-code"); p.set("pathLength", "1")
+    side, face, sheen, thick, thin = list(s)
+    sheen.set("class", "ga-sheen")
+    top = ET.SubElement(s, T("g"), {"class": "ga-top"})
+    for e in (face, sheen): s.remove(e); top.append(e)
+    subs = ["M" + d.strip() for d in thick.get("d").split("M") if d.strip()]  # <, >, /
+    for n, d in ((1, subs[0]), (2, subs[2]), (3, subs[1])):
+        g = ET.SubElement(top, T("g"), {"class": "ga-glyph ga-b%d" % n})
+        for src in (thick, thin):
+            a = dict(src.attrib); a.update({"d": d, "class": "ga-code", "pathLength": "1"}); ET.SubElement(g, T("path"), a)
+    s.remove(thick); s.remove(thin)
 
 def lens(svg, kids):
     sh, l = kids[0], kids[-1]
