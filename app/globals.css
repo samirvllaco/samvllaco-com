@@ -12978,10 +12978,11 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 }
 :root:root:root .hero-show { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
 :root:root:root .hero-show .hs-canvas { display: block; padding: 0; gap: 0; background: none; }
-:root:root .hs-views { width: fit-content; margin: 0 0 16px 8%; }
+/* The switch sits centred under the stage (owner, 10 Dec 2026: "fix spacing put desktop mobile at bottom in middle"): 24px under
+   the bottom grid line (the line is 7.8125% of the width above the stage's foot) and 24px above the title row (16 + its 8 padding). */
+:root:root .hs-views { position: relative; z-index: 5; width: fit-content; margin: calc(24px - 7.8125%) auto 16px; }
 :root:root .hs-views button { min-height: 40px; }
 @media (max-width: 1099px), (pointer: coarse) { :root:root .hs-views button { min-height: 44px; } }
-@media (max-width: 1099px) { :root:root .hs-views { margin-inline: auto; } }
 .hs-stage { position: relative; box-sizing: border-box; container-type: inline-size; touch-action: pan-y; width: 100%; aspect-ratio: 640 / 580; --bez: 8px; --pbez: 8px; --scr: 1.5cqw; --pscr: 4.4cqw; }
 @supports (width: round(1px, 1px)) { .hs-stage { --bez: clamp(4px, round(1.25cqw, 4px), 8px); --pbez: clamp(4px, round(1cqw, 4px), 8px); } }
 .hs-grid { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }

@@ -64,10 +64,10 @@ function HeroGrid({ id }) {
           {GRID_Y.map(y => <line key={`y${y}`} className="is-h" x1="0" y1={y} x2="640" y2={y} />)}
         </g>
         <g className="hs-cells"><rect x="80" y="370" width="160" height="160" /><rect x="400" y="50" width="160" height="160" /></g>
-        <line className="hs-wire is-h" x1="80" y1="530" x2="400" y2="530" />
+        <line className="hs-wire is-h" x1="80" y1="530" x2="560" y2="530" />
         <line className="hs-wire is-v" x1="560" y1="50" x2="560" y2="210" />
         <circle className="hs-node" cx="80" cy="530" r="12" />
-        <circle className="hs-node" cx="400" cy="530" r="12" />
+        <circle className="hs-node" cx="560" cy="530" r="12" />
         <circle className="hs-node" cx="560" cy="50" r="12" />
       </g></g>
     </svg>
@@ -235,10 +235,6 @@ export default function HeroShow({ items: LIST, phones: PH }) {
   });
   return (
     <div className="hero-show" ref={root} data-live={live ? "" : undefined} data-paused={seen && visible && !paused && !focused && !hovered ? undefined : ""} onFocusCapture={e => { if (e.target.matches(":focus-visible")) setFocused(true); }} onBlurCapture={() => setFocused(false)}>
-      <div className="wf2-seg hs-views" role="group" aria-label="Preview">
-        <button type="button" aria-pressed={!mobile} onClick={() => pick("desktop")}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={DESK_ICON} /></svg>Desktop</button>
-        <button type="button" aria-pressed={mobile} onClick={() => pick("mobile")}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={PHONE_ICON} /></svg>Mobile</button>
-      </div>
       <div ref={stage} className={`hs-canvas hs-stage${rev ? " is-rev" : ""}`} data-view={view} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { swipe.current = null; }} onClickCapture={stopClick} onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)}>
         <HeroGrid id={gid} />
         <div className="hs-desk">
@@ -267,6 +263,10 @@ export default function HeroShow({ items: LIST, phones: PH }) {
         <span className="hs-dots" aria-hidden="true">
           {PH.map((x, k) => <i key={x.src} className={k === m ? "is-on" : undefined}>{k === m && mobile ? <b key={`d${m}`} onAnimationEnd={next} /> : null}</i>)}
         </span>
+      </div>
+      <div className="wf2-seg hs-views" role="group" aria-label="Preview">
+        <button type="button" aria-pressed={!mobile} onClick={() => pick("desktop")}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={DESK_ICON} /></svg>Desktop</button>
+        <button type="button" aria-pressed={mobile} onClick={() => pick("mobile")}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={PHONE_ICON} /></svg>Mobile</button>
       </div>
       <div className="hs-status">
         <div className="hs-controls" role="group" aria-label="Portfolio preview controls"><button type="button" className="sd-btn" aria-label="Previous project" onClick={() => move(-1)}>‹</button><button type="button" className="sd-btn" aria-label={paused ? "Resume project rotation" : "Pause project rotation"} onClick={() => { setFocused(false); setPaused(v => !v); }}>{paused ? "▶" : "Ⅱ"}</button><button type="button" className="sd-btn" aria-label="Next project" onClick={() => move(1)}>›</button></div>
