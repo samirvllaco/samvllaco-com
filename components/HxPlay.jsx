@@ -24,6 +24,21 @@ export default function HxPlay() {
     }), { threshold: 0.5 });
     all.forEach((el) => io.observe(el));
 
+    // The story plays again when the mouse comes onto a scene that is on (owner, 10 Dec 2026: "I want all of this ...
+    // animated in hover"). Once per entry, never while it is still playing (1.8 s), never after the visitor has
+    // changed the scene by hand (.hx-user), and not for reduced motion.
+    const played = new WeakMap();
+    all.forEach((el) => (el.closest("li, a") || el).addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || reduced() || !finePointer()) return;
+      if (!el.hasAttribute("data-on") || el.classList.contains("hx-user")) return;
+      const now = performance.now();
+      if (now - (played.get(el) || 0) < 1800) return;
+      played.set(el, now);
+      el.removeAttribute("data-on");
+      void el.offsetWidth;
+      el.setAttribute("data-on", "");
+    }, { signal: abort.signal }));
+
     // Hours: 0 to 46 over 0.9s, starting as the selection lands.
     const timers = new Map();
     const count = (sc) => {

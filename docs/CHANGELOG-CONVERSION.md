@@ -121,3 +121,10 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Expected: more visitors go from the hero to a case study or to all work. Judge by `/work/` and case study page views that follow a home view, 14 days from 10 Dec 2026 against the 14 days before. This is a hypothesis, not a measured result.
 - Baseline not read: `ANALYTICS_READ_TOKEN` was not available in this session, so there are no before numbers here.
 - Speed, local Lighthouse on the same server before and after: mobile LCP 12.5 s and 12.6 s, desktop 2.2 s both times, CLS 0 both times. The film (7.4 MB) is never requested before the first interaction.
+
+## 10 Dec 2026: home bento as a pipeline, glass pictures and step scenes move on hover
+- What: from 1100px the bento is three columns by two rows (Design, ball, Code; Experience, Toolbox, Next step) with a light travelling Design to ball to Code. The four glass pictures on "What do you need to solve?" act part by part on hover. The How I work scenes replay on mouse enter.
+- Why: owner request ("I want all of this 3D illustrations animated in hover ... bento i want reimagined again").
+- Expected: more clicks from the bento to /book/ and /free-audit/ (Next step is now in the first two rows on desktop) and from the four cards to their service pages.
+- Judge by: the conversion events on / for the bento CTAs and the solution cards, 30 days after against the 30 before.
+- Analytics before the change: not read. ANALYTICS_READ_TOKEN was not available in this session, so no baseline number is recorded here.

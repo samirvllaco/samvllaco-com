@@ -74,7 +74,7 @@ const TICKS = Array.from({ length: 27 }, (_, k) => {
 // the section is in view (.is-in).
 export default function Bento() {
   return (
-    <section className="bx-sec bx-soft bx2" aria-labelledby="bx-h" data-bg="#0e0e10">
+    <section className="bx-sec bx-soft bx2 bx3" aria-labelledby="bx-h" data-bg="#0e0e10">
       <h2 id="bx-h" className="bx-title">One designer <span className="t2">for the whole product</span></h2>
       {/* Layout after the owner's bento template (3 Dec 2026: "for bento follow this layout but keep our lines and style so
           material in middle"): the promise sits in the middle column with the liquid-metal ball seated on its foot, in a
@@ -89,7 +89,12 @@ export default function Bento() {
           </div>
           {/* The ball is the AI sphere (owner, 4 Dec 2026: Sam's glass sphere loop from Higgsfield replaces the three.js
               liquid metal); a click opens Ask Sam's AI. The ring in its well names every part of the work and turns slowly. */}
+          {/* Pipeline (owner, 10 Dec 2026: "bento i want reimagined again"): on wide screens Design, the ball and Code stand
+              in one row; a light leaves the Design card, enters the ball, the moat's ring lights, and the light leaves for
+              the Code card. bx3-* in globals.css; narrower screens keep the 3 Dec layout. */}
+          <span className="bx3-tr bx3-in" aria-hidden="true" /><span className="bx3-tr bx3-out" aria-hidden="true" />
           <div className="bs-socket">
+            <span className="bx3-pulse" aria-hidden="true" />
             <svg className="bs-ring" viewBox="0 0 200 200" aria-hidden="true">
               <defs><path id="bs-ring-p" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0" /></defs>
               <text><textPath href="#bs-ring-p" textLength="536" lengthAdjust="spacing">{ORBIT_CHIPS.map((t) => t.toUpperCase()).join("  ·  ")}  ·  </textPath></text>
@@ -105,6 +110,7 @@ export default function Bento() {
             other titles"): the small label on top, the picture, one quiet line at the foot. Icon tiles and the lit traces
             into the ball are back (owner, 4 Dec 2026: "had good icons bring them back ... light animation stroke going into ai"). */}
         <div className="bx2-c bx2-half bx2-x">
+          <span className="bx3-tr bx3-from" aria-hidden="true" />
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.06 4.94a2 2 0 0 1 2.83 0l2.17 2.17a2 2 0 0 1 0 2.83L9.5 19.5 4 20l.5-5.5 9.56-9.56Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Design</p></div><i className="bx2-tr" aria-hidden="true" /></div>
           <DesignPlay />
           <p className="bx2-cap">Reusable Figma components and a design system you own.</p>
@@ -114,6 +120,7 @@ export default function Bento() {
             right"): the Design card as it ships, a real form with Hover, Focus, Error and Loading to switch, the measured gaps
             and one spec line. Same frame as Design, with the same lit trace into the ball. */}
         <div className="bx2-c bx2-half bx2-y bx2-code">
+          <span className="bx3-tr bx3-to" aria-hidden="true" />
           <div className="bx2-hd"><span className="bx2-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.447 3.026a.75.75 0 0 1 .527.921l-4.5 16.5a.75.75 0 0 1-1.448-.394l4.5-16.5a.75.75 0 0 1 .921-.527ZM16.72 6.22a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06L21.44 12l-4.72-4.72a.75.75 0 0 1 0-1.06Zm-9.44 0a.75.75 0 0 1 0 1.06L2.56 12l4.72 4.72a.75.75 0 0 1-1.06 1.06L.97 12.53a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 0 1 1.06 0Z" /></svg></span><div className="bx2-txt"><p className="bx2-k">Code</p></div><i className="bx2-tr" aria-hidden="true" /></div>
           <CodePlay />
           <p className="bx2-cap">The same card, shipped. Real fields, states and tokens.</p>
