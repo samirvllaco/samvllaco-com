@@ -1,3 +1,4 @@
+import GlassArt from "../../components/GlassArt";
 import Link from "next/link";
 import Crumbs from "../../components/Crumbs";
 import CallIcon from "../../components/CallIcon";
@@ -77,12 +78,11 @@ export default function Services() {
       {/* Every second group is a white band (owner, 28 Nov 2026: "each page should have at least one white section") */}
       {SERVICES.map((g, gi) => (
         <section className={`svc-group${gi % 2 ? " band-light" : ""}`} id={g.id} key={g.id} aria-labelledby={`svc-${g.id}`}>
-          <div className="svc-head">
+          <div className="svc-head" data-ga-card="">
             <span className="sv-n" aria-hidden="true">{String(gi + 1).padStart(2, "0")}</span>
             <h2 id={`svc-${g.id}`}>{g.title}</h2>
             <p>{g.blurb}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {GLASS[g.id] ? <img className="svc-glass" src={`/media/${GLASS[g.id]}-spectral.svg?v=1`} width="800" height="500" alt="" loading="lazy" decoding="async" /> : null}
+            {GLASS[g.id] ? <GlassArt className="svc-glass" src={`/media/${GLASS[g.id]}-spectral.svg?v=1`} k="v" /> : null}
           </div>
           <ul className="svc-list">
             {g.items.map((it) => (

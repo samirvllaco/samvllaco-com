@@ -128,3 +128,11 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Expected: more clicks from the bento to /book/ and /free-audit/ (Next step is now in the first two rows on desktop) and from the four cards to their service pages.
 - Judge by: the conversion events on / for the bento CTAs and the solution cards, 30 days after against the 30 before.
 - Analytics before the change: not read. ANALYTICS_READ_TOKEN was not available in this session, so no baseline number is recorded here.
+
+## 10 Dec 2026: the clicked problem is remembered and carried into the form and the booking
+- What: the solution card a visitor clicks is kept for the visit and prefilled on /book/ (interest line, matching need ticked, message text, calendar notes). All nine glass pictures move on hover. Bento rings light on every width; phones read Design, ball, Code.
+- Why: owner request.
+- Expected: more messages and bookings that say what the visitor needs, so the first reply can be specific.
+- Judge by: share of saved messages and bookings that carry an "Interested in" line, 30 days.
+- Analytics before the change: not read (no read token in this session).
+

@@ -4,6 +4,7 @@ import { EMAIL } from "../lib/site";
 import { BUDGETS, MONTHLY_FROM, usd } from "../lib/plans";
 import Swap from "./Swap";
 import { conversion } from "../lib/conversion";
+import { INTENTS, keepIntent, readIntent, intentLine } from "../lib/intent";
 
 // The same choices as the Cal.com booking form, so a message carries what a booking would.
 const NEEDS = ["SaaS product design or redesign", "Fractional design partnership", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Conversion and growth", "UX audit", "Accessibility (EAA)", "Other"];
@@ -17,13 +18,18 @@ const HEARD = ["Google", "ChatGPT, Claude or another AI", "Reddit or Quora", "X 
 export default function ContactSwitch({ call, aside }) {
   const [tab, setTab] = useState("call");
   const [offer, setOffer] = useState("");
+  const [need, setNeed] = useState("");
   const [intentReady, setIntentReady] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const choices = { trial: "Trial week", project: "Fixed-scope project", monthly: "Monthly design membership", audit: "UX audit", sprint: "Product design sprint", system: "Design system", build: "Design to launch" };
-    const key = q.get("offer");
-    const picked = Object.hasOwn(choices, key) ? choices[key] : null;
-    if (picked) { setOffer(picked); setTab("message"); }
+    // The offer in the address wins and is kept for the visit; without one, the card clicked earlier in this visit is used
+    // (lib/intent.js; owner, 10 Dec 2026). Only an offer in the address opens the message tab.
+    const asked = q.get("offer");
+    const fromUrl = Object.hasOwn(INTENTS, asked) ? asked : "";
+    if (fromUrl) keepIntent(fromUrl);
+    const key = fromUrl || readIntent();
+    if (key) { setOffer(intentLine(key)); setNeed(INTENTS[key].need || ""); }
+    if (fromUrl) setTab("message");
     if (q.get("contact") === "message") setTab("message");
     else if (q.get("contact") === "call") setTab("call");
     setIntentReady(true);
@@ -55,7 +61,7 @@ export default function ContactSwitch({ call, aside }) {
     } catch { setErr("fallback"); setState("error"); }
     finally { submitting.current = false; }
   }
-  const monthly = offer === "Monthly design membership";
+  const monthly = offer === INTENTS.monthly.label;
   const budgetOptions = monthly ? [`${usd(MONTHLY_FROM)}/month`, `Above ${usd(MONTHLY_FROM)}/month`, "Not sure yet"] : [...BUDGETS, "Not sure yet"];
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
@@ -96,7 +102,7 @@ export default function ContactSwitch({ call, aside }) {
               <details className="fa-wide contact-options"><summary>Project scope, budget, timeline and how you found me (optional)</summary>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>What do you need? <em>Optional</em></legend>
-                <div className="cs-chips">{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>)}</div>
+                <div className="cs-chips" key={need}>{NEEDS.map((n) => <label key={n} className="cs-chip"><input type="checkbox" name="needs" value={n} defaultChecked={n === need} /><span>{n}</span></label>)}</div>
               </fieldset>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>{monthly ? "Monthly budget" : "Budget"} <em>Optional</em></legend>

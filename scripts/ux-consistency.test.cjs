@@ -195,7 +195,7 @@ test("bento structural dividers have one owner and no duplicate closing stroke",
 test("contact inquiry places required message first and validates URL intent", () => {
   const source = read("components/ContactSwitch.jsx");
   assert.ok(source.indexOf('name="message"') >= 0 && source.indexOf('className="fa-wide contact-options"') > source.indexOf('name="message"'));
-  assert.match(source, /Object\.hasOwn\(choices, key\)/);
+  assert.match(source, /Object\.hasOwn\(INTENTS, asked\)/); // the allow-list lives in lib/intent.js since 10 Dec 2026
   assert.match(source, /disabled=\{!intentReady\}/);
   assert.match(source, /focus\(\{ preventScroll: true \}\)/);
 });
@@ -367,7 +367,8 @@ test("membership explains the queue and quotes a matching monthly budget in the 
   const card = read("components/Engagements.jsx"), contact = read("components/ContactSwitch.jsx");
   assert.match(card, /Unlimited queued requests, one active at a time/);
   assert.match(card, /Most requests back in about 48 hours; larger work in stages/);
-  assert.match(contact, /const monthly = offer === "Monthly design membership"/);
+  assert.match(contact, /const monthly = offer === INTENTS\.monthly\.label/);
+  assert.match(read("lib/intent.js"), /monthly: \{ label: "Monthly design membership" \}/);
   assert.match(contact, /const budgetOptions = monthly \? \[\x60\$\{usd\(MONTHLY_FROM\)\}\/month\x60/);
   assert.match(contact, /budgetOptions\.map/);
   assert.match(contact, /monthly \? "Monthly budget" : "Budget"/);

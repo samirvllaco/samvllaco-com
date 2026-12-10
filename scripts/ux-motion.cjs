@@ -117,12 +117,15 @@ async function checkMobileBento(page, width) {
         designCenterDelta: Math.abs(middle(design) - middle(designCell)),
         comparisonCenterDelta: Math.abs(middle(comparison) - middle(compareCell)),
         rowHeightDelta: Math.abs(designCell.height - compareCell.height),
-        socketClearance: Math.min(design.top, comparison.top) - socket.bottom
+        // Pipeline layout (10 Dec 2026): the ball sits in its own cell between the two cards, and the hairline at its
+        // centre height meets both cards.
+        socketInside: socket.top >= rect(".bx2-a").top && socket.bottom <= rect(".bx2-a").bottom && socket.left >= designCell.right && socket.right <= compareCell.left,
+        lineMeetsCards: center(socket) > Math.max(design.top, comparison.top) && center(socket) < Math.min(design.bottom, comparison.bottom)
       };
     });
     assert(optical.visualHeightDelta <= 56 && optical.visualCenterDelta <= 32 &&
       optical.designCenterDelta <= 2 && optical.comparisonCenterDelta <= 2 &&
-      optical.rowHeightDelta <= 1 && optical.socketClearance >= 0,
+      optical.rowHeightDelta <= 1 && optical.socketInside && optical.lineMeetsCards,
       "Desktop bento optical alignment at " + width + ": " + JSON.stringify(optical));
     return;
   }

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
 import { conversion } from "../lib/conversion";
+import { INTENTS, readIntent, intentLine } from "../lib/intent";
 import { bookingSuccessListener, isBookingOrigin } from "../lib/booking-success.mjs";
 
 // Booking calendar. Cal.com reports its own height, so the frame grows for the form step and never leaves a gap.
@@ -45,8 +46,12 @@ export default function CalFrame({ src }) {
   const [stuck, setStuck] = useState(false);
   // A time picked on the How I work booking card comes as ?date=&slot= and opens straight on that time's form.
   const [pre, setPre] = useState("");
+  const [note, setNote] = useState("");
   useEffect(() => {
     const q = new URLSearchParams(location.search), d = q.get("date"), t = q.get("slot");
+    // The card clicked earlier in this visit (or ?offer=) starts the booking form's notes (lib/intent.js).
+    const asked = q.get("offer"), line = intentLine(Object.hasOwn(INTENTS, asked) ? asked : readIntent());
+    if (line) setNote(`&notes=${encodeURIComponent(`Interested in: ${line}`)}`);
     if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) setPre(`&date=${d}&month=${d.slice(0, 7)}` + (t && !isNaN(Date.parse(t)) ? `&slot=${encodeURIComponent(t)}` : ""));
   }, []);
   useEffect(() => {
@@ -97,7 +102,7 @@ export default function CalFrame({ src }) {
   const direct = src ? src.split("?")[0] : "";
   return (
     <div className="cal-clip">
-      <iframe ref={ref} src={near ? src + pre : undefined} title="Booking calendar" loading="lazy" />
+      <iframe ref={ref} src={near ? src + pre + note : undefined} title="Booking calendar" loading="lazy" />
       {ready ? null : (
         <div className={`cal-wait${stuck ? " is-stuck" : ""}`} role="status">
           {stuck ? (

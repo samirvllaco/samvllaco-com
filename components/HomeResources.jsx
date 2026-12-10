@@ -1,3 +1,5 @@
+import GlassArt from "./GlassArt";
+import GlassHover from "./GlassHover";
 import Link from "next/link";
 import CardGo from "./CardGo";
 import { TOOLS, toolHref, toolThumb } from "../lib/tools";
@@ -16,10 +18,9 @@ export default function HomeResources() {
         {TOOLS.filter((t) => t.menu !== false).map((t) => (
           <li key={t.slug}>
             {/* The free audit is the one tool that ends in a talk with me, so it is the section's lit card (owner, 3 Dec 2026: "apply all"). */}
-            <Link prefetch={false} className="hres-card" href={toolHref(t)}>
+            <Link prefetch={false} className="hres-card" href={toolHref(t)} data-ga-card="">
               <span className="hres-thumb">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={toolThumb(t)} width="800" height="500" alt="" loading="lazy" decoding="async" />
+                <GlassArt src={toolThumb(t)} k="h" />
               </span>
               <span className="hres-body">
                 <span className="hres-t">{t.name}<span className="hres-free">Free</span></span>
@@ -30,6 +31,7 @@ export default function HomeResources() {
           </li>
         ))}
       </ul>
+      <GlassHover />
       <p className="engagement-note"><Link prefetch={false} href="/tools/">Explore all five tools</Link> · <Link prefetch={false} href="/products/">See paid reviews and digital products</Link></p>
     </section>
   );

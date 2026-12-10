@@ -42,7 +42,7 @@ export default function ResourcesMenu() {
                 </ul>
               </>
             ) : null}
-            <div className={`mx-k-row mx-k-tools${ITEMS.length ? "" : " is-first"}`}><p className="mx-k">{ITEMS.length ? "Free tools, no sign-up" : "Learn and borrow"}</p><Link prefetch={false} className="mx-tools-all" href="/tools/" onClick={close}>All {TOOLS.length} tools</Link></div>
+            <div className={`mx-k-row mx-k-tools${ITEMS.length ? "" : " is-first"}`}><p className="mx-k">{ITEMS.length ? "Free tools, no sign-up" : "Learn and borrow"}</p><Link prefetch={false} className="mx-tools-all" href="/tools/" aria-current={path === "/tools/" ? "page" : undefined} onClick={close}>All {TOOLS.length} tools</Link></div>
             <ul className="mx-grid mx-tools mx-tools-row">
               {CARDS.map((c) => (
                 <li key={c.key}>

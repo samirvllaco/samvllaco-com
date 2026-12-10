@@ -43,12 +43,38 @@ def lens(svg, kids):
     sh.set("class", "ga-shadow"); wrap(svg, l, "ga-part ga-lens")
     glint = l.find(T("path")); glint.set("class", "ga-glint"); glint.set("pathLength", "1")
 
-ART = {"/media/glass-lens-spectral.svg": ("ln", lens), "/tools/thumb/free-audit-spectral.svg": ("au", audit), "/media/glass-panes-spectral.svg": ("pn", panes),
+def gauge(svg, kids):
+    sh, d = kids
+    sh.set("class", "ga-shadow"); wrap(svg, d, "ga-part ga-dial")
+    list(d)[2].set("class", "ga-sheen"); list(d)[4].set("class", "ga-needle")
+
+def discs(svg, kids):
+    sh, a, b = kids
+    sh.set("class", "ga-shadow"); wrap(svg, a, "ga-part ga-c1"); wrap(svg, b, "ga-part ga-c2")
+    for d in (a, b): list(d)[2].set("class", "ga-sheen")
+
+def calc(svg, kids):
+    sh, c, k1, k2, k3 = kids
+    sh.set("class", "ga-shadow"); wrap(svg, c, "ga-part ga-calc")
+    for n, k in enumerate((k1, k2, k3)): wrap(svg, k, "ga-part ga-coin%d" % (n + 1))  # bottom, middle, top
+    rects = list(c); rects[3].set("class", "ga-sheen")
+    for j, r in enumerate(rects[4:]):  # nine keys, three rects each: the shadow stays, the cap and its sheen press
+        if j % 3: r.set("class", "ga-key ga-key%d" % (j // 3 + 1))
+
+def cards(svg, kids):
+    sh, a, b, c = kids
+    sh.set("class", "ga-shadow")
+    for n, k in enumerate((a, b, c)):
+        wrap(svg, k, "ga-part ga-g%d" % (n + 1)); list(k)[2].set("class", "ga-sheen"); list(k)[4].set("class", "ga-line")
+
+ART = {"/tools/thumb/slop-score-spectral.svg": ("ss", gauge), "/tools/thumb/contrast-checker-spectral.svg": ("cc", discs),
+       "/tools/thumb/design-cost-calculator-spectral.svg": ("dc", calc), "/media/glass-cards-spectral.svg": ("gc", cards),
+       "/media/glass-lens-spectral.svg": ("ln", lens), "/tools/thumb/free-audit-spectral.svg": ("au", audit), "/media/glass-panes-spectral.svg": ("pn", panes),
        "/tools/thumb/design-md-generator-spectral.svg": ("dm", doc), "/media/glass-slab-spectral.svg": ("sl", slab)}
 out = {}
 for url, (pre, fn) in ART.items():
     src = (ROOT / "public" / url.lstrip("/")).read_text()
-    src = re.sub(r'id="([^"]+)"', lambda m: 'id="%s-%s"' % (pre, m.group(1)), src); src = re.sub(r'url\(#([^)]+)\)', lambda m: 'url(#%s-%s)' % (pre, m.group(1)), src)
+    src = re.sub(r'id="([^"]+)"', lambda m: 'id="ga_%s_%s"' % (pre, m.group(1)), src); src = re.sub(r'url\(#([^)]+)\)', lambda m: 'url(#ga_%s_%s)' % (pre, m.group(1)), src)
     svg = ET.fromstring(src); fn(svg, [k for k in svg if k.tag != T("defs")])
     for a in ("width", "height"): svg.attrib.pop(a, None)
     svg.set("class", "ga ga-" + pre); svg.set("aria-hidden", "true"); svg.set("focusable", "false")

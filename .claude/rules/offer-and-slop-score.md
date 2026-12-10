@@ -60,3 +60,9 @@ Accessibility and Slop Score offers (owner, 25 Nov 2026): EAA audit $1,500 (5 wo
 
 ## Current rules, 5 Dec 2026
 The free scan requires only a public URL and the existing anti-abuse check. Email is optional on the result page; marketing consent remains separate and unchecked. The public service offering is `PUBLIC_SERVICES` in `lib/services.js`: UI/UX design and development. Keep old service routes for existing links. `npm run build` now rebuilds the generated Slop Score and scanner bundles before the website build. Commit regenerated bundles when running the build locally.
+
+## Remembered choice (owner, 10 Dec 2026: "we should remember what they click and save it on message response or prefill it in form")
+- A click on any link in a "What do you need to solve?" card keeps that card's key for the visit (`lib/intent.js`, sessionStorage, this browser only; nothing is sent until the visitor submits). `?offer=` in the address does the same and wins.
+- `/book/` reads it: the form shows "Interested in: <card title> (<offer>)", ticks the matching "What do you need?" choice, the sent message starts with that line, and the calendar's notes field starts with it (`&notes=` on the Cal.com frame). Only `?offer=` opens the message tab; a remembered choice leaves the calendar first.
+- New offers go in `INTENTS` in `lib/intent.js`, nowhere else. Keys are an allow-list; an unknown key is ignored.
+
