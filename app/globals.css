@@ -11821,6 +11821,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 .solutions-grid .engagement-card { padding: 16px; gap: 12px; }
 .solution-art { display: block; border-radius: var(--r-inner); overflow: hidden; background: var(--surface-sunken); pointer-events: none; }
 .solution-art img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; }
+/* Inline glass pictures whose parts move on hover (owner, 10 Dec 2026; GlassHover.jsx, scripts/glass-inline.py). */
+.solution-art .ga { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; overflow: visible; }
 .solutions-grid .hero2-btn { margin-top: auto; }
 @media(max-width: 1100px) { .solutions-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 /* Phones: the four problems sit in one swipeable row, the next card peeking in (owner, 6 Dec 2026: "make carousel"), like the six services. */
@@ -12266,7 +12268,7 @@ html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
   :root:root:root .hres-thumb { background-color: color-mix(in srgb, var(--black) calc(var(--gh-o, 0) * 100%), var(--gray-850)); }
   :root:root:root :is(.mx-thumb, .tl-thumb) { background-color: color-mix(in srgb, var(--black) calc(var(--gh-o, 0) * 100%), var(--gray-900)); }
   :root:root:root .solution-art { background-color: color-mix(in srgb, var(--black) calc(var(--gh-o, 0) * 100%), var(--surface-sunken)); }
-  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) img { filter: brightness(calc(1 + var(--gh-o, 0) * .1)) saturate(calc(1 + var(--gh-o, 0) * .6)) contrast(calc(1 + var(--gh-o, 0) * .3)); translate: calc(var(--gh-x, 0) * .5px) calc(var(--gh-y, 0) * .5px); }
+  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) :is(img, .ga) { filter: brightness(calc(1 + var(--gh-o, 0) * .1)) saturate(calc(1 + var(--gh-o, 0) * .6)) contrast(calc(1 + var(--gh-o, 0) * .3)); translate: calc(var(--gh-x, 0) * .5px) calc(var(--gh-y, 0) * .5px); }
   :root:root:root .case-emblem, :root:root:root .svc-head .svc-glass { transition: filter .15s var(--ease-out); }
   :root:root:root .case-title:hover .case-emblem, :root:root:root .svc-head .svc-glass:hover { filter: brightness(1.1) saturate(1.6) contrast(1.3); }
 }
