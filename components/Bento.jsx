@@ -172,7 +172,7 @@ export default function Bento() {
           </ul>
           <p className="bx2-spots"><i aria-hidden="true" />Availability on request</p>
           <div className="bx2-go">
-            <Link prefetch={false} className="hero2-btn hero2-btn-primary bx2-book" href="/book/">Discuss your project<span aria-hidden="true"> →</span></Link>
+            <Link prefetch={false} className="hero2-btn hero2-btn-light bx2-book" href="/book/">Discuss your project<span aria-hidden="true"> →</span></Link>
             <Link prefetch={false} className="bx2-alt" href="/free-audit/">Free UX audit<span aria-hidden="true"> →</span></Link>
           </div>
         </div>
