@@ -5893,7 +5893,7 @@ html.on-light .edge-blur:not(.edge-top) { opacity: 0; }
    just the photo, the call and the menu. */
 @media (min-width: 1261px) {
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)) { max-width: 560px; }
-  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):not(:has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current)) { max-width: 340px; }
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):not(:has(.head-nav > a[aria-current], .head-nav .mega-btn.is-current)) { width: fit-content; max-width: 560px; column-gap: 8px; padding-inline-end: 4px; }
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav > a:not([aria-current]),
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav > .mega-wrap:not(:has(.mega-btn.is-current)) { display: none; }
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .head-row:not(:has(:focus-visible)) .head-nav { animation: nav-compact .35s var(--ease-out) both; }
@@ -13047,4 +13047,4 @@ html:not(.is-live) .bx3 :is(.bx3-tr::after, .bx3-pulse, .dp2-card::after, .cp2-c
 :root:root:root:root .home-rhythm .bx2 .bx2-go .bx2-book { justify-content: center; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art)::before { transition: none; } }
 /* Header pill: the brand keeps its full width so the white mark clears the button by the row gap (owner, 10 Dec 2026: "improve spacing"). */
-@media (min-width: 1261px) { html.is-scrolled .site-header .brand-me { flex: none; width: max-content; padding-inline-end: 4px; } }
+@media (min-width: 1261px) { html.is-scrolled .site-header .brand-me { flex: none; width: max-content; } }
