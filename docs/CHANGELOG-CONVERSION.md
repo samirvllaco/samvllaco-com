@@ -113,14 +113,6 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 ## 9 Dec 2026: fields never zoom the page
 - The Insights and Resources search fields were 15px, so iOS zoomed the page into them on focus and left it shifted. Now 16px with search attributes (no AutoFill bar), a 16px floor on touch for the home Code card, and a scroll margin clear of the header. Guard: build check plus `scripts/field-size.cjs` over all 217 pages. Expected: no sideways shift on focus. Metric: none in the analytics (focus is not measured); judged by checking on a phone.
 
-## 9 Dec 2026: home hero clay stage
-- The home hero now shows the work reel on a clay desktop and my mobile banking screens on a clay phone, with a dashed grid and a wire behind them. Words, CTAs and the reel controls did not change.
-- Expected outcome: more people see that I design both web and mobile products in the first screen, so more of them open a case study or the Discuss your project button from the hero. Measure: `hero` CTA clicks and `site_page_viewed` to `booking_started` per visit on `/`, 7 and 30 days after the deploy, compared with the 30 days before.
-- Not measured: the analytics read token was not set in this session, so no numbers were read before the change. There is no measured basis for the change, it is a design call.
-- Round 2 the same night: the phone now follows the reel and a touch swipe on the stage changes both; the grid is wider and fades out at the edges; the grid opens as a ripple and two lights run along wires. Same metric and window as above. Analytics still unreadable (no token), so still a design call.
+## 10 Dec 2026: home hero rolled back
+- The device stage (clay, then dark mockups, a dashed grid, a Desktop / Mobile switch and a GSAP reveal) was live from 9 Dec 23:37 to 10 Dec 01:40 local time and is reverted at the owner's request. The hero is the work window again. Live for about two hours, so there is nothing to judge it by.
 
-## 10 Dec 2026: hero Desktop / Mobile switch, dark mockups, GSAP reveal
-- A Desktop / Mobile switch above the hero stage. Desktop plays the desktop case studies on a dark monitor; Mobile brings the phone to the middle with the banking screens. Mockups are now dark to match the page. The grid reveal is a GSAP timeline (lines grow, devices sharpen out of a blur, squares flicker); the blue running light is gone. The mobile projects (banking, golf) no longer play on the monitor.
-- Expected outcome: visitors who care about mobile find mobile work in one tap from the first screen, and more of them open a case study from the hero. Measure: hero Case study clicks and `booking_started` per visit on `/`, 7 and 30 days after the deploy, against the 30 days before. Switch use is not tracked yet.
-- Not measured: analytics were not readable in this session (no read token), so this is a design call.
-- Same night, follow-ups: Desktop now shows only the monitor and Mobile only the phones; switching animates the devices with GSAP; the grid is lighter (white 18%) and fades out at the stage edges. Same metric and window.

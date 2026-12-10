@@ -71,15 +71,12 @@ function W({ t }) {
 // Headline intro (owner, 14 Nov 2026): for the first 2 seconds it reads as plain text, then the icons pop in
 // and the words glide apart to make room. The words move with transform only, measured against the final
 // layout, so nothing shifts in layout (no CLS). Reduced motion shows the final headline at once.
-// Hero work window (Desktop or Mobile switch, owner 10 Dec 2026): the public desktop case studies in portfolio order play on
-// the monitor; the phone plays three screens of the mobile banking case study (the other mobile projects are hidden, and the
-// golf app stays out of the hero). Hidden and link-only samples remain excluded. Pass only the fields needed by the preview.
-const HERO_SHOW = WORK.filter(w => w.platform !== "mobile").map(w => ({
+// Hero work window: all public case studies in portfolio order. Hidden and link-only
+// samples remain excluded. Pass only the fields needed by the preview.
+const HERO_SHOW = WORK.map(w => ({
   slug: w.slug, title: w.title, tags: w.tags, small: w.small,
   smallW: w.smallW, w: w.w, h: w.h, video: w.video,
 }));
-const BANK = WORK.find(w => w.slug === "mobile-banking");
-const HERO_PHONES = BANK ? ["home", "spend", "send"].map(k => ({ slug: BANK.slug, title: BANK.title, tags: BANK.tags, src: `/hero-phone-${k}.webp` })) : [];
 const H1_FLIP = `(function(){var s=document.currentScript,h=s&&s.previousElementSibling;if(!h)return;
 if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<=360){h.classList.add("h3-in");return}
 var go=false,ws=[].slice.call(h.querySelectorAll(".h3-wd"));
@@ -101,7 +98,7 @@ export default function Home() {
       <section className="hero2" data-bg="#0e0e10">
         <div className="hero3 hero-split">
           {/* Right side: Sam's work in a design file window (owner, 27 Nov 2026: "add my designs / animations", then "our own better version"). */}
-          <HeroShow items={HERO_SHOW} phones={HERO_PHONES} />
+          <HeroShow items={HERO_SHOW} />
           {/* The "Available for" badge is off (owner, 27 Nov 2026: "remove it looks weird"); HeroRole.jsx stays for later. */}
           {/* Plain headline (owner, 1 Dec 2026: "use normal title, remove logos and animations here"): no icon tiles, no word
               flip. Ico, W and H1_FLIP stay unused below. */}

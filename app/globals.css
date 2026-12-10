@@ -12961,73 +12961,11 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   .contact-work-stage { height: auto; }
   .contact-reel-shot { width: 100%; max-height: none; aspect-ratio: 3 / 2; }
 }
-
-/* Hero stage (owner, 9 Dec 2026: "make portfolio hero like this show mobile and desktop mockups ... animated and grid line behind
-   animations"; 10 Dec 2026: "add desktop or mobile switcher so they can switch between animations also add black mockups to match
-   the bg", then "animate white grids like in this example dont add blue line animation doesnt make sense just have a good reveal
-   in use gsap", then "desktop show only desktop not mobile"). Desktop: only the monitor, centred, playing the reel. Mobile: only
-   the phones, the main one in the middle, its neighbours fanned out behind it and the dots under it running the mobile reel. The dashed grid fades out toward the edges; the reveal
-   is a GSAP timeline in HeroShow (lines grow, the devices come out of a blur, squares flicker, rings settle). Sizes are in cqw of
-   the stage; the grid fades to nothing at the stage edges (owner, 10 Dec 2026: "fade grids"). Corners nest (screen radius plus
-   bezel = body radius). Before the reveal the monitor is blurred, never hidden, so the
-   first slide still paints for LCP. */
-.hero-show { --hs-cap: 9999px; }
-@media (min-width: 1100px) {
-  .hero-show { --hs-cap: max(360px, calc((100svh - 360px) * 1.103)); }
-  :root:root:root:root:root .hero-split > .hero-show { max-width: min(640px, var(--hs-cap)); }
-}
-:root:root:root .hero-show { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
-:root:root:root .hero-show .hs-canvas { display: block; padding: 0; gap: 0; background: none; }
-/* The switch sits centred under the stage (owner, 10 Dec 2026: "fix spacing put desktop mobile at bottom in middle"): 24px under
-   the bottom grid line (the line is 7.8125% of the width above the stage's foot) and 24px above the title row (16 + its 8 padding). */
-:root:root .hs-views { position: relative; z-index: 5; width: fit-content; margin: calc(24px - 7.8125%) auto 16px; }
-:root:root .hs-views button { min-height: 40px; }
-@media (max-width: 1099px), (pointer: coarse) { :root:root .hs-views button { min-height: 44px; } }
-.hs-stage { position: relative; box-sizing: border-box; container-type: inline-size; touch-action: pan-y; width: 100%; aspect-ratio: 640 / 580; --bez: 8px; --pbez: 8px; --scr: 1.5cqw; --pscr: 4.4cqw; }
-@supports (width: round(1px, 1px)) { .hs-stage { --bez: clamp(4px, round(1.25cqw, 4px), 8px); --pbez: clamp(4px, round(1cqw, 4px), 8px); } }
-.hs-grid { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-.hs-s0 { stop-color: var(--black); }
-.hs-s1 { stop-color: var(--white); }
-.hs-px rect { fill: var(--alpha-white-05); opacity: 0; }
-.hs-gl line, .hs-cells rect { stroke-dasharray: 4 8; vector-effect: non-scaling-stroke; }
-.hs-gl line { stroke: var(--alpha-white-18); stroke-width: 1; }
-.hs-cells rect { fill: var(--alpha-white-03); stroke: var(--alpha-white-15); stroke-width: 1; }
-.hs-wire { stroke: var(--alpha-white-18); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hs-node { fill: var(--gray-900); stroke: var(--alpha-white-18); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hs-desk { position: absolute; z-index: 2; box-sizing: border-box; left: 0; right: 0; top: 8cqw; margin-inline: auto; width: 84cqw; padding: var(--bez); border-radius: calc(var(--scr) + var(--bez)); background: var(--gray-800);
-  box-shadow: inset 0 1px 0 var(--alpha-white-12), inset 0 0 0 1px var(--alpha-white-08), 0 2cqw 4cqw -2cqw var(--alpha-black-60); }
-/* Device show and hide run in GSAP (HeroShow, pick): --rx, --ry and --ro move and fade a device on top of its view's state. */
-.hs-desk, .hs-phone { --vo: 1; translate: var(--rx, 0%) var(--ry, 0px); opacity: calc(var(--vo) * var(--ro, 1)); }
-:root:root:root .hero-show .hs-frame { border-radius: var(--scr); background: var(--gray-950); box-shadow: 0 0 0 1px var(--alpha-black-45); }
-.hs-neck, .hs-foot { position: absolute; left: 50%; display: block; translate: -50% 0; }
-.hs-neck { top: calc(100% - 1px); width: 12cqw; height: 5cqw; border-radius: 0 0 1cqw 1cqw; background: var(--gray-750); }
-.hs-foot { top: calc(100% + 4cqw); width: 26cqw; height: 1.5cqw; border-radius: 1cqw; background: var(--gray-750); box-shadow: inset 0 1px 0 var(--alpha-white-12); }
-.hs-phone { position: absolute; z-index: 3; box-sizing: border-box; right: 0; bottom: 0; display: block; width: 29cqw; padding: var(--pbez); border-radius: calc(var(--pscr) + var(--pbez)); background: var(--gray-800);
-  box-shadow: inset 0 0 0 1px var(--alpha-white-15), inset 0 1px 0 var(--alpha-white-20), 0 3cqw 6cqw -3cqw var(--alpha-black-60); }
-.hs-phone.is-main, .hs-phone.is-side { --vo: 0; visibility: hidden; pointer-events: none; }
-.hs-phone.is-main { transform: translate(-35.5cqw, -21cqw) scale(1.12); }
-.hs-phone.is-side { z-index: 2; }
-.hs-phone.is-l { transform: translate(-62.5cqw, -21cqw) scale(.86); }
-.hs-phone.is-r { transform: translate(-8.5cqw, -21cqw) scale(.86); }
-.hs-pscreen { position: relative; display: block; aspect-ratio: 440 / 988; overflow: hidden; border-radius: var(--pscr); background: var(--black); box-shadow: 0 0 0 1px var(--black); }
-.hs-pscreen img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; translate: 14% 0; transition: opacity .45s var(--ease-out), translate .6s var(--ease-out); }
-.hs-pscreen img[data-side="on"] { opacity: 1; translate: 0 0; }
-.hs-pscreen img[data-side="l"] { translate: -14% 0; }
-.hs-stage[data-view="mobile"] .hs-desk { --vo: 0; visibility: hidden; pointer-events: none; }
-.hs-stage[data-view="mobile"] .hs-phone.is-main { --vo: 1; visibility: visible; pointer-events: auto; }
-.hs-stage[data-view="mobile"] .hs-phone.is-side { --vo: .45; visibility: visible; pointer-events: auto; cursor: pointer; }
-@media (hover: hover) and (pointer: fine) { .hs-stage[data-view="mobile"] .hs-phone.is-side:hover { --vo: .7; } }
-.hs-dots { position: absolute; z-index: 4; left: 50%; top: 78cqw; display: flex; align-items: center; gap: 8px; translate: -50% -50%; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease-out); }
-.hs-stage[data-view="mobile"] .hs-dots { opacity: 1; transition-delay: .45s; }
-.hs-dots i { position: relative; display: block; width: 8px; height: 8px; overflow: hidden; border-radius: 4px; background: var(--alpha-white-25); transition: width .3s var(--ease-out); }
-.hs-dots i.is-on { width: 24px; background: var(--alpha-white-20); }
-.hs-dots b { position: absolute; inset: 0; background: var(--white); transform-origin: left; transform: scaleX(0); animation: hs-fill 5s linear forwards; }
-.hero-show[data-paused] .hs-dots b, :root:root .hs-stage[data-view="mobile"] .hs-prog { animation-play-state: paused; }
-:root:root:root .hero-show .hs-status { width: 84%; margin-inline: auto; min-height: 52px; padding: 8px 0 0; background: none; box-shadow: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not([data-motion="off"]) .hs-stage:not(.is-rev) :is(.hs-gl line, .hs-cells rect, .hs-wire, .hs-node) { opacity: 0; }
-  html.js:not([data-motion="off"]) .hs-stage:not(.is-rev) .hs-desk { --ry: 20px; --rb: 10px; filter: blur(var(--rb)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hs-pscreen img { transition: opacity .3s; translate: none; }
-}
+/* Quote of the day on About (owner, 9 Dec 2026: "add quotes on about page or services page remove from home"): the same
+   figure the home hero had, left aligned under the story with its 2px rule, 48 above it and 32 before the CTA. */
+.ab-wrap .ab-quote { margin: 0; max-width: 62ch; min-height: 0; padding-left: 16px; text-align: left; box-shadow: inset 2px 0 0 var(--alpha-white-14); }
+.ab-wrap .ab-quote p { font-style: italic; text-wrap: pretty; }
+/* The sound switch now follows the header CTA: an 8px step from the button, its circle on the row's right edge. */
+.head-end .head-cta + .snd { margin-left: 4px; }
+:root:root:root .ab > .ab-close { margin-top: calc(var(--gap-content) - var(--sec)); }
+:root:root:root .ab-close > .ab-end { margin-top: 32px; }   /* the quote and the CTA read as one closing pair */
