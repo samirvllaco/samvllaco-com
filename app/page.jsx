@@ -71,12 +71,12 @@ function W({ t }) {
 // Headline intro (owner, 14 Nov 2026): for the first 2 seconds it reads as plain text, then the icons pop in
 // and the words glide apart to make room. The words move with transform only, measured against the final
 // layout, so nothing shifts in layout (no CLS). Reduced motion shows the final headline at once.
-// Hero work window: all public case studies in portfolio order. Hidden and link-only
-// samples remain excluded. Pass only the fields needed by the preview.
-const HERO_SHOW = WORK.map(w => ({
-  slug: w.slug, title: w.title, tags: w.tags, small: w.small,
-  smallW: w.smallW, w: w.w, h: w.h, video: w.video,
-}));
+// Hero work window: the 2026 showreel (owner, 10 Dec 2026: "use sound version on hero"). One 30 s film of four made-up
+// products; the items are its chapters in the order the film shows them. The first is the film itself (closing grid,
+// wordmark, opening; the still is that grid) and links to all work. `chapters` holds each item's start in seconds.
+const REEL = { src: "/work/showreel-2026-720.mp4?v=1", poster: "/work/showreel-2026-poster.webp?v=1", posterSet: "/work/showreel-2026-poster-800.webp?v=1 800w, /work/showreel-2026-poster.webp?v=1 1280w", sizes: "(max-width: 600px) calc(100vw - 48px), 592px", w: 1280, h: 720, dur: 30, start: 28.6, chapters: [27.4, 1.42, 8.9, 16.2, 22.9] };
+const HERO_SHOW = [{ slug: "", title: "Showreel 2026", tags: ["Four products", "30 seconds"] },
+  ...["marketing-dashboard", "mobile-banking", "freelance-marketplace", "room-editor"].map(slug => { const w = WORK.find(x => x.slug === slug); return { slug: w.slug, title: w.title, tags: w.tags }; })];
 const H1_FLIP = `(function(){var s=document.currentScript,h=s&&s.previousElementSibling;if(!h)return;
 if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<=360){h.classList.add("h3-in");return}
 var go=false,ws=[].slice.call(h.querySelectorAll(".h3-wd"));
@@ -90,7 +90,7 @@ setTimeout(function(){go=true;removeEventListener("resize",place);h.classList.ad
 
 export default function Home() {
   // The hero shot is the LCP image; it sits last in the hero markup, so ask for it early.
-  if (HERO_SHOW[0]?.small) preload(HERO_SHOW[0].small, { as: "image", fetchPriority: "high" });
+  preload(REEL.poster, { as: "image", fetchPriority: "high", imageSrcSet: REEL.posterSet, imageSizes: REEL.sizes });
   return (
     <div className="wrap page stack-lg home-rhythm" data-choreo="">
         <HomeChoreo />
@@ -98,7 +98,7 @@ export default function Home() {
       <section className="hero2" data-bg="#0e0e10">
         <div className="hero3 hero-split">
           {/* Right side: Sam's work in a design file window (owner, 27 Nov 2026: "add my designs / animations", then "our own better version"). */}
-          <HeroShow items={HERO_SHOW} />
+          <HeroShow items={HERO_SHOW} reel={REEL} />
           {/* The "Available for" badge is off (owner, 27 Nov 2026: "remove it looks weird"); HeroRole.jsx stays for later. */}
           {/* Plain headline (owner, 1 Dec 2026: "use normal title, remove logos and animations here"): no icon tiles, no word
               flip. Ico, W and H1_FLIP stay unused below. */}

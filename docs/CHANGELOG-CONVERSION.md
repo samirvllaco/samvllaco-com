@@ -116,3 +116,8 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 ## 10 Dec 2026: home hero rolled back
 - The device stage (clay, then dark mockups, a dashed grid, a Desktop / Mobile switch and a GSAP reveal) was live from 9 Dec 23:37 to 10 Dec 01:40 local time and is reverted at the owner's request. The hero is the work window again. Live for about two hours, so there is nothing to judge it by.
 
+## 10 Dec 2026: home hero plays the showreel
+- Owner request ("use sound version on hero"). The hero work window now plays the 30 s showreel (four products, with sound behind a speaker button) instead of a clip per project. The still is the film's closing grid, so the first paint shows four products at once.
+- Expected: more visitors go from the hero to a case study or to all work. Judge by `/work/` and case study page views that follow a home view, 14 days from 10 Dec 2026 against the 14 days before. This is a hypothesis, not a measured result.
+- Baseline not read: `ANALYTICS_READ_TOKEN` was not available in this session, so there are no before numbers here.
+- Speed, local Lighthouse on the same server before and after: mobile LCP 12.5 s and 12.6 s, desktop 2.2 s both times, CLS 0 both times. The film (7.4 MB) is never requested before the first interaction.

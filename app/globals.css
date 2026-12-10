@@ -11748,6 +11748,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
   .hero-show .hs-controls { grid-column: 1; grid-row: 2; }
   .hero-show .hs-link { grid-column: 2; grid-row: 2; }
 }
+/* Hero showreel (owner, 10 Dec 2026: "use sound version on hero"): the film is 16:9, so its frame is too. */
+.hero-show[data-reel] .hs-frame { aspect-ratio: 16 / 9; }
 
 /* Hero proof and daily quote (owner, 5 Dec 2026): one compact trust group, then an editorial aside.
    Keep both aligned with the hero copy; the previous auto margins pushed the quote toward the middle. */
