@@ -11735,9 +11735,9 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root .hero-show .hs-frame { box-shadow: 0 0 0 1px var(--alpha-white-14), 0 12px 24px -20px var(--alpha-black-80); }
 :root:root .hero-show .hs-status { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 12px; min-height: 60px; }
 .hero-show .hs-meta { min-width: 0; display: grid; gap: 4px; }
-:root:root .hero-show .hs-name { font-size: .875rem; line-height: 1.25; font-weight: 500; color: var(--gray-50); margin: 0; overflow-wrap: anywhere; }
+:root:root .hero-show .hs-name { font-size: .875rem; line-height: 1.25rem; font-weight: 500; color: var(--gray-50); margin: 0; overflow-wrap: anywhere; }
 :root:root .hero-show .hs-tags { display: flex; gap: 4px; margin: 0; flex-wrap: wrap; }
-:root:root .hero-show .hs-tags span { height: auto; padding: 2px 0; background: none; box-shadow: none; font-size: .6875rem; line-height: 1.25; font-weight: 400; color: var(--gray-400); }
+:root:root .hero-show .hs-tags span { height: auto; padding: 0; background: none; box-shadow: none; font-size: .6875rem; line-height: 1rem; font-weight: 400; color: var(--gray-400); }
 .hero-show .hs-tags span + span::before { content: "·"; margin-right: 4px; }
 :root:root .hero-show .hs-controls { gap: 4px; }
 :root:root .hero-show .hs-link { justify-self: end; padding: 0 4px; gap: 4px; white-space: nowrap; font-size: .8125rem; }
