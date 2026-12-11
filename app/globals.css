@@ -13053,3 +13053,23 @@ html:not(.is-live) .bx3 :is(.bx3-tr::after, .bx3-pulse, .dp2-card::after, .cp2-c
    section colour. The scripts only write when the real value differs. */
 :root { --head-h: 115px; --sec-bg: #0e0e10; }
 @media (min-width: 1261px) { :root { --head-h: 111px; } }
+
+/* Bento, Design and Code (owner, 11 Dec 2026: "more empirical ... figma layers organization ... a bit of responsive code ...
+   dont shift"). Both additions sit in space the cells already had, at fixed heights, so no card moves.
+   Design: the layer tree under the card, 5 rows of 16, the selected layer's row lit with the selection blue. */
+:root:root:root:root:root:root:root:root .home-rhythm .bx2 .bx2-half > .dp2 { padding-bottom: 96px; }
+.dp2-layers { position: absolute; left: 50%; bottom: 0; display: grid; grid-auto-rows: 16px; width: 224px; height: 80px; margin: 0; padding: 0; list-style: none; translate: -50% 0; font: 500 .625rem/16px ui-monospace, Menlo, monospace; color: var(--content-tertiary); }
+.dp2-ly { display: flex; align-items: center; gap: 8px; height: 16px; padding: 0 8px 0 24px; border-radius: var(--r-sm); transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
+.dp2-ly-root { padding-left: 8px; color: var(--content-secondary); }
+.dp2-ly svg { flex: none; fill: currentColor; }
+.dp2-ly span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp2-ly em { margin-left: auto; font-style: normal; white-space: nowrap; opacity: .72; }
+.dp2-ly.is-sel { background: color-mix(in srgb, var(--blue-550) 30%, transparent); color: var(--gray-100); }
+/* Code: two lines of the card's own CSS for the state shown, in the slot of the old one-line spec (16px of flow, 32px tall). */
+.cp2-code { display: grid; grid-auto-rows: 16px; width: min(100%, 256px); height: 32px; margin: 0 0 -16px; font: 500 .625rem/16px ui-monospace, Menlo, monospace; letter-spacing: 0; color: var(--content-tertiary); text-align: left; white-space: pre; overflow: hidden; }
+.cp2-code code { font: inherit; }
+.cp2-code code:first-child { color: var(--content-secondary); }
+@media (prefers-reduced-motion: no-preference) {
+  .cp2-code code { animation: cp2-type .28s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes cp2-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}

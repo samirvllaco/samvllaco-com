@@ -124,6 +124,17 @@ export function DesignPlay() {
           </span>
         ) : null}
       </div>
+      {/* The component's layers as the Figma panel lists them (owner, 11 Dec 2026: "show figma layers organization"): one
+          frame, four named layers with their size, and the row of the selected layer lit. A mouse over a row selects it. */}
+      <ul className="dp2-layers" aria-hidden="true">
+        <li className="dp2-ly dp2-ly-root"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M8 1 15 8 8 15 1 8Z" /></svg><span>Sign in card</span><em>224 × 304</em></li>
+        {PARTS.map((p) => (
+          <li key={p.id} className={`dp2-ly${sel === p.id ? " is-sel" : ""}`} onPointerEnter={e => { if (e.pointerType === "mouse") pick(p.id); }}>
+            <svg viewBox="0 0 16 16" width="10" height="10">{p.id === "title" ? <path d="M3 3h10v2.5h-1.2V4.4H8.7v7.2h1.5V13H5.8v-1.4h1.5V4.4H4.2v1.1H3Z" /> : <path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h9A1.5 1.5 0 0 1 14 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5Zm1.5 0v7h9v-7Z" />}</svg>
+            <span>{p.name}</span><em>{p.size}</em>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -134,12 +145,14 @@ export function DesignPlay() {
 // 24) and one spec line say what each state is made of. First view plays the states once; the first touch ends the tour.
 const TOUR = ["hover", "focus", "error", "loading", "rest"];
 const STATES = [["hover", "Hover"], ["focus", "Focus"], ["error", "Error"], ["loading", "Loading"]];
-const SPEC = {
-  rest: "rest · 44 · r20 · --blue-550",
-  hover: "hover · lift 10% · 250ms",
-  focus: "focus · ring 4 · --blue-400",
-  error: "error · ring 2 · --rose-400",
-  loading: "loading · disabled · same 44",
+// Two lines of the card's CSS per state (owner, 11 Dec 2026: "dev we can show a bit of responsive code"): the rule the
+// state is made of, with the same numbers as the card (44, r20, ring 4, ring 2, 250ms), and at rest the responsive rule.
+const CODE = {
+  rest: [".btn { height: 44px; border-radius: 20px }", "@media (width < 480px) { width: 100% }"],
+  hover: [".btn:hover { filter: brightness(1.1);", "  transition: filter 250ms }"],
+  focus: [".field:focus-visible {", "  outline: 4px solid var(--blue-400) }"],
+  error: [".field[aria-invalid=\"true\"] {", "  outline: 2px solid var(--rose-400) }"],
+  loading: [".btn[aria-busy=\"true\"] {", "  pointer-events: none; height: 44px }"],
 };
 const BTN_R = 20; // the same button radius as the Design card above it
 
@@ -215,7 +228,7 @@ export function CodePlay() {
       <div className="cp2-states" role="group" aria-label="Component states">
         {STATES.map(([id, label]) => <button key={id} type="button" className="cp2-chip" aria-pressed={st === id} onClick={() => pick(id)}>{label}</button>)}
       </div>
-      <p className="cp2-spec" aria-hidden="true">{SPEC[st]}</p>
+      <pre className="cp2-code" aria-hidden="true" key={st}>{(CODE[st] || CODE.rest).map((l, i) => <code key={i} style={{ "--i": i }}>{l}</code>)}</pre>
     </div>
   );
 }
