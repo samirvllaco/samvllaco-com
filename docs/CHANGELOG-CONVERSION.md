@@ -148,3 +148,8 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Still open: home is under the 95 target on phones. What is left is hydration of about 2,860 elements against a 983 KB stylesheet, two late stylesheet insertions and one repeating restyle of about 1,100 elements that is not traced yet.
 - /book/ copy: "we'll discuss" is now "I'll suggest" (Sam speaks as I).
 - Analytics before the change: not read (no read token in this session). Expected: lower bounce on phones from the home page; judge by home page views that lead to a second page, 30 days after against 30 before.
+
+## 11 Dec 2026: critical CSS on every page except home
+- What: each page carries the CSS it can use at load inline (about 197 KB raw, about 35 KB more compressed HTML) and the 983 KB stylesheet no longer blocks the first paint. Home is left out (it got slower in the main-thread test).
+- Measured locally, phone Lighthouse: first paint 2.0 s to about 1.0 s on /work/, /services/, /book/, /writing/. Main-thread blocking went up by roughly 100 ms in a 4x-throttled test, because the full sheet is applied once more. Performance scores moved inside the noise of this machine (79 to 92 before, 81 to 91 after).
+- Expected: faster first paint on slow connections. Judge by field data (Search Console Core Web Vitals, LCP and INP on phones) 28 days after; not readable from this session.

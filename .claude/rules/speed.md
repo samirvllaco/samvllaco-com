@@ -52,6 +52,7 @@ Every new section, component or page must keep this. Check it before calling a c
 - The page background on first paint must equal the first `data-bg` section color. No background fade on load.
 - Fonts are self-hosted in `public/fonts` with `font-display: swap`. No Google Fonts links.
 - CSS stays in its own cached file. Do not turn on `experimental.inlineCss`: it was tested and was slower.
+- Critical CSS (owner, 11 Dec 2026: "do 1"): after the build, `scripts/critical-css.cjs` puts the rules each page can use at load into a `<style>` in its head and loads the full stylesheet without blocking. Every page except the home page, where it cost more main-thread time than it saved. A class a script adds after load that is not in the HTML, not in the page's route chunk and not in the script's ALWAYS list is unstyled until the full sheet lands: add it to ALWAYS.
 
 **Layout and accessibility**
 - No layout shift: reserve space for images, iframes and anything injected later.
