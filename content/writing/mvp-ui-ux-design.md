@@ -33,7 +33,7 @@ A simple MVP fits in two weeks. Four is the upper end for one flow. If a plan ne
 It depends on who does it and how many screens are on the flow.
 
 - **Do it yourself with an AI tool.** The cost is your time. It works if you set rules first; without them every screen drifts. A [DESIGN.md file](/writing/design-md-template/) is the cheapest fix.
-- **A freelance designer.** A fixed price for the flow. My own projects start at $5,000, and a single trial week on one problem is $1,500.
+- **A freelance designer.** A fixed price for the flow. My own projects start at $3,500, and a single trial week on one problem is $1,500.
 - **An agency.** More people and more process, at a higher price. Worth it when you need research, brand and build together, not for one flow.
 
 Whoever you ask, get the quote as "these screens, these states, by this date, for this total". [What a product designer costs](/writing/product-designer-cost/) has the full ranges.

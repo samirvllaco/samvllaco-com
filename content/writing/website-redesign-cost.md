@@ -1,4 +1,4 @@
-_A website redesign costs what the number of different pages, the content and the build add up to. With me a redesign starts at $5,000 at a fixed price, and a week of design work is about $2,500. Below is how to work out your own number in ten minutes._
+_A website redesign costs what the number of different pages, the content and the build add up to. With me a redesign starts at $3,500 at a fixed price, and a week of design work is about $2,500. Below is how to work out your own number in ten minutes._
 
 Published prices for a website redesign run from a few hundred dollars to six figures, which tells you nothing. The spread comes from five things you can count yourself. Count them, and you can tell a fair quote from a padded one.
 
@@ -15,7 +15,7 @@ Published prices for a website redesign run from a few hundred dollars to six fi
 Using my own pricing as the yardstick:
 
 - **One landing page:** a few days of design. It fits inside a $1,500 trial week with time left for the mobile version and the states.
-- **A small marketing site, about five page types:** one to two weeks of design. This is where projects from $5,000 start.
+- **A small marketing site, about five page types:** one to two weeks of design. This is where projects from $3,500 start.
 - **A larger site, ten or more page types with a CMS:** three to six weeks of design, plus the build.
 
 The free [design cost calculator](/tools/design-cost-calculator/) gives you a range and a timeline for your own mix of pages in a few seconds.
@@ -45,7 +45,7 @@ A low quote is often a quote for the home page on a desktop screen. Ask whether 
 
 ### How much does a website redesign cost?
 
-It depends on the number of page types, the content and the build. With me, one landing page fits in a $1,500 trial week and a small marketing site starts at $5,000 at a fixed price.
+It depends on the number of page types, the content and the build. With me, one landing page fits in a $1,500 trial week and a small marketing site starts at $3,500 at a fixed price.
 
 ### How long does a website redesign take?
 

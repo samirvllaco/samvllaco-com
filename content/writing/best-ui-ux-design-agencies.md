@@ -82,7 +82,7 @@ There is no single best one. It depends on your product and stage: Spinaton for 
 
 ### How much does a UI/UX design agency cost?
 
-Clutch reports that UX projects with agencies are typically more than $10,000, and well-known firms quote much more. Small studios and freelancers start lower. My own projects start at $5,000 and a trial week is $1,500. [What a product designer costs](/writing/product-designer-cost/) has the market ranges.
+Clutch reports that UX projects with agencies are typically more than $10,000, and well-known firms quote much more. Small studios and freelancers start lower. My own projects start at $3,500 and a trial week is $1,500. [What a product designer costs](/writing/product-designer-cost/) has the market ranges.
 
 ### What is the difference between a UI/UX agency and a design studio?
 

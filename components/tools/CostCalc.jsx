@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-// Rough estimate (owner, 27 Nov 2026: projects start at $5,000, lib/plans.js). About $2,500 a week of design, with a $5,000 floor.
+// Rough estimate (owner, 11 Dec 2026: projects start at $3,500, lib/plans.js; $5,000 before). About $2,500 a week of design, with a $3,500 floor.
 import { PROJECT_FROM } from "../../lib/plans";
 const WEEK = 2500;
 const TYPES = { site: ["Marketing website", 5], app: ["Web or mobile app", 3], landing: ["Landing page", 0] };
@@ -49,7 +49,7 @@ export default function CostCalc() {
         <p className="cc2-k">Estimated cost</p>
         <p className="cc2-price">{f(low)}<span> to {f(high)}</span></p>
         <p className="cc2-w">About {weeks} {weeks === 1 ? "week" : "weeks"} of design work</p>
-        <p className="cc2-n">A rough guide, not a quote. Projects start at $5,000 and you get a fixed price in writing first.</p>
+        <p className="cc2-n">A rough guide, not a quote. Projects start at $3,500 and you get a fixed price in writing first.</p>
       </div>
     </div>
   );

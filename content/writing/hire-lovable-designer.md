@@ -41,7 +41,7 @@ It depends on how many screens and how deep the change goes. The common ways to 
 - **A review on video.** A designer records what they would change on your live app. Mine is $49 or $99 on Loom.
 - **A free audit.** Some designers offer one to start a conversation. [Here is my free UX audit](/free-audit/): I look at your app myself and send a Loom with the fixes.
 - **A trial week.** One focused week on one problem, such as onboarding or the main dashboard. Mine is $1,500.
-- **A full redesign.** Rules, every key screen and every state, scoped and priced in writing after a first call. My projects start at $5,000.
+- **A full redesign.** Rules, every key screen and every state, scoped and priced in writing after a first call. My projects start at $3,500.
 
 Marketplace gigs for "Lovable app design" start much lower. Most of those are a theme change or a template, not a redesign of how the product works. Ask what you get for the price, screen by screen.
 
