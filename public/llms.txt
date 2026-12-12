@@ -93,7 +93,7 @@
 - [What a SaaS dashboard design costs, and what moves the price](https://samvllaco.com/writing/dashboard-design-cost/): A dashboard can cost $2,500 or $25,000 to design. The six things that decide which, what each budget gets you, and how to scope yours before a call.
 - [SaaS dashboard redesign: when you need one and how to do it without a rebuild](https://samvllaco.com/writing/saas-dashboard-redesign/): five signs, the week by week process, how to ship it safely and what it costs.
 - [SaaS executive dashboard: the six numbers to show](https://samvllaco.com/writing/saas-executive-dashboard/): what to include, what to leave out and a layout that reads in under a minute.
-- [Customer acquisition dashboard: metrics, layout and a prompt](https://samvllaco.com/writing/customer-acquisition-dashboard/): new customers, CAC, payback, the funnel and a table by channel.
+- [Customer acquisition dashboard: metrics, layout and a prompt](https://samvllaco.com/writing/customer-acquisition-dashboard/): new customers, CAC, payback, the funnel, a table by channel and a real example from my own work.
 - [SaaS support dashboard best practices: 7 rules](https://samvllaco.com/writing/saas-support-dashboard/): tickets at risk first, median response times, tickets per customer and contact reasons.
 
 ## Writing: AI product UX
