@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import TopicPage from "../../../components/TopicPage";
-import { GLOSSARY, term } from "../../../lib/glossary";
+import { GLOSSARY, TERM_SEO, term } from "../../../lib/glossary";
 import { SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
 
@@ -14,8 +14,9 @@ export async function generateMetadata({ params }) {
   const { term: id } = await params;
   const t = term(id);
   if (!t) return {};
-  const title = `${t.term}: Definition and Example`;
-  const description = short(t.def + " " + t.rule);
+  const [seoTitle, seoDesc] = TERM_SEO[id] || [];
+  const title = seoTitle || `${t.term}: Definition and Example`;
+  const description = seoDesc || short(t.def + " " + t.rule);
   const url = `/glossary/${id}/`;
   return { title, description, alternates: { canonical: url }, ...share({ title: `${title} | Sam Vllaco`, description, url }) };
 }
