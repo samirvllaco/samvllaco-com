@@ -13078,3 +13078,17 @@ html:not(.is-live) .bx3 :is(.bx3-tr::after, .bx3-pulse, .dp2-card::after, .cp2-c
   .cp2-code code { animation: cp2-type .28s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
   @keyframes cp2-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 }
+
+/* Case study motion clip (owner, 12 Dec 2026: "place all in portfolio as additional screens so they see animation
+   playable"; LoopVideo): a 4:5 product loop beside the Motion title and text from 700px up, under the text on phones.
+   The title and text sit as one block centred on the clip (empty rows above and below), --gap-title apart, so the row
+   has no empty foot. */
+.case-clip { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.case-clip figcaption { color: var(--muted); font-size: .9375rem; line-height: 1.5; padding-inline: 4px; }
+@media (min-width: 700px) {
+  :root:root .case-split.has-clip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". c" "h c" "t c" ". c"; column-gap: 48px; row-gap: 0; align-items: start; }
+  :root:root .case-split.has-clip > h2 { grid-area: h; }
+  /* Beats the one-column rule that pulls content up by the section gap (calc(--gap-title - --gap-content)): this row has no gap. */
+  :root:root:root:root:root .case-split.has-clip > .case-copy { grid-area: t; margin-top: var(--gap-title); }
+  :root:root .case-split.has-clip > .case-clip { grid-area: c; }
+}

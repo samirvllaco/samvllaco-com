@@ -89,6 +89,15 @@ const Shot = ({ s }) => (s.video ? (
   <img src={s.src} srcSet={s.m ? `${s.m} 1000w, ${s.src} ${s.fw}w` : undefined} sizes={s.m ? "(max-width: 1100px) 100vw, 928px" : undefined} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
 ));
 
+// A 4:5 motion loop of the product (owner, 12 Dec 2026: "place all in portfolio as additional screens so they see
+// animation playable"). It sits beside the Motion text, plays while on screen and keeps its poster for reduced motion.
+const Clip = ({ c }) => (
+  <figure className="case-clip">
+    <LoopVideo base={c.base} poster={c.poster} width={c.w} height={c.h} label={c.label} />
+    {c.cap ? <figcaption>{c.cap}</figcaption> : null}
+  </figure>
+);
+
 function MoreWork({ others }) {
   return (
     <section className="case-section case-more" id="more" aria-labelledby="more-work">
@@ -187,6 +196,7 @@ export default function CaseStudy({ params }) {
         { id: "intro", label: "Intro" },
         { id: "overview", label: "Overview" },
         ...(w.decisions && w.decisions.length ? [{ id: "decisions", label: "Key decisions" }] : []),
+        ...(w.clip && w.clip.text ? [{ id: "motion", label: "Motion" }] : []),
         ...(w.compare ? [{ id: "compare", label: w.compare.title }] : []),
         ...(w.process ? [{ id: "process", label: w.process.title }] : []),
         ...(w.screens && w.screens.length ? [{ id: "screens", label: "Screens" }] : []),
@@ -359,7 +369,7 @@ export default function CaseStudy({ params }) {
             </Fragment>))}
 
             {st.motion ? (
-              <section className="case-section case-split" id="motion">
+              <section className={`case-section case-split${w.clip ? " has-clip" : ""}`} id="motion">
                 <h2>Motion</h2>
                 <div className="case-copy">
                   <p>{st.motion.text}</p>
@@ -367,6 +377,7 @@ export default function CaseStudy({ params }) {
                     {st.motion.points.map((x) => <li key={x}>{x}</li>)}
                   </ul>
                 </div>
+                {w.clip ? <Clip c={w.clip} /> : null}
               </section>
             ) : null}
             <Band i={4 + st.chapters.length} />
@@ -417,6 +428,18 @@ export default function CaseStudy({ params }) {
                     </article>
                   ))}
                 </div>
+              </section>
+            ) : null}
+            {w.clip && w.clip.text ? (
+              <section className="case-section case-split has-clip" id="motion">
+                <h2>Motion</h2>
+                <div className="case-copy">
+                  <p>{w.clip.text}</p>
+                  <ul className="case-ticks">
+                    {w.clip.points.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </div>
+                <Clip c={w.clip} />
               </section>
             ) : null}
             {w.compare ? (
