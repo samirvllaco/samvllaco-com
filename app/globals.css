@@ -7209,7 +7209,7 @@ html:not(.hw-hide) .site-header { transition: transform .45s var(--ease-out), op
 
 /* Interlinking lines (28 Nov 2026): industries under Ways to start, and on case studies */
 .sv-for { max-width: var(--prose); margin: 16px auto 0; text-align: center; }
-.case-rel a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:is(.case-rel, .case-svc) a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Bento: design and front end (owner, 28 Nov 2026: "make clear that I am a designer and ship front end, show on the
    bento that I design and develop"; DesignDev.jsx). Words left like the toolbox row; on the right one card goes through
@@ -8244,6 +8244,8 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 .sam-note-who b { font-weight: 500; color: var(--text); }
 .sam-note-who > span:last-child { color: var(--muted); }
 :root:root .art-body .sam-note-t { margin-top: 8px; color: var(--text); font-size: 1.0625rem; line-height: 1.5; }
+:root:root .art-body .sam-note p.sam-note-q { margin-top: 12px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.sam-note-q span { display: block; margin-top: 4px; font-size: .8125rem; }
 :root:root .art-body .sam-note-go { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; font-size: .9375rem; }
 .sam-note-go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 @media (max-width: 620px) { .sam-note { flex-direction: column; padding: 20px; } }
@@ -12737,6 +12739,9 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 :root:root:root:root .case-close > h2 + p { margin: 0 !important; }
 :root:root:root:root .case-close p span { display: block; }
 :root:root:root:root .case-close p span + span { margin-top: 12px; }
+/* The industry links in the close read as one sentence (12 Dec 2026): the block rule above had put each link and its comma
+   on its own line. */
+:root:root:root:root .case-close p .case-rel span { display: inline; }
 :root:root:root:root .case-close > .btn-row { margin-top: calc(var(--gap-content) - var(--gap-intro)); }
 :root:root:root:root .eb .eb-risk-card { gap: var(--gap-intro); }
 :root:root:root:root .eb .eb-risk-card > h2 + p { margin-top: 0 !important; }
