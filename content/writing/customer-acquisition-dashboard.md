@@ -8,6 +8,18 @@ It answers one question: where should the next dollar go? Everything on the page
 
 That means it follows people from first visit to paying customer, and it puts cost next to result. A dashboard that stops at sign-ups rewards the channel with the cheapest sign-ups, which is often the one with the worst customers.
 
+## A real example: the Kestrel marketing dashboard
+
+Kestrel is a lead and ad performance dashboard I designed, with an AI assistant built in. It answers the same question from the marketing side: which channels bring leads, and which of those turn into revenue.
+
+![The Kestrel performance chart: leads by channel, with revenue on top](IMG1)
+
+The performance chart stacks leads by channel in tints of one purple, with revenue as a line on top, so the channel mix and the money read in one look.
+
+![Kestrel key numbers, a hot lead, the goal and recent activity](IMG2)
+
+Six key numbers read without scrolling, next to a hot lead, the goal and recent activity. Every screen is in the [marketing dashboard case study](/work/marketing-dashboard/). Want one like it for your product? [Get your dashboard designed](/services/dashboard-design/).
+
 ## The metrics to show
 
 1. **New customers.** Paying customers won in the period, with the change against the last one.
