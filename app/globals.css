@@ -9038,10 +9038,10 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 /* The same quiet on every other grid of link cards (DESIGN.md, Cards; owner, 2 Dec 2026): home resources, About apps,
    the Resources directory, the tools list. Mouse only. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.hres-thumb img, .pa-slide img, .dir-logo, .tl-thumb img) { transition: filter .45s var(--ease-out); }
+  :is(.hres-thumb img, .pa-slide img, .pl-el > img, .dir-logo, .tl-thumb img) { transition: filter .45s var(--ease-out); }
   :is(.hres-t, .hres-p, .hres-card .card-go, .pa-txt b, .pa-txt span, .pa-go, .dir-card b, .dir-card em, .dir-tag, .tl-body b, .tl-body em, .tl-body .card-go) { transition: color .25s var(--ease-out); }
   :root:root .hres-grid:has(> li:hover) > li:not(:hover) .hres-thumb img,
-  :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) .pa-slide img,
+  :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) :is(.pa-slide img, .pl-el > img),
   :root:root .dir-grid:has(.dir-card:hover) .dir-card:not(:hover) .dir-logo,
   :root:root .tl-list:has(a:hover) li:not(:has(a:hover)) .tl-thumb img { filter: grayscale(1) brightness(.55); }
   :root:root .hres-grid:has(> li:hover) > li:not(:hover) :is(.hres-t, .hres-p, .card-go),
@@ -13072,4 +13072,45 @@ html:not(.is-live) .bx3 :is(.bx3-tr::after, .bx3-pulse, .dp2-card::after, .cp2-c
 @media (prefers-reduced-motion: no-preference) {
   .cp2-code code { animation: cp2-type .28s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
   @keyframes cp2-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}
+
+/* The phone cards play (owner, 12 Dec 2026: "animate more of my portfolio single screens ... single mobile screen
+   animate inside mockup taps, lights depth 3D elements around woosh transitions"). Light and shadow sit behind the
+   phone, three glass pieces drift at their own depths, the scene tilts to the pointer, and every screen change brings
+   a touch, a light streak and a push through the glass. Mouse only for the tilt, nothing moves for reduced motion. */
+.pa-grid:not(.is-desk) .pa-stage { perspective: 1000px; }
+.pa-grid:not(.is-desk) .pa-track { position: relative; z-index: 1; }
+.pl-amb, .pl-over { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; overflow: hidden; }
+.pl-amb { z-index: 0; }
+.pl-over { z-index: 3; }
+.pl-key { position: absolute; inset: -8% -6% 18%; background: radial-gradient(54% 50% at 50% 40%, var(--alpha-blue-16), transparent 72%); }
+.pl-floor { position: absolute; left: 50%; bottom: 8%; width: 52%; height: 8%; translate: -50% 0; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, var(--alpha-black-55), transparent 72%); }
+/* The three glass pieces: the site's own glass pictures, half behind the phone and a little out of focus, which is
+   what reads as depth. The outer tag carries the push and the parallax, the inner picture its own slow drift. */
+.pl-el { position: absolute; display: block; opacity: .58; }
+.pl-el > img { display: block; width: 100%; height: auto; }
+.pl-el-1 { left: 12%; top: 32%; width: 25%; }
+.pl-el-2 { right: 8%; top: 11%; width: 17%; opacity: .42; filter: blur(2px); }
+.pl-el-3 { right: 10%; bottom: 15%; width: 22%; }
+/* The streak that crosses on a change, and the touch that causes it. */
+.pl-streak { position: absolute; left: 0; top: -20%; width: 40%; height: 140%; opacity: 0; background: linear-gradient(104deg, transparent 10%, var(--alpha-white-10) 50%, transparent 90%); }
+.pl-touch { position: absolute; left: 60%; top: 52%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; opacity: 0; background: var(--alpha-white-20); box-shadow: inset 0 0 0 1px var(--alpha-white-40), 0 2px 10px var(--alpha-black-50); }
+.pl-touch b { position: absolute; inset: -10px; border-radius: 50%; opacity: 0; box-shadow: inset 0 0 0 2px var(--alpha-white-40); }
+@media (prefers-reduced-motion: no-preference) {
+  .pl-amb.is-live .pl-el > img { animation: pl-drift 15s ease-in-out infinite; }
+  .pl-amb.is-live .pl-el-2 > img { animation-duration: 19s; animation-delay: -5s; }
+  .pl-amb.is-live .pl-el-3 > img { animation-duration: 17s; animation-delay: -9s; }
+  @keyframes pl-drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(4px, -10px, 0) rotate(6deg); } }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pa-grid:not(.is-desk) .pa-track, .pl-el, .pl-key { transition: transform .5s var(--ease-out), translate .5s var(--ease-out); }
+  .pa-grid:not(.is-desk) .pa-stage:hover :is(.pa-track, .pl-el, .pl-key) { transition-duration: .22s; }
+  .pa-grid:not(.is-desk) .pa-track { transform: rotateX(calc(var(--ty, 0) * -2.5deg)) rotateY(calc(var(--tx, 0) * 3.5deg)); }
+  /* The glass trails the phone and the light leads it, so the depth reads on a small move. */
+  .pl-el-1 { translate: calc(var(--tx, 0) * -16px) calc(var(--ty, 0) * -11px); }
+  .pl-el-2 { translate: calc(var(--tx, 0) * -11px) calc(var(--ty, 0) * -8px); }
+  .pl-el-3 { translate: calc(var(--tx, 0) * -19px) calc(var(--ty, 0) * -13px); }
+  .pl-key { translate: calc(var(--tx, 0) * 8px) calc(var(--ty, 0) * 6px); }
+  /* A card that is not the hovered one quiets its scene too, like its screen and its words. */
+  :root:root .pa-grid:has(.pa:hover) .pa:not(:hover) .pl-amb { opacity: .4; transition: opacity .45s var(--ease-out); }
 }

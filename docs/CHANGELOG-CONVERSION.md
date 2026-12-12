@@ -162,3 +162,10 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - What: each page carries the CSS it can use at load inline (about 197 KB raw, about 35 KB more compressed HTML) and the 983 KB stylesheet no longer blocks the first paint. Home is left out (it got slower in the main-thread test).
 - Measured locally, phone Lighthouse: first paint 2.0 s to about 1.0 s on /work/, /services/, /book/, /writing/. Main-thread blocking went up by roughly 100 ms in a 4x-throttled test, because the full sheet is applied once more. Performance scores moved inside the noise of this machine (79 to 92 before, 81 to 91 after).
 - Expected: faster first paint on slow connections. Judge by field data (Search Console Core Web Vitals, LCP and INP on phones) 28 days after; not readable from this session.
+
+## 12 Dec 2026: the phone cards play
+- What: every mobile phone card on /work/, /about/ and the service pages now sits on a lit stage: a key light and floor shadow behind the phone, three glass pieces made for that app around it, a pointer tilt with parallax, and on every screen change a touch that presses and drags, a light streak and a push through the glass.
+- The pieces were generated in ChatGPT, one image of three objects per app, cut out of their black ground to transparent webp (15 files, 209 KB in all, lazy loaded, 3 per card).
+- Why: the cards were a still screenshot in a flat box. A phone that is being used says more about mobile product work than a picture of one.
+- Checked: source tests 48 pass, design system 0 on /about/ and /work/ at 6 widths, layout 0, tablet 0, all 10 Chromium motion checks, polish measure 0 at 1440 (390 keeps the two known small-link exceptions).
+- Judge by: time on /work/ and the share of /work/ views that open a case study, 30 days after against 30 before. Not readable from this session.

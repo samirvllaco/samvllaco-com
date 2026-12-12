@@ -3,8 +3,9 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { loadGsap } from "../lib/gsapLoad";
 import { reduced, watch } from "../lib/motion";
-import { PHONE_APPS } from "../lib/phones";
+import { PHONE_APPS, PHONE_ART } from "../lib/phones";
 import { BRANDS } from "../lib/brands";
+import PhoneLive from "./PhoneLive";
 
 // Swipe like iOS (owner, 29 Nov 2026: "i want swipe animation on iphones"): arrows and keys glide the phone screens with
 // GSAP's power3 curve instead of the browser's linear smooth scroll. Snap is off while GSAP moves the track, so the two
@@ -43,15 +44,20 @@ function PhoneApp({ slug, title, a, desk }) {
   useEffect(() => {
     const el = stage.current, t = track.current;
     if (!el || !t || n < 2 || reduced()) return undefined;
-    let vis = false, hold = false, timer = 0, alive = true;
+    let vis = false, hold = false, timer = 0, lead = 0, alive = true;
     const run = () => {
-      clearTimeout(timer);
+      clearTimeout(timer); clearTimeout(lead);
       const on = vis && !hold && !document.hidden && !stopped.all;
       setAuto(on);
       if (!on) return;
       timer = setTimeout(() => {
-        const cur = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
-        slide(t, ((cur + 1) % n) * t.clientWidth, { duration: 0.7 }).then(() => { if (alive) run(); });
+        // The touch lands first and the screens follow it (PhoneLive plays the press on this event), so the gesture
+        // reads as the cause of the change rather than something happening beside it.
+        el.dispatchEvent(new CustomEvent("pa-move", { detail: { dir: 1 } }));
+        lead = setTimeout(() => {
+          const cur = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+          slide(t, ((cur + 1) % n) * t.clientWidth, { duration: 0.7 }).then(() => { if (alive) run(); });
+        }, 260);
       }, 3500);
     };
     const holdOn = () => { hold = true; run(); };
@@ -70,7 +76,7 @@ function PhoneApp({ slug, title, a, desk }) {
     el.addEventListener("touchstart", holdOn, { passive: true }); el.addEventListener("touchend", holdOff);
     document.addEventListener("visibilitychange", run);
     return () => {
-      alive = false; clearTimeout(timer); off();
+      alive = false; clearTimeout(timer); clearTimeout(lead); off();
       el.removeEventListener("pointerdown", quit); el.removeEventListener("touchstart", quit);
       el.removeEventListener("keydown", quit); el.removeEventListener("wheel", onWheel); window.removeEventListener("pa-stop", run);
       el.removeEventListener("pointerenter", holdOn); el.removeEventListener("pointerleave", holdOff);
@@ -83,11 +89,13 @@ function PhoneApp({ slug, title, a, desk }) {
     const t = track.current;
     if (!t) return;
     const next = (i + d + n) % n;
+    if (stage.current) stage.current.dispatchEvent(new CustomEvent("pa-move", { detail: { dir: d } }));
     slide(t, next * t.clientWidth);
   };
   return (
     <li className="pa">
       <div ref={stage} className={`pa-stage${auto ? " is-auto" : ""}`} role="group" aria-roledescription="carousel" aria-label={`${a.name} screens`}>
+        {desk ? null : <PhoneLive stage={stage} art={PHONE_ART[slug] || []} />}
         <span className="pa-tag">{a.tag}</span>
         <span className="pa-dots" aria-hidden="true">{a.screens.map((s, k) => <i key={k === i ? `${s.src}-on` : s.src} className={k === i ? "is-on" : undefined} />)}</span>
         <div className="pa-track" ref={track} onScroll={onScroll} tabIndex={0} aria-label={`${a.name}, screen ${i + 1} of ${n}`}
