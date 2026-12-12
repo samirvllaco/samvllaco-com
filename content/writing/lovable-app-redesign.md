@@ -43,6 +43,10 @@ With me that means every main screen redesigned on real rules in Figma, the stat
 
 Yes. A redesign changes spacing, type, color, states and copy. The routes, data and logic stay as they are.
 
+### Is a redesign the same as refactoring a Lovable app?
+
+No. Refactoring cleans up the code and keeps every screen looking the same. A redesign changes what people see and keeps the routes, data and logic. If the app breaks when you add features, the code is the problem, so ask Lovable for a refactor that changes nothing on screen. If people sign up and leave, the screens are the problem, and a redesign is the fix.
+
 ### How long does a Lovable app redesign take?
 
 Doing it yourself with rules and the cleanup prompt takes an afternoon for a small app. A designer-led redesign of the main flow takes two to four weeks.

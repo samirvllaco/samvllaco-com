@@ -66,7 +66,7 @@ Check this screen against the rules before changing anything: one accent color, 
 
 ## Keep the rules in .rork/DESIGN.md
 
-You do not have to repeat six prompts. When you approve a design in Design mode, Rork writes a file at .rork/DESIGN.md with the direction, colors, type and screen decisions, and reads it on later changes. It is under More, then Code, and it goes to GitHub with the rest of the project.
+You do not have to repeat six prompts. When you pick a design in Design mode and press Build, Rork saves the look to .rork/DESIGN.md: the direction, colors, type and screen decisions. It reads that file on later changes, so new screens keep the same look. Open it under More, then Code, in the .rork folder.
 
 So make sure the file holds your rules, not the defaults. After the first design, paste this into the chat:
 
@@ -102,7 +102,7 @@ Yes. New iPhone projects are Swift with SwiftUI, Android projects are Kotlin wit
 
 ### What is DESIGN.md in Rork?
 
-A file Rork writes at .rork/DESIGN.md after you approve a design. It holds the direction, colors, type and screen decisions, and Rork reads it on later changes.
+A file Rork writes at .rork/DESIGN.md when you press Build on a design you picked in Design mode. It holds the direction, colors, type and screen decisions, and Rork reads it on later changes.
 
 ### Can I import a Figma design into Rork?
 
@@ -110,4 +110,4 @@ Not as layers. You paste Figma frames into the chat as images, or drag in export
 
 ### How much does Rork cost?
 
-Rork's FAQ lists a free plan with daily design credits, and paid plans from $20 a month for 100 credits. Building and publishing need a paid plan, and the App Store needs an Apple Developer account at $99 a year. Prices vary by region.
+Rork's FAQ lists a free plan and paid plans from $20 to $1,800 a month. The free plan gives 5 design credits a day and covers Design mode only. Building and publishing need Rork Max, which starts at $20 a month for 100 credits, and the App Store also needs an Apple Developer account at $99 a year. Prices and credits vary by region.

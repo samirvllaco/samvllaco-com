@@ -68,7 +68,7 @@ Critique this screen against these rules before changing anything: one accent co
 
 Six prompts are a lot to repeat in every project. Stitch saves design rules in a markdown file called DESIGN.md. Google calls it an agent-friendly file to "export or import your design rules to or from other design and coding tools", and you can apply it to a different Stitch project or extract a design system from any URL.
 
-Google's own skills for Stitch write DESIGN.md as YAML frontmatter with a name and color tokens, then six sections: visual theme and atmosphere, color palette and roles, typography rules, component stylings, layout principles, and notes for Stitch generation. Here is a short one with the rules above:
+Google's open DESIGN.md format keeps tokens such as the name and colors in YAML frontmatter, and Google's design-md skill for Stitch writes the body in six sections: visual theme and atmosphere, color palette and roles, typography rules, component stylings, layout principles, and notes for Stitch generation. Here is a short one with the rules above:
 
 ```
 ---
