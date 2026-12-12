@@ -17,6 +17,12 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Expected outcome: more search clicks on the case studies and the two dashboard pages, and more Slop Score runs, Loom orders and booking starts from AI-built apps articles.
 - Judged by: Search Console clicks and CTR per page over 28 days from 13 Dec; Slop Score runs, Loom checkouts and /book/ starts with an article as referrer over 30 days, once analytics are readable. No uplift is claimed.
 
+## 2026-12-12 Motion loops on four case studies
+- Changed: the Mobile banking, Marketing dashboard, Freelance marketplace and 3D room editor case studies show a 4:5 product loop (the X posts of the same day, cut for the web: 720x900, 60fps, VP9 and H.264 with a WebP poster, 1.2 to 1.7 MB each) beside the Motion text. It loads only near the screen, plays while on screen, has a pause button, and keeps the poster for reduced motion, data saver and failed files. The room editor gets its own Motion section after Key decisions. The supplements store and trip planner have their clips ready but stay hidden.
+- Finding: owner request ("place all in portfolio as additional screens so they see animation playable"). Analytics not read in this session; assumption only.
+- Expected outcome: visitors see the products working, not only still screens, and spend longer on the case studies.
+- Judged by: case study page views that lead to a booking or message event over 30 days, against the 30 days before. No uplift is claimed.
+
 ## 2026-12-12 Weekly SEO refresh: Penji billing detail in two comparison articles
 - Changed: `designjoy-alternatives` and `best-design-subscriptions-for-saas` now say that Penji's pricing page, read on 12 December 2026, shows $995, $1,995 and $4,500 as monthly prices and headlines $796, $1,596 and $3,600 a month when billed yearly. `modified` set to 2026-12-12 on both. Nothing else changed.
 - Finding (measured): I read Designjoy, Superside, Eleken, Duck.design, Penji and the ManyPixels blog on 12 December. Designjoy ($4,995, one request at a time, 75% back in week one), Superside (Pro from $499, Teams from $6,000 month to month), Eleken ($4,599, $6,599, $11,999, two-month minimum, three-day trial), Duck.design ($1,199, $1,899, $1,999, 7-day guarantee) and ManyPixels ($699) match the articles. Only Penji's yearly-billing prices were new. Sam's own prices in `lib/plans.js` match the article text. Build SEO check: 217 pages, 0 errors.
