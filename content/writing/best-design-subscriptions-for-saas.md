@@ -38,7 +38,7 @@ Eleken is a SaaS UI and UX studio that sells a design subscription. According to
 
 ## 5. Penji: marketing design at volume
 
-[Penji](https://penji.co/pricing/) has three plans: Essentials at $995 a month with two active projects, Agency Partner at $1,995 with three, and Dedicated Team at $4,500 with four. Web and landing page design starts on the $1,995 plan and front-end development on the $4,500 plan. Its pricing page does not list UI/UX design as a plan inclusion. There is a 30-day money-back guarantee and no contract.
+[Penji](https://penji.co/pricing/) has three plans: Essentials at $995 a month with two active projects, Agency Partner at $1,995 with three, and Dedicated Team at $4,500 with four. Penji's page, read on 12 December 2026, shows those as monthly prices and headlines lower ones when billed yearly: $796, $1,596 and $3,600 a month. Web and landing page design starts on the $1,995 plan and front-end development on the $4,500 plan. Its pricing page does not list UI/UX design as a plan inclusion. There is a 30-day money-back guarantee and no contract.
 
 - **Best for:** marketing teams and agencies with a steady flow of ads, social posts, decks and landing pages.
 - **Look elsewhere if:** the main job is product UX such as onboarding, dashboards and settings.
