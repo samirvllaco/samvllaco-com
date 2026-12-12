@@ -1,7 +1,8 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Crumbs from "../../components/Crumbs";
 import CallIcon from "../../components/CallIcon";
-import { MARKETS } from "../../lib/markets";
+import { MARKETS, CITY_GUIDES } from "../../lib/markets";
 import { share } from "../../lib/seo";
 
 const title = "Remote UI/UX and product design by country";
@@ -19,6 +20,7 @@ export default function Locations() {
     <section className="sv-sec" aria-labelledby="markets-heading">
       <h2 id="markets-heading">Where your team is based</h2>
       <ul className="rs-grid">{MARKETS.map(m=><li key={m.id}><Link href={`/locations/${m.id}/`} prefetch={false}><span><b>{m.name}</b><em>{m.schedule}</em></span><svg className="rs-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link></li>)}</ul>
+      <p>City guides: {CITY_GUIDES.map((c,i)=><Fragment key={`${c.country}-${c.id}`}>{i?", ":""}<Link href={`/locations/${c.country}/${c.id}/`} prefetch={false}>{c.name}</Link></Fragment>)}.</p>
     </section>
     <section className="sv-sec sv-end" aria-labelledby="remote-heading">
       <h2 id="remote-heading">Not on the list?</h2>
