@@ -24,6 +24,19 @@ import { EMAIL, SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
 import JsonLd from "../../../components/JsonLd";
 import { INDUSTRIES } from "../../../lib/industries";
+import { PROJECT_FROM, usd } from "../../../lib/plans";
+
+// The service behind each case study, with the project price from lib/plans.js (12 Dec 2026, from the clicks-that-convert
+// plan): case studies had search impressions and no clicks onward, and none named the service or a price.
+const CASE_SERVICE = {
+  "marketing-dashboard": ["/services/dashboard-design/", "Dashboard design"],
+  "freelance-marketplace": ["/services/saas-product-design/", "SaaS product design"],
+  "mobile-banking": ["/services/mobile-app-design/", "Mobile app design"],
+  "golf-swing-recorder": ["/services/mobile-app-design/", "Mobile app design"],
+  "law-firm-website": ["/for/law-firms/website-design/", "Law firm website design"],
+  "revenue-attribution": ["/services/website-design/", "Website design"],
+  "mining-news-portal": ["/services/website-design/", "Website design"],
+};
 
 export const dynamicParams = false;
 
@@ -37,9 +50,9 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const w = ALL_WORK.find((x) => x.slug === params.slug);
   if (!w) return {};
-  const description = `${w.sub}. A UI/UX case study by product designer Sam Vllaco.`;
+  const description = w.seoDesc || `${w.sub}. A UI/UX case study by product designer Sam Vllaco.`;
   return {
-    title: `${w.title}: UI/UX case study`,
+    title: w.seoTitle || `${w.title}: UI/UX case study`,
     description,
     alternates: { canonical: `/work/${w.slug}/` },
     ...(w.noindex ? { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } } : {}),
@@ -115,6 +128,10 @@ export default function CaseStudy({ params }) {
   const inds = INDUSTRIES.filter((x) => x.work.includes(w.slug));
   const indLine = inds.length ? (
     <span className="case-rel"> More work like this: {inds.map((x, i) => <span key={x.id}>{i ? ", " : ""}<Link prefetch={false} href={`/for/${x.id}/`}>design {x.tail}</Link></span>)}.</span>
+  ) : null;
+  const svc = CASE_SERVICE[w.slug];
+  const svcLine = svc ? (
+    <span className="case-svc">Need something like this? <Link prefetch={false} href={svc[0]}>{svc[1]}</Link>, from {usd(PROJECT_FROM)}, fixed price in writing after one call.</span>
   ) : null;
   const others = (i < 0 ? WORK : [...WORK.slice(i + 1), ...WORK.slice(0, i)]).slice(0, 3);
   // Text and screens take turns (owner, 2 Dec 2026: "we shouldn't spend all images then put text below, we should have
@@ -375,7 +392,7 @@ export default function CaseStudy({ params }) {
 
             <section className="case-section case-close">
               <h2>{st.cta.title}</h2>
-              <p>{designOutcome ? <span><strong>Design outcome:</strong> {designOutcome}</span> : null}<span>{st.cta.text}{indLine}</span></p>
+              <p>{designOutcome ? <span><strong>Design outcome:</strong> {designOutcome}</span> : null}<span>{st.cta.text}{indLine}</span>{svcLine}</p>
               <div className="btn-row">
                 <a className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></a>
                 <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/book/?offer=project&amp;contact=call">Book a free intro call</Link>
@@ -431,7 +448,7 @@ export default function CaseStudy({ params }) {
             ) : null}
             {indLine ? <p className="ax-also">{indLine}</p> : null}
             <EndMark kind="case study" live={w.live} />
-            <section className="case-section case-close"><h2>Working on a similar product?</h2><p>Tell me what your users need and what you want to improve. I’ll help scope the next step.</p><div className="btn-row"><Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></Link><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/pricing/">Compare engagement options</Link></div></section>
+            <section className="case-section case-close"><h2>Working on a similar product?</h2><p><span>Tell me what your users need and what you want to improve. I’ll help scope the next step.</span>{svcLine}</p><div className="btn-row"><Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></Link><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/pricing/">Compare engagement options</Link></div></section>
           </>
         )}
 
