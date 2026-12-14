@@ -1,5 +1,6 @@
 "use client";
 import ChipRail from "./ChipRail";
+import { coverSet } from "../lib/cover";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchLog } from "../lib/searchLog";
 import FollowTag from "./FollowTag";
@@ -52,7 +53,7 @@ function Card({ a, big = false, eager = false, meta, cat = true }) {
     <a className={`blog-card ig-card${big ? " is-big" : ""}`} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       <span className="blog-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={a.cover} width="1400" height="788" alt={a.coverAlt} loading={eager ? "eager" : "lazy"} fetchPriority={big ? "high" : undefined} decoding="async" />
+        <img src={a.cover} srcSet={coverSet(a.cover)} sizes={big ? "(max-width: 760px) 92vw, 680px" : "(max-width: 760px) 44vw, 340px"} width="1400" height="788" alt={a.coverAlt} loading={eager ? "eager" : "lazy"} fetchPriority={big ? "high" : undefined} decoding="async" />
         <FollowTag label={l.label} />
       </span>
       {cat ? <span className="blog-meta"><span>{a.category}</span></span> : null}
@@ -82,7 +83,7 @@ function Row({ a, cat = true, meta }) {
   return (
     <a className="ig2-row" href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={a.cover} width="1400" height="788" alt="" loading="lazy" decoding="async" />
+      <img src={a.cover} srcSet={coverSet(a.cover)} sizes="(max-width: 760px) 30vw, 160px" width="1400" height="788" alt="" loading="lazy" decoding="async" />
       <span>{cat ? <em>{a.category}</em> : null}<b>{a.short}</b><Meta m={meta} short /></span>
     </a>
   );

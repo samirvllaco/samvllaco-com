@@ -1,4 +1,5 @@
 import { SITE, ARTICLES, articleLink } from "../lib/site";
+import { coverSet } from "../lib/cover";
 import FollowTag from "./FollowTag";
 
 // Article cards that link to Medium. Used on the Writing page.
@@ -16,7 +17,7 @@ export default function WritingGrid() {
             <a className="blog-card" key={a.url} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               <span className="blog-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={a.cover} width="1400" height="788" alt={a.coverAlt} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} />
+                <img src={a.cover} srcSet={coverSet(a.cover)} sizes="(max-width: 760px) 92vw, 420px" width="1400" height="788" alt={a.coverAlt} loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} />
                 <FollowTag label={l.label} />
               </span>
               {/* Same as the work cards (owner, 30 Nov 2026: "it should follow the thumbnail, read the story, learn the taste from all
