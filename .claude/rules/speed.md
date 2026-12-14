@@ -77,3 +77,17 @@ Every new section, component or page must keep this. Check it before calling a c
   1. `functions/_middleware.js` runs for every path except the asset folders listed in `public/_routes.json` `exclude` (`/_next/*`, `/work/*`, `/me/*`...): a GET that comes back 5xx is fetched again from the static files 200 and 400ms later. Functions (/api, /building, the Slop Score report) are not retried. A new asset-only folder goes in `exclude` (max 100 rules).
   2. `public/sw.js` (registered in `LazyExtras.jsx`, never cached by `_headers`): every same-site GET that fails with 5xx or a network error is tried twice more, and a page that still fails shows the last good copy kept in this browser. It caches nothing else.
 - The error screens still reload themselves once every 30 seconds.
+
+## What makes the home page scroll badly (measured, 14 Dec 2026)
+Over a four second scroll of the home page: style recalculation 3,500 ms, script 200 ms, layout 50 ms. It is
+restyling, not JavaScript. Two things drive it and both have to come down:
+- **8,000 CSS rules on every page.** One 962 KB stylesheet. Serving the home page only the 403 KB it can use takes
+  the median frame from 400 ms to 250 ms. `scripts/page-css.cjs` does this and verifies clean, but it is not in the
+  build: the App Router re-adds its own stylesheet, so keeping it out needs a runtime hack. Read that file first.
+- **2,893 elements on the home page**, against 800 or so on every other page. Removing half the page cut restyling
+  by only 9%, so element count alone is not the whole story, but it multiplies every rule.
+Ruled out by measurement, do not re-test these: Lenis (same without it), `:has()` (95 rules removed, no change),
+scroll-driven animations, sticky elements, backdrop-filter, and the site's own scroll handlers.
+`content-visibility: auto` on the sections that do not overflow changes the page height by 257 px: not usable here.
+Tools used: `scripts/tasks/` has none of these; they were one-off Playwright runs with `Performance.getMetrics`
+(RecalcStyleDuration) and the CDP profiler.
