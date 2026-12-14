@@ -40,6 +40,7 @@ export default function SectionColors() {
       loadGsap();
     };
 
+    const bgHost = document.querySelector(".site-footer") || document.documentElement;
     let first = true, boot = true;
     const update = (defer) => {
       raf = 0;
@@ -88,7 +89,10 @@ export default function SectionColors() {
         current = c;
         body.style.backgroundColor = c;
         // The first colour is the CSS default (:root --sec-bg), so load does not restyle the whole page for it.
-        if (first && c.toLowerCase() === base) first = false; else { first = false; document.documentElement.style.setProperty("--sec-bg", c); }
+        // --sec-bg is read only by the footer wall fade, so it is set on the footer, not on <html>. On the root it
+        // inherits into every element and each change restyled the whole page: 78ms a change on the home page,
+        // for a token nothing on that page even reads (14 Dec 2026).
+        if (first && c.toLowerCase() === base) first = false; else { first = false; bgHost.style.setProperty("--sec-bg", c); }
       }
       };
       if (defer === true) mutate(apply); else apply();

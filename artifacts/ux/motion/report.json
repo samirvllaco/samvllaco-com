@@ -1,0 +1,363 @@
+{
+  "report": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "before": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 8,
+            "right": 56,
+            "width": 48,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 260,
+            "right": 304,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "after": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 8,
+            "right": 56,
+            "width": 48,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 260,
+            "right": 304,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "before": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 8,
+            "right": 56,
+            "width": 48,
+            "height": 44
+          },
+          {
+            "name": "head-cta",
+            "left": 119.046875,
+            "right": 318,
+            "width": 198.953125,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 330,
+            "right": 374,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "after": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 8,
+            "right": 56,
+            "width": 48,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 330,
+            "right": 374,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "before": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 12,
+            "right": 126.890625,
+            "width": 114.890625,
+            "height": 44
+          },
+          {
+            "name": "head-cta",
+            "left": 445.046875,
+            "right": 644,
+            "width": 198.953125,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 704,
+            "right": 748,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "after": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 12,
+            "right": 126.890625,
+            "width": 114.890625,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 704,
+            "right": 748,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1024,
+      "before": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 12,
+            "right": 126.890625,
+            "width": 114.890625,
+            "height": 44
+          },
+          {
+            "name": "head-cta",
+            "left": 701.046875,
+            "right": 900,
+            "width": 198.953125,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 960,
+            "right": 1004,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "after": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "controls": [
+          {
+            "name": "brand-me",
+            "left": 12,
+            "right": 126.890625,
+            "width": 114.890625,
+            "height": 44
+          },
+          {
+            "name": "mm-btn",
+            "left": 960,
+            "right": 1004,
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "edge": [
+          {
+            "name": "edge-blur",
+            "pointerEvents": "none",
+            "opacity": "1",
+            "zIndex": "40"
+          },
+          {
+            "name": "edge-blur edge-top",
+            "pointerEvents": "none",
+            "opacity": "0",
+            "zIndex": "40"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "check": "footer-about-chrome",
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "check": "ai-chrome-states",
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "check": "motion",
+      "projects": 8,
+      "visited": 8,
+      "passed": true
+    }
+  ],
+  "problems": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "check": "visual",
+      "error": "Desktop bento optical alignment at 1440: {\"visualHeightDelta\":0,\"visualCenterDelta\":0,\"designCenterDelta\":0,\"comparisonCenterDelta\":0,\"rowHeightDelta\":0,\"socketClearance\":-23}"
+    },
+    {
+      "engine": "chromium",
+      "width": 1920,
+      "check": "visual",
+      "error": "Desktop bento optical alignment at 1920: {\"visualHeightDelta\":0,\"visualCenterDelta\":0,\"designCenterDelta\":0,\"comparisonCenterDelta\":0,\"rowHeightDelta\":0,\"socketClearance\":-23}"
+    },
+    {
+      "engine": "chromium",
+      "width": 2560,
+      "check": "visual",
+      "error": "Desktop bento optical alignment at 2560: {\"visualHeightDelta\":0,\"visualCenterDelta\":0,\"designCenterDelta\":0,\"comparisonCenterDelta\":0,\"rowHeightDelta\":0,\"socketClearance\":-23}"
+    },
+    {
+      "engine": "chromium",
+      "check": "responsive-breakpoint-overlap",
+      "error": "Desktop bento optical alignment at 1100: {\"visualHeightDelta\":0,\"visualCenterDelta\":0,\"designCenterDelta\":0,\"comparisonCenterDelta\":0,\"rowHeightDelta\":0,\"socketClearance\":-7}"
+    },
+    {
+      "engine": "webkit",
+      "error": "browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    }
+  ]
+}

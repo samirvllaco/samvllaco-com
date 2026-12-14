@@ -16,60 +16,96 @@ export default function HeadReveal() {
   useEffect(() => {
     if (reduced()) return;
     let gone = false;
-    const made = [];
+    const made = [], obs = [], tls = [];
     const off = onLive(() => {
       // A title already on screen when the page opens stays as it is: there is no scroll left to write it in
       // (owner, 1 Dec 2026: "text not readable" on the services page head).
       const fold = window.innerHeight * 0.92;
       const hs = [...document.querySelectorAll("main h2")].filter((h) => !h.closest(SKIP) && h.getBoundingClientRect().top + window.scrollY > fold);
       if (!hs.length) return;
-      loadPlugins("ScrollTrigger", "SplitText").then((g) => {
+      loadPlugins("ScrollTrigger").then((g) => {
         if (!g || gone) return;
-        const ST = window.SplitText;
-        hs.forEach((h) => {
-          made.push(ST.create(h, {
-            type: "words,chars", autoSplit: true,
-            charsClass: "hr-c",
-            onSplit: (self) => {
-              const chars = self.chars;
-              const step = 1 / Math.max(chars.length, 1);
-              const lit = new Set();
-              // The same scroll position reveals the same letters, but their metallic highlights
-              // continue to sweep while the reader pauses. Animate only the few letters at the front.
-              const tl = g.timeline({
-                scrollTrigger: { trigger: h, start: "top 92%", end: "clamp(top 52%)", scrub: 0.6 },
-                onUpdate: function () {
-                  const pos = this.time() / step;
-                  const first = Math.max(0, Math.floor(pos - 7) + 1);
-                  const last = Math.min(chars.length - 1, Math.floor(pos - 0.45));
-                  for (const i of lit) {
-                    if (i < first || i > last) {
-                      chars[i].classList.remove("hr-chrome-live");
-                      lit.delete(i);
-                    }
+        // A title is wired only once it is within two screens of the viewport, so nothing is built for titles
+        // the reader may never reach (14 Dec 2026).
+        const near = new IntersectionObserver((rows) => {
+          for (const r of rows) {
+            if (!r.isIntersecting || gone) continue;
+            near.unobserve(r.target);
+            build(r.target);
+          }
+        }, { rootMargin: "200% 0px" });
+        hs.forEach((h) => near.observe(h));
+        obs.push(near);
+
+        // Letters are wrapped in plain spans, words kept whole with nowrap. SplitText measured every letter with
+        // getBoundingClientRect to group it into a line, which was 42% of the scroll work; the browser already
+        // knows how to wrap words, so nothing here needs measuring (14 Dec 2026).
+        function cut(h) {
+          const chars = [];
+          const walk = (node) => {
+            for (const n of [...node.childNodes]) {
+              if (n.nodeType === 3) {
+                if (!n.nodeValue.trim()) continue;
+                const frag = document.createDocumentFragment();
+                for (const part of n.nodeValue.split(/(\s+)/)) {
+                  if (!part) continue;
+                  if (!part.trim()) { frag.appendChild(document.createTextNode(part)); continue; }
+                  const w = document.createElement("span");
+                  w.className = "hr-w";
+                  for (const ch of [...part]) {
+                    const c = document.createElement("span");
+                    c.className = "hr-c"; c.textContent = ch;
+                    chars.push(c); w.appendChild(c);
                   }
-                  for (let i = first; i <= last; i++) {
-                    if (!lit.has(i)) {
-                      chars[i].classList.add("hr-chrome-live");
-                      lit.add(i);
-                    }
-                  }
-                },
-              });
-              // Each letter fades in (--hr-a), then its spectral chrome reflection drains into the letter's own colour (--hr-b).
-              // The own colour is never read or written here: CSS mixes with currentColor, so a band that turns from
-              // dark to light on the way in still ends with readable letters (owner, 1 Dec 2026: "text not readable").
-              chars.forEach((c, i) => {
-                tl.fromTo(c, { "--hr-a": 0, "--hr-b": 1 }, { "--hr-a": 1, duration: step * 3, ease: "none" }, i * step)
-                  .to(c, { "--hr-b": 0, duration: step * 4, ease: "none" }, i * step + step * 3);
-              });
-              return tl;
+                  frag.appendChild(w);
+                }
+                n.replaceWith(frag);
+              } else if (n.nodeType === 1) walk(n);
+            }
+          };
+          // The letters are built in a fragment and put in once: writing an index onto each letter while it was
+          // already in the page restyled the title on every write (14 Dec 2026).
+          const frag = document.createDocumentFragment();
+          while (h.firstChild) frag.appendChild(h.firstChild);
+          walk(frag);
+          chars.forEach((c, i) => c.style.setProperty("--i", i));
+          h.appendChild(frag);
+          return chars;
+        }
+
+        function build(h) {
+          const text = h.textContent.trim();
+          const chars = cut(h);
+          if (!chars.length) return;
+          h.setAttribute("aria-label", text);   // the letters are decoration; the title is read as one phrase
+          made.push({ el: h, html: null });
+          // Each letter carries its index and the title carries one front position: the fade and the chrome
+          // drain are worked out in CSS, so a scroll frame writes one property on one element instead of
+          // initialising two tweens for every letter (14 Dec 2026).
+          const o = { p: 0 };
+          const lit = new Set();
+          const tl = g.timeline({ scrollTrigger: { trigger: h, start: "top 92%", end: "clamp(top 52%)", scrub: 0.6 } });
+          tl.fromTo(o, { p: 0 }, {
+            p: chars.length + 4, ease: "none", duration: 1,
+            onUpdate: () => {
+              h.style.setProperty("--hr-p", o.p.toFixed(3));
+              // The few letters at the front keep their highlight sweeping while the reader pauses.
+              const first = Math.max(0, Math.floor(o.p - 7) + 1);
+              const last = Math.min(chars.length - 1, Math.floor(o.p - 0.45));
+              for (const i of lit) if (i < first || i > last) { chars[i].classList.remove("hr-chrome-live"); lit.delete(i); }
+              for (let i = first; i <= last; i++) if (!lit.has(i)) { chars[i].classList.add("hr-chrome-live"); lit.add(i); }
             },
-          }));
-        });
+          });
+          tls.push(tl);
+        }
       });
     });
-    return () => { gone = true; off(); made.forEach((s) => s.revert()); };
+    return () => {
+      gone = true; off();
+      obs.forEach((o) => o.disconnect());
+      tls.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); });
+      for (const { el } of made) { el.textContent = el.getAttribute("aria-label") || el.textContent; el.removeAttribute("aria-label"); el.style.removeProperty("--hr-p"); }
+    };
   }, [path]);
   return null;
 }

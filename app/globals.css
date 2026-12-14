@@ -8899,7 +8899,13 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 
 /* Title reveal letters (HeadReveal): silver-first chrome, never solid brand blue.
    The inherited ink stays the base; --hr-b drains the reflection into that ink as each letter finishes. */
+.hr-w { white-space: nowrap; }   /* a word never breaks between its own letters */
 .hr-c {
+  /* The fade (--hr-a) and the chrome drain (--hr-b) follow from the title's front position (--hr-p) and the
+     letter's own index (--i), so scrolling writes one number on the title and CSS does the rest. Without
+     --hr-p, both are invalid and the var() fallbacks below leave the letters fully readable. */
+  --hr-a: clamp(0, (var(--hr-p) - var(--i)) / 3, 1);
+  --hr-b: clamp(0, 1 - (var(--hr-p) - var(--i) - 3) / 4, 1);
   color: color-mix(in srgb, color-mix(in srgb, var(--gray-400) calc(var(--hr-b, 0) * 100%), currentColor) calc(var(--hr-a, 1) * 100%), transparent);
 }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
