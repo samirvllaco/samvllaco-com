@@ -14,7 +14,7 @@ const OUT = path.join(__dirname, "..", "out");
 const only = process.argv.slice(2).filter((a) => a.startsWith("/"));
 // The home page keeps the blocking stylesheet: with about 2,860 elements, applying the full sheet a second time cost it
 // more main-thread time than the earlier paint won back (measured 11 Dec 2026, owner chose "all pages except home").
-const SKIP = new Set(["/"]);
+const SKIP = new Set((process.env.CRITICAL_SKIP ?? "/").split(",").filter(Boolean));
 const ALWAYS = /^(js|no-js|hero-done|fonts-in|no-intro|intro-[\w-]+|is-[\w-]+|has-[\w-]+|on-[\w-]+|head-[\w-]+|mega-open|nav-hover|to-top|dl-toasts|hw-hl)$/; // the last three are rendered by scripts after load
 
 // Selector with every :not(...), :is(...), :where(...), :has(...) and attribute selector cut out: what is left must exist.
