@@ -25,11 +25,14 @@ const FIXES = [
 // dashed "Before" level and the point marked "After" (retention steep, conversion gentle, the design system a steady climb
 // from Month 1 to Month 12); Trusted has no number, so it is a first-impression scale, Looks cheap to Looks premium, with
 // where it stood before and where it lands after. Shapes only: no axis values. viewBox 300 x 140, y down.
+// Owner Loom, 15 Dec 2026: "this chart should be animated a bit better and it can go a bit higher ... low conversion
+// can be maybe even red in the red color". The climbs are curves now and they reach higher, the design system one
+// actually climbs instead of lying flat, and the Before level is drawn in red so the problem and the fix read apart.
 const CHARTS = [
-  { d: "M0 100 L272 90.8 L300 90.8", base: 100, pt: [272, 90.8], b: "100 baseline", a: "123 index" },
-  { d: "M0 100 L268 20 L300 20", base: 100, pt: [268, 20], b: "100 baseline", a: "300 index" },
+  { d: "M0 100 C96 99 176 82 272 62 L300 62", base: 100, pt: [272, 62], b: "100 baseline", a: "123 index" },
+  { d: "M0 100 C84 98 150 70 268 20 L300 20", base: 100, pt: [268, 20], b: "100 baseline", a: "300 index" },
   { scale: true, from: 22, to: 88 },
-  { d: "M0 70 L300 70", base: 70, pt: [268, 70], b: "Month 1", a: "Month 12" },
+  { d: "M0 104 C90 101 180 84 268 54 L300 54", base: 104, pt: [268, 54], b: "Month 1", a: "Month 12" },
 ];
 const areaOf = (c) => `${c.d} L300 140 L0 140 Z`;
 // The area under the curve as a stretchable mask for the square field.
@@ -113,11 +116,22 @@ export default function Fixes() {
       tl = g.timeline()
         .fromTo(words, { clipPath: "inset(0 0 100% 0)", y: 14 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", stagger: { amount: 0.14, ease: "power1.out" }, clearProps: "clipPath,transform" })
         .fromTo(how, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.14)
-        .fromTo(curve, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power2.out", clearProps: "clipPath" }, 0.1)
-        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.5)
+        .fromTo(dot, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", clearProps: "opacity,transform" }, 0.62)
         .fromTo(marks, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.25, clearProps: "opacity" }, 0.3)
         // The line under Sam's name names the new service: it fades in place with the support words (no movement).
         .fromTo(live(".fx-role")[0], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0.1);
+      // The curve draws itself rather than being wiped off (owner Loom, 15 Dec 2026: "animated a bit better"): the
+      // stroke runs from the baseline to the point on an ease-in-out, the dotted field follows it and the fade under
+      // the line comes up behind. The Trusted scale has no line, so it keeps the wipe.
+      const line = r.querySelector(".fx-line"), area = r.querySelector(".fx-area"), field = r.querySelector(".fx-dots");
+      if (line) {
+        const len = line.getTotalLength() || 320;
+        tl.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.15, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset" }, 0.1);
+        if (field) tl.fromTo(field, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.15, ease: "power2.inOut", clearProps: "clipPath" }, 0.1);
+        if (area) tl.fromTo(area, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out", clearProps: "opacity" }, 0.35);
+      } else {
+        tl.fromTo(curve, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "power2.out", clearProps: "clipPath" }, 0.1);
+      }
       // Trusted: the ticks fill left to right and the After mark slides from where it stood before to where it lands.
       if (scale) {
         tl.fromTo(ticks, { opacity: 0.25 }, { opacity: 1, duration: 0.3, ease: "power2.out", stagger: { amount: 0.5 }, clearProps: "opacity" }, 0.1)
@@ -303,7 +317,7 @@ export default function Fixes() {
               <span className="fx-sc-l"><span>Looks cheap</span><span>Looks premium</span></span>
             </div>
           ) : (
-            <div className="fx-chart" key="ln" aria-hidden="true" onPointerMove={track} onPointerLeave={untrack} style={{ "--px": `${(c.pt[0] / 300) * 100}%`, "--py": `${(c.pt[1] / 140) * 100}%` }}>
+            <div className="fx-chart" key={`ln${i}`} aria-hidden="true" onPointerMove={track} onPointerLeave={untrack} style={{ "--px": `${(c.pt[0] / 300) * 100}%`, "--py": `${(c.pt[1] / 140) * 100}%` }}>
               <span className="fx-dots" style={{ "--area": maskOf(c) }} />
               <svg className="fx-curve" viewBox="0 0 300 140" preserveAspectRatio="none">
                 <defs>
