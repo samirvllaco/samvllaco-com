@@ -89,7 +89,7 @@ export default function HeadReveal() {
           if (!chars.length) return;
           h.setAttribute("aria-label", text);   // the letters are decoration; the title is read as one phrase
           made.push({ el: h });
-          const t = { h, chars, span: chars.length + 4, p: 0, aim: 0, drawn: -1, lit: new Set(), from: 0, to: 1 };
+          const t = { h, chars, span: chars.length + 4, p: 0, aim: 0, drawn: -1, far: chars.length - 1, lit: new Set(), from: 0, to: 1 };
           place(t);
           live.push(t);
           paint(t, true);
@@ -102,13 +102,18 @@ export default function HeadReveal() {
           if (t.drawn === t.p) return false;   // settled: nothing to write, so do not walk the letters
           t.drawn = t.p;
           const edge = Math.min(t.chars.length - 1, Math.ceil(t.p) + 1);
-          for (let i = 0; i <= edge; i++) {
-            const c = t.chars[i];
-            const a = Math.min(1, Math.max(0, (t.p - i) / 3)).toFixed(2);
-            const d = Math.min(1, Math.max(0, 1 - (t.p - i - 3) / 4)).toFixed(2);
+          const put = (c, a, d) => {
             if (c.__a !== a) { c.style.setProperty("--hr-a", a); c.__a = a; }
             if (c.__b !== d) { c.style.setProperty("--hr-b", d); c.__b = d; }
+          };
+          for (let i = 0; i <= edge; i++) {
+            const c = t.chars[i];
+            put(c, Math.min(1, Math.max(0, (t.p - i) / 3)).toFixed(2), Math.min(1, Math.max(0, 1 - (t.p - i - 3) / 4)).toFixed(2));
           }
+          // Every letter the front has passed and then left behind goes back to waiting. Writing only up to the front
+          // left the ones beyond it showing, which is why a title read "Need ongoing desi    support?" (15 Dec 2026).
+          for (let i = edge + 1; i <= t.far; i++) put(t.chars[i], "0.00", "1.00");
+          t.far = edge;
           // The few letters at the front keep their highlight sweeping while the reader pauses.
           const first = Math.max(0, Math.floor(t.p - 7) + 1);
           const last = Math.min(t.chars.length - 1, Math.floor(t.p - 0.45));
