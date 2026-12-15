@@ -60,27 +60,18 @@ export default function HomeChoreo() {
         t = (c.block ? 260 : 200) + WAVE[Math.min(list.length - 1, WAVE.length - 1)];
       }
       if (c.cta) sec.querySelectorAll(c.cta).forEach((el) => mark(el, "cta", Math.min(t + 80, 420)));
-      const cue = sec.querySelector("h2") || sec;
-      wait.push([sec, cue, cue.getBoundingClientRect().top + scrollY]);
+      wait.push([sec, sec.querySelector("h2") || sec]);
     }); on(); }); });
     // Checked on scroll (inside one frame), not with an observer: a jump past a section (an anchor, a restored scroll,
     // a fast fling) must still open it, and an observer never reports a title that skips from below to above the screen.
-    // Each title's place in the page is measured once and compared against the scroll, instead of being measured again
-    // every frame: ten titles read ten times a frame was the biggest source of forced layout in a scroll, and a read
-    // after a write makes the browser restyle before it can answer (14 Dec 2026). A resize or a section opening up
-    // moves things, so the places are measured again then, in the shared frame.
     let raf = 0;
-    const remeasure = () => measure(() => { if (gone) return; for (const w of wait) w[2] = w[1].getBoundingClientRect().top + scrollY; });
-    const ro = new ResizeObserver(() => remeasure());
     const check = () => {
       raf = 0;
-      const line = scrollY + innerHeight * 0.9;
-      for (let i = wait.length - 1; i >= 0; i--) if (wait[i][2] < line) { go(wait[i][0]); wait.splice(i, 1); }
-      if (!wait.length) { removeEventListener("scroll", on); ro.disconnect(); }
+      for (let i = wait.length - 1; i >= 0; i--) if (wait[i][1].getBoundingClientRect().top < innerHeight * 0.9) { go(wait[i][0]); wait.splice(i, 1); }
+      if (!wait.length) removeEventListener("scroll", on);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(check); };
     addEventListener("scroll", on, { passive: true });
-    ro.observe(root);
     const revealFocus = e => {
       const sec = e.target.closest?.("section");
       if (!sec || !root.contains(sec)) return;
@@ -91,7 +82,6 @@ export default function HomeChoreo() {
     addEventListener("resize", on, { passive: true });
     return () => {
       gone = true;
-      ro.disconnect();
       removeEventListener("scroll", on);
       removeEventListener("resize", on);
       root.removeEventListener("focusin", revealFocus);
