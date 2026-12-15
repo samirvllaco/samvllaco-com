@@ -13203,3 +13203,27 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .fx-pt::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; box-shadow: 0 0 0 1px var(--blue-300); opacity: 0; animation: fx-ring 1.1s var(--ease-out) .66s 1; }
 @keyframes fx-ring { 0% { opacity: .75; transform: scale(.55); } 100% { opacity: 0; transform: scale(2); } }
 @media (prefers-reduced-motion: reduce) { .fx-pt::after { animation: none; } }
+
+/* Problem tabs: you can tell what the mouse is on (owner Loom, 15 Dec 2026: "things are not very clear, like hover, I
+   cannot even tell the hover. And we can have more states, and this can be a bit more interactive"). The 6% wash was
+   invisible on this ground. Now a row answers the pointer with four things at once: the fill, a blue bar growing down
+   its leading edge, the number turning blue and the words stepping 4px in. The open row keeps the bar solid, and the
+   keyboard gets its own ring. */
+:root:root .fx-tabs button::after { background: var(--alpha-white-10); }
+:root:root .fx-tabs button > .fx-n, :root:root .fx-tabs button > .fx-tt { transition: color .2s var(--ease-out), transform .25s var(--ease-out); }
+:root:root .fx-tabs button::before { background: linear-gradient(180deg, var(--line), var(--raised)); }
+/* the leading bar is drawn on the row itself, so it never fights the two wash layers */
+:root:root .fx-tabs button { box-shadow: inset 2px 0 0 -2px var(--blue-300); transition: color .25s var(--ease-out), box-shadow .3s var(--ease-out); }
+:root:root .fx-tabs button.is-on { box-shadow: inset 2px 0 0 0 var(--blue-300); }
+:root:root .fx-tabs button.is-on > .fx-n { color: var(--blue-300); }
+:root:root .fx-tabs button:focus-visible { outline: 2px solid var(--blue-300); outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root .fx-tabs button:not(.is-on):hover { color: var(--content-primary); box-shadow: inset 2px 0 0 0 var(--blue-300); }
+  :root:root .fx-tabs button:not(.is-on):hover > .fx-n { color: var(--blue-300); }
+  :root:root .fx-tabs button:not(.is-on):hover > :is(.fx-n, .fx-tt) { transform: translateX(4px); }
+  :root:root .fx-tabs button:not(.is-on):active { box-shadow: inset 2px 0 0 0 var(--blue-300); }
+  :root:root .fx-tabs button:not(.is-on):active > :is(.fx-n, .fx-tt) { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) { :root:root .fx-tabs button, :root:root .fx-tabs button > :is(.fx-n, .fx-tt) { transition: none; } }
+/* The open row's bar is drawn on the wash layer, not under it: the gradient is opaque and was covering the inset bar. */
+:root:root .fx-tabs button.is-on::before { border-left: 2px solid var(--blue-300); }
