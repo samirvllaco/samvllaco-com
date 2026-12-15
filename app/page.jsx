@@ -27,8 +27,8 @@ import { preload } from "react-dom";
 import { LocalTime, CountUp } from "../components/Greeting";
 
 export const metadata = {
-  title: { absolute: "Senior Product & UI/UX Designer for SaaS | Sam Vllaco" },
-  description: "Independent senior product designer for SaaS and AI teams. Product redesign, conversion-focused UX, design systems and developer-ready interfaces.",
+  title: { absolute: "Senior UI/UX Designer for SaaS, CRO and Usability | Sam Vllaco" },
+  description: "Senior UI/UX designer for SaaS and AI teams. UX research, usability fixes, CRO and design systems, from the first screen to developer-ready code.",
   alternates: { canonical: "/" },
 };
 
@@ -105,8 +105,8 @@ export default function Home() {
           {/* The words sit in one column block, so they centre on the work window as one group (owner, 4 Dec 2026: "these
               don't look horizontally and vertically aligned"). */}
           <div className="hero-l">
-          <h1 className="h3-plain">Your senior product<br /> <span className="t2">design partner.</span></h1>
-          <p className="hero2-sub">I design SaaS dashboards, web apps and mobile products that make complex tasks easier. Need it built, too? I can take the approved design into responsive code.</p>
+          <h1 className="h3-plain">Senior UI/UX design<br /> <span className="t2">built for conversions.</span></h1>
+          <p className="hero2-sub">Research, usability fixes and CRO on the flows where users drop off. SaaS dashboards, web apps and mobile products, from the first screen to responsive code.</p>
           <div className="hero2-cta btn-row">
             <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
             <a className="hero2-btn hero2-btn-light" href="/work/">Explore case studies</a>
@@ -129,7 +129,7 @@ export default function Home() {
         </div>
         <div className="trust trust-on" aria-labelledby="trust-h">
           <p id="trust-h">Work directly with the designer</p>
-          <p className="trust-facts">Fixed scope in writing · Shared Figma files · Direct communication · Developer handover</p>
+          <p className="trust-facts">UX research · Usability testing · CRO · Shared Figma files · Developer handover</p>
         </div>
       </section>
 
