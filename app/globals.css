@@ -13148,3 +13148,36 @@ html:not(.is-live) .bx3 :is(.bx3-tr::after, .bx3-pulse, .dp2-card::after, .cp2-c
    selectable so that this blue does not appear because it just breaks when people try to slide this"). user-select
    was only set once a drag had started, so the first few pixels still painted a selection. */
 :root:root :is(.ask-chips, [data-drag], .tb-swipe, .sd-stage, .bx2-shots, .bg-gauge) { -webkit-user-select: none; user-select: none; }
+
+/* Bento pipeline, hover rules (owner Loom, 15 Dec 2026). Three asks, three rules:
+   - "on hover we can re-animate it, I mean restart animation": pointing at the pipeline cell rewinds the whole story
+     (one frame of animation: none from BentoLazy, then it runs again from the start, in step).
+   - "here, don't animate card. If we hover here, stop the card animation": pointing at the Design or the Code card, or
+     at the ball, holds every moving part of the pipeline where it is.
+   - "if you hover on this here to type, we should definitely stop the animation because it's too many things animated
+     and it's losing our attention": the same while Ask Sam's AI is open.
+   The existing pause rule put the pseudo-elements inside :is(), which drops them, so they are written out here. */
+.bx3.bx3-replay .bx3-tr::after,
+.bx3.bx3-replay .bx3-pulse,
+.bx3.bx3-replay .dp2-card::after,
+.bx3.bx3-replay .cp2-card::after { animation: none; }
+html:not(.is-live) .bx3 .bx3-tr::after,
+html:not(.is-live) .bx3 .dp2-card::after,
+html:not(.is-live) .bx3 .cp2-card::after,
+.bx3:not(.is-in) .bx3-tr::after,
+.bx3:not(.is-in) .dp2-card::after,
+.bx3:not(.is-in) .cp2-card::after { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root .bx3:has(.bx2-half:hover) .bx3-tr::after,
+  :root:root .bx3:has(.bx2-half:hover) .bx3-pulse,
+  :root:root .bx3:has(.bx2-half:hover) .dp2-card::after,
+  :root:root .bx3:has(.bx2-half:hover) .cp2-card::after,
+  :root:root .bx3:has(.bs-socket:hover) .bx3-tr::after,
+  :root:root .bx3:has(.bs-socket:hover) .bx3-pulse,
+  :root:root .bx3:has(.bs-socket:hover) .dp2-card::after,
+  :root:root .bx3:has(.bs-socket:hover) .cp2-card::after,
+  html:has(.ask-pill.is-open) .bx3 .bx3-tr::after,
+  html:has(.ask-pill.is-open) .bx3 .bx3-pulse,
+  html:has(.ask-pill.is-open) .bx3 .dp2-card::after,
+  html:has(.ask-pill.is-open) .bx3 .cp2-card::after { animation-play-state: paused; }
+}

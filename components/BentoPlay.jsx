@@ -88,9 +88,13 @@ export function DesignPlay() {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     document.addEventListener("visibilitychange", sync);
     mq.addEventListener("change", sync);
+    // A mouse over the card stops the build loop and leaves the built card (owner Loom, 15 Dec 2026: "here, don't
+    // animate card. If we hover here, stop the card animation").
+    const enter = (e) => { if (!e.pointerType || e.pointerType === "mouse") cancel(); };
+    r.addEventListener("pointerenter", enter);
     r.addEventListener("pointerdown", cancel);
     r.addEventListener("focusin", cancel);
-    return () => { stop(); off0(); off1(); off2?.(); document.removeEventListener("visibilitychange", sync); mq.removeEventListener("change", sync); r.removeEventListener("pointerdown", cancel); r.removeEventListener("focusin", cancel); };
+    return () => { stop(); off0(); off1(); off2?.(); document.removeEventListener("visibilitychange", sync); mq.removeEventListener("change", sync); r.removeEventListener("pointerenter", enter); r.removeEventListener("pointerdown", cancel); r.removeEventListener("focusin", cancel); };
   }, []);
   const pick = (id) => { touched.current = true; go(4); setSel(id); };
   const part = PARTS.find((p) => p.id === sel);
@@ -197,9 +201,11 @@ export function CodePlay() {
     const off2 = onLive(() => { live = true; sync(); });
     document.addEventListener("visibilitychange", sync);
     const cancel = () => { if (touched.current) return; touched.current = true; stop(); setSt((v) => (TOUR.includes(v) && v !== "loading" ? "rest" : v)); };
+    const enter = (e) => { if (!e.pointerType || e.pointerType === "mouse") cancel(); };
+    r.addEventListener("pointerenter", enter);
     r.addEventListener("pointerdown", cancel, true);
     r.addEventListener("focusin", cancel, true);
-    return () => { stop(); off1(); off2?.(); document.removeEventListener("visibilitychange", sync); r.removeEventListener("pointerdown", cancel, true); r.removeEventListener("focusin", cancel, true); };
+    return () => { stop(); off1(); off2?.(); document.removeEventListener("visibilitychange", sync); r.removeEventListener("pointerenter", enter); r.removeEventListener("pointerdown", cancel, true); r.removeEventListener("focusin", cancel, true); };
   }, []);
   const pick = (id) => { touched.current = true; setFault("pass"); setSt((v) => (v === id ? "rest" : id)); };
   const submit = (e) => {
