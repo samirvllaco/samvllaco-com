@@ -1,13 +1,14 @@
-// NOT WIRED INTO THE BUILD (14 Dec 2026). Kept because the measurement behind it is worth keeping.
+// NOT WIRED INTO THE BUILD. Kept only for the measurement in its header and in .claude/rules/speed.md.
+// Tried twice. On a synthetic scroll it looked like a 35% win; under a real wheel scroll, measured three times
+// against the live build, it made style recalculation slightly WORSE (350 to 382 ms/s). Do not wire it in again
+// without measuring a real wheel scroll first (15 Dec 2026).
 // Measured on the home page, 2 cores, no GPU: serving only the rules a page can use (403 KB of 962 KB) and parking
 // the router's own sheet took the median scroll frame from 400 ms to 250 ms and style recalculation from 4,292 ms
 // to 3,267 ms over a four second scroll. A computed-style diff of 60 pages against the normal build, in five states
 // at 1440 and 390 px, found no missing rule.
-// Why it is not on: the App Router owns stylesheet injection. It re-adds its own <link> on hydration and on every
-// client navigation, so the only way to keep it out of style matching is to disable the sheet at runtime and turn
-// it back on when the reader shows intent to navigate. That is a hack against the framework, it did not hold
-// reliably in testing, and it buys about 35% on one page. The honest fix is fewer elements on the home page
-// (2,893, against 800 or so elsewhere) or splitting globals.css into per-route imports so Next itself ships them.
+// The App Router also owns stylesheet injection and re-adds its own <link> on hydration and on every client
+// navigation, so using this would mean parking that sheet at runtime and bringing it back on navigation intent.
+// That worked, and it still bought nothing.
 // One stylesheet per page (speed pass, 14 Dec 2026; owner: "optimize everything for super smooth load").
 // The site shipped one 985 KB stylesheet, about 10,000 rules, on every page. Style recalculation, not script, was
 // what made the home page scroll at three frames a second: with 2,893 elements one restyle cost 78 ms and a scroll
@@ -86,7 +87,7 @@ for (const file of pages) {
   const url = "/" + path.relative(OUT, file).replace(/index\.html$/, "");
   if (only.length && !only.includes(url)) continue;
   let html = fs.readFileSync(file, "utf8");
-  if (html.includes("data-page-css")) continue;
+  if (/<link [^>]*data-page-css/.test(html)) continue;   // the boot script names the attribute too, so match the tag
   const links = [...html.matchAll(/<link [^>]*rel="stylesheet" href="([^"]+)"[^>]*>/g)].filter((m) => sheets.has(m[1]));
   if (!links.length) continue;
 
