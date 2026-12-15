@@ -108,3 +108,24 @@ half of it, roughly 390 restyles averaging 7ms. /book/ and /writing/ cost a thir
 The difference is the home page itself: 11,898px tall, 2,893 elements, nine sections that all react to scroll.
 Do not spend another pass on handlers or libraries. Lenis was A/B tested with a stubbed build: identical. The levers
 left are fewer rules per page (`scripts/page-css.cjs`, blocked by the App Router) and less on the home page.
+
+## Measure in a real browser, not in the container (15 Dec 2026)
+Two days of work in the container measured style recalculation and moved it by single digits. One run in the owner's
+own Chrome, an 11 core Mac, found the real cost in minutes. The container is 2 cores with no GPU: it compresses
+everything toward "slow" and hides which part is slow. For anything about how the site feels, drive his Chrome and
+measure there (`mcp__claude-in-chrome__javascript_tool`, a rAF loop with `scrollTo`, plus a longtask observer).
+
+Home page, four second scroll, his machine:
+
+| | frames | median | p90 | worst | long tasks |
+|---|---|---|---|---|---|
+| Before | 62 | 25ms | 124ms | 424ms | 424, 299, 308, 199ms |
+| After | 122 to 177 | 9 to 25ms | 67 to 75ms | ~150ms | 55 to 98ms |
+| All motion off (the ceiling) | 285 | 8ms | 15ms | 293ms | |
+
+What the gain came from, in order:
+- Dropping the smooth scroll library: 73 to 119 frames on its own. It drove the scroll from the main thread, where
+  the page's own work already was, so every hitch became a scroll hitch. Native scroll runs on the compositor.
+- Replacing nine scrubbed ScrollTriggers on the titles with one shared rAF loop: 83 to 143 frames on its own.
+- GSAP itself and the CSS animations: no measurable cost once those two were gone. Do not chase them.
+There is still headroom to the 285 ceiling: it is the site's own scroll handlers and the restyles they cause.
