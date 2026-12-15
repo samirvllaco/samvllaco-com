@@ -89,7 +89,7 @@ export default function HeadReveal() {
           if (!chars.length) return;
           h.setAttribute("aria-label", text);   // the letters are decoration; the title is read as one phrase
           made.push({ el: h });
-          const t = { h, chars, span: chars.length + 4, p: 0, aim: 0, lit: new Set(), from: 0, to: 1 };
+          const t = { h, chars, span: chars.length + 4, p: 0, aim: 0, drawn: -1, lit: new Set(), from: 0, to: 1 };
           place(t);
           live.push(t);
           paint(t, true);
@@ -99,6 +99,8 @@ export default function HeadReveal() {
           // The front eases toward where the scroll puts it, the way a scrub does.
           t.p = snap ? t.aim : t.p + (t.aim - t.p) * 0.18;
           if (Math.abs(t.aim - t.p) < 0.01) t.p = t.aim;
+          if (t.drawn === t.p) return false;   // settled: nothing to write, so do not walk the letters
+          t.drawn = t.p;
           const edge = Math.min(t.chars.length - 1, Math.ceil(t.p) + 1);
           for (let i = 0; i <= edge; i++) {
             const c = t.chars[i];
@@ -120,7 +122,9 @@ export default function HeadReveal() {
           const y = window.scrollY;
           let again = false;
           for (const t of live) {
-            t.aim = Math.min(1, Math.max(0, (y - t.from) / (t.to - t.from))) * t.span;
+            const aim = Math.min(1, Math.max(0, (y - t.from) / (t.to - t.from))) * t.span;
+            if (aim === t.aim && t.drawn === t.p) continue;   // this title is settled and the scroll has not moved it
+            t.aim = aim;
             if (paint(t)) again = true;
           }
           if (again) tick();
