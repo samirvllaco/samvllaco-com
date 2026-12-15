@@ -226,9 +226,10 @@ export function CodePlay() {
   };
   return (
     <div className={`cp2${ship ? " is-ship" : ""}`} ref={root}>
+      {/* The screen the finished card ends up in. It sits in the card's own grid cell, never inside the card, so the
+          card keeps its even padding. */}
+      <span className="cp2-device" aria-hidden="true"><i className="cp2-foot" /><b>Live in your product</b></span>
       <form className="cp2-card" data-state={st} data-fault={fault} noValidate aria-label="Sign in card" aria-busy={st === "loading"} onSubmit={submit}>
-        {/* The laptop the finished card ends up in. Absolute, so it never moves the card or the cell. */}
-        <span className="cp2-device" aria-hidden="true"><i className="cp2-foot" /><b>Live in your product</b></span>
         {/* The same chrome bar as the Design card, so the two cards are one height (owner /polish, 7 Dec 2026). */}
         <div className="bx-instrument-head" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3 0 8l5 5 1.5-1.5L3 8l3.5-3.5ZM11 3l-1.5 1.5L13 8l-3.5 3.5L11 13l5-5Z" fill="currentColor"/></svg> Shipped</span><span className="bx-instrument-state"><i />Live</span></div>
         <div className="cp2-head" data-part="title"><h4 className="cp2-h">Welcome back</h4><p className="cp2-s">Sign in to continue</p></div>
