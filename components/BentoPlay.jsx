@@ -165,8 +165,14 @@ export function CodePlay() {
   const [st, setSt] = useState("rest");
   const [fault, setFault] = useState("pass");
   const [gaps, setGaps] = useState([]);
+  const [ship, setShip] = useState(false);
   const touched = useRef(false);
   const done = useRef(0);
+  const shipT = useRef(0);
+  // The end of the story (owner Loom, 15 Dec 2026: "hey, we design and then we develop. And then this should be inside
+  // of a screen, like laptop or mobile, at the end of the animation to kind of show that what happened"): the finished
+  // card sits in a laptop for a few seconds, then the frame goes again.
+  const shipIt = () => { clearTimeout(shipT.current); setShip(true); shipT.current = setTimeout(() => setShip(false), 3200); };
   const measure = () => {
     const card = root.current?.querySelector(".cp2-card");
     if (!card) return;
@@ -183,7 +189,7 @@ export function CodePlay() {
     ro.observe(r);
     return () => ro.disconnect();
   }, []);
-  useEffect(() => () => clearTimeout(done.current), []);
+  useEffect(() => () => { clearTimeout(done.current); clearTimeout(shipT.current); }, []);
   // One pass through the states when the card is first on screen after the first interaction; any touch ends it.
   useEffect(() => {
     const r = root.current;
@@ -194,7 +200,7 @@ export function CodePlay() {
       timer = 0;
       if (touched.current || ran || !seen || !live || document.hidden) return;
       setSt(TOUR[i]); setFault("pass"); i++;
-      if (i < TOUR.length) timer = setTimeout(step, 1400); else ran = true;
+      if (i < TOUR.length) timer = setTimeout(step, 1400); else { ran = true; shipIt(); }
     };
     const sync = () => { if (ran || touched.current) return; if (seen && live && !document.hidden) { if (!timer) timer = setTimeout(step, 800); } else stop(); };
     const off1 = watch(r, (on) => { seen = on; sync(); }, { threshold: 0.6 });
@@ -216,11 +222,13 @@ export function CodePlay() {
     if (f.elements.pass.value.length < 8) { setFault("pass"); setSt("error"); return; }
     setSt("loading");
     clearTimeout(done.current);
-    done.current = setTimeout(() => setSt("rest"), 1400);
+    done.current = setTimeout(() => { setSt("rest"); shipIt(); }, 1400);
   };
   return (
-    <div className="cp2" ref={root}>
+    <div className={`cp2${ship ? " is-ship" : ""}`} ref={root}>
       <form className="cp2-card" data-state={st} data-fault={fault} noValidate aria-label="Sign in card" aria-busy={st === "loading"} onSubmit={submit}>
+        {/* The laptop the finished card ends up in. Absolute, so it never moves the card or the cell. */}
+        <span className="cp2-device" aria-hidden="true"><i className="cp2-foot" /><b>Live in your product</b></span>
         {/* The same chrome bar as the Design card, so the two cards are one height (owner /polish, 7 Dec 2026). */}
         <div className="bx-instrument-head" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3 0 8l5 5 1.5-1.5L3 8l3.5-3.5ZM11 3l-1.5 1.5L13 8l-3.5 3.5L11 13l5-5Z" fill="currentColor"/></svg> Shipped</span><span className="bx-instrument-state"><i />Live</span></div>
         <div className="cp2-head" data-part="title"><h4 className="cp2-h">Welcome back</h4><p className="cp2-s">Sign in to continue</p></div>
