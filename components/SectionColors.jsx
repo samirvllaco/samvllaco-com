@@ -26,13 +26,16 @@ export default function SectionColors() {
     const bend = new Map();
     let gsapAsked = false;
     const deep = () => Math.round(Math.min(96, Math.max(32, window.innerWidth * 0.06)));
+    // Only write when the pixel on screen changes, and only retarget when the depth it is heading for changes.
+    // Writing every frame for every band, settled or not, was the single biggest cost in a scroll (14 Dec 2026).
+    const put = (b, o, px) => { const s = `${px}px`; if (s === o.last) return; o.last = s; b.style.setProperty("--bend", s); };
     const setBend = (b, px) => {
       let o = bend.get(b);
-      if (!o) { o = { v: px, to: null }; bend.set(b, o); b.style.setProperty("--bend", `${px}px`); }
+      if (!o) { o = { v: px, to: null, aim: px, last: "" }; bend.set(b, o); put(b, o, px); }
       const g = window.gsap;
-      if (g && !o.to) o.to = g.quickTo(o, "v", { duration: 0.6, ease: "power3.out", onUpdate: () => b.style.setProperty("--bend", `${o.v.toFixed(1)}px`) });
-      if (o.to) o.to(px);
-      else { o.v = px; b.style.setProperty("--bend", `${px}px`); }
+      if (g && !o.to) o.to = g.quickTo(o, "v", { duration: 0.6, ease: "power3.out", onUpdate: () => put(b, o, Math.round(o.v)) });
+      if (o.to) { if (px !== o.aim) { o.aim = px; o.to(px); } }
+      else { o.v = px; o.aim = px; put(b, o, px); }
     };
     const askGsap = () => {
       if (gsapAsked || window.gsap) return;
@@ -42,13 +45,25 @@ export default function SectionColors() {
 
     const bgHost = document.querySelector(".site-footer") || document.documentElement;
     let first = true, boot = true;
+    let geo = new Map(), docH = 0;
+    const remeasure = () => {
+      const y = window.scrollY;
+      geo = new Map(els.map((el) => { const r = el.getBoundingClientRect(); return [el, { top: r.top + y, h: r.height }]; }));
+      docH = document.documentElement.scrollHeight;
+    };
+    // A section growing or shrinking (an image landing, a panel opening, a resize) is the only thing that moves them.
+    const ro = new ResizeObserver(() => { remeasure(); onScroll(); });
     const update = (defer) => {
       raf = 0;
       const line = window.innerHeight * 0.6;
       const y = window.scrollY, vh = window.innerHeight;
-      // Measure all section boundaries before changing classes or inline styles.
-      const rects = new Map(els.map(el => [el, el.getBoundingClientRect()]));
-      const atEnd = vh + y >= document.documentElement.scrollHeight - 4;
+      // Where each section sits in the page is measured once, not on every frame. Sections do not move while you
+      // scroll, so the only thing that changes is the scroll itself. Reading ten boxes a frame, right after the
+      // frame before had written classes and inline styles, made the browser restyle before it could answer: it was
+      // the biggest single source of forced layout in a scroll (14 Dec 2026).
+      if (!geo.size) remeasure();
+      const rects = { get: (el) => { const g = geo.get(el); return { top: g.top - y, bottom: g.top + g.h - y }; } };
+      const atEnd = vh + y >= docH - 4;
       const depth = deep();
       const base = first ? getComputedStyle(document.documentElement).getPropertyValue("--sec-bg").trim().toLowerCase() : "";
       const apply = () => {
@@ -104,11 +119,12 @@ export default function SectionColors() {
     measure(() => update(true)); // first pass: read with the other load-time measures, write after them (lib/frame.js)
     requestAnimationFrame(() => { body.style.transition = reduce ? "none" : "background-color 900ms ease"; });
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", () => { remeasure(); onScroll(); });
+    for (const el of els) ro.observe(el);
     window.addEventListener("sv:theme", update);
     return () => {
+      ro.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       window.removeEventListener("sv:theme", update);
       if (raf) cancelAnimationFrame(raf);
       body.style.backgroundColor = "";

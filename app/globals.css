@@ -5874,6 +5874,7 @@ html.on-light .ask-me svg { background: var(--white); }
 @property --border { syntax: "<color>"; inherits: true; initial-value: var(--gray-700); }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #1a1a1d; }
 @property --page { syntax: "<color>"; inherits: true; initial-value: var(--gray-950); }
+@property --bend { syntax: "<length>"; inherits: false; initial-value: 0px; }
 :root:root:root .band-light { --band-paint: #ffffff; background: var(--band-paint); box-shadow: none; clip-path: inset(0 -100vmax calc(-1 * var(--bend, 0px))); isolation: isolate; z-index: 1;
   --bg: var(--page);
   transition: --band-paint .9s ease, --text .9s ease, --muted .9s ease, --text-2 .9s ease, --card .9s ease, --card-2 .9s ease, --card-3 .9s ease, --card-low .9s ease,
@@ -6235,6 +6236,10 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
    the scroll (deepest when the band's foot enters the screen, flat by the 40% line; the band stays white past it) and
    GSAP smooths it. Without JS or with reduced motion --bend stays 0: a straight edge. */
 :root:root:root .band-light::after {
+  /* The band owns --bend, its own layer takes it with the inherit keyword, and nothing inside the band inherits it.
+     As a plain inherited variable each write restyled every element in the band, about 8ms a write and 846 writes
+     through a nine second scroll; this way a write costs 0.2ms (14 Dec 2026). */
+  --bend: inherit;
   content: ""; position: absolute; z-index: -2; top: 0; bottom: calc(-1 * var(--bend, 0px)); left: calc(50% - 50vw); right: calc(50% - 50vw);
   --band-paint: inherit; background: var(--band-paint); pointer-events: none;
   border-radius: 0 0 50% 50% / 0 0 var(--bend, 0px) var(--bend, 0px);
@@ -8901,11 +8906,8 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
    The inherited ink stays the base; --hr-b drains the reflection into that ink as each letter finishes. */
 .hr-w { white-space: nowrap; }   /* a word never breaks between its own letters */
 .hr-c {
-  /* The fade (--hr-a) and the chrome drain (--hr-b) follow from the title's front position (--hr-p) and the
-     letter's own index (--i), so scrolling writes one number on the title and CSS does the rest. Without
-     --hr-p, both are invalid and the var() fallbacks below leave the letters fully readable. */
-  --hr-a: clamp(0, (var(--hr-p) - var(--i)) / 3, 1);
-  --hr-b: clamp(0, 1 - (var(--hr-p) - var(--i) - 3) / 4, 1);
+  /* --hr-a (the fade) and --hr-b (the chrome drain) are written on the letter as the reveal passes it. Until then
+     neither is set and the fallbacks below leave the letter fully readable, so a title is never hidden without JS. */
   color: color-mix(in srgb, color-mix(in srgb, var(--gray-400) calc(var(--hr-b, 0) * 100%), currentColor) calc(var(--hr-a, 1) * 100%), transparent);
 }
 @supports (background-clip: text) or (-webkit-background-clip: text) {

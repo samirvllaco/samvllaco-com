@@ -480,7 +480,11 @@ test("release verification checks every public smoke route during edge propagati
 
 test("startup work is reduced without removing portfolio content or chrome motion", () => {
   const sections = read("components/SectionColors.jsx"), loop = read("components/WorkLoop.jsx"), layout = read("app/layout.jsx");
-  assert.match(sections, /const rects = new Map\(els.map/);
+  // Section geometry is measured once and reused, not read again on every scroll frame (14 Dec 2026). The rule it
+  // replaces asked for the reads to be batched; this asks for them not to happen in the loop at all.
+  assert.match(sections, /const remeasure = \(\) => \{/);
+  assert.match(sections, /new ResizeObserver\(\(\) => \{ remeasure\(\); onScroll\(\); \}\)/);
+  assert.doesNotMatch(sections, /const rects = new Map\(els.map/);
   assert.match(sections, /const foot = rects.get\(b\).bottom/);
   assert.match(loop, /const all = expanded && n > 1/);
   assert.match(loop, /initialScroll.current/);

@@ -91,3 +91,20 @@ scroll-driven animations, sticky elements, backdrop-filter, and the site's own s
 `content-visibility: auto` on the sections that do not overflow changes the page height by 257 px: not usable here.
 Tools used: `scripts/tasks/` has none of these; they were one-off Playwright runs with `Performance.getMetrics`
 (RecalcStyleDuration) and the CDP profiler.
+
+## Scroll work: what was removed and what is left (15 Dec 2026)
+Removed, all measured, no visual change:
+- `--bend` is a registered property with `inherits: false`, and the band's own layer takes it with `--bend: inherit`.
+  As a plain inherited variable every write restyled every element in the band: 8ms a write, 846 writes in a nine
+  second scroll. Now 0.2ms.
+- The title reveal writes `--hr-a` and `--hr-b` on each letter as the front passes it, and only when the value moves.
+  Writing one inherited progress number on the title restyled all 40 letters on every frame.
+- `SectionColors` and `HomeChoreo` measure where sections sit once and compare against `scrollY`, with a
+  ResizeObserver to re-measure. They read 1,700 boxes a scroll between them.
+Net effect on the home page: style recalculation 382 ms/s to 369 ms/s. About 3%. The reads and the cheap writes are
+worth keeping, but they were not the cost.
+What is left, measured over a real wheel scroll of the home page: main thread 76% busy, style recalculation about
+half of it, roughly 390 restyles averaging 7ms. /book/ and /writing/ cost a third of that on the same machine.
+The difference is the home page itself: 11,898px tall, 2,893 elements, nine sections that all react to scroll.
+Do not spend another pass on handlers or libraries. Lenis was A/B tested with a stubbed build: identical. The levers
+left are fewer rules per page (`scripts/page-css.cjs`, blocked by the App Router) and less on the home page.

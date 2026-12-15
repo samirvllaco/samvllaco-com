@@ -88,7 +88,18 @@ export default function HeadReveal() {
           tl.fromTo(o, { p: 0 }, {
             p: chars.length + 4, ease: "none", duration: 1,
             onUpdate: () => {
-              h.style.setProperty("--hr-p", o.p.toFixed(3));
+              // Only the letters whose value actually moved are written, and the value goes on the letter itself.
+              // Writing one progress number on the title looked cheaper but it is inherited, so every letter in the
+              // title restyled on every frame: about 40 elements a write, 147 writes in a nine second scroll
+              // (14 Dec 2026).
+              const edge = Math.min(chars.length - 1, Math.ceil(o.p) + 1);
+              for (let i = 0; i <= edge; i++) {
+                const c = chars[i];
+                const a = Math.min(1, Math.max(0, (o.p - i) / 3)).toFixed(2);
+                const d = Math.min(1, Math.max(0, 1 - (o.p - i - 3) / 4)).toFixed(2);
+                if (c.__a !== a) { c.style.setProperty("--hr-a", a); c.__a = a; }
+                if (c.__b !== d) { c.style.setProperty("--hr-b", d); c.__b = d; }
+              }
               // The few letters at the front keep their highlight sweeping while the reader pauses.
               const first = Math.max(0, Math.floor(o.p - 7) + 1);
               const last = Math.min(chars.length - 1, Math.floor(o.p - 0.45));
@@ -104,7 +115,7 @@ export default function HeadReveal() {
       gone = true; off();
       obs.forEach((o) => o.disconnect());
       tls.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); });
-      for (const { el } of made) { el.textContent = el.getAttribute("aria-label") || el.textContent; el.removeAttribute("aria-label"); el.style.removeProperty("--hr-p"); }
+      for (const { el } of made) { el.textContent = el.getAttribute("aria-label") || el.textContent; el.removeAttribute("aria-label"); }
     };
   }, [path]);
   return null;
