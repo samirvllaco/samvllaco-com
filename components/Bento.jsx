@@ -2,6 +2,7 @@ import { PUBLIC_PROOF } from "../lib/stats";
 import { LAST_YEAR, FIRST_YEAR, factOf } from "../lib/years";
 import Link from "next/link";
 import Toolbox from "./Toolbox";
+import ShotsAuto from "./ShotsAuto";
 import CountUp from "./CountUp";
 import { WORK } from "../lib/work";
 import BentoLazy from "./BentoLazy";
@@ -162,14 +163,14 @@ export default function Bento() {
             <h3>Let’s build your product</h3>
             <p className="bx2-next-note">A clear scope, timeline and fixed quote.</p>
           </div>
-          <ul className="bx2-shots" data-drag="" aria-label="Recent project previews, scroll to explore">
+          <ShotsAuto className="bx2-shots" data-drag="" aria-label="Recent project previews, scroll to explore">
             {WORK.slice(0, 6).map((w) => (
               <li key={w.slug}><Link prefetch={false} href={`/work/${w.slug}/`} aria-label={`View ${w.title} case study`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.small} width={w.smallW} height={Math.round(w.smallW * w.h / w.w)} alt={w.title} loading="lazy" decoding="async" draggable="false" />
               </Link></li>
             ))}
-          </ul>
+          </ShotsAuto>
           <p className="bx2-spots"><i aria-hidden="true" />Availability on request</p>
           <div className="bx2-go">
             <Link prefetch={false} className="hero2-btn hero2-btn-light bx2-book" href="/book/">Discuss your project<span aria-hidden="true"> →</span></Link>

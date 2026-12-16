@@ -13264,3 +13264,19 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .ft2-drop.is-worst em { color: var(--rose-400); }
 .ft2-drop.is-worst i { background: color-mix(in srgb, var(--rose-400) 55%, transparent); }
 :root:root .ft2-fun .ft2-note { margin-top: 6px; }
+
+/* Toolbox: a line that says what a tool is for, and buttons that move the row (owner Loom, 15 Dec 2026: "this should
+   show something more, a bit what user wants ... it should be like with buttons as well, left to right"). The buttons
+   are mouse-only; a finger swipes the row and a keyboard uses the arrow keys on it. */
+.tb-vw { position: relative; min-width: 0; } /* the scroller is the grid item's content: without this the row blows the cell out to its scrollWidth */
+.tb-vw > .tb-view { min-width: 0; width: 100%; }
+:root:root .tb-nav { position: absolute; top: 50%; z-index: 2; display: none; margin-top: -22px; opacity: 0; transition: opacity .2s var(--ease-out); }
+.tb-nav-prev { left: 0; }
+.tb-nav-next { right: 0; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root .tb-nav { display: grid; }
+  :root:root .tb-vw:hover .tb-nav, :root:root .tb-nav:focus-visible { opacity: 1; }
+
+}
+.tb-use { display: flex; flex-wrap: wrap; gap: 4px 8px; min-height: 20px; margin: 8px 0 0; font-size: .75rem; line-height: 20px; color: var(--content-tertiary); }
+.tb-use b { font-weight: 500; color: var(--content-primary); }
