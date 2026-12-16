@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MegaShell from "./MegaShell";
+import BookThumb from "./BookThumb";
 import { RESOURCE_MENU } from "../lib/resources";
 import { TOOLS, toolHref, toolThumb } from "../lib/tools";
 
@@ -17,7 +18,7 @@ const BOOK = RESOURCE_MENU.find((r) => r.href === "/fix-ai-slop-ui/");
 const ITEMS = RESOURCE_MENU.filter((r) => r !== BOOK && r.href !== "/tools/" && !TOOL_HREFS.includes(r.href)).map((r) => [r.href, r.title, r.text, r.icon, r.tag]);
 const CARDS = [
   ...TOOLS.filter((t) => t.menu !== false).map((t) => ({ key: t.slug, href: toolHref(t), name: t.name, img: toolThumb(t) })),
-  ...(BOOK ? [{ key: "ebook", href: BOOK.href, name: BOOK.title, img: "/tools/thumb/ebook.webp?v=1", tag: BOOK.tag }] : []),
+  ...(BOOK ? [{ key: "ebook", href: BOOK.href, name: BOOK.title, book: true, tag: BOOK.tag }] : []),
 ];
 
 export default function ResourcesMenu() {
@@ -48,7 +49,7 @@ export default function ResourcesMenu() {
                 <li key={c.key}>
                   <Link prefetch={false} href={c.href} aria-current={path === c.href ? "page" : undefined} onClick={close}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <span className="mx-thumb"><img src={c.img} width="800" height="500" alt="" loading="eager" decoding="async" /></span>
+                    <span className="mx-thumb">{c.book ? <BookThumb /> : <img src={c.img} width="800" height="500" alt="" loading="eager" decoding="async" />}</span>
                     <span><b>{c.name}{c.tag ? <span className="mega-pdf mega-gold">{c.tag}</span> : null}</b></span>
                   </Link>
                 </li>

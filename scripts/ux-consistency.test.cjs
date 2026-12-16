@@ -157,8 +157,12 @@ test("client proof keeps full quotes, one active review, and separate neutral lo
   assert.match(read("app/about/page.jsx"), /p\.id === "where" \? <TimezoneCard \/>/);
   const card = read("components/TimezoneCard.jsx");
   assert.match(card, /className="proof-world review-timezone"/);
-  assert.match(card, /<TimeStrip city="Prizren" tz="Europe\/Belgrade" \/>/);
-  assert.match(card, /<DotGlobe \/>/);
+  // Owner Loom, 15 Dec 2026: Tirana, never Prizren, and the second row is the visitor's to pick from the client
+  // cities; the globe follows the choice.
+  assert.doesNotMatch(card, /Prizren|Europe\/Belgrade/);
+  assert.match(card, /<TimeStrip pick=\{pick\} onPick=\{setPick\} \/>/);
+  assert.match(card, /<DotGlobe focus=\{pick\} \/>/);
+  assert.match(read("lib/zones.js"), /name: "Tirana", tz: "Europe\/Tirane"/);
   assert.doesNotMatch(read("components/DotGlobe.jsx"), /rgba\(98, 193, 253/);
   assert.match(read("components/Faq.jsx"), /<ContactWorkPreview items=\{PREVIEWS\} \/>[\s\S]*\{children\}/);
   assert.match(read("components/ContactWorkPreview.jsx"), /prefers-reduced-motion/);

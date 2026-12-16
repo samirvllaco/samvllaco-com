@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { feel } from "../lib/feel";
 
 // Sounds and haptics that belong to a moment inside a demo (B lands, the cursor taps Invite) are scheduled with the demo
@@ -98,18 +98,31 @@ function AB() {
   );
 }
 
-// Steps from visit to paid: hover a step to see who leaves there; the biggest drop is marked.
+// Steps from visit to paid. Rebuilt 15 Dec 2026 (owner Loom: "the funnel data is very weak, it doesn't show anything,
+// it's just a couple of bars that don't make a lot of sense"): every step now carries the share that reaches it, the
+// drop between two steps is a row of its own, and the worst drop is called out in red, because that one number is the
+// whole reason to look at a funnel. Percentages of the people who started, never invented user counts.
 const FUNNEL = [["Visit", 100], ["Sign-up", 64], ["Onboarding", 30], ["Paid", 22]];
+const DROPS = FUNNEL.slice(1).map(([, v], i) => Math.round(((FUNNEL[i][1] - v) / FUNNEL[i][1]) * 100));
+const WORST = DROPS.indexOf(Math.max(...DROPS));
 function Funnel() {
-  const [h, setH] = useState(2);
+  const [h, setH] = useState(WORST + 1);
+  const note = h === 0 ? "Everyone starts here"
+    : h - 1 === WORST ? `Biggest drop. Fix ${FUNNEL[h][0].toLowerCase()} first`
+    : `${DROPS[h - 1]}% leave here`;
   return (
     <span className="ft2 ft2-fun">
       {FUNNEL.map(([l, w], k) => (
-        <button key={l} type="button" className={k === h ? "is-on" : undefined} onPointerEnter={() => setH(k)} onFocus={() => setH(k)} style={{ "--w": `${w}%`, "--p": `${k ? FUNNEL[k - 1][1] : 100}%` }}>
-          <b>{l}</b><span className="tr"><i className="lost" /><i className="kept" /></span>
-        </button>
+        <Fragment key={l}>
+          {k ? (
+            <span className={`ft2-drop${k - 1 === WORST ? " is-worst" : ""}`} aria-hidden="true"><i /><em>{DROPS[k - 1]}% leave</em></span>
+          ) : null}
+          <button type="button" className={k === h ? "is-on" : undefined} onPointerEnter={() => setH(k)} onFocus={() => setH(k)} style={{ "--w": `${w}%`, "--p": `${k ? FUNNEL[k - 1][1] : 100}%` }}>
+            <b>{l}</b><span className="tr"><i className="lost" /><i className="kept" /></span><u>{w}%</u>
+          </button>
+        </Fragment>
       ))}
-      <em className="ft2-note">{h === 2 ? "Biggest drop: fix this step first" : h ? "Some leave here" : "Everyone starts here"}</em>
+      <em className="ft2-note">{note}</em>
     </span>
   );
 }

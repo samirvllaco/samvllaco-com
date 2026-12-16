@@ -5983,7 +5983,7 @@ html.on-light .edge-blur:not(.edge-top) { opacity: 0; }
 :root:root:root .mx-grid.mx-tools a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; padding: 8px 8px 16px; }
 :root:root:root .mx-grid.mx-tools a > span:last-child { display: grid; gap: 4px; padding-inline: 8px; }
 .mx-thumb, .tl-thumb { display: block; aspect-ratio: 16 / 10; border-radius: var(--r-inner); overflow: hidden; background: var(--gray-900); box-shadow: inset 0 0 0 1px var(--alpha-white-08); }
-:is(.mx-thumb, .tl-thumb) img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
+:is(.mx-thumb, .tl-thumb) :is(img, .bkt) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { :root:root:root :is(.mx-tools a, .tl-list a):hover :is(.mx-thumb, .tl-thumb) img { scale: 1; } }
 :root:root:root .tl-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid, 20px); max-width: none; }
 :root:root:root .tl-list a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; height: 100%; padding: 8px 8px 20px; }
@@ -12283,7 +12283,7 @@ html.intro-css.intro-out .intro-logo { opacity: 0; transition: opacity .2s; }
   :root:root:root .solution-art { background-color: var(--surface-sunken); }
   :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--black); clip-path: inset(0 100% 0 0); transition: clip-path .35s var(--ease-out); }
   :root:root:root :is(.hres-grid > li, .hres-card, .tl-list a, .mx-tools-row a, .engagement-card, [data-ga-card]):hover :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art)::before { clip-path: inset(0); }
-  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) :is(img, .ga) { filter: brightness(calc(1 + var(--gh-o, 0) * .1)) saturate(calc(1 + var(--gh-o, 0) * .6)) contrast(calc(1 + var(--gh-o, 0) * .3)); translate: calc(var(--gh-x, 0) * .5px) calc(var(--gh-y, 0) * .5px); }
+  :root:root:root :is(.hres-thumb, .mx-thumb, .tl-thumb, .solution-art) :is(img, .ga, .bkt) { filter: brightness(calc(1 + var(--gh-o, 0) * .1)) saturate(calc(1 + var(--gh-o, 0) * .6)) contrast(calc(1 + var(--gh-o, 0) * .3)); translate: calc(var(--gh-x, 0) * .5px) calc(var(--gh-y, 0) * .5px); }
   :root:root:root .case-emblem, :root:root:root .svc-head .svc-glass { transition: filter .15s var(--ease-out); }
   :root:root:root .case-title:hover .case-emblem, :root:root:root .svc-head .svc-glass:hover { filter: brightness(1.1) saturate(1.6) contrast(1.3); }
 }
@@ -13229,3 +13229,38 @@ html:not(.is-live) .bx3 .cp2-card::after,
 @media (prefers-reduced-motion: reduce) { :root:root .fx-tabs button, :root:root .fx-tabs button > :is(.fx-n, .fx-tt) { transition: none; } }
 /* The open row's bar is drawn on the wash layer, not under it: the gradient is opaque and was covering the inset bar. */
 :root:root .fx-tabs button.is-on::before { border-left: 2px solid var(--blue-300); }
+
+/* The ebook thumbnail is drawn, not photographed, and its cover opens from the spine when you point at the card
+   (owner Loom, 15 Dec 2026: "we need to have the book the same style as the other 3D elements" and "please keep the
+   animated version so on hover we should see the animated. On this card is pretty, pretty important"). The cover
+   compresses toward the spine while its printing fades, so the leaf behind it comes into view. */
+.bkt-cv { transform-box: fill-box; transform-origin: left center; transition: transform .62s var(--ease-out); }
+.bkt-ink { transition: opacity .34s var(--ease-out); }
+.bkt-pg { opacity: .55; transition: opacity .5s var(--ease-out) .08s; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root .mx-tools-row a:hover .bkt-cv { transform: scaleX(.17) skewY(1.6deg); }
+  :root:root:root .mx-tools-row a:hover .bkt-ink { opacity: 0; transition-duration: .22s; }
+  :root:root:root .mx-tools-row a:hover .bkt-pg { opacity: 1; }
+}
+:root:root:root .mx-tools-row a:focus-visible .bkt-cv { transform: scaleX(.17) skewY(1.6deg); }
+:root:root:root .mx-tools-row a:focus-visible .bkt-ink { opacity: 0; }
+:root:root:root .mx-tools-row a:focus-visible .bkt-pg { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .bkt-cv, .bkt-ink, .bkt-pg { transition: none; } }
+
+/* A dated axis under the twelve month chart (owner Loom, 15 Dec 2026: "this one can show like year and date"), in the
+   same quiet type as the Trusted scale's ends. It sits under the plot, so no chart grows taller than its neighbours. */
+.fx-axis { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; justify-content: space-between; font-size: .6875rem; line-height: 1rem; color: var(--gray-400); pointer-events: none; }
+
+/* The funnel screen reads like a funnel (owner Loom, 15 Dec 2026: "the funnel data is very weak, it doesn't show
+   anything"): the share that reaches each step on the right, the drop between two steps on its own row, and the worst
+   drop in red. Rows are their natural height now that drop rows sit between the steps. */
+:root:root .ft2-fun { grid-template-rows: none; grid-auto-rows: min-content; gap: 2px; align-content: start; }
+:root:root .ft2-fun > button { grid-template-columns: 62px 1fr 32px; min-height: 22px; gap: 8px; }
+.ft2-fun u { justify-self: end; font-size: .625rem; font-variant-numeric: tabular-nums; text-decoration: none; color: inherit; }
+.ft2-fun > button.is-on u { color: var(--blue-300); }
+.ft2-drop { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; height: 14px; color: var(--gray-500); }
+.ft2-drop i { justify-self: center; width: 1px; height: 10px; background: var(--alpha-white-12); }
+.ft2-drop em { font-size: .5625rem; letter-spacing: .02em; }
+.ft2-drop.is-worst em { color: var(--rose-400); }
+.ft2-drop.is-worst i { background: color-mix(in srgb, var(--rose-400) 55%, transparent); }
+:root:root .ft2-fun .ft2-note { margin-top: 6px; }

@@ -32,7 +32,9 @@ const CHARTS = [
   { d: "M0 100 C96 99 176 82 272 62 L300 62", base: 100, pt: [272, 62], b: "100 baseline", a: "123 index" },
   { d: "M0 100 C84 98 150 70 268 20 L300 20", base: 100, pt: [268, 20], b: "100 baseline", a: "300 index" },
   { scale: true, from: 22, to: 88 },
-  { d: "M0 104 C90 101 180 84 268 54 L300 54", base: 104, pt: [268, 54], b: "Month 1", a: "Month 12" },
+  // Owner Loom, 15 Dec 2026: "this one can show like year and date". The run is twelve months, so the axis carries
+  // the months. The start month is Sam's to set; nothing here is invented.
+  { d: "M0 104 C90 101 180 84 268 54 L300 54", base: 104, pt: [268, 54], b: "Month 1", a: "Month 12", axis: ["Jan", "Apr", "Jul", "Oct", "Dec"] },
 ];
 const areaOf = (c) => `${c.d} L300 140 L0 140 Z`;
 // The area under the curve as a stretchable mask for the square field.
@@ -333,6 +335,7 @@ export default function Fixes() {
               <span className="fx-mark is-a" style={{ "--mx": `${(c.pt[0] / 300) * 100}%`, "--my": `${(c.pt[1] / 140) * 100}%` }}>{c.a}</span>
               <span className="fx-guide" />
               <span className="fx-pt" />
+              {c.axis ? <span className="fx-axis">{c.axis.map((m) => <span key={m}>{m}</span>)}</span> : null}
             </div>
           )}
         </div>

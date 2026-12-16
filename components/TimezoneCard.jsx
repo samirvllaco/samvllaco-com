@@ -7,7 +7,7 @@ import { CLIENT_CITIES, nearestCity } from "../lib/zones";
 // Shared version of the original compact worldwide card, with its live time bars.
 // Polish, 9 Dec 2026: the card says when I work in the visitor's own hours, the bars fill in as it scrolls into view, and it
 // ends with the one action (same name as everywhere: Discuss your project).
-// Owner Loom, 15 Dec 2026: the card is Tirana now, not Prizren, and the second row is the visitor's to choose from the
+// Owner Loom, 15 Dec 2026: my row is Tirana now, and the second row is the visitor's to choose from the
 // cities I actually work with ("we don't have to show a lot. We can make it interactive"). The globe follows the choice.
 export default function TimezoneCard() {
   const [pick, setPick] = useState(CLIENT_CITIES[0]);
