@@ -28,13 +28,25 @@ const FIXES = [
 // Owner Loom, 15 Dec 2026: "this chart should be animated a bit better and it can go a bit higher ... low conversion
 // can be maybe even red in the red color". The climbs are curves now and they reach higher, the design system one
 // actually climbs instead of lying flat, and the Before level is drawn in red so the problem and the fix read apart.
+// The twelve month run is dated, and it runs up to now (owner, 16 Dec 2026: "do until present date so touch 2027").
+// Worked out at build time from the calendar, not typed in, so it never goes stale: the span ends at the turn of the
+// coming year and covers the twelve months before it, with the year shown only where it changes.
+const DS_AXIS = (() => {
+  const end = new Date(new Date().getFullYear() + 1, 0, 1);
+  const start = new Date(end.getFullYear() - 1, 0, 1);
+  const label = (m) => {
+    const d = new Date(start.getFullYear(), start.getMonth() + m, 1);
+    const mon = d.toLocaleString("en-US", { month: "short" });
+    return d.getFullYear() === start.getFullYear() && m > 0 ? mon : `${mon} ${d.getFullYear()}`;
+  };
+  return [0, 3, 6, 9, 12].map(label);
+})();
+
 const CHARTS = [
   { d: "M0 100 C96 99 176 82 272 62 L300 62", base: 100, pt: [272, 62], b: "100 baseline", a: "123 index" },
   { d: "M0 100 C84 98 150 70 268 20 L300 20", base: 100, pt: [268, 20], b: "100 baseline", a: "300 index" },
   { scale: true, from: 22, to: 88 },
-  // Owner Loom, 15 Dec 2026: "this one can show like year and date". The run is twelve months, so the axis carries
-  // the months. The start month is Sam's to set; nothing here is invented.
-  { d: "M0 104 C90 101 180 84 268 54 L300 54", base: 104, pt: [268, 54], b: "Month 1", a: "Month 12", axis: ["Jan", "Apr", "Jul", "Oct", "Dec"] },
+  { d: "M0 104 C90 101 180 84 268 54 L300 54", base: 104, pt: [268, 54], b: "Month 1", a: "Month 12", axis: DS_AXIS },
 ];
 const areaOf = (c) => `${c.d} L300 140 L0 140 Z`;
 // The area under the curve as a stretchable mask for the square field.
