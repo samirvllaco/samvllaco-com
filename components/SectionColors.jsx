@@ -26,13 +26,21 @@ export default function SectionColors() {
     const bend = new Map();
     let gsapAsked = false;
     const deep = () => Math.round(Math.min(96, Math.max(32, window.innerWidth * 0.06)));
+    // Two guards, so the curve looks the same and the page stops paying for it (audit, 17 Dec 2026: --bend was the
+    // biggest style writer on the page, 981 writes in a 4 second scroll). The depth is a rounded integer and k is
+    // clamped, so outside the window where a band's foot crosses the screen the same value was re-targeted frame
+    // after frame, restarting the tween and writing the property anyway. Now the tween is only re-aimed when the
+    // target moves, and the property is only written when the rounded string changes, which covers the tail of the
+    // ease where power3.out holds the same tenth of a pixel for many frames.
     const setBend = (b, px) => {
       let o = bend.get(b);
-      if (!o) { o = { v: px, to: null }; bend.set(b, o); b.style.setProperty("--bend", `${px}px`); }
+      if (!o) { o = { v: px, to: null, target: px, last: `${px}px` }; bend.set(b, o); b.style.setProperty("--bend", `${px}px`); }
       const g = window.gsap;
-      if (g && !o.to) o.to = g.quickTo(o, "v", { duration: 0.6, ease: "power3.out", onUpdate: () => b.style.setProperty("--bend", `${o.v.toFixed(1)}px`) });
+      if (g && !o.to) o.to = g.quickTo(o, "v", { duration: 0.6, ease: "power3.out", onUpdate: () => { const s = `${o.v.toFixed(1)}px`; if (s === o.last) return; o.last = s; b.style.setProperty("--bend", s); } });
+      if (o.target === px) return;
+      o.target = px;
       if (o.to) o.to(px);
-      else { o.v = px; b.style.setProperty("--bend", `${px}px`); }
+      else { o.v = px; o.last = `${px}px`; b.style.setProperty("--bend", `${px}px`); }
     };
     const askGsap = () => {
       if (gsapAsked || window.gsap) return;

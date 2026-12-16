@@ -5862,6 +5862,17 @@ html.on-light .ask-me svg { background: var(--white); }
    scroll to desired color"). A band is dark (.is-dim) until it reaches the 60% line of the screen, then its paint and
    its color tokens animate to white over .9s; when the next section reaches the line it animates back to dark.
    SectionColors.jsx sets .is-dim. Without JS the bands stay white. */
+/* The three custom properties the scroll writes (audit, 17 Dec 2026). Counted live over a 4 second scroll:
+   --bend 981 writes, --hr-b 584, --hr-a 475, out of 2,113 style writes in that window. Unregistered, a custom
+   property is untyped and inherited, so each write invalidates style for the element and everything under it: a
+   .band-light holds a whole page band, which is why the trace showed about 97 elements recalculated per recalc.
+   Registered with inherits: false, a write touches only the element itself. Measured on live: elements
+   recalculated per 4 second scroll fell from 82,046 to 64,908 and from 77,692 to 65,276.
+   The pseudo-elements that read these values no longer inherit them, so each pulls them through explicitly
+   below. Without those lines the bend and the title sweep stop working. */
+@property --bend { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --hr-a { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --hr-b { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --band-paint { syntax: "<color>"; inherits: false; initial-value: var(--white); }
 @property --text { syntax: "<color>"; inherits: true; initial-value: var(--gray-50); }
 @property --muted { syntax: "<color>"; inherits: true; initial-value: var(--gray-400); }
@@ -13300,3 +13311,8 @@ html:not(.is-live) .bx3 .cp2-card::after,
 :root:root .fx-how button { transition: background-color .25s var(--ease-out), box-shadow .25s var(--ease-out), color .25s var(--ease-out), transform .25s var(--ease-out); }
 :root:root .fx-how button[aria-expanded="true"] { background: var(--alpha-blue-12); box-shadow: inset 0 0 0 1px var(--blue-300); color: var(--content-primary); }
 @media (prefers-reduced-motion: reduce) { :root:root .fx-how button { transition: none; } }
+
+/* The pseudo-elements that read the registered scroll properties pull them from their own element, because
+   inherits: false stops them arriving on their own (audit, 17 Dec 2026; see the @property block above). */
+.band-light::before { --bend: inherit; }
+.hr-c::before, .hr-c::after { --hr-a: inherit; --hr-b: inherit; }
