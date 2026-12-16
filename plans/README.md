@@ -16,9 +16,14 @@ reduced-motion blocks. `transition: all` appears zero times.
 | --- | --- | --- | --- |
 | 001 | Register the three scroll-written custom properties | HIGH | DONE |
 | 002 | Stop writing --bend on frames where it did not move | HIGH | DONE |
-| 003 | Remove the smooth-scroll library | HIGH | proposed |
+| 003 | The two remaining scroll costs are design decisions | HIGH | needs the owner's call |
 | 004 | Cache the section rects instead of measuring every frame | MEDIUM | proposed |
-| 005 | One motion token scale | LOW | proposed |
+| 005 | One motion token scale, and drop the unused bouncy curve | LOW | proposed |
 
-Order: 001 and 002 together (same surface, measured together), then 003 on its own because it changes how
-the page feels, then 004, then 005.
+001 and 002 are live. After them, measured on the built site: `--bend` writes fell from 987 to 34 in a
+4 second scroll, and elements recalculated fell from 71,949 and 72,126 (live, before) to 62,083 and
+62,005 (after), about 14%.
+
+What is left is in 003, and it is not a defect list: the scrubbed title reveal is 55% of the remaining
+style recalcs and the smooth-scroll library is 19%, and the owner asked for both. 004 is small (layout is
+only 5 to 11 ms/s today). 005 is housekeeping: `--ease-wind` is defined and used zero times.
