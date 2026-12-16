@@ -13280,3 +13280,23 @@ html:not(.is-live) .bx3 .cp2-card::after,
 }
 .tb-use { display: flex; flex-wrap: wrap; gap: 4px 8px; min-height: 20px; margin: 8px 0 0; font-size: .75rem; line-height: 20px; color: var(--content-tertiary); }
 .tb-use b { font-weight: 500; color: var(--content-primary); }
+
+/* The problem rows use the space they already take (owner Loom, 15 Dec 2026: "there is not a lot of space and things
+   are not very clear ... we can have more states, and this can be a bit more interactive"). The open row shows the
+   symptom under its title and the hovered row previews it; the rows share the panel height either way, so nothing
+   moves when you switch. */
+.fx-sym { display: block; max-width: 34ch; font-size: .8125rem; line-height: 1.25rem; color: var(--content-tertiary); opacity: 0; transform: translateY(-2px); transition: opacity .3s var(--ease-out), transform .3s var(--ease-out); }
+:root:root .fx-tabs button.is-on .fx-sym { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  :root:root .fx-tabs button:not(.is-on):hover .fx-sym { opacity: .72; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-sym { transition: none; } }
+
+/* The method chips answer the pointer too: the 6% to 12% wash was the same invisible hover (owner, same Loom: "this
+   goes the same for this one as well"). Now the ring turns blue, the words brighten and the chip lifts 1px. */
+@media (hover: hover) and (pointer: fine) {
+  :root:root .fx-how button:hover { background: var(--alpha-white-12); box-shadow: inset 0 0 0 1px var(--blue-300); color: var(--content-primary); transform: translateY(-1px); }
+}
+:root:root .fx-how button { transition: background-color .25s var(--ease-out), box-shadow .25s var(--ease-out), color .25s var(--ease-out), transform .25s var(--ease-out); }
+:root:root .fx-how button[aria-expanded="true"] { background: var(--alpha-blue-12); box-shadow: inset 0 0 0 1px var(--blue-300); color: var(--content-primary); }
+@media (prefers-reduced-motion: reduce) { :root:root .fx-how button { transition: none; } }
