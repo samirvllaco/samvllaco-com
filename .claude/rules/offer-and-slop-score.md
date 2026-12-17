@@ -88,3 +88,14 @@ The free scan requires only a public URL and the existing anti-abuse check. Emai
   week at $1,500, and one article priced "one or two sprint weeks" at $2,500 to $5,000.
 - Both live in `lib/plans.js` with the reason beside them. Never type either number into a page or an article without
   naming which week it is.
+
+## The hours ladder and the hourly rate (owner, 18 Dec 2026: "need plans like this + hourly rate fixed as-well", "hourly rate 65$")
+- `HOURLY` is $65 with no commitment. Every other way to buy is that same time bought cheaper by committing to more of
+  it up front, and `/pricing/` shows the arithmetic on each row rather than the word "save".
+- `TIERS` in `lib/plans.js`: Part time $4,500 / 75h ($60, -8%), Most of the week $7,000 / 125h ($56, -14%), Dedicated
+  $8,800 / 160h ($55, -15%). `tierRate` and `tierOff` work the rate and the percentage out; never type either.
+- The entry tier is `MONTHLY_FROM`, so the ladder and everything already published agree.
+- The sprint week needs no discount row: $1,500 divided by $65 is 23 hours, a three-day week at exactly the base rate.
+- The ladder stops at 160 hours, one full-time month. I am one person, so a "150+ hours" tier of the kind agencies
+  publish would be a promise I cannot keep. Never add a tier above a full-time month.
+- Hours are time committed in a month, not a timesheet the client is billed against. Say that wherever hours appear.

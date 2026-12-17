@@ -13390,3 +13390,36 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .membership-page > .sv-prose { margin-top: var(--space-section); }
 .sv-prose p:last-child { margin-bottom: 0; }
 .sv-prose h2 + p { margin-top: var(--gap-title); }
+
+/* Home: the written version of the work (owner, 18 Dec 2026). Reading width, in the section's own rhythm, set quieter
+   than the heading so it reads as the explanation under the title rather than a second lede competing with it. */
+/* The section header already carries its own gap-title below it; adding another here doubled it to 64px. */
+.wd-say { max-width: var(--prose); margin: 0 auto; }
+.wd-say p { margin: 0 0 24px; color: var(--content-secondary); font-size: 1.0625rem; line-height: 28px; }
+.wd-say p:last-child { margin-bottom: 0; }
+@media (min-width: 768px) { .wd-say p { margin-bottom: 32px; } }
+
+/* The hours ladder on /pricing/ (owner, 18 Dec 2026). One row per way to buy, read left to right: who it is for, the
+   hours it buys, what that works out to an hour, and the one action. Rows rather than cards, because the reader is
+   comparing one number down a column and columns of cards make that harder. */
+.tiers { margin-top: var(--space-section); }
+.tiers-lede { max-width: var(--prose); margin: var(--gap-title) 0 0; color: var(--content-secondary); font-size: 1.0625rem; line-height: 28px; }
+.tiers-list { list-style: none; margin: var(--gap-title) 0 0; padding: 0; display: grid; gap: 16px; }
+.tier { display: grid; gap: 16px; align-items: center; padding: 24px; border-radius: var(--r-card); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.tier-id { display: grid; gap: 8px; }
+.tier-name { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; line-height: 28px; color: var(--content-primary); }
+.tier-off { padding: 0 8px; border-radius: var(--r-sm); background: var(--alpha-blue-35); color: var(--blue-300); font-size: .75rem; line-height: 24px; }
+.tier-price { display: flex; align-items: baseline; gap: 4px; }
+.tier-price b { font-size: 2rem; line-height: 40px; letter-spacing: -.03em; color: var(--content-primary); font-variant-numeric: tabular-nums; }
+.tier-price span { color: var(--content-tertiary); font-size: .9375rem; }
+.tier-fit { margin: 0; color: var(--content-secondary); font-size: .9375rem; line-height: 24px; text-wrap: pretty; }
+.tier-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tier-facts li { display: flex; align-items: center; gap: 8px; color: var(--content-secondary); font-size: .9375rem; line-height: 24px; }
+.tier-facts svg { flex: none; color: var(--action-primary); }
+.tier-facts b { color: var(--content-primary); font-weight: 500; }
+.tier-go { justify-self: start; }
+.tiers-note { max-width: var(--prose); margin: var(--gap-content) 0 0; color: var(--content-tertiary); font-size: .9375rem; line-height: 24px; }
+@media (min-width: 900px) {
+  .tier { grid-template-columns: minmax(200px, 1fr) minmax(0, 1.4fr) minmax(220px, auto) auto; gap: 24px; padding: 24px 24px 24px 32px; }
+  .tier-go { justify-self: end; }
+}
