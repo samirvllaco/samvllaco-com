@@ -46,7 +46,7 @@ One caution on older information. Posts from August to October 2026 quote Supers
 - **Pick Superside if** you have a lot of creative volume, need video or motion, or want a team and a creative lead handling it.
 - **Pick neither if** the job is deep product UX that one person should learn screen by screen. Look at [a dedicated product designer on a monthly plan](/writing/best-design-subscriptions-for-saas/) instead.
 
-I sell that kind of plan, starting at $3,500 a month, with one request at a time like Designjoy. If you want to compare, [7 best Designjoy alternatives](/writing/designjoy-alternatives/) has the full list.
+I sell that kind of plan, starting at $4,500 a month, with one request at a time like Designjoy. If you want to compare, [7 best Designjoy alternatives](/writing/designjoy-alternatives/) has the full list.
 
 ## Questions people ask
 

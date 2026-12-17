@@ -182,3 +182,15 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - What: each page carries the CSS it can use at load inline (about 197 KB raw, about 35 KB more compressed HTML) and the 983 KB stylesheet no longer blocks the first paint. Home is left out (it got slower in the main-thread test).
 - Measured locally, phone Lighthouse: first paint 2.0 s to about 1.0 s on /work/, /services/, /book/, /writing/. Main-thread blocking went up by roughly 100 ms in a 4x-throttled test, because the full sheet is applied once more. Performance scores moved inside the noise of this machine (79 to 92 before, 81 to 91 after).
 - Expected: faster first paint on slow connections. Judge by field data (Search Console Core Web Vitals, LCP and INP on phones) 28 days after; not readable from this session.
+
+## 17 Dec 2026: monthly to $4,500, weekly sprint published at $1,500
+- What: `MONTHLY_FROM` $3,500 to $4,500 and a new `SPRINT_WEEK` of $1,500, published as a second card on `/pricing/`
+  beside the month. The month's card now carries the arithmetic: four sprint weeks are $6,000, the month is $4,500.
+  Updated in the six comparison articles that quote the monthly price, with their `modified` dates. `PROJECT_FROM`
+  stays $3,500 and the market ranges quoted in those articles are untouched, because they are about other companies.
+- Why: at $3,500 a month there was no coherent weekly price. A week at $1,500 meant four weeks cost $6,000 against a
+  $3,500 month, so either the week was unsellable or the month was underpriced. $4,500 is three sprint weeks, which
+  gives the month a reason a buyer can check on the page.
+- Expected: higher average value per client, and a cheaper first step for people not ready to commit to a month.
+  Judge by the booking mix (`/book/?offer=trial` against `/book/?offer=monthly` lead events) over the next 90 days,
+  against the 90 days before today. The analytics measure counts only, so revenue per client is not readable here.

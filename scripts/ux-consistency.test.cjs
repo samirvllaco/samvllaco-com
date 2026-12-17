@@ -64,10 +64,18 @@ test("mobile services and keyboard menu behavior follow shared contracts", () =>
 });
 
 test("approved engagement options are public and share the existing price source", () => {
-  const card = read("components/Engagements.jsx"), pricing = read("app/pricing/page.jsx");
-  assert.ok(card.includes("MONTHLY_FROM"));
-  assert.doesNotMatch(card, /TRIAL_WEEK|PROJECT_FROM|TRIAL_REFUND_PCT/);
+  const card = read("components/Engagements.jsx"), pricing = read("app/pricing/page.jsx"), plans = read("lib/plans.js");
+  // Two offers since 17 Dec 2026: the week and the month. The trial week belongs here now, because the first sprint week
+  // is the trial week; projects do not, because they are scoped and priced in writing rather than listed.
+  assert.ok(card.includes("MONTHLY_FROM") && card.includes("SPRINT_WEEK"));
+  assert.doesNotMatch(card, /PROJECT_FROM/);
+  assert.doesNotMatch(card, /\$[0-9][0-9,]*/); // every price on the card comes from lib/plans.js, never typed
   assert.match(card, /href="\/book\/\?offer=monthly"/);
+  assert.match(card, /href="\/book\/\?offer=trial"/);
+  // The month has to stay cheaper than four single weeks, or buying weeks beats subscribing and the membership has no
+  // reason to exist (owner, 17 Dec 2026). Guarded here so a later price change cannot quietly invert it.
+  const num = (k) => Number(new RegExp(`export const ${k} = (\\d+)`).exec(plans)[1]);
+  assert.ok(num("MONTHLY_FROM") < num("SPRINT_WEEK") * 4, "MONTHLY_FROM must stay under four sprint weeks");
   assert.doesNotMatch(pricing, /reviews|Loom|trial week|fixed-scope/i);
   assert.match(pricing, /<Engagements standalone/);
   assert.doesNotMatch(read("public/_redirects"), /^\/pricing\/?\s+\/book\//m);

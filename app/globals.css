@@ -13316,3 +13316,15 @@ html:not(.is-live) .bx3 .cp2-card::after,
    inherits: false stops them arriving on their own (audit, 17 Dec 2026; see the @property block above). */
 .band-light::before { --bend: inherit; }
 .hr-c::before, .hr-c::after { --hr-a: inherit; --hr-b: inherit; }
+
+/* Pricing: two ways to buy (owner, 17 Dec 2026). The sprint card and the month sit side by side so the arithmetic on the
+   month ("four weeks cost more than the month") is read against the week price rather than remembered from another page.
+   Both cards keep .membership-card, so the price size, the padding and the tick rows stay one spec; the sprint card only
+   drops the masthead's diagonal stripes, which stay on the month as the one pattern-breaker in the pair. */
+.membership-grid { display: grid; gap: var(--gap-grid); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; width: 100%; }
+.membership-grid > .membership-card { width: 100%; }
+/* The cards stretch to the taller of the two, so the slack goes above the button, not under the last line: the button and
+   the terms sit on the floor of both cards and the prices read across (ds-lint card-padding). */
+.membership-grid > .membership-card > .hero2-btn { margin-top: auto; }
+.membership-sprint .membership-masthead::before { content: none; }
+.membership-card .membership-math { margin: 0; color: var(--content-secondary); font-size: .9375rem; line-height: 24px; text-wrap: pretty; }

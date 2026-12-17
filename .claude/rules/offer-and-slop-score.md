@@ -67,3 +67,14 @@ The free scan requires only a public URL and the existing anti-abuse check. Emai
 - `/book/` reads it: the form shows "Interested in: <card title> (<offer>)", ticks the matching "What do you need?" choice, the sent message starts with that line, and the calendar's notes field starts with it (`&notes=` on the Cal.com frame). Only `?offer=` opens the message tab; a remembered choice leaves the calendar first.
 - New offers go in `INTENTS` in `lib/intent.js`, nowhere else. Keys are an allow-list; an unknown key is ignored.
 
+
+## Two ways to buy the same work (owner, 17 Dec 2026: "we can raise monthly a bit so sprints make sense because sprints are correct 1500 per week")
+- A week is `SPRINT_WEEK`, $1,500, and it is published on `/pricing/` beside the month. The trial week is the same
+  $1,500, because the trial week is simply the first sprint, with `TRIAL_REFUND_PCT` back if it is not a fit.
+- `MONTHLY_FROM` is $4,500, which is exactly three sprint weeks. It must stay under `SPRINT_WEEK * 4` whenever either
+  price changes, or buying four single weeks becomes cheaper than the month and the membership has no reason to exist.
+  The month's card states that arithmetic ("four sprint weeks cost $6,000") instead of the word "save".
+- `PROJECT_FROM` stays $3,500 (owner, 11 Dec 2026, for the edge over Designjoy). A project is a scoped piece of work and
+  is priced in writing, so it is not compared to the month and is not raised with it.
+- Both prices come from `lib/plans.js` only. The pricing page keeps "membership" as its one keyword (`seo.md`); the
+  sprint card is a second offer on that page, not a second page.

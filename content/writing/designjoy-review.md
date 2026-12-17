@@ -76,4 +76,4 @@ The founder alone, according to Designjoy. It says it does not hire other design
 
 ## Where to go next
 
-If you decide to leave or compare, read [switching from a design subscription in 7 steps](/writing/switch-from-design-subscription/). To try my own monthly plan from $3,500 a month, [book a 15-minute call](/book/) or [ask for a free audit](/free-audit/).
+If you decide to leave or compare, read [switching from a design subscription in 7 steps](/writing/switch-from-design-subscription/). To try my own monthly plan from $4,500 a month, [book a 15-minute call](/book/) or [ask for a free audit](/free-audit/).
