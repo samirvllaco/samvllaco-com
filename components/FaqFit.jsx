@@ -22,8 +22,7 @@ export default function FaqFit() {
         if (by <= 0) return;
         const y = window.scrollY + by;
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (window.__smooth && window.__smooth.scrollTo) window.__smooth.scrollTo(y, still ? { immediate: true } : { duration: 0.6, easing: (x) => 1 - Math.pow(1 - x, 3) });
-        else window.scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
+        window.scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
       }, 260);
     };
     document.addEventListener("toggle", onToggle, true);

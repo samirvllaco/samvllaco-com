@@ -131,8 +131,7 @@ export default function HowIWorkMotion() {
       const y = Math.round(window.scrollY + r.top + best * span);
       if (Math.abs(y - window.scrollY) < 8) return;
       snapping = Date.now() + 1100;
-      if (window.__smooth && window.__smooth.scrollTo) window.__smooth.scrollTo(y, { duration: 0.9, easing: (x) => 1 - Math.pow(1 - x, 3) });
-      else window.scrollTo({ top: y, behavior: "smooth" });
+      window.scrollTo({ top: y, behavior: "smooth" });
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -149,8 +148,7 @@ export default function HowIWorkMotion() {
         if (span <= 0) return;
         const y = Math.round(window.scrollY + r.top + MID[k] * span);
         snapping = Date.now() + 1300; clearTimeout(idle);
-        if (window.__smooth && window.__smooth.scrollTo) window.__smooth.scrollTo(y, { duration: 1, easing: (x) => 1 - Math.pow(1 - x, 3) });
-        else window.scrollTo({ top: y, behavior: "smooth" });
+        window.scrollTo({ top: y, behavior: "smooth" });
       } else if (stage && cards[k]) {
         stage.scrollTo({ left: cards[k].offsetLeft - stage.offsetLeft - parseFloat(getComputedStyle(stage).scrollPaddingLeft || 0), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }

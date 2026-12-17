@@ -5127,7 +5127,10 @@ html.is-live .ask-pill::before { animation-play-state: running; }
      type     display 56/60, section title 40/48, h1 and h2 at weight 500 (27 Nov 2026: thinner and more compact; was 64/68 and 48/56 at 600)
      rhythm   sections 96px apart at 1440 (56 on phones), 40px intro to content (32 on phones)
      width    content 1280px (was 1200)
-   Locomotive Scroll came back on 27 Nov 2026 with lerp .2 (components/SmoothScroll.jsx).
+   Scrolling is the browser's own (owner, 17 Dec 2026, after "feels laggy on scroll" twice). Locomotive Scroll ran here
+   from 27 Nov 2026 at lerp .2 and was measured as 19% of all style recalc during a scroll, and on Sam's Mac it alone
+   took a 4 second scroll from 73 frames to 119. The `data-lenis-prevent` attributes on the globe and the Ask panel are
+   left in place: they do nothing now and would be needed again if inertia ever returns.
    ========================================================================== */
 :root:root {
   --r-card: 8px; --r-inner: 6px; --r-sm: 4px; /* 27 Nov 2026: tighter corners everywhere (was 20 / 12 / 8, then 12 / 8 / 6) */

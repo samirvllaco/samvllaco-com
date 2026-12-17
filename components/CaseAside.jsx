@@ -105,11 +105,10 @@ export default function CaseAside({ items, hire = true }) {
     if (!el) return;
     e.preventDefault();
     const y = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - 104);
-    const fix = () => { if (Math.abs(el.getBoundingClientRect().top - 104) > 4) { if (window.__smooth) window.__smooth.scrollTo(y(), { immediate: true, force: true }); else window.scrollTo(0, y()); } };
-    const smooth = window.__smooth;
+    const fix = () => { if (Math.abs(el.getBoundingClientRect().top - 104) > 4) window.scrollTo(0, y()); };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (smooth && !still) smooth.scrollTo(y(), { duration: 0.9, force: true, onComplete: () => setTimeout(fix, 60) });
-    else { window.scrollTo({ top: y(), behavior: still ? "auto" : "smooth" }); setTimeout(fix, 900); }
+    window.scrollTo({ top: y(), behavior: still ? "auto" : "smooth" });
+    setTimeout(fix, 900);
     history.replaceState(null, "", `#${id}`);
     setActive(id);
   };
