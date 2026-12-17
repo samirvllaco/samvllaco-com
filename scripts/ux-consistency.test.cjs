@@ -76,7 +76,10 @@ test("approved engagement options are public and share the existing price source
   // reason to exist (owner, 17 Dec 2026). Guarded here so a later price change cannot quietly invert it.
   const num = (k) => Number(new RegExp(`export const ${k} = (\\d+)`).exec(plans)[1]);
   assert.ok(num("MONTHLY_FROM") < num("SPRINT_WEEK") * 4, "MONTHLY_FROM must stay under four sprint weeks");
-  assert.doesNotMatch(pricing, /reviews|Loom|trial week|fixed-scope/i);
+    // The page may name the trial week and a fixed-scope project: the owner's rule of 5 Dec 2026 says to show trial,
+  // fixed-scope project and monthly here, and since 17 Dec the trial week is simply the first sprint. What stays off
+  // is the rest of the ladder (client reviews, the Loom review), so the page keeps asking for one thing.
+  assert.doesNotMatch(pricing, /reviews|Loom/i);
   assert.match(pricing, /<Engagements standalone/);
   assert.doesNotMatch(read("public/_redirects"), /^\/pricing\/?\s+\/book\//m);
   assert.match(read("app/sitemap.js"), /"\/pricing\/"/);
