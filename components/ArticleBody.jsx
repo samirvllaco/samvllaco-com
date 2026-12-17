@@ -1,6 +1,7 @@
 import SamNote from "./SamNote";
 import Link from "next/link";
 import CopyBlock from "./CopyBlock";
+import CompareTable from "./CompareTable";
 import { parseInline } from "../lib/md";
 
 function Inline({ nodes }) {
@@ -33,6 +34,8 @@ export default function ArticleBody({ blocks, post }) {
         </table>
       </div>
     );
+    // ":::compare" tables: the same rows, with my column held at the end and one other shown at a time on a phone.
+    if (b.t === "compare") return <CompareTable key={i} head={b.head.map((h) => <T key={h} text={h} />)} rows={b.rows.map((r) => r.map((c, ci) => <T key={ci} text={c} />))} mine={b.mine} />;
     if (b.t === "code") return <CopyBlock key={i} text={b.text} />;
     // eslint-disable-next-line @next/next/no-img-element
     if (b.t === "photo") return <figure key={i} className="art-fig"><img src={b.src} width="1400" height="788" alt={b.alt} loading="lazy" decoding="async" /></figure>;
