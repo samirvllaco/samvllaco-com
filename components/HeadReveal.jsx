@@ -59,9 +59,23 @@ export default function HeadReveal() {
               // Each letter fades in (--hr-a), then its spectral chrome reflection drains into the letter's own colour (--hr-b).
               // The own colour is never read or written here: CSS mixes with currentColor, so a band that turns from
               // dark to light on the way in still ends with readable letters (owner, 1 Dec 2026: "text not readable").
+              // Tween a plain object and write the property only when the rounded value actually moved. GSAP re-renders
+              // a scrubbed timeline's tweens past their own end, so writing straight to the element wrote every letter
+              // on every frame, not the few under the front: 1,346 writes in a 40-step scroll where about 280 of them
+              // changed anything. Two decimals is below what the eye can see in a colour mix, and the same guard on
+              // --bend took 987 writes to 33 (17 Dec 2026). The timing, the easing and the result are unchanged.
               chars.forEach((c, i) => {
-                tl.fromTo(c, { "--hr-a": 0, "--hr-b": 1 }, { "--hr-a": 1, duration: step * 3, ease: "none" }, i * step)
-                  .to(c, { "--hr-b": 0, duration: step * 4, ease: "none" }, i * step + step * 3);
+                const v = { a: 0, b: 1, la: "0", lb: "1" };
+                const put = (key, prop, seen) => {
+                  const n = v[key].toFixed(2);
+                  if (n === v[seen]) return;
+                  v[seen] = n;
+                  c.style.setProperty(prop, n);
+                };
+                c.style.setProperty("--hr-a", "0");
+                c.style.setProperty("--hr-b", "1");
+                tl.to(v, { a: 1, duration: step * 3, ease: "none", onUpdate: () => put("a", "--hr-a", "la") }, i * step)
+                  .to(v, { b: 0, duration: step * 4, ease: "none", onUpdate: () => put("b", "--hr-b", "lb") }, i * step + step * 3);
               });
               return tl;
             },
