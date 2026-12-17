@@ -78,3 +78,13 @@ The free scan requires only a public URL and the existing anti-abuse check. Emai
   is priced in writing, so it is not compared to the month and is not raised with it.
 - Both prices come from `lib/plans.js` only. The pricing page keeps "membership" as its one keyword (`seo.md`); the
   sprint card is a second offer on that page, not a second page.
+
+## A sprint week and a project week are not the same week (owner decision applied, 17 Dec 2026)
+- `SPRINT_WEEK` $1,500 is sold week by week off a shared board, nothing scoped, nothing promised past that week.
+  `PROJECT_WEEK` $2,500 is what the design cost calculator estimates with, because a project week carries the scoping,
+  the revisions until it is right, and the risk of a price fixed in writing before the work starts.
+- Wherever either number appears in writing, say which week it is. Before this they both read as "a week of design
+  work" and the two pages contradicted each other: the calculator said $2,500 a week while the pricing page sold a
+  week at $1,500, and one article priced "one or two sprint weeks" at $2,500 to $5,000.
+- Both live in `lib/plans.js` with the reason beside them. Never type either number into a page or an article without
+  naming which week it is.

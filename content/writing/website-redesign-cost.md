@@ -1,4 +1,4 @@
-_A website redesign costs what the number of different pages, the content and the build add up to. With me a redesign starts at $3,500 at a fixed price, and a week of design work is about $2,500. Below is how to work out your own number in ten minutes._
+_A website redesign costs what the number of different pages, the content and the build add up to. With me a redesign starts at $3,500 at a fixed price, and a week of project work is about $2,500, more than my $1,500 weekly sprint because the price is fixed in writing before the work starts. Below is how to work out your own number in ten minutes._
 
 Published prices for a website redesign run from a few hundred dollars to six figures, which tells you nothing. The spread comes from five things you can count yourself. Count them, and you can tell a fair quote from a padded one.
 

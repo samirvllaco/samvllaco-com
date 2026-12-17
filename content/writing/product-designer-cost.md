@@ -37,7 +37,7 @@ If you are comparing quotes, convert them all to the same thing: what do I get, 
 
 **Who does the work.** An agency quote includes a project manager, an account lead and a margin. A freelancer quote is one person's time. Neither is wrong. They are different products.
 
-**Where the designer is.** Rates follow the cost of living. Figma's guide notes that designers in major US tech hubs charge more than those in lower-cost regions. I am in Tirana, which is part of why a senior week costs $2,500.
+**Where the designer is.** Rates follow the cost of living. Figma's guide notes that designers in major US tech hubs charge more than those in lower-cost regions. I am in Tirana, which is part of why a senior project week costs $2,500, and a weekly sprint off a shared board $1,500.
 
 **Speed.** A hard deadline next week costs more than the same work next month.
 
@@ -47,7 +47,7 @@ If you are comparing quotes, convert them all to the same thing: what do I get, 
 
 **$500 to $2,500.** A few hours of fixes on a live product, or one focused week on one flow. Enough to fix the screen that is losing people.
 
-**$2,500 to $5,000.** One or two sprint weeks. A full onboarding or a dashboard.
+**$2,500 to $5,000.** One or two project weeks, or up to three weekly sprints. A full onboarding or a dashboard.
 
 **$5,000 to $25,000.** A full product: flows, every screen and state, a component library and a clickable prototype. With a senior freelancer this is weeks, not months.
 

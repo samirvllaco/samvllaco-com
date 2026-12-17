@@ -194,3 +194,15 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
 - Expected: higher average value per client, and a cheaper first step for people not ready to commit to a month.
   Judge by the booking mix (`/book/?offer=trial` against `/book/?offer=monthly` lead events) over the next 90 days,
   against the 90 days before today. The analytics measure counts only, so revenue per client is not readable here.
+
+## 17 Dec 2026: the two week rates are named, and the scroll stops measuring itself
+- What: added `PROJECT_WEEK` ($2,500, what the cost calculator estimates with) beside `SPRINT_WEEK` ($1,500, what the
+  pricing page sells), and said which week is meant on the calculator, its page and the two articles that quoted a
+  week rate. No rate changed. Separately: removed the smooth-scroll library, guarded the title reveal's writes and
+  stopped re-measuring every section on every scroll frame.
+- Why: the calculator and the pricing page quoted different prices for "a week" with nothing to explain the gap, and
+  one article priced "one or two sprint weeks" at $2,500 to $5,000, which the new sprint price made wrong.
+  On motion: style recalcs during a 4 second scroll went from about 750 to 267, measured on the built site, with the
+  section measuring the largest part of it because every frame forced a layout flush.
+- Expected: fewer "why are there two prices" questions on calls, and a page that keeps up with the scroll on slower
+  machines. Judge the first on call notes, the second on Search Console INP for phones 28 days from today.
