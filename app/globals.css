@@ -13380,3 +13380,9 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .cmp-table tbody tr.is-lit th, .cmp-table tbody tr.is-lit td { background: var(--fill); }
 .cmp-table tbody tr.is-lit .cmp-mine { background: var(--card-2); }
 @media (prefers-reduced-motion: no-preference) { .cmp-table tbody tr th, .cmp-table tbody tr td { transition: background .2s var(--ease-out); } }
+
+/* Service page prose (owner, 18 Dec 2026): the written answer to the query the page is for, set at reading width in
+   the section rhythm so it reads as part of the page rather than a block of SEO text bolted to the foot. */
+.sv-prose p { max-width: var(--prose); margin: 0 0 20px; color: var(--content-secondary); font-size: 1.0625rem; line-height: 28px; }
+.sv-prose p:last-child { margin-bottom: 0; }
+.sv-prose h2 + p { margin-top: var(--gap-title); }

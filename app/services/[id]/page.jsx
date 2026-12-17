@@ -123,6 +123,17 @@ export default async function ServicePage({ params }) {
         </section>
       ) : null}
 
+      {/* The written answer to the query this page is for (owner, 18 Dec 2026: "use more content on sections ... full
+          keywords"). Before this, a service page carried almost no prose: /services/ux-audit/ had no paragraph over
+          25 words at all, so Google and the answer engines had nothing to read on a page meant to sell the service.
+          Copy lives in lib/service-pages.js next to the rest of the page's words. One main keyword per page (seo.md). */}
+      {p.prose ? (
+        <section className="sv-sec sv-prose" aria-labelledby="sv-prose-h">
+          <h2 id="sv-prose-h">{p.prose.title}</h2>
+          {p.prose.paras.map((t) => <p key={t.slice(0, 40)}>{t}</p>)}
+        </section>
+      ) : null}
+
       {d.get.length ? (
         <section className="sv-sec" aria-labelledby="sv-get-h">
           <h2 id="sv-get-h">What <span className="t2">you get</span></h2>
