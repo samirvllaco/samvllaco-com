@@ -2172,7 +2172,10 @@ html.is-scrolled .brand-me::after, :root[data-theme] html.is-scrolled .brand-me:
    Individual transform properties (translate, scale, rotate) are used so the motion
    never fights with existing transforms. Everything moving is behind no-preference.
    ========================================================================== */
-:root { --t-instant: 90ms; --t-fast: 150ms; --t-base: 250ms; --t-slow: 450ms; --ease-wind: cubic-bezier(.36, -.45, .3, 1.45); --ease-snap: cubic-bezier(.2, .9, .3, 1); }
+:root { --t-instant: 90ms; --t-fast: 150ms; --t-base: 250ms; --t-slow: 450ms; --ease-snap: cubic-bezier(.2, .9, .3, 1); }
+/* --ease-wind, an overshooting curve, was defined here and used by nothing (17 Dec 2026). Motion on this site is
+   ease-out on the way in and ease-in-out on the way across; a bounce belongs to a drag or a toy, not to a page a
+   client reads. If one is ever wanted, add it at the point of use rather than as a token nothing reaches for. */
 
 /* 17 Doherty + 20 Frequency: taps respond now (no 300ms delay), no flash */
 a, button, summary, [role="button"], label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }

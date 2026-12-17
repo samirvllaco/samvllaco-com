@@ -130,7 +130,11 @@ function check(vw) {
       const g = vtop(nb) - box(end).bottom;
       if (g < -2) continue; // side by side
       // Intro to content is --gap-title (32, 24 on phones; owner, 1 Dec 2026); a button row right under the intro keeps --gap-content.
-      const btnRow = nb.matches(".hero2-btn, .btn-row, [class*='-cta'], [class*='-go'], form, button") || !!nb.querySelector("input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea") || ([...nb.children].length && [...nb.children].every((c) => c.classList.contains("hero2-btn")));
+      // A field only makes the block a form row when it is the block's own field. A field inside a card is part of that
+      // card's content (the bento's design-to-code demo types into one), and the grid around it is ordinary content, so
+      // it keeps the title gap (17 Dec 2026; it was being asked for 40 instead of 32 on the home bento).
+      const field = nb.querySelector("input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea");
+      const btnRow = nb.matches(".hero2-btn, .btn-row, [class*='-cta'], [class*='-go'], form, button") || (!!field && !inCard(field)) || ([...nb.children].length && [...nb.children].every((c) => c.classList.contains("hero2-btn")));
       // Closing panels (title, line, then the action) keep --gap-content: DESIGN.md › Section title to content, exceptions.
       const want = btnRow || s.matches(".sv-end, .tl-cta, .case-close, .eb-end") ? GC : (vw < 768 ? 24 : 32);
       if (Math.abs(g - want) > 2) bad.push(`content ${where(h)}${name(end)} -> ${name(nb)}  ${Math.round(g)}px (want ${want})`);

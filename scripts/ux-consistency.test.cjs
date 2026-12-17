@@ -492,8 +492,14 @@ test("release verification checks every public smoke route during edge propagati
 
 test("startup work is reduced without removing portfolio content or chrome motion", () => {
   const sections = read("components/SectionColors.jsx"), loop = read("components/WorkLoop.jsx"), layout = read("app/layout.jsx");
-  assert.match(sections, /const rects = new Map\(els.map/);
-  assert.match(sections, /const foot = rects.get\(b\).bottom/);
+  // Sections are measured in page coordinates and the measurement is reused until a ResizeObserver says the page
+  // changed shape (17 Dec 2026). Measuring every section on every scroll frame forced a layout flush each time and was
+  // most of the style work during a scroll. The reads must stay out of the frame that writes classes and properties.
+  assert.match(sections, /const geometry = \(\) => \{/);
+  assert.match(sections, /new ResizeObserver\(stale\)/);
+  assert.match(sections, /const rects = geometry\(\);/);
+  assert.match(sections, /const foot = rects.get\(b\).bottom - y;/);
+  assert.doesNotMatch(sections.split("const apply = () => {")[1] || "", /getBoundingClientRect/);
   assert.match(loop, /const all = expanded && n > 1/);
   assert.match(loop, /initialScroll.current/);
   assert.match(layout, /min-width: 768px\) and \(pointer: fine\)/);
