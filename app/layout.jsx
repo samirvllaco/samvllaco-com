@@ -78,12 +78,14 @@ const MOTION_BOOT = `(function(){try{if(localStorage.getItem("sv:motion")==="off
 const INTRO_BOOT = `(function(){
 var h=document.documentElement;
 try{var n=navigator.connection;if(location.pathname!=="/"||location.hash||n&&(n.saveData||/^(slow-2g|2g|3g)$/.test(n.effectiveType))||sessionStorage.getItem("sv:intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("no-intro");return}sessionStorage.setItem("sv:intro","1")}catch(e){h.classList.add("no-intro");return}
+try{var lm=document.createElement("link");lm.rel="modulepreload";lm.href="/vendor/liquidmetal-1.js";document.head.appendChild(lm);
+if(matchMedia("(prefers-reduced-motion: no-preference)").matches){import("/vendor/liquidmetal-1.js").then(function(m){m.mountIntro({repetition:1.6,softness:.5,shiftRed:.28,shiftBlue:-.28,distortion:.08,contour:.4,angle:0})}).catch(function(){})}}catch(e){}
 h.classList.add("intro-brand");
 var done=false,tl=null,timer=0,hard=0;
 function off(){if(done)return;done=true;clearTimeout(timer);clearTimeout(hard);window.removeEventListener("keydown",skip);window.removeEventListener("pointerdown",skip);h.classList.add("no-intro")}
 function skip(){if(tl)tl.kill();off()}
 window.addEventListener("keydown",skip,{once:true});window.addEventListener("pointerdown",skip,{once:true});
-function exit(){if(done)return;var g=window.gsap,cols=document.querySelectorAll(".intro-col");if(g&&cols.length){h.classList.add("intro-gs");tl=g.timeline({onComplete:off});tl.to(".intro-logo",{opacity:0,duration:.2,ease:"power1.out"},0).to(cols,{yPercent:-100,duration:.6,ease:"expo.inOut",stagger:.035},.06)}else{h.classList.add("intro-css","intro-out");timer=setTimeout(off,1000)}}
+function exit(){if(done)return;var g=window.gsap,cols=document.querySelectorAll(".intro-col");if(g&&cols.length){h.classList.add("intro-gs");tl=g.timeline({onComplete:off});tl.to(".intro-lqm",{opacity:0,duration:.2,ease:"power1.out"},0).to(cols,{yPercent:-100,duration:.6,ease:"expo.inOut",stagger:.035},.06)}else{h.classList.add("intro-css","intro-out");timer=setTimeout(off,1000)}}
 if(matchMedia("(min-width: 768px) and (pointer: fine)").matches&&!window.gsap&&!window.__svGsapLoad){window.__svGsapLoad=new Promise(function(resolve){var s=document.createElement("script");s.src="/vendor/gsap-3.15.1.min.js";s.async=true;s.onload=function(){resolve(window.gsap||null)};s.onerror=function(){resolve(null)};document.head.appendChild(s)})}
 timer=setTimeout(exit,1400);hard=setTimeout(skip,2600)
 })();`;

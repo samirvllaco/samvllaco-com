@@ -404,6 +404,20 @@ change to the shader or the mount.
   header mark builds its WebGL context on pointer enter and destroys it on leave, and never on touch. A 20px mark on
   every page cannot justify a context at load (`speed.md`), and the module is ~20 kB against a home budget near 10 kB,
   so it is a dynamic import in both.
+- **The intro mark is mounted by the boot script, not by React** (`mountIntro` in the vendor module, called from
+  `INTRO_BOOT`). Hydration lands around 1.4s, which is the whole length of the intro, so a React-mounted intro mark
+  showed plain text for the entire intro and the metal only flashed as it faded out. From the boot script the first
+  metal frame lands at about 0.6s. Measured 18 Dec 2026: the exit begins at the same moment with the module blocked
+  (1705ms) and with it running (1726ms), so the metal costs the intro no time. `data-lqm="boot"` tells the React
+  component to leave that host alone.
+- **The intro exit fades `.intro-lqm`, the host, never `.intro-logo`.** The styled span is hidden under `.is-metal`
+  and the canvas is its sibling, so fading the span left the metal mark on screen after the intro had gone.
+- **The square after the word is painted into the same texture**, so it takes the same metal as the letters (owner,
+  18 Dec 2026: "same animation should be on dot (square) of logo as-well"). Its width, height, gap, radius and
+  vertical-align are read from the `::after` rule at paint time, so the two cannot drift. That means the text is drawn
+  on its real baseline (`textBaseline: "alphabetic"`, baseline worked out from the inline box model) rather than by
+  "middle", because the square is positioned from the baseline.
+- **`textDraw` lives in the vendor module**, not in the component, so the boot script and React paint identically.
 - **The live text always stays in the DOM** and is hidden only once the shader is actually drawing. No WebGL2, a
   blocked module, or reduced motion all read as the ordinary wordmark with nothing missing.
 - **The texture is painted from the font at render time**, never shipped as a picture, so the mark matches the display

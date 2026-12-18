@@ -20,50 +20,28 @@ export default function LiquidMark({ text, className = "", hoverOnly = false, pa
     const el = host.current;
     if (!el || reduced()) return;
     if (hoverOnly && !finePointer()) return;
+    if (el.dataset.lqm === "boot") return;   // the boot script already owns this one
 
     let api = null, stop = null, off = null, dead = false, canvas = null, started = 0;
-
-    const paint = (g, w, h) => {
-      // The font comes from the element that actually renders the text, which is the caller's own styled span
-      // (.intro-logo at 80px, .brand-word at 20px) nested inside .lqm-t. Reading .lqm-t or the host gives the
-      // page's inherited 18px and paints the mark a fifth of its real size.
-      const t = el.querySelector(".lqm-t");
-      const styled = t?.firstElementChild || t || el;
-      const cs = getComputedStyle(styled);
-      g.clearRect(0, 0, w, h);
-      // Not a design colour: this canvas is the shader's mask, where only the alpha channel is read (G = the shape).
-      // The metal the visitor sees comes from the shader, so the fill just has to be fully opaque.
-      g.fillStyle = "rgb(255 255 255)";
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      // Sized from the box so the metal mark sits exactly where the live text did.
-      // The canvas is already sized in device pixels, so the scale is its own width over the CSS box's.
-      const dpr = w / Math.max(el.getBoundingClientRect().width, 1);
-      g.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * dpr}px ${cs.fontFamily}`;
-      g.letterSpacing = cs.letterSpacing;
-
-      // Left-aligned at x=0, not centred: the box also holds the small square the styled span draws as ::after,
-      // so centring the word over the whole box would shift it right of where the live text sat.
-      g.textAlign = "left";
-      g.fillText(text, 0, h / 2);
-    };
 
     async function start() {
       if (api || dead) return;
       try {
-        await (document.fonts ? document.fonts.ready : Promise.resolve());
-        if (dead) return;
+        // Do not wait for document.fonts.ready before mounting. The intro runs for 1.35s, and waiting for the
+        // webfont put the first metal frame at about 1.8s: the visitor saw plain text for the whole intro and the
+        // metal flashed as it faded out. Mount now with whatever font is ready, then repaint once the real one is.
         const mod = await import(/* webpackIgnore: true */ "/vendor/liquidmetal-1.js");
         if (dead) return;
         canvas = document.createElement("canvas");
         canvas.className = "lqm-c";
         canvas.setAttribute("aria-hidden", "true");
         el.appendChild(canvas);
-        api = mod.mount(canvas, { frag: mod.FRAG, draw: paint, ...params });
+        api = mod.mount(canvas, { frag: mod.FRAG, draw: mod.textDraw(el, text), ...params });
         if (!api) { canvas.remove(); canvas = null; return; }
         el.classList.add("is-metal");
         started = performance.now();
         stop = loop(() => { api.render((performance.now() - started) / 1000 + 2.4); });
+        document.fonts?.ready.then(() => { if (!dead && api) api.repaint(); });
       } catch { /* no WebGL2, a blocked module, a refused context: the live text stays as it is */ }
     }
 

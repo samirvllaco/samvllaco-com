@@ -182,6 +182,9 @@ export function mount(canvas, opts) {
   setParams();
 
   return {
+    // Rebuild the texture from the draw callback. resize() cannot do this: it returns early when the size has not
+    // changed, and after a webfont finishes loading the size is the same but the glyphs are not.
+    repaint() { build(); },
     render(seconds) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(U.resolution, canvas.width, canvas.height);
@@ -199,4 +202,88 @@ export function mount(canvas, opts) {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
+}
+
+// Paint a host's own wordmark into the shader's texture. Shared so the React component and the intro boot script
+// paint identically; the owner's mark is live text, never a picture, so it follows the display font at any size.
+export function textDraw(host, text) {
+  return (g, w, h) => {
+    const t = host.querySelector(".lqm-t");
+    const styled = t?.firstElementChild || t || host;
+    const cs = getComputedStyle(styled);
+    g.clearRect(0, 0, w, h);
+    // Not a design colour: this canvas is the shader's mask, where only the alpha channel is read.
+    g.fillStyle = "rgb(255 255 255)";
+
+    const dpr = w / Math.max(host.getBoundingClientRect().width, 1);
+    g.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * dpr}px ${cs.fontFamily}`;
+    g.letterSpacing = cs.letterSpacing;
+
+    // Place the text on its real baseline, so the square can sit on the same baseline the CSS uses.
+    const m = g.measureText(text);
+    const asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    const lh = cs.lineHeight === "normal" ? asc + desc : parseFloat(cs.lineHeight) * dpr;
+    const baseline = (lh - (asc + desc)) / 2 + asc + (h - lh) / 2;
+
+    // Left-aligned at x=0: the box also holds the square, so centring the word would shift it right.
+    g.textAlign = "left";
+    g.textBaseline = "alphabetic";
+    g.fillText(text, 0, baseline);
+
+    // The square after the word goes into the same texture, so it takes the same metal as the letters. Every value
+    // is read from the ::after rule, so the two stay in step if the CSS changes.
+    const sq = styled !== host ? getComputedStyle(styled, "::after") : null;
+    const sw = sq ? parseFloat(sq.width) * dpr : 0;
+    if (sw > 0) {
+      const sh = parseFloat(sq.height) * dpr;
+      const gap = parseFloat(sq.marginInlineStart || sq.marginLeft || 0) * dpr;
+      const r = Math.min(parseFloat(sq.borderTopLeftRadius) * dpr || 0, sw / 2, sh / 2);
+      const rise = parseFloat(sq.verticalAlign) * dpr || 0;
+      const x = m.width + gap, y = baseline - rise - sh;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(x, y, sw, sh, r);
+      else g.rect(x, y, sw, sh);
+      g.fill();
+    }
+  };
+}
+
+// Mount on the first-visit intro mark straight from the boot script, without waiting for React. Hydration lands at
+// about 1.4s, which is the whole length of the intro, so a React-mounted intro mark showed plain text throughout and
+// the metal only flashed as it faded out. Mounting here costs the intro no time (measured 18 Dec 2026: the exit
+// begins at the same moment with the module blocked).
+export function mountIntro(params) {
+  const root = document.documentElement;
+  let api = null, raf = 0, t0 = 0;
+
+  const go = () => {
+    const host = document.querySelector(".intro-lqm");
+    if (root.classList.contains("no-intro")) return;
+    if (!host) { raf = requestAnimationFrame(go); return; }
+    host.dataset.lqm = "boot";                       // so the React component leaves this one alone
+    const canvas = document.createElement("canvas");
+    canvas.className = "lqm-c";
+    canvas.setAttribute("aria-hidden", "true");
+    host.appendChild(canvas);
+    api = mount(canvas, { frag: FRAG, draw: textDraw(host, host.textContent.trim()), ...params });
+    if (!api) { canvas.remove(); return; }
+    host.classList.add("is-metal");
+    document.fonts?.ready.then(() => api && api.repaint());
+    t0 = performance.now();
+    const frame = () => {
+      if (!api || root.classList.contains("no-intro")) return stop();
+      api.render((performance.now() - t0) / 1000 + 2.4);
+      raf = requestAnimationFrame(frame);
+    };
+    frame();
+  };
+
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    api?.destroy();
+    api = null;
+  };
+
+  go();
+  return stop;
 }
