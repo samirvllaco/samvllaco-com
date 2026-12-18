@@ -1,0 +1,212 @@
+/*
+ * Liquid metal on the Sam wordmark (owner, 18 Dec 2026, reference framer.com/m/LiquidMetal-7nNZ.js).
+ *
+ * The fragment shader is the `liquidMetalFragmentShader` from @paper-design/shaders v0.0.84, Apache-2.0,
+ * copyright Paper Design. Full licence and the reason this source was used instead of the owner's reference
+ * file are in scripts/liquidmetal/NOTICE.md. Keep that attribution with any build of this.
+ *
+ * Everything below the shader is ours: a small WebGL2 mount, and a texture built from live text rather than a
+ * picture, so the mark always matches the display font at whatever size and pixel ratio it is drawn at.
+ *
+ * The shader wants one texture: R is a gradient that falls away from the shape's edge, G is the shape itself.
+ * Paper Design make R with a Poisson solve; at wordmark sizes a two-pass chamfer distance transform gives the
+ * same read for a fraction of the work, which matters because this has to be cheap enough to sit in a header.
+ */
+
+const VERT = `#version 300 es
+precision mediump float;
+in vec2 a_pos;
+uniform vec2 u_resolution;
+uniform float u_imageAspectRatio;
+out vec2 v_imageUV;
+out vec2 v_objectUV;
+out vec2 v_responsiveUV;
+out vec2 v_responsiveBoxGivenSize;
+void main() {
+  gl_Position = vec4(a_pos, 0., 1.);
+  vec2 uv = a_pos * .5 + .5;
+  // Contain the mark in the canvas, so a wide wordmark keeps its proportions at any canvas shape.
+  float canvasAspect = u_resolution.x / max(u_resolution.y, 1.);
+  vec2 scale = canvasAspect > u_imageAspectRatio
+    ? vec2(canvasAspect / u_imageAspectRatio, 1.)
+    : vec2(1., u_imageAspectRatio / canvasAspect);
+  vec2 centred = (uv - .5) * scale;
+  v_imageUV = centred + .5;
+  v_imageUV.y = 1. - v_imageUV.y;
+  v_objectUV = centred;
+  v_responsiveUV = centred;
+  v_responsiveBoxGivenSize = u_resolution;
+}`;
+
+// R = distance in from the edge, G = the shape. Both 0 to 255, premultiplied by nothing.
+function textureFrom(draw, w, h) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  draw(g, w, h);
+  const src = g.getImageData(0, 0, w, h);
+  const a = src.data;
+
+  // Two-pass chamfer distance transform over the alpha channel. Outside the shape stays 0.
+  const n = w * h;
+  const dist = new Float32Array(n);
+  const BIG = 1e9;
+  for (let i = 0; i < n; i++) dist[i] = a[i * 4 + 3] > 127 ? BIG : 0;
+  const D1 = 1, D2 = 1.41421356;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (dist[i] === 0) continue;
+      let m = dist[i];
+      if (x > 0) m = Math.min(m, dist[i - 1] + D1);
+      if (y > 0) m = Math.min(m, dist[i - w] + D1);
+      if (x > 0 && y > 0) m = Math.min(m, dist[i - w - 1] + D2);
+      if (x < w - 1 && y > 0) m = Math.min(m, dist[i - w + 1] + D2);
+      dist[i] = m;
+    }
+  }
+  let max = 0;
+  for (let y = h - 1; y >= 0; y--) {
+    for (let x = w - 1; x >= 0; x--) {
+      const i = y * w + x;
+      if (dist[i] === 0) continue;
+      let m = dist[i];
+      if (x < w - 1) m = Math.min(m, dist[i + 1] + D1);
+      if (y < h - 1) m = Math.min(m, dist[i + w] + D1);
+      if (x < w - 1 && y < h - 1) m = Math.min(m, dist[i + w + 1] + D2);
+      if (x > 0 && y < h - 1) m = Math.min(m, dist[i + w - 1] + D2);
+      dist[i] = m;
+      if (m > max) max = m;
+    }
+  }
+
+  // The falloff is over a fixed band from the edge, not the whole shape: a thick letter should not read as a
+  // flat slab in the middle, and a thin one should not read as all edge.
+  const band = Math.max(6, Math.min(max, Math.round(Math.min(w, h) * 0.16)));
+  const out = new Uint8ClampedArray(n * 4);
+  for (let i = 0; i < n; i++) {
+    const alpha = a[i * 4 + 3];
+    const d = Math.min(dist[i] / band, 1);
+    out[i * 4] = Math.round(d * 255);
+    out[i * 4 + 1] = alpha;
+    out[i * 4 + 2] = 0;
+    out[i * 4 + 3] = 255;
+  }
+  return { data: new ImageData(out, w, h), aspect: w / h };
+}
+
+function compile(gl, type, src) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(sh);
+    gl.deleteShader(sh);
+    throw new Error(log || "shader failed to compile");
+  }
+  return sh;
+}
+
+const rgba = (hex, alpha = 1) => {
+  const h = hex.replace("#", "");
+  const v = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  return [parseInt(v.slice(0, 2), 16) / 255, parseInt(v.slice(2, 4), 16) / 255, parseInt(v.slice(4, 6), 16) / 255, alpha];
+};
+
+/**
+ * mount(canvas, { frag, draw, width, height, ...params }) -> { render(timeSeconds), resize(), destroy() }
+ * `draw(ctx, w, h)` paints the mark in solid white on transparent; everything else is the shader's job.
+ */
+export function mount(canvas, opts) {
+  const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: false, antialias: false, powerPreference: "low-power" });
+  if (!gl) return null;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, opts.frag));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link failed");
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a_pos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const u = (name) => gl.getUniformLocation(prog, name);
+  const U = {
+    image: u("u_image"), resolution: u("u_resolution"), time: u("u_time"), aspect: u("u_imageAspectRatio"),
+    colorBack: u("u_colorBack"), colorTint: u("u_colorTint"), softness: u("u_softness"),
+    repetition: u("u_repetition"), shiftRed: u("u_shiftRed"), shiftBlue: u("u_shiftBlue"),
+    distortion: u("u_distortion"), contour: u("u_contour"), angle: u("u_angle"),
+    shape: u("u_shape"), isImage: u("u_isImage"),
+  };
+
+  const tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+  let aspect = 1;
+  function build() {
+    const w = Math.max(2, canvas.width), h = Math.max(2, canvas.height);
+    const t = textureFrom(opts.draw, w, h);
+    aspect = t.aspect;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t.data);
+  }
+
+  function setParams() {
+    gl.uniform1i(U.image, 0);
+    gl.uniform4fv(U.colorBack, rgba(opts.colorBack || "#000000", 0));
+    gl.uniform4fv(U.colorTint, rgba(opts.colorTint || "#ffffff", 1));
+    gl.uniform1f(U.softness, opts.softness ?? 0.3);
+    gl.uniform1f(U.repetition, opts.repetition ?? 4);
+    gl.uniform1f(U.shiftRed, opts.shiftRed ?? 0.3);
+    gl.uniform1f(U.shiftBlue, opts.shiftBlue ?? -0.3);
+    gl.uniform1f(U.distortion, opts.distortion ?? 0.12);
+    gl.uniform1f(U.contour, opts.contour ?? 0.85);
+    gl.uniform1f(U.angle, opts.angle ?? 0);
+    gl.uniform1f(U.shape, 0);
+    gl.uniform1i(U.isImage, 1);
+  }
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    if (canvas.width === w && canvas.height === h) return;
+    canvas.width = w;
+    canvas.height = h;
+    build();
+  }
+
+  resize();
+  setParams();
+
+  return {
+    render(seconds) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(U.resolution, canvas.width, canvas.height);
+      gl.uniform1f(U.aspect, aspect);
+      gl.uniform1f(U.time, seconds);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+    resize,
+    destroy() {
+      gl.deleteTexture(tex);
+      gl.deleteBuffer(buf);
+      gl.deleteProgram(prog);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    },
+  };
+}

@@ -13477,3 +13477,13 @@ html:not(.is-live) .bx3 .cp2-card::after,
 @media (prefers-reduced-motion: no-preference) {
   .membership-card::before { transition: opacity .35s var(--ease-out); }
 }
+
+/* Liquid metal wordmark (owner, 18 Dec 2026). The live text stays in the DOM and keeps its place in the layout; the
+   canvas lies over it and the text is hidden only once the shader is actually running, so a browser without WebGL2,
+   a blocked module or reduced motion all read as the ordinary wordmark with nothing missing. */
+.lqm { position: relative; display: inline-block; }
+.lqm-c { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lqm.is-metal .lqm-t { visibility: hidden; }
+/* The square after the wordmark is the styled span's own ::after. Hiding the span to show the metal would hide the
+   square with it, so the square shows itself again: real CSS geometry, no second copy to keep in step. */
+.lqm.is-metal .lqm-t > *::after, .lqm.is-metal .lqm-t::after { visibility: visible; }

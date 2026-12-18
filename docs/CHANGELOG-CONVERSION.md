@@ -206,3 +206,9 @@ One entry per significant UI, UX, SEO or conversion change: date, what changed, 
   section measuring the largest part of it because every frame forced a layout flush.
 - Expected: fewer "why are there two prices" questions on calls, and a page that keeps up with the scroll on slower
   machines. Judge the first on call notes, the second on Search Console INP for phones 28 days from today.
+
+## 2026-12-18 Liquid metal on the Sam wordmark
+Owner asked for the Framer LiquidMetal look on the first-visit intro mark and the header mark. Built on the Apache-2.0
+Paper Design shader (the Framer reference is all rights reserved and is not used); the intro runs while on screen, the
+header only on pointer enter. Settings picked by measured luminance inside the glyphs so the letters stay bright on
+near-black. Expected outcome: none on conversion, it is a brand moment. Metric: none; judged by eye.

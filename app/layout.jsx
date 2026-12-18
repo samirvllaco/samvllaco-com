@@ -5,6 +5,7 @@ import "./bento-chrome.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BookBand from "../components/BookBand";
+import LiquidMark from "../components/LiquidMark";
 import { SITE } from "../lib/site";
 import { share } from "../lib/seo";
 
@@ -134,7 +135,11 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT + MOTION_BOOT + INTRO_BOOT + LIVE_REVIEW_BOOT }} />
         <div className="intro" aria-hidden="true">
           {Array.from({ length: 10 }, (_, i) => <i key={i} className="intro-col" style={{ "--c": i }} />)}
-          <span className="intro-logo">Sam</span>
+          {/* Liquid metal on the first-visit mark (owner, 18 Dec 2026). LiquidMark leaves the live text in place and
+              only hides it once the shader runs, and its observer never fires while html.no-intro keeps this hidden,
+              so every other page pays nothing for it. */}
+          <LiquidMark text="Sam" className="intro-lqm" fallback={<span className="intro-logo">Sam</span>}
+            params={{ repetition: 1.6, softness: .5, shiftRed: .28, shiftBlue: -.28, distortion: .08, contour: .4, angle: 0 }} />
         </div>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

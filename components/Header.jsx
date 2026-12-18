@@ -5,6 +5,7 @@ import ServicesMenu from "./ServicesMenu";
 import ResourcesMenu from "./ResourcesMenu";
 import HeaderScroll from "./HeaderScroll";
 import BrandFace from "./BrandFace";
+import LiquidMark from "./LiquidMark";
 import { EMAIL } from "../lib/site";
 import HeadCta from "./HeadCta";
 import MobileMenu from "./MobileMenu";
@@ -37,7 +38,11 @@ export default function Header() {
       <div className="wrap head-row">
         <Link prefetch={false} className="brand-me" href="/">
           <BrandFace />
-          <span className="brand-word">Sam</span><span className="sr-only"> Vllaco, home</span>
+          {/* Liquid metal on hover (owner, 18 Dec 2026). hoverOnly: the context is built on pointer enter and torn
+              down on leave, and never on touch, so the header keeps its load budget on every page. */}
+          <LiquidMark text="Sam" hoverOnly className="brand-lqm" fallback={<span className="brand-word">Sam</span>}
+            params={{ repetition: 1.4, softness: .5, shiftRed: .24, shiftBlue: -.24, distortion: .06, contour: .35, angle: 0 }} />
+          <span className="sr-only"> Vllaco, home</span>
           {/* Tooltip (owner, 30 Nov 2026: "when people hover here also add a tooltip"): says where the logo goes. */}
           <span className="brand-tip" aria-hidden="true">Home</span>
         </Link>

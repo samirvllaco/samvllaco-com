@@ -104,9 +104,13 @@ The free scan requires only a public URL and the existing anti-abuse check. Emai
 - Each engagement card names the design time it buys and what that works out to an hour, read from `lib/plans.js`:
   the sprint week from `SPRINT_WEEK / HOURLY` (23 hours at $65), the month from `TIERS[0]` (75 hours at $60). Never
   type either figure: the card and the hours ladder below it must always agree.
-- The card treatment follows the owner's reference: a soft light behind the orb in the masthead's top-left corner, and
-  a small orb mark. The light lives on `.membership-masthead::after`, not on the card, because the masthead paints its
-  own fill and a light on the card sat behind it. Brand blue, never the reference's orange (rule of 30 Nov 2026).
-- The month is the pattern-breaker in the pair: a brighter light that reaches further, and the "Most popular" tag.
+- The card treatment follows the owner's reference (second pass the same day, after "doesnt match my reference"): the
+  colour washes diagonally across the whole upper half of the card, with line art and specks over it (`mb-art`) and a
+  different hue per card. The wash is on `.membership-card::before`; the masthead gives up its own fill here so the
+  wash runs through it, keeping its border and hatch as texture. A small blob inside the masthead, which is what the
+  first pass shipped, reads as nothing: the reference's light covers the card. Brand blue, never the reference's
+  orange (rule of 30 Nov 2026).
+- The month is the pattern-breaker in the pair: a brighter, further-reaching wash and the "Most popular" tag.
+- `.mb-tag` uses `--blue-550`, not `--action-primary`: white on blue-500 measures 4.49:1, just under AA.
 - The tag sits in the identity row, never absolutely positioned in the corner: a right-anchored tag lands its left edge
   off the 4pt grid (ds-lint inset-grid) and crowded the status chip at 320px. The row wraps on phones with an 8px gap.

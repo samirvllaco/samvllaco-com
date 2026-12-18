@@ -389,3 +389,33 @@ Mobile and desktop service navigation must derive from `PUBLIC_SERVICES`. Group 
 - Visual rules: solution and engagement cards use shared semantic colors and the 4px spacing grid, existing radius tokens and 44px interactive targets. Prioritize content, legible text and visible focus over hover decoration. Spectral Chrome material rules supersede older blue-only decorative rim rules; keep blue for meaningful primary actions and status.
 - Conversion events count aggregate events, not unique users or actual completed bookings. No form contents, full URLs or persistent visitor identifiers in event payloads. Respect GPC/DNT. Qualified leads, bookings and won revenue must be reconciled with confirmed operational records.
 - Before calling a phase complete, verify the source contracts, build, browser report and live deployment separately. Never label a commit as a live deployment without evidence.
+
+## Liquid metal on the Sam wordmark (owner, 18 Dec 2026)
+
+Owner: "make on load logo and header logo animation like this https://framer.com/m/LiquidMetal-7nNZ.js@NbxdDP6uG73LOOi54hYX".
+
+The reference file itself is Fred Moon's, all rights reserved, so none of it is used here. The effect is the
+Apache-2.0 `liquidMetalFragmentShader` from Paper Design's `@paper-design/shaders`, vendored in
+`scripts/liquidmetal/` with its licence and the one change made to it (`NOTICE.md`), and built into
+`public/vendor/liquidmetal-1.js` by `node scripts/liquidmetal/build.mjs`. Rebuild and commit that file after any
+change to the shader or the mount.
+
+- **Two places, two modes** (`components/LiquidMark.jsx`): the first-visit intro mark runs while it is on screen; the
+  header mark builds its WebGL context on pointer enter and destroys it on leave, and never on touch. A 20px mark on
+  every page cannot justify a context at load (`speed.md`), and the module is ~20 kB against a home budget near 10 kB,
+  so it is a dynamic import in both.
+- **The live text always stays in the DOM** and is hidden only once the shader is actually drawing. No WebGL2, a
+  blocked module, or reduced motion all read as the ordinary wordmark with nothing missing.
+- **The texture is painted from the font at render time**, never shipped as a picture, so the mark matches the display
+  font at whatever size and pixel ratio it lands at. Read the font from the caller's own styled span, not from the
+  wrapper or `.lqm-t`: those inherit the page's 18px and paint the mark a fifth of its size.
+- **The word is painted left-aligned at x=0**, because the box also holds the `::after` square; centring the word over
+  the whole box shifts it right of where the live text sat. The square keeps its real CSS geometry and shows itself
+  again under `.is-metal` rather than being redrawn on the canvas.
+- **Settings are chosen for brightness, not for band count.** The shader's metal reflects a dark environment, so on
+  near-black a high `repetition` and `contour` leave the letter interiors hollow. Measured mean luminance inside the
+  glyphs: `repetition` 3.4 / `contour` .9 gives 135 with 23% of pixels under 70; `repetition` 1.6 / `contour` .4 /
+  `softness` .5 gives 178 with 1 to 6%, holding across three frames. The intro ships the second, the header a slightly
+  flatter version of it. Check any new setting the same way, over several frames, not on one still.
+- **Known, pre-existing, not from this work:** on hover the 8px square after the header wordmark shows its conic
+  chrome gradient's spokes as a faint pinwheel. Reproduced with the metal module blocked entirely.
