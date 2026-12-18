@@ -260,14 +260,19 @@ export function mountIntro(params) {
     const host = document.querySelector(".intro-lqm");
     if (root.classList.contains("no-intro")) return;
     if (!host) { raf = requestAnimationFrame(go); return; }
-    host.dataset.lqm = "boot";                       // so the React component leaves this one alone
+    // Only ever touch what is inside .lqm-in: that subtree is handed to React as raw HTML, so React does not
+    // reconcile it. Adding the canvas or a class to the host itself is a pre-hydration mismatch and React throws
+    // the subtree away.
+    const inner = host.querySelector(".lqm-in");
+    const label = host.querySelector(".lqm-t");
+    if (!inner || !label) return;
     const canvas = document.createElement("canvas");
     canvas.className = "lqm-c";
     canvas.setAttribute("aria-hidden", "true");
-    host.appendChild(canvas);
-    api = mount(canvas, { frag: FRAG, draw: textDraw(host, host.textContent.trim()), ...params });
+    inner.appendChild(canvas);
+    api = mount(canvas, { frag: FRAG, draw: textDraw(host, label.textContent.trim()), ...params });
     if (!api) { canvas.remove(); return; }
-    host.classList.add("is-metal");
+    label.classList.add("is-metal");
     document.fonts?.ready.then(() => api && api.repaint());
     t0 = performance.now();
     const frame = () => {

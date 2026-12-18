@@ -13483,4 +13483,5 @@ html:not(.is-live) .bx3 .cp2-card::after,
    a blocked module or reduced motion all read as the ordinary wordmark with nothing missing. */
 .lqm { position: relative; display: inline-block; }
 .lqm-c { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.lqm.is-metal .lqm-t { visibility: hidden; }
+.lqm-in { display: contents; }
+.lqm.is-metal .lqm-t, .lqm-t.is-metal { visibility: hidden; }

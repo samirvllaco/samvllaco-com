@@ -137,11 +137,17 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT + MOTION_BOOT + INTRO_BOOT + LIVE_REVIEW_BOOT }} />
         <div className="intro" aria-hidden="true">
           {Array.from({ length: 10 }, (_, i) => <i key={i} className="intro-col" style={{ "--c": i }} />)}
-          {/* Liquid metal on the first-visit mark (owner, 18 Dec 2026). LiquidMark leaves the live text in place and
-              only hides it once the shader runs, and its observer never fires while html.no-intro keeps this hidden,
-              so every other page pays nothing for it. */}
-          <LiquidMark text="Sam" className="intro-lqm" fallback={<span className="intro-logo">Sam</span>}
-            params={{ repetition: 1.6, softness: .5, shiftRed: .28, shiftBlue: -.28, distortion: .08, contour: .4, angle: 0 }} />
+          {/* Liquid metal on the first-visit mark (owner, 18 Dec 2026). The inner markup is handed over as raw HTML
+              so React never reconciles it: the boot script adds a canvas and hides the text about a second before
+              hydration, and React 19 treats pre-hydration changes to its own DOM as a mismatch and throws away the
+              subtree (error #418), which deleted the canvas on production. Everything the boot touches lives inside
+              .lqm-in, and the live text stays here for anyone without WebGL. */}
+          <span
+            className="lqm intro-lqm"
+            dangerouslySetInnerHTML={{
+              __html: '<span class="lqm-in"><span class="lqm-t"><span class="intro-logo">Sam</span></span></span>',
+            }}
+          />
         </div>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
