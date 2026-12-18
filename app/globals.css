@@ -12927,7 +12927,6 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
   html.is-scrolled.is-down:not(.mm-open) .site-header:not(:has(:focus-visible)) { transform: translateY(-44px); }
 }
 /* The header's primary button waits while the hero has the same one in view (V1). It keeps its place, so nothing moves. */
-.head-cta.is-held { opacity: 0; visibility: hidden; pointer-events: none; }
 .head-cta { transition: background-color .25s var(--ease-out), opacity .2s var(--ease-out), visibility .2s; }
 
 /* Work filters on phones (CX audit, 9 Dec 2026): industry row first, device and look under one disclosure. */
