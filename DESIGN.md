@@ -397,7 +397,7 @@ Owner: "make on load logo and header logo animation like this https://framer.com
 The reference file itself is Fred Moon's, all rights reserved, so none of it is used here. The effect is the
 Apache-2.0 `liquidMetalFragmentShader` from Paper Design's `@paper-design/shaders`, vendored in
 `scripts/liquidmetal/` with its licence and the one change made to it (`NOTICE.md`), and built into
-`public/vendor/liquidmetal-1.js` by `node scripts/liquidmetal/build.mjs`. Rebuild and commit that file after any
+`public/vendor/liquidmetal-2.js` by `node scripts/liquidmetal/build.mjs`. Rebuild and commit that file after any
 change to the shader or the mount.
 
 - **Two places, two modes** (`components/LiquidMark.jsx`): the first-visit intro mark runs while it is on screen; the

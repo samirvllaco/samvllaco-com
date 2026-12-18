@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const VERSION = 1;
+const VERSION = 2;   // Bump on every change: the file is served from the CDN by name, and a reused name is served from cache.
 const frag = readFileSync(join(here, "liquid-metal.frag"), "utf8");
 // The shader ships with its shared helpers interpolated in (declarePI, rotation2, simplexNoise, colorBandingFix).
 // They are resolved into liquid-metal.frag already; fail loudly rather than shipping a shader that cannot compile.
