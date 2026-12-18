@@ -2,7 +2,21 @@ import Link from "next/link";
 import CallIcon from "./CallIcon";
 import { HOURLY, MONTHLY_FROM, MONTHLY_TERMS, SPRINT_WEEK, TIERS, TRIAL_WEEK, TRIAL_REFUND_PCT, usd } from "../lib/plans";
 
+// The planet mark and the line art over the lit corner, after the owner's reference (18 Dec 2026). Drawn here rather
+// than as a picture so both take the card's own hue from currentColor, and so the sparkles sit in the washed area.
 const ORB = <span className="mb-orb" aria-hidden="true" />;
+const SWOOSH = (
+  <svg className="mb-art" viewBox="0 0 260 150" aria-hidden="true" fill="none" preserveAspectRatio="xMaxYMin slice">
+    <path d="M196 6c-34 6-54 26-58 52-3 21 10 36 33 36 26 0 44-18 44-41 0-19-12-33-31-37" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" opacity=".5" />
+    <path d="M232 22c-46 2-78 24-84 56-4 24 11 42 38 42" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" opacity=".3" />
+    <path d="M150 128c22 10 54 6 78-12" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" opacity=".22" />
+    <g fill="currentColor">
+      <circle cx="120" cy="34" r="1.4" opacity=".65" /><circle cx="168" cy="96" r="1" opacity=".45" />
+      <circle cx="214" cy="60" r="1.2" opacity=".55" /><circle cx="96" cy="78" r="1" opacity=".35" />
+      <circle cx="240" cy="104" r="1.4" opacity=".4" /><circle cx="140" cy="62" r=".9" opacity=".3" />
+    </g>
+  </svg>
+);
 
 const TICK = <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6" /></svg>;
 
@@ -23,6 +37,7 @@ export default function Engagements({ standalone = false }) {
     <section className="engagements stack membership-section" id="engagements" aria-label="Design pricing">
       <div className="membership-grid">
         <article className="engagement-card membership-card membership-sprint">
+          {SWOOSH}
           <header className="membership-masthead">
             {ORB}
             <div className="membership-identity">
@@ -40,6 +55,7 @@ export default function Engagements({ standalone = false }) {
           <p className="engagement-terms">One week, one problem. Add weeks as you need them, or move to the month at any point.</p>
         </article>
         <article className="engagement-card membership-card">
+          {SWOOSH}
           <header className="membership-masthead">
             {ORB}
             <div className="membership-identity">

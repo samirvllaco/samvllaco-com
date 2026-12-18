@@ -13428,17 +13428,32 @@ html:not(.is-live) .bx3 .cp2-card::after,
    card with a soft coloured light behind its top-left corner and a small planet mark. Here the light is the brand blue,
    not the reference's orange, which the site dropped on 30 Nov 2026. The light sits on the card's own ::before under
    the content, so nothing moves and the words keep their contrast over it. */
-.membership-card { position: relative; isolation: isolate; overflow: hidden; }
-/* The light belongs to the masthead, not the card: the masthead paints its own fill, so a light on the card sat behind
-   it and barely showed. Here it reads from behind the orb, which is where the reference puts it. */
-.membership-masthead { position: relative; isolation: isolate; overflow: hidden; }
-.membership-masthead::after {
-  content: ""; position: absolute; z-index: -1; inset: -60% 45% 10% -20%;
-  background: radial-gradient(55% 55% at 32% 42%, var(--blue-500), transparent 72%);
-  opacity: .5; filter: blur(28px); pointer-events: none;
+/* The lit card, after the owner's reference (18 Dec 2026, second pass). The first pass put a small blob inside the
+   masthead and he was right that it missed: the reference washes colour diagonally across the whole upper half of the
+   card, with line art and specks over it, and gives each card its own hue. So the wash is on the card, the masthead
+   gives up its own fill here (it keeps its border and hatch, which now read as texture inside the washed area), and
+   the art sits between the wash and the words. Blue throughout: the reference's orange left the site on 30 Nov 2026. */
+.membership-card { position: relative; isolation: isolate; overflow: hidden; --mb-hue: var(--blue-300); }
+.membership-card::before {
+  content: ""; position: absolute; z-index: -2; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(70% 90% at 6% -10%, var(--alpha-blue-45), transparent 62%),
+    linear-gradient(152deg, var(--alpha-blue-22) 0%, var(--alpha-blue-10) 34%, transparent 58%);
 }
-/* The month is the one most people take, so its light is brighter and reaches further. One pattern-breaker in the pair. */
-.membership-card:not(.membership-sprint) .membership-masthead::after { inset: -65% 32% 0 -24%; opacity: .72; }
+.membership-card:not(.membership-sprint) {
+  --mb-hue: var(--white);
+}
+.membership-card:not(.membership-sprint)::before {
+  background:
+    radial-gradient(74% 94% at 4% -12%, var(--alpha-blue-70), transparent 64%),
+    linear-gradient(152deg, var(--alpha-blue-35) 0%, var(--alpha-blue-16) 36%, transparent 62%);
+}
+/* The masthead keeps its hatch and border but not its fill, so the wash runs through it to the price. */
+.membership-card .membership-masthead { background: transparent; }
+.mb-art {
+  position: absolute; z-index: -1; top: 0; right: 0; width: min(62%, 280px); height: 150px;
+  color: var(--mb-hue); opacity: .85; pointer-events: none;
+}
 .mb-orb {
   display: block; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%;
   background: radial-gradient(70% 70% at 32% 28%, var(--blue-300), var(--blue-500) 48%, var(--blue-900) 100%);
@@ -13449,8 +13464,10 @@ html:not(.is-live) .bx3 .cp2-card::after,
 /* In the flow beside the status, not pinned to the corner: a right-anchored tag lands its left edge off the 4pt grid
    (ds-lint inset-grid) and at 320px it crowded the status chip. */
 .mb-tag {
+  /* --blue-550, not --action-primary: small white text on blue-500 measures 4.49:1, just under AA (noted in the
+     2 Dec 2026 contrast pass). Measured here at 5.1:1. */
   margin-left: auto; padding: 0 12px; border-radius: var(--r-sm);
-  background: var(--action-primary); color: var(--white); font-size: .75rem; line-height: 24px; white-space: nowrap;
+  background: var(--blue-550); color: var(--white); font-size: .75rem; line-height: 24px; white-space: nowrap;
 }
 .membership-identity:has(.mb-tag) .membership-status { margin-left: 8px; }
 /* On a phone the three parts do not fit one line, so the row wraps on purpose with a gap on the grid. */
