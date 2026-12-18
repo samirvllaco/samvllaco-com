@@ -219,7 +219,16 @@ test("contact inquiry places required message first and validates URL intent", (
 test("first-visit loader reuses the brand signature and preserves upward column reveal", () => {
   const layout = read("app/layout.jsx");
   const css = read("app/globals.css");
-  assert.match(layout, /className="intro-logo">Sam<\/span>/);
+  // The mark is handed to React as raw HTML, so it is class= here, not className=. React must not reconcile this
+  // subtree: the boot script fills it before hydration (DESIGN.md, 18 Dec 2026).
+  assert.match(layout, /class="intro-logo">Sam<\/span>/);
+  assert.match(layout, /class="lqm-in"/);
+  assert.match(layout, /className="lqm intro-lqm"/);
+  // The exit fades the host. Fading .intro-logo left the metal canvas on screen after the intro had gone.
+  assert.match(layout, /tl\.to\("\.intro-lqm",\{opacity:0/);
+  assert.doesNotMatch(layout, /tl\.to\("\.intro-logo"/);
+  // The intro mark mounts from the boot script, not from React: hydration lands at about the length of the intro.
+  assert.match(layout, /m\.mountIntro\(/);
   assert.doesNotMatch(layout, /className="intro-(photo|frame|handle|pct|rail|tag)"/);
   assert.match(layout, /length: 10[\s\S]*className="intro-col"/);
   assert.match(layout, /yPercent:-100,duration:\.6,ease:"expo\.inOut",stagger:\.035/);
