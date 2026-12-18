@@ -47,8 +47,15 @@ export default function HomeChoreo() {
     // and in the frame every other load-time measure shares (lib/frame.js, 11 Dec 2026).
     let gone = false;
     measure(() => { if (gone) return;
-    const found = SECS.map((c) => { const sec = root.querySelector(c.s); return sec ? [c, sec, sec.getBoundingClientRect().top] : null; }).filter(Boolean);
-    mutate(() => { if (gone) return; found.forEach(([c, sec, top]) => {
+    const found = SECS.map((c) => {
+      const sec = root.querySelector(c.s);
+      if (!sec) return null;
+      const h = sec.querySelector("h2") || sec;
+      // The title's own top is read here, in the same batch as the section's, so the scroll check below never has to
+      // measure (plan 004, 19 Dec 2026). Reading it inside the mutate pass would be a read after a write.
+      return [c, sec, sec.getBoundingClientRect().top, h, h.getBoundingClientRect().top + scrollY];
+    }).filter(Boolean);
+    mutate(() => { if (gone) return; found.forEach(([c, sec, top, h, hTop]) => {
       if (top < innerHeight) return;
       let t = 200;
       if (c.lead) { const l = sec.querySelector(c.lead); if (l) mark(l, "lead", 0); }
@@ -60,18 +67,30 @@ export default function HomeChoreo() {
         t = (c.block ? 260 : 200) + WAVE[Math.min(list.length - 1, WAVE.length - 1)];
       }
       if (c.cta) sec.querySelectorAll(c.cta).forEach((el) => mark(el, "cta", Math.min(t + 80, 420)));
-      wait.push([sec, sec.querySelector("h2") || sec]);
+      wait.push([sec, h, hTop]);
     }); on(); }); });
     // Checked on scroll (inside one frame), not with an observer: a jump past a section (an anchor, a restored scroll,
     // a fast fling) must still open it, and an observer never reports a title that skips from below to above the screen.
+    // Each title's position is held as a document top and compared against scrollY, so a scroll frame reads no layout
+    // at all (plan 004, 19 Dec 2026). It used to call getBoundingClientRect once per waiting section per frame, which
+    // forced a layout each time. The tops are taken again whenever anything above them can have moved.
     let raf = 0;
     const check = () => {
       raf = 0;
-      for (let i = wait.length - 1; i >= 0; i--) if (wait[i][1].getBoundingClientRect().top < innerHeight * 0.9) { go(wait[i][0]); wait.splice(i, 1); }
-      if (!wait.length) removeEventListener("scroll", on);
+      const y = scrollY, line = innerHeight * 0.9;
+      for (let i = wait.length - 1; i >= 0; i--) if (wait[i][2] - y < line) { go(wait[i][0]); wait.splice(i, 1); }
+      if (!wait.length) { removeEventListener("scroll", on); ro?.disconnect(); }
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    const remeasure = () => {
+      if (gone || !wait.length) return;
+      const y = scrollY;
+      for (const w of wait) w[2] = w[1].getBoundingClientRect().top + y;
+      on();
+    };
     addEventListener("scroll", on, { passive: true });
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(remeasure) : null;
+    ro?.observe(root);
     const revealFocus = e => {
       const sec = e.target.closest?.("section");
       if (!sec || !root.contains(sec)) return;
@@ -79,11 +98,12 @@ export default function HomeChoreo() {
       clearMarks(sec);
     };
     root.addEventListener("focusin", revealFocus);
-    addEventListener("resize", on, { passive: true });
+    addEventListener("resize", remeasure, { passive: true });
     return () => {
       gone = true;
+      ro?.disconnect();
       removeEventListener("scroll", on);
-      removeEventListener("resize", on);
+      removeEventListener("resize", remeasure);
       root.removeEventListener("focusin", revealFocus);
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
