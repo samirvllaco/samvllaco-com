@@ -1,6 +1,8 @@
 import Link from "next/link";
 import CallIcon from "./CallIcon";
-import { MONTHLY_FROM, MONTHLY_TERMS, SPRINT_WEEK, TRIAL_WEEK, TRIAL_REFUND_PCT, usd } from "../lib/plans";
+import { HOURLY, MONTHLY_FROM, MONTHLY_TERMS, SPRINT_WEEK, TIERS, TRIAL_WEEK, TRIAL_REFUND_PCT, usd } from "../lib/plans";
+
+const ORB = <span className="mb-orb" aria-hidden="true" />;
 
 const TICK = <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6" /></svg>;
 
@@ -22,6 +24,7 @@ export default function Engagements({ standalone = false }) {
       <div className="membership-grid">
         <article className="engagement-card membership-card membership-sprint">
           <header className="membership-masthead">
+            {ORB}
             <div className="membership-identity">
               <span className="membership-brand" aria-label="Sam Vllaco">Sam<span aria-hidden="true" /></span>
               <span className="membership-status">Booked week by week</span>
@@ -30,6 +33,7 @@ export default function Engagements({ standalone = false }) {
             <p className="engagement-fit">For one focused week on one problem, with no commitment after it.</p>
           </header>
           <div className="engagement-price"><span>Per week · USD</span><div className="membership-rate"><b>{usd(SPRINT_WEEK)}</b><span>/ week</span></div></div>
+          <p className="membership-hrs">{Math.round(SPRINT_WEEK / HOURLY)} hours of design time, at {usd(HOURLY)} an hour.</p>
           <p className="membership-math">Your first week is the trial week, {usd(TRIAL_WEEK)} with {TRIAL_REFUND_PCT}% back if it is not a fit.</p>
           <ul className="membership-features">{SPRINT.map(item => <li key={item}>{TICK}<span>{item}</span></li>)}</ul>
           <Link prefetch={false} href="/book/?offer=trial" className="hero2-btn hero2-btn-light">Book a week<CallIcon /></Link>
@@ -37,14 +41,17 @@ export default function Engagements({ standalone = false }) {
         </article>
         <article className="engagement-card membership-card">
           <header className="membership-masthead">
+            {ORB}
             <div className="membership-identity">
               <span className="membership-brand" aria-label="Sam Vllaco">Sam<span aria-hidden="true" /></span>
+              <span className="mb-tag">Most popular</span>
               <span className="membership-status">Availability on request</span>
             </div>
             <h2>Monthly membership</h2>
             <p className="engagement-fit">For product teams that need ongoing design without hiring full time.</p>
           </header>
           <div className="engagement-price"><span>Starting at · USD</span><div className="membership-rate"><b>{usd(MONTHLY_FROM)}</b><span>/ month</span></div></div>
+          <p className="membership-hrs">{TIERS[0].hours} hours of design time, which works out at {usd(Math.round(TIERS[0].mo / TIERS[0].hours))} an hour.</p>
           <p className="membership-math">Four sprint weeks cost {usd(SPRINT_WEEK * 4)}. A month is {usd(MONTHLY_FROM)}, so you get the fourth week for nothing.</p>
           <ul className="membership-features">{MONTHLY.map(item => <li key={item}>{TICK}<span>{item}</span></li>)}</ul>
           <Link prefetch={false} href="/book/?offer=monthly" className="hero2-btn hero2-btn-primary">Discuss membership<CallIcon /></Link>

@@ -13423,3 +13423,40 @@ html:not(.is-live) .bx3 .cp2-card::after,
   .tier { grid-template-columns: minmax(200px, 1fr) minmax(0, 1.4fr) minmax(220px, auto) auto; gap: 24px; padding: 24px 24px 24px 32px; }
   .tier-go { justify-self: end; }
 }
+
+/* Pricing cards, lit corner and orb (owner, 18 Dec 2026: "make pricing have this effects"). The reference is a dark
+   card with a soft coloured light behind its top-left corner and a small planet mark. Here the light is the brand blue,
+   not the reference's orange, which the site dropped on 30 Nov 2026. The light sits on the card's own ::before under
+   the content, so nothing moves and the words keep their contrast over it. */
+.membership-card { position: relative; isolation: isolate; overflow: hidden; }
+/* The light belongs to the masthead, not the card: the masthead paints its own fill, so a light on the card sat behind
+   it and barely showed. Here it reads from behind the orb, which is where the reference puts it. */
+.membership-masthead { position: relative; isolation: isolate; overflow: hidden; }
+.membership-masthead::after {
+  content: ""; position: absolute; z-index: -1; inset: -60% 45% 10% -20%;
+  background: radial-gradient(55% 55% at 32% 42%, var(--blue-500), transparent 72%);
+  opacity: .5; filter: blur(28px); pointer-events: none;
+}
+/* The month is the one most people take, so its light is brighter and reaches further. One pattern-breaker in the pair. */
+.membership-card:not(.membership-sprint) .membership-masthead::after { inset: -65% 32% 0 -24%; opacity: .72; }
+.mb-orb {
+  display: block; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%;
+  background: radial-gradient(70% 70% at 32% 28%, var(--blue-300), var(--blue-500) 48%, var(--blue-900) 100%);
+  box-shadow: inset 0 1px 1px var(--alpha-white-35, var(--alpha-white-16)), 0 6px 20px var(--alpha-blue-35);
+}
+.membership-card:not(.membership-sprint) .mb-orb { background: radial-gradient(70% 70% at 32% 28%, var(--white), var(--blue-300) 38%, var(--blue-550) 100%); }
+/* The corner tag, square like every other chip on the site (radius rule of 27 Nov 2026). */
+/* In the flow beside the status, not pinned to the corner: a right-anchored tag lands its left edge off the 4pt grid
+   (ds-lint inset-grid) and at 320px it crowded the status chip. */
+.mb-tag {
+  margin-left: auto; padding: 0 12px; border-radius: var(--r-sm);
+  background: var(--action-primary); color: var(--white); font-size: .75rem; line-height: 24px; white-space: nowrap;
+}
+.membership-identity:has(.mb-tag) .membership-status { margin-left: 8px; }
+/* On a phone the three parts do not fit one line, so the row wraps on purpose with a gap on the grid. */
+.membership-identity { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 480px) { .membership-identity:has(.mb-tag) .membership-status { margin-left: 0; } }
+.membership-hrs { margin: 8px 0 0; color: var(--content-tertiary); font-size: .9375rem; line-height: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .membership-card::before { transition: opacity .35s var(--ease-out); }
+}

@@ -99,3 +99,14 @@ The free scan requires only a public URL and the existing anti-abuse check. Emai
 - The ladder stops at 160 hours, one full-time month. I am one person, so a "150+ hours" tier of the kind agencies
   publish would be a promise I cannot keep. Never add a tier above a full-time month.
 - Hours are time committed in a month, not a timesheet the client is billed against. Say that wherever hours appear.
+
+## Pricing cards: hours, lit corner, orb (owner, 18 Dec 2026: "make pricing have this effects and add how many hours each sprint includes")
+- Each engagement card names the design time it buys and what that works out to an hour, read from `lib/plans.js`:
+  the sprint week from `SPRINT_WEEK / HOURLY` (23 hours at $65), the month from `TIERS[0]` (75 hours at $60). Never
+  type either figure: the card and the hours ladder below it must always agree.
+- The card treatment follows the owner's reference: a soft light behind the orb in the masthead's top-left corner, and
+  a small orb mark. The light lives on `.membership-masthead::after`, not on the card, because the masthead paints its
+  own fill and a light on the card sat behind it. Brand blue, never the reference's orange (rule of 30 Nov 2026).
+- The month is the pattern-breaker in the pair: a brighter light that reaches further, and the "Most popular" tag.
+- The tag sits in the identity row, never absolutely positioned in the corner: a right-anchored tag lands its left edge
+  off the 4pt grid (ds-lint inset-grid) and crowded the status chip at 320px. The row wraps on phones with an 8px gap.
