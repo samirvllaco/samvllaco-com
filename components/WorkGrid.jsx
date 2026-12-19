@@ -36,7 +36,7 @@ function WorkCard({ w, seen, first }) {
   }
   function hoverOff() { clearTimeout(tick.current); clearInterval(tick.current); setCur(-1); }
   return (
-    <Link prefetch={false} href={`/work/${w.slug}/`} className="work-card" aria-label={`${w.title}: See the case study`} aria-describedby={w.sub ? `wc-sub-${w.slug}` : undefined} onMouseEnter={hoverOn} onMouseLeave={hoverOff}>
+    <Link prefetch={false} href={`/work/${w.slug}/`} className="work-card" onMouseEnter={hoverOn} onMouseLeave={hoverOff}>
       <span className="work-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={w.big} srcSet={`${w.small} ${w.smallW}w, ${w.big} ${w.w}w`} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 420px" width={w.w} height={w.h} alt={w.alt} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
@@ -48,7 +48,7 @@ function WorkCard({ w, seen, first }) {
       {/* Card system, work card (owner, 1 Dec 2026: "Panel, like home"): title, one line, the card link. */}
       <span className="work-meta">
         <span className="work-title">{w.title}</span>
-        {w.sub ? <span className="work-sub" id={`wc-sub-${w.slug}`}>{w.sub}</span> : null}
+        {w.sub ? <span className="work-sub">{w.sub}</span> : null}
         <CardGo>See the case study</CardGo>
       </span>
     </Link>
@@ -58,7 +58,7 @@ function WorkCard({ w, seen, first }) {
 function FeatCard({ w, feat }) {
   const b = BRANDS[w.slug];
   return (
-    <Link prefetch={false} href={`/work/${w.slug}/`} className="wk-feat" aria-label={`Featured: ${w.title}. See the case study`} aria-describedby={`wf-head-${w.slug}`}>
+    <Link prefetch={false} href={`/work/${w.slug}/`} className="wk-feat">
       <span className="wk-feat-im">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {feat.img ? (
@@ -74,7 +74,7 @@ function FeatCard({ w, feat }) {
           {b && b.logo ? <img src={b.logo} width="24" height="24" alt="" /> : null}
           <b>Featured</b>{b ? <><span aria-hidden="true">·</span>{b.name}</> : null}<span aria-hidden="true">·</span>{w.title}
         </span>
-        <span className="wk-feat-t" id={`wf-head-${w.slug}`}>{feat.head}</span>
+        <span className="wk-feat-t">{feat.head}</span>
         <span className="wk-feat-s">{w.sub}</span>
         <span className="wk-feat-gl">
           {feat.glance.map((g) => <span key={g.label}><span>{g.label}</span><span>{g.text}</span></span>)}

@@ -54,6 +54,35 @@ founder decide what to buy." 52 points, 11 of them P1.
   uses the shared page-header `.lede`, the same as every other page head: 8px under the title, muted.
 - **/book/ named the offer but not its terms (#8, #29):** "Interested in: Trial week" now continues "$1,500 for one
   week, 50% back if it is not a fit." The project and monthly offers carry their own line. All from lib/plans.js.
-- **Work cards read as one long link (#45):** each card link is named "Title: See the case study" with the one-line
-  summary as its description; the featured card the same with its headline.
+- **Work cards read as one long link (#45): tried and undone.** Naming each card "Title: See the case study" failed
+  the repo's axe check (label-content-name-mismatch: every visible word of a link must be in its name). The cards keep
+  their full names.
 - **Skipped:** work filter order (#34): Law firms stays first, owner rule of 27 Nov 2026 ("law firms are my target").
+
+## Round 2 (05:20 UTC)
+
+ChatGPT Pro hit its usage limit after round 1 (until 07:16 UTC), so round 2 ran on its faster model in a new chat.
+It read the live pages' content but could not render mobile layouts or test keyboard and forms; its P3 list is marked
+"not confirmed". 25 points.
+
+### Changed
+- **Budget started at $5,000 (P1 #1, also open since the 17 Dec nightly audit):** the message form now starts at
+  "$1,500 to $5,000". The trial week and sprints are $1,500 and projects start at $3,500. The Cal.com booking form has
+  its own list in Samir's Cal.com account and still starts at $5,000.
+- **Message box asked for what the fields below already ask (#17):** the placeholder is now "What are you building,
+  and what would you like me to help with?"
+- **Pricing hard to find (#8):** the Services menu link to /pricing/ said "Design membership"; it now says "Pricing
+  and plans", since the page covers the hour, the week, the month and projects.
+- **User testing wording (#12):** the UX audit FAQ said testing is part of the audit while the deliverables say "on
+  request". The FAQ now says "Yes, on request" and that participants and scope are agreed first.
+
+### Skipped, and why
+- **Calendar loading and failure states (#4):** already built (CalFrame: skeleton, then after 8 s a note with "Open the
+  calendar" and the email).
+- **Free audit confirmation (#2):** the form already shows a success note; a delivery time needs Samir's number.
+- **Mining case study, project status labels, proof sources (#6, #7, #13):** need facts only Samir has.
+- **Pricing as a top-level nav item (#8):** the header already fails the floating-header width check at 1920 and 2560 on
+  /services/ and /resources/; another item would make it worse. The Services menu link was renamed instead.
+- **"Best for" lines on the solve cards (#9), Selected work moved below services (#10):** reordering and new
+  positioning lines on owner-built sections; listed for Samir.
+- **Trial refund procedure (#15):** needs Samir's process.
