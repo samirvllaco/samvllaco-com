@@ -60,7 +60,7 @@ export default function Pricing() {
     <Crumbs items={[{ name: "Pricing", href: "/pricing/" }]} />
     <header className="case-head ph-std">
       <h1 id="engagement-h">UI/UX design <span className="t2">pricing</span></h1>
-      <p className="ph-lede">Buy my time a week at a time at {usd(SPRINT_WEEK)} or a month at {usd(MONTHLY_FROM)}, or get a fixed-price project from {usd(PROJECT_FROM)}. You work with me, not with an account manager, and the price is in writing before anything starts.</p>
+      <p className="lede">Buy my time a week at a time at {usd(SPRINT_WEEK)} or a month at {usd(MONTHLY_FROM)}, or get a fixed-price project from {usd(PROJECT_FROM)}. You work with me, not with an account manager, and the price is in writing before anything starts.</p>
     </header>
     <Engagements standalone />
     <Tiers />
