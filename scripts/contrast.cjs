@@ -9,9 +9,21 @@ const { chromium } = require("playwright");
 
 const BASE = process.env.BASE || "http://localhost:4173";
 const OUT = path.join(__dirname, "..", "out");
-const AXE = [
-  path.join(require.resolve("lighthouse/package.json", { paths: [process.env.NODE_PATH || ""] }), "..", "node_modules", "axe-core", "axe.min.js"),
-].find((p) => fs.existsSync(p));
+// axe-core ships with the global lighthouse install, but npm hoists it to the top of node_modules as often as it
+// nests it under lighthouse, and when it hoists, the nested path throws MODULE_NOT_FOUND and the check never runs
+// (19 Dec 2026: it had been unrunnable in the container for that reason). Try both, then any NODE_PATH root.
+const AXE_ROOTS = (() => {
+  const roots = (process.env.NODE_PATH || "").split(path.delimiter).filter(Boolean);
+  const out = [];
+  try {
+    const lh = require.resolve("lighthouse/package.json", { paths: roots.length ? roots : [""] });
+    out.push(path.join(lh, "..", "node_modules", "axe-core", "axe.min.js")); // nested
+    out.push(path.join(lh, "..", "..", "axe-core", "axe.min.js"));           // hoisted beside lighthouse
+  } catch { /* lighthouse not on NODE_PATH; fall through to the roots below */ }
+  for (const r of roots) out.push(path.join(r, "axe-core", "axe.min.js"));
+  return out;
+})();
+const AXE = AXE_ROOTS.find((p) => fs.existsSync(p));
 if (!AXE) { console.error("axe-core not found (it ships with the global lighthouse install)"); process.exit(2); }
 
 function pages() {
@@ -116,6 +128,12 @@ const SIZES = [{ name: "phone", width: 390, height: 844 }, { name: "desktop", wi
             for (const el of document.querySelectorAll("body *")) {
               const cs = getComputedStyle(el);
               if (!/text/.test(cs.webkitBackgroundClip || cs.backgroundClip) || !/gradient/.test(cs.backgroundImage) || !el.textContent.trim()) continue;
+              // A gradient only paints the glyphs when the text fill is transparent. With an opaque fill (the header
+              // wordmark: white text over a chrome gradient that is only revealed on hover) the glyphs are that colour
+              // and the gradient is irrelevant, so judging the stops reported the wordmark at 1.38:1 when it renders
+              // white at 19.28:1, measured from its pixels (19 Dec 2026). Let the plain-text pass above handle those.
+              const fill = rgb(cs.webkitTextFillColor || cs.color);
+              if (fill.length >= 3 && (fill[3] === undefined || fill[3] > .5)) continue;
               const b = el.getBoundingClientRect(); if (b.bottom <= 0 || b.top >= innerHeight || !b.width) continue;
               const stops = (cs.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(rgb).filter((v) => v[3] === undefined || v[3] > .5);
               if (!stops.length) continue;
