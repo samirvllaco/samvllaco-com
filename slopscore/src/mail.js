@@ -20,7 +20,10 @@ function layout(paras, unsub) {
   const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#ffffff;color:#1c1c1e;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif"><div style="max-width:560px">${paras.map((p) => (p.startsWith("<") ? p : `<p style="margin:0 0 16px">${p}</p>`)).join("")}<p style="margin:32px 0 0;font-size:13px;color:#6e6e73">You got this because you checked a site on samvllaco.com. <a href="${unsub}" style="color:#6e6e73">Unsubscribe</a></p></div></body></html>`;
   return html;
 }
-const text = (paras, unsub) => `${paras.map((p) => p.replace(/<li[^>]*>/g, "- ").replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, "$2 ($1)").replace(/<[^>]+>/g, "")).join("\n\n")}\n\nUnsubscribe: ${unsub}`;
+// The plain-text alternative has to undo esc(): stripping tags leaves the entities behind, so a quoted heading from
+// someone's page arrived as &#39;Colchon Grado Sur&#39; in every text-only client (found 19 Dec 2026).
+const unesc = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const text = (paras, unsub) => `${paras.map((p) => unesc(p.replace(/<li[^>]*>/g, "- ").replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, "$2 ($1)").replace(/<[^>]+>/g, ""))).join("\n\n")}\n\nUnsubscribe: ${unsub}`;
 const link = (href, label) => `<a href="${href}" style="color:#2f6bff">${esc(label)}</a>`;
 
 // d: { domain, score, label, report, fixes: [titles], unsub, unlocked, locked }
@@ -49,23 +52,32 @@ export function render(step, d) {
       "The fixes with the biggest impact:",
       list,
       `Every fix has copy-paste prompts for Lovable, Cursor and Claude Code: ${link(d.report, "open your report")}.`,
-      `If you want the rules behind these fixes, so the next page you build doesn't need them, that's what my book is for: ${link(`${SITE}/fix-ai-slop-ui/`, "27 copy-paste prompts, $12.99")}.`,
+      // The book used to be the upsell here. Outreach promotes higher-priced work now (owner, 9 Dec 2026).
+      `If you want someone to go through the rest of the site with you rather than fix it from a list, that is what ${link(`${SITE}/services/ux-audit/`, "a UX audit")} is, and ${link(`${SITE}/free-audit/`, "the free one")} is a fair way to see how I work first.`,
       `Reply if anything in the report is unclear. I read every reply.`,
       sign,
     ];
     return { subject: `Your Slop Score: ${d.score}/100 for ${d.domain}`, paras };
   }
   if (step === 1) {
+    // Their issue, in their words, not a lesson about type scales that every reader got the same (19 Dec 2026).
+    // Without a stored issue it falls back to the score, which is still about their site and not about sites in
+    // general. No book: higher-priced work is what outreach promotes now (owner, 9 Dec 2026).
+    const t = d.top;
     return {
-      subject: `The fix that moves ${d.domain} the most`,
+      subject: t ? `About ${d.domain}: ${String(t.title).toLowerCase()}` : `The one thing I'd fix on ${d.domain} first`,
       paras: [
         "Hi,",
-        "Most sites I check lose points in the same place: too many sizes. Font sizes, gaps, corner radii. Every new value is a small decision nobody made on purpose, and together they read as generated.",
-        "The quickest win is a scale. Pick 6 text sizes and spacing in 8px steps, then replace every value that isn't on it. It takes an hour and usually drops the score by 10 or more.",
-        `My book walks through this and 26 more fixes, each with a prompt you paste into your AI builder: ${link(`${SITE}/fix-ai-slop-ui/`, "see the book")} ($12.99).`,
-        `Fixed a few things already? ${link(`${SITE}/slop-score/`, "Check the site again")} and compare.`,
+        t
+          ? `Of everything the check flagged on ${esc(d.domain)}, this is the one I'd fix first: <b>${esc(t.title)}</b>.`
+          : `${esc(d.domain)} scored <b>${d.score}/100</b>. Lower is better, and the first fix is where most of that number sits.`,
+        t && t.wrong ? `What it found: ${esc(t.wrong)}` : "",
+        "It is worth doing first because it is the kind of thing a visitor feels before they can name it, and it is usually an afternoon rather than a redesign.",
+        `The full report has the exact change and the prompts to make it: ${link(d.report, "open your report")}.`,
+        `Want someone to go through the rest with you? ${link(`${SITE}/free-audit/`, "A free UX audit")} is the honest place to start, and ${link(`${SITE}/services/ux-audit/`, "a paid UX audit")} is the version where I fix what I find.`,
+        `Changed something already? ${link(`${SITE}/slop-score/`, "Run it again")} and see what moved.`,
         sign,
-      ],
+      ].filter(Boolean),
     };
   }
   if (step === 2) {
@@ -191,6 +203,9 @@ const details = (row, report) => {
     domain: row.domain, score: report?.score ?? row.score, label: report?.label || "",
     report: `${SITE}/slop-score/r/${row.report_id}`,
     fixes: issues.slice(0, report?.unlocked ? 5 : 3).map((x) => x.title).filter(Boolean),
+    // Their own worst issue, with the sentence of evidence that names what is actually on their page. The follow-up
+    // used to open with a general lesson about type scales, which is the same email everyone got (19 Dec 2026).
+    top: issues[0] ? { title: issues[0].title, wrong: issues[0].wrong, category: issues[0].category } : null,
     unlocked: Boolean(report?.unlocked), locked: report?.unlocked ? 0 : Math.max(0, issues.length - 3),
     unsub: `${SITE}/api/slop-score/unsubscribe?t=${row.token}`,
   };
