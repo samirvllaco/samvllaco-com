@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
-import { BUDGETS, MONTHLY_FROM, PROJECT_FROM, TRIAL_WEEK, TRIAL_REFUND_PCT, usd } from "../lib/plans";
+import { BUDGETS, HOURLY, MONTHLY_FROM, PROJECT_FROM, SPRINT_WEEK, TIERS, TRIAL_WEEK, TRIAL_REFUND_PCT, usd } from "../lib/plans";
 import Swap from "./Swap";
 import { conversion } from "../lib/conversion";
 import { INTENTS, keepIntent, readIntent, intentLine } from "../lib/intent";
@@ -16,6 +16,9 @@ const OFFER_TERMS = {
   trial: `${usd(TRIAL_WEEK)} for one week, ${TRIAL_REFUND_PCT}% back if it is not a fit`,
   project: `From ${usd(PROJECT_FROM)}, with a fixed price and timeline in writing before I start`,
   monthly: `From ${usd(MONTHLY_FROM)} a month, pause or cancel monthly`,
+  hourly: `${usd(HOURLY)} an hour, no commitment`,
+  week: `${usd(SPRINT_WEEK)} a week, booked a week at a time`,
+  ...Object.fromEntries(TIERS.map((t) => [t.id, `${usd(t.mo)} a month for ${t.hours} hours of my time`])),
 };
 const HEARD = ["Google", "ChatGPT, Claude or another AI", "Reddit or Quora", "X or LinkedIn", "A friend", "Other"];
 
@@ -69,7 +72,7 @@ export default function ContactSwitch({ call, aside }) {
     } catch { setErr("fallback"); setState("error"); }
     finally { submitting.current = false; }
   }
-  const monthly = offer === INTENTS.monthly.label;
+  const monthly = offer === INTENTS.monthly.label || Boolean(INTENTS[offerKey]?.month);
   const budgetOptions = monthly ? [`${usd(MONTHLY_FROM)}/month`, `Above ${usd(MONTHLY_FROM)}/month`, "Not sure yet"] : [...BUDGETS, "Not sure yet"];
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
