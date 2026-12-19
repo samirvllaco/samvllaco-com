@@ -9133,6 +9133,15 @@ a.ig-see { text-decoration: none; }
 .sx-pay-msg { display: grid; justify-items: center; gap: 16px; margin: 0; padding: 48px 24px; text-align: center; font-size: .9375rem; color: var(--content-secondary); }
 .sx-pay-msg p { margin: 0; }
 .sx-pay-mount:empty { display: none; }
+/* Checkout skeleton (19 Dec 2026): the shape of the Stripe form while it mounts, so the card never reads as empty.
+   One soft sweep, paused until the page is live and still for reduced motion, per the ambient-motion rule. */
+.sx-pay-sk { display: grid; gap: 12px; padding: 16px; }
+.sx-pay-sk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sx-pay-sk i { display: block; height: 40px; border-radius: var(--r-sm); background: var(--alpha-white-06); }
+.sx-pay-sk .sx-pay-sk-go { height: 44px; background: var(--alpha-blue-16); }
+.is-live .sx-pay-sk i { animation: sx-sk 1.4s var(--ease-out) infinite; }
+@keyframes sx-sk { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .is-live .sx-pay-sk i { animation: none; } }
 
 /* Slop Score result: focus on paying (owner, 2 Dec 2026: "hide the navigation on this page so people focus only on
    paying"). Only the logo stays; :has() on the server-rendered page class, so nothing shows and then hides. */

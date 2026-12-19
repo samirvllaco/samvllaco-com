@@ -19,6 +19,23 @@ const loadStripe = () => loading || (loading = new Promise((res, rej) => {
   document.head.appendChild(s);
 }));
 
+// Warm the connection and the script as soon as the page is live, long before the card is near (owner, 19 Dec 2026:
+// "keep the embeded pay but show it faster"). This costs no session: stripe.js is a static script, and the session is
+// still only created when the card actually approaches, so visitors who never scroll that far still make none. It is
+// the part of the wait that was serialised behind the scroll, about 300 ms of DNS, TLS and parse on a cold connection.
+let warmed = false;
+function warm() {
+  if (warmed || typeof document === "undefined") return;
+  warmed = true;
+  for (const [rel, href] of [["preconnect", "https://js.stripe.com"], ["preconnect", "https://api.stripe.com"], ["dns-prefetch", "https://js.stripe.com"]]) {
+    const l = document.createElement("link");
+    l.rel = rel; l.href = href; l.crossOrigin = "";
+    document.head.appendChild(l);
+  }
+  // Fetch and parse stripe.js now, so the only thing left on approach is creating the session and mounting.
+  loadStripe().catch(() => { /* the on-approach path reports it; a cold failure here must stay silent */ });
+}
+
 export default function StripePay({ pk, reportId, email, onPaid, fallback }) {
   const wrap = useRef(null);
   const box = useRef(null);
@@ -33,9 +50,16 @@ export default function StripePay({ pk, reportId, email, onPaid, fallback }) {
   useEffect(() => {
     const el = wrap.current; // the mount box is display: none until Stripe fills it, so it never intersects
     if (!el || near) return undefined;
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
+    // Warm on the first interaction, whatever the scroll position: by the time anyone reaches the card the script
+    // is already parsed. requestIdleCallback keeps it off the first paint's main thread.
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+    const t = idle(warm);
+    // 2400px, up from 800px (owner, 19 Dec 2026: "show it faster"). On a phone that is about three screens of
+    // warning, which at a normal reading scroll is a second or two: enough for the session and the mount to finish
+    // before the card arrives, instead of the visitor watching "Loading secure checkout" when it does.
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "2400px 0px" });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); if (window.cancelIdleCallback && typeof t === "number") window.cancelIdleCallback(t); };
   }, [near]);
 
   useEffect(() => {
@@ -56,7 +80,19 @@ export default function StripePay({ pk, reportId, email, onPaid, fallback }) {
 
   return (
     <div ref={wrap} id="sx-pay" className="sx-pay" tabIndex={-1} aria-label="Secure checkout">
-      {st === "idle" || st === "loading" ? <p className="sx-pay-msg" role="status">Loading secure checkout…</p> : null}
+      {/* A skeleton in the shape of the checkout, not a line of text (19 Dec 2026). With the warm-up above this is
+          rarely seen at all, but when it is, the card reads as a payment form arriving rather than as an empty box
+          with a status line in the middle of it. The real form is 192px and the box reserves 200, so nothing jumps.
+          aria-hidden on the bars: the status line below carries the meaning for a screen reader. */}
+      {st === "idle" || st === "loading" ? (
+        <div className="sx-pay-sk">
+          <div className="sx-pay-sk-row" aria-hidden="true"><i /><i /></div>
+          <i className="sx-pay-sk-bar" aria-hidden="true" />
+          <i className="sx-pay-sk-bar" aria-hidden="true" />
+          <i className="sx-pay-sk-go" aria-hidden="true" />
+          <p className="sr-only" role="status">Loading secure checkout</p>
+        </div>
+      ) : null}
       {st === "error" ? (
         <div className="sx-pay-msg" role="alert">
           <p>The checkout didn't load here.</p>
