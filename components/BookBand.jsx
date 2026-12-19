@@ -4,7 +4,6 @@ import CopyEmailInline from "./HirePanelCopy";
 import { useQrZoom } from "./QrZoom";
 import { usePathname } from "next/navigation";
 import { BOOKING_URL, SITE } from "../lib/site";
-import { TRIAL_WEEK, usd } from "../lib/plans";
 
 /* Booking calendar shown above the footer on every page except /book, which has its own. */
 // The QR opens with GSAP (owner, 28 Nov 2026: "open qr code with gsap animation, smooth"): the small code flies from its
@@ -49,7 +48,7 @@ export default function BookBand() {
           the calendar, the trial week as the quiet second way in. The calendar is the action, so no extra button. */}
       <header className="bb-close-head">
         <h2 id="bb-h">Your next product <span className="t2">starts with a conversation.</span></h2>
-        <p>Tell me what you’re building in a free 15-minute call. No commitment. You get a plan and a fixed price in writing before any work starts. Or start small with <a href="/book/?offer=trial">a {usd(TRIAL_WEEK)} trial week</a>.</p>
+        <p>Tell me what you’re building in a free 15-minute call. No commitment. You get a plan and a fixed price in writing before any work starts. Not ready to talk yet? <a href="/free-audit/">Get a free UX audit</a>.</p>
         <p>Prefer not to use the embedded calendar? <a href="/book/?contact=message">Send a message instead</a> or <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">open the calendar directly<span className="sr-only"> (opens in a new tab)</span></a>.</p>
       </header>
       <div className="book-cal">

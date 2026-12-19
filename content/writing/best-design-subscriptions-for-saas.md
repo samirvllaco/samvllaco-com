@@ -10,7 +10,7 @@ So the useful question is not "is it unlimited?" but "how many requests will I r
 
 ## 1. Sam Vllaco: product UI and UX from one senior designer
 
-My monthly plan starts at $4,500 a month. You work with me directly, add requests to a shared board and get most of them back in about 48 hours as Figma files. Changes are included until you are happy, you own the files and you can pause or cancel monthly, as agreed in writing before we start. A one-week trial is $1,500, with half back if it is not a fit.
+I do not publish a monthly price, because what a month is worth depends on what is in it. You work with me directly, add requests to a shared board and get most of them back in about 48 hours as Figma files. Changes are included until you are happy, you own the files and you can pause or cancel monthly, as agreed in writing before we start. One call settles the scope and the price, both in writing.
 
 - **Best for:** SaaS and AI teams that want one senior product designer on call for flows, dashboards, design systems and landing pages.
 - **Look elsewhere if:** you need several requests worked on in parallel, a team of specialists, or a lot of graphics and social posts at a low price.
@@ -61,7 +61,7 @@ Superside's pricing page, read on 6 December 2026, lists Pro from $499 a month (
 
 | Service | Price from | Product UI and UX | Works on | Notice |
 | --- | --- | --- | --- | --- |
-| Sam Vllaco | $4,500 a month | Yes, the main job | One request at a time | Pause or cancel monthly, as agreed in writing |
+| Sam Vllaco | Priced in writing after a call | Yes, the main job | One request at a time | Pause or cancel monthly, as agreed in writing |
 | Designjoy | $4,995 a month | Yes, plus Webflow | One request at a time | 75% back in the first week |
 | Eleken | $4,599 a month, per Eleken | Yes, the main job | A dedicated designer | Two-month minimum, per Eleken |
 | Duck.design | $1,199 a month | From the $1,899 plan | A queue, business days | 7-day money-back guarantee |
@@ -89,7 +89,7 @@ You can add as many as you like. You cannot get an unlimited number finished. Wo
 
 ### How much does a design subscription cost?
 
-Graphic-focused plans start under $1,000 a month. Plans that cover product UI and UX from a senior designer mostly sit between about $3,500 and $6,600 a month, and dedicated teams cost more. My own monthly plan starts at $4,500.
+Graphic-focused plans start under $1,000 a month. Plans that cover product UI and UX from a senior designer mostly sit between about $3,500 and $6,600 a month, and dedicated teams cost more. I price my own months after a call rather than listing a figure.
 
 ### Is a design subscription better than hiring a freelancer?
 

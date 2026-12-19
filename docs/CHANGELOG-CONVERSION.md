@@ -212,3 +212,24 @@ Owner asked for the Framer LiquidMetal look on the first-visit intro mark and th
 Paper Design shader (the Framer reference is all rights reserved and is not used); the intro runs while on screen, the
 header only on pointer enter. Settings picked by measured luminance inside the glyphs so the letters stay bright on
 near-black. Expected outcome: none on conversion, it is a brand moment. Metric: none; judged by eye.
+
+## 2026-12-19 Every design service price off the site
+Owner: "remove all pricing i switch to uxsub for pricing stuff dont mention here this should be sharable and more act
+like portfolio and serives about me blogs etc". He confirmed the scope the same day: design service pricing and the
+accessibility prices come off; the Slop Score $5 report and the Whop products ($12.99 book, $49 and $99 Loom reviews)
+stay, because those are products with a checkout rather than design engagements. No link to the other brand from here.
+- What changed: `/pricing/` and `/tools/design-cost-calculator/` are deleted and redirect to `/services/` and `/tools/`.
+  `lib/plans.js` keeps only `BUDGETS`, the Slop Score price and refund, `PRICED`, `MONTHLY_TERMS`, `usd` and `LADDER`;
+  the ten service price tokens are gone and a source contract in `scripts/ux-consistency.test.cjs` fails the build if
+  any of them comes back or a page imports one. Prices came out of the home engagement section, the service pages' two
+  offer cards (the first is now the free UX audit), the case study close, the EAA audit and managed accessibility pages
+  and their Offer schema, the hire-a-tool pages, the booking band, the contact form's offer terms, the Slop Score
+  result offer, the FAQ, the article TL;DRs and 44 lines across 19 articles. Competitors' published prices stay as they
+  were, with their read-on dates. The chat facts now carry an explicit instruction never to state, estimate or guess a
+  figure, with its own test. `modified` bumped on the 19 articles whose text really changed.
+- Why: the subscription and its public prices moved to a separate brand, and this site is the portfolio, the services,
+  the about page and the writing. A price list on it now competes with that brand and dates faster than the work does.
+- Expected: more inquiries that start with scope instead of a number, and fewer self-disqualifying visitors who read
+  "from $3,500" and leave. Judge on the contact and free-audit form counts in the anonymous analytics, 30 days from
+  today, against the previous 30. Risk to watch: the cost articles were a real share of search traffic and they now
+  answer "what does it cost" with a process instead of a figure, so watch their impressions in Search Console too.

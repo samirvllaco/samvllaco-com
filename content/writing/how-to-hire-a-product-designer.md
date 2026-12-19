@@ -40,7 +40,7 @@ Three public reference points, all checked in November 2026:
 
 Those hourly figures are averages across the whole world and every skill level. A senior product designer who has shipped SaaS products usually charges more, and is usually cheaper in total, because they need fewer rounds.
 
-My own projects start at $3,500, with a fixed price in writing before work starts, or a $1,500 trial week if you want to see how I work first. [The design cost calculator](/tools/design-cost-calculator/) gives you a rough range in a minute.
+My own projects are scoped with you on a call, then fixed in writing before work starts. If you want to see how I work first, [a free UX audit](/free-audit/) is a recorded walkthrough of your own product.
 
 Ask for a fixed price and a timeline in writing. Hourly billing with no ceiling moves all the risk to you.
 
@@ -87,7 +87,7 @@ For an established SaaS team with an engineering backlog but no senior designer,
 
 Agree on monthly capacity, decision ownership, engineering handoff and measurable outcomes before choosing. For onboarding, measure activation or time to first value; for internal tools, measure task completion or support requests. Establish a baseline before promising improvements.
 
-My [fractional design partnership](/pricing/) starts at $4,500 per month. For a defined launch or redesign, explore [SaaS product design services](/services/saas-product-design/) and [selected case studies](/work/). You can [discuss ongoing design support](/book/?offer=monthly) directly with me.
+I also take on ongoing design support month to month, priced in writing after a call. For a defined launch or redesign, explore [SaaS product design services](/services/saas-product-design/) and [selected case studies](/work/). You can [discuss ongoing design support](/book/?offer=monthly) directly with me.
 
 ## Start with one paid week
 
@@ -159,7 +159,7 @@ If you need someone to decide what the screens should do, hire a product designe
 
 ### How much does a product designer cost for a SaaS app?
 
-Public marketplaces list $20 to $50 an hour and agencies average $25 to $49 an hour, with senior specialists above that. For project work, expect anything from a few thousand dollars for one flow to $25,000 or more for a full product. My own projects start at $3,500, and a trial week is $1,500.
+Public marketplaces list $20 to $50 an hour and agencies average $25 to $49 an hour, with senior specialists above that. For project work, expect anything from a few thousand dollars for one flow to $25,000 or more for a full product. My own are priced in writing once the scope is clear.
 
 ### Do I need a designer if I built my app with AI?
 

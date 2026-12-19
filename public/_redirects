@@ -85,3 +85,11 @@
 /work/eye-care-marketing-site /work/ 301
 /faq /#faq 301
 /faq/ /#faq 301
+
+# Pricing removed from the site (owner, 19 Dec 2026: "remove all pricing i switch to uxsub for pricing stuff dont
+# mention here"). Design service pricing and the cost calculator are gone; the pages that carried them send people to
+# what replaced them, so inbound links and search results never land on a 404.
+/pricing /services/ 301
+/pricing/ /services/ 301
+/tools/design-cost-calculator /tools/ 301
+/tools/design-cost-calculator/ /tools/ 301

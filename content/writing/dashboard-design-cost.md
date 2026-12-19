@@ -6,7 +6,7 @@ That is why quotes for dashboard design are so far apart. The word covers everyt
 
 Using my own published prices as the example:
 
-- **One screen, redesigned:** about one trial week, $1,500.
+- **One screen, redesigned:** about one focused week of design.
 - **A full dashboard product,** with many views, a component library and every state: fixed price, in the $5,000 to $25,000 range my larger product work runs in.
 
 For comparison, Clutch reports that most UX agencies charge $25 to $49 an hour and that UX projects there are typically more than $10,000. An agency quote for a full dashboard product will usually start above that.
@@ -42,7 +42,7 @@ Write down:
 4. Which of those have tables people act on.
 5. Whether you have a component library today.
 
-Send that with a sample export and any designer can give you a real number. The [design cost calculator](/tools/design-cost-calculator/) will give you a rough one in a minute.
+Send that with a sample export and any designer can give you a real number, instead of a range that moves once they see the data.
 
 ## Redesign or rebuild
 
@@ -50,7 +50,7 @@ A redesign costs less than most teams fear, because it usually does not mean a r
 
 ## Get a fixed price
 
-Book a 15-minute call, bring your current screen and a data sample, and you leave with a scope, a timeline and a fixed price in writing. Projects start at $3,500, and the [design cost calculator](/tools/design-cost-calculator/) gives you a rough range first.
+Book a 15-minute call, bring your current screen and a data sample, and you leave with a scope, a timeline and a fixed price in writing. Nothing is charged to find that out.
 
 If you are changing an existing one, see [SaaS dashboard redesign](/writing/saas-dashboard-redesign/). To see what the money buys, read the [SaaS dashboard design guide](/writing/saas-dashboard-design-guide/) and the [9 dashboard UX mistakes](/writing/dashboard-ux-mistakes/). The service itself is [dashboard design](/services/dashboard-design/), and this is my work [for SaaS and B2B teams](/for/saas/).
 

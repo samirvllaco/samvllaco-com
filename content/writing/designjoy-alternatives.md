@@ -20,7 +20,7 @@ Two business days per request across a 31-day billing period is roughly 11 finis
 
 ## 1. Sam Vllaco: product UI and UX from one senior designer
 
-My monthly plan starts at $4,500 a month. It works like Designjoy in one way: one request at a time, with most requests back in about 48 hours in Figma. Development is included for Webflow, Framer or custom marketing pages. You can pause or cancel monthly, as agreed in writing before we start. A one-week trial is $1,500, with half back if it is not a fit.
+I do not publish a monthly price. It works like Designjoy in one way: one request at a time, with most requests back in about 48 hours in Figma. Development is included for Webflow, Framer or custom marketing pages. You can pause or cancel monthly, as agreed in writing before we start. One call settles the scope and the price, both in writing.
 
 - **Best for:** SaaS and AI teams that want one senior product designer for flows, dashboards, design systems and landing pages at a lower price than Designjoy.
 - **Look elsewhere if:** you need several requests worked on in parallel, a team of specialists, or a high volume of graphics.
@@ -72,7 +72,7 @@ Superside's pricing page, read on 6 December 2026, lists Pro from $499 a month (
 | Service | Price from | Works on | Product UI and UX | Exit terms |
 | --- | --- | --- | --- | --- |
 | Designjoy | $4,995 a month | One request at a time | Yes, plus Webflow | Pause or cancel, 75% back in week one |
-| Sam Vllaco | $4,500 a month | One request at a time | Yes, the main job | Pause or cancel monthly, as agreed in writing |
+| Sam Vllaco | Priced in writing after a call | One request at a time | Yes, the main job | Pause or cancel monthly, as agreed in writing |
 | Eleken | $4,599 a month, per Eleken | A dedicated designer | Yes, the main job | Two-month minimum, per Eleken |
 | magier | €2,750 a month | One active task | Listed as a service | 7 days' notice before cycle end |
 | Duck.design | $1,199 a month | A queue | From the $1,899 plan | 7-day money-back guarantee |

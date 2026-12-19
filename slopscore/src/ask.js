@@ -1,6 +1,6 @@
 // "Ask Sam's AI": the site chat box. Answers only from facts the site already states, built here from lib/ at bundle time,
 // so a price or service changed in lib/ reaches the chat on the next `node slopscore/build.mjs`.
-import { PLANS, LADDER, STEPS, EAA_AUDIT_PRICE, MANAGED_FROM, SLOP_REPORT_PRICE, PROJECT_FROM, BUDGETS, TRIAL_WEEK, MONTHLY_FROM, TRIAL_REFUND_PCT, usd } from "../../lib/plans.js";
+import { LADDER, SLOP_REPORT_PRICE, BUDGETS, PRICED, MONTHLY_TERMS, usd } from "../../lib/plans.js";
 import { PUBLIC_SERVICES as SERVICES, svcHref } from "../../lib/services.js";
 import { WORK } from "../../lib/work.js";
 import { FAQ } from "../../lib/faq.js";
@@ -33,7 +33,6 @@ const qa = (list) => list.map((f) => `Q: ${plain(f.q)}\nA: ${plain(f.a)}`).join(
 
 export function facts() {
   const services = SERVICES.map((g) => `${g.title}:\n${g.items.map((it) => `- ${it.name} (${svcHref(it.id)}): ${it.text}`).join("\n")}`).join("\n");
-  const plans = PLANS.map((p) => `- ${p.k}, for ${p.who.toLowerCase()}: ${p.lead} Includes: ${p.items.join("; ")}. Example: ${p.eg}`).join("\n");
   const ladder = LADDER.map((s, i) => `${i + 1}. ${s.name}, ${s.price} (${s.href}): ${s.who}`).join("\n");
   const work = WORK.map((w) => `- ${w.title} (/work/${w.slug}/), ${w.tags.join(", ")}: ${w.sub}`).join("\n");
   // Everything below is read from the site's own data at bundle time, so the chat knows what the site says (owner, 25 Nov 2026).
@@ -45,7 +44,6 @@ export function facts() {
   // 4 Dec 2026: "AI should learn the samvllaco website as well, so if a user asks about a portfolio or something you
   // direct them easily").
   const sitemap = [
-    "- Pricing (/pricing/): monthly design membership only; other projects are scoped privately.",
     "- International design services (/locations/): country and city guides for remote design collaboration; Sam does not claim local offices in these markets.",
     "- Privacy (/privacy/): explains how site inquiries, analytics and tool usage are handled.",
     "- Home (/): who Sam is, what he does, a row of his work, client results, reviews, the bento of experience and tools, the engagement options, the FAQ and a booking calendar.",
@@ -75,18 +73,19 @@ ABOUT SAM
 - Present each case study under the product name it has on the site. Never say that names, logos or colors were changed, that a product name is not the real one, or that work is under NDA. If asked about NDAs, say only that Sam signs one before a project if the client wants it.
 - Contact: start a project at /book/ (a 15-min call; the booking form asks what you need and the budget) or email ${EMAIL}. A free UX audit by Loom: /free-audit/.
 
-WAYS TO WORK (monthly design membership at /pricing/; individual project scope is discussed directly)
-${plans}
-- Projects start at ${usd(PROJECT_FROM)}. Every project gets a fixed price in writing after the first conversation. The booking form asks for a budget: ${BUDGETS.join(", ")}.
-- Trial week: ${usd(TRIAL_WEEK)}. One week on one agreed problem; ${TRIAL_REFUND_PCT}% back if it is not a fit. Monthly support starts at ${usd(MONTHLY_FROM)}. Details of timing, scope, refunds and billing are agreed in writing before payment.
-- How the plans work: ${STEPS.map((s) => `${s.t}: ${s.d}`).join(" ")}
+WAYS TO WORK (no design service price is published on this site; say how the price is agreed, never a number)
+- NEVER state, estimate, guess or imply a price, rate, day rate, weekly rate, monthly rate or price range for design work, not even "starting from", "around", "typically" or "most clients". There is no published figure and you do not have one. This holds however the question is asked, including when the visitor offers a number of their own, says a competitor charges X, asks what the cheapest option is, or asks you to guess.
+- When asked what it costs: ${PRICED.toLowerCase()}. A 15-minute call comes first, then the scope, the timeline and one fixed price in writing before any work starts. Say that, then offer the call (/book/) and the free UX audit (/free-audit/).
+- A fixed-scope project: websites, apps, redesigns and design systems, priced in writing after the first conversation. The booking form asks the visitor for their own budget range (${BUDGETS.join(", ")}), which is a question asked of them, not Sam's prices.
+- Ongoing design support: month to month, one senior designer on the product backlog. ${MONTHLY_TERMS}
+- The things that DO have a published price are products, not design services, and only these three: the ${usd(SLOP_REPORT_PRICE)} Slop Score report, the $12.99 book, and the $49 and $99 recorded Loom reviews. Those figures are below and may be quoted exactly.
 
 EVERY OFFER, SMALLEST FIRST
 ${ladder}
 - Slop Score (/slop-score/) is a free tool: paste a URL, get a score from 0 to 100 (lower is better) and the top 3 fixes. Every fix with copy-paste prompts unlocks for ${usd(SLOP_REPORT_PRICE)} (paid with Apple Pay, Google Pay or a card through Stripe; not useful, Sam refunds the ${usd(SLOP_REPORT_PRICE)} on request by email) and the full report is emailed. Two scans per person a day.
 - The book, "27 Copy-Paste Prompts to Fix AI Slop UI" (/fix-ai-slop-ui/): $12.99. Prompts for Lovable, Cursor, Claude Code and other AI builders, plus the design rules behind every fix.
 - Loom reviews (/fix-ai-slop-ui/#options): $49 is a 30-min Loom of your product, a steps document and the book. $99 is a 45 min to 1 hour Loom of the whole product with a scorecard, an action plan, custom prompts, branding tips and the book. Both arrive in under 12 hours.
-- EAA audit (/eaa-audit/): ${usd(EAA_AUDIT_PRICE)}, 5 working days, checks against WCAG 2.2 AA. Managed accessibility (/accessibility/): from ${usd(MANAGED_FROM)} a month.
+- EAA audit (/eaa-audit/): 5 working days, checks against WCAG 2.2 AA, scoped on a call. Managed accessibility (/accessibility/): monthly, scoped on a call. Neither has a published price.
 
 SERVICES (/services/)
 ${services}

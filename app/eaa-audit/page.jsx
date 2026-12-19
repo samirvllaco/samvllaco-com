@@ -6,7 +6,6 @@ import Faq from "../../components/Faq";
 import SkyPhoto from "../../components/SkyPhoto";
 import { SITE } from "../../lib/site";
 import { share, PERSON_ID } from "../../lib/seo";
-import { TRIAL_WEEK, EAA_AUDIT_PRICE, usd } from "../../lib/plans";
 import { SRC, CHECKS, EAA_FAQ } from "../../lib/accessibility";
 
 const TITLE = "EAA Audit: WCAG 2.2 Accessibility Audit for Europe";
@@ -21,11 +20,11 @@ export const metadata = {
 
 const OFFERS = [
   {
-    k: "EAA Audit", price: usd(EAA_AUDIT_PRICE), per: "5 working days", lead: "Know exactly where you stand.",
+    k: "EAA Audit", price: "5 working days", per: "scoped on a call", lead: "Know exactly where you stand.",
     items: ["Up to 10 key pages or templates: home, product, sign-up, checkout, account and so on", "Keyboard-only testing and screen reader testing with VoiceOver and NVDA", "An automated axe scan, checked by hand so your team doesn't chase false alarms", "Contrast, focus, touch targets, forms, error messages, images and motion", "A ranked fix list mapped to WCAG 2.2 AA and EN 301 549", "A draft accessibility statement you can publish", "A 30-minute walkthrough call"],
   },
   {
-    k: "Fix Sprint", price: `From ${usd(TRIAL_WEEK)}`, per: "one fixed price", hot: true, lead: "The fixes, designed and shipped.",
+    k: "Fix Sprint", price: "One fixed price", per: "agreed in writing", hot: true, lead: "The fixes, designed and shipped.",
     items: ["I design every fix in Figma, from color tokens to focus states", "I can code front-end fixes myself, or hand your team dev-ready tickets with the WCAG reference and clear acceptance criteria", "I update your design system so new screens ship accessible", "I re-test after it ships and update your report"],
   },
 ];
@@ -54,10 +53,8 @@ export default function EaaAudit() {
     provider: { "@id": PERSON_ID },
     areaServed: ["European Union", "Worldwide"],
     url: `${SITE.url}/eaa-audit/`,
-    offers: [
-      { "@type": "Offer", name: "EAA Audit", price: EAA_AUDIT_PRICE, priceCurrency: "USD" },
-      { "@type": "Offer", name: "Fix Sprint", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: TRIAL_WEEK, priceCurrency: "USD" } },
-    ],
+    // No Offer nodes: since 19 Dec 2026 no service price is published, and an Offer without a price says nothing
+    // that the page does not already say in words.
   };
 
   return (

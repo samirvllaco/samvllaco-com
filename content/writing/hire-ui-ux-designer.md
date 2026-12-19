@@ -21,9 +21,9 @@ Most teams narrow it to four. Here is what each one asks of you, side by side. O
 | | Freelance marketplace | Agency | Full-time hire | Working with me |
 | --- | --- | --- | --- | --- |
 | Getting started | Post the job, read portfolios, agree a rate | A call, then a scope and a proposal | A hiring round, then their notice period | A 30-minute call, then a fixed price in writing |
-| How you judge the work before you commit | Portfolio shots, and a paid test if you run one | The agency's case studies | Interviews and a take-home task | A $1,500 week. Half back if it is not a fit |
+| How you judge the work before you commit | Portfolio shots, and a paid test if you run one | The agency's case studies | Interviews and a take-home task | A free UX audit of your own product, recorded |
 | Who you actually get | The person you picked, if they stay free | A team, with a project manager in front of them | One person, every day | Me. There is nobody else to hand it to |
-| What it costs | An hourly rate. Upwork publishes a $27 median | A project fee or a retainer | A salary and benefits | $1,500 a week, $3,500 a project or $4,500 a month |
+| What it costs | An hourly rate. Upwork publishes a $27 median | A project fee or a retainer | A salary and benefits | A week, a project or a month, each priced in writing |
 | When the work keeps coming after launch | Agree a new scope, or a new contract | Change requests against the signed scope | Covered, if it fits their week | Queue the next request. The month does not change |
 | Design and front-end code from one person | Some freelancers do both, billed as one job | Two teams under one contract | A design engineer, if you can find one | I design it and build the front end |
 | Where it goes wrong | You are the project manager, and vetting is on you | You rarely meet the designer doing the work | Months to hire, and a quiet year is expensive | I take one or two projects at a time, so I am not always free |
@@ -73,7 +73,7 @@ It suits a steady stream of mid-sized requests. It suits a single large project 
 
 This is my option, so here it is with its price and its limits.
 
-I charge $1,500 for a week, $3,500 and up for a scoped project with the price fixed in writing before I start, or $4,500 a month for ongoing work you can pause or cancel. The first week is a trial: if it is not a fit, half of it comes back. I design product UI and UX, and I build the front end, so one person carries a screen from the first sketch to the code that ships.
+I sell a week at a time, a scoped project with the price fixed in writing before I start, or a month of ongoing work you can pause or cancel. Which one fits comes out of the first call, and so does the number. I design product UI and UX, and I build the front end, so one person carries a screen from the first sketch to the code that ships.
 
 The honest limits. I take one or two projects at a time, so I am often booked a week or two out. There is no team behind me, so a wide launch with motion, 3D, print and a brand system at once is not mine to take. And a solo designer is a single point of failure in a way an agency is not, which is why my clients' files live in their own Figma from day one.
 
@@ -131,7 +131,7 @@ A designer who answers the first two in specifics is doing product design. One w
 
 ### How much does it cost to hire a UI/UX designer?
 
-It depends on the route, not the designer. A marketplace median sits near Upwork's published $27 an hour. A senior freelancer working directly is usually a weekly or monthly rate: mine is $1,500 a week or $4,500 a month. Agencies and vetted networks quote per project and mostly do not publish a number. A full-time hire is a salary plus benefits.
+It depends on the route, not the designer. A marketplace median sits near Upwork's published $27 an hour. A senior freelancer working directly is usually a weekly or monthly rate, mine included. Agencies and vetted networks quote per project and mostly do not publish a number. A full-time hire is a salary plus benefits.
 
 ### Should I hire a UI designer or a UX designer?
 
@@ -147,4 +147,4 @@ Yes, and it is worth looking for. It removes the handover entirely: no spec docu
 
 ### What is a fair price for a redesign?
 
-Ask for a fixed price in writing before anyone starts, and judge the number against what the redesign is supposed to earn or save. If you want a rough figure first, my [design cost calculator](/tools/design-cost-calculator/) estimates a range from the kind of product and its size, and a project with me starts at $3,500.
+Ask for a fixed price in writing before anyone starts, and judge the number against what the redesign is supposed to earn or save. A designer who will not put a number in writing before the work starts is the warning sign, not an expensive one who will.

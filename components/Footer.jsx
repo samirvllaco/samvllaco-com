@@ -56,7 +56,7 @@ const MAP = [
   { h: "Work", links: [["B2B SaaS", "/work/marketing-dashboard/"], ["Marketplaces", "/work/freelance-marketplace/"], ["Fintech", "/work/mobile-banking/"], ["EdTech", "/work/language-player/"], ["Legal", "/work/law-firm-website/"], ["All case studies", "/work/"]] },
   { h: "Resources", links: [["Free UX audit", "/free-audit/", null, "Free"], ["Insights", "/writing/"], ["AI slop UI ebook", "/fix-ai-slop-ui/", null, "New"], ["UI/UX review", "/fix-ai-slop-ui/#options"], ["Slop Score", "/slop-score/", null, "New"], ["Free tools", "/tools/"], ["FAQs", "/#faq"], ["All resources", "/resources/"]] },
 ];
-const COMPANY = [["About Sam", "/about/"], ["Pricing", "/pricing/"], ["Digital products", "/products/"], ["International design services", "/locations/"], ["Privacy", "/privacy/"], ["Discuss your project", "/book/"]];
+const COMPANY = [["About Sam", "/about/"], ["Digital products", "/products/"], ["International design services", "/locations/"], ["Privacy", "/privacy/"], ["Discuss your project", "/book/"]];
 const SOCIAL = [["X", SITE.links.x, "x", "@samvllaco", "https://x.com/intent/follow?screen_name=samvllaco"], ["Medium", SITE.links.medium, "medium", "@samvllaco", SITE.links.medium], ["Dribbble", SITE.links.dribbble, "dribbble", "samirvllaco", SITE.links.dribbble]];
 // Five columns: services, who I work with, work, resources, and Sam with his social links.
 const COLS = [
@@ -67,7 +67,7 @@ const COLS = [
   { h: "Sam", links: [...COMPANY, ...SOCIAL.map(([t, href, icon]) => [t, href, icon])] },
 ];
 
-const PRIMARY = [["Work", "/work/"], ["Services", "/services/"], ["Pricing", "/pricing/"], ["About me", "/about/"], ["Resources", "/resources/"]];
+const PRIMARY = [["Work", "/work/"], ["Services", "/services/"], ["About me", "/about/"], ["Resources", "/resources/"]];
 
 function FootMap() {
   return (
@@ -93,7 +93,7 @@ const WALL_OFF = ["/tools/", "/slop-score/", "/book/", "/free-audit/", "/work/",
 // same, balanced left and right, easy on the eyes"). Long: the wall, the top line, the site map, the bottom line.
 // Short (these pages): only the top line (Sam left, availability and the call right) and the bottom line.
 // About takes the short footer too (owner, 4 Dec 2026: "use minimal footer in about").
-const SHORT = [...WALL_OFF, "/about/", "/pricing/"];
+const SHORT = [...WALL_OFF, "/about/"];
 // Single articles get the short footer and no closing call either (owner, 28 Nov 2026: "use the short version of the
 // footer and no CTA on single blog").
 const SHORT_SUB = ["/writing/"];

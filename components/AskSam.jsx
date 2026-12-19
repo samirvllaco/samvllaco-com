@@ -18,7 +18,7 @@ import { loadGsap } from "../lib/gsapLoad";
 // AI features so it's more usable"): the rest hide there, and all chips step aside once the chat has started.
 const CHIPS = [
   ["Discuss your project", null, "/book/"],
-  ["Pricing", "What does it cost to work with you?", null, 1],
+  ["How we start", "How do we start working together?", null, 1],
   ["UX audit", "What do I get from a UX audit?", null, 1],
   ["UI/UX sprint", "What does a weekly sprint include?"],
   ["Redesign my app", "Can you redesign our existing app without changing its features?"],
@@ -28,7 +28,7 @@ const CHIPS = [
   ["Case studies", null, "/work/"],
 ];
 // The empty input suggests what to ask, one idea at a time.
-const HINTS = ["Ask about pricing", "Ask what a UX audit covers", "Ask how a sprint works", "Ask how fast Sam can start"];
+const HINTS = ["Ask how a project is scoped", "Ask what a UX audit covers", "Ask how a sprint works", "Ask how fast Sam can start"];
 // Thinking state (owner, 25 Nov 2026; compact three dots in a row, 28 Nov 2026): dots rising in a soft wave, and the status words under a slow
 // light sweep. The words change as the answer is prepared; each new one rises in from below inside a clipped line.
 const STEPS = ["Reading Sam's site", "Checking his work and reviews", "Writing your answer"];

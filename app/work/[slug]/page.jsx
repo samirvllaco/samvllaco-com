@@ -24,7 +24,6 @@ import { EMAIL, SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
 import JsonLd from "../../../components/JsonLd";
 import { INDUSTRIES } from "../../../lib/industries";
-import { PROJECT_FROM, usd } from "../../../lib/plans";
 
 // The service behind each case study, with the project price from lib/plans.js (12 Dec 2026, from the clicks-that-convert
 // plan): case studies had search impressions and no clicks onward, and none named the service or a price.
@@ -140,7 +139,7 @@ export default function CaseStudy({ params }) {
   ) : null;
   const svc = CASE_SERVICE[w.slug];
   const svcLine = svc ? (
-    <span className="case-svc">Need something like this? <Link prefetch={false} href={svc[0]}>{svc[1]}</Link>, from {usd(PROJECT_FROM)}, fixed price in writing after one call.</span>
+    <span className="case-svc">Need something like this? <Link prefetch={false} href={svc[0]}>{svc[1]}</Link>, scoped and priced in writing after one call.</span>
   ) : null;
   const others = (i < 0 ? WORK : [...WORK.slice(i + 1), ...WORK.slice(0, i)]).slice(0, 3);
   // Text and screens take turns (owner, 2 Dec 2026: "we shouldn't spend all images then put text below, we should have
@@ -471,7 +470,7 @@ export default function CaseStudy({ params }) {
             ) : null}
             {indLine ? <p className="ax-also">{indLine}</p> : null}
             <EndMark kind="case study" live={w.live} />
-            <section className="case-section case-close"><h2>Working on a similar product?</h2><p><span>Tell me what your users need and what you want to improve. I’ll help scope the next step.</span>{svcLine}</p><div className="btn-row"><Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></Link><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/pricing/">Compare engagement options</Link></div></section>
+            <section className="case-section case-close"><h2>Working on a similar product?</h2><p><span>Tell me what your users need and what you want to improve. I’ll help scope the next step.</span>{svcLine}</p><div className="btn-row"><Link prefetch={false} className="hero2-btn hero2-btn-primary" href="/book/?offer=project">Discuss a similar project<CallIcon /></Link><Link prefetch={false} className="hero2-btn hero2-btn-light" href="/work/">See more work</Link></div></section>
           </>
         )}
 

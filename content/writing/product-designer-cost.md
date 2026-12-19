@@ -15,11 +15,11 @@ The ranges are wide because "design my app" is not one product. The rest of this
 
 **By the hour.** Good for small fixes and second opinions: a pricing page cleanup, a file review, a few screens before launch. Bad for anything large, because you carry all the risk of it running long. I do not sell hours; my smallest unit is a trial week.
 
-**By the week.** A design sprint: one focused week on one problem. Redesign the onboarding, or take a feature from flow to final screens. You know the cost before it starts and you can add weeks. My trial week is $1,500.
+**By the week.** A design sprint: one focused week on one problem. Redesign the onboarding, or take a feature from flow to final screens. You know the cost before it starts and you can add weeks.
 
 **By the month.** A retainer, for teams that ship every sprint and need a designer on call. I price a retainer on a call, once I know how much you ship each month.
 
-**Fixed price.** A whole website, app or brand, scoped on a call and priced in writing before work starts. My projects start at $3,500, or with a $1,500 trial week.
+**Fixed price.** A whole website, app or brand, scoped on a call and priced in writing before work starts. This is how I sell most work.
 
 If you are comparing quotes, convert them all to the same thing: what do I get, by when, for how much in total. An hourly rate tells you almost nothing on its own.
 
@@ -37,7 +37,7 @@ If you are comparing quotes, convert them all to the same thing: what do I get, 
 
 **Who does the work.** An agency quote includes a project manager, an account lead and a margin. A freelancer quote is one person's time. Neither is wrong. They are different products.
 
-**Where the designer is.** Rates follow the cost of living. Figma's guide notes that designers in major US tech hubs charge more than those in lower-cost regions. I am in Tirana, which is part of why a senior project week costs $2,500, and a weekly sprint off a shared board $1,500.
+**Where the designer is.** Rates follow the cost of living. Figma's guide notes that designers in major US tech hubs charge more than those in lower-cost regions. I am in Tirana, which is part of why a senior week with me costs less than the same week bought in a US tech hub.
 
 **Speed.** A hard deadline next week costs more than the same work next month.
 
@@ -69,7 +69,7 @@ Spend in proportion to what you know. Little evidence, small budget, one flow. R
 
 ## Get a number for your product
 
-The [design cost calculator](/tools/design-cost-calculator/) gives you an estimate in a minute. For a fixed price in writing, [book a 15-minute call](/book/). You leave with a scope, a timeline and a price, and no obligation to go further.
+For a fixed price in writing, [book a 15-minute call](/book/). You leave with a scope, a timeline and a price, and no obligation to go further.
 
 If you are comparing studios, see [5 best UI/UX design agencies and studios](/writing/best-ui-ux-design-agencies/). For a marketing site, see [website redesign cost](/writing/website-redesign-cost/). If your app was built in Lovable, read [when to hire a Lovable designer](/writing/hire-lovable-designer/). If you are still before launch, [MVP UI/UX design](/writing/mvp-ui-ux-design/) covers what to design first and how long it takes.
 
@@ -77,7 +77,7 @@ If you are comparing studios, see [5 best UI/UX design agencies and studios](/wr
 
 ### How much does it cost to hire a product designer per hour?
 
-Upwork lists product designers at $20 to $50 an hour and Clutch reports most UX agencies at $25 to $49 an hour. Senior specialists charge more. I do not charge by the hour: a trial week is $1,500 and projects start at $3,500.
+Upwork lists product designers at $20 to $50 an hour and Clutch reports most UX agencies at $25 to $49 an hour. Senior specialists charge more. I do not charge by the hour: a week or a project is quoted as one figure, in writing, before it starts.
 
 ### How much does it cost to design a SaaS app?
 

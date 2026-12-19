@@ -63,27 +63,37 @@ test("mobile services and keyboard menu behavior follow shared contracts", () =>
   assert.match(read("app/globals.css"), /\.fx-res-c::before, \.spectral-card-rim, \.sv-step::before/);
 });
 
-test("approved engagement options are public and share the existing price source", () => {
-  const card = read("components/Engagements.jsx"), pricing = read("app/pricing/page.jsx"), plans = read("lib/plans.js");
-  // Two offers since 17 Dec 2026: the week and the month. The trial week belongs here now, because the first sprint week
-  // is the trial week; projects do not, because they are scoped and priced in writing rather than listed.
-  assert.ok(card.includes("MONTHLY_FROM") && card.includes("SPRINT_WEEK"));
-  assert.doesNotMatch(card, /PROJECT_FROM/);
-  assert.doesNotMatch(card, /\$[0-9][0-9,]*/); // every price on the card comes from lib/plans.js, never typed
-  assert.match(card, /href="\/book\/\?offer=monthly"/);
-  assert.match(card, /href="\/book\/\?offer=trial"/);
-  // The month has to stay cheaper than four single weeks, or buying weeks beats subscribing and the membership has no
-  // reason to exist (owner, 17 Dec 2026). Guarded here so a later price change cannot quietly invert it.
-  const num = (k) => Number(new RegExp(`export const ${k} = (\\d+)`).exec(plans)[1]);
-  assert.ok(num("MONTHLY_FROM") < num("SPRINT_WEEK") * 4, "MONTHLY_FROM must stay under four sprint weeks");
-    // The page may name the trial week and a fixed-scope project: the owner's rule of 5 Dec 2026 says to show trial,
-  // fixed-scope project and monthly here, and since 17 Dec the trial week is simply the first sprint. What stays off
-  // is the rest of the ladder (client reviews, the Loom review), so the page keeps asking for one thing.
-  assert.doesNotMatch(pricing, /reviews|Loom/i);
-  assert.match(pricing, /<Engagements standalone/);
-  assert.doesNotMatch(read("public/_redirects"), /^\/pricing\/?\s+\/book\//m);
-  assert.match(read("app/sitemap.js"), /"\/pricing\/"/);
+test("no design service price is published anywhere on the site", () => {
+  // Owner, 19 Dec 2026: "remove all pricing i switch to uxsub for pricing stuff dont mention here". This replaces the
+  // engagement-options contract of 5 to 18 Dec 2026. What is guarded: the price tokens are gone from lib/plans.js, no
+  // page or component imports them, /pricing/ and the design cost calculator no longer exist anywhere the site points
+  // to, and the chat is told in plain words never to name a figure. Products keep their prices on purpose (the $5 Slop
+  // Score report, the $12.99 book, the $49 and $99 reviews), so this checks the service tokens, not every "$".
+  const plans = read("lib/plans.js");
+  for (const k of ["PROJECT_FROM", "PROJECT_WEEK", "SPRINT_WEEK", "TRIAL_WEEK", "TRIAL_REFUND_PCT", "MONTHLY_FROM", "HOURLY", "TIERS", "EAA_AUDIT_PRICE", "MANAGED_FROM"]) {
+    assert.doesNotMatch(plans, new RegExp(`export const ${k}\\b`), `${k} must not come back: service prices are off the site`);
+  }
+  const walk = (dir) => fs.readdirSync(path.join(__dirname, "..", dir), { withFileTypes: true })
+    .flatMap((e) => e.isDirectory() ? walk(`${dir}/${e.name}`) : /\.jsx?$/.test(e.name) ? [`${dir}/${e.name}`] : []);
+  for (const f of [...walk("app"), ...walk("components")]) {
+    const src = read(f);
+    if (!/lib\/plans/.test(src)) continue;
+    const named = /import \{([^}]*)\} from "[^"]*lib\/plans"/.exec(src);
+    if (!named) continue;
+    for (const name of named[1].split(",").map((x) => x.trim())) {
+      assert.ok(["usd", "BUDGETS", "PRICED", "MONTHLY_TERMS", "SLOP_REPORT_PRICE", "SLOP_REFUND", "LADDER"].includes(name),
+        `${f} imports ${name} from lib/plans: only the product prices and the wording helpers are left`);
+    }
+  }
+  assert.ok(!fs.existsSync(path.join(__dirname, "..", "app/pricing")), "/pricing/ is deleted");
+  assert.ok(!fs.existsSync(path.join(__dirname, "..", "app/tools/design-cost-calculator")), "the cost calculator is deleted");
+  for (const f of ["app/sitemap.js", "public/llms.txt", "components/Footer.jsx", "components/MobileMenu.jsx", "components/ServicesMenu.jsx"]) {
+    assert.doesNotMatch(read(f), /\/pricing\/|design-cost-calculator/, `${f} still points at a deleted page`);
+  }
+  assert.match(read("public/_redirects"), /^\/pricing\/\s+\/services\/ 301$/m);
   assert.match(read("app/page.jsx"), /<Engagements \/>/);
+  assert.doesNotMatch(read("components/Engagements.jsx"), /\$[0-9]|usd\(/);
+  assert.match(read("slopscore/src/ask.js"), /NEVER state, estimate, guess or imply a price/);
 });
 test("inquiries preserve context, accessible errors and confirmed success", () => {
   const contact = read("components/ContactSwitch.jsx"), audit = read("components/FreeAuditForm.jsx");
@@ -151,8 +161,8 @@ test("menu current location and hover use distinct shared states", () => {
   assert.match(css, /--interaction-menu-fill: var\(--alpha-white-12\)/);
   assert.match(css, /--interaction-menu-current: var\(--blue-300\)/);
   assert.doesNotMatch(css, /\.head-nav \.mega a\[aria-current="page"\]:not\(\.mx-tools-row a\) \{[^}]*linear-gradient/);
-  assert.match(read("components/ServicesMenu.jsx"), /href="\/pricing\/" aria-current=/);
-  assert.match(read("components/MegaShell.jsx"), /"mega-services": \["\/services\/", "\/pricing\/"\]/);
+  assert.match(read("components/ServicesMenu.jsx"), /href=\{href\} aria-current=\{path === href \? "page" : undefined\}/);
+  assert.match(read("components/MegaShell.jsx"), /"mega-services": \["\/services\/"\]/);
 });
 
 test("client proof keeps full quotes, one active review, and separate neutral local time", () => {
@@ -264,9 +274,9 @@ test("graphite bento keeps neutral visuals and respects user interaction and red
 
 test("service offers retain intent and reviews retain their original evidence", () => {
   const detail = read("app/services/[id]/page.jsx"), group = read("components/ServiceGroup.jsx"), data = read("lib/testimonials.js");
-  assert.match(detail, /offer: "trial"/);
+  assert.match(detail, /offer: "audit"/);
   assert.match(detail, /offer: "project"/);
-  assert.ok(detail.includes('href={`/book/?offer=${o.offer}`}'));
+  assert.ok(detail.includes('href={o.offer === "audit" ? "/free-audit/" : `/book/?offer=${o.offer}`}'));
   assert.match(detail, /reviewForService\(id\)/);
   assert.match(detail, /quote\.rating \?/);
   assert.doesNotMatch(detail + group, /TESTIMONIALS\[.*%|aria-label="Rated 5 out of 5"/);
@@ -274,31 +284,18 @@ test("service offers retain intent and reviews retain their original evidence", 
   assert.match(detail, /work\.length \? <a[^>]*href="#sv-work"/);
 });
 
-test("standalone pricing has one branded membership with approved price, terms and inquiry", () => {
-  const engagement = read("components/Engagements.jsx"), css = read("app/globals.css");
-  const standalone = engagement.slice(engagement.indexOf('className="engagements stack membership-section"'));
-  assert.match(standalone, /className="membership-brand"/);
-  assert.match(standalone, /Availability on request/);
-  assert.doesNotMatch(standalone, /spots left|spots available|limited time/i);
-  assert.match(standalone, /\{usd\(MONTHLY_FROM\)\}/);
-  assert.match(standalone, /\{MONTHLY_TERMS\}/);
-  assert.equal((standalone.match(/href="\/book\/\?offer=monthly"/g) || []).length, 1);
-  assert.match(css, /\.membership-masthead::before[^}]*pointer-events:none/);
-  assert.match(read("scripts/ux-browser.cjs"), /membership-card-geometry/);
-});
-
-test("pricing remains discoverable without dominating the portfolio", () => {
+test("the home page offers ongoing work without naming a price", () => {
   const home = read("app/page.jsx"), engagement = read("components/Engagements.jsx"), footer = read("components/Footer.jsx");
   assert.doesNotMatch(home, /hero-price-note|usd\(PROJECT_FROM\)/);
-  const compact = engagement.slice(engagement.indexOf("if (!standalone)"), engagement.indexOf('className="engagements stack membership-section"'));
-  assert.match(compact, /href="\/pricing\/"/);
-  assert.doesNotMatch(compact, /o\.price|engagement-price/);
-  assert.match(engagement, /className="engagement-price"/);
+  // One compact section since 19 Dec 2026: no cards, no price, no "membership". It sends people to the services.
+  // Matched against the code with comments stripped, so the note explaining what was removed does not trip it.
+  const code = engagement.replace(/^\s*\/\/.*$/gm, "");
+  assert.match(code, /href="\/services\/"/);
+  assert.doesNotMatch(code, /engagement-price|membership|standalone/i);
   assert.match(footer, /<details className="fo-directory">[\s\S]*<summary>Explore all pages[\s\S]*<FootMap \/>/);
   assert.match(footer, /<a href=\{href\}/);
   assert.match(footer, /INDUSTRIES\.map/);
 });
-
 test("international pages use real editorial records, canonical routes and existing service links", () => {
   const markets=read("lib/markets.js"), sitemap=read("app/sitemap.js"), country=read("app/locations/[country]/page.jsx"), city=read("app/locations/[country]/[city]/page.jsx");
   assert.match(markets,/export const MARKET_PATHS/);
@@ -360,7 +357,7 @@ test("outcome controls respect manual selection and proof shows fractional ratin
   assert.match(f, /Resume rotation/);
   assert.match(t, /value - i/);
   assert.match(t, /data-fill=\{Math\.round\(fraction \* 100\)\}/);
-  assert.match(read("app/services/page.jsx"), /Explore design membership/);
+  assert.match(read("app/services/page.jsx"), /Get to know me/);
   assert.match(read("components/PageHead.jsx"), /<h1>/);
 });
 
@@ -386,17 +383,6 @@ test("live owner review is opt-in, revision-aware and non-disruptive", () => {
   assert.match(layout, /location.reload\(\)/);
 });
 
-
-test("membership explains the queue and quotes a matching monthly budget in the inquiry", () => {
-  const card = read("components/Engagements.jsx"), contact = read("components/ContactSwitch.jsx");
-  assert.match(card, /Unlimited queued requests, one active at a time/);
-  assert.match(card, /Most requests back in about 48 hours; larger work in stages/);
-  assert.match(contact, /const monthly = offer === INTENTS\.monthly\.label/);
-  assert.match(read("lib/intent.js"), /monthly: \{ label: "Monthly design membership" \}/);
-  assert.match(contact, /const budgetOptions = monthly \? \[\x60\$\{usd\(MONTHLY_FROM\)\}\/month\x60/);
-  assert.match(contact, /budgetOptions\.map/);
-  assert.match(contact, /monthly \? "Monthly budget" : "Budget"/);
-});
 
 test("About reading words reuse the AI liquid chrome material with motion and contrast fallbacks", () => {
   const css = read("app/globals.css");

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
-import { BUDGETS, HOURLY, MONTHLY_FROM, PROJECT_FROM, SPRINT_WEEK, TIERS, TRIAL_WEEK, TRIAL_REFUND_PCT, usd } from "../lib/plans";
+import { BUDGETS, MONTHLY_TERMS, PRICED } from "../lib/plans";
 import Swap from "./Swap";
 import { conversion } from "../lib/conversion";
 import { INTENTS, keepIntent, readIntent, intentLine } from "../lib/intent";
@@ -10,15 +10,12 @@ import { INTENTS, keepIntent, readIntent, intentLine } from "../lib/intent";
 const NEEDS = ["SaaS product design or redesign", "Fractional design partnership", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Conversion and growth", "UX audit", "Accessibility (EAA)", "Other"];
 const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"];
 // Self-reported attribution (owner, 6 Dec 2026, from the AEO video: ask "How did you hear about me?"). Optional, kept in the email and message text.
-// The terms of a priced offer, repeated where the visitor lands from it (review round 2, 19 Dec 2026: "Interested in:
-// Trial week" named the offer but not what it costs or the refund). Prices come from lib/plans.js, never typed here.
+// How an offer is agreed, shown where the visitor lands from it. It used to repeat that offer's price and refund
+// terms; since 19 Dec 2026 no service price is published, so it says how the number is arrived at instead. Wording
+// comes from lib/plans.js, never typed here.
 const OFFER_TERMS = {
-  trial: `${usd(TRIAL_WEEK)} for one week, ${TRIAL_REFUND_PCT}% back if it is not a fit`,
-  project: `From ${usd(PROJECT_FROM)}, with a fixed price and timeline in writing before I start`,
-  monthly: `From ${usd(MONTHLY_FROM)} a month, pause or cancel monthly`,
-  hourly: `${usd(HOURLY)} an hour, no commitment`,
-  week: `${usd(SPRINT_WEEK)} a week, booked a week at a time`,
-  ...Object.fromEntries(TIERS.map((t) => [t.id, `${usd(t.mo)} a month for ${t.hours} hours of my time`])),
+  project: `${PRICED}, before any work starts`,
+  monthly: MONTHLY_TERMS,
 };
 const HEARD = ["Google", "ChatGPT, Claude or another AI", "Reddit or Quora", "X or LinkedIn", "A friend", "Other"];
 
@@ -73,7 +70,7 @@ export default function ContactSwitch({ call, aside }) {
     finally { submitting.current = false; }
   }
   const monthly = offer === INTENTS.monthly.label || Boolean(INTENTS[offerKey]?.month);
-  const budgetOptions = monthly ? [`${usd(MONTHLY_FROM)}/month`, `Above ${usd(MONTHLY_FROM)}/month`, "Not sure yet"] : [...BUDGETS, "Not sure yet"];
+  const budgetOptions = [...BUDGETS, "Not sure yet"];
   const tabs = [["call", "Book a call"], ["message", "Send message"]];
   return (
     <div className={`cs${moved ? " is-moved" : ""}${sentTo && tab === "message" ? " is-sent" : ""}`} data-intent-ready={intentReady ? "" : undefined}>
@@ -117,7 +114,7 @@ export default function ContactSwitch({ call, aside }) {
               </fieldset>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>{monthly ? "Monthly budget" : "Budget"} <em>Optional</em></legend>
-                <div className="cs-chips">{budgetOptions.map((n) => <label key={n} className="cs-chip"><input type="radio" name="budget" value={n} /><span>{monthly ? n : n.replace(/,000/g, "k")}</span></label>)}</div>
+                <div className="cs-chips">{budgetOptions.map((n) => <label key={n} className="cs-chip"><input type="radio" name="budget" value={n} /><span>{n.replace(/,000/g, "k")}</span></label>)}</div>
               </fieldset>
               <fieldset className="fa-f fa-wide cs-set">
                 <legend>Timeline <em>Optional</em></legend>

@@ -20,7 +20,6 @@ import { POSTS } from "../../../lib/articles";
 import { GUIDES } from "../../../lib/service-guides";
 import { share, PERSON_ID } from "../../../lib/seo";
 import { INDUSTRIES } from "../../../lib/industries";
-import { TRIAL_WEEK, PROJECT_FROM, usd } from "../../../lib/plans";
 import { Booking, Scope, Figma, Handover } from "../../../components/HowMocks";
 import PhoneApps from "../../../components/PhoneApps";
 
@@ -170,24 +169,26 @@ export default async function ServicePage({ params }) {
       ) : null}
 
       {/* Ways to start, so each service page works on its own as a landing page (owner, 27 Nov 2026, after
-          grafit.agency/solutions/ads): the two real offers from lib/plans.js, then the free audit for people not ready to talk. */}
+          grafit.agency/solutions/ads): the two ways in, then the free audit for people not ready to talk. Both cards
+          carried a price until 19 Dec 2026, when every service price came off the site; they now say how the work is
+          agreed instead of what it costs. */}
       <section className="sv-sec ax-get" id="sv-start" aria-labelledby="sv-start-h">
         <h2 id="sv-start-h">Ways <span className="t2">to start</span></h2>
         <ul className="pr-plans pr-two">
           {[
-            { k: "Trial week", offer: "trial", price: usd(TRIAL_WEEK), per: "one week", lead: "One week on a real problem in your product.", cta: "Start a trial week", items: ["You see how I think, how fast I move and what the files look like", "Figma files your team can build from", "You keep everything I made that week", "If it fits, the full project starts from there"] },
-            { k: "Full project", offer: "project", price: `From ${usd(PROJECT_FROM)}`, per: "one fixed price", hot: true, lead: "Scoped with you on a 15-minute call.", cta: "Discuss your project", items: ["A scope, a timeline and a fixed price before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
+            { k: "Free UX audit", offer: "audit", price: "Free", per: "no commitment", lead: "I go through your product myself and record what I would fix.", cta: "Get a free UX audit", items: ["A Loom walking through your real screens, not a template", "The problems ranked, worst first", "What I would change and why", "No call needed to get it"] },
+            { k: "Full project", offer: "project", price: "One fixed price", per: "agreed in writing", hot: true, lead: "Scoped with you on a 15-minute call.", cta: "Discuss your project", items: ["A scope, a timeline and the price in writing before any work starts", "Every screen and state the project needs", "Figma files and a build-ready handoff", "I work with your developer or AI builder"] },
           ].map((o) => (
             <li key={o.k} className={`pr-plan${o.hot ? " is-hot" : ""}`}>
               <p className="pr-k">{o.k}</p>
               <p className="pr-price">{o.price}<span>{o.per}</span></p>
               <p className="pr-lead">{o.lead}</p>
               <ul className="pr-items">{o.items.map((t) => <li key={t}>{t}</li>)}</ul>
-              <a className={`hero2-btn ${o.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href={`/book/?offer=${o.offer}`}>{o.cta}<CallIcon /></a>
+              <a className={`hero2-btn ${o.hot ? "hero2-btn-primary" : "hero2-btn-light"}`} href={o.offer === "audit" ? "/free-audit/" : `/book/?offer=${o.offer}`}>{o.cta}<CallIcon /></a>
             </li>
           ))}
         </ul>
-        <p className="ax-banner">Not ready to talk yet? <Link prefetch={false} href="/free-audit/">Free UX audit</Link></p>
+        <p className="ax-banner">Want to see the work first? <Link prefetch={false} href="/work/">Case studies</Link></p>
         {INDUSTRIES.some((x) => x.help.includes(id)) ? (
           <p className="ax-also sv-for">Who I do this for: {INDUSTRIES.filter((x) => x.help.includes(id)).map((x, i) => <span key={x.id}>{i ? ", " : ""}<Link prefetch={false} href={`/for/${x.id}/`}>{x.name}</Link></span>)}</p>
         ) : null}

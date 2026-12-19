@@ -1,4 +1,4 @@
-_A website redesign costs what the number of different pages, the content and the build add up to. With me a redesign starts at $3,500 at a fixed price, and a week of project work is about $2,500, more than my $1,500 weekly sprint because the price is fixed in writing before the work starts. Below is how to work out your own number in ten minutes._
+_A website redesign costs what the number of different pages, the content and the build add up to. With me it is one fixed price, agreed in writing after a call, because a quote given before anyone has seen the pages is a guess. Below is how to work out your own number in ten minutes._
 
 Published prices for a website redesign run from a few hundred dollars to six figures, which tells you nothing. The spread comes from five things you can count yourself. Count them, and you can tell a fair quote from a padded one.
 
@@ -14,11 +14,11 @@ Published prices for a website redesign run from a few hundred dollars to six fi
 
 Using my own pricing as the yardstick:
 
-- **One landing page:** a few days of design. It fits inside a $1,500 trial week with time left for the mobile version and the states.
-- **A small marketing site, about five page types:** one to two weeks of design. This is where projects from $3,500 start.
+- **One landing page:** a few days of design. It fits inside a single week with time left for the mobile version and the states.
+- **A small marketing site, about five page types:** one to two weeks of design. This is where most of my projects start.
 - **A larger site, ten or more page types with a CMS:** three to six weeks of design, plus the build.
 
-The free [design cost calculator](/tools/design-cost-calculator/) gives you a range and a timeline for your own mix of pages in a few seconds.
+Count your page types and the sections each one needs, and you have the shape of the quote before you ask for one.
 
 Agencies quote more for the same scope. That is not padding by default: you are also paying for a project manager, an account lead and a margin. [Freelance designer or agency](/writing/freelance-designer-vs-agency/) covers when each is worth it.
 
@@ -45,7 +45,7 @@ A low quote is often a quote for the home page on a desktop screen. Ask whether 
 
 ### How much does a website redesign cost?
 
-It depends on the number of page types, the content and the build. With me, one landing page fits in a $1,500 trial week and a small marketing site starts at $3,500 at a fixed price.
+It depends on the number of page types, the content and the build. With me, one landing page fits in a single week and a small marketing site is one fixed price, agreed in writing.
 
 ### How long does a website redesign take?
 
@@ -61,4 +61,4 @@ It can if addresses change without redirects or if pages that rank are removed. 
 
 ## Where to go next
 
-I've designed more than 10,000 screens since 2013. Get a range for your own site with the free [design cost calculator](/tools/design-cost-calculator/), read [what a product designer costs](/writing/product-designer-cost/) for the wider market, or see how [website design](/services/website-design/) works with me.
+I've designed more than 10,000 screens since 2013. Read [what a product designer costs](/writing/product-designer-cost/) for the wider market, or see how [website design](/services/website-design/) works with me.

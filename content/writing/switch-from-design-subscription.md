@@ -50,7 +50,7 @@ A subscription is a queue of requests. A product designer owns decisions, so the
 
 ## 6. Run a small paid test
 
-Start with a trial, not a long commitment. Eleken's own page lists a free three-day trial. Penji and Duck.design list money-back guarantees. For my own plan, a one-week trial is $1,500, with half back if it is not a fit, and then a monthly plan from $4,500 that you can pause or cancel monthly, as agreed in writing. Use a real request from your brief, not a made-up exercise.
+Start with a trial, not a long commitment. Eleken's own page lists a free three-day trial. Penji and Duck.design list money-back guarantees. For my own, start with one week on a real request, then a month you can pause or cancel, as agreed in writing. Use a real request from your brief, not a made-up exercise.
 
 ## 7. Review after two weeks
 

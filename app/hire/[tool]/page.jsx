@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import TopicPage from "../../../components/TopicPage";
 import { HIRE_TOOLS, hireTool } from "../../../lib/hire-tools";
-import { PROJECT_FROM, TRIAL_WEEK, usd } from "../../../lib/plans";
 import { SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
 
@@ -27,7 +26,7 @@ export default async function HirePage({ params }) {
   const url = `/hire/${id}/`;
   const faq = [
     { q: `What does a ${t.tool} designer do?`, a: `Redesigns the app you built with ${t.tool} so it looks chosen: one system for spacing, type and color, complete states and clearer words. Then writes the rules into the place ${t.tool} reads them, so new screens match.` },
-    { q: `How much does it cost to hire a ${t.tool} designer?`, a: `With me, projects start at **${usd(PROJECT_FROM)}** at one fixed price, agreed in writing before work starts. A trial week on one flow is ${usd(TRIAL_WEEK)}, and a recorded review of your app is $49 or $99.` },
+    { q: `How much does it cost to hire a ${t.tool} designer?`, a: "With me, a project is **scoped on a call and priced in writing** before any work starts, at one fixed price. If you want something smaller first, a recorded review of your app is $49 or $99, and a UX audit of it is free." },
     { q: `Do I have to rebuild my ${t.tool} app?`, a: "No. The structure, routes and data stay. What changes is spacing, type, color, states and copy." },
     { q: "Can I fix it myself first?", a: `Yes, and you should try. [${t.article[1]}](${t.article[0]}) has the prompts, and the free [AI slop checker](/ai-slop-checker/) shows what still reads as generated.` },
   ];
@@ -41,7 +40,7 @@ export default async function HirePage({ params }) {
       steps={{ a: "Three ways", b: "to start", items: [
         { t: "Fix it yourself", d: `Use the prompts in my ${t.tool} guide and check the result with the free AI slop checker.` },
         { t: "Get a recorded review", d: "For $49 or $99 I go through your app on a Loom and send the steps in order. You apply them." },
-        { t: "Have it redesigned", d: `Every main screen redesigned in Figma, the states included, and a rules file for ${t.tool}. From ${usd(PROJECT_FROM)}, or a ${usd(TRIAL_WEEK)} trial week.` },
+        { t: "Have it redesigned", d: `Every main screen redesigned in Figma, the states included, and a rules file for ${t.tool}. Scoped and priced in writing after one call.` },
       ] }}
       faq={faq} faqB={`about hiring a ${t.tool} designer`}
       end={{ a: "Send me", b: "your app", p: "I look at it myself and reply with a Loom of what I would change first.", links: [t.article, ["/services/ai-app-design-fix/", "AI-built app design fix"], ["/writing/hire-lovable-designer/", "Hire a Lovable designer"], ["/writing/how-to-fix-ai-built-app-design/", "How to fix the design of an AI-built app"]], cta: { href: "/free-audit/", label: "Free UX audit" } }}

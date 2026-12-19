@@ -8,7 +8,7 @@ import { CATS, SLOP, LABELS } from "../../slopscore/config";
 import { PERSONAL_REVIEW_URL, REVIEW_URL, LEADS_ENDPOINT, EMAIL } from "../../lib/site";
 import { play, buzz } from "../../lib/delight";
 import { confetti } from "../../lib/confetti";
-import { usd, TRIAL_WEEK, PROJECT_FROM, SLOP_REFUND } from "../../lib/plans";
+import { usd, SLOP_REFUND } from "../../lib/plans";
 import { loadGsap } from "../../lib/gsapLoad";
 import { reduced, watch } from "../../lib/motion";
 import Swap from "../Swap";
@@ -500,8 +500,8 @@ export default function SlopResult() {
             </li>
             <li className="pr-plan is-hot">
               <p className="pr-k">Fix it for me</p>
-              <p className="pr-price">{usd(TRIAL_WEEK)}<span>trial week</span></p>
-              <p className="pr-lead">I redesign the problem screens in a one-week trial. Full projects start at {usd(PROJECT_FROM)}.</p>
+              <p className="pr-price">Done with you<span>scoped on a call</span></p>
+              <p className="pr-lead">I redesign the screens this report flagged, starting with the fixes worth the most. Scoped and priced in writing after one call.</p>
               <a className="hero2-btn hero2-btn-primary" href="/book/" onClick={() => track("sprint_click", r.id)}>Discuss your project<CallIcon /></a>
             </li>
           </ul>
