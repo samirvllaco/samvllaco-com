@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>samvllaco-com motion audit &#8212; 2026-12-19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:oklch(0.165 0.006 255);--paper:oklch(0.955 0.004 255);--paper-dim:oklch(0.720 0.008 255);
+--surface:oklch(0.205 0.006 255);--surface-2:oklch(0.245 0.007 255);--line:oklch(0.320 0.008 255);
+--crit:oklch(0.655 0.185 25);--imp:oklch(0.805 0.125 78);--opp:oklch(0.745 0.135 152);
+--t-good:oklch(0.745 0.135 152);--t-mid:oklch(0.805 0.125 78);--t-slow:oklch(0.655 0.185 25);
+--accent:var(--paper);--accent-soft:var(--paper-dim);--accent-tint:oklch(0.955 0.004 255/.07);
+--st-bg:var(--surface-2);--st-fg:var(--paper);--st-line:var(--line);--st-dim:var(--paper-dim);
+--sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--disp:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+:root:has(#theme-light:checked){
+--ink:oklch(0.990 0.002 255);--paper:oklch(0.205 0.006 255);--paper-dim:oklch(0.480 0.010 255);
+--surface:oklch(0.965 0.003 255);--surface-2:oklch(0.935 0.004 255);--line:oklch(0.860 0.005 255);
+--crit:oklch(0.525 0.195 25);--imp:oklch(0.600 0.130 78);--opp:oklch(0.520 0.135 152);
+--t-good:oklch(0.520 0.135 152);--t-mid:oklch(0.600 0.130 78);--t-slow:oklch(0.525 0.195 25);
+--accent-tint:oklch(0.205 0.006 255/.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 96px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;letter-spacing:-0.02em;margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--accent-tint);padding:2px 6px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.mono{font-family:var(--mono)}
+.theme-switch{display:flex;justify-content:flex-end;margin-bottom:28px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg label{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:5px 11px;cursor:pointer;color:var(--paper-dim)}
+#theme-dark:checked~.wrap .seg label[for=theme-dark],#theme-light:checked~.wrap .seg label[for=theme-light]{background:var(--surface-2);color:var(--paper)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:14px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08}
+.lede{font-size:18px;color:var(--paper-dim);max-width:62ch;margin:18px 0 0}
+.meta{font-family:var(--mono);font-size:12px;color:var(--paper-dim);margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:32px 0 0}
+.stat{background:var(--ink);padding:16px 18px}
+.stat b{display:block;font-family:var(--disp);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--paper-dim)}
+.stat.c b{color:var(--crit)}.stat.i b{color:var(--imp)}.stat.o b{color:var(--opp)}
+section{margin-top:64px}
+.sec-h{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:14px}
+h2{font-size:28px;margin-bottom:14px}
+.assess{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px 28px}
+.assess p{margin:0 0 14px}.assess p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--paper-dim);font-weight:500;padding:0 14px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr{transition:border-color .2s ease}
+.timing{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--surface)}
+.tbar{display:flex;height:40px;border-radius:6px;overflow:hidden;margin:16px 0 12px}
+.tbar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:600}
+.tkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:11.5px;color:var(--paper-dim)}
+.tkey i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:middle;font-style:normal}
+.lens-sec{margin-top:56px}
+.lens-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.lens-head h3{font-size:23px}
+.lens-role{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--paper-dim)}
+.lens-weight{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--paper-dim);border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+.lens-block{margin-top:26px}
+.block-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:14px}
+.finding-row{display:grid;grid-template-columns:1fr 380px;gap:26px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:18px;transition:border-color .2s ease}
+.finding-row:hover{border-color:var(--paper-dim)}
+.find-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid var(--line);color:var(--paper-dim)}
+.chip.crit{color:var(--crit);border-color:var(--crit)}
+.chip.imp{color:var(--imp);border-color:var(--imp)}
+h4.find-title{font-size:18px;margin-bottom:12px;line-height:1.3}
+.find-body p{margin:0 0 11px;font-size:14.5px}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-dim);display:block;margin-bottom:3px}
+.fix{background:var(--accent-tint);border:1px solid var(--line);border-radius:7px;padding:13px 15px;margin:13px 0}
+.fix p{margin:0}
+.find-loc{font-size:12px!important;color:var(--paper-dim)}
+.lens-list{margin:0;padding-left:19px;font-size:14.5px}
+.lens-list li{margin-bottom:9px}
+.lens-take{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-top:24px;font-size:14.5px}
+.demo{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--ink);align-self:start}
+.demo__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
+.demo__title{display:block;font-family:var(--disp);font-size:12.5px;font-weight:600}
+.demo__timing{display:block;font-family:var(--mono);font-size:10px;color:var(--paper-dim);margin-top:2px}
+.demo__controls{display:flex;align-items:center;gap:8px}
+.demo__loop{font-family:var(--mono);font-size:12px;color:var(--paper-dim)}
+.demo__stage{--st-bg:var(--surface-2);--st-fg:var(--paper);--st-line:var(--line);--st-dim:var(--paper-dim);background:var(--st-bg);color:var(--st-fg);min-height:188px;display:flex;align-items:center;justify-content:center;padding:22px;overflow:hidden}
+.rec h3{font-size:15px;margin-bottom:0}
+.tier-label{display:flex;align-items:baseline;gap:11px;font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;margin:34px 0 0}
+.tier-label.c{color:var(--crit)}.tier-label.i{color:var(--imp)}.tier-label.o{color:var(--opp)}
+.tier-label span{color:var(--paper-dim);margin-left:auto}
+.ref-summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px 26px}
+.ref-summary p{margin:0 0 12px;font-size:14.5px}.ref-summary p:last-child{margin:0}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--paper-dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.finding-row{grid-template-columns:1fr}}
+
+/* 1 — scroll frequency */
+@keyframes m1{0%{transform:translateY(0)}66%{transform:translateY(-104px)}100%{transform:translateY(-104px)}}
+@keyframes m1b{0%{opacity:.18;transform:scale(.6)}18%{opacity:1;transform:scale(1)}40%{opacity:.18;transform:scale(.6)}100%{opacity:.18;transform:scale(.6)}}
+.demo-1__mt{width:100%;max-width:260px}
+.demo-1__mt .vp{position:relative;height:144px;border:1px solid var(--st-line);border-radius:7px;overflow:hidden;background:var(--st-bg)}
+.demo-1__mt .track{position:absolute;inset:0;animation:m1 3s cubic-bezier(.33,0,.2,1) infinite}
+.demo-1__mt .band{height:52px;border-bottom:1px solid var(--st-line);display:flex;align-items:center;padding:0 11px;gap:7px}
+.demo-1__mt .dot{width:7px;height:7px;border-radius:50%;background:var(--st-fg);opacity:.18}
+.demo-1__mt .band:nth-child(1) .dot{animation:m1b 3s linear infinite}
+.demo-1__mt .band:nth-child(2) .dot{animation:m1b 3s linear infinite .22s}
+.demo-1__mt .band:nth-child(3) .dot{animation:m1b 3s linear infinite .44s}
+.demo-1__mt .lbl{font-family:var(--mono);font-size:9.5px;color:var(--st-dim)}
+.demo-1__mt figcaption{font-family:var(--mono);font-size:9.5px;color:var(--st-dim);margin-top:9px;text-align:center}
+
+/* 2 — duration budget */
+@keyframes m2{0%{transform:translateX(0)}66%{transform:translateX(142px)}100%{transform:translateX(142px)}}
+@keyframes m2s{0%{transform:translateX(0)}20%{transform:translateX(142px)}100%{transform:translateX(142px)}}
+.demo-2__mt{width:100%;max-width:250px;display:grid;gap:17px}
+.demo-2__mt .row .lbl{font-family:var(--mono);font-size:9.5px;color:var(--st-dim);display:flex;justify-content:space-between;margin-bottom:5px}
+.demo-2__mt .rail{height:9px;border:1px solid var(--st-line);border-radius:5px;position:relative;overflow:hidden}
+.demo-2__mt .pip{position:absolute;top:0;left:0;width:34px;height:100%;border-radius:4px;background:var(--st-fg);opacity:.85}
+.demo-2__mt .slow .pip{animation:m2 3s cubic-bezier(.4,0,.2,1) infinite}
+.demo-2__mt .fast .pip{animation:m2s 3s cubic-bezier(.23,1,.32,1) infinite}
+
+/* 3 — pulsing indicators */
+@keyframes m3{0%{opacity:0;transform:translateY(5px)}22%{opacity:1;transform:translateY(0)}66%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+.demo-3__mt{width:100%;max-width:240px;display:grid;gap:11px}
+.demo-3__mt .pill{display:flex;align-items:center;gap:9px;border:1px solid var(--st-line);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:10.5px}
+.demo-3__mt .sq{width:7px;height:7px;border-radius:2px;background:var(--st-fg)}
+.demo-3__mt .one{animation:m3 3s cubic-bezier(.23,1,.32,1) infinite}
+.demo-3__mt figcaption{font-family:var(--mono);font-size:9.5px;color:var(--st-dim);text-align:center}
+
+/* 4 — keyframe sprawl */
+@keyframes m4{0%{opacity:.2}12%{opacity:1}66%{opacity:1}100%{opacity:1}}
+.demo-4__mt{width:100%;max-width:252px}
+.demo-4__mt .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.demo-4__mt i{display:block;aspect-ratio:1;border-radius:2px;background:var(--st-fg);opacity:.2}
+.demo-4__mt i.keep{animation:m4 3s steps(1,end) infinite}
+.demo-4__mt figcaption{font-family:var(--mono);font-size:9.5px;color:var(--st-dim);margin-top:11px;text-align:center}
+</style>
+</head>
+<body>
+<input class="vh" type="radio" name="theme" id="theme-dark" checked><input class="vh" type="radio" name="theme" id="theme-light">
+<div class="wrap">
+<div class="theme-switch"><div class="seg"><label for="theme-dark">Dark</label><label for="theme-light">Light</label></div></div>
+
+<header>
+<div class="eyebrow">Motion audit &#183; three lenses, weighted</div>
+<h1>The motion is disciplined. There is just a lot of it, all on one axis.</h1>
+<p class="lede">samvllaco.com has stronger motion hygiene than most shipped sites: no <code>transition: all</code>, no hover-zoom, 196 hover rules gated to fine pointers, and a reduced-motion switch a visitor can actually reach. The problem is not any single animation. It is that scrolling is the only way through the page, and eighteen things react to it.</p>
+<div class="meta"><span>samvllaco-com</span><span>19 Dec 2026</span><span>Emil primary &#183; Jakub secondary</span><span>Next.js &#183; GSAP &#183; 985 KB stylesheet</span></div>
+<div class="stats">
+<div class="stat c"><b>1</b><span>Critical</span></div>
+<div class="stat i"><b>3</b><span>Important</span></div>
+<div class="stat o"><b>4</b><span>Opportunities</span></div>
+<div class="stat"><b>256</b><span>Keyframes</span></div>
+<div class="stat"><b>36</b><span>Scroll handlers</span></div>
+<div class="stat"><b>300ms</b><span>Median duration</span></div>
+</div>
+</header>
+
+<section>
+<div class="sec-h">Overall assessment</div>
+<div class="assess">
+<p>This codebase does not have an AI-slop motion problem. The usual tells are measurably absent: zero <code>transition: all</code>, zero hover-scale rules, no stagger sprayed across every list, and a global <code>prefers-reduced-motion</code> rule that kills every animation and restricts transitions to colour and opacity. That last one is stricter than the snippet this skill recommends. There is also a visitor-facing <strong>Stop motion</strong> switch, which is rarer than it should be.</p>
+<p>What it has instead is accumulation. Thirty-six components subscribe to scroll. Two hundred and fifty-six keyframe animations are defined, several for UI that was removed weeks ago. Eighty-one animations loop forever, ten of them as pulsing status indicators where one is documented and justified. None of these is wrong on its own. Together they put the entire motion budget on the one gesture the visitor cannot avoid.</p>
+<p>Both of the owner's own complaints &#8212; "feels laggy on scroll" and "too many things animated and it's losing our attention" &#8212; are the same finding seen from two sides. They are not a performance bug to profile away. They are a frequency decision, and the frequency decision is Emil's.</p>
+</div>
+</section>
+
+<section>
+<div class="sec-h">01 &#183; Lens summary</div>
+<table>
+<tr><th>Lens</th><th>Weight</th><th>Question it asks</th><th>Verdict here</th></tr>
+<tr><td><strong>Emil Kowalski</strong><br><span class="mono" style="font-size:11px;color:var(--paper-dim)">Restraint &amp; speed</span></td><td class="mono">Primary</td><td>Should this animate at all?</td><td>Three findings. The site animates well and animates too often on one axis.</td></tr>
+<tr><td><strong>Jakub Krehel</strong><br><span class="mono" style="font-size:11px;color:var(--paper-dim)">Production polish</span></td><td class="mono">Secondary</td><td>Is this subtle enough to ship?</td><td>One finding, about consistency rather than subtlety. The polish itself is there.</td></tr>
+<tr><td><strong>Jhey Tompkins</strong><br><span class="mono" style="font-size:11px;color:var(--paper-dim)">Experimentation &amp; delight</span></td><td class="mono">Not weighted</td><td>What could this become?</td><td>Deliberately excluded. The brief was restraint, not more ideas.</td></tr>
+</table>
+</section>
+
+<section>
+<div class="sec-h">02 &#183; Where the timings land</div>
+<div class="timing">
+<p style="margin:0;font-size:14.5px;color:var(--paper-dim)">813 timed declarations in <code>app/globals.css</code>, bucketed. The median sits exactly on the 300ms line, which means half the interface is already outside Emil's budget.</p>
+<div class="tbar">
+<div style="width:4%;background:var(--t-good)"></div>
+<div style="width:48%;background:var(--t-good);color:var(--ink)">52% &#183; under 300ms</div>
+<div style="width:31%;background:var(--t-mid);color:var(--ink)">31% &#183; 300&#8211;500ms</div>
+<div style="width:17%;background:var(--t-slow);color:var(--ink)">17% &#183; 500ms+</div>
+</div>
+<div class="tkey">
+<span><i style="background:var(--t-good)"></i>Instant &amp; responsive &#183; 0&#8211;300ms &#183; 424 declarations</span>
+<span><i style="background:var(--t-mid)"></i>Deliberate &#183; 300&#8211;500ms &#183; 252</span>
+<span><i style="background:var(--t-slow)"></i>Sluggish &#183; 500ms+ &#183; 137</span>
+</div>
+</div>
+</section>
+
+<section class="lens-sec">
+<div class="lens-head"><h3>Emil Kowalski</h3><span class="lens-role">Restraint &amp; speed</span><span class="lens-weight">Primary lens</span></div>
+
+<div class="lens-block"><div class="block-h">Issues to address</div>
+<div class="finding-row" data-sev="crit">
+<div class="finding-row__prose">
+<div class="find-tags"><span class="chip crit">Critical</span><span class="chip">Emil &#183; frequency</span></div>
+<h4 class="find-title">Scroll is the most frequent action on the site, and eighteen components answer it</h4>
+<div class="find-body">
+<p><span class="label">What</span>Thirty-six components react to scroll across the codebase; eighteen of them mount on the home page at once. Scrolling is not an occasional interaction here, it is the only way to read the page.</p>
+<p><span class="label">Why it matters</span>Emil's frequency gate puts anything triggered hundreds of times a session in the <em>no animation or instant transition</em> row. Every one of those eighteen gets a say on every frame, which is exactly the "feels laggy on scroll" report, twice.</p>
+<div class="fix"><p><span class="label">Recommended motion</span>Not one fix, a budget. Cap the home page at the handlers that carry meaning (section colour, the choreography beat, the reading line) and let the rest key off a single shared scroll value instead of subscribing on their own. Two of these already landed tonight: cached section tops cut rect reads from 538 to 362 over the same scroll.</p></div>
+<p class="find-loc"><code>components/ &#183; 36 files, 18 on /</code></p>
+</div></div>
+<div class="demo">
+<input class="vh" type="radio" name="st1" id="st1-a" checked><input class="vh" type="radio" name="st1" id="st1-l"><input class="vh" type="radio" name="st1" id="st1-d">
+<div class="demo__bar"><div class="demo__meta"><span class="demo__title">Budget the handlers</span><span class="demo__timing">~300ms &#183; ease-out</span></div>
+<div class="demo__controls"><div class="seg"><label for="st1-a">Auto</label><label for="st1-l">Light</label><label for="st1-d">Dark</label></div><span class="demo__loop">&#8635;</span></div></div>
+<div class="demo__stage"><div class="demo-1__mt"><div class="vp"><div class="track">
+<div class="band"><span class="dot"></span><span class="lbl">title reveal</span></div>
+<div class="band"><span class="dot"></span><span class="lbl">section colours</span></div>
+<div class="band"><span class="dot"></span><span class="lbl">choreography</span></div>
+<div class="band"><span class="dot"></span><span class="lbl">parallax</span></div>
+</div></div><figcaption>one scroll, three handlers waking per band</figcaption></div></div></div>
+</div>
+<div class="finding-row" data-sev="imp">
+<div class="finding-row__prose">
+<div class="find-tags"><span class="chip imp">Important</span><span class="chip">Emil &#183; speed</span></div>
+<h4 class="find-title">Just under half of all timed motion runs longer than 300ms</h4>
+<div class="find-body">
+<p><span class="label">What</span>Of 813 timed declarations in the stylesheet, 389 run longer than 300ms. The median sits exactly on 300ms, so the distribution straddles the line rather than clearing it.</p>
+<p><span class="label">Why it matters</span>Emil's rule is blunt: UI motion stays under 300ms, and 180ms reads as more responsive than 400ms. Jakub allows 200 to 500ms for polish, so this is a judgement call, not a defect. But on a page the visitor scrolls through once, a 500ms band transition is time they spend waiting for the page to settle.</p>
+<div class="fix"><p><span class="label">Recommended motion</span>Leave the deliberate ones: the band bend, the intro, the case study hero. Pull the repeated interface motion (hover wipes, chips, menu rows, card dims) to the 150 to 250ms range you already use for 246 declarations. The scale is there, it is just not applied evenly.</p></div>
+<p class="find-loc"><code>app/globals.css &#183; 389 of 813 declarations</code></p>
+</div></div>
+<div class="demo">
+<input class="vh" type="radio" name="st2" id="st2-a" checked><input class="vh" type="radio" name="st2" id="st2-l"><input class="vh" type="radio" name="st2" id="st2-d">
+<div class="demo__bar"><div class="demo__meta"><span class="demo__title">Same move, two budgets</span><span class="demo__timing">180ms vs 500ms</span></div>
+<div class="demo__controls"><div class="seg"><label for="st2-a">Auto</label><label for="st2-l">Light</label><label for="st2-d">Dark</label></div><span class="demo__loop">&#8635;</span></div></div>
+<div class="demo__stage"><div class="demo-2__mt"><div class="row slow"><div class="lbl"><span>today, median</span><span>300ms</span></div><div class="rail"><span class="pip"></span></div></div>
+<div class="row fast"><div class="lbl"><span>Emil's bar</span><span>180ms</span></div><div class="rail"><span class="pip"></span></div></div></div></div></div>
+</div>
+<div class="finding-row" data-sev="imp">
+<div class="finding-row__prose">
+<div class="find-tags"><span class="chip imp">Important</span><span class="chip">Emil &#183; purpose</span></div>
+<h4 class="find-title">Ten separate families of pulsing status indicator</h4>
+<div class="find-body">
+<p><span class="label">What</span><code>face-pulse</code>, <code>wf-ping</code>, <code>nav-ping</code>, <code>wg-ping</code>, <code>wg-breathe</code>, <code>hb-ping</code>, <code>fo-ping</code>, <code>sx-breathe</code>, <code>lg-breathe</code>, <code>bx3-pulse</code> &#8212; across 81 infinite animations in the sheet.</p>
+<p><span class="label">Why it matters</span>The anti-checklist flags any pulsing indicator, allowing one exception: a single brand element with a stated rationale. Your live green dot is that element and it is documented. The other nine families inherited its treatment without inheriting the reason, and a page where several things breathe at once has no way to say which one matters.</p>
+<div class="fix"><p><span class="label">Recommended motion</span>Keep the live dot. Replace the rest with a one-shot state: the element enters, says what it is, and rests. A thing that is permanently true does not need to keep announcing itself.</p></div>
+<p class="find-loc"><code>app/globals.css &#183; 10 keyframe families</code></p>
+</div></div>
+<div class="demo">
+<input class="vh" type="radio" name="st3" id="st3-a" checked><input class="vh" type="radio" name="st3" id="st3-l"><input class="vh" type="radio" name="st3" id="st3-d">
+<div class="demo__bar"><div class="demo__meta"><span class="demo__title">State it once, then rest</span><span class="demo__timing">320ms &#183; ease-out</span></div>
+<div class="demo__controls"><div class="seg"><label for="st3-a">Auto</label><label for="st3-l">Light</label><label for="st3-d">Dark</label></div><span class="demo__loop">&#8635;</span></div></div>
+<div class="demo__stage"><div class="demo-3__mt"><div class="pill one"><span class="sq"></span>Open to new projects</div>
+<div class="pill"><span class="sq"></span>Live</div>
+<div class="pill"><span class="sq"></span>Available</div>
+<figcaption>one states itself, then rests</figcaption></div></div></div>
+</div>
+</div>
+
+<div class="lens-block"><div class="block-h">Working well</div>
+<ul class="lens-list">
+<li><strong>Zero <code>transition: all</code>.</strong> Every transition names its properties. On a sheet this size that is a deliberate habit, not luck.</li>
+<li><strong>Zero hover-scale rules.</strong> The micro-bounce-on-everything tell is completely absent; it was removed on purpose on 29 Nov and has not crept back.</li>
+<li><strong>Exits run as transition reversals, not keyframes.</strong> 609 transitions against 263 keyframe blocks. Emil's own preference, and it means rapid re-triggers retarget instead of queueing.</li>
+<li><strong>196 hover rules behind <code>(hover: hover)</code>.</strong> No sticky hover states on touch.</li>
+<li><strong>Ambient loops wait for first interaction.</strong> Nothing moves before the visitor does.</li>
+</ul></div>
+
+<div class="lens-take"><strong>Through Emil's lens:</strong> the individual decisions are right and the aggregate is wrong. Nothing here needs better easing or a tighter curve. What it needs is for fewer things to be listening to the same gesture. Emil's question was never "is this animation good" &#8212; it was "should this animate at all", and on eighteen home-page scroll subscribers the honest answer for most of them is no.</div>
+</section>
+
+<section class="lens-sec">
+<div class="lens-head"><h3>Jakub Krehel</h3><span class="lens-role">Production polish</span><span class="lens-weight">Secondary lens</span></div>
+
+<div class="lens-block"><div class="block-h">Issues to address</div>
+<div class="finding-row" data-sev="imp">
+<div class="finding-row__prose">
+<div class="find-tags"><span class="chip imp">Important</span><span class="chip">Jakub &#183; consistency</span></div>
+<h4 class="find-title">256 distinct keyframe animations, some of them for UI that no longer exists</h4>
+<div class="find-body">
+<p><span class="label">What</span>The stylesheet defines 256 distinct <code>@keyframes</code>. At least five (<code>h3-s2</code> through <code>h3-s6</code>) animate the hero word-flip that was removed on 1 Dec; <code>app/page.jsx</code> says in a comment that its script stays unused.</p>
+<p><span class="label">Why it matters</span>Jakub's warning is using the same animation everywhere. The inverse costs just as much: with 256 of them, no two things that should feel related can be relied on to feel related, and dead ones ship to every visitor in a 985 KB sheet.</p>
+<div class="fix"><p><span class="label">Recommended motion</span>You already own the tool. Run <code>node scripts/css-unused.cjs</code> after a build to list rules that can never match, then <code>--write</code>. Its first run removed 1,473 rules. Fold the survivors onto the four durations that already carry 86% of the work.</p></div>
+<p class="find-loc"><code>app/globals.css &#183; 256 keyframes</code></p>
+</div></div>
+<div class="demo">
+<input class="vh" type="radio" name="st4" id="st4-a" checked><input class="vh" type="radio" name="st4" id="st4-l"><input class="vh" type="radio" name="st4" id="st4-d">
+<div class="demo__bar"><div class="demo__meta"><span class="demo__title">Keep what earns it</span><span class="demo__timing">instant &#183; steps</span></div>
+<div class="demo__controls"><div class="seg"><label for="st4-a">Auto</label><label for="st4-l">Light</label><label for="st4-d">Dark</label></div><span class="demo__loop">&#8635;</span></div></div>
+<div class="demo__stage"><div class="demo-4__mt"><div class="grid"><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="keep"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>256 keyframes &#8594; the 8 that earn their place</figcaption></div></div></div>
+</div>
+</div>
+
+<div class="lens-block"><div class="block-h">Working well</div>
+<ul class="lens-list">
+<li><strong>Hover transitions everywhere they belong.</strong> 250ms wipes rather than instant swaps; Jakub's minimum is 150 to 200ms and the site clears it.</li>
+<li><strong>Blur is used as a signal, not as seasoning.</strong> It was pulled off the scroll reveal entirely on 30 Nov after it crashed WebKit, and was not quietly reinstated.</li>
+<li><strong>One documented curve set.</strong> <code>--ease-out</code>, <code>--ease-in-out</code>, <code>--ease-sheet</code>, <code>--spring</code>, each with a written reason. As of today they live in one block instead of two.</li>
+<li><strong>Press feedback is real.</strong> 3D keys sink on <code>:active</code> rather than scaling, which survives repeated use better than a bounce.</li>
+</ul></div>
+
+<div class="lens-take"><strong>Through Jakub's lens:</strong> this is production-grade work. The motion is subtle, it adapts to the white bands, and almost none of it is the kind a visitor would comment on. The one thing he would push on is inventory: 256 animations is not a polish problem, it is a maintenance problem, and the dead hero-flip keyframes prove the sheet is not being pruned as fast as it is being written.</div>
+</section>
+
+<section class="lens-sec">
+<div class="lens-head"><h3>Jhey Tompkins</h3><span class="lens-role">Experimentation &amp; delight</span><span class="lens-weight">Not weighted</span></div>
+<div class="lens-block">
+<p style="font-size:14.5px;color:var(--paper-dim);margin:0">Excluded deliberately. The skill's own mapping table puts Jhey second on a creative portfolio, and on a different brief that would be right &#8212; the liquid-metal wordmark and the bento ball are exactly his register. But the stated problem was that too much is already moving. Adding a delight lens to that audit would have produced ideas pulling against the finding. Re-run with Jhey weighted when the scroll budget is settled and you want to spend it somewhere deliberate.</p>
+</div>
+</section>
+
+<section class="rec">
+<div class="sec-h">06 &#183; Combined recommendations</div>
+
+<div class="tier-label c">Critical &#183; must fix <span>1</span></div>
+<table>
+<tr><th>Issue</th><th>File</th><th>Fix</th></tr>
+<tr><td>Eighteen scroll subscribers on one page</td><td class="mono">components/ &#215;36</td><td>One shared scroll value; handlers read it instead of subscribing</td></tr>
+</table>
+
+<div class="tier-label i">Important &#183; should fix <span>3</span></div>
+<table>
+<tr><th>Issue</th><th>File</th><th>Fix</th></tr>
+<tr><td>47% of timed motion over 300ms</td><td class="mono">app/globals.css</td><td>Pull repeated interface motion to 150&#8211;250ms; keep the deliberate ones</td></tr>
+<tr><td>Ten pulsing indicator families</td><td class="mono">app/globals.css</td><td>Keep the live dot; make the other nine one-shot</td></tr>
+<tr><td>256 keyframes, some dead</td><td class="mono">app/globals.css</td><td><code>node scripts/css-unused.cjs --write</code></td></tr>
+</table>
+
+<div class="tier-label o">Opportunities &#183; could enhance <span>4</span></div>
+<table>
+<tr><th>Enhancement</th><th>Where</th><th>Impact</th></tr>
+<tr><td>Finish the title reveal: one custom property per letter instead of two</td><td class="mono">components/HeadReveal.jsx</td><td>Halves the tween count on the largest remaining scroll cost. Looks identical.</td></tr>
+<tr><td>Delete the dead hero word-flip keyframes and its unused script</td><td class="mono">app/globals.css, app/page.jsx</td><td>Removes five animations and a boot script nothing calls</td></tr>
+<tr><td>Measure on the owner's Mac, not in CI</td><td class="mono">&#8212;</td><td>Two days of container work moved style recalc single digits; one run on real hardware found the cause in minutes</td></tr>
+<tr><td>Re-run this audit with Jhey weighted once the budget is set</td><td class="mono">&#8212;</td><td>Spends the reclaimed motion somewhere chosen rather than everywhere</td></tr>
+</table>
+</section>
+
+<section>
+<div class="sec-h">07 &#183; Lens reference summary</div>
+<div class="ref-summary">
+<p><strong>Emil carried this audit.</strong> Every finding except one traced back to his single question, and the site's own complaint log &#8212; laggy scroll, too much animated &#8212; is that question asked by its owner without the vocabulary for it.</p>
+<p><strong>Jakub had almost nothing to add,</strong> which is the compliment. The craft is already at his bar; his one note was about inventory, not about any individual animation.</p>
+<p><strong>Jhey was left out on purpose.</strong> Weight him in when the brief is "this feels flat", never when it is "this feels busy".</p>
+</div>
+</section>
+
+<footer><span>samvllaco-com &#183; motion audit</span><span>1 critical &#183; 3 important &#183; 4 opportunities</span></footer>
+</div>
+</body>
+</html>
