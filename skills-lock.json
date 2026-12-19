@@ -59,6 +59,21 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "design-critique": {
+      "commit": "b7530f8bc854d28fcfbd3b020279d4f1408299e7",
+      "computedHash": "3fa4db650272af4d89b2aa74d08e834486abd2b14f29de12ca4701bef3a7be7b",
+      "ref": "main",
+      "skillPath": "skills/design-critique/SKILL.md",
+      "source": "slb2248/ai-ux-skills",
+      "sourceType": "github"
+    },
+    "design-motion-principles": {
+      "commit": "4a9ca879f24a361f4dca4174fe2da0f67b5ddee3",
+      "computedHash": "afbcdb7fd0afa5cd5aaa43e4766e7326067f2ee45901e35aef912243259d0735",
+      "skillPath": "skills/design-motion-principles/SKILL.md",
+      "source": "kylezantos/design-motion-principles",
+      "sourceType": "github"
+    },
     "diagnosing-superpowers": {
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "computedHash": "44d0295c3d59d6418f80c96e40d8e7b7ece99513ab6e63e5d04b1cf87cc5bbab",

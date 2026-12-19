@@ -112,3 +112,38 @@ Selected text is white on the button blue #2f6bff everywhere (`::selection` at t
 - A strip of fixed-size tiles in a wide column fills its columns: the contact panel's showreel tiles are 3:2 and full column width when the panel is 600px or wider (`@container` on `.faq-card`), and keep the small strip in the narrow side panel (1024 to 1179). Ask the container, not the screen, so the rule holds wherever the panel lands.
 - Fluid paddings and margins in `clamp()` are wrapped in `round(<value>, 4px)` (the plain `clamp()` stays on the line before as the fallback), so the page header's 24.6px top padding at 820 is 24px.
 - 2px and 6px micro gaps move to the grid (4 or 8): the About pager dots, the About text stack, the hero controls, the hero stars. Named exceptions that stay: the 1px hairline grid of the home bento, and the 2px and 6px padding of inline text highlights inside answers.
+
+## Which design skill owns what (owner, 19 Dec 2026: "make sure it doesnt overlap or break emil design skill")
+
+Four design skills were installed from one page in half an hour on 19 Dec. Two were already here
+(`emil-design-eng`, `impeccable`); installing them again changed nothing. Two were new. Neither broke anything:
+both landed in their own folder, no existing file was modified, and `emil-design-eng/SKILL.md` is byte-identical
+(sha `cdbfe467e6c9`). The risk was never overwriting, it was **selection**: a skill fires on its description, and
+the new ones were written to fire on the same words as the first-party set.
+
+Routing, after both descriptions were narrowed:
+
+| Job | Skill |
+| --- | --- |
+| Build one animation | `animate` |
+| Several elements moving together | `choreograph` |
+| Critique motion in a diff | `review-animations` |
+| Audit a codebase's motion, produce plans | `improve-animations` |
+| Cut motion that should not be there | `remove-animations` |
+| Dropped frames, frame budget | `animation-performance` |
+| Second opinion across three designers, as a shareable HTML report | `design-motion-principles` |
+| Critique a screen, page or component | `impeccable`, or `/polish` for Sam's own checklist |
+| Component polish and interaction detail | `emil-design-eng` |
+| Running a critique **meeting** with people | `design-critique` |
+
+`design-critique` is a 3.4 KB facilitation playbook (agenda, time boxes, I Like / I Wish / What If, remote tips). It
+holds no rubric and reviews nothing. Its shipped description, "Structured framework for design feedback sessions",
+would have pulled it into UI reviews where it has nothing to offer.
+
+`design-motion-principles` shipped claiming "any motion design work in React, Framer Motion, CSS, or HTML", which is
+word for word what `animate`, `review-animations` and `improve-animations` already own, while being a third party's
+paraphrase of Emil with the real Emil skills sitting beside it.
+
+Both descriptions were rewritten in place to say what each one is actually for and to name the first-party skill to
+use instead. **Re-running `npx skills add` for either one overwrites that**, so after any reinstall, narrow the
+description again or this table is the only thing left saying who owns what.
