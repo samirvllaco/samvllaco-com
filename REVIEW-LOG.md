@@ -101,3 +101,26 @@ Went through /services/ux-audit/ and /free-audit/ live in Chrome, with ChatGPT's
 ### Checked, nothing to change
 - /free-audit/ live: the product address field now comes first and takes the focus; email beside it.
 - /faq redirects to the home FAQ on the live site.
+
+## Round 4 (06:35 UTC)
+
+ChatGPT (faster model again; Pro is out of usage until 07:16 UTC) reviewed pages the first rounds skipped: home section
+by section, /about/, /work/revenue-attribution/, /work/freelance-marketplace/, /services/saas-product-design/,
+/resources/ and /writing/. 30 points; it marked rendering, keyboard and forms as unverified.
+
+### Changed
+- **The home design-to-code demo looks like a real sign-in (#2):** the demo form is now announced as "Demo sign in
+  card, nothing you type is sent", and its two fields tell 1Password and LastPass not to offer saved logins. It already
+  never sent anything (the submit is handled on the page).
+- **The scope picture reads as a promised four-week plan (#6):** the illustration's title is now "Example scope ·
+  3 phases" on the service pages that show it.
+
+### Skipped, and why
+- **Results without project attribution (#1), "Everything below is work that shipped" (#4), marketplace payment states
+  (#8), revenue attribution captions (#14):** need Samir's facts; not written from guesses.
+- **"Tue 4:00 PM is free" looks like live availability (round 2 #11):** it is live: the booking picture shows Samir's
+  real free times from Cal.com in the visitor's time zone (`HowMocks.jsx`, HxPlay).
+- **Home process copy (#3), intro rewrite (#9), Ask AI label (#10), toolbox by purpose (#11), About galleries (#13),
+  Resources audience switch (#18), Writing section names (#19), newsletter pitch (#20):** owner-built sections and copy
+  with dated owner decisions; listed for Samir rather than rewritten overnight.
+- **Resources "64 free" vs "All 68" (#17):** the lede already says "plus my own resources at the top"; left as is.
