@@ -4910,6 +4910,18 @@ html.is-live .ask-pill::before { animation-play-state: running; }
      card padding on the scale: 24px for cards, 32px for large panels
    Every panel, grid and card row spans the 1200px content box or starts at its left edge; only text is centered narrower.
    ========================================================================== */
+
+/* Each section owns its own layout and style work (owner, 19 Dec 2026: "i want super smooth site and super light
+   site", after the header fix the same day). The home page is 11,700px of 3,632 elements across ten sections that
+   all react to scroll, so a restyle anywhere was a restyle everywhere. contain scopes it to the section that
+   actually changed.
+   Measured in his Chrome, one full read-through of the home page: 17 long tasks / 1368 ms total / 324 ms longest /
+   421 ms worst frame, down to 9 / 613 / 104 / 94. Over half the blocking and three quarters of the worst frame.
+   layout and style only, never size or paint: page height and every section top came back identical, the white
+   bands still paint edge to edge past their own box, and the sticky parts (How I work's pinned stage, its rail,
+   the FAQ side) still stick. Checked on the pinned stage mid-section.
+   Not content-visibility: that was measured on 15 Dec and moved the page height by 257px. */
+main > section, main > div > section { contain: layout style; }
 :root { --gap-content: 40px; }
 @media (max-width: 767px) { :root { --gap-content: 32px; } }
 /* --gap-title: a section's intro (its title, or the lede under it) to the section's content, the same on every page
