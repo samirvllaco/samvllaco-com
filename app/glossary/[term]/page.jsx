@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import TopicPage from "../../../components/TopicPage";
-import { GLOSSARY, TERM_SEO, term } from "../../../lib/glossary";
+import { GLOSSARY, TERM_SEO, term, indexed } from "../../../lib/glossary";
 import { SITE } from "../../../lib/site";
 import { share, PERSON_ID } from "../../../lib/seo";
 
@@ -18,7 +18,9 @@ export async function generateMetadata({ params }) {
   const title = seoTitle || `${t.term}: Definition and Example`;
   const description = seoDesc || short(t.def + " " + t.rule);
   const url = `/glossary/${id}/`;
-  return { title, description, alternates: { canonical: url }, ...share({ title: `${title} | Sam Vllaco`, description, url }) };
+  // Thin terms stay readable and crawlable but out of the index until they are written out (see lib/glossary.js).
+  const robots = indexed(t) ? {} : { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } };
+  return { title, description, alternates: { canonical: url }, ...robots, ...share({ title: `${title} | Sam Vllaco`, description, url }) };
 }
 
 export default async function TermPage({ params }) {
