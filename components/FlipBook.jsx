@@ -93,7 +93,7 @@ export default function FlipBook({ pages, children }) {
   // What lies under the turning page.
   const under = turn ? (turn.dir > 0 ? { l: left(v), r: right(v + 1) } : { l: left(v - 1), r: right(v) }) : { l: left(v), r: right(v) };
   const leaf = turn ? (turn.dir > 0 ? { front: right(v), back: left(v + 1) } : { front: right(v - 1), back: left(v) }) : null;
-  const label = two ? `Pages ${2 * v + 1} and ${2 * v + 2} of ${items.length}` : `Page ${v + 1} of ${items.length}`;
+  const label = two ? `Preview pages ${2 * v + 1} and ${2 * v + 2} of ${items.length}` : `Preview page ${v + 1} of ${items.length}`;
 
   const face = (it) => {
     if (!it) return <div className="fb-blank" />;
