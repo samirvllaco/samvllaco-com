@@ -32,7 +32,7 @@ export default function HomeResources() {
         ))}
       </ul>
       <GlassHover />
-      <p className="engagement-note"><Link prefetch={false} href="/tools/">Explore all five tools</Link> · <Link prefetch={false} href="/products/">See paid reviews and digital products</Link></p>
+      <p className="engagement-note"><Link prefetch={false} href="/tools/">See all free tools</Link> · <Link prefetch={false} href="/products/">See paid reviews and digital products</Link></p>
     </section>
   );
 }

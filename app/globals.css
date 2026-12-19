@@ -12949,3 +12949,7 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .top-note .lqm-badge.is-metal, .head-nav .lqm-badge.is-metal {
   animation: none; background: var(--raised); color: var(--white);
 }
+
+/* Filters never lead to an empty grid (review round 1, 19 Dec 2026): an option that would show 0 projects with the
+   current filters is disabled and dimmed; the empty state stays as the fallback. */
+.wf2-seg button:disabled, .ig2-chips [role="tab"][aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
