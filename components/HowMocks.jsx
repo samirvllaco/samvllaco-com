@@ -80,7 +80,7 @@ export function Scope() {
   return (
     <span className="hx hx-scope" aria-hidden="true">
       <span className="hx-msg"><Face /><span>Here is the plan. Nothing starts before you say yes.</span></span>
-      <Steps title="Scope · 3 phases" items={[["Audit and plan · week 1", "done"], ["Screens and flows · weeks 2 to 3", "now"], ["Prototype and review · week 4", "wait"]]} />
+      <Steps title="Example scope · 3 phases" items={[["Audit and plan · week 1", "done"], ["Screens and flows · weeks 2 to 3", "now"], ["Prototype and review · week 4", "wait"]]} />
       <span className="hx-toast"><Check /><b>Fixed price and timeline</b><span>In writing, before any work starts</span></span>
     </span>
   );
