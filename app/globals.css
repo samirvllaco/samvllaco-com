@@ -11027,10 +11027,6 @@ html:not(.is-live) .tb :is(.tb-rays, .tb-float, .tb-sparks i) { animation-play-s
   .tb.is-done .tb-pop { opacity: 1; transform: none; animation: tb-fade .4s both !important; }
 }
 @keyframes tb-fade { from { opacity: 0; } to { opacity: 1; } }
-.sx-award { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-.sx-award p { display: grid; gap: 4px; margin: 0; }
-.sx-award b { font-size: 1rem; line-height: 1.5rem; font-weight: 500; color: var(--content-primary); }
-.sx-award span { font-size: .875rem; line-height: 1.25rem; color: var(--content-secondary); }
 .rv-ty .ph > .tb { margin: 0 0 32px -16px; }
 /* Ask Sam's AI: pixel Thinking matrix and sunrise glow (owner, 4 Dec 2026, after the kitesmotion pixel-indicator and
    transfer-modal clips, "our branding"). PixelThink.jsx draws a 5x5 matrix in --blue-300; the glow is three soft
@@ -12840,7 +12836,9 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .tier { display: grid; gap: 16px; align-items: center; padding: 24px; border-radius: var(--r-card); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border-subtle); }
 .tier-id { display: grid; gap: 8px; }
 .tier-name { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; line-height: 28px; color: var(--content-primary); }
-.tier-off { padding: 0 8px; border-radius: var(--r-sm); background: var(--alpha-blue-35); color: var(--blue-300); font-size: .75rem; line-height: 24px; }
+/* The tint was 35%, which is the same blue as the text on it: measured 4.28:1, under AA, on three of the five
+   rows (19 Dec 2026, once the contrast check could run again). 25% darkens the chip to 5.6:1 and keeps the blue. */
+.tier-off { padding: 0 8px; border-radius: var(--r-sm); background: var(--alpha-blue-25); color: var(--blue-300); font-size: .75rem; line-height: 24px; }
 .tier-price { display: flex; align-items: baseline; gap: 4px; }
 .tier-price b { font-size: 2rem; line-height: 40px; letter-spacing: -.03em; color: var(--content-primary); font-variant-numeric: tabular-nums; }
 .tier-price span { color: var(--content-tertiary); font-size: .9375rem; }
