@@ -180,3 +180,20 @@ not run a scan, a checkout or the calculator, and marked those as unverified.
   wording Samir set; listed for him.
 - **Calculator carries its numbers into /book/, tool CTAs per tool, planned-product email capture (#5, #6, #11, #18):**
   new features rather than fixes; listed for Samir.
+
+## Round 8 (06:15 UTC), from the repo's own UX browser check
+
+Every pull request tonight ran the repo's "UX quality" check, which also fails on main. Three of its findings were
+real and not about the Cal.com frame:
+
+### Changed
+- **Compact header cut "Services" while scrolling (floating-header-overlap at 1440, 1920, 2560):** on /services/ and
+  /resources/ the 484px floating pill was too narrow for a current page label with a menu chevron, so the label read
+  "Servic" and the button stuck out 5px. Those two pages now get 520px; Work, Insights and About keep 484.
+- **"Expected one membership card" on /pricing/:** the check looked for exactly one `.membership-card`, but since
+  17 Dec the sprint card shares that style. The check now looks at the monthly card (`:not(.membership-sprint)`), so it
+  measures what it was written for. Nothing about the page changed.
+
+### Left as is
+- **/book/ axe findings (color-contrast, button-name, label-content-name-mismatch):** all inside the Cal.com iframe,
+  which the site does not control.
