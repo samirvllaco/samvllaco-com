@@ -86,3 +86,18 @@ It read the live pages' content but could not render mobile layouts or test keyb
 - **"Best for" lines on the solve cards (#9), Selected work moved below services (#10):** reordering and new
   positioning lines on owner-built sections; listed for Samir.
 - **Trial refund procedure (#15):** needs Samir's process.
+
+## Round 3 (06:05 UTC), my own pass while ChatGPT Pro is out of usage
+
+Went through /services/ux-audit/ and /free-audit/ live in Chrome, with ChatGPT's round 1 list (#17, #52) as input.
+
+### Changed
+- **/services/ux-audit/ led with the law marketing site (round 1 #17):** the page sells audits to SaaS founders, and its
+  hero showcase was a law firm landing page. The marketing dashboard case study (a SaaS product) now leads; the law
+  site stays in the page's work list, third.
+- **Pricing missing from the short footer (round 1 #52):** the short footer's page row (Work, Services, About me,
+  Resources) now has Pricing after Services. The long footer's site map already had it.
+
+### Checked, nothing to change
+- /free-audit/ live: the product address field now comes first and takes the focus; email beside it.
+- /faq redirects to the home FAQ on the live site.
