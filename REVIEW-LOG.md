@@ -149,8 +149,8 @@ nightly audit and from reading the built HTML.
 
 ### Changed
 - **/services/ head:** the links line under the two buttons sat flush against them; it now has 16px above it. Its
-  "Explore design membership" link goes to /pricing/, which covers the hour, the week, the month and projects, so it
-  reads "See pricing" (same reasoning as the Services menu link in round 2).
+  "Explore design membership" link stays as it is: a source contract in `scripts/ux-consistency.test.cjs` holds that
+  wording.
 
 ### Checked, nothing to change
 - /about/: the story, the design pass card and the time zone card read well; "Glad you found me." has no button under
