@@ -9135,6 +9135,18 @@ a.ig-see { text-decoration: none; }
 .sx-pay-mount:empty { display: none; }
 /* Checkout skeleton (19 Dec 2026): the shape of the Stripe form while it mounts, so the card never reads as empty.
    One soft sweep, paused until the page is live and still for reduced motion, per the ambient-motion rule. */
+/* What's already working (19 Dec 2026): the categories that came back clean, with the evidence that proves a
+   person looked. Free, and above the problems, so the report opens by being right about their site. */
+.sx-win-lede { margin: 0 0 24px; color: var(--content-secondary); }
+.sx-wins { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sx-wins > li { display: grid; grid-template-columns: 24px 1fr; gap: 8px 12px; padding: 16px; border-radius: var(--r-card); background: var(--card); border: 1px solid var(--border-subtle); }
+.sx-wins > li > b { align-self: center; font-weight: 500; color: var(--content-primary); }
+.sx-wins > li > p { grid-column: 2; margin: 0; font-size: .9375rem; line-height: 1.5rem; color: var(--content-secondary); }
+/* Blue, not green: green is kept for live and available dots (owner, 29 Nov 2026, "green is not our pattern"). */
+.sx-win-ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--alpha-blue-16); }
+.sx-win-ic svg { width: 16px; height: 16px; fill: none; stroke: var(--blue-300); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 700px) { .sx-wins { grid-template-columns: 1fr 1fr; } }
+
 .sx-pay-sk { display: grid; gap: 12px; padding: 16px; }
 .sx-pay-sk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .sx-pay-sk i { display: block; height: 40px; border-radius: var(--r-sm); background: var(--alpha-white-06); }

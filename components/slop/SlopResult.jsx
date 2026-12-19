@@ -145,6 +145,24 @@ export default function SlopResult() {
         }, { threshold: 0.2 });
         offs.push(off);
       }
+      // The strengths arrive one after another, like someone reading the site and ticking things off, rather than
+      // all at once (19 Dec 2026). The tick pops, then its line rises out of its clip. This is the one place the
+      // motion says something: it is the pace of a review. Reduced motion never reaches here, because the whole
+      // GSAP block sits behind that check.
+      const winsEl = el.querySelector(".sx-wins");
+      if (winsEl) {
+        const rows = [...winsEl.querySelectorAll("li")];
+        g.set(rows, { clipPath: "inset(0 0 100% 0)", y: 14 });
+        const offW = watch(winsEl, (on) => {
+          if (!on) return; offW();
+          rows.forEach((li, k) => {
+            g.to(li, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power3.out", delay: k * 0.12, clearProps: "clipPath,transform" });
+            const ic = li.querySelector(".sx-win-ic");
+            if (ic) g.fromTo(ic, { scale: 0.5 }, { scale: 1, duration: 0.45, ease: "back.out(3)", delay: k * 0.12 + 0.12 });
+          });
+        }, { threshold: 0.2 });
+        offs.push(offW);
+      }
       // One beat per block as it reaches the screen (owner, 2 Dec 2026, /polish "use GSAP for smooth animations and
       // premium effects"): rows and cards rise 24px out of a clip, never fade; blocks that arrive together follow on
       // shrinking gaps. Checked on scroll, like Delight, because a fully clipped block never reports as intersecting.
@@ -253,7 +271,16 @@ export default function SlopResult() {
   if (state === "missing") return <div className="sx-msg"><p>I couldn't find that report. Reports live for good once made, so the link may be mistyped.</p><p><a className="hero2-btn hero2-btn-primary" href="/slop-score/">Check a site</a></p></div>;
   if (state === "error" || !r) return <div className="sx-msg"><p>The report didn't load. Try again in a minute.</p><p><a className="hero2-btn hero2-btn-primary" href="/slop-score/">Check a site</a></p></div>;
 
-  const cats = [...r.categories].sort((a, b) => b.score - a.score);
+  // Split the seven categories into what is wrong and what is right (owner, 19 Dec 2026: "make this seems
+  // cusotmized"). They used to run as one list under "What's dragging it down", which on a good report put five
+  // categories scoring 0 under a heading calling them problems, with their evidence locked behind the $5. The
+  // evidence on a 0 is not a problem at all: on the report checked that day it reads "a real brand system", "real
+  // product photography, a real brand mark". Those are the lines that prove a person looked at the site, so they
+  // are free and they lead. A reviewer who only criticises reads as a script; one who names what is already good
+  // reads as someone who actually looked. If every category scores, the strengths section simply does not render.
+  const all = [...r.categories].sort((a, b) => b.score - a.score);
+  const cats = all.filter((c) => c.score > 0);
+  const wins = all.filter((c) => c.score === 0 && c.evidence);
   const shareText = `My site got a Slop Score of ${r.score}/100 (lower is better). Check yours: ${TOOL}`;
   const pageUrl = `https://samvllaco.com/slop-score/r/${r.id}`;
 
@@ -351,6 +378,25 @@ export default function SlopResult() {
       </section>
 
       {paying ? <p className="sx-paying" role="status">Payment received. Unlocking your full report…</p> : paidOk ? <p className="sx-paying" role="status">Unlocked. The full report is on its way to your inbox.</p> : null}
+
+      {!wins.length ? null : (
+        <section className="sv-sec" aria-labelledby="sx-win-h">
+          <h2 id="sx-win-h">What's already <span className="t2">working</span></h2>
+          {/* "What I saw", not "came back clean": the evidence on a clean category is a real assessment, so some
+              of it carries a "but" (82% on a grid, though the hero sits off it). Promising clean and then reading
+              a caveat is the kind of small dishonesty this whole report is selling against. */}
+          <p className="sx-win-lede">{wins.length} of the {all.length} things I check cost {r.domain} no points. Here is what I saw in each, including the small things that did not count against it.</p>
+          <ul className="sx-wins">
+            {wins.map((c) => (
+              <li key={c.k}>
+                <span className="sx-win-ic" aria-hidden="true"><Check /></span>
+                <b>{NAME[c.k]}</b>
+                <p>{c.evidence}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="sv-sec" aria-labelledby="sx-cat-h">
         <h2 id="sx-cat-h">What's dragging <span className="t2">it down</span></h2>
