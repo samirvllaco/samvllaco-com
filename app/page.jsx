@@ -77,16 +77,6 @@ function W({ t }) {
 const REEL = { src: "/work/showreel-2026-720.mp4?v=3", poster: "/work/showreel-2026-poster.webp?v=3", posterSet: "/work/showreel-2026-poster-800.webp?v=3 800w, /work/showreel-2026-poster.webp?v=3 1280w", sizes: "(max-width: 600px) calc(100vw - 48px), 592px", w: 1280, h: 720, dur: 30, start: 28.6, chapters: [27.4, 1.42, 8.9, 16.2, 22.9] };
 const HERO_SHOW = [{ slug: "", title: "Showreel 2026", tags: ["Four products", "30 seconds"] },
   ...["marketing-dashboard", "mobile-banking", "freelance-marketplace", "room-editor"].map(slug => { const w = WORK.find(x => x.slug === slug); return { slug: w.slug, title: w.title, tags: w.tags }; })];
-const H1_FLIP = `(function(){var s=document.currentScript,h=s&&s.previousElementSibling;if(!h)return;
-if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<=360){h.classList.add("h3-in");return}
-var go=false,ws=[].slice.call(h.querySelectorAll(".h3-wd"));
-function place(){if(go)return;ws.forEach(function(w){w.style.transform=""});var f=ws.map(function(w){return w.getBoundingClientRect()}),hf=h.offsetHeight;
-h.classList.add("h3-c");var c=ws.map(function(w){return w.getBoundingClientRect()}),dy=(hf-h.offsetHeight)/2;h.classList.remove("h3-c");
-ws.forEach(function(w,i){var x=c[i].left-f[i].left,y=c[i].top-f[i].top+dy;w.style.transform=x||y?"translate("+x+"px,"+y+"px)":""})}
-place();h.classList.add("h3-pre");
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
-addEventListener("resize",place);
-setTimeout(function(){go=true;removeEventListener("resize",place);h.classList.add("h3-in");ws.forEach(function(w){w.style.transform=""})},2000)})();`;
 
 export default function Home() {
   // The hero shot is the LCP image; it sits last in the hero markup, so ask for it early.
@@ -101,7 +91,7 @@ export default function Home() {
           <HeroShow items={HERO_SHOW} reel={REEL} />
           {/* The "Available for" badge is off (owner, 27 Nov 2026: "remove it looks weird"); HeroRole.jsx stays for later. */}
           {/* Plain headline (owner, 1 Dec 2026: "use normal title, remove logos and animations here"): no icon tiles, no word
-              flip. Ico, W and H1_FLIP stay unused below. */}
+              flip. Ico and W stay unused below; the H1_FLIP script was deleted on 19 Dec 2026 with its keyframes. */}
           {/* The words sit in one column block, so they centre on the work window as one group (owner, 4 Dec 2026: "these
               don't look horizontally and vertically aligned"). */}
           <div className="hero-l">

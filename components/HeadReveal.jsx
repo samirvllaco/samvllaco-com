@@ -64,18 +64,26 @@ export default function HeadReveal() {
               // on every frame, not the few under the front: 1,346 writes in a 40-step scroll where about 280 of them
               // changed anything. Two decimals is below what the eye can see in a colour mix, and the same guard on
               // --bend took 987 writes to 33 (17 Dec 2026). The timing, the easing and the result are unchanged.
+              // One tween per letter, not two (19 Dec 2026). The fade and the drain never overlapped: the fade ran
+              // over the first 3/7 of a letter's span and the drain over the last 4/7, so a single progress number
+              // across the whole span carries both. `.hr-c` in globals.css derives --hr-a and --hr-b from it, which
+              // means GSAP holds half the tweens and the rendered colour is unchanged. --hr-p is quantised to 250
+              // steps because that is what the old pair resolved to (100 steps over 3/7, 100 over 4/7), so this
+              // writes about as often as before while costing half the tween bookkeeping per frame.
               chars.forEach((c, i) => {
-                const v = { a: 0, b: 1, la: "0", lb: "1" };
-                const put = (key, prop, seen) => {
-                  const n = v[key].toFixed(2);
-                  if (n === v[seen]) return;
-                  v[seen] = n;
-                  c.style.setProperty(prop, n);
-                };
-                c.style.setProperty("--hr-a", "0");
-                c.style.setProperty("--hr-b", "1");
-                tl.to(v, { a: 1, duration: step * 3, ease: "none", onUpdate: () => put("a", "--hr-a", "la") }, i * step)
-                  .to(v, { b: 0, duration: step * 4, ease: "none", onUpdate: () => put("b", "--hr-b", "lb") }, i * step + step * 3);
+                const v = { p: 0, last: "0" };
+                c.style.setProperty("--hr-p", "0");
+                tl.to(v, {
+                  p: 1,
+                  duration: step * 7,
+                  ease: "none",
+                  onUpdate: () => {
+                    const n = (Math.round(v.p * 250) / 250).toFixed(3);
+                    if (n === v.last) return;
+                    v.last = n;
+                    c.style.setProperty("--hr-p", n);
+                  },
+                }, i * step);
               });
               return tl;
             },
