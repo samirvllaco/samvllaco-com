@@ -385,7 +385,7 @@ export default function SlopResult() {
           {/* "What I saw", not "came back clean": the evidence on a clean category is a real assessment, so some
               of it carries a "but" (82% on a grid, though the hero sits off it). Promising clean and then reading
               a caveat is the kind of small dishonesty this whole report is selling against. */}
-          <p className="sx-win-lede">{wins.length} of the {all.length} things I check cost {r.domain} no points. Here is what I saw in each, including the small things that did not count against it.</p>
+          <p className="sx-win-lede">{wins.length} of the {all.length} things I check cost {r.domain} no points. Here is what the check found in each, including the small things that did not count against it.</p>
           <ul className="sx-wins">
             {wins.map((c) => (
               <li key={c.k}>
@@ -458,7 +458,11 @@ export default function SlopResult() {
             </div>
             {!mail.sent ? (
               <form className="sx-form sx-gate" onSubmit={sendMail}>
-                <label className="sx-label" htmlFor="sx-mail">Not now? Get your score and top fixes by email, free.</label>
+                {/* "Not now?" was an opt-out from paying, printed under the price at the moment of the decision
+                    (19 Dec 2026). The email is still free and still collected, but it is framed as keeping the
+                    report rather than as the cheaper way out of buying it. The marketing consent below stays a
+                    separate, unticked box: getting the report they asked for never depends on subscribing. */}
+                <label className="sx-label" htmlFor="sx-mail">Keep your report. I'll email your score and top fixes so you can come back to them.</label>
                 <div className="sx-row">
                   <input id="sx-mail" className="sx-input" type="email" autoComplete="email" placeholder="you@company.com" value={mail.email} onChange={(e) => setMail((m) => ({ ...m, email: e.target.value }))} required />
                   <button className="hero2-btn hero2-btn-light" type="submit" disabled={mail.sending}><Swap on={mail.sending} a="Email me" b="Sending…" /></button>
