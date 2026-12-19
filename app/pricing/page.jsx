@@ -30,7 +30,7 @@ const FAQ = [
   { q: "Can I start small and move up?", a: `Yes, and most people do. The trial week is ${usd(TRIAL_WEEK)} with ${TRIAL_REFUND_PCT}% back if it is not a fit, so the cheapest way to find out whether we work well together is also the lowest risk one. Moving to the month afterwards takes a message.` },
   { q: "Who owns the files?", a: "You do, from day one. I work in your Figma rather than mine, so the file, the components and the design system are yours while the work is happening, not handed over at the end. If we stop, nothing has to be transferred and nothing is held back." },
   { q: "How quickly can you start?", a: "Usually one to two weeks, because I take one or two projects at a time. If you need something sooner, say so when you book the call: a sprint week is easier to slot in than a monthly commitment. I give you a real date rather than an optimistic one." },
-  { q: "Do you work in my time zone?", a: "I am in Tirana and I work with clients across the US, Canada, Australia, the UK and the UAE. Most of the work is async, with written updates and a Loom rather than standing calls, so the overlap matters less than it sounds." },
+  { q: "Do you work in my time zone?", a: "I am in Tirana and I work with clients across the US, Canada, Australia, the UK and the UAE. Most of the work is async, with written updates and a screen recording rather than standing calls, so the overlap matters less than it sounds." },
 ];
 
 // A pricing page with no price in its structured data is invisible to the engines that read structured data for
@@ -82,7 +82,7 @@ export default function Pricing() {
     <section className="sv-prose" aria-labelledby="pr-buys-h">
       <h2 id="pr-buys-h">What a week of design <span className="t2">actually buys</span></h2>
       <p>A sprint week is about {Math.round(SPRINT_WEEK / HOURLY)} hours of design time, and here is where they go. Most weeks end with between three and eight screens designed properly: not three screens and a pile of variants, but the real states each one needs, which is where most handovers fall apart. Empty, loading, error, the long name, the zero case, the one with forty rows.</p>
-      <p>Everything lands in your own Figma as you go, so you are never waiting for a handover to see progress. Components are built as components, spacing sits on a grid, and the file is one someone else can pick up. You get a Loom walking through what changed and why, which is usually faster to watch than a call is to schedule.</p>
+      <p>Everything lands in your own Figma as you go, so you are never waiting for a handover to see progress. Components are built as components, spacing sits on a grid, and the file is one someone else can pick up. You get a screen recording walking through what changed and why, which is usually faster to watch than a call is to schedule.</p>
       <p>What a week does not buy is a finished product. One week is one problem solved well. If you need a whole app designed, that is a scoped project or several months, and I will tell you which before you book anything. Work like this is on my <a href="/work/">case studies</a>, including <a href="/work/marketing-dashboard/">a dashboard redesign</a> and <a href="/work/mobile-banking/">a banking app</a>. If you would rather see where your product stands first, the <a href="/free-audit/">free UX audit</a> costs nothing and the <a href="/services/ux-audit/">UX audit service</a> is the paid version of it.</p>
     </section>
 
