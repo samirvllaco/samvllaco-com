@@ -213,3 +213,4 @@ Chrome on the Mac stopped answering at about 06:32 UTC, so ChatGPT could not be 
 Chrome on the Mac was still not answering, so this round is my own review again.
 
 - Fixed: each row of the "Buy more time, pay less an hour" ladder on /pricing/ links to /book/ with its plan (hourly, sprint week, part time, most of the week, dedicated), but /book/ only knew trial, project and monthly, so it dropped the plan the visitor picked. It now shows "Interested in" with that plan's price and hours from lib/plans.js, opens the message tab, passes the plan into the calendar notes, and the three monthly rows get the monthly budget choices.
+- Fixed: "Discuss your project" on the UX audit, SaaS product design and design systems pages now starts the booking notes with that service, the way the "What do you need to solve?" cards already did. The calendar stays the first thing people see; no link changed address.

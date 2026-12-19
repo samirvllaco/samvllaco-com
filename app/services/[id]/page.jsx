@@ -9,6 +9,7 @@ import Faq from "../../../components/Faq";
 import SkyPhoto from "../../../components/SkyPhoto";
 import { SERVICES, GROUP_PAGES, groupOf, svcHref } from "../../../lib/services";
 import ServiceGroup from "../../../components/ServiceGroup";
+import IntentKeep from "../../../components/IntentKeep";
 import { DETAILS, PROCESS } from "../../../lib/service-details";
 import { PAGES, GET_ICONS, PAIN_ICONS, SVC_FAQ, SEO } from "../../../lib/service-pages";
 import { WORK, workFor } from "../../../lib/work";
@@ -72,6 +73,9 @@ export default async function ServicePage({ params }) {
   const work = workFor(p.work);
   const hero = work[0];
   const quote = reviewForService(id);
+  // A click on "Discuss your project" here starts the booking notes with this service, the same way a "What do you
+  // need to solve?" card does (lib/intent.js). The calendar stays the default tab (review round 10, 19 Dec 2026).
+  const intent = { "ux-audit": "audit", "saas-product-design": "sprint", "design-systems": "system" }[id];
   const related = [...ALL.filter((x) => x.id !== id).map((x) => ({ id: x.id, name: x.name, href: svcHref(x.id) })), ...Object.entries(GROUP_PAGES).map(([k, v]) => ({ id: k, name: v.name, href: `/services/${k}/` }))];
   const guides = (GUIDES[id] || []).filter((slug) => POSTS[slug]).map((slug) => ({ slug, name: POSTS[slug].metaTitle || POSTS[slug].title }));
   const first = s.name.split(" ")[0];
@@ -95,7 +99,7 @@ export default async function ServicePage({ params }) {
           <h1>{s.name} <span className="t2">{p.tail}</span></h1>
           <p className="sv-lede">{d.for ? `Made for ${d.for.charAt(0).toLowerCase()}${d.for.slice(1)}` : s.text}</p>
           <div className="sv-cta">
-            <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
+            <a className="hero2-btn hero2-btn-primary" href="/book/" data-intent={intent}>Discuss your project<CallIcon /></a>
             {work.length ? <a className="hero2-btn hero2-btn-light" href="#sv-work">See the work</a> : <a className="hero2-btn hero2-btn-light" href="#sv-start">See ways to start</a>}
           </div>
           <ul className="sv-proof">
@@ -200,7 +204,7 @@ export default async function ServicePage({ params }) {
       <div className="sv-sec sv-faqwrap">
         <Faq items={[...((SEO[id] || {}).faq || []), ...SVC_FAQ]} a="Questions" b="before you book" bg="#0e0e10">
           <SkyPhoto className="faq-photo" />
-          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
+          <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/" data-intent={intent}>Discuss your project<CallIcon /></a></p>
           <div className="faq-mail"><CopyEmailInline icon /></div>
         </Faq>
       </div>
@@ -208,7 +212,7 @@ export default async function ServicePage({ params }) {
       <section className="sv-sec sv-end" aria-labelledby="sv-end-h">
         <h2 id="sv-end-h">Tell me about your <span className="t2">{lower} project</span></h2>
         <p>15 minutes, just you and me. You leave with a scope, a timeline and a fixed price.</p>
-        <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></div>
+        <div className="sv-cta sv-cta-c"><a className="hero2-btn hero2-btn-primary" href="/book/" data-intent={intent}>Discuss your project<CallIcon /></a></div>{intent ? <IntentKeep /> : null}
       </section>
 
       {guides.length ? (
