@@ -197,3 +197,12 @@ real and not about the Cal.com frame:
 ### Left as is
 - **/book/ axe findings (color-contrast, button-name, label-content-name-mismatch):** all inside the Cal.com iframe,
   which the site does not control.
+- After round 8 the UX quality check's only findings are the two inside the Cal.com frame on /book/; the header and
+  pricing findings that had failed on main are gone.
+
+## Round 9 (own review, 19 Dec 2026, about 06:40 UTC)
+
+Chrome on the Mac stopped answering at about 06:32 UTC, so ChatGPT could not be asked. I reviewed the live site on phone width in a cloud browser instead.
+
+- Fixed: on /free-audit/ the top bar ("Is your UX losing sign-ups? Free UX audit") linked to the page you were already on. It now hides there, the same way it hides on the review thank-you page.
+- Not changed: the /book/ gap of about 118px between the intro and the tabs on phones. I could not measure it without scripts in this browser, so it waits for a measured check.
