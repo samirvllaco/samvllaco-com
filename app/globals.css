@@ -12958,3 +12958,11 @@ html:not(.is-live) .bx3 .cp2-card::after,
 /* Review loop, 19 Dec 2026: a small links line under a page head's button row sat flush against the buttons
    (/services/: "Read client reviews · See pricing · International collaboration"). 16px, on the 4pt scale. */
 :root:root .case-head.ph-std > .btn-row + .fa-small { margin-top: 16px; }
+
+/* Compact header on Services and Resources (review loop, 19 Dec 2026): the 484px pill fits "Work" or "About" as the
+   current page, but "Services" and "Resources" carry a menu chevron and are longer, so the label was cut ("Servic")
+   and the button stuck out 5px past the pill (UX check floating-header-overlap at 1440, 1920 and 2560). Those two get
+   520px; the rest keep 484. Same transition, since only max-width changes. */
+@media (min-width: 1261px) {
+  html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav .mega-btn.is-current) { max-width: 520px; }
+}

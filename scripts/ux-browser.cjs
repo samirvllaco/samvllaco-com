@@ -35,7 +35,7 @@ const slug = p => p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"
           const metrics = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
           if (metrics.scrollWidth > metrics.viewport + 2) add("horizontal-overflow", metrics);
           if (route === "/pricing/") {
-            const card = page.locator(".membership-card");
+            const card = page.locator(".membership-card:not(.membership-sprint)"); // the sprint card shares the card style since 17 Dec; this check is about the monthly card
             try {
               if (await card.count() !== 1) throw new Error("Expected one membership card");
               if (await card.locator('a[href="/book/?offer=monthly"]').count() !== 1) throw new Error("Membership CTA missing or duplicated");
