@@ -39,10 +39,13 @@ export default function CountUp({ to, suffix = "", ms = 1400, curve }) {
   return (
     <b ref={me}>
       <span className="cu">
-        <span className="cu-w" aria-hidden="true">{final}</span>
-        <span className="cu-v" aria-hidden="true">{shown}</span>
+        {/* Both copies are drawn from data-t by CSS, not written as text, so search engines, AI answers and copied text
+            read the number once ("10 Years of experience", not "101010"); the sr-only copy is the only real text
+            (review loop, 19 Dec 2026). */}
+        <span className="cu-w" aria-hidden="true" data-t={final} />
+        <span className="cu-v" aria-hidden="true" data-t={shown} />
       </span>
-      <span className="sr-only">{final}</span>
+      <span className="sr-only">{final} </span>
     </b>
   );
 }

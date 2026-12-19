@@ -124,3 +124,23 @@ by section, /about/, /work/revenue-attribution/, /work/freelance-marketplace/, /
   Resources audience switch (#18), Writing section names (#19), newsletter pitch (#20):** owner-built sections and copy
   with dated owner decisions; listed for Samir rather than rewritten overnight.
 - **Resources "64 free" vs "All 68" (#17):** the lede already says "plus my own resources at the top"; left as is.
+
+## Round 5 (my own pass, 05:30 UTC)
+
+ChatGPT's file upload is off until its usage resets, so no screenshots could go to it; these come from the 19 Dec
+nightly audit and from reading the built HTML.
+
+### Changed
+- **"101010 Years of experience" (nightly audit):** the count-up wrote the number three times as text (a width copy, the
+  moving copy and the screen reader copy), so Google, AI answers and copied text read "101010". The two visual copies
+  are now drawn by CSS from `data-t`; the only real text is the screen reader copy. The built home page now reads
+  "10 Years of experience". Same for every CountUp on the site.
+- **"Four products30 seconds" (nightly audit):** the showreel tags now carry a hidden ", " between them, so the text
+  reads "Four products, 30 seconds". The dot between them on screen is unchanged.
+
+### Checked, nothing to change
+- **Touch targets under 44px (round 1 #40):** the controls ChatGPT measured already get a 44px hit area on touch
+  screens (state chips, work filter buttons, reel pause, review link), per the 7 Dec adapt pass. Its numbers were the
+  drawn sizes on desktop.
+- **Case study "Like this work?" with no button (nightly audit):** owner rule of 30 Nov ("no Start a project here, the
+  case CTA block below already has it"); the page has "Discuss a similar project" under the hero and in the side card.
