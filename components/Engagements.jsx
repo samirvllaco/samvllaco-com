@@ -48,7 +48,7 @@ export default function Engagements({ standalone = false }) {
             <p className="engagement-fit">For one focused week on one problem, with no commitment after it.</p>
           </header>
           <div className="engagement-price"><span>Per week · USD</span><div className="membership-rate"><b>{usd(SPRINT_WEEK)}</b><span>/ week</span></div></div>
-          <p className="membership-hrs">{Math.round(SPRINT_WEEK / HOURLY)} hours of design time, at {usd(HOURLY)} an hour.</p>
+          <p className="membership-hrs">About {Math.round(SPRINT_WEEK / HOURLY)} hours of design time, at my {usd(HOURLY)} base rate.</p>
           <p className="membership-math">Your first week is the trial week, {usd(TRIAL_WEEK)} with {TRIAL_REFUND_PCT}% back if it is not a fit.</p>
           <ul className="membership-features">{SPRINT.map(item => <li key={item}>{TICK}<span>{item}</span></li>)}</ul>
           <Link prefetch={false} href="/book/?offer=trial" className="hero2-btn hero2-btn-light">Book a week<CallIcon /></Link>
@@ -68,7 +68,7 @@ export default function Engagements({ standalone = false }) {
           </header>
           <div className="engagement-price"><span>Starting at · USD</span><div className="membership-rate"><b>{usd(MONTHLY_FROM)}</b><span>/ month</span></div></div>
           <p className="membership-hrs">{TIERS[0].hours} hours of design time, which works out at {usd(Math.round(TIERS[0].mo / TIERS[0].hours))} an hour.</p>
-          <p className="membership-math">Four sprint weeks cost {usd(SPRINT_WEEK * 4)}. A month is {usd(MONTHLY_FROM)}, so you get the fourth week for nothing.</p>
+          <p className="membership-math">Bought by the hour, {TIERS[0].hours} hours would cost {usd(TIERS[0].hours * HOURLY)}. The month is {usd(MONTHLY_FROM)}, so every hour costs less when you commit.</p>
           <ul className="membership-features">{MONTHLY.map(item => <li key={item}>{TICK}<span>{item}</span></li>)}</ul>
           <Link prefetch={false} href="/book/?offer=monthly" className="hero2-btn hero2-btn-primary">Discuss membership<CallIcon /></Link>
           <p className="engagement-terms">{MONTHLY_TERMS}</p>

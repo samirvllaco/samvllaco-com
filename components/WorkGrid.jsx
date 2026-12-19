@@ -201,8 +201,9 @@ export default function WorkGrid({ cap = false, feat = null }) {
               type="button"
               aria-selected={tab === t.id}
               aria-controls="work-panel"
+              aria-disabled={tab !== t.id && t.id !== "all" && nTab(t.id) === 0 ? "true" : undefined}
               tabIndex={tab === t.id ? 0 : -1}
-              onClick={(e) => { const next = tab === t.id ? "all" : t.id; pick(() => setTab(next)); requestAnimationFrame(() => revealChip(refs.current[next])); }}
+              onClick={(e) => { if (tab !== t.id && t.id !== "all" && nTab(t.id) === 0) return; const next = tab === t.id ? "all" : t.id; pick(() => setTab(next)); requestAnimationFrame(() => revealChip(refs.current[next])); }}
               onFocus={e => { if (e.currentTarget.matches(":focus-visible")) revealChip(e.currentTarget, false); }}
               onKeyDown={(e) => onKey(e, i)}
             >
@@ -218,16 +219,16 @@ export default function WorkGrid({ cap = false, feat = null }) {
         </button>
         <div className="wf2-sw" id="work-more" data-open={devMore ? "yes" : "no"}>
           <div className="wf2-seg" role="group" aria-label="Device">
-            <button type="button" aria-pressed={device === "desktop"} onClick={() => pick(() => setDevice(device === "desktop" ? "all" : "desktop"))}>
+            <button type="button" aria-pressed={device === "desktop"} disabled={device !== "desktop" && nDev("desktop") === 0} onClick={() => pick(() => setDevice(device === "desktop" ? "all" : "desktop"))}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M0 0ZM2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3v.257c0 .597.237 1.17.659 1.591l.621.622a.75.75 0 0 1-.53 1.28h-9a.75.75 0 0 1-.53-1.28l.621-.622a2.25 2.25 0 0 0 .659-1.59V18h-3a3 3 0 0 1-3-3V5.25Z" /></svg><span className="sr-only">Desktop</span><Count n={nDev("desktop")} />
             </button>
-            <button type="button" aria-pressed={device === "mobile"} onClick={() => pick(() => setDevice(device === "mobile" ? "all" : "mobile"))}>
+            <button type="button" aria-pressed={device === "mobile"} disabled={device !== "mobile" && nDev("mobile") === 0} onClick={() => pick(() => setDevice(device === "mobile" ? "all" : "mobile"))}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M0 0ZM10.5 18.75a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3ZM8.625.75A3.375 3.375 0 0 0 5.25 4.125v15.75a3.375 3.375 0 0 0 3.375 3.375h6.75a3.375 3.375 0 0 0 3.375-3.375V4.125A3.375 3.375 0 0 0 15.375.75h-6.75ZM7.5 4.125C7.5 3.504 8.004 3 8.625 3H9.75v.375c0 .621.504 1.125 1.125 1.125h2.25c.621 0 1.125-.504 1.125-1.125V3h1.125c.621 0 1.125.504 1.125 1.125v15.75c0 .621-.504 1.125-1.125 1.125h-6.75A1.125 1.125 0 0 1 7.5 19.875V4.125Z" /></svg><span className="sr-only">Mobile</span><Count n={nDev("mobile")} />
             </button>
           </div>
           <div className="wf2-seg" role="group" aria-label="Look">
-            <button type="button" aria-pressed={look === "light"} onClick={() => pick(() => setLook(look === "light" ? "all" : "light"))}>Light<span className="sr-only"> designs</span> <Count n={nLook("light")} /></button>
-            <button type="button" aria-pressed={look === "dark"} onClick={() => pick(() => setLook(look === "dark" ? "all" : "dark"))}>Dark<span className="sr-only"> designs</span> <Count n={nLook("dark")} /></button>
+            <button type="button" aria-pressed={look === "light"} disabled={look !== "light" && nLook("light") === 0} onClick={() => pick(() => setLook(look === "light" ? "all" : "light"))}>Light<span className="sr-only"> designs</span> <Count n={nLook("light")} /></button>
+            <button type="button" aria-pressed={look === "dark"} disabled={look !== "dark" && nLook("dark") === 0} onClick={() => pick(() => setLook(look === "dark" ? "all" : "dark"))}>Dark<span className="sr-only"> designs</span> <Count n={nLook("dark")} /></button>
           </div>
         </div>
         <p className="sr-only" aria-live="polite">{items.length} {items.length === 1 ? "project" : "projects"}</p>

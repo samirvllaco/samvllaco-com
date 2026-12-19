@@ -7,7 +7,7 @@ import { TOOLS, toolHref, toolThumb } from "../../lib/tools";
 
 export const metadata = {
   title: "Free UI/UX Design Tools",
-  description: "Free design tools, no sign-up: an AI slop checker for live sites, a WCAG color contrast checker, a DESIGN.md generator and a design cost calculator.",
+  description: "Free UI/UX tools, no sign-up: a free UX audit, an AI slop checker for live sites, a WCAG color contrast checker, a DESIGN.md generator and a cost calculator.",
   alternates: { canonical: "/tools/" },
 };
 

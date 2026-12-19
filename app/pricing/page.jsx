@@ -60,7 +60,7 @@ export default function Pricing() {
     <Crumbs items={[{ name: "Pricing", href: "/pricing/" }]} />
     <header className="case-head ph-std">
       <h1 id="engagement-h">UI/UX design <span className="t2">pricing</span></h1>
-      <p className="ph-lede">Two ways to buy the same work: a week at a time at {usd(SPRINT_WEEK)}, or a month at {usd(MONTHLY_FROM)}. You work with me, not with an account manager, and the price is in writing before anything starts.</p>
+      <p className="ph-lede">Buy my time a week at a time at {usd(SPRINT_WEEK)} or a month at {usd(MONTHLY_FROM)}, or get a fixed-price project from {usd(PROJECT_FROM)}. You work with me, not with an account manager, and the price is in writing before anything starts.</p>
     </header>
     <Engagements standalone />
     <Tiers />
@@ -69,14 +69,14 @@ export default function Pricing() {
       <h2 id="pr-how-h">How the pricing <span className="t2">works</span></h2>
       <p>Most design pricing is deliberately hard to compare. Agencies quote per project after a call, vetted networks publish no rate at all, and marketplaces show an hourly number that tells you nothing about whether the person is any good. So here is mine, written down, with the arithmetic shown. The base rate is {usd(HOURLY)} an hour with no commitment, and every plan below buys that same time cheaper by committing to more of it up front.</p>
       <p>A sprint week is {usd(SPRINT_WEEK)}. One week, one problem, nothing scoped in advance and no commitment after it. It suits a redesign of one flow, a UX audit with the top fixes made, or a landing page. Your first week is the trial week at the same price, with {TRIAL_REFUND_PCT}% back if it is not a fit, which means the most you can lose by trying this is {usd(Math.round(TRIAL_WEEK * (100 - TRIAL_REFUND_PCT) / 100))}.</p>
-      <p>A month is {usd(MONTHLY_FROM)}. Four sprint weeks bought one at a time would be {usd(SPRINT_WEEK * 4)}, so the month is priced at three of them: you get the fourth week for nothing in exchange for committing to the month. You queue requests and I work through them one at a time. {MONTHLY_TERMS} That is the right shape when design work keeps arriving, and the wrong shape when you have exactly one thing to build.</p>
+      <p>A month is {usd(MONTHLY_FROM)}. It reserves {TIERS[0].hours} hours of my time for your product, which would cost {usd(TIERS[0].hours * HOURLY)} at my base rate: the lower price is what you get for committing to the month. You queue requests and I work through them one at a time. {MONTHLY_TERMS} That is the right shape when design work keeps arriving, and the wrong shape when you have exactly one thing to build.</p>
       <p>A scoped project starts at {usd(PROJECT_FROM)}. You get a fixed price and a timeline in writing before I start, which is what most teams want when the work has a defined end and someone upstairs has to approve a number. The rate inside a project is higher than a sprint week because the price is fixed and the revisions are mine to absorb.</p>
-      <p>What none of these include: an hourly rate, a minimum contract longer than a month, or a change in price if the work turns out harder than I estimated. If you want a rough figure for a project before we talk, the <a href="/tools/design-cost-calculator/">design cost calculator</a> gives a range from the kind of product and its size.</p>
+      <p>What none of these include: an hourly meter running on your invoice, a minimum contract longer than a month, or a change in price if the work turns out harder than I estimated. If you want a rough figure for a project before we talk, the <a href="/tools/design-cost-calculator/">design cost calculator</a> gives a range from the kind of product and its size.</p>
 
       {/* Added 19 Dec 2026 (SEO audit): a price raises the question of what it buys, and the page answered it
           nowhere. Answer first in the opening sentence, per the AEO rule in seo.md. */}
       <h3 id="pr-pick-h">Sprint week or month, which one</h3>
-      <p>Pick the week when you have one thing to fix and the month when design work keeps arriving. One flow, one audit, one landing page: that is a sprint week, and you owe nothing after it. A roadmap where something needs designing most weeks is the month, because buying those weeks one at a time costs {usd(SPRINT_WEEK * 4)} against {usd(MONTHLY_FROM)}. If you are not sure which you are, start with the trial week: it is the cheaper mistake.</p>
+      <p>Pick the week when you have one thing to fix and the month when design work keeps arriving. One flow, one audit, one landing page: that is a sprint week, and you owe nothing after it. A roadmap where something needs designing most weeks is the month, because the month buys the same hours for less than the week does. If you are not sure which you are, start with the trial week: it is the cheaper mistake.</p>
     </section>
 
     <section className="sv-prose" aria-labelledby="pr-buys-h">
