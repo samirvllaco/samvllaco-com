@@ -144,3 +144,17 @@ nightly audit and from reading the built HTML.
   drawn sizes on desktop.
 - **Case study "Like this work?" with no button (nightly audit):** owner rule of 30 Nov ("no Start a project here, the
   case CTA block below already has it"); the page has "Discuss a similar project" under the hero and in the side card.
+
+## Round 6 (my own pass, 05:50 UTC): /services/ and /about/ in Chrome
+
+### Changed
+- **/services/ head:** the links line under the two buttons sat flush against them; it now has 16px above it. Its
+  "Explore design membership" link stays as it is: a source contract in `scripts/ux-consistency.test.cjs` holds that
+  wording.
+
+### Checked, nothing to change
+- /about/: the story, the design pass card and the time zone card read well; "Glad you found me." has no button under
+  it, but the page closes with "Tell me what you're building" and the header button is always on screen (owner,
+  18 Dec). ChatGPT's "add an action row" (round 4 #12) is left for Samir.
+- /services/: the two category cards ("5 services", "3 services") already jump to their lists (round 1 #15 asked for
+  this).
