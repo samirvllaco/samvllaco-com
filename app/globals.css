@@ -12917,3 +12917,16 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .lqm-c { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .lqm-in { display: contents; }
 .lqm.is-metal .lqm-t, .lqm-t.is-metal { visibility: hidden; }
+/* The nav's New badge (owner, 19 Dec 2026): the shader paints the pill, so unlike the wordmark above the word is
+   NOT hidden when the metal mounts, it sits on top of it. The canvas goes behind the text with its own stacking
+   context, and the badge drops its own fill so the metal is the background rather than sitting over one. Dark ink,
+   because the chrome pill is light. Until the shader mounts, and whenever it cannot, the plain badge is what shows. */
+.lqm-badge { position: relative; isolation: isolate; }
+.lqm-badge > .lqm-c { z-index: -1; border-radius: inherit; }
+/* The metal is the ring; the word keeps a solid face under it. Measured over one cycle, a filled pill ran all the
+   way from near-black to near-white, so no fixed ink colour stays readable on it (see pillDraw). The badge keeps
+   its own background and the canvas paints only the 1.5px rim, which is how the AI keys wear this material.
+   The old sweep animation goes: the rim is the moving part now. */
+.top-note .lqm-badge.is-metal, .head-nav .lqm-badge.is-metal {
+  animation: none; background: var(--raised); color: var(--white);
+}

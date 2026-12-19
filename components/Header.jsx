@@ -6,6 +6,7 @@ import ResourcesMenu from "./ResourcesMenu";
 import HeaderScroll from "./HeaderScroll";
 import BrandFace from "./BrandFace";
 import LiquidMark from "./LiquidMark";
+import MetalBadge from "./MetalBadge";
 import { EMAIL } from "../lib/site";
 import HeadCta from "./HeadCta";
 import MobileMenu from "./MobileMenu";
@@ -32,6 +33,9 @@ export default function Header() {
       {/* Top bar (senior designer's Loom, 30 Nov 2026: "a shorter title and an action button that is low-opacity white,
           Apple style, clickable; a bit darker so it stands apart"). One short line and a small key that wipes in. */}
       <a className="top-note" href="/free-audit/">
+        {/* Liquid metal on the badge (owner, 19 Dec 2026). The `.top-note .top-badge` styles had been in the sheet
+            since the bar was built without anything rendering them; this is that slot, now filled. */}
+        <MetalBadge>New</MetalBadge>
         <span className="tn-t">Is your UX losing sign-ups?</span>
         <span className="tn-btn">Free UX audit<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
       </a>
@@ -54,7 +58,7 @@ export default function Header() {
               <Link prefetch={false} key={n.href} href={n.href}>
                 {n.dot ? <i className="nav-dot" aria-hidden="true" /> : null}
                 <Roll>{n.label}</Roll>
-                {n.badge ? <span className="top-badge">{n.badge}</span> : null}
+                {n.badge ? <MetalBadge>{n.badge}</MetalBadge> : null}
               </Link>
             );
             return n.href === "/about/" ? [<ResourcesMenu key="res" />, link] : [link];

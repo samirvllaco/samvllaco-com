@@ -30,7 +30,7 @@ export default function LiquidMark({ text, className = "", hoverOnly = false, pa
         // Do not wait for document.fonts.ready before mounting. The intro runs for 1.35s, and waiting for the
         // webfont put the first metal frame at about 1.8s: the visitor saw plain text for the whole intro and the
         // metal flashed as it faded out. Mount now with whatever font is ready, then repaint once the real one is.
-        const mod = await import(/* webpackIgnore: true */ "/vendor/liquidmetal-2.js");
+        const mod = await import(/* webpackIgnore: true */ "/vendor/liquidmetal-4.js");
         if (dead) return;
         canvas = document.createElement("canvas");
         canvas.className = "lqm-c";

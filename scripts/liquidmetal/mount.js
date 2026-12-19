@@ -258,6 +258,48 @@ export function textDraw(host, text) {
   };
 }
 
+// A filled pill as the mask, for the nav's New badge (owner, 19 Dec 2026, reference metal-fx MetalBadge). The metal
+// is the badge's background and the word sits on top as ordinary DOM text, so it stays selectable, crisp at any zoom
+// and readable to a screen reader. Only alpha is read here, as in textDraw, so the fill colour carries no meaning.
+//
+// Built on this engine rather than the metal-fx package: both run the same Paper Design liquidMetal shader, this one
+// is already vendored at 8 kB gzipped against metal-fx's 40 kB, and the home page's own JS budget is near 10 kB
+// (speed.md). A second engine in the header would also drift from the Sam mark beside it.
+export function pillDraw(host, { ring = 0 } = {}) {
+  return (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    // Not a design colour: this canvas is the shader's mask, where only the alpha channel is read.
+    g.fillStyle = "rgb(255 255 255)";
+    g.strokeStyle = "rgb(255 255 255)";
+    // Inset by a hair so the shader's own edge softening has somewhere to land instead of being clipped flat.
+    const dpr = w / Math.max(host.getBoundingClientRect().width, 1);
+    const line = ring * dpr;
+    const pad = Math.min(1 * dpr, h / 8) + line / 2;
+    const x = pad, y = pad, bw = Math.max(w - pad * 2, 1), bh = Math.max(h - pad * 2, 1);
+    const r = bh / 2;
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, bw, bh, r);
+    else {
+      // Safari below 16 has no roundRect: trace the pill by hand rather than ship a square badge.
+      g.moveTo(x + r, y);
+      g.lineTo(x + bw - r, y);
+      g.arcTo(x + bw, y, x + bw, y + r, r);
+      g.lineTo(x + bw, y + bh - r);
+      g.arcTo(x + bw, y + bh, x + bw - r, y + bh, r);
+      g.lineTo(x + r, y + bh);
+      g.arcTo(x, y + bh, x, y + bh - r, r);
+      g.lineTo(x, y + r);
+      g.arcTo(x, y, x + r, y, r);
+    }
+    g.closePath();
+    // A ring, not a fill, wherever the shape sits behind text. The metal is a moving band pattern: measured over one
+    // cycle on the New badge, a filled pill ran all the way from near-black to near-white, so the ground under the word
+    // swings from near-black to near-white every couple of seconds and no fixed ink colour stays readable. As a ring
+    // the word sits on a solid face instead, which is how the AI keys already wear this material.
+    if (line > 0) { g.lineWidth = line; g.stroke(); } else g.fill();
+  };
+}
+
 // Mount on the first-visit intro mark straight from the boot script, without waiting for React. Hydration lands at
 // about 1.4s, which is the whole length of the intro, so a React-mounted intro mark showed plain text throughout and
 // the metal only flashed as it faded out. Mounting here costs the intro no time (measured 18 Dec 2026: the exit
