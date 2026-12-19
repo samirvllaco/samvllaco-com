@@ -3,6 +3,7 @@ import { svcHref } from "../lib/services";
 import GlassHover from "./GlassHover";
 import GlassArt from "./GlassArt";
 import IntentKeep from "./IntentKeep";
+import CallIcon from "./CallIcon";
 
 const SOLUTIONS = [
   { title: "Fix confusing UX", problem: "Users get stuck before they see the value.", deliver: "Prioritized findings, redesigned flows and a clear action plan.", id: "ux-audit", offer: "audit", art: "/tools/thumb/free-audit-spectral.svg?v=1" },
@@ -20,14 +21,20 @@ const inline = (src) => <span className="solution-art" aria-hidden="true"><Glass
 export default function Solutions({ light = false, art = {}, more = true }) {
   return <section className={`hres solutions${light ? " band-light" : ""}`} data-bg={light ? "#ffffff" : undefined} aria-labelledby="solutions-h">
     <header className="hres-head"><h2 id="solutions-h">What do you need <span className="t2">to solve?</span></h2><p>Start with the problem. I agree the right scope and price with you before you commit.</p></header>
+    {/* Each card used to end in its own "Discuss scope" button, so four identical dark buttons sat in one row and the
+        page asked for the same thing nine times (owner, 19 Dec 2026: "not fan of how everything is laid out"). The whole
+        card is the link now, through the title's stretched hit area, and the row carries one action under it. IntentKeep
+        still records which card was clicked, because it listens to any link inside a [data-intent] card. */}
     <ul className="solutions-grid" data-drag>
-      {SOLUTIONS.map(s => <li className="engagement-card" key={s.id} data-intent={s.offer}>
+      {SOLUTIONS.map(s => <li className="engagement-card is-linked" key={s.id} data-intent={s.offer}>
         {inline(art[s.id] || s.art)}
         <h3><Link href={svcHref(s.id)} prefetch={false}>{s.title}</Link></h3><p className="engagement-fit">{s.problem}</p><p>{s.deliver}</p>
-        <Link className="hero2-btn hero2-btn-light" href={`/book/?offer=${s.offer}`} prefetch={false} aria-label={`Discuss scope: ${s.title}`}>Discuss scope</Link>
       </li>)}
     </ul>
     <GlassHover /><IntentKeep />
-    {more ? <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link></p> : null}
+    <div className="solutions-go btn-row">
+      <Link className="hero2-btn hero2-btn-primary" href="/book/" prefetch={false}>Discuss your project<CallIcon /></Link>
+      {more ? <Link className="hero2-btn hero2-btn-light" prefetch={false} href="/services/">Explore all services</Link> : null}
+    </div>
   </section>;
 }

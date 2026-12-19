@@ -12808,3 +12808,10 @@ html:not(.is-live) .bx3 .cp2-card::after,
 @media (min-width: 1261px) {
   html.is-scrolled.is-down:not(.mega-open):not(.nav-hover) .site-header .wrap.head-row:not(:has(:focus-visible)):has(.head-nav .mega-btn.is-current) { max-width: 520px; }
 }
+
+/* Solutions cards are one link each (owner, 19 Dec 2026: "not fan of how everything is laid out"). Each card used to
+   end in its own "Discuss scope" button, four identical dark buttons in one row; the title's link now covers the whole
+   card and the row carries a single action under it. */
+.solutions-grid .engagement-card.is-linked { position: relative; }
+.solutions-grid .engagement-card.is-linked h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.solutions-go { margin-top: var(--gap-content); }

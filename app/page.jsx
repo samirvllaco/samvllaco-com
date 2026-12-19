@@ -126,32 +126,25 @@ export default function Home() {
       {/* The wall of screens moved to the top of the footer, behind the closing call (owner, 27 Nov 2026). */}
 
       {/* GrowthSystem ("One designer, end to end") is off (owner, 27 Nov 2026: "hide"); the component stays in components/. */}
-      <Solutions light art={{ "ux-audit": "/media/glass-lens-spectral.svg?v=1" }} />
-
+      {/* Order reworked 19 Dec 2026 (owner: "not fan of how everything is laid out"). It used to run services, work,
+          fixes, reviews, support, how I work, bento, tools, FAQ, which gave the explaining sections (how I work, bento,
+          FAQ: 4,652px) more than three times the room of the proof (work and reviews: 1,449px). Proof leads now: the
+          work the hero promises, then who says it was good, and only then how it is done.
+          "Work that shipped" (the WorkCarousel) stays gone from home (owner, 2 Dec 2026): it repeated the endless row
+          under the verb title, which carries #work. */}
       <WhatIDo />
-
-
-      {/* "Work that shipped" (the WorkCarousel) is gone from home (owner, 2 Dec 2026: "do all", it repeated the endless row under the verb title, which now carries #work). */}
-
-      <Fixes />
-
-
-
-
-      {/* Globe section hidden for now: <Globe bg="#0e0e10" /> */}
-
-
-
-
-
 
       {SHOW_TESTIMONIALS ? <Testimonials /> : null}
 
-      <Engagements />
+      <Solutions light art={{ "ux-audit": "/media/glass-lens-spectral.svg?v=1" }} />
 
-      <HowIWork />
+      <Fixes />
+
+      {/* Globe section hidden for now: <Globe bg="#0e0e10" /> */}
 
       <Bento />
+
+      <HowIWork />
 
       <HomeResources />
 
@@ -161,6 +154,10 @@ export default function Home() {
         <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>
         <div className="faq-mail"><CopyEmailInline icon /></div>
       </Faq>
+
+      {/* The ongoing-work section closes the page, so it sits against the booking band instead of orphaned between the
+          reviews and How I work, where it was a heading, two lines and a text link in an otherwise empty row. */}
+      <Engagements />
     </div>
   );
 }
