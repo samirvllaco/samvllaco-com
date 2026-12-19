@@ -207,3 +207,10 @@ Chrome on the Mac stopped answering at about 06:32 UTC, so ChatGPT could not be 
 - Fixed: on /free-audit/ the top bar ("Is your UX losing sign-ups? Free UX audit") linked to the page you were already on. It now hides there, the same way it hides on the review thank-you page.
 - Fixed: on /services/ the problem cards ended with "Explore all services", a link to the page you were already on. It stays on the home page and is gone from /services/.
 - Not changed: the /book/ gap of about 118px between the intro and the tabs on phones. I could not measure it without scripts in this browser, so it waits for a measured check.
+
+## Round 10 (own review, 19 Dec 2026, about 07:10 UTC)
+
+Chrome on the Mac was still not answering, so this round is my own review again.
+
+- Fixed: each row of the "Buy more time, pay less an hour" ladder on /pricing/ links to /book/ with its plan (hourly, sprint week, part time, most of the week, dedicated), but /book/ only knew trial, project and monthly, so it dropped the plan the visitor picked. It now shows "Interested in" with that plan's price and hours from lib/plans.js, opens the message tab, passes the plan into the calendar notes, and the three monthly rows get the monthly budget choices.
+- Fixed: "Discuss your project" on the UX audit, SaaS product design and design systems pages now starts the booking notes with that service, the way the "What do you need to solve?" cards already did. The calendar stays the first thing people see; no link changed address.
