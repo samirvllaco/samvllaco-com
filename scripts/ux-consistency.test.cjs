@@ -165,16 +165,18 @@ test("menu current location and hover use distinct shared states", () => {
   assert.match(read("components/MegaShell.jsx"), /"mega-services": \["\/services\/"\]/);
 });
 
-test("client proof keeps full quotes, one active review, and separate neutral local time", () => {
+test("client proof keeps full quotes, shows them all at once, and keeps local time separate", () => {
   const s = read("components/Testimonials.jsx");
-  assert.match(s, /<blockquote>“\{item.quote\}”<\/blockquote>/);
-  assert.match(s, /active=\{i===active\}/);
-  assert.match(s, /aria-hidden=\{!active\}/);
-  assert.match(s, /\(i\+1\)%count/);
-  assert.match(s, /prefers-reduced-motion/);
-  assert.match(s, /Pause reviews/);
+  // Rewritten 19 Dec 2026: the carousel (one active slide, a 6.5s timer, pause and next controls) became a grid, so
+  // the old contract's one-at-a-time assertions are gone. What still has to hold: quotes are never trimmed, every
+  // review on the home page is visible without an interaction, and the time zone card is its own component.
+  assert.match(s, /<blockquote>&ldquo;\{t\.quote\}&rdquo;<\/blockquote>/);
+  assert.doesNotMatch(s, /slice\(0,\s*\d+\)\s*\+|substring|line-clamp|truncate/);
+  assert.doesNotMatch(s, /setInterval|is-active|aria-roledescription="carousel"/);
+  assert.match(s, /SHOWN\.map/);
   assert.doesNotMatch(s, /proof-more|proof-editorial|proof-grid|proof-reasons/);
-  assert.match(s, /<TimezoneCard \/>/);
+  // The card moved to the closing section and hands its action to that section there; About keeps its own.
+  assert.match(read("components/Engagements.jsx"), /<TimezoneCard cta=\{false\} \/>/);
   assert.match(read("app/about/page.jsx"), /p\.id === "where" \? <TimezoneCard \/>/);
   const card = read("components/TimezoneCard.jsx");
   assert.match(card, /className="proof-world review-timezone"/);

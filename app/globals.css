@@ -12815,3 +12815,44 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .solutions-grid .engagement-card.is-linked { position: relative; }
 .solutions-grid .engagement-card.is-linked h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .solutions-go { margin-top: var(--gap-content); }
+
+/* Client reviews as a grid, not a carousel (owner, 19 Dec 2026: "not fan of how everything is laid out"). The section
+   used to be 332px showing one quote at a time out of nine; six are shown at once now, with the aggregate beside the
+   title. Card treatment follows the service cards so the page has one card language. */
+.rv { display: grid; gap: var(--gap-title); }
+/* Title then the aggregate under it, like every other section intro on the page: the layout check wants 0 to 8px from
+   a title to its lede, and side by side the two wrapped unevenly at phone width. */
+.rv-head { display: grid; gap: 0; }
+.rv-head h2 { margin: 0; }
+.rv-agg { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--content-secondary); font-size: 1.0625rem; line-height: 1.6; }
+.rv-agg b { color: var(--content-primary); font-weight: 500; }
+.rv-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; gap: var(--gap-grid); }
+/* Cards in a row stretch to the tallest, so the attribution is pushed to the foot (margin-top: auto, the same way the
+   service cards place their last row). Without it a short quote left the extra space inside the padding and the card
+   read as bottom-heavy (ds-lint card-padding). */
+.rv-card { display: grid; grid-template-rows: auto auto 1fr; gap: 16px; padding: 24px; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--r-card); min-width: 0; }
+.rv-card blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: var(--content-primary); }
+.rv-by { margin: 0; align-self: end; font-size: .875rem; line-height: 1.45; color: var(--content-tertiary); }
+@media(max-width: 1100px) { .rv-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+/* Phones: one swipeable row with the next card peeking, the same pattern as the services and free tools rows. */
+@media(max-width: 640px) {
+  .rv-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scroll-padding-inline: var(--gutter); }
+  .rv-grid::-webkit-scrollbar { display: none; }
+  .rv-grid > li { scroll-snap-align: start; }
+}
+
+/* The ongoing-support section closes the page in two columns (owner, 19 Dec 2026). It was a heading, two lines and a
+   text link with an empty right half; the time zone card moved in from the foot of the reviews to fill it. */
+.engagements.eg2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 40px; align-items: center; }
+/* The section rhythm the layout check enforces: 8px title to lede, --gap-title lede to content, --gap-content content
+   to the button row. */
+.eg2-say { display: grid; gap: 0; align-content: start; }
+.eg2-say h2 { margin: 0 0 8px; }
+.eg2-say > p { margin: 0; color: var(--content-secondary); }
+.eg2-list { list-style: none; margin: var(--gap-title) 0 0; padding: 0; display: grid; gap: 8px; color: var(--content-secondary); font-size: .9375rem; line-height: 1.6; }
+.eg2-list li { padding-left: 24px; position: relative; }
+.eg2-list li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 8px; height: 8px; border-radius: var(--r-sm); background: var(--action-primary); }
+.eg2-go { margin-top: var(--gap-content); }
+.engagements.eg2 .review-timezone { margin: 0; }
+@media(max-width: 1023px) { .engagements.eg2 { grid-template-columns: minmax(0,1fr); gap: var(--gap-content); } }
+.eg2-terms { margin: 12px 0 0; font-size: .875rem; line-height: 1.45; color: var(--content-tertiary); }

@@ -1,60 +1,45 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
 import RatingStars from "./RatingStars";
-import TimezoneCard from "./TimezoneCard";
 import { TESTIMONIALS } from "../lib/testimonials";
 
-function Review({ item, active }) {
-  return <figure className={`review-slide${active ? " is-active" : ""}`} aria-hidden={!active}>
-    <div className="review-rating"><RatingStars rating={item.rating} /></div>
-    <blockquote>“{item.quote}”</blockquote>
-    <figcaption>{item.project} · Client review · {item.when}</figcaption>
-  </figure>;
-}
+// Client reviews (rewritten 19 Dec 2026, owner: "not fan of how everything is laid out").
+//
+// This was a carousel: one quote at a time in a 760px column, 332px tall, auto-advancing every 6.5s with previous,
+// pause and next controls. 200+ reviews at 5.0 is the strongest thing on the site and a visitor saw exactly one of
+// them, with no way to tell there were two hundred more. ChatGPT, given only the measurements: "Your 200+ reviews are
+// one of your strongest competitive advantages. Stop hiding them." Mobbin agrees: Instrument
+// (mobbin.com/sites/sections/12b4d254-6b1d-4f8f-89be-df8eb77ca9c0) and YLLW
+// (.../58d18fcd-9872-4a0b-b900-42ce4b1aa10c) both show every quote at once rather than rotating, and Complex Law
+// (.../d10bbac5-ee67-4351-be93-f74762ca67d6) pairs the aggregate score with the individual reviews.
+//
+// Six real quotes, all of them shown, with the aggregate stated once beside the title. Quotes, projects and years come
+// from lib/testimonials.js word for word (owner, 30 Nov 2026: client proof keeps full quotes, never trimmed).
+//
+// It is also a server component again: the carousel's state, timer, IntersectionObserver and visibility listeners are
+// gone, which takes client JS off the home page rather than adding it (.claude/rules/speed.md).
+//
+// The time zone card used to hang off the foot of this section. It moved into the ongoing-support section that closes
+// the page, where "will our hours overlap" is a question someone is actually asking (components/Engagements.jsx).
+
+// `rating` is a string in lib/testimonials.js ("5.0"), not a number, so this compares the value and not the type.
+// Six of the nine are 5.0; the rest keep their own ratings and are not shown here.
+const SHOWN = TESTIMONIALS.filter((t) => Number(t.rating) === 5).slice(0, 6);
+
 export default function Testimonials() {
-  const root = useRef(null);
-  const [active,setActive] = useState(0);
-  const [seen,setSeen] = useState(false);
-  const [hidden,setHidden] = useState(false);
-  const [reduce,setReduce] = useState(true);
-  const [paused,setPaused] = useState(false);
-  const [hovered,setHovered] = useState(false);
-  const [focused,setFocused] = useState(false);
-  const count = TESTIMONIALS.length;
-  useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const motion = () => setReduce(mq.matches);
-    const visibility = () => setHidden(document.hidden);
-    motion(); visibility();
-    mq.addEventListener("change",motion);
-    document.addEventListener("visibilitychange",visibility);
-    const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([e])=>setSeen(e.isIntersecting),{threshold:0.25}) : null;
-    if(io && root.current) io.observe(root.current); else setSeen(true);
-    return () => { io?.disconnect(); mq.removeEventListener("change",motion); document.removeEventListener("visibilitychange",visibility); };
-  },[]);
-  const running = seen && !hidden && !reduce && !paused && !hovered && !focused;
-  useEffect(() => {
-    if(!running || count<2) return;
-    const timer = setInterval(()=>setActive(i=>(i+1)%count),6500);
-    return ()=>clearInterval(timer);
-  },[running,count]);
-  const move = n => { setPaused(true); setActive(i=>(i+n+count)%count); };
-  return <>
-    <section className="bx-sec client-proof review-carousel" id="reviews" aria-labelledby="tm-h" aria-roledescription="carousel" data-bg="#0e0e10" ref={root}
-      data-active={active} data-running={running ? "" : undefined}
-      onPointerEnter={e=>{if(e.pointerType==="mouse")setHovered(true);}} onPointerLeave={()=>setHovered(false)}
-      onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}>
-      <h2 id="tm-h" className="sr-only">Client reviews</h2>
-      <div className="review-stage" aria-live={running ? "off" : "polite"}>
-        {TESTIMONIALS.map((item,i)=><Review item={item} active={i===active} key={item.project} />)}
-      </div>
-      {count>1 ? <div className="review-controls" role="group" aria-label="Review controls">
-        <button type="button" aria-label="Previous review" onClick={()=>move(-1)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m12 5-5 5 5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
-        <span className="review-counter" aria-label={`Review ${active+1} of ${count}`}>{String(active+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span>
-        {!reduce ? <button type="button" aria-label={paused ? "Resume reviews" : "Pause reviews"} onClick={()=>{setPaused(v=>!v);setFocused(false);}}>{paused ? <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m7 4 10 6-10 6Z" fill="currentColor"/></svg> : <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6 4h3v12H6zm5 0h3v12h-3z" fill="currentColor"/></svg>}</button> : null}
-        <button type="button" aria-label="Next review" onClick={()=>move(1)}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m8 5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
-      </div> : null}
+  return (
+    <section className="rv" id="reviews" aria-labelledby="tm-h" data-bg="#0e0e10">
+      <header className="rv-head">
+        <h2 id="tm-h">What clients <span className="t2">say</span></h2>
+        <p className="rv-agg"><RatingStars rating={5} /><span><b>5.0</b> average from 200+ reviews worldwide</span></p>
+      </header>
+      <ul className="rv-grid" data-drag>
+        {SHOWN.map((t) => (
+          <li className="rv-card" key={t.project}>
+            <RatingStars rating={t.rating} />
+            <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+            <p className="rv-by">{t.project} · Client review · {t.when}</p>
+          </li>
+        ))}
+      </ul>
     </section>
-    <div className="review-timezone-wrap"><TimezoneCard /></div>
-  </>;
+  );
 }
