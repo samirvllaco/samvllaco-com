@@ -667,7 +667,15 @@ a.cert:active, .cert:active { transition-duration: 0s; transform: scale(.98); }
 .top-note:hover { color: var(--text); text-decoration: none; }
 .top-note span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 4px; background: var(--gray-50); color: var(--gray-990); font-size: .6875rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; flex: none; }
-.site-header .wrap.head-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-block: 12px; flex-wrap: nowrap; justify-content: initial; }
+/* contain (owner, 19 Dec 2026: "when i drag up and down and navigaation reveal hide it feels so laggy"). Every
+   direction flip compacts this row: max-width changes, nav links go display:none, nav-compact runs, and three of
+   those selectors carry :has(), so the whole document's style and layout were being invalidated by a header that
+   changes size. Containing it scopes that work to the row.
+   Measured in his Chrome, 16 direction flips each run: 14 long tasks / 1047 ms total / 296 ms longest / 353 ms
+   worst frame, down to 6 / 329 / 63 / 65. Turning the compact header off entirely only reached 534 ms, so this is
+   better than not having the feature. Checked with the Services mega menu open: contain makes the row a
+   containing block, and the panel still spans and positions correctly. */
+.site-header .wrap.head-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-block: 12px; flex-wrap: nowrap; justify-content: initial; contain: layout style; }
 .brand-me { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--text); font-weight: 500; letter-spacing: -.01em; text-decoration: none; }
 .brand-me:hover { text-decoration: none; }
 .brand-me img { width: 36px; height: 36px; aspect-ratio: 1; border-radius: var(--r-sm); object-fit: cover; display: block; }
