@@ -158,3 +158,25 @@ nightly audit and from reading the built HTML.
   18 Dec). ChatGPT's "add an action row" (round 4 #12) is left for Samir.
 - /services/: the two category cards ("5 services", "3 services") already jump to their lists (round 1 #15 asked for
   this).
+
+## Round 7 (06:00 UTC)
+
+ChatGPT (faster model) reviewed the lead magnet and self-serve pages no round had covered: /tools/, /slop-score/, the
+design cost calculator, /fix-ai-slop-ui/, /products/, /resources/ and /writing/ai-slop-ui-fixes/. 25 points; it could
+not run a scan, a checkout or the calculator, and marked those as unverified.
+
+### Changed
+- **The AI slop UI article described the Slop Score as "12 yes or no questions" (#2):** the tool scans a live site from
+  its address. The line now says that. A fact was corrected, so the article's `modified` date is 19 Dec 2026.
+- **Ebook preview counts disagreed (#16):** "Pages 1 and 2 of 6" (the flip book's preview pages) sat near "4 of 59 pages
+  shown" (the book's pages). The flip book now says "Preview pages 1 and 2 of 6".
+
+### Skipped, and why
+- **"36% shorter page" with 9,500px and 5,300px captions (#7):** those numbers give 44%, and the two screenshots give
+  48%, so at least one of the three is off. It is a client result; which number is right is for Samir.
+- **$5 report not disclosed before the scan (#1):** step 2 of the scan already shows "What you get", free and the $5
+  report, per the owner's Slop Score rules of 2 Dec.
+- **"Nothing gets rebuilt", "$99 review covers your whole product", review comparison table (#3, #8, #9):** offer
+  wording Samir set; listed for him.
+- **Calculator carries its numbers into /book/, tool CTAs per tool, planned-product email capture (#5, #6, #11, #18):**
+  new features rather than fixes; listed for Samir.

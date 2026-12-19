@@ -30,7 +30,7 @@ So your job changes. You stop asking the AI to “make it look good.” You give
 
 Here are the 25 that matter most. If you only have 20 minutes, start with Fixes 1, 3, 6 and 25. They change the most for the least effort. Each fix also names the UX law behind it, so you know why it works, not just what to do.
 
-Want a number first? The free [AI slop UI score](/slop-score/) asks 12 yes or no questions and tells you which fixes to make first.
+Want a number first? The free [AI slop UI score](/slop-score/) checks your live site from its address and tells you which fixes to make first.
 
 Save this checklist. Each fix is explained below.
 
