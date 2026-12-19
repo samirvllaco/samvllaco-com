@@ -67,7 +67,7 @@ const COLS = [
   { h: "Sam", links: [...COMPANY, ...SOCIAL.map(([t, href, icon]) => [t, href, icon])] },
 ];
 
-const PRIMARY = [["Work", "/work/"], ["Services", "/services/"], ["About me", "/about/"], ["Resources", "/resources/"]];
+const PRIMARY = [["Work", "/work/"], ["Services", "/services/"], ["Pricing", "/pricing/"], ["About me", "/about/"], ["Resources", "/resources/"]];
 
 function FootMap() {
   return (
