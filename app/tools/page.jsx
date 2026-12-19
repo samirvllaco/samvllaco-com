@@ -27,7 +27,7 @@ export default function Tools() {
       </ul>
       <GlassHover />
       <section className="stack"><h2>Learn how to improve your results</h2><p>Start with the <Link prefetch={false} href="/writing/ux-audit-checklist/">UX audit checklist</Link>, fix <Link prefetch={false} href="/writing/ai-slop-ui-examples/">common AI-generated UI patterns</Link>, or turn your design decisions into a <Link prefetch={false} href="/writing/design-md-template/">reusable DESIGN.md template</Link>. For budget planning, read the <Link prefetch={false} href="/writing/product-designer-cost/">product design pricing guide</Link>.</p></section>
-      <section className="stack"><h2>Want help applying the fixes?</h2><p>Get a personal review of your product or use the book to improve it yourself.</p><div className="btn-row"><Link prefetch={false} href="/free-audit/" className="hero2-btn hero2-btn-primary">Request a free UX review</Link><Link prefetch={false} href="/products/" className="hero2-btn hero2-btn-light">Explore paid resources</Link></div></section>
+      <section className="stack"><h2>Want help applying the fixes?</h2><p>Get a personal review of your product or use the book to improve it yourself.</p><div className="btn-row"><Link prefetch={false} href="/free-audit/" className="hero2-btn hero2-btn-primary">Get a free UX audit</Link><Link prefetch={false} href="/products/" className="hero2-btn hero2-btn-light">Explore paid resources</Link></div></section>
     </div>
   );
 }
