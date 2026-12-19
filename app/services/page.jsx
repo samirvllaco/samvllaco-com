@@ -50,7 +50,7 @@ export default function Services() {
           <a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a>
           <Link prefetch={false} className="hero2-btn hero2-btn-light" href="/free-audit/">Free UX audit</Link>
         </div>
-        <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">Explore design membership</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
+        <p className="fa-small"><Link prefetch={false} href="/#reviews">Read client reviews</Link> · <Link prefetch={false} href="/pricing/">See pricing</Link> · <Link prefetch={false} href="/locations/">International collaboration</Link></p>
       </header>
       {/* The category cards below already use the glass panes and slab, so these two take tool pictures (a picture is never shown twice on one page, owner 6 Dec 2026). */}
       <Solutions art={{ "saas-product-design": "/tools/thumb/contrast-checker-spectral.svg?v=1", "website-development": "/tools/thumb/slop-score-spectral.svg?v=1" }} />

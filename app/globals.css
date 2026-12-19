@@ -12954,3 +12954,7 @@ html:not(.is-live) .bx3 .cp2-card::after,
 /* Filters never lead to an empty grid (review round 1, 19 Dec 2026): an option that would show 0 projects with the
    current filters is disabled and dimmed; the empty state stays as the fallback. */
 .wf2-seg button:disabled, .ig2-chips [role="tab"][aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+
+/* Review loop, 19 Dec 2026: a small links line under a page head's button row sat flush against the buttons
+   (/services/: "Read client reviews · See pricing · International collaboration"). 16px, on the 4pt scale. */
+:root:root .case-head.ph-std > .btn-row + .fa-small { margin-top: 16px; }
