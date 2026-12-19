@@ -29,7 +29,9 @@ function Rich({ t }) {
   });
 }
 
-export default function Faq({ items, children, a = "Questions", b = "founders ask first", bg = "#0e0e10", light = true, firstOpen = false }) {
+// `more` (19 Dec 2026): a link under the list to the page that answers the rest. The home page shows five of the
+// seventeen; /faq/ shows them all and passes no `more`, because there is nowhere further to send anyone.
+export default function Faq({ items, children, more, a = "Questions", b = "founders ask first", bg = "#0e0e10", light = true, firstOpen = false }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -68,6 +70,7 @@ export default function Faq({ items, children, a = "Questions", b = "founders as
             <p><Rich t={f.a} /></p>
           </details>
         ))}
+        {more ? <p className="faq-more"><a href={more.href}>{more.label}</a></p> : null}
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </section>

@@ -8,7 +8,7 @@ import Bento from "../components/Bento";
 import Testimonials from "../components/Testimonials";
 import { LIVE as SHOW_TESTIMONIALS } from "../lib/testimonials";
 import Faq from "../components/Faq";
-import { FAQ } from "../lib/faq";
+import { HOME_FAQ, FAQ } from "../lib/faq";
 import { SITE, ARTICLES } from "../lib/site";
 import CallIcon from "../components/CallIcon";
 import { STATS } from "../lib/stats";
@@ -148,7 +148,7 @@ export default function Home() {
 
       <HomeResources />
 
-      <Faq items={FAQ} light firstOpen>
+      <Faq items={HOME_FAQ} light firstOpen more={{ href: "/faq/", label: `See all ${FAQ.length} questions and answers` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <SkyPhoto className="faq-photo" />
         <p className="faq-go"><a className="hero2-btn hero2-btn-primary" href="/book/">Discuss your project<CallIcon /></a></p>

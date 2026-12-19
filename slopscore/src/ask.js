@@ -44,6 +44,7 @@ export function facts() {
   // 4 Dec 2026: "AI should learn the samvllaco website as well, so if a user asks about a portfolio or something you
   // direct them easily").
   const sitemap = [
+    "- Questions (/faq/): every question founders ask before hiring Sam, answered in full: how the price is agreed, how fast he can start, working with an in-house team, AI-built apps, what you get at the end, and who he is not a fit for. The home page shows five of them.",
     "- International design services (/locations/): country and city guides for remote design collaboration; Sam does not claim local offices in these markets.",
     "- Privacy (/privacy/): explains how site inquiries, analytics and tool usage are handled.",
     "- Home (/): who Sam is, what he does, a row of his work, client results, reviews, the bento of experience and tools, the engagement options, the FAQ and a booking calendar.",

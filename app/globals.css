@@ -12856,3 +12856,10 @@ html:not(.is-live) .bx3 .cp2-card::after,
 .engagements.eg2 .review-timezone { margin: 0; }
 @media(max-width: 1023px) { .engagements.eg2 { grid-template-columns: minmax(0,1fr); gap: var(--gap-content); } }
 .eg2-terms { margin: 12px 0 0; font-size: .875rem; line-height: 1.45; color: var(--content-tertiary); }
+
+/* The link under the home FAQ to the page that answers the rest (owner, 19 Dec 2026). */
+.faq-more { margin: var(--gap-content) 0 0; font-size: .9375rem; line-height: 1.5; }
+/* The FAQ is a white band, so this link takes the band treatment the answer links use: the ink colour with a blue
+   underline. Plain --blue-300 on white measures 1.99:1 (contrast.cjs). */
+.faq-more a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--blue-300); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.faq-more a:hover { color: var(--blue-500); }
