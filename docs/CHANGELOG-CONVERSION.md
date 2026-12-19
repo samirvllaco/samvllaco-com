@@ -233,3 +233,22 @@ stay, because those are products with a checkout rather than design engagements.
   "from $3,500" and leave. Judge on the contact and free-audit form counts in the anonymous analytics, 30 days from
   today, against the previous 30. Risk to watch: the cost articles were a real share of search traffic and they now
   answer "what does it cost" with a process instead of a figure, so watch their impressions in Search Console too.
+
+## 2026-12-19 Home page laid out around the proof
+Owner: "use chat gpt and mobbin to improve ui and ux not fan of how everything is laid out", then "do all". Measured
+at 1440px before touching anything: explaining sections 4,652px against 1,449px of proof, nine body CTAs, 37 to 43
+per cent viewport fill through the middle. ChatGPT ranked the fixes from those numbers alone; Mobbin supplied
+precedent per move (OFF+BRAND, basement.studio and Runway for work under the hero; Instrument, YLLW and Complex Law
+for the reviews; metic., Analogue Agency, Agentmail and Fiasco for FAQ length).
+- What changed: order now hero, work, reviews, services, fixes, bento, How I work, free tools, FAQ, ongoing support;
+  the first project card at y=1,202 instead of about 2,400. Reviews 332px to 637px, six real quotes at once with the
+  5.0 and 200+ aggregate, and the component is server-rendered again. FAQ 1,823px to 845px with /faq/ answering all
+  seventeen. How I work 1,748px to 1,208px, all of it pin runway, no content lost. Four repeated service-card buttons
+  gone. The ongoing-support section closes the page with the time zone card in the half that was empty. Page 12,362px
+  to 10,932px.
+- Why: a portfolio that spends three times more space explaining than showing asks a founder to read before they can
+  judge. The reviews were the clearest case: 200+ at 5.0, shown one at a time in 332px.
+- Expected: more people reaching the work and the reviews, and more contact and free-audit submissions. Judge on the
+  conversion events for /  in the anonymous analytics 30 days from today against the previous 30, and watch scroll
+  depth if it is ever measured. Risk to watch: the three keyword paragraphs moved below the work rather than going,
+  so the home page keeps its word count; confirm in Search Console that home impressions hold.
