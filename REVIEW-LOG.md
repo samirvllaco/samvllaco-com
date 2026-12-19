@@ -205,4 +205,5 @@ real and not about the Cal.com frame:
 Chrome on the Mac stopped answering at about 06:32 UTC, so ChatGPT could not be asked. I reviewed the live site on phone width in a cloud browser instead.
 
 - Fixed: on /free-audit/ the top bar ("Is your UX losing sign-ups? Free UX audit") linked to the page you were already on. It now hides there, the same way it hides on the review thank-you page.
+- Fixed: on /services/ the problem cards ended with "Explore all services", a link to the page you were already on. It stays on the home page and is gone from /services/.
 - Not changed: the /book/ gap of about 118px between the intro and the tabs on phones. I could not measure it without scripts in this browser, so it waits for a measured check.
