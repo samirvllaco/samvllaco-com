@@ -6111,6 +6111,7 @@ html.mega-open .crumb-home .crumb-pop { opacity: 0 !important; visibility: hidde
 .cu { position: relative; display: inline-grid; font-variant-numeric: tabular-nums; }
 .cu-w { visibility: hidden; grid-area: 1 / 1; }
 .cu-v { grid-area: 1 / 1; text-align: left; }
+.cu-w::before, .cu-v::before { content: attr(data-t); }
 
 /* Phones paint the hero while the page is still arriving. The work window comes first in the markup but sits under the
    words, so until the words are all in (hero-done, set by a script at the end of the hero) it stays out of the layout;

@@ -7,7 +7,7 @@ site) reviews the path from first visit to inquiry, Claude checks every point ag
 
 Skipped points are listed with the reason, so a later round does not redo the same argument.
 
-## Round 1 (03:45 to 05:00 UTC)
+## Round 1 (03:45 UTC, live 04:12 UTC)
 
 ChatGPT's verdict: 7.1/10. "Strong design, but it does a better job of showing how much you can do than helping a
 founder decide what to buy." 52 points, 11 of them P1.
@@ -46,9 +46,9 @@ founder decide what to buy." 52 points, 11 of them P1.
 - Not checked tonight with the repo's browser scripts (contrast, layout, tablet): this machine cannot download a
   browser. Checked instead with the build, the SEO check, ds-css, test:ux and the live pages in Chrome.
 
-## Round 1, second batch (05:00 UTC), from the same review
+## Round 1, second batch, from the same review (live 04:51 UTC)
 
-- Round 1 went live at 04:58 UTC; production verification passed and samvllaco.com/faq lands on the home FAQ.
+- Round 1 went live at 04:12 UTC; production verification passed and samvllaco.com/faq lands on the home FAQ.
 - **/pricing/ title and intro overlapped (#42):** the UX browser check also flagged it ("text-overlap", 8px, on main
   before tonight). The intro used a class with no rules, so it sat at gap 0 under the 1.04 line-height title. It now
   uses the shared page-header `.lede`, the same as every other page head: 8px under the title, muted.
@@ -59,7 +59,7 @@ founder decide what to buy." 52 points, 11 of them P1.
   their full names.
 - **Skipped:** work filter order (#34): Law firms stays first, owner rule of 27 Nov 2026 ("law firms are my target").
 
-## Round 2 (05:20 UTC)
+## Round 2 (live 04:51 UTC)
 
 ChatGPT Pro hit its usage limit after round 1 (until 07:16 UTC), so round 2 ran on its faster model in a new chat.
 It read the live pages' content but could not render mobile layouts or test keyboard and forms; its P3 list is marked
@@ -87,7 +87,7 @@ It read the live pages' content but could not render mobile layouts or test keyb
   positioning lines on owner-built sections; listed for Samir.
 - **Trial refund procedure (#15):** needs Samir's process.
 
-## Round 3 (06:05 UTC), my own pass while ChatGPT Pro is out of usage
+## Round 3 (live 05:08 UTC), my own pass while ChatGPT Pro is out of usage
 
 Went through /services/ux-audit/ and /free-audit/ live in Chrome, with ChatGPT's round 1 list (#17, #52) as input.
 
@@ -102,7 +102,7 @@ Went through /services/ux-audit/ and /free-audit/ live in Chrome, with ChatGPT's
 - /free-audit/ live: the product address field now comes first and takes the focus; email beside it.
 - /faq redirects to the home FAQ on the live site.
 
-## Round 4 (06:35 UTC)
+## Round 4 (live 05:23 UTC)
 
 ChatGPT (faster model again; Pro is out of usage until 07:16 UTC) reviewed pages the first rounds skipped: home section
 by section, /about/, /work/revenue-attribution/, /work/freelance-marketplace/, /services/saas-product-design/,
@@ -124,3 +124,23 @@ by section, /about/, /work/revenue-attribution/, /work/freelance-marketplace/, /
   Resources audience switch (#18), Writing section names (#19), newsletter pitch (#20):** owner-built sections and copy
   with dated owner decisions; listed for Samir rather than rewritten overnight.
 - **Resources "64 free" vs "All 68" (#17):** the lede already says "plus my own resources at the top"; left as is.
+
+## Round 5 (my own pass, 05:30 UTC)
+
+ChatGPT's file upload is off until its usage resets, so no screenshots could go to it; these come from the 19 Dec
+nightly audit and from reading the built HTML.
+
+### Changed
+- **"101010 Years of experience" (nightly audit):** the count-up wrote the number three times as text (a width copy, the
+  moving copy and the screen reader copy), so Google, AI answers and copied text read "101010". The two visual copies
+  are now drawn by CSS from `data-t`; the only real text is the screen reader copy. The built home page now reads
+  "10 Years of experience". Same for every CountUp on the site.
+- **"Four products30 seconds" (nightly audit):** the showreel tags now carry a hidden ", " between them, so the text
+  reads "Four products, 30 seconds". The dot between them on screen is unchanged.
+
+### Checked, nothing to change
+- **Touch targets under 44px (round 1 #40):** the controls ChatGPT measured already get a 44px hit area on touch
+  screens (state chips, work filter buttons, reel pause, review link), per the 7 Dec adapt pass. Its numbers were the
+  drawn sizes on desktop.
+- **Case study "Like this work?" with no button (nightly audit):** owner rule of 30 Nov ("no Start a project here, the
+  case CTA block below already has it"); the page has "Discuss a similar project" under the hero and in the side card.

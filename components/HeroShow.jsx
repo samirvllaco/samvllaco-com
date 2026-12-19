@@ -150,8 +150,8 @@ export default function HeroShow({ items: LIST, reel }) {
       <div className="hs-status">
         <div className="hs-controls" role="group" aria-label="Portfolio preview controls"><button type="button" className="sd-btn" aria-label="Previous project" onClick={() => move(-1)}>‹</button><button type="button" className="sd-btn" aria-label={paused ? "Resume project rotation" : "Pause project rotation"} onClick={() => { setFocused(false); setPaused(v => !v); }}>{paused ? "▶" : "Ⅱ"}</button><button type="button" className="sd-btn" aria-label="Next project" onClick={() => move(1)}>›</button>{reel ? <button type="button" className="sd-btn" aria-pressed={sound} aria-label={sound ? "Turn showreel sound off" : "Turn showreel sound on"} onClick={flipSound}><SoundIcon on={sound} /></button> : null}</div>
         <div className="hs-meta-stack">
-          {LIST.map(x => <div className="hs-meta hs-meta-ghost" key={x.slug} aria-hidden="true"><p className="hs-name">{x.title}</p><p className="hs-tags">{x.tags.map(t => <span key={t}>{t}</span>)}</p></div>)}
-          <div className="hs-meta"><p className="hs-name">{w.title}</p><p className="hs-tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</p></div>
+          {LIST.map(x => <div className="hs-meta hs-meta-ghost" key={x.slug} aria-hidden="true"><p className="hs-name">{x.title}</p><p className="hs-tags">{x.tags.map((t, i) => <span key={t}>{i ? <i className="sr-only">, </i> : null}{t}</span>)}</p></div>)}
+          <div className="hs-meta"><p className="hs-name">{w.title}</p><p className="hs-tags">{w.tags.map((t, i) => <span key={t}>{i ? <i className="sr-only">, </i> : null}{t}</span>)}</p></div>
         </div>
         <Link prefetch={false} className="hs-link" href={href}>{w.slug ? "Case study" : "All work"}{w.slug ? <span className="sr-only">: {w.title}</span> : null}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
       </div>
