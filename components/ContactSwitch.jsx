@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { EMAIL } from "../lib/site";
-import { BUDGETS, MONTHLY_FROM, usd } from "../lib/plans";
+import { BUDGETS, MONTHLY_FROM, PROJECT_FROM, TRIAL_WEEK, TRIAL_REFUND_PCT, usd } from "../lib/plans";
 import Swap from "./Swap";
 import { conversion } from "../lib/conversion";
 import { INTENTS, keepIntent, readIntent, intentLine } from "../lib/intent";
@@ -10,6 +10,13 @@ import { INTENTS, keepIntent, readIntent, intentLine } from "../lib/intent";
 const NEEDS = ["SaaS product design or redesign", "Fractional design partnership", "Website redesign", "New website", "Web or mobile app design", "Dashboard design", "Landing pages", "Design system", "Conversion and growth", "UX audit", "Accessibility (EAA)", "Other"];
 const TIMES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"];
 // Self-reported attribution (owner, 6 Dec 2026, from the AEO video: ask "How did you hear about me?"). Optional, kept in the email and message text.
+// The terms of a priced offer, repeated where the visitor lands from it (review round 2, 19 Dec 2026: "Interested in:
+// Trial week" named the offer but not what it costs or the refund). Prices come from lib/plans.js, never typed here.
+const OFFER_TERMS = {
+  trial: `${usd(TRIAL_WEEK)} for one week, ${TRIAL_REFUND_PCT}% back if it is not a fit`,
+  project: `From ${usd(PROJECT_FROM)}, with a fixed price and timeline in writing before I start`,
+  monthly: `From ${usd(MONTHLY_FROM)} a month, pause or cancel monthly`,
+};
 const HEARD = ["Google", "ChatGPT, Claude or another AI", "Reddit or Quora", "X or LinkedIn", "A friend", "Other"];
 
 // "Book a call" or "Send message" on /book/ (owner, 28 Nov 2026: "add a book a call and send message switch so they can
@@ -18,6 +25,7 @@ const HEARD = ["Google", "ChatGPT, Claude or another AI", "Reddit or Quora", "X 
 export default function ContactSwitch({ call, aside }) {
   const [tab, setTab] = useState("call");
   const [offer, setOffer] = useState("");
+  const [offerKey, setOfferKey] = useState("");
   const [need, setNeed] = useState("");
   const [intentReady, setIntentReady] = useState(false);
   useEffect(() => {
@@ -28,7 +36,7 @@ export default function ContactSwitch({ call, aside }) {
     const fromUrl = Object.hasOwn(INTENTS, asked) ? asked : "";
     if (fromUrl) keepIntent(fromUrl);
     const key = fromUrl || readIntent();
-    if (key) { setOffer(intentLine(key)); setNeed(INTENTS[key].need || ""); }
+    if (key) { setOffer(intentLine(key)); setOfferKey(key); setNeed(INTENTS[key].need || ""); }
     if (fromUrl) setTab("message");
     if (q.get("contact") === "message") setTab("message");
     else if (q.get("contact") === "call") setTab("call");
@@ -93,7 +101,7 @@ export default function ContactSwitch({ call, aside }) {
           </div>
         ) : (
           <form className="fa-form" onSubmit={submit}>
-            {offer ? <p className="fa-small" data-contact-offer="">Interested in: <b>{offer}</b></p> : null}
+            {offer ? <p className="fa-small" data-contact-offer="">Interested in: <b>{offer}</b>{OFFER_TERMS[offerKey] ? <>. {OFFER_TERMS[offerKey]}.</> : null}</p> : null}
             <div className="fa-grid">
               <label className="fa-f"><span>Name <em>Optional</em></span><input className="sx-input" name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
               <label className="fa-f"><span>Email</span><input className="sx-input" name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={200} aria-invalid={err.startsWith("Email needs") || undefined} aria-describedby={err.startsWith("Email needs") ? "contact-error" : undefined} />{err.startsWith("Email needs") ? <small className="fa-fe" aria-hidden="true">{err}</small> : null}</label>

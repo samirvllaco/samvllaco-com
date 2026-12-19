@@ -45,3 +45,15 @@ founder decide what to buy." 52 points, 11 of them P1.
   for a later round with a measured fix.
 - Not checked tonight with the repo's browser scripts (contrast, layout, tablet): this machine cannot download a
   browser. Checked instead with the build, the SEO check, ds-css, test:ux and the live pages in Chrome.
+
+## Round 1, second batch (05:00 UTC), from the same review
+
+- Round 1 went live at 04:58 UTC; production verification passed and samvllaco.com/faq lands on the home FAQ.
+- **/pricing/ title and intro overlapped (#42):** the UX browser check also flagged it ("text-overlap", 8px, on main
+  before tonight). The intro used a class with no rules, so it sat at gap 0 under the 1.04 line-height title. It now
+  uses the shared page-header `.lede`, the same as every other page head: 8px under the title, muted.
+- **/book/ named the offer but not its terms (#8, #29):** "Interested in: Trial week" now continues "$1,500 for one
+  week, 50% back if it is not a fit." The project and monthly offers carry their own line. All from lib/plans.js.
+- **Work cards read as one long link (#45):** each card link is named "Title: See the case study" with the one-line
+  summary as its description; the featured card the same with its headline.
+- **Skipped:** work filter order (#34): Law firms stays first, owner rule of 27 Nov 2026 ("law firms are my target").
