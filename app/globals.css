@@ -4120,9 +4120,7 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .cc-sug button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-sm); font: inherit; font-weight: 500; color: var(--text); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
 .cc-sug i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(128, 128, 128, .4); }
 /* Cost calculator */
-.cc2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
-.cc2-in { display: grid; gap: 20px; align-content: start; }
-.cc2 fieldset { margin: 0; padding: 0; border: 0; } .cc2 legend { margin-bottom: 8px; padding-inline: 0; font-weight: 500; } /* the browser puts 2px either side of a legend, which is off the 4pt grid (17 Dec 2026) */
+.cc2-in { display: grid; gap: 20px; align-content: start; } /* the browser puts 2px either side of a legend, which is off the 4pt grid (17 Dec 2026) */
 .cc2-seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--r-card); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 /* Segmented choices in the free tools (28 Nov 2026: they rendered as bare browser buttons with no picked state). Same look as .seg. */
 .cc2-seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background-color .15s var(--ease-out), color .15s var(--ease-out); }
@@ -4131,12 +4129,6 @@ main > .page > .hero-dots-cv { height: clamp(560px, 86vh, 860px); }
 .dm-tool fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .dm-tool legend { margin-bottom: 8px; padding: 0; font-size: .9375rem; font-weight: 500; }
 .dm-tool .cc2-in { gap: 20px; } .dm-f { display: grid; gap: 8px; font-size: .9375rem; font-weight: 500; } .dm-f .cc-in input { flex: 1; min-width: 0; min-height: 40px; border: 0; background: none; font: inherit; font-weight: 400; font-size: 1rem; color: var(--text); padding: 0 8px; } .dm-f .cc-in input:focus-visible { outline: none; }
 .dm-out-h { margin: 40px 0 12px; font-size: 1.25rem; letter-spacing: -.02em; } .dm-note { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.5; } .dm-tool .art-code + .dm-note { margin-top: 12px; }
-.cc2-range { display: grid; gap: 8px; } .cc2-range input { width: 100%; accent-color: #2563eb; }
-.cc2-chk { display: flex; align-items: center; gap: 8px; min-height: 44px; } .cc2-chk input { width: 20px; height: 20px; accent-color: #2563eb; }
-.cc2-out { display: flex; flex-direction: column; justify-content: center; padding: 24px; border-radius: var(--r-card); background: var(--bg); }
-.cc2-k { margin: 0; font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.cc2-price { margin: 8px 0 0; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 500; letter-spacing: -.04em; } .cc2-price span { font-size: 1.25rem; font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
-.cc2-w { margin: 8px 0 0; color: var(--text); } .cc2-n { margin: 16px 0 0; font-size: .875rem; color: var(--muted); }
 /* Testimonials: the fade mask clipped tooltips above the first row; give the masked box room above. */
 /* Scrolled header avatar: small online dot tucked on the avatar's bottom-right edge. */
 @media (min-width: 1261px) {
@@ -6034,7 +6026,6 @@ html.on-light .edge-blur:not(.edge-top) { opacity: 0; }
 /* Trial week, before the FAQ (owner, 27 Nov 2026): centred like the closing call; the price sits in the site's flat highlight box */
 .tw { display: grid; justify-items: center; gap: var(--gap-intro, 12px); margin-top: var(--sec); text-align: center; }
 .tw h2 { margin: 0; max-width: 18ch; text-wrap: balance; }
-.tw .tw-price { display: inline-block; padding: 0 .2em; border-radius: var(--r-sm); color: var(--text); background: var(--alpha-white-06); }
 .tw p { margin: 0; max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; color: var(--muted); }
 .tw-go { margin-top: calc(var(--gap-content, 40px) - var(--gap-intro, 12px)); justify-content: center; }
 :root:root:root .tw > h2 { margin: 0 !important; } :root:root:root .tw > h2 + p { margin-top: 0 !important; }
@@ -6322,44 +6313,11 @@ html.js .ab-pic { clip-path: inset(calc((1 - var(--m, 1)) * 12%) calc((1 - var(-
 
 /* Pick your designer, a character select (owner, 28 Nov 2026; PickDesigner.jsx animates it with GSAP) */
 .pk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; margin-top: var(--sec); }
-.pk-stage { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-card); background: var(--gray-950); box-shadow: inset 0 0 0 1px var(--alpha-white-08); perspective: 900px; isolation: isolate; }
-.pk-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--alpha-white-04) 1px, transparent 1px), linear-gradient(90deg, var(--alpha-white-04) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, var(--black), transparent); mask-image: radial-gradient(70% 70% at 50% 40%, var(--black), transparent); }
-.pk-spot { position: absolute; inset: -10% 0 0; z-index: -1; background: radial-gradient(45% 60% at 50% 0%, var(--alpha-blue-28), transparent 70%), radial-gradient(60% 30% at 50% 100%, var(--alpha-blue-16), transparent 70%); }
-.pk-floor { position: absolute; left: 10%; right: 10%; bottom: -6%; height: 22%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--alpha-blue-35), transparent); filter: blur(6px); }
-.pk-me { position: absolute; left: 6%; right: 6%; bottom: 0; width: 88%; height: auto; transform-origin: 50% 100%; will-change: transform; }
-.pk-frame { position: absolute; inset: 9% 13% 0; pointer-events: none; }
-.pk-corner { position: absolute; width: 18px; height: 18px; border: 2px solid var(--blue-300); }
-.pk-corner:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
-.pk-corner:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
-.pk-corner:nth-child(3) { left: 0; bottom: 12px; border-right: 0; border-top: 0; }
-.pk-corner:nth-child(4) { right: 0; bottom: 12px; border-left: 0; border-top: 0; }
-.pk-tag { position: absolute; left: 13%; top: calc(9% - 28px); overflow: hidden; border-radius: var(--r-sm); }
-.pk-tag > span { display: block; padding: 3px 8px; font-size: .75rem; font-weight: 500; letter-spacing: .04em; color: var(--white); background: var(--blue-500); }
-.pk-info { display: grid; gap: 12px; min-width: 0; }
-.pk-rise { overflow: hidden; margin: 0; }
-.pk-rise > * { display: block; margin: 0; }
-.pk-k { font-size: .8125rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-300); }
-.pk-class { font-size: 1.125rem; color: var(--muted); }
-.pk-stats { display: grid; gap: 16px; margin: 20px 0 0; }
-.pk-stats div { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 16px; }
-.pk-stats dt { font-size: .9375rem; color: var(--muted); }
-.pk-stats dd { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 16px; margin: 0; }
-.pk-num { font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
-.pk-bar { display: block; height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--alpha-white-08) 0 calc(10% - 3px), transparent calc(10% - 3px) 10%); overflow: hidden; }
-.pk-bar i { display: block; height: 100%; transform-origin: left center; background: repeating-linear-gradient(90deg, var(--blue-300) 0 calc(10% - 3px), transparent calc(10% - 3px) 10%); }
-.pk-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-.pk-skills li { padding: 4px 10px; border-radius: var(--r-sm); font-size: .875rem; color: var(--text-2, var(--gray-300)); background: var(--alpha-white-06); }
-.pk-price { margin: 8px 0 0; font-size: .9375rem; color: var(--muted); }
-.pk-price b { color: var(--text); font-weight: 500; }
 .pk .btn-row { margin-top: 20px; }
 @media (max-width: 900px) {
   .pk { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .pk-stage { max-width: 480px; width: 100%; justify-self: center; }
-  .pk-stats div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
-:root:root:root .pk h2, :root:root:root .pk .pk-rise { margin: 0; }
-:root:root:root .pk-stats { margin-top: calc(var(--gap-content, 40px) - 12px); }
-:root:root:root:root .pk-info > h2 + p { margin-top: 0 !important; }
+:root:root:root .pk h2 { margin: 0; }
 
 /* Intro hand-off: the header avatar waits hidden while the intro photo flies into its place (owner, 28 Nov 2026) */
 /* The loader no longer flies the portrait into the header. */
@@ -8051,7 +8009,6 @@ html.js [data-reveal], html.js .is-shown { filter: none !important; }
 :root:root .fm-col li a, :root:root .site-footer nav li a { gap: 8px; }
 /* A. Fluid spacing rounded to the 4px grid where round() is supported. */
 @supports (width: round(1px, 4px)) {
-  :root:root .tw .tw-price { padding: 0 round(.2em, 4px); }
   :root:root .eb-27 { padding: round(.06em, 2px) round(.24em, 4px) round(.1em, 2px); }
   :root:root .hp-left { padding: round(clamp(28px, 4.5vw, 72px), 4px); }
   :root:root .hp-right { padding: round(clamp(28px, 4vw, 56px), 4px); }
@@ -8837,18 +8794,6 @@ html.js [data-choreo] [data-ch-go] [data-ch] { clip-path: inset(-48px); transfor
 /* Cost calculator, what you get (Loom, 1 Dec 2026): the box is the choices on the left, a real project of the kind picked
    in the middle (its presentation slide, whole, cross-fading as the choice changes) and the estimate on the right; on
    narrower screens they stack. How it works is centred under it, like the title. */
-.cc2.tl-box:has(.cc2-shot) { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, .9fr); align-items: stretch; }
-.cc2-shot { display: grid; align-content: start; gap: 12px; margin: 0; min-width: 0; }
-.cc2-shot-pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-inner); background: var(--gray-50); }
-.cc2-shot-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.02); transition: opacity .35s var(--ease-out), transform .5s var(--ease-out); }
-.cc2-shot-pic img.is-on { opacity: 1; transform: none; }
-.cc2-shot figcaption { display: grid; gap: 4px; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
-.cc2-shot figcaption b { font-weight: 500; color: var(--text); }
-.cc2-shot figcaption a { color: var(--text); text-underline-offset: 3px; }
-.cc2-shot-pic:focus-visible { outline: 3px solid var(--alpha-blue-60); outline-offset: 2px; }
-@media (max-width: 1100px) { .cc2.tl-box:has(.cc2-shot) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cc2-shot { grid-column: 1 / -1; grid-row: 2; } }
-@media (max-width: 720px) { .cc2.tl-box:has(.cc2-shot) { grid-template-columns: minmax(0, 1fr); } .cc2-shot { grid-row: auto; } }
-@media (prefers-reduced-motion: reduce) { .cc2-shot-pic img { transition: none; transform: none; } }
 :root:root .tl-how { text-align: center; }
 :root:root .tl-how p { margin-inline: auto; }
 /* Free tool badge (Loom, 1 Dec 2026: "improve UX polish, improve spacing"): a later page-head rule had zeroed its gap and
@@ -9128,8 +9073,6 @@ a.ig-see { text-decoration: none; }
    with the project count and the picked filters keeps the height of a chip, on its own row on phones. */
 /* Cost calculator (layout shift audit, 2 Dec 2026): the slider row stays in place for a landing page, hidden; numbers that
    change keep their width. */
-.cc2-range.is-off { visibility: hidden; }
-.cc2-price, .cc2-w, .cc2-range b { font-variant-numeric: tabular-nums; }
 
 /* Home work row under the verb title (owner, 2 Dec 2026: "make unlimited scroll and view all button"; WorkLoop.jsx):
    three cards across, two on tablets, most of one on phones with the next peeking; 20px apart like every card grid.
@@ -10459,33 +10402,13 @@ html:not(.is-live) .bx2-tr::after, .bx2:not(.is-in) .bx2-tr::after { animation-p
 /* Home conversion pass (owner, 3 Dec 2026: "apply all" from the section-by-section artifact).
    Lit card: the one card per section a visitor should act on. Blue is light rising from the foot and a lit top edge,
    never a flat fill (DESIGN.md › Color). Plain cards stay on the grays. */
-.lit-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card);
-  background: radial-gradient(90% 60% at 50% 115%, color-mix(in oklab, var(--blue-500) 34%, transparent), transparent 70%), linear-gradient(180deg, var(--card-2), var(--card));
-  box-shadow: inset 0 1px 0 var(--alpha-white-08), inset 0 0 0 1px var(--alpha-white-06), 0 24px 48px -24px var(--alpha-black-60); }
-.lit-card::before { content: ""; position: absolute; left: 16%; right: 16%; top: 0; height: 1px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, var(--alpha-blue-70), transparent); }
 
 /* Trial week as a price card (Dabbit, Quicken, HoneyBook on Mobbin): words left, the lit price card right. */
-:root:root .tw.tw-v2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 64px; row-gap: var(--gap-content, 40px); align-items: center; justify-items: stretch; text-align: left; }
 .tw-copy { display: grid; gap: var(--gap-intro, 12px); justify-items: start; }
-:root:root:root .tw-v2 .tw-copy > h2 { margin: 0 !important; max-width: none; }
-:root:root:root .tw-v2 .tw-copy > p:not(.tw-pause) { margin: 0 !important; max-width: 56ch; }
-.tw-v2 .tw-pause { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; margin: calc(var(--gap-title, 32px) - var(--gap-intro, 12px)) 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.5rem; }
-.tw-v2 .tw-pause b { font-weight: 500; color: var(--text); }
-.tw-v2 .tw-pause i, .tw-v2 .tw-pause svg { display: block; width: 24px; height: 24px; }
-.tw-v2 .tw-go { margin-top: calc(var(--gap-content, 40px) - var(--gap-intro, 12px)); justify-content: flex-start; }
 .tw-card { display: grid; gap: 0; padding: 32px; }
-:root:root .tw-card .tw-label { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
-.tw-price-row { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; }
-:root:root .tw-card .tw-price { padding: 0; background: none; font-size: 3.5rem; line-height: 3.75rem; font-weight: 500; letter-spacing: -.04em; color: var(--text); font-variant-numeric: tabular-nums; }
-.tw-per { font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
-:root:root .tw-card .tw-back { display: flex; max-width: none; width: fit-content; gap: 8px; align-items: center; margin: 12px 0 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--alpha-white-06); font-size: .875rem; line-height: 1.25rem; color: var(--text); justify-self: start; }
-.tw-ticks { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
-.tw-ticks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.5rem; color: var(--text); }
 .tw-card svg { display: block; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--blue-300); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tw-back svg { width: 16px; height: 16px; margin: 0; }
 .tw-card > .hero2-btn { margin-top: 32px; width: 100%; justify-content: center; }
-@media (max-width: 640px) { :root:root .tw-v2 .tw-go { width: 100%; } :root:root .tw-v2 .tw-go .hero2-btn { width: 100%; } }
-@media (max-width: 900px) { :root:root .tw.tw-v2 { grid-template-columns: minmax(0, 1fr); } .tw-card { padding: 24px; } :root:root .tw-card .tw-price { font-size: 3rem; line-height: 3.5rem; } }
+@media (max-width: 900px) { .tw-card { padding: 24px; } }
 
 /* Fixes results row: the three real numbers at once, plain cards with a lit top edge; numbers white, unit blue-300. */
 .fx-res { display: grid; gap: 24px; margin-top: var(--gap-grid, 20px); }
@@ -10873,14 +10796,6 @@ html:not(.is-live) .ww-col, .ww:not(.is-on) .ww-col { animation-play-state: paus
    (owner, 4 Dec 2026: "CTA is missing a stroke at the bottom"). */
 .silk { display: none; }
 .silk canvas { display: block; width: 100%; height: 100%; }
-@media (min-width: 901px) {
-  :root:root .tw.tw-v2 { position: relative; }
-  :root:root .tw.tw-v2 > :is(.tw-copy, .tw-card) { position: relative; z-index: 1; }
-  :root:root .tw.tw-v2 > .tw-silk { display: block; position: absolute; top: 50%; left: 50%; z-index: 0; width: 100vw; height: auto; aspect-ratio: 1600 / 914; max-height: calc(100% + 2 * var(--rule-up)); translate: -50% -50%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); mix-blend-mode: screen;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, var(--black) 22%, var(--black) 78%, transparent 100%), linear-gradient(90deg, transparent 40%, var(--black) 68%); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(180deg, transparent 0, var(--black) 22%, var(--black) 78%, transparent 100%), linear-gradient(90deg, transparent 40%, var(--black) 68%); mask-composite: intersect; }
-  :root:root .tw.tw-v2 > .tw-silk.is-on { opacity: 1; }
-}
 :root:root:root:root :is(.wrap.page, .page) > section.tw { border-bottom: 1px solid transparent; border-image: linear-gradient(var(--rule), var(--rule)) 1 0 1 0 / 1px 0 1px 0 / var(--rule-up) var(--rule-out) var(--rule-up) var(--rule-out); }
 /* Services groups: a glass object under each group's title, floating slowly (6 s, up and back, so the loop never jumps).
    Sits in the sticky head on wide screens; phones skip it. */
@@ -11363,12 +11278,8 @@ html.mega-open .mega-veil { opacity: 1; visibility: visible; transition: opacity
 :root:root:root .engagement-card h3 a { color: var(--content-primary); text-decoration: none; }
 .engagement-card p { margin: 0; }
 .engagement-card .engagement-fit { color: var(--content-secondary); font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
-.engagement-card .engagement-terms, .engagement-note { color: var(--content-secondary); font-size: .875rem; line-height: 20px; }
-.engagement-price { display: grid; gap: 4px; }
-.engagement-price b { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
-.engagement-price span { font-size: .875rem; color: var(--content-secondary); }
+.engagement-note { color: var(--content-secondary); font-size: .875rem; line-height: 20px; }
 .engagement-card ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; }
-.engagement-card .engagement-terms { margin-top: auto; }
 .engagement-card .hero2-btn { align-self: stretch; width: 100%; max-width: 100%; white-space: normal; }
 .engagement-note a { text-decoration: underline; text-underline-offset: 3px; }
 @media(max-width: 900px) { .engagement-grid { grid-template-columns: 1fr; } }
@@ -12169,32 +12080,6 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 :root:root:root .home-rhythm .solutions.band-light .engagement-note a { color: var(--text); }
 
 /* Single monthly membership: a branded product card, not a comparison grid. */
-.membership-page { gap:24px; }
-.membership-page .case-head { text-align:center; margin-bottom:0; }
-.membership-section { display:grid; justify-items:center; }
-.membership-card { width:min(100%,560px); padding:24px; gap:20px; }
-.membership-masthead { position:relative; isolation:isolate; display:grid; gap:8px; padding:16px; overflow:hidden; background:var(--surface-raised); border:1px solid var(--border-subtle); border-radius:var(--r-inner); }
-.membership-masthead::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:repeating-linear-gradient(135deg,transparent 0 12px,var(--alpha-white-12) 12px 13px,transparent 13px 16px); mask-image:linear-gradient(110deg,transparent 24%,var(--black)); }
-.membership-identity { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-.membership-brand { display:inline-flex; align-items:baseline; gap:4px; font-family:var(--font-display); font-size:1.5rem; line-height:32px; font-weight:500; letter-spacing:-.03em; color:var(--content-primary); }
-.membership-brand > span { width:8px; height:8px; background:currentColor; }
-.membership-status { display:inline-flex; align-items:center; gap:8px; min-height:24px; padding:4px 8px; border:1px solid var(--border-subtle); border-radius:var(--r-sm); background:var(--surface-card); color:var(--content-secondary); font-size:.75rem; line-height:16px; }
-.membership-status::before { content:""; flex:none; width:8px; height:8px; background:currentColor; border-radius:50%; }
-.membership-card h2 { margin:0; font-size:1.5rem; line-height:32px; font-weight:500; }
-.membership-card .engagement-fit { font-size:1rem; line-height:24px; }
-.membership-card .engagement-price { padding-block:12px; border-bottom:1px solid var(--border-subtle); gap:4px; }
-.membership-rate { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; }
-.membership-card .engagement-price b { font-size:3rem; line-height:56px; }
-.membership-card .membership-features { padding:0; list-style:none; gap:12px; }
-.membership-features li { display:flex; align-items:center; gap:12px; }
-.membership-features svg { flex:none; color:var(--content-secondary); }
-.membership-card .engagement-terms { margin:0; font-size:.875rem; line-height:20px; }
-@media(max-width:767px){
-  .membership-page { gap:16px; }
-  .membership-card { padding:16px; gap:16px; }
-  .membership-masthead { padding:12px; }
-  .membership-card .engagement-price b { font-size:2.5rem; line-height:48px; }
-}
 
 
 /* Compact footer navigation: equal spacing on both sides of each divider.
@@ -12245,7 +12130,6 @@ html:has(:is(main, .book-band, .site-footer) :is(:focus-visible, input:focus, te
 :root:root:root:root .sv-sec.market-copy > p + p { margin-top: calc(var(--gap-title) - 16px) !important; }
 :root:root:root:root .tl-page section.stack > p + .btn-row { margin-top: var(--gap-content) !important; }
 :root:root:root:root .sv-sec > h2:has(+ .market-copy) { margin-bottom: var(--gap-title); }
-:root:root:root:root .membership-card h2 + .engagement-fit { margin-top: 0 !important; }
 :root:root:root:root .tl-page > :is(.tl-list + section.stack, section.stack + section.stack) { margin-top: var(--space-section); }
 
 /* Phone menu: UX case study carousel (owner, 7 Dec 2026: "on navigation show carousel of projects for ux"). A swipe row under the links, as on the reference menu. */
@@ -12799,20 +12683,12 @@ html:not(.is-live) .bx3 .cp2-card::after,
    month ("four weeks cost more than the month") is read against the week price rather than remembered from another page.
    Both cards keep .membership-card, so the price size, the padding and the tick rows stay one spec; the sprint card only
    drops the masthead's diagonal stripes, which stay on the month as the one pattern-breaker in the pair. */
-.membership-grid { display: grid; gap: var(--gap-grid); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; width: 100%; }
-.membership-grid > .membership-card { width: 100%; }
 /* The cards stretch to the taller of the two, so the slack goes above the button, not under the last line: the button and
    the terms sit on the floor of both cards and the prices read across (ds-lint card-padding). */
-.membership-grid > .membership-card > .hero2-btn { margin-top: auto; }
-.membership-sprint .membership-masthead::before { content: none; }
-.membership-card .membership-math { margin: 0; color: var(--content-secondary); font-size: .9375rem; line-height: 24px; text-wrap: pretty; }
 
 /* Cost calculator, one column (17 Dec 2026): the result panel is the last row and carries its own 24px, so the box took
    its own padding back there and the card measured 22px at the top against 47px at the foot (ds-lint card-padding). The
    panel keeps its padding, the box gives up the part the panel already provides. */
-@media (max-width: 720px) {
-  .cc2.tl-box:has(.cc2-shot) { padding-bottom: max(0px, calc(clamp(20px, 3vw, 32px) - 24px)); }
-}
 
 /* Comparison table in articles (owner, 18 Dec 2026: "create interactive tables also"). The reader is deciding between
    ways to get design work done, so the table holds my column at the end and, on a phone, shows one other column beside
@@ -12859,7 +12735,6 @@ html:not(.is-live) .bx3 .cp2-card::after,
 @media (min-width: 768px) { .sv-prose p { margin-bottom: 32px; } }
 /* On the pricing page the prose is a top-level section of a stack, so it takes the page's section space rather than
    the stack's 32px gap (scripts/layout.cjs, section rhythm). */
-.membership-page > .sv-prose { margin-top: var(--space-section); }
 .sv-prose p:last-child { margin-bottom: 0; }
 .sv-prose h2 + p { margin-top: var(--gap-title); }
 
@@ -12875,27 +12750,11 @@ html:not(.is-live) .bx3 .cp2-card::after,
    hours it buys, what that works out to an hour, and the one action. Rows rather than cards, because the reader is
    comparing one number down a column and columns of cards make that harder. */
 .tiers { margin-top: var(--space-section); }
-.tiers-lede { max-width: var(--prose); margin: var(--gap-title) 0 0; color: var(--content-secondary); font-size: 1.0625rem; line-height: 28px; }
-.tiers-list { list-style: none; margin: var(--gap-title) 0 0; padding: 0; display: grid; gap: 16px; }
 .tier { display: grid; gap: 16px; align-items: center; padding: 24px; border-radius: var(--r-card); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border-subtle); }
-.tier-id { display: grid; gap: 8px; }
-.tier-name { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; line-height: 28px; color: var(--content-primary); }
 /* The tint was 35%, which is the same blue as the text on it: measured 4.28:1, under AA, on three of the five
    rows (19 Dec 2026, once the contrast check could run again). 25% darkens the chip to 5.6:1 and keeps the blue. */
-.tier-off { padding: 0 8px; border-radius: var(--r-sm); background: var(--alpha-blue-25); color: var(--blue-300); font-size: .75rem; line-height: 24px; }
-.tier-price { display: flex; align-items: baseline; gap: 4px; }
-.tier-price b { font-size: 2rem; line-height: 40px; letter-spacing: -.03em; color: var(--content-primary); font-variant-numeric: tabular-nums; }
-.tier-price span { color: var(--content-tertiary); font-size: .9375rem; }
-.tier-fit { margin: 0; color: var(--content-secondary); font-size: .9375rem; line-height: 24px; text-wrap: pretty; }
-.tier-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.tier-facts li { display: flex; align-items: center; gap: 8px; color: var(--content-secondary); font-size: .9375rem; line-height: 24px; }
-.tier-facts svg { flex: none; color: var(--action-primary); }
-.tier-facts b { color: var(--content-primary); font-weight: 500; }
-.tier-go { justify-self: start; }
-.tiers-note { max-width: var(--prose); margin: var(--gap-content) 0 0; color: var(--content-tertiary); font-size: .9375rem; line-height: 24px; }
 @media (min-width: 900px) {
   .tier { grid-template-columns: minmax(200px, 1fr) minmax(0, 1.4fr) minmax(220px, auto) auto; gap: 24px; padding: 24px 24px 24px 32px; }
-  .tier-go { justify-self: end; }
 }
 
 /* Pricing cards, lit corner and orb (owner, 18 Dec 2026: "make pricing have this effects"). The reference is a dark
@@ -12907,50 +12766,11 @@ html:not(.is-live) .bx3 .cp2-card::after,
    card, with line art and specks over it, and gives each card its own hue. So the wash is on the card, the masthead
    gives up its own fill here (it keeps its border and hatch, which now read as texture inside the washed area), and
    the art sits between the wash and the words. Blue throughout: the reference's orange left the site on 30 Nov 2026. */
-.membership-card { position: relative; isolation: isolate; overflow: hidden; --mb-hue: var(--blue-300); }
-.membership-card::before {
-  content: ""; position: absolute; z-index: -2; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(70% 90% at 6% -10%, var(--alpha-blue-45), transparent 62%),
-    linear-gradient(152deg, var(--alpha-blue-22) 0%, var(--alpha-blue-10) 34%, transparent 58%);
-}
-.membership-card:not(.membership-sprint) {
-  --mb-hue: var(--white);
-}
-.membership-card:not(.membership-sprint)::before {
-  background:
-    radial-gradient(74% 94% at 4% -12%, var(--alpha-blue-70), transparent 64%),
-    linear-gradient(152deg, var(--alpha-blue-35) 0%, var(--alpha-blue-16) 36%, transparent 62%);
-}
 /* The masthead keeps its hatch and border but not its fill, so the wash runs through it to the price. */
-.membership-card .membership-masthead { background: transparent; }
-.mb-art {
-  position: absolute; z-index: -1; top: 0; right: 0; width: min(62%, 280px); height: 150px;
-  color: var(--mb-hue); opacity: .85; pointer-events: none;
-}
-.mb-orb {
-  display: block; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%;
-  background: radial-gradient(70% 70% at 32% 28%, var(--blue-300), var(--blue-500) 48%, var(--blue-900) 100%);
-  box-shadow: inset 0 1px 1px var(--alpha-white-35, var(--alpha-white-16)), 0 6px 20px var(--alpha-blue-35);
-}
-.membership-card:not(.membership-sprint) .mb-orb { background: radial-gradient(70% 70% at 32% 28%, var(--white), var(--blue-300) 38%, var(--blue-550) 100%); }
 /* The corner tag, square like every other chip on the site (radius rule of 27 Nov 2026). */
 /* In the flow beside the status, not pinned to the corner: a right-anchored tag lands its left edge off the 4pt grid
    (ds-lint inset-grid) and at 320px it crowded the status chip. */
-.mb-tag {
-  /* --blue-550, not --action-primary: small white text on blue-500 measures 4.49:1, just under AA (noted in the
-     2 Dec 2026 contrast pass). Measured here at 5.1:1. */
-  margin-left: auto; padding: 0 12px; border-radius: var(--r-sm);
-  background: var(--blue-550); color: var(--white); font-size: .75rem; line-height: 24px; white-space: nowrap;
-}
-.membership-identity:has(.mb-tag) .membership-status { margin-left: 8px; }
 /* On a phone the three parts do not fit one line, so the row wraps on purpose with a gap on the grid. */
-.membership-identity { flex-wrap: wrap; row-gap: 8px; }
-@media (max-width: 480px) { .membership-identity:has(.mb-tag) .membership-status { margin-left: 0; } }
-.membership-hrs { margin: 8px 0 0; color: var(--content-tertiary); font-size: .9375rem; line-height: 24px; }
-@media (prefers-reduced-motion: no-preference) {
-  .membership-card::before { transition: opacity .35s var(--ease-out); }
-}
 
 /* Liquid metal wordmark (owner, 18 Dec 2026). The live text stays in the DOM and keeps its place in the layout; the
    canvas lies over it and the text is hidden only once the shader is actually running, so a browser without WebGL2,
