@@ -16,7 +16,8 @@ const SOLUTIONS = [
 // A picture with an inline copy (lib/glass-inline.js) is drawn inline so its parts can move on hover (GlassHover); any other stays an <img>.
 const inline = (src) => <span className="solution-art" aria-hidden="true"><GlassArt src={src} k="s" /></span>;
 
-export default function Solutions({ light = false, art = {} }) {
+// `more` (review round 9, 19 Dec 2026): on /services/ itself the "Explore all services" link pointed at the page you were on.
+export default function Solutions({ light = false, art = {}, more = true }) {
   return <section className={`hres solutions${light ? " band-light" : ""}`} data-bg={light ? "#ffffff" : undefined} aria-labelledby="solutions-h">
     <header className="hres-head"><h2 id="solutions-h">What do you need <span className="t2">to solve?</span></h2><p>Start with the problem. I agree the right scope and price with you before you commit.</p></header>
     <ul className="solutions-grid" data-drag>
@@ -27,6 +28,6 @@ export default function Solutions({ light = false, art = {} }) {
       </li>)}
     </ul>
     <GlassHover /><IntentKeep />
-    <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link></p>
+    {more ? <p className="engagement-note"><Link prefetch={false} href="/services/">Explore all services</Link></p> : null}
   </section>;
 }
